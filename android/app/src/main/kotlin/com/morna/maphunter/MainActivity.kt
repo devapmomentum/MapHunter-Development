@@ -1,4 +1,4 @@
-package tech.morna.maphunter
+package com.morna.maphunter
 
 import io.flutter.embedding.android.FlutterFragmentActivity
  
