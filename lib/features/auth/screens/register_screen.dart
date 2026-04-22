@@ -226,6 +226,47 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } catch (e) {
       if (!mounted) return;
 
+      final errorMsg = ErrorHandler.getFriendlyErrorMessage(e);
+
+      // Si el error indica que los datos ya existen, mostrar un Pop-up (Dialog)
+      if (errorMsg.toLowerCase().contains('registrado') || 
+          errorMsg.toLowerCase().contains('existe') ||
+          e.toString().toLowerCase().contains('unique') ||
+          e.toString().toLowerCase().contains('already')) {
+        showDialog(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            backgroundColor: const Color(0xFF1A1A1D),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
+            ),
+            title: const Row(
+              children: [
+                Icon(Icons.warning_amber_rounded, color: AppTheme.dangerRed),
+                SizedBox(width: 8),
+                Text('Datos Existentes', style: TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
+              ],
+            ),
+            content: Text(
+              errorMsg.contains('Ocurrió un error') 
+                  ? 'Ya existe una cuenta registrada con este correo o teléfono. Por favor, intenta iniciar sesión o recupera tu contraseña.'
+                  : errorMsg,
+              style: const TextStyle(color: Colors.white70),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(ctx).pop();
+                },
+                child: const Text('ENTENDIDO', style: TextStyle(color: Colors.white)),
+              ),
+            ],
+          ),
+        );
+        return; // Salir para no mostrar también el SnackBar
+      }
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(
@@ -234,7 +275,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  ErrorHandler.getFriendlyErrorMessage(e),
+                  errorMsg,
                   style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),

@@ -284,52 +284,10 @@ serve(async (req) => {
       // If profile exists, we assume user exists in auth.users.
       // We try to resend to check confirmation status and trigger email.
       if (existingProfile) {
-        const { error: resendError } = await supabaseClient.auth.resend({
-          type: 'signup',
-          email: email,
-        });
-
-        if (resendError) {
-          const resMsg = resendError.message.toLowerCase();
-          // If already confirmed, block with error
-          if (resMsg.includes("already confirmed") || resMsg.includes("verified")) {
-            return new Response(
-              JSON.stringify({ error: "Este correo ya está registrado. Intenta iniciar sesión." }),
-              { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-            );
-          }
-          // If other error (like rate limit), report it
-          return new Response(
-            JSON.stringify({ error: resendError.message }),
-            { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-          );
-        }
-
-        console.log(`User ${email} exists and is unconfirmed. Updating profile and resent email.`);
-        
-        if (serviceClient) {
-          // Update profile with new data
-          await serviceClient.from("profiles").update({
-            name,
-            dni: sanitizedCedula,
-            phone: sanitizedPhone,
-          }).eq("id", existingProfile.id);
-
-          // Update auth metadata (defensive check)
-          const adminClient = serviceClient?.auth?.admin;
-          if (adminClient && typeof adminClient.updateUserById === 'function') {
-            await adminClient.updateUserById(existingProfile.id, {
-              user_metadata: { name, cedula: sanitizedCedula, phone: sanitizedPhone }
-            }).catch(e => console.error("Auth metadata update failed (non-critical):", e));
-          }
-        }
-
-        return new Response(JSON.stringify({ 
-          message: "Se ha reenviado el correo de verificación. Por favor revisa tu bandeja de entrada.",
-          user: existingProfile
-        }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+        return new Response(
+          JSON.stringify({ error: "Este correo ya está registrado. Intenta iniciar sesión o recupera tu contraseña." }),
+          { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
       }
 
       // ── ATOMIC SIGN-UP ──────────────────────────────────────────────
