@@ -4392,11 +4392,11 @@
       }
     }
   },
-  "saveLabel": "SAVE",
+  "saveLabel": "Save",
   "@saveLabel": {
     "description": ""
   },
-  "cancelLabel": "CANCEL",
+  "cancelLabel": "Cancel",
   "@cancelLabel": {
     "description": ""
   },
@@ -4656,7 +4656,7 @@
   "@allLabel": {
     "description": ""
   },
-  "adminLabel": "Admin",
+  "adminLabel": "ADMINISTRATION",
   "@adminLabel": {
     "description": ""
   },
@@ -5398,5 +5398,1254 @@
   "buyButton": "BUY",
   "@buyButton": {
     "description": ""
-  }
+  },
+  "adminControlPanelAccess": "Control panel access",
+  "@adminControlPanelAccess": {},
+  "adminEmailLabel": "Administrative Email",
+  "@adminEmailLabel": {},
+  "adminPleaseEnterEmail": "Please enter your email",
+  "@adminPleaseEnterEmail": {},
+  "adminEnterPanelButton": "ENTER THE PANEL",
+  "@adminEnterPanelButton": {},
+  "adminEnterAsPlayer": "Enter as Player",
+  "@adminEnterAsPlayer": {},
+  "closeLabel": "Close",
+  "@closeLabel": {},
+  "reloadLabel": "Recargar",
+  "@reloadLabel": {},
+  "retryLabel": "Reintentar",
+  "@retryLabel": {},
+  "editLabel": "Editar",
+  "@editLabel": {},
+  "adminByLabel": "Made by",
+  "@adminByLabel": {},
+  "adminSystemLabel": "System",
+  "@adminSystemLabel": {},
+  "adminTableLabel": "Board",
+  "@adminTableLabel": {},
+  "adminPriceLabel": "Price (USD)",
+  "@adminPriceLabel": {},
+  "adminCloversQuantityLabel": "Number of Clovers",
+  "@adminCloversQuantityLabel": {},
+  "adminActivePlan": "Active Plan",
+  "@adminActivePlan": {},
+  "adminVisibleToUsers": "Visible to users",
+  "@adminVisibleToUsers": {},
+  "adminHiddenFromUsers": "Hidden from users",
+  "@adminHiddenFromUsers": {},
+  "adminInvalidPrice": "Invalid price",
+  "@adminInvalidPrice": {},
+  "adminInvalidQuantity": "Invalid quantity",
+  "@adminInvalidQuantity": {},
+  "adminPlansManagementTitle": "Clover Plan Management",
+  "@adminPlansManagementTitle": {},
+  "adminCloverPlansTitle": "Available Plans",
+  "@adminCloverPlansTitle": {},
+  "adminInactiveStatus": "IDLE",
+  "@adminInactiveStatus": {},
+  "adminSavePinFirst": "You must save the PIN before starting the event",
+  "@adminSavePinFirst": {},
+  "adminAccessQrTitle": "Access QR",
+  "@adminAccessQrTitle": {},
+  "adminAccessQrHint": "Scan to enter",
+  "@adminAccessQrHint": {},
+  "adminManageCompetitionsTitle": "Manage Competencies",
+  "@adminManageCompetitionsTitle": {},
+  "adminStatusInProgress": "In Progress",
+  "@adminStatusInProgress": {},
+  "adminStatusUpcoming": "Next",
+  "@adminStatusUpcoming": {},
+  "adminStatusFinished": "Finished",
+  "@adminStatusFinished": {},
+  "adminFilterEventType": "Event Type",
+  "@adminFilterEventType": {},
+  "adminFilterAll": "All types",
+  "@adminFilterAll": {},
+  "adminFilterOnline": "On-line",
+  "@adminFilterOnline": {},
+  "adminFilterOnSite": "In person",
+  "@adminFilterOnSite": {},
+  "adminSearchHint": "Search by title...",
+  "@adminSearchHint": {},
+  "adminNoCompetitionsFound": "No skills found",
+  "@adminNoCompetitionsFound": {},
+  "adminNoLocation": "Location not specified",
+  "@adminNoLocation": {},
+  "adminViewDetailsAndRequests": "SEE DETAILS AND REQUESTS",
+  "@adminViewDetailsAndRequests": {},
+  "adminLogoutConfirmTitle": "Sign Out",
+  "@adminLogoutConfirmTitle": {},
+  "adminLogoutConfirmDesc": "Are you sure you want to exit the administration panel?",
+  "@adminLogoutConfirmDesc": {},
+  "adminRoleAdmin": "ADMINISTRATOR",
+  "@adminRoleAdmin": {},
+  "adminRoleStaff": "STAFF",
+  "@adminRoleStaff": {},
+  "adminPlayerModeTooltip": "Go to Player Mode",
+  "@adminPlayerModeTooltip": {},
+  "adminLogoutTooltip": "Sign Out",
+  "@adminLogoutTooltip": {},
+  "adminStatActiveUsers": "Active Users",
+  "@adminStatActiveUsers": {},
+  "adminStatCreatedEvents": "Created Events",
+  "@adminStatCreatedEvents": {},
+  "adminStatTreasury": "Treasury",
+  "@adminStatTreasury": {},
+  "adminStatTreasuryDesc": "Funds accumulated on the platform.",
+  "@adminStatTreasuryDesc": {},
+  "adminStatGrossIncome": "Gross Income",
+  "@adminStatGrossIncome": {},
+  "adminStatGrossIncomeDesc": "Total collected by the platform.",
+  "@adminStatGrossIncomeDesc": {},
+  "adminStatPendingRequests": "Pending Requests",
+  "@adminStatPendingRequests": {},
+  "adminMinigameMemoryTitle": "Memory Sequence",
+  "@adminMinigameMemoryTitle": {},
+  "adminMinigameMemorySubtitle": "Pattern Repeat Challenge",
+  "@adminMinigameMemorySubtitle": {},
+  "adminMinigameCocktailTitle": "Cocktail Mixer",
+  "@adminMinigameCocktailTitle": {},
+  "adminMinigameCocktailSubtitle": "Color mixing game",
+  "@adminMinigameCocktailSubtitle": {},
+  "adminMinigamesTitle": "Minigame Management",
+  "@adminMinigamesTitle": {},
+  "adminMinigamesSubtitle": "Configure the parameters of the games included in the competitions.",
+  "@adminMinigamesSubtitle": {},
+  "adminCreateEventTitle": "Create Event",
+  "@adminCreateEventTitle": {},
+  "adminCreateEventSubtitle": "Set up the details of your new competition.",
+  "@adminCreateEventSubtitle": {},
+  "adminEventModality": "Event Modality",
+  "@adminEventModality": {},
+  "adminEventOnSite": "In person",
+  "@adminEventOnSite": {},
+  "adminEventOnline": "On-line",
+  "@adminEventOnline": {},
+  "adminBasicInfo": "Basic Information",
+  "@adminBasicInfo": {},
+  "adminEventTitleLabel": "Event Title",
+  "@adminEventTitleLabel": {},
+  "adminEventTitleHint": "Ex. Great Race Asthoria",
+  "@adminEventTitleHint": {},
+  "adminDescriptionLabel": "Description",
+  "@adminDescriptionLabel": {},
+  "adminDescriptionHint": "Explain what the event is about...",
+  "@adminDescriptionHint": {},
+  "adminSponsorsLabel": "Sponsors",
+  "@adminSponsorsLabel": {},
+  "adminSponsorsSubtitleEnabled": "Enabled sponsors",
+  "@adminSponsorsSubtitleEnabled": {},
+  "adminSponsorsSubtitleDisabled": "No sponsors",
+  "@adminSponsorsSubtitleDisabled": {},
+  "adminSelectiveSponsorsLabel": "Manual Sponsor Selection",
+  "@adminSelectiveSponsorsLabel": {},
+  "adminSelectiveSponsorsSubtitleEnabled": "Manually selected sponsors",
+  "@adminSelectiveSponsorsSubtitleEnabled": {},
+  "adminSelectiveSponsorsSubtitleDisabled": "All active sponsors will be used",
+  "@adminSelectiveSponsorsSubtitleDisabled": {},
+  "adminNoActiveSponsors": "There are no active sponsors",
+  "@adminNoActiveSponsors": {},
+  "adminDateTimeLabel": "Start Date and Time",
+  "@adminDateTimeLabel": {},
+  "adminImageSelected": "Selected image",
+  "@adminImageSelected": {},
+  "adminSelectCoverImage": "Select cover image",
+  "@adminSelectCoverImage": {},
+  "adminGameConfig": "Game Settings",
+  "@adminGameConfig": {},
+  "adminMaxParticipants": "Maximum Participants",
+  "@adminMaxParticipants": {},
+  "adminRequiredField": "Required field",
+  "@adminRequiredField": {},
+  "adminInvalidVal": "Invalid value",
+  "@adminInvalidVal": {},
+  "adminBetPrice": "Bet Price",
+  "@adminBetPrice": {},
+  "adminEntryFee": "Entry Price",
+  "@adminEntryFee": {},
+  "adminFreeEntry": "Leave empty for FREE",
+  "@adminFreeEntry": {},
+  "adminCreateEventSuccess": "Event created successfully",
+  "@adminCreateEventSuccess": {},
+  "adminClueType": "Clue Type",
+  "@adminClueType": {},
+  "adminMinigameType": "Minigame Type",
+  "@adminMinigameType": {},
+  "adminEventTitle": "Event Title",
+  "@adminEventTitle": {},
+  "adminSummaryTab": "Summary",
+  "@adminSummaryTab": {},
+  "adminSettingsTab": "Settings",
+  "@adminSettingsTab": {},
+  "adminLocationsTab": "Locations",
+  "@adminLocationsTab": {},
+  "adminBasicInfoTab": "Basic Info",
+  "@adminBasicInfoTab": {},
+  "adminWinnersCount": "Number of Winners",
+  "@adminWinnersCount": {},
+  "adminPlanUpdated": "Updated {name} plan",
+  "@adminPlanUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEditCloverPlan": "Edit Plan: {name}",
+  "@adminEditCloverPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCloversLabelCount": "{count} Clovers",
+  "@adminCloversLabelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPlanLabel": "Plan: {type}",
+  "@adminPlanLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMinVal": "Minimum: {n}",
+  "@adminMinVal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMaxVal": "Maximum: {n}",
+  "@adminMaxVal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminCreateEventError": "Error creating event: {msg}",
+  "@adminCreateEventError": {
+    "placeholders": {
+      "msg": {
+        "type": "String"
+      }
+    }
+  },
+  "adminClueStep": "{type} {current} of {total}",
+  "@adminClueStep": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPrizeLabel": "Award #{number}",
+  "@adminPrizeLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPrizesConfig": "Prize Settings",
+  "@adminPrizesConfig": {},
+  "adminAccessPin": "Access PIN",
+  "@adminAccessPin": {},
+  "adminGenerateQR": "Generate QR",
+  "@adminGenerateQR": {},
+  "adminInitialClue": "Initial Track",
+  "@adminInitialClue": {},
+  "adminMinigameGenerator": "Minigame Generator",
+  "@adminMinigameGenerator": {},
+  "adminClueGenerator": "Track Generator",
+  "@adminClueGenerator": {},
+  "adminGenerate": "TRIGGER",
+  "@adminGenerate": {},
+  "adminChallengeType": "Challenge Type",
+  "@adminChallengeType": {},
+  "adminClueTitle": "Track Title",
+  "@adminClueTitle": {},
+  "adminHangmanClue": "Hangman's Clue",
+  "@adminHangmanClue": {},
+  "adminClueInstruction": "Track Instruction",
+  "@adminClueInstruction": {},
+  "adminXpReward": "XP Reward",
+  "@adminXpReward": {},
+  "adminGeolocation": "Geolocation",
+  "@adminGeolocation": {},
+  "adminLocationHintLabel": "Location Reference",
+  "@adminLocationHintLabel": {},
+  "adminLatitude": "Latitude",
+  "@adminLatitude": {},
+  "adminLongitude": "Length",
+  "@adminLongitude": {},
+  "adminUseEventLocation": "Use Event Location",
+  "@adminUseEventLocation": {},
+  "adminMyLocation": "My Location",
+  "@adminMyLocation": {},
+  "adminAlliedStores": "Allied Stores",
+  "@adminAlliedStores": {},
+  "adminNoStoresAdded": "No stores added",
+  "@adminNoStoresAdded": {},
+  "adminViewStoreQR": "See Store QR",
+  "@adminViewStoreQR": {},
+  "adminAddStore": "Add Store",
+  "@adminAddStore": {},
+  "adminPlayerStorePrices": "Player Store Prices",
+  "@adminPlayerStorePrices": {},
+  "adminPlayerStoreSubtitle": "Set the costs of powers for players",
+  "@adminPlayerStoreSubtitle": {},
+  "adminSpectatorPrices": "Spectator Prices",
+  "@adminSpectatorPrices": {},
+  "adminSpectatorPricesSubtitle": "Set costs for viewers",
+  "@adminSpectatorPricesSubtitle": {},
+  "adminPublishButton": "POST COMPETITION",
+  "@adminPublishButton": {},
+  "adminSystemTitle": "MANAGEMENT SYSTEM",
+  "@adminSystemTitle": {},
+  "adminSystemSubtitle": "Control panel and global management",
+  "@adminSystemSubtitle": {},
+  "adminWelcomeTitle": "Welcome to the Control Panel",
+  "@adminWelcomeTitle": {},
+  "adminWelcomeSubtitle": "Manage events, users and the platform's economy",
+  "@adminWelcomeSubtitle": {},
+  "adminDashboard": "Dashboard",
+  "@adminDashboard": {},
+  "adminCompetitions": "Competencies",
+  "@adminCompetitions": {},
+  "adminOnlineMode": "Online Mode",
+  "@adminOnlineMode": {},
+  "adminUsers": "Users",
+  "@adminUsers": {},
+  "adminCloverPlans": "Clubs Plans",
+  "@adminCloverPlans": {},
+  "adminWithdrawalPlans": "Withdrawals",
+  "@adminWithdrawalPlans": {},
+  "adminGameRequests": "Requests",
+  "@adminGameRequests": {},
+  "adminOutflow": "Expenses",
+  "@adminOutflow": {},
+  "adminStripeOrders": "Stripe Orders",
+  "@adminStripeOrders": {},
+  "adminMerchandise": "Commodity",
+  "@adminMerchandise": {},
+  "adminMetrics": "Metrics",
+  "@adminMetrics": {},
+  "adminMinigames": "Minigames",
+  "@adminMinigames": {},
+  "adminSponsors": "Sponsors",
+  "@adminSponsors": {},
+  "adminAuditLogs": "Audit",
+  "@adminAuditLogs": {},
+  "adminSettings": "Settings",
+  "@adminSettings": {},
+  "adminWinnerRecommendation": "Recommended: {rec} winners for {max} participants",
+  "@adminWinnerRecommendation": {
+    "placeholders": {
+      "rec": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPinGenerated": "Generated PIN: {pin}",
+  "@adminPinGenerated": {
+    "placeholders": {
+      "pin": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMinClueWarning": "At least one {type} is required",
+  "@adminMinClueWarning": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "adminProductsCount": "{count} products",
+  "@adminProductsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminDefaultPrice": "Base price: {price} ☘️",
+  "@adminDefaultPrice": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUnsupportedFormat": "Unsupported format: {ext}",
+  "@adminUnsupportedFormat": {
+    "placeholders": {
+      "ext": {
+        "type": "String"
+      }
+    }
+  },
+  "adminClueLabel": "Track {index}",
+  "@adminClueLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStoreQrTitle": "Store QR",
+  "@adminStoreQrTitle": {},
+  "adminPdfGenerationError": "PDF generation error: {e}",
+  "@adminPdfGenerationError": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEditBlockedNotPending": "You cannot edit an event that is no longer pending",
+  "@adminEditBlockedNotPending": {},
+  "adminCompetitionUpdated": "Updated competition",
+  "@adminCompetitionUpdated": {},
+  "adminAcceptAllRequestsConfirm": "Approve all?",
+  "@adminAcceptAllRequestsConfirm": {},
+  "adminAcceptAllRequestsDesc": "All pending registration requests will be approved.",
+  "@adminAcceptAllRequestsDesc": {
+    "description": "Confirmation message to approve all requests"
+  },
+  "adminAcceptAllButton": "Approve All",
+  "@adminAcceptAllButton": {},
+  "adminRequestsApprovedCount": "{successCount} requests approved.{failedPart}",
+  "@adminRequestsApprovedCount": {
+    "placeholders": {
+      "successCount": {
+        "type": "int"
+      },
+      "failedPart": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRequestsFailedPart": " {count} failed.",
+  "@adminRequestsFailedPart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminAccumulatedPot": "Accumulated pot: {pot}",
+  "@adminAccumulatedPot": {
+    "placeholders": {
+      "pot": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPrizeDistributionDesc": "Distribute the accumulated jackpot among the winners.",
+  "@adminPrizeDistributionDesc": {},
+  "adminActionIrreversibleWarning": "This action is irreversible.",
+  "@adminActionIrreversibleWarning": {},
+  "adminDistributePrizesButton": "Distribute Prizes",
+  "@adminDistributePrizesButton": {},
+  "adminPrizesDeliveredTitle": "Prizes awarded",
+  "@adminPrizesDeliveredTitle": {},
+  "adminTotalPotLabel": "Total Jackpot: {amount}",
+  "@adminTotalPotLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFlowAnalysis": "Flow Analysis",
+  "@adminFlowAnalysis": {},
+  "adminStartEventButton": "Start Event",
+  "@adminStartEventButton": {},
+  "adminStartEventNowConfirm": "Start now?",
+  "@adminStartEventNowConfirm": {},
+  "adminStartEventDesc": "The event will begin immediately for all participants.",
+  "@adminStartEventDesc": {},
+  "adminStartEventSuccess": "Event started successfully",
+  "@adminStartEventSuccess": {},
+  "adminResetCompetitionTitle": "Restart Competition",
+  "@adminResetCompetitionTitle": {},
+  "adminTabDetails": "Details",
+  "@adminTabDetails": {},
+  "adminTabParticipants": "Participants",
+  "@adminTabParticipants": {},
+  "adminTabClues": "Tracks",
+  "@adminTabClues": {},
+  "adminTabStores": "Stores",
+  "@adminTabStores": {},
+  "adminTabFinancials": "Finance",
+  "@adminTabFinancials": {},
+  "adminResetCompetitionDesc": "All progress will be erased and returned to pending status.",
+  "@adminResetCompetitionDesc": {},
+  "adminResetSuccess": "Competition restarted",
+  "@adminResetSuccess": {},
+  "adminResetNowButton": "Reboot Now",
+  "@adminResetNowButton": {},
+  "adminPricesUpdated": "Prices updated: {type}",
+  "@adminPricesUpdated": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGlobalPrices": "Global Prices",
+  "@adminGlobalPrices": {},
+  "adminStoreCreated": "Store created",
+  "@adminStoreCreated": {},
+  "adminStoreUpdated": "Updated store",
+  "@adminStoreUpdated": {},
+  "adminConfirmDeleteStoreTitle": "Delete Store",
+  "@adminConfirmDeleteStoreTitle": {},
+  "adminConfirmDeleteStoreDesc": "Are you sure you want to delete store {name}?",
+  "@adminConfirmDeleteStoreDesc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStoreDeleted": "Store removed",
+  "@adminStoreDeleted": {},
+  "adminDeleteEventConfirmTitle": "Delete Event",
+  "@adminDeleteEventConfirmTitle": {},
+  "adminDeleteEventConfirmDesc": "Are you sure you want to remove the {name} event?",
+  "@adminDeleteEventConfirmDesc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDeleteEventSuccess": "Deleted event",
+  "@adminDeleteEventSuccess": {},
+  "adminDeleteEventError": "Error deleting event: {error}",
+  "@adminDeleteEventError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTimeFilterToday": "Today",
+  "@adminTimeFilterToday": {},
+  "adminTimeFilterWeek": "Week",
+  "@adminTimeFilterWeek": {},
+  "adminOnlineEventHistory": "Online Event History",
+  "@adminOnlineEventHistory": {},
+  "adminEventsAtHour": "Real: {real} | Avg: {avg}",
+  "@adminEventsAtHour": {
+    "placeholders": {
+      "real": {
+        "type": "int"
+      },
+      "avg": {
+        "type": "int"
+      }
+    }
+  },
+  "adminClearFilter": "Clean Filter",
+  "@adminClearFilter": {},
+  "adminHourlyDistributionReal": "Real Distribution",
+  "@adminHourlyDistributionReal": {},
+  "adminHourlyDistributionAvg": "Daily Average",
+  "@adminHourlyDistributionAvg": {},
+  "adminHourlyChartTapTooltip": "Events",
+  "@adminHourlyChartTapTooltip": {},
+  "adminHourlyChartAvgTooltip": "Average",
+  "@adminHourlyChartAvgTooltip": {},
+  "adminParticipantsLabel": "Participants",
+  "@adminParticipantsLabel": {},
+  "averageLabel": "Promedio",
+  "@averageLabel": {},
+  "adminEventMetricsTitle": "Event Metrics",
+  "@adminEventMetricsTitle": {},
+  "adminTotalEvents": "Total Events",
+  "@adminTotalEvents": {},
+  "adminPeakHourVzla": "Peak Hour (Vzla)",
+  "@adminPeakHourVzla": {},
+  "adminTimeFilterAll": "All",
+  "@adminTimeFilterAll": {},
+  "adminNoEventsForFilter": "There are no events for this filter",
+  "@adminNoEventsForFilter": {},
+  "adminExchangeRateTitle": "Exchange Rate",
+  "@adminExchangeRateTitle": {},
+  "adminGatewayFeeTitle": "Catwalk Commission",
+  "@adminGatewayFeeTitle": {},
+  "adminRechargeButtonTitle": "Balance Top-Ups",
+  "@adminRechargeButtonTitle": {},
+  "adminMerchandiseStoreTitle": "Merchandise Store",
+  "@adminMerchandiseStoreTitle": {},
+  "adminPaymentMethodsTitle": "Payment Methods",
+  "@adminPaymentMethodsTitle": {},
+  "adminPagoMovilTitle": "Mobile Payment Data",
+  "@adminPagoMovilTitle": {},
+  "adminVersionControlTitle": "Version Control",
+  "@adminVersionControlTitle": {},
+  "adminPowerBasePricesTitle": "Power Base Prices",
+  "@adminPowerBasePricesTitle": {},
+  "adminMinigameTimingTitle": "Minigame Times",
+  "@adminMinigameTimingTitle": {},
+  "adminPaymentMethodsUpdated": "Updated payment methods",
+  "@adminPaymentMethodsUpdated": {},
+  "adminPaymentMethodsUpdateError": "Error updating payment methods",
+  "@adminPaymentMethodsUpdateError": {},
+  "adminInvalidFormat": "Invalid format",
+  "@adminInvalidFormat": {},
+  "adminVersionConfigUpdated": "Updated version settings",
+  "@adminVersionConfigUpdated": {},
+  "adminVersionConfigUpdateError": "Error updating version settings",
+  "@adminVersionConfigUpdateError": {},
+  "adminRechargeEnabled": "Recharges enabled",
+  "@adminRechargeEnabled": {},
+  "adminRechargeDisabled": "Recharges disabled",
+  "@adminRechargeDisabled": {},
+  "adminRechargeUpdateError": "Error updating refills",
+  "@adminRechargeUpdateError": {},
+  "adminStoreEnabled": "Store enabled",
+  "@adminStoreEnabled": {},
+  "adminStoreDisabled": "Store disabled",
+  "@adminStoreDisabled": {},
+  "adminStoreUpdateError": "Error updating store",
+  "@adminStoreUpdateError": {},
+  "adminMinigameTimeInvalid": "Invalid minigame times",
+  "@adminMinigameTimeInvalid": {},
+  "adminConfigSavedSuccess": "Saved Settings",
+  "@adminConfigSavedSuccess": {},
+  "adminConfigSavedError": "Error saving configuration",
+  "@adminConfigSavedError": {},
+  "adminGlobalConfigTitle": "Global Settings",
+  "@adminGlobalConfigTitle": {},
+  "adminGlobalConfigSubtitle": "System settings and general parameters",
+  "@adminGlobalConfigSubtitle": {},
+  "adminExpandAll": "Expand all",
+  "@adminExpandAll": {},
+  "adminCollapseAll": "Collapse all",
+  "@adminCollapseAll": {},
+  "adminSearchSectionHint": "Search section...",
+  "@adminSearchSectionHint": {},
+  "adminSaveConfig": "Save Settings",
+  "@adminSaveConfig": {},
+  "adminExchangeRateDesc": "Official exchange rate for Bs/USD conversions.",
+  "@adminExchangeRateDesc": {},
+  "adminEnterValidValue": "Please enter a valid value",
+  "@adminEnterValidValue": {},
+  "adminGatewayFeeDesc": "Commission percentage charged by the payment gateway.",
+  "@adminGatewayFeeDesc": {},
+  "adminGatewayFeeWarning": "This value directly affects the final cost for the user.",
+  "@adminGatewayFeeWarning": {},
+  "adminRechargeAvailable": "Refills Available",
+  "@adminRechargeAvailable": {},
+  "adminRechargeMaintenance": "Maintenance Recharges",
+  "@adminRechargeMaintenance": {},
+  "adminStoreVisible": "Visible Store",
+  "@adminStoreVisible": {},
+  "adminStoreHidden": "Hidden Store",
+  "@adminStoreHidden": {},
+  "adminStoreVisibilityControl": "Controls whether users see the store tab.",
+  "@adminStoreVisibilityControl": {},
+  "adminEnableDisableMethods": "Enable/Disable Methods",
+  "@adminEnableDisableMethods": {},
+  "adminPurchaseFlow": "Purchase Flow (Income)",
+  "@adminPurchaseFlow": {},
+  "adminWithdrawalFlow": "Withdrawal Flow (Egress)",
+  "@adminWithdrawalFlow": {},
+  "adminPagoMovilDataDesc": "Data for users to make mobile payment.",
+  "@adminPagoMovilDataDesc": {},
+  "adminBankCodeLabel": "Bank Code",
+  "@adminBankCodeLabel": {},
+  "adminIdCardLabel": "ID/RIF",
+  "@adminIdCardLabel": {},
+  "adminPhoneLabel": "Phone",
+  "@adminPhoneLabel": {},
+  "adminVersionInfoDesc": "Control of the minimum version required to play.",
+  "@adminVersionInfoDesc": {},
+  "adminPublishedVersion": "Published Version",
+  "@adminPublishedVersion": {},
+  "adminPublishedVersionDesc": "Latest version available in stores.",
+  "@adminPublishedVersionDesc": {},
+  "adminMinVersionRequired": "Minimum Version",
+  "@adminMinVersionRequired": {},
+  "adminMinVersionDesc": "Users below this version will be blocked.",
+  "@adminMinVersionDesc": {},
+  "adminApkUrlLabel": "APK Download URL",
+  "@adminApkUrlLabel": {},
+  "adminOfficialStoreUrls": "Official Store URLs",
+  "@adminOfficialStoreUrls": {},
+  "adminStoreUrlsDesc": "Direct links to Play Store and App Store.",
+  "@adminStoreUrlsDesc": {},
+  "adminPlayStoreUrl": "Play Store URL",
+  "@adminPlayStoreUrl": {},
+  "adminAppStoreUrl": "App Store URL",
+  "@adminAppStoreUrl": {},
+  "adminMaintenanceMode": "Maintenance Mode",
+  "@adminMaintenanceMode": {},
+  "adminMaintenanceModeActive": "Asset",
+  "@adminMaintenanceModeActive": {},
+  "adminMaintenanceModeInactive": "Idle",
+  "@adminMaintenanceModeInactive": {},
+  "adminSaveVersion": "Save Version",
+  "@adminSaveVersion": {},
+  "adminPowerPricesDesc": "Base cost in credits for each power.",
+  "@adminPowerPricesDesc": {},
+  "adminSecondsHint": "seconds",
+  "@adminSecondsHint": {},
+  "adminMinigameTimingDesc": "Minimum waiting time to complete minigames by difficulty.",
+  "@adminMinigameTimingDesc": {},
+  "adminEnableMinTimings": "Enable Time Validation",
+  "@adminEnableMinTimings": {},
+  "adminValidationActive": "Activated",
+  "@adminValidationActive": {},
+  "adminValidationInactive": "Disabled",
+  "@adminValidationInactive": {},
+  "adminEasy": "Easy",
+  "@adminEasy": {},
+  "adminMedium": "Half",
+  "@adminMedium": {},
+  "adminHard": "Difficult",
+  "@adminHard": {},
+  "adminApproveRegistrationTitle": "Approve Registration",
+  "@adminApproveRegistrationTitle": {},
+  "adminRejectRegistrationTitle": "Reject Registration",
+  "@adminRejectRegistrationTitle": {},
+  "adminApproveRegistrationConfirm": "Do you want to approve the registration of {user}?",
+  "@adminApproveRegistrationConfirm": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejectRegistrationConfirm": "Do you want to reject registration of {user}?",
+  "@adminRejectRegistrationConfirm": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFilterChipPending": "Earrings",
+  "@adminFilterChipPending": {},
+  "adminFilterChipApproved": "Approved",
+  "@adminFilterChipApproved": {},
+  "adminFilterChipPaid": "Paid",
+  "@adminFilterChipPaid": {},
+  "adminFilterChipRejected": "Rejected",
+  "@adminFilterChipRejected": {},
+  "adminFilterChipAll": "All",
+  "@adminFilterChipAll": {},
+  "adminNoRequestsWithFilter": "There are no requests with this filter",
+  "@adminNoRequestsWithFilter": {},
+  "adminSwipeDownToUpdate": "Scroll down to refresh",
+  "@adminSwipeDownToUpdate": {},
+  "noEmailLabel": "Sin Email",
+  "@noEmailLabel": {},
+  "adminUnknownEvent": "Unknown Event",
+  "@adminUnknownEvent": {},
+  "adminStockLabelCount": "Stock: {count}",
+  "@adminStockLabelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUnknownUser": "Unknown User",
+  "@adminUnknownUser": {},
+  "adminStatusPendingLower": "earring",
+  "@adminStatusPendingLower": {},
+  "adminStatusApprovedLower": "approved",
+  "@adminStatusApprovedLower": {},
+  "adminStatusShippedLower": "sent",
+  "@adminStatusShippedLower": {},
+  "adminStatusDeliveredLower": "delivered",
+  "@adminStatusDeliveredLower": {},
+  "adminStatusRejectedLower": "refused",
+  "@adminStatusRejectedLower": {},
+  "adminStatusCancelledLower": "canceled",
+  "@adminStatusCancelledLower": {},
+  "adminConfigSaved": "Saved Settings",
+  "@adminConfigSaved": {},
+  "adminErrorSaving": "Error saving",
+  "@adminErrorSaving": {},
+  "adminEventGenerated": "Event generated with ID: {id}",
+  "@adminEventGenerated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGenerationFailed": "Generation failure",
+  "@adminGenerationFailed": {},
+  "adminNetworkError": "Network error",
+  "@adminNetworkError": {},
+  "adminOnlineAutomationTitle": "Online Automation",
+  "@adminOnlineAutomationTitle": {},
+  "adminOnlineAutomationSubtitle": "Scheduling automatic events",
+  "@adminOnlineAutomationSubtitle": {},
+  "adminGenerateNow": "Generate Now",
+  "@adminGenerateNow": {},
+  "adminAutomationActive": "Active Automation",
+  "@adminAutomationActive": {},
+  "adminAutomationDisabled": "Automation Disabled",
+  "@adminAutomationDisabled": {},
+  "adminAutomationDesc": "If active, the system will generate events automatically.",
+  "@adminAutomationDesc": {},
+  "adminCreationModeTitle": "Creation Mode",
+  "@adminCreationModeTitle": {},
+  "adminCreationModeDesc": "How new events should be created.",
+  "@adminCreationModeDesc": {},
+  "adminAutomaticLabel": "Automatic",
+  "@adminAutomaticLabel": {},
+  "adminScheduledLabel": "Programmed",
+  "@adminScheduledLabel": {},
+  "adminScheduledHoursLabel": "Scheduled Hours",
+  "@adminScheduledHoursLabel": {},
+  "adminNoSchedulesConfigured": "There are no set schedules",
+  "@adminNoSchedulesConfigured": {},
+  "adminSelectVenezuelaTime": "Select time (Vzla)",
+  "@adminSelectVenezuelaTime": {},
+  "adminNextEventLabel": "Next event: {time}",
+  "@adminNextEventLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGenerationParamsTitle": "Generation Parameters",
+  "@adminGenerationParamsTitle": {},
+  "adminIntervalMinutesLabel": "Interval (min)",
+  "@adminIntervalMinutesLabel": {},
+  "adminMinCupPlayersLabel": "Min Players",
+  "@adminMinCupPlayersLabel": {},
+  "adminMaxCupPlayersLabel": "Max Players",
+  "@adminMaxCupPlayersLabel": {},
+  "adminMinMinigamesLabel": "Min Minigames",
+  "@adminMinMinigamesLabel": {},
+  "adminMaxMinigamesLabel": "Max Minigames",
+  "@adminMaxMinigamesLabel": {},
+  "adminMinEntryFeeLabel": "Min Entry",
+  "@adminMinEntryFeeLabel": {},
+  "adminMaxEntryFeeLabel": "Max Entry",
+  "@adminMaxEntryFeeLabel": {},
+  "adminRandomFeeHint": "Random cost between min and max",
+  "@adminRandomFeeHint": {},
+  "adminRoomStartTitle": "Home of Room",
+  "@adminRoomStartTitle": {},
+  "adminWaitBeforeStartLabel": "Wait (sec)",
+  "@adminWaitBeforeStartLabel": {},
+  "adminMinPlayersToStartLabel": "Min to Start",
+  "@adminMinPlayersToStartLabel": {},
+  "adminMerchRedemptionsTab": "Merchandise Exchanges",
+  "@adminMerchRedemptionsTab": {},
+  "adminImageTooLarge": "Image too large",
+  "@adminImageTooLarge": {},
+  "adminImageSelectError": "Error when selecting image: {error}",
+  "@adminImageSelectError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSaveSponsorError": "Error saving sponsor: {error}",
+  "@adminSaveSponsorError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adminNewSponsorTitle": "New Sponsor",
+  "@adminNewSponsorTitle": {},
+  "adminEditSponsorTitle": "Edit Sponsor",
+  "@adminEditSponsorTitle": {},
+  "adminBrandNameHint": "Brand name",
+  "@adminBrandNameHint": {},
+  "planLabel": "Plan",
+  "@planLabel": {},
+  "adminBrandLogoLabel": "Brand Logo",
+  "@adminBrandLogoLabel": {},
+  "adminBrandLogoDesc": "It is shown in the list and details.",
+  "@adminBrandLogoDesc": {},
+  "adminAdBannerLabel": "Advertising Banner",
+  "@adminAdBannerLabel": {},
+  "adminAdBannerDesc": "Shown during the game.",
+  "@adminAdBannerDesc": {},
+  "adminCriticalRequirement": "Critical Requirement",
+  "@adminCriticalRequirement": {},
+  "adminMinigamePngRequirement": "It must be transparent PNG.",
+  "@adminMinigamePngRequirement": {},
+  "adminMinigameAssetLabel": "Minigame Asset",
+  "@adminMinigameAssetLabel": {},
+  "adminMinigameAssetDesc": "Interactive element in the minigame.",
+  "@adminMinigameAssetDesc": {},
+  "adminTapToUpload": "Tap to upload",
+  "@adminTapToUpload": {},
+  "adminBannerPreviewTitle": "Banner Preview",
+  "@adminBannerPreviewTitle": {},
+  "adminUploadBannerToPreview": "Upload a banner to see the preview",
+  "@adminUploadBannerToPreview": {},
+  "adminErrorLoadingSponsors": "Error loading sponsors",
+  "@adminErrorLoadingSponsors": {},
+  "adminDeleteSponsorConfirm": "Do you want to remove {name}?",
+  "@adminDeleteSponsorConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminErrorDeletingSponsor": "Error removing sponsor",
+  "@adminErrorDeletingSponsor": {},
+  "adminVerifyAndCredit": "Verify and Pay",
+  "@adminVerifyAndCredit": {},
+  "adminVerifyAndCreditDesc": "The payment will be verified on Stripe and the balance will be credited to the user.",
+  "@adminVerifyAndCreditDesc": {},
+  "adminVerifyStripeWarning": "Make sure the session ID is correct.",
+  "@adminVerifyStripeWarning": {},
+  "adminVerifyingStripe": "Verifying on Stripe...",
+  "@adminVerifyingStripe": {},
+  "adminStripeSuccess": "Payment verified successfully",
+  "@adminStripeSuccess": {},
+  "adminStripeFailed": "Stripe verification failed",
+  "@adminStripeFailed": {},
+  "adminStripeStatus": "Status: {status}",
+  "@adminStripeStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCopied": "Copied: {text}",
+  "@adminCopied": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLongPressCopy": "Press and hold to copy ID",
+  "@adminLongPressCopy": {},
+  "adminCloseLabel": "Close",
+  "@adminCloseLabel": {},
+  "adminStatusSuccessful": "Successful",
+  "@adminStatusSuccessful": {},
+  "adminStatusPending": "Earring",
+  "@adminStatusPending": {},
+  "adminStatusExpired": "Expired",
+  "@adminStatusExpired": {},
+  "adminStatusError": "Mistake",
+  "@adminStatusError": {},
+  "adminStatusCancelled": "Canceled",
+  "@adminStatusCancelled": {},
+  "unknownLabel": "Desconocido",
+  "@unknownLabel": {},
+  "adminTotalLabel": "Total",
+  "@adminTotalLabel": {},
+  "adminSuccessfulLabel": "Successful",
+  "@adminSuccessfulLabel": {},
+  "adminPendingLabel": "Earrings",
+  "@adminPendingLabel": {},
+  "adminExpiredLabel": "Expired",
+  "@adminExpiredLabel": {},
+  "adminErrorsLabel": "Errors",
+  "@adminErrorsLabel": {},
+  "adminRevenueLabel": "Income",
+  "@adminRevenueLabel": {},
+  "adminStateLabel": "State",
+  "@adminStateLabel": {},
+  "adminVerifyBeforeComplete": "Check before completing",
+  "@adminVerifyBeforeComplete": {},
+  "adminCreditManually": "Pay Manually",
+  "@adminCreditManually": {},
+  "adminViewStripeInvoice": "View Stripe Invoice",
+  "@adminViewStripeInvoice": {},
+  "adminStatusAll": "All",
+  "@adminStatusAll": {},
+  "adminStripeOrdersTitle": "Stripe Orders",
+  "@adminStripeOrdersTitle": {},
+  "adminUserManagementTitle": "User Management",
+  "@adminUserManagementTitle": {},
+  "adminSearchUserHint": "Search by name or email...",
+  "@adminSearchUserHint": {},
+  "adminFilterStatusAll": "All states",
+  "@adminFilterStatusAll": {},
+  "adminFilterStatusActive": "Assets",
+  "@adminFilterStatusActive": {},
+  "adminFilterStatusBanned": "Banned",
+  "@adminFilterStatusBanned": {},
+  "adminNoUsersFound": "No users found",
+  "@adminNoUsersFound": {},
+  "adminUserNoName": "Unnamed",
+  "@adminUserNoName": {},
+  "adminUserStatusBanned": "Banned",
+  "@adminUserStatusBanned": {},
+  "adminUserStatusActive": "Asset",
+  "@adminUserStatusActive": {},
+  "adminTooltipUnban": "Unban",
+  "@adminTooltipUnban": {},
+  "adminTooltipBan": "Ban",
+  "@adminTooltipBan": {},
+  "adminTooltipChangeRole": "Change Role",
+  "@adminTooltipChangeRole": {},
+  "adminRoleUser": "User",
+  "@adminRoleUser": {},
+  "adminRoleStaffShort": "Staff",
+  "@adminRoleStaffShort": {},
+  "adminRoleAdminShort": "Admin",
+  "@adminRoleAdminShort": {},
+  "adminTooltipDeleteUser": "Delete User",
+  "@adminTooltipDeleteUser": {},
+  "adminDeleteUserTitle": "Delete User",
+  "@adminDeleteUserTitle": {},
+  "adminDeleteUserConfirm": "Are you sure to remove {name}?",
+  "@adminDeleteUserConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDeleteUserSuccess": "Deleted user",
+  "@adminDeleteUserSuccess": {},
+  "adminCreateEvent": "Create Event",
+  "@adminCreateEvent": {},
+  "adminAddClue": "Add Track",
+  "@adminAddClue": {},
+  "adminNoCluesFound": "No tracks configured",
+  "@adminNoCluesFound": {},
+  "adminEditClue": "Edit Track",
+  "@adminEditClue": {},
+  "adminClueDeleted": "Deleted track",
+  "@adminClueDeleted": {},
+  "adminClueUpdated": "Updated track",
+  "@adminClueUpdated": {},
+  "adminClueCreated": "Track created",
+  "@adminClueCreated": {},
+  "adminAddSegment": "Add Segment",
+  "@adminAddSegment": {},
+  "adminEditSegment": "Edit Segment",
+  "@adminEditSegment": {},
+  "adminSegmentDeleted": "Deleted segment",
+  "@adminSegmentDeleted": {},
+  "adminSegmentUpdated": "Updated segment",
+  "@adminSegmentUpdated": {},
+  "adminSegmentCreated": "Created segment",
+  "@adminSegmentCreated": {},
+  "adminMixerPerfect": "Perfect! You've mastered the mix.",
+  "@adminMixerPerfect": {},
+  "adminNeonMixologyTitle": "Setup: Neon Mixology",
+  "@adminNeonMixologyTitle": {},
+  "adminMinigameSettings": "Minigame Settings",
+  "@adminMinigameSettings": {},
+  "adminTimeLimitLabel": "Time limit: {seconds}s",
+  "@adminTimeLimitLabel": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "adminTestMixerButton": "Try Mixer",
+  "@adminTestMixerButton": {},
+  "adminMixerDescription": "In this minigame, players must mix basic colors to match the target cocktail.",
+  "@adminMixerDescription": {},
+  "adminSequenceConfigTitle": "Settings: Sequence",
+  "@adminSequenceConfigTitle": {},
+  "adminSequenceLengthLabel": "Sequence length: {length}",
+  "@adminSequenceLengthLabel": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "adminTestMiniguardButton": "Try Miniguard",
+  "@adminTestMiniguardButton": {},
+  "adminMinigameSuccess": "Minigame completed!",
+  "@adminMinigameSuccess": {},
+  "adminBanUserTitle": "Ban User",
+  "@adminBanUserTitle": {},
+  "adminBanUserConfirm": "Are you sure you want to {action} {name}?",
+  "@adminBanUserConfirm": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBanUserSuccess": "User {status} successfully",
+  "@adminBanUserSuccess": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBanUserStatusUnbanned": "Unbanned",
+  "@adminBanUserStatusUnbanned": {},
+  "adminBanUserStatusBanned": "Banned",
+  "@adminBanUserStatusBanned": {},
+  "adminBanUserActionUnban": "Unban",
+  "@adminBanUserActionUnban": {},
+  "adminBanUserActionBan": "Ban",
+  "@adminBanUserActionBan": {},
+  "adminChangeRoleTitle": "Change Role",
+  "@adminChangeRoleTitle": {},
+  "adminChangeRoleConfirm": "Change role of {name} to {role}?",
+  "@adminChangeRoleConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminChangeRoleSuccess": "Role changed to {role}",
+  "@adminChangeRoleSuccess": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEnterValidRate": "Enter a valid rate",
+  "@adminEnterValidRate": {},
+  "adminRateUpdated": "Rate updated",
+  "@adminRateUpdated": {},
+  "adminErrorUpdatingRate": "Error updating rate",
+  "@adminErrorUpdatingRate": {},
+  "adminEditPlan": "Edit Plan",
+  "@adminEditPlan": {},
+  "adminCloversCost": "Cost (Clovers)",
+  "@adminCloversCost": {},
+  "adminAmountToReceive": "Amount to receive",
+  "@adminAmountToReceive": {},
+  "adminReceptionSimulation": "Reception simulation",
+  "@adminReceptionSimulation": {},
+  "adminInvalidCloversCost": "Invalid cost",
+  "@adminInvalidCloversCost": {},
+  "adminInvalidUsdAmount": "Invalid USD amount",
+  "@adminInvalidUsdAmount": {},
+  "adminWithdrawalPlansTitle": "Withdrawal Plans",
+  "@adminWithdrawalPlansTitle": {},
+  "adminAvailablePlans": "Available plans",
+  "@adminAvailablePlans": {},
+  "adminBcvExchangeRate": "BCV Rate",
+  "@adminBcvExchangeRate": {},
+  "adminBcvRateDesc": "Current exchange rate",
+  "@adminBcvRateDesc": {},
+  "adminOutdatedRateWarning": "Rate may be outdated",
+  "@adminOutdatedRateWarning": {},
+  "adminNewRateLabel": "New rate",
+  "@adminNewRateLabel": {},
+  "adminUpdateRateButton": "Update Rate",
+  "@adminUpdateRateButton": {},
+  "adminNewBcvRateLabel": "New BCV Rate",
+  "@adminNewBcvRateLabel": {},
+  "adminConfirmWithdrawal": "Confirm Withdrawal",
+  "@adminConfirmWithdrawal": {},
+  "adminRejectWithdrawal": "Reject Withdrawal",
+  "@adminRejectWithdrawal": {},
+  "adminWithdrawalConfirmDesc": "Confirm {action} for {amount} USD from {name}",
+  "@adminWithdrawalConfirmDesc": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminActionConfirm": "Confirm",
+  "@adminActionConfirm": {},
+  "adminActionReject": "Reject",
+  "@adminActionReject": {},
+  "userLabel": "User",
+  "@userLabel": {},
+  "adminConfirmLabel": "Confirm",
+  "@adminConfirmLabel": {},
+  "adminRejectLabel": "Reject",
+  "@adminRejectLabel": {},
+  "adminPendingRequestsTab": "Pending",
+  "@adminPendingRequestsTab": {},
+  "adminCompletedRequestsTab": "Completed",
+  "@adminCompletedRequestsTab": {},
+  "adminFailedRequestsTab": "Failed",
+  "@adminFailedRequestsTab": {},
+  "adminAllRequestsTab": "All",
+  "@adminAllRequestsTab": {},
+  "adminNoRequests": "No requests",
+  "@adminNoRequests": {},
+  "adminMethodLabel": "Method",
+  "@adminMethodLabel": {},
+  "adminDateLabel": "Date",
+  "@adminDateLabel": {},
+  "adminConfirmPayment": "Confirm Payment",
+  "@adminConfirmPayment": {},
+  "adminGameRequestApproved": "Request approved",
+  "@adminGameRequestApproved": {},
+  "adminGameRequestRejected": "Request rejected",
+  "@adminGameRequestRejected": {},
+  "adminGameRequestApprovedDesc": "Request {id} approved",
+  "@adminGameRequestApprovedDesc": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGameRequestRejectedDesc": "Request {id} rejected",
+  "@adminGameRequestRejectedDesc": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminProcessedManuallyNote": "Manually processed by admin",
+  "@adminProcessedManuallyNote": {},
+  "adminRejectedByAdminReason": "Rejected by admin",
+  "@adminRejectedByAdminReason": {},
+  "adminSelectedLocation": "Selected location",
+  "@adminSelectedLocation": {},
+  "adminDefaultMaxParticipants": "Default: 100",
+  "@adminDefaultMaxParticipants": {}
 }

@@ -145,7 +145,7 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
                         style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color, fontSize: 13),
                       ),
                       Text(
-                        "Stock: ${item.stock}",
+                        AppLocalizations.of(context)!.adminStockLabelCount(item.stock),
                         style: TextStyle(
                           color: item.stock <= 5 ? Colors.redAccent : Colors.grey,
                           fontSize: 12,

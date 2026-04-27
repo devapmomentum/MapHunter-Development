@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../shared/models/player.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 
 class UserManagementScreen extends StatefulWidget {
   const UserManagementScreen({super.key});
@@ -68,7 +69,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                "Gestión de Usuarios",
+                AppLocalizations.of(context)!.adminUserManagementTitle,
                 style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
                 overflow: TextOverflow.ellipsis,
               ),
@@ -117,7 +118,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                         controller: _searchController,
                         style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
                         decoration: InputDecoration(
-                          hintText: 'Buscar usuario...',
+                          hintText: AppLocalizations.of(context)!.adminSearchUserHint,
                           hintStyle:
                               TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.5)),
                           prefixIcon: const Icon(Icons.search,
@@ -157,20 +158,20 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                         style: TextStyle(
                             color: Theme.of(context).textTheme.bodyLarge?.color, 
                             fontWeight: FontWeight.w500),
-                        items: const [
+                        items: [
                           DropdownMenuItem(
                             value: 'all',
-                            child: Text("Todos"),
+                            child: Text(AppLocalizations.of(context)!.adminFilterStatusAll),
                           ),
                           DropdownMenuItem(
                             value: 'active',
-                            child: Text("Activos",
-                                style: TextStyle(color: Colors.green)),
+                            child: Text(AppLocalizations.of(context)!.adminFilterStatusActive,
+                                style: const TextStyle(color: Colors.green)),
                           ),
                           DropdownMenuItem(
                             value: 'banned',
-                            child: Text("Baneados",
-                                style: TextStyle(color: Colors.red)),
+                            child: Text(AppLocalizations.of(context)!.adminFilterStatusBanned,
+                                style: const TextStyle(color: Colors.red)),
                           ),
                         ],
                         onChanged: (value) {
@@ -192,7 +193,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                   : filteredPlayers.isEmpty
                       ? Center(
                           child: Text(
-                            "No se encontraron usuarios",
+                            AppLocalizations.of(context)!.adminNoUsersFound,
                             style:
                                 TextStyle(color: Theme.of(context).textTheme.bodySmall?.color, fontSize: 16),
                           ),
@@ -254,7 +255,7 @@ class _UserCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    player.name.isNotEmpty ? player.name : 'Sin Nombre',
+                    player.name.isNotEmpty ? player.name : AppLocalizations.of(context)!.adminUserNoName,
                     style: TextStyle(
                       color: Theme.of(context).textTheme.bodyLarge?.color,
                       fontSize: 18,
@@ -281,7 +282,7 @@ class _UserCard extends StatelessWidget {
                             )
                           ),
                           child: Text(
-                            isBanned ? 'BANEADO' : 'ACTIVO',
+                            isBanned ? AppLocalizations.of(context)!.adminUserStatusBanned : AppLocalizations.of(context)!.adminUserStatusActive,
                             style: TextStyle(
                               color: isBanned ? Colors.red : AppTheme.lGoldText,
                               fontSize: 12,
@@ -329,23 +330,23 @@ class _UserCard extends StatelessWidget {
                 isBanned ? Icons.lock_open : Icons.block,
                 color: isBanned ? Colors.green : Colors.orange,
               ),
-              tooltip: isBanned ? 'Desbanear Usuario' : 'Banear Usuario',
+              tooltip: isBanned ? AppLocalizations.of(context)!.adminTooltipUnban : AppLocalizations.of(context)!.adminTooltipBan,
               onPressed: () => _confirmBanAction(context, player),
             ),
             if (Provider.of<PlayerProvider>(context, listen: false).currentPlayer?.isAdmin == true) ...[
               PopupMenuButton<String>(
                 icon: const Icon(Icons.admin_panel_settings, color: Colors.blue),
-                tooltip: 'Cambiar Rol',
+                tooltip: AppLocalizations.of(context)!.adminTooltipChangeRole,
                 onSelected: (newRole) => _confirmChangeRole(context, player, newRole),
                 itemBuilder: (context) => [
-                  const PopupMenuItem(value: 'user', child: Text('Rol: Usuario')),
-                  const PopupMenuItem(value: 'staff', child: Text('Rol: Staff')),
-                  const PopupMenuItem(value: 'admin', child: Text('Rol: Administrador')),
+                  PopupMenuItem(value: 'user', child: Text(AppLocalizations.of(context)!.adminRoleUser)),
+                  PopupMenuItem(value: 'staff', child: Text(AppLocalizations.of(context)!.adminRoleStaffShort)),
+                  PopupMenuItem(value: 'admin', child: Text(AppLocalizations.of(context)!.adminRoleAdminShort)),
                 ],
               ),
               IconButton(
                 icon: const Icon(Icons.delete_forever, color: Colors.red),
-                tooltip: 'Eliminar Usuario',
+                tooltip: AppLocalizations.of(context)!.adminTooltipDeleteUser,
                 onPressed: () => _confirmDeleteAction(context, player),
               ),
             ],
@@ -360,16 +361,16 @@ class _UserCard extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text('Eliminar Usuario',
+        title: Text(AppLocalizations.of(context)!.adminDeleteUserTitle,
             style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
         content: Text(
-          '¿Estás seguro de que deseas ELIMINAR DEFINITIVAMENTE a ${player.name}?\n\nEsta acción borrará su cuenta, progreso y autenticación. No se puede deshacer.',
+          AppLocalizations.of(context)!.adminDeleteUserConfirm(player.name),
           style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar'),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -380,8 +381,8 @@ class _UserCard extends StatelessWidget {
 
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Usuario eliminado correctamente')),
+                    SnackBar(
+                        content: Text(AppLocalizations.of(context)!.adminDeleteUserSuccess)),
                   );
                 }
               } catch (e) {
@@ -392,9 +393,9 @@ class _UserCard extends StatelessWidget {
                 }
               }
             },
-            child: const Text(
-              'Eliminar',
-              style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+            child: Text(
+              AppLocalizations.of(context)!.delete,
+              style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -410,16 +411,16 @@ class _UserCard extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text('Confirmar acción',
+        title: Text(AppLocalizations.of(context)!.adminBanUserTitle,
             style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
         content: Text(
-          '¿Estás seguro de que deseas $action a ${player.name}?',
+          AppLocalizations.of(context)!.adminBanUserConfirm(action, player.name),
           style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar'),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -432,7 +433,7 @@ class _UserCard extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                         content: Text(
-                            'Usuario ${isBanned ? 'desbaneado' : 'baneado'} exitosamente')),
+                            AppLocalizations.of(context)!.adminBanUserSuccess(isBanned ? AppLocalizations.of(context)!.adminBanUserStatusUnbanned : AppLocalizations.of(context)!.adminBanUserStatusBanned))),
                   );
                 }
               } catch (e) {
@@ -444,7 +445,7 @@ class _UserCard extends StatelessWidget {
               }
             },
             child: Text(
-              isBanned ? 'Desbanear' : 'Banear',
+              isBanned ? AppLocalizations.of(context)!.adminBanUserActionUnban : AppLocalizations.of(context)!.adminBanUserActionBan,
               style: TextStyle(color: isBanned ? Colors.green : Colors.red),
             ),
           ),
@@ -460,16 +461,16 @@ class _UserCard extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text('Cambiar Rol',
+        title: Text(AppLocalizations.of(context)!.adminChangeRoleTitle,
             style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
         content: Text(
-          '¿Estás seguro de que deseas cambiar el rol de ${player.name} a "$newRole"?',
+          AppLocalizations.of(context)!.adminChangeRoleConfirm(player.name, newRole),
           style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar'),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -480,7 +481,7 @@ class _UserCard extends StatelessWidget {
 
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Rol actualizado a $newRole exitosamente')),
+                    SnackBar(content: Text(AppLocalizations.of(context)!.adminChangeRoleSuccess(newRole))),
                   );
                 }
               } catch (e) {
@@ -491,7 +492,7 @@ class _UserCard extends StatelessWidget {
                 }
               }
             },
-            child: const Text('Confirmar'),
+            child: Text(AppLocalizations.of(context)!.confirm),
           ),
         ],
       ),

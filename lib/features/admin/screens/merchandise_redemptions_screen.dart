@@ -76,7 +76,8 @@ class _MerchandiseRedemptionsScreenState
                   'cancelled'
                 ]
                     .map((s) => DropdownMenuItem(
-                        value: s, child: Text(s.toUpperCase())))
+                        value: s,
+                        child: Text(_getStatusLabel(context, s).toUpperCase())))
                     .toList(),
                 onChanged: (val) {
                   if (val != null) {
@@ -120,7 +121,7 @@ class _MerchandiseRedemptionsScreenState
                     errorBuilder: (_, __, ___) =>
                         const Icon(Icons.broken_image))
                 : const Icon(Icons.shopping_bag),
-            title: Text(r.userName ?? 'Usuario desconocido',
+            title: Text(r.userName ?? AppLocalizations.of(context)!.adminUnknownUser,
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             subtitle: Text("${r.itemName} • ${r.ptsPaid} PTS • $dateStr"),
             children: [
@@ -172,5 +173,24 @@ class _MerchandiseRedemptionsScreenState
         );
       },
     );
+  }
+  String _getStatusLabel(BuildContext context, String status) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (status) {
+      case 'pending':
+        return l10n.adminStatusPendingLower;
+      case 'approved':
+        return l10n.adminStatusApprovedLower;
+      case 'shipped':
+        return l10n.adminStatusShippedLower;
+      case 'delivered':
+        return l10n.adminStatusDeliveredLower;
+      case 'rejected':
+        return l10n.adminStatusRejectedLower;
+      case 'cancelled':
+        return l10n.adminStatusCancelledLower;
+      default:
+        return status;
+    }
   }
 }

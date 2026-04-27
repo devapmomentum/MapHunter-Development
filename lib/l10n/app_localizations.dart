@@ -7705,6 +7705,2838 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'COMPRAR'**
   String get buyButton;
+
+  /// No description provided for @adminControlPanelAccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Acceso al panel de control'**
+  String get adminControlPanelAccess;
+
+  /// No description provided for @adminEmailLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Email Administrativo'**
+  String get adminEmailLabel;
+
+  /// No description provided for @adminPleaseEnterEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Por favor ingresa tu email'**
+  String get adminPleaseEnterEmail;
+
+  /// No description provided for @adminEnterPanelButton.
+  ///
+  /// In es, this message translates to:
+  /// **'INGRESAR AL PANEL'**
+  String get adminEnterPanelButton;
+
+  /// No description provided for @adminEnterAsPlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrar como Jugador'**
+  String get adminEnterAsPlayer;
+
+  /// No description provided for @closeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get closeLabel;
+
+  /// No description provided for @reloadLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Recargar'**
+  String get reloadLabel;
+
+  /// No description provided for @retryLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get retryLabel;
+
+  /// No description provided for @editLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get editLabel;
+
+  /// No description provided for @adminByLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Realizado por'**
+  String get adminByLabel;
+
+  /// No description provided for @adminSystemLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get adminSystemLabel;
+
+  /// No description provided for @adminTableLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tabla'**
+  String get adminTableLabel;
+
+  /// No description provided for @adminPriceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio (USD)'**
+  String get adminPriceLabel;
+
+  /// No description provided for @adminCloversQuantityLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad de Tréboles'**
+  String get adminCloversQuantityLabel;
+
+  /// No description provided for @adminActivePlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan Activo'**
+  String get adminActivePlan;
+
+  /// No description provided for @adminVisibleToUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Visible para los usuarios'**
+  String get adminVisibleToUsers;
+
+  /// No description provided for @adminHiddenFromUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Oculto para los usuarios'**
+  String get adminHiddenFromUsers;
+
+  /// No description provided for @adminInvalidPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio inválido'**
+  String get adminInvalidPrice;
+
+  /// No description provided for @adminInvalidQuantity.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad inválida'**
+  String get adminInvalidQuantity;
+
+  /// No description provided for @adminPlansManagementTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestión de Planes de Tréboles'**
+  String get adminPlansManagementTitle;
+
+  /// No description provided for @adminCloverPlansTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes Disponibles'**
+  String get adminCloverPlansTitle;
+
+  /// No description provided for @adminInactiveStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'INACTIVO'**
+  String get adminInactiveStatus;
+
+  /// No description provided for @adminSavePinFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes guardar el PIN antes de comenzar el evento'**
+  String get adminSavePinFirst;
+
+  /// No description provided for @adminAccessQrTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'QR de Acceso'**
+  String get adminAccessQrTitle;
+
+  /// No description provided for @adminAccessQrHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanea para entrar'**
+  String get adminAccessQrHint;
+
+  /// No description provided for @adminManageCompetitionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestionar Competencias'**
+  String get adminManageCompetitionsTitle;
+
+  /// No description provided for @adminStatusInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'En Progreso'**
+  String get adminStatusInProgress;
+
+  /// No description provided for @adminStatusUpcoming.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximos'**
+  String get adminStatusUpcoming;
+
+  /// No description provided for @adminStatusFinished.
+  ///
+  /// In es, this message translates to:
+  /// **'Finalizados'**
+  String get adminStatusFinished;
+
+  /// No description provided for @adminFilterEventType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de Evento'**
+  String get adminFilterEventType;
+
+  /// No description provided for @adminFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los tipos'**
+  String get adminFilterAll;
+
+  /// No description provided for @adminFilterOnline.
+  ///
+  /// In es, this message translates to:
+  /// **'Online'**
+  String get adminFilterOnline;
+
+  /// No description provided for @adminFilterOnSite.
+  ///
+  /// In es, this message translates to:
+  /// **'Presencial'**
+  String get adminFilterOnSite;
+
+  /// No description provided for @adminSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por título...'**
+  String get adminSearchHint;
+
+  /// No description provided for @adminNoCompetitionsFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontraron competencias'**
+  String get adminNoCompetitionsFound;
+
+  /// No description provided for @adminNoLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicación no especificada'**
+  String get adminNoLocation;
+
+  /// No description provided for @adminViewDetailsAndRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'VER DETALLES Y SOLICITUDES'**
+  String get adminViewDetailsAndRequests;
+
+  /// No description provided for @adminLogoutConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar Sesión'**
+  String get adminLogoutConfirmTitle;
+
+  /// No description provided for @adminLogoutConfirmDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Estás seguro de que deseas salir del panel de administración?'**
+  String get adminLogoutConfirmDesc;
+
+  /// No description provided for @adminRoleAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'ADMINISTRADOR'**
+  String get adminRoleAdmin;
+
+  /// No description provided for @adminRoleStaff.
+  ///
+  /// In es, this message translates to:
+  /// **'STAFF'**
+  String get adminRoleStaff;
+
+  /// No description provided for @adminPlayerModeTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ir a Modo Jugador'**
+  String get adminPlayerModeTooltip;
+
+  /// No description provided for @adminLogoutTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar Sesión'**
+  String get adminLogoutTooltip;
+
+  /// No description provided for @adminStatActiveUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios Activos'**
+  String get adminStatActiveUsers;
+
+  /// No description provided for @adminStatCreatedEvents.
+  ///
+  /// In es, this message translates to:
+  /// **'Eventos Creados'**
+  String get adminStatCreatedEvents;
+
+  /// No description provided for @adminStatTreasury.
+  ///
+  /// In es, this message translates to:
+  /// **'Tesorería'**
+  String get adminStatTreasury;
+
+  /// No description provided for @adminStatTreasuryDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondos acumulados en la plataforma.'**
+  String get adminStatTreasuryDesc;
+
+  /// No description provided for @adminStatGrossIncome.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos Brutos'**
+  String get adminStatGrossIncome;
+
+  /// No description provided for @adminStatGrossIncomeDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Total recaudado por la plataforma.'**
+  String get adminStatGrossIncomeDesc;
+
+  /// No description provided for @adminStatPendingRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitudes Pendientes'**
+  String get adminStatPendingRequests;
+
+  /// No description provided for @adminMinigameMemoryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Secuencia de Memoria'**
+  String get adminMinigameMemoryTitle;
+
+  /// No description provided for @adminMinigameMemorySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Desafío de repetición de patrones'**
+  String get adminMinigameMemorySubtitle;
+
+  /// No description provided for @adminMinigameCocktailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mezclador de Cócteles'**
+  String get adminMinigameCocktailTitle;
+
+  /// No description provided for @adminMinigameCocktailSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Juego de mezcla de colores'**
+  String get adminMinigameCocktailSubtitle;
+
+  /// No description provided for @adminMinigamesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestión de Minijuegos'**
+  String get adminMinigamesTitle;
+
+  /// No description provided for @adminMinigamesSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura los parámetros de los juegos incluidos en las competencias.'**
+  String get adminMinigamesSubtitle;
+
+  /// No description provided for @adminCreateEventTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear Evento'**
+  String get adminCreateEventTitle;
+
+  /// No description provided for @adminCreateEventSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura los detalles de tu nueva competencia.'**
+  String get adminCreateEventSubtitle;
+
+  /// No description provided for @adminEventModality.
+  ///
+  /// In es, this message translates to:
+  /// **'Modalidad del Evento'**
+  String get adminEventModality;
+
+  /// No description provided for @adminEventOnSite.
+  ///
+  /// In es, this message translates to:
+  /// **'Presencial'**
+  String get adminEventOnSite;
+
+  /// No description provided for @adminEventOnline.
+  ///
+  /// In es, this message translates to:
+  /// **'Online'**
+  String get adminEventOnline;
+
+  /// No description provided for @adminBasicInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Información Básica'**
+  String get adminBasicInfo;
+
+  /// No description provided for @adminEventTitleLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Título del Evento'**
+  String get adminEventTitleLabel;
+
+  /// No description provided for @adminEventTitleHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Gran Carrera Asthoria'**
+  String get adminEventTitleHint;
+
+  /// No description provided for @adminDescriptionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get adminDescriptionLabel;
+
+  /// No description provided for @adminDescriptionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Explica de qué trata el evento...'**
+  String get adminDescriptionHint;
+
+  /// No description provided for @adminSponsorsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrocinadores'**
+  String get adminSponsorsLabel;
+
+  /// No description provided for @adminSponsorsSubtitleEnabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrocinadores habilitados'**
+  String get adminSponsorsSubtitleEnabled;
+
+  /// No description provided for @adminSponsorsSubtitleDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin patrocinadores'**
+  String get adminSponsorsSubtitleDisabled;
+
+  /// No description provided for @adminSelectiveSponsorsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Selección Manual de Sponsors'**
+  String get adminSelectiveSponsorsLabel;
+
+  /// No description provided for @adminSelectiveSponsorsSubtitleEnabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Sponsors seleccionados manualmente'**
+  String get adminSelectiveSponsorsSubtitleEnabled;
+
+  /// No description provided for @adminSelectiveSponsorsSubtitleDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Se usarán todos los sponsors activos'**
+  String get adminSelectiveSponsorsSubtitleDisabled;
+
+  /// No description provided for @adminNoActiveSponsors.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay patrocinadores activos'**
+  String get adminNoActiveSponsors;
+
+  /// No description provided for @adminDateTimeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha y Hora de Inicio'**
+  String get adminDateTimeLabel;
+
+  /// No description provided for @adminImageSelected.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen seleccionada'**
+  String get adminImageSelected;
+
+  /// No description provided for @adminSelectCoverImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar imagen de portada'**
+  String get adminSelectCoverImage;
+
+  /// No description provided for @adminGameConfig.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración del Juego'**
+  String get adminGameConfig;
+
+  /// No description provided for @adminMaxParticipants.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo de Participantes'**
+  String get adminMaxParticipants;
+
+  /// No description provided for @adminRequiredField.
+  ///
+  /// In es, this message translates to:
+  /// **'Campo requerido'**
+  String get adminRequiredField;
+
+  /// No description provided for @adminInvalidVal.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor inválido'**
+  String get adminInvalidVal;
+
+  /// No description provided for @adminBetPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio de Apuesta'**
+  String get adminBetPrice;
+
+  /// No description provided for @adminEntryFee.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio de Entrada'**
+  String get adminEntryFee;
+
+  /// No description provided for @adminFreeEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja vacío para GRATIS'**
+  String get adminFreeEntry;
+
+  /// No description provided for @adminCreateEventSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento creado con éxito'**
+  String get adminCreateEventSuccess;
+
+  /// No description provided for @adminClueType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de Pista'**
+  String get adminClueType;
+
+  /// No description provided for @adminMinigameType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de Minijuego'**
+  String get adminMinigameType;
+
+  /// No description provided for @adminEventTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Título del Evento'**
+  String get adminEventTitle;
+
+  /// No description provided for @adminSummaryTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen'**
+  String get adminSummaryTab;
+
+  /// No description provided for @adminSettingsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get adminSettingsTab;
+
+  /// No description provided for @adminLocationsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicaciones'**
+  String get adminLocationsTab;
+
+  /// No description provided for @adminBasicInfoTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Info Básica'**
+  String get adminBasicInfoTab;
+
+  /// No description provided for @adminWinnersCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad de Ganadores'**
+  String get adminWinnersCount;
+
+  /// No description provided for @adminPlanUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan {name} actualizado'**
+  String adminPlanUpdated(String name);
+
+  /// No description provided for @adminEditCloverPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Plan: {name}'**
+  String adminEditCloverPlan(String name);
+
+  /// No description provided for @adminCloversLabelCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} Clovers'**
+  String adminCloversLabelCount(int count);
+
+  /// No description provided for @adminPlanLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan: {type}'**
+  String adminPlanLabel(String type);
+
+  /// No description provided for @adminMinVal.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínimo: {n}'**
+  String adminMinVal(int n);
+
+  /// No description provided for @adminMaxVal.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo: {n}'**
+  String adminMaxVal(int n);
+
+  /// No description provided for @adminCreateEventError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al crear evento: {msg}'**
+  String adminCreateEventError(String msg);
+
+  /// No description provided for @adminClueStep.
+  ///
+  /// In es, this message translates to:
+  /// **'{type} {current} de {total}'**
+  String adminClueStep(String type, int current, int total);
+
+  /// No description provided for @adminPrizeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Premio #{number}'**
+  String adminPrizeLabel(int number);
+
+  /// No description provided for @adminPrizesConfig.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración de Premios'**
+  String get adminPrizesConfig;
+
+  /// No description provided for @adminAccessPin.
+  ///
+  /// In es, this message translates to:
+  /// **'PIN de Acceso'**
+  String get adminAccessPin;
+
+  /// No description provided for @adminGenerateQR.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar QR'**
+  String get adminGenerateQR;
+
+  /// No description provided for @adminInitialClue.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista Inicial'**
+  String get adminInitialClue;
+
+  /// No description provided for @adminMinigameGenerator.
+  ///
+  /// In es, this message translates to:
+  /// **'Generador de Minijuegos'**
+  String get adminMinigameGenerator;
+
+  /// No description provided for @adminClueGenerator.
+  ///
+  /// In es, this message translates to:
+  /// **'Generador de Pistas'**
+  String get adminClueGenerator;
+
+  /// No description provided for @adminGenerate.
+  ///
+  /// In es, this message translates to:
+  /// **'GENERAR'**
+  String get adminGenerate;
+
+  /// No description provided for @adminChallengeType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de Desafío'**
+  String get adminChallengeType;
+
+  /// No description provided for @adminClueTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Título de la Pista'**
+  String get adminClueTitle;
+
+  /// No description provided for @adminHangmanClue.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista de Ahorcado'**
+  String get adminHangmanClue;
+
+  /// No description provided for @adminClueInstruction.
+  ///
+  /// In es, this message translates to:
+  /// **'Instrucción de la Pista'**
+  String get adminClueInstruction;
+
+  /// No description provided for @adminXpReward.
+  ///
+  /// In es, this message translates to:
+  /// **'Recompensa XP'**
+  String get adminXpReward;
+
+  /// No description provided for @adminGeolocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Geolocalización'**
+  String get adminGeolocation;
+
+  /// No description provided for @adminLocationHintLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Referencia de Ubicación'**
+  String get adminLocationHintLabel;
+
+  /// No description provided for @adminLatitude.
+  ///
+  /// In es, this message translates to:
+  /// **'Latitud'**
+  String get adminLatitude;
+
+  /// No description provided for @adminLongitude.
+  ///
+  /// In es, this message translates to:
+  /// **'Longitud'**
+  String get adminLongitude;
+
+  /// No description provided for @adminUseEventLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar Ubicación del Evento'**
+  String get adminUseEventLocation;
+
+  /// No description provided for @adminMyLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi Ubicación'**
+  String get adminMyLocation;
+
+  /// No description provided for @adminAlliedStores.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiendas Aliadas'**
+  String get adminAlliedStores;
+
+  /// No description provided for @adminNoStoresAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay tiendas añadidas'**
+  String get adminNoStoresAdded;
+
+  /// No description provided for @adminViewStoreQR.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver QR de Tienda'**
+  String get adminViewStoreQR;
+
+  /// No description provided for @adminAddStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir Tienda'**
+  String get adminAddStore;
+
+  /// No description provided for @adminPlayerStorePrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios de Tienda Jugador'**
+  String get adminPlayerStorePrices;
+
+  /// No description provided for @adminPlayerStoreSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura los costos de los poderes para los jugadores'**
+  String get adminPlayerStoreSubtitle;
+
+  /// No description provided for @adminSpectatorPrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios de Espectador'**
+  String get adminSpectatorPrices;
+
+  /// No description provided for @adminSpectatorPricesSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura los costos para los espectadores'**
+  String get adminSpectatorPricesSubtitle;
+
+  /// No description provided for @adminPublishButton.
+  ///
+  /// In es, this message translates to:
+  /// **'PUBLICAR COMPETENCIA'**
+  String get adminPublishButton;
+
+  /// No description provided for @adminSystemTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'SISTEMA DE ADMINISTRACIÓN'**
+  String get adminSystemTitle;
+
+  /// No description provided for @adminSystemSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Panel de control y gestión global'**
+  String get adminSystemSubtitle;
+
+  /// No description provided for @adminWelcomeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Bienvenido al Panel de Control'**
+  String get adminWelcomeTitle;
+
+  /// No description provided for @adminWelcomeSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestiona eventos, usuarios y la economía de la plataforma'**
+  String get adminWelcomeSubtitle;
+
+  /// No description provided for @adminDashboard.
+  ///
+  /// In es, this message translates to:
+  /// **'Dashboard'**
+  String get adminDashboard;
+
+  /// No description provided for @adminCompetitions.
+  ///
+  /// In es, this message translates to:
+  /// **'Competencias'**
+  String get adminCompetitions;
+
+  /// No description provided for @adminOnlineMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo Online'**
+  String get adminOnlineMode;
+
+  /// No description provided for @adminUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get adminUsers;
+
+  /// No description provided for @adminCloverPlans.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes de Tréboles'**
+  String get adminCloverPlans;
+
+  /// No description provided for @adminWithdrawalPlans.
+  ///
+  /// In es, this message translates to:
+  /// **'Retiros'**
+  String get adminWithdrawalPlans;
+
+  /// No description provided for @adminGameRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitudes'**
+  String get adminGameRequests;
+
+  /// No description provided for @adminOutflow.
+  ///
+  /// In es, this message translates to:
+  /// **'Egresos'**
+  String get adminOutflow;
+
+  /// No description provided for @adminStripeOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'Órdenes Stripe'**
+  String get adminStripeOrders;
+
+  /// No description provided for @adminMerchandise.
+  ///
+  /// In es, this message translates to:
+  /// **'Mercancía'**
+  String get adminMerchandise;
+
+  /// No description provided for @adminMetrics.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas'**
+  String get adminMetrics;
+
+  /// No description provided for @adminMinigames.
+  ///
+  /// In es, this message translates to:
+  /// **'Minijuegos'**
+  String get adminMinigames;
+
+  /// No description provided for @adminSponsors.
+  ///
+  /// In es, this message translates to:
+  /// **'Sponsors'**
+  String get adminSponsors;
+
+  /// No description provided for @adminAuditLogs.
+  ///
+  /// In es, this message translates to:
+  /// **'Auditoría'**
+  String get adminAuditLogs;
+
+  /// No description provided for @adminSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get adminSettings;
+
+  /// No description provided for @adminWinnerRecommendation.
+  ///
+  /// In es, this message translates to:
+  /// **'Recomendado: {rec} ganadores para {max} participantes'**
+  String adminWinnerRecommendation(int rec, int max);
+
+  /// No description provided for @adminPinGenerated.
+  ///
+  /// In es, this message translates to:
+  /// **'PIN Generado: {pin}'**
+  String adminPinGenerated(String pin);
+
+  /// No description provided for @adminMinClueWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Se requiere al menos un {type}'**
+  String adminMinClueWarning(String type);
+
+  /// No description provided for @adminProductsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} productos'**
+  String adminProductsCount(int count);
+
+  /// No description provided for @adminDefaultPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio base: {price} ☘️'**
+  String adminDefaultPrice(int price);
+
+  /// No description provided for @adminUnsupportedFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato no soportado: {ext}'**
+  String adminUnsupportedFormat(String ext);
+
+  /// No description provided for @adminClueLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista {index}'**
+  String adminClueLabel(int index);
+
+  /// No description provided for @adminStoreQrTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'QR de la Tienda'**
+  String get adminStoreQrTitle;
+
+  /// No description provided for @adminPdfGenerationError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al generar PDF: {e}'**
+  String adminPdfGenerationError(String e);
+
+  /// No description provided for @adminEditBlockedNotPending.
+  ///
+  /// In es, this message translates to:
+  /// **'No se puede editar un evento que ya no está pendiente'**
+  String get adminEditBlockedNotPending;
+
+  /// No description provided for @adminCompetitionUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Competencia actualizada'**
+  String get adminCompetitionUpdated;
+
+  /// No description provided for @adminAcceptAllRequestsConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Aprobar todas?'**
+  String get adminAcceptAllRequestsConfirm;
+
+  /// Confirmation message to approve all requests
+  ///
+  /// In es, this message translates to:
+  /// **'Se aprobarán todas las solicitudes de registro pendientes.'**
+  String get adminAcceptAllRequestsDesc;
+
+  /// No description provided for @adminAcceptAllButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobar Todo'**
+  String get adminAcceptAllButton;
+
+  /// No description provided for @adminRequestsApprovedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Se aprobaron {successCount} solicitudes.{failedPart}'**
+  String adminRequestsApprovedCount(int successCount, String failedPart);
+
+  /// No description provided for @adminRequestsFailedPart.
+  ///
+  /// In es, this message translates to:
+  /// **' Fallaron {count}.'**
+  String adminRequestsFailedPart(int count);
+
+  /// No description provided for @adminAccumulatedPot.
+  ///
+  /// In es, this message translates to:
+  /// **'Bote acumulado: {pot}'**
+  String adminAccumulatedPot(int pot);
+
+  /// No description provided for @adminPrizeDistributionDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Distribuir el pozo acumulado entre los ganadores.'**
+  String get adminPrizeDistributionDesc;
+
+  /// No description provided for @adminActionIrreversibleWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta acción es irreversible.'**
+  String get adminActionIrreversibleWarning;
+
+  /// No description provided for @adminDistributePrizesButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Distribuir Premios'**
+  String get adminDistributePrizesButton;
+
+  /// No description provided for @adminPrizesDeliveredTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Premios Entregados'**
+  String get adminPrizesDeliveredTitle;
+
+  /// No description provided for @adminTotalPotLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pozo Total: {amount}'**
+  String adminTotalPotLabel(String amount);
+
+  /// No description provided for @adminFlowAnalysis.
+  ///
+  /// In es, this message translates to:
+  /// **'Análisis de Flujo'**
+  String get adminFlowAnalysis;
+
+  /// No description provided for @adminStartEventButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar Evento'**
+  String get adminStartEventButton;
+
+  /// No description provided for @adminStartEventNowConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Iniciar ahora?'**
+  String get adminStartEventNowConfirm;
+
+  /// No description provided for @adminStartEventDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'El evento comenzará inmediatamente para todos los participantes.'**
+  String get adminStartEventDesc;
+
+  /// No description provided for @adminStartEventSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento iniciado con éxito'**
+  String get adminStartEventSuccess;
+
+  /// No description provided for @adminResetCompetitionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar Competencia'**
+  String get adminResetCompetitionTitle;
+
+  /// No description provided for @adminTabDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles'**
+  String get adminTabDetails;
+
+  /// No description provided for @adminTabParticipants.
+  ///
+  /// In es, this message translates to:
+  /// **'Participantes'**
+  String get adminTabParticipants;
+
+  /// No description provided for @adminTabClues.
+  ///
+  /// In es, this message translates to:
+  /// **'Pistas'**
+  String get adminTabClues;
+
+  /// No description provided for @adminTabStores.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiendas'**
+  String get adminTabStores;
+
+  /// No description provided for @adminTabFinancials.
+  ///
+  /// In es, this message translates to:
+  /// **'Finanzas'**
+  String get adminTabFinancials;
+
+  /// No description provided for @adminResetCompetitionDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrará todo el progreso y se devolverá a estado pendiente.'**
+  String get adminResetCompetitionDesc;
+
+  /// No description provided for @adminResetSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Competencia reiniciada'**
+  String get adminResetSuccess;
+
+  /// No description provided for @adminResetNowButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar Ahora'**
+  String get adminResetNowButton;
+
+  /// No description provided for @adminPricesUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios actualizados: {type}'**
+  String adminPricesUpdated(String type);
+
+  /// No description provided for @adminGlobalPrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios Globales'**
+  String get adminGlobalPrices;
+
+  /// No description provided for @adminStoreCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda creada'**
+  String get adminStoreCreated;
+
+  /// No description provided for @adminStoreUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda actualizada'**
+  String get adminStoreUpdated;
+
+  /// No description provided for @adminConfirmDeleteStoreTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar Tienda'**
+  String get adminConfirmDeleteStoreTitle;
+
+  /// No description provided for @adminConfirmDeleteStoreDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Estás seguro de eliminar la tienda {name}?'**
+  String adminConfirmDeleteStoreDesc(String name);
+
+  /// No description provided for @adminStoreDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda eliminada'**
+  String get adminStoreDeleted;
+
+  /// No description provided for @adminDeleteEventConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar Evento'**
+  String get adminDeleteEventConfirmTitle;
+
+  /// No description provided for @adminDeleteEventConfirmDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Seguro que desea eliminar el evento {name}?'**
+  String adminDeleteEventConfirmDesc(String name);
+
+  /// No description provided for @adminDeleteEventSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento eliminado'**
+  String get adminDeleteEventSuccess;
+
+  /// No description provided for @adminDeleteEventError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al eliminar evento: {error}'**
+  String adminDeleteEventError(String error);
+
+  /// No description provided for @adminTimeFilterToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get adminTimeFilterToday;
+
+  /// No description provided for @adminTimeFilterWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana'**
+  String get adminTimeFilterWeek;
+
+  /// No description provided for @adminOnlineEventHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial de Eventos Online'**
+  String get adminOnlineEventHistory;
+
+  /// No description provided for @adminEventsAtHour.
+  ///
+  /// In es, this message translates to:
+  /// **'Real: {real} | Promedio: {avg}'**
+  String adminEventsAtHour(int real, int avg);
+
+  /// No description provided for @adminClearFilter.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpiar Filtro'**
+  String get adminClearFilter;
+
+  /// No description provided for @adminHourlyDistributionReal.
+  ///
+  /// In es, this message translates to:
+  /// **'Distribución Real'**
+  String get adminHourlyDistributionReal;
+
+  /// No description provided for @adminHourlyDistributionAvg.
+  ///
+  /// In es, this message translates to:
+  /// **'Promedio Diario'**
+  String get adminHourlyDistributionAvg;
+
+  /// No description provided for @adminHourlyChartTapTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Eventos'**
+  String get adminHourlyChartTapTooltip;
+
+  /// No description provided for @adminHourlyChartAvgTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Promedio'**
+  String get adminHourlyChartAvgTooltip;
+
+  /// No description provided for @adminParticipantsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Participantes'**
+  String get adminParticipantsLabel;
+
+  /// No description provided for @averageLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Promedio'**
+  String get averageLabel;
+
+  /// No description provided for @adminEventMetricsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas de Eventos'**
+  String get adminEventMetricsTitle;
+
+  /// No description provided for @adminTotalEvents.
+  ///
+  /// In es, this message translates to:
+  /// **'Total de Eventos'**
+  String get adminTotalEvents;
+
+  /// No description provided for @adminPeakHourVzla.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora Pico (Vzla)'**
+  String get adminPeakHourVzla;
+
+  /// No description provided for @adminTimeFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get adminTimeFilterAll;
+
+  /// No description provided for @adminNoEventsForFilter.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay eventos para este filtro'**
+  String get adminNoEventsForFilter;
+
+  /// No description provided for @adminExchangeRateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa de Cambio'**
+  String get adminExchangeRateTitle;
+
+  /// No description provided for @adminGatewayFeeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comisión de Pasarela'**
+  String get adminGatewayFeeTitle;
+
+  /// No description provided for @adminRechargeButtonTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recargas de Saldo'**
+  String get adminRechargeButtonTitle;
+
+  /// No description provided for @adminMerchandiseStoreTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda de Mercancía'**
+  String get adminMerchandiseStoreTitle;
+
+  /// No description provided for @adminPaymentMethodsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Métodos de Pago'**
+  String get adminPaymentMethodsTitle;
+
+  /// No description provided for @adminPagoMovilTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos de Pago Móvil'**
+  String get adminPagoMovilTitle;
+
+  /// No description provided for @adminVersionControlTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Control de Versiones'**
+  String get adminVersionControlTitle;
+
+  /// No description provided for @adminPowerBasePricesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios Base de Poderes'**
+  String get adminPowerBasePricesTitle;
+
+  /// No description provided for @adminMinigameTimingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempos de Minijuegos'**
+  String get adminMinigameTimingTitle;
+
+  /// No description provided for @adminPaymentMethodsUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Métodos de pago actualizados'**
+  String get adminPaymentMethodsUpdated;
+
+  /// No description provided for @adminPaymentMethodsUpdateError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al actualizar métodos de pago'**
+  String get adminPaymentMethodsUpdateError;
+
+  /// No description provided for @adminInvalidFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato inválido'**
+  String get adminInvalidFormat;
+
+  /// No description provided for @adminVersionConfigUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración de versión actualizada'**
+  String get adminVersionConfigUpdated;
+
+  /// No description provided for @adminVersionConfigUpdateError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al actualizar configuración de versión'**
+  String get adminVersionConfigUpdateError;
+
+  /// No description provided for @adminRechargeEnabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Recargas habilitadas'**
+  String get adminRechargeEnabled;
+
+  /// No description provided for @adminRechargeDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Recargas deshabilitadas'**
+  String get adminRechargeDisabled;
+
+  /// No description provided for @adminRechargeUpdateError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al actualizar recargas'**
+  String get adminRechargeUpdateError;
+
+  /// No description provided for @adminStoreEnabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda habilitada'**
+  String get adminStoreEnabled;
+
+  /// No description provided for @adminStoreDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda deshabilitada'**
+  String get adminStoreDisabled;
+
+  /// No description provided for @adminStoreUpdateError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al actualizar tienda'**
+  String get adminStoreUpdateError;
+
+  /// No description provided for @adminMinigameTimeInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempos de minijuego inválidos'**
+  String get adminMinigameTimeInvalid;
+
+  /// No description provided for @adminConfigSavedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración guardada'**
+  String get adminConfigSavedSuccess;
+
+  /// No description provided for @adminConfigSavedError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar configuración'**
+  String get adminConfigSavedError;
+
+  /// No description provided for @adminGlobalConfigTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración Global'**
+  String get adminGlobalConfigTitle;
+
+  /// No description provided for @adminGlobalConfigSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes del sistema y parámetros generales'**
+  String get adminGlobalConfigSubtitle;
+
+  /// No description provided for @adminExpandAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Expandir todo'**
+  String get adminExpandAll;
+
+  /// No description provided for @adminCollapseAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraer todo'**
+  String get adminCollapseAll;
+
+  /// No description provided for @adminSearchSectionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar sección...'**
+  String get adminSearchSectionHint;
+
+  /// No description provided for @adminSaveConfig.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar Configuración'**
+  String get adminSaveConfig;
+
+  /// No description provided for @adminExchangeRateDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa de cambio oficial para conversiones Bs/USD.'**
+  String get adminExchangeRateDesc;
+
+  /// No description provided for @adminEnterValidValue.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese un valor válido'**
+  String get adminEnterValidValue;
+
+  /// No description provided for @adminGatewayFeeDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Porcentaje de comisión cobrado por la pasarela de pagos.'**
+  String get adminGatewayFeeDesc;
+
+  /// No description provided for @adminGatewayFeeWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Este valor afecta directamente el costo final para el usuario.'**
+  String get adminGatewayFeeWarning;
+
+  /// No description provided for @adminRechargeAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Recargas Disponibles'**
+  String get adminRechargeAvailable;
+
+  /// No description provided for @adminRechargeMaintenance.
+  ///
+  /// In es, this message translates to:
+  /// **'Recargas en Mantenimiento'**
+  String get adminRechargeMaintenance;
+
+  /// No description provided for @adminStoreVisible.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda Visible'**
+  String get adminStoreVisible;
+
+  /// No description provided for @adminStoreHidden.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda Oculta'**
+  String get adminStoreHidden;
+
+  /// No description provided for @adminStoreVisibilityControl.
+  ///
+  /// In es, this message translates to:
+  /// **'Controla si los usuarios ven la pestaña de tienda.'**
+  String get adminStoreVisibilityControl;
+
+  /// No description provided for @adminEnableDisableMethods.
+  ///
+  /// In es, this message translates to:
+  /// **'Habilitar/Deshabilitar Métodos'**
+  String get adminEnableDisableMethods;
+
+  /// No description provided for @adminPurchaseFlow.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo de Compra (Ingreso)'**
+  String get adminPurchaseFlow;
+
+  /// No description provided for @adminWithdrawalFlow.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo de Retiro (Egreso)'**
+  String get adminWithdrawalFlow;
+
+  /// No description provided for @adminPagoMovilDataDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos para que los usuarios realicen el pago móvil.'**
+  String get adminPagoMovilDataDesc;
+
+  /// No description provided for @adminBankCodeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Código del Banco'**
+  String get adminBankCodeLabel;
+
+  /// No description provided for @adminIdCardLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cédula/RIF'**
+  String get adminIdCardLabel;
+
+  /// No description provided for @adminPhoneLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono'**
+  String get adminPhoneLabel;
+
+  /// No description provided for @adminVersionInfoDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Control de la versión mínima requerida para jugar.'**
+  String get adminVersionInfoDesc;
+
+  /// No description provided for @adminPublishedVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión Publicada'**
+  String get adminPublishedVersion;
+
+  /// No description provided for @adminPublishedVersionDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Última versión disponible en tiendas.'**
+  String get adminPublishedVersionDesc;
+
+  /// No description provided for @adminMinVersionRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión Mínima'**
+  String get adminMinVersionRequired;
+
+  /// No description provided for @adminMinVersionDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Los usuarios por debajo de esta versión serán bloqueados.'**
+  String get adminMinVersionDesc;
+
+  /// No description provided for @adminApkUrlLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'URL de Descarga APK'**
+  String get adminApkUrlLabel;
+
+  /// No description provided for @adminOfficialStoreUrls.
+  ///
+  /// In es, this message translates to:
+  /// **'URLs de Tiendas Oficiales'**
+  String get adminOfficialStoreUrls;
+
+  /// No description provided for @adminStoreUrlsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlaces directos a Play Store y App Store.'**
+  String get adminStoreUrlsDesc;
+
+  /// No description provided for @adminPlayStoreUrl.
+  ///
+  /// In es, this message translates to:
+  /// **'URL Play Store'**
+  String get adminPlayStoreUrl;
+
+  /// No description provided for @adminAppStoreUrl.
+  ///
+  /// In es, this message translates to:
+  /// **'URL App Store'**
+  String get adminAppStoreUrl;
+
+  /// No description provided for @adminMaintenanceMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo Mantenimiento'**
+  String get adminMaintenanceMode;
+
+  /// No description provided for @adminMaintenanceModeActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get adminMaintenanceModeActive;
+
+  /// No description provided for @adminMaintenanceModeInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Inactivo'**
+  String get adminMaintenanceModeInactive;
+
+  /// No description provided for @adminSaveVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar Versión'**
+  String get adminSaveVersion;
+
+  /// No description provided for @adminPowerPricesDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo base en créditos para cada poder.'**
+  String get adminPowerPricesDesc;
+
+  /// No description provided for @adminSecondsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'segundos'**
+  String get adminSecondsHint;
+
+  /// No description provided for @adminMinigameTimingDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo mínimo de espera para completar minijuegos por dificultad.'**
+  String get adminMinigameTimingDesc;
+
+  /// No description provided for @adminEnableMinTimings.
+  ///
+  /// In es, this message translates to:
+  /// **'Habilitar Validación de Tiempo'**
+  String get adminEnableMinTimings;
+
+  /// No description provided for @adminValidationActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activada'**
+  String get adminValidationActive;
+
+  /// No description provided for @adminValidationInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivada'**
+  String get adminValidationInactive;
+
+  /// No description provided for @adminEasy.
+  ///
+  /// In es, this message translates to:
+  /// **'Fácil'**
+  String get adminEasy;
+
+  /// No description provided for @adminMedium.
+  ///
+  /// In es, this message translates to:
+  /// **'Medio'**
+  String get adminMedium;
+
+  /// No description provided for @adminHard.
+  ///
+  /// In es, this message translates to:
+  /// **'Difícil'**
+  String get adminHard;
+
+  /// No description provided for @adminApproveRegistrationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobar Registro'**
+  String get adminApproveRegistrationTitle;
+
+  /// No description provided for @adminRejectRegistrationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazar Registro'**
+  String get adminRejectRegistrationTitle;
+
+  /// No description provided for @adminApproveRegistrationConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desea aprobar el registro de {user}?'**
+  String adminApproveRegistrationConfirm(String user);
+
+  /// No description provided for @adminRejectRegistrationConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desea rechazar el registro de {user}?'**
+  String adminRejectRegistrationConfirm(String user);
+
+  /// No description provided for @adminFilterChipPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes'**
+  String get adminFilterChipPending;
+
+  /// No description provided for @adminFilterChipApproved.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobados'**
+  String get adminFilterChipApproved;
+
+  /// No description provided for @adminFilterChipPaid.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagados'**
+  String get adminFilterChipPaid;
+
+  /// No description provided for @adminFilterChipRejected.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazados'**
+  String get adminFilterChipRejected;
+
+  /// No description provided for @adminFilterChipAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get adminFilterChipAll;
+
+  /// No description provided for @adminNoRequestsWithFilter.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay solicitudes con este filtro'**
+  String get adminNoRequestsWithFilter;
+
+  /// No description provided for @adminSwipeDownToUpdate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desliza hacia abajo para actualizar'**
+  String get adminSwipeDownToUpdate;
+
+  /// No description provided for @noEmailLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin Email'**
+  String get noEmailLabel;
+
+  /// No description provided for @adminUnknownEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento Desconocido'**
+  String get adminUnknownEvent;
+
+  /// No description provided for @adminStockLabelCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Stock: {count}'**
+  String adminStockLabelCount(int count);
+
+  /// No description provided for @adminUnknownUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario Desconocido'**
+  String get adminUnknownUser;
+
+  /// No description provided for @adminStatusPendingLower.
+  ///
+  /// In es, this message translates to:
+  /// **'pendiente'**
+  String get adminStatusPendingLower;
+
+  /// No description provided for @adminStatusApprovedLower.
+  ///
+  /// In es, this message translates to:
+  /// **'aprobado'**
+  String get adminStatusApprovedLower;
+
+  /// No description provided for @adminStatusShippedLower.
+  ///
+  /// In es, this message translates to:
+  /// **'enviado'**
+  String get adminStatusShippedLower;
+
+  /// No description provided for @adminStatusDeliveredLower.
+  ///
+  /// In es, this message translates to:
+  /// **'entregado'**
+  String get adminStatusDeliveredLower;
+
+  /// No description provided for @adminStatusRejectedLower.
+  ///
+  /// In es, this message translates to:
+  /// **'rechazado'**
+  String get adminStatusRejectedLower;
+
+  /// No description provided for @adminStatusCancelledLower.
+  ///
+  /// In es, this message translates to:
+  /// **'cancelado'**
+  String get adminStatusCancelledLower;
+
+  /// No description provided for @adminConfigSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración guardada'**
+  String get adminConfigSaved;
+
+  /// No description provided for @adminErrorSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar'**
+  String get adminErrorSaving;
+
+  /// No description provided for @adminEventGenerated.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento generado con ID: {id}'**
+  String adminEventGenerated(String id);
+
+  /// No description provided for @adminGenerationFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallo en la generación'**
+  String get adminGenerationFailed;
+
+  /// No description provided for @adminNetworkError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de red'**
+  String get adminNetworkError;
+
+  /// No description provided for @adminOnlineAutomationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Automatización Online'**
+  String get adminOnlineAutomationTitle;
+
+  /// No description provided for @adminOnlineAutomationSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Programación de eventos automáticos'**
+  String get adminOnlineAutomationSubtitle;
+
+  /// No description provided for @adminGenerateNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar Ahora'**
+  String get adminGenerateNow;
+
+  /// No description provided for @adminAutomationActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Automatización Activa'**
+  String get adminAutomationActive;
+
+  /// No description provided for @adminAutomationDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Automatización Desactivada'**
+  String get adminAutomationDisabled;
+
+  /// No description provided for @adminAutomationDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Si está activa, el sistema generará eventos automáticamente.'**
+  String get adminAutomationDesc;
+
+  /// No description provided for @adminCreationModeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo de Creación'**
+  String get adminCreationModeTitle;
+
+  /// No description provided for @adminCreationModeDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se deben crear los nuevos eventos.'**
+  String get adminCreationModeDesc;
+
+  /// No description provided for @adminAutomaticLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Automático'**
+  String get adminAutomaticLabel;
+
+  /// No description provided for @adminScheduledLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Programado'**
+  String get adminScheduledLabel;
+
+  /// No description provided for @adminScheduledHoursLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Horas Programadas'**
+  String get adminScheduledHoursLabel;
+
+  /// No description provided for @adminNoSchedulesConfigured.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay horarios configurados'**
+  String get adminNoSchedulesConfigured;
+
+  /// No description provided for @adminSelectVenezuelaTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar hora (Vzla)'**
+  String get adminSelectVenezuelaTime;
+
+  /// No description provided for @adminNextEventLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo evento: {time}'**
+  String adminNextEventLabel(String time);
+
+  /// No description provided for @adminGenerationParamsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Parámetros de Generación'**
+  String get adminGenerationParamsTitle;
+
+  /// No description provided for @adminIntervalMinutesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Intervalo (min)'**
+  String get adminIntervalMinutesLabel;
+
+  /// No description provided for @adminMinCupPlayersLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Min Jugadores'**
+  String get adminMinCupPlayersLabel;
+
+  /// No description provided for @adminMaxCupPlayersLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Max Jugadores'**
+  String get adminMaxCupPlayersLabel;
+
+  /// No description provided for @adminMinMinigamesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Min Minijuegos'**
+  String get adminMinMinigamesLabel;
+
+  /// No description provided for @adminMaxMinigamesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Max Minijuegos'**
+  String get adminMaxMinigamesLabel;
+
+  /// No description provided for @adminMinEntryFeeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Min Entrada'**
+  String get adminMinEntryFeeLabel;
+
+  /// No description provided for @adminMaxEntryFeeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Max Entrada'**
+  String get adminMaxEntryFeeLabel;
+
+  /// No description provided for @adminRandomFeeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo aleatorio entre min y max'**
+  String get adminRandomFeeHint;
+
+  /// No description provided for @adminRoomStartTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio de Sala'**
+  String get adminRoomStartTitle;
+
+  /// No description provided for @adminWaitBeforeStartLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Espera (seg)'**
+  String get adminWaitBeforeStartLabel;
+
+  /// No description provided for @adminMinPlayersToStartLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Min para Iniciar'**
+  String get adminMinPlayersToStartLabel;
+
+  /// No description provided for @adminMerchRedemptionsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Canjes de Mercancía'**
+  String get adminMerchRedemptionsTab;
+
+  /// No description provided for @adminImageTooLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen demasiado grande'**
+  String get adminImageTooLarge;
+
+  /// No description provided for @adminImageSelectError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al seleccionar imagen: {error}'**
+  String adminImageSelectError(String error);
+
+  /// No description provided for @adminSaveSponsorError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar patrocinador: {error}'**
+  String adminSaveSponsorError(String error);
+
+  /// No description provided for @adminNewSponsorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo Patrocinador'**
+  String get adminNewSponsorTitle;
+
+  /// No description provided for @adminEditSponsorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Patrocinador'**
+  String get adminEditSponsorTitle;
+
+  /// No description provided for @adminBrandNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la marca'**
+  String get adminBrandNameHint;
+
+  /// No description provided for @planLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan'**
+  String get planLabel;
+
+  /// No description provided for @adminBrandLogoLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Logo de Marca'**
+  String get adminBrandLogoLabel;
+
+  /// No description provided for @adminBrandLogoDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Se muestra en la lista y detalles.'**
+  String get adminBrandLogoDesc;
+
+  /// No description provided for @adminAdBannerLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Banner Publicitario'**
+  String get adminAdBannerLabel;
+
+  /// No description provided for @adminAdBannerDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Se muestra durante el juego.'**
+  String get adminAdBannerDesc;
+
+  /// No description provided for @adminCriticalRequirement.
+  ///
+  /// In es, this message translates to:
+  /// **'Requisito Crítico'**
+  String get adminCriticalRequirement;
+
+  /// No description provided for @adminMinigamePngRequirement.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe ser PNG transparente.'**
+  String get adminMinigamePngRequirement;
+
+  /// No description provided for @adminMinigameAssetLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Asset de Minijuego'**
+  String get adminMinigameAssetLabel;
+
+  /// No description provided for @adminMinigameAssetDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Elemento interactivo en el minijuego.'**
+  String get adminMinigameAssetDesc;
+
+  /// No description provided for @adminTapToUpload.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para subir'**
+  String get adminTapToUpload;
+
+  /// No description provided for @adminBannerPreviewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista Previa del Banner'**
+  String get adminBannerPreviewTitle;
+
+  /// No description provided for @adminUploadBannerToPreview.
+  ///
+  /// In es, this message translates to:
+  /// **'Sube un banner para ver la previa'**
+  String get adminUploadBannerToPreview;
+
+  /// No description provided for @adminErrorLoadingSponsors.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al cargar patrocinadores'**
+  String get adminErrorLoadingSponsors;
+
+  /// No description provided for @adminDeleteSponsorConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desea eliminar a {name}?'**
+  String adminDeleteSponsorConfirm(String name);
+
+  /// No description provided for @adminErrorDeletingSponsor.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al eliminar patrocinador'**
+  String get adminErrorDeletingSponsor;
+
+  /// No description provided for @adminVerifyAndCredit.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificar y Abonar'**
+  String get adminVerifyAndCredit;
+
+  /// No description provided for @adminVerifyAndCreditDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Se verificará el pago en Stripe y se abonará el saldo al usuario.'**
+  String get adminVerifyAndCreditDesc;
+
+  /// No description provided for @adminVerifyStripeWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Asegúrese de que el ID de sesión sea correcto.'**
+  String get adminVerifyStripeWarning;
+
+  /// No description provided for @adminVerifyingStripe.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificando en Stripe...'**
+  String get adminVerifyingStripe;
+
+  /// No description provided for @adminStripeSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago verificado con éxito'**
+  String get adminStripeSuccess;
+
+  /// No description provided for @adminStripeFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallo en la verificación de Stripe'**
+  String get adminStripeFailed;
+
+  /// No description provided for @adminStripeStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado: {status}'**
+  String adminStripeStatus(String status);
+
+  /// No description provided for @adminCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiado: {text}'**
+  String adminCopied(String text);
+
+  /// No description provided for @adminLongPressCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantén presionado para copiar ID'**
+  String get adminLongPressCopy;
+
+  /// No description provided for @adminCloseLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get adminCloseLabel;
+
+  /// No description provided for @adminStatusSuccessful.
+  ///
+  /// In es, this message translates to:
+  /// **'Exitoso'**
+  String get adminStatusSuccessful;
+
+  /// No description provided for @adminStatusPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get adminStatusPending;
+
+  /// No description provided for @adminStatusExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Expirado'**
+  String get adminStatusExpired;
+
+  /// No description provided for @adminStatusError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error'**
+  String get adminStatusError;
+
+  /// No description provided for @adminStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelado'**
+  String get adminStatusCancelled;
+
+  /// No description provided for @unknownLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconocido'**
+  String get unknownLabel;
+
+  /// No description provided for @adminTotalLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get adminTotalLabel;
+
+  /// No description provided for @adminSuccessfulLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Exitosos'**
+  String get adminSuccessfulLabel;
+
+  /// No description provided for @adminPendingLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes'**
+  String get adminPendingLabel;
+
+  /// No description provided for @adminExpiredLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Expirados'**
+  String get adminExpiredLabel;
+
+  /// No description provided for @adminErrorsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Errores'**
+  String get adminErrorsLabel;
+
+  /// No description provided for @adminRevenueLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos'**
+  String get adminRevenueLabel;
+
+  /// No description provided for @adminStateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado'**
+  String get adminStateLabel;
+
+  /// No description provided for @adminVerifyBeforeComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificar antes de completar'**
+  String get adminVerifyBeforeComplete;
+
+  /// No description provided for @adminCreditManually.
+  ///
+  /// In es, this message translates to:
+  /// **'Abonar Manualmente'**
+  String get adminCreditManually;
+
+  /// No description provided for @adminViewStripeInvoice.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver Factura Stripe'**
+  String get adminViewStripeInvoice;
+
+  /// No description provided for @adminStatusAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get adminStatusAll;
+
+  /// No description provided for @adminStripeOrdersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Órdenes de Stripe'**
+  String get adminStripeOrdersTitle;
+
+  /// No description provided for @adminUserManagementTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestión de Usuarios'**
+  String get adminUserManagementTitle;
+
+  /// No description provided for @adminSearchUserHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o correo...'**
+  String get adminSearchUserHint;
+
+  /// No description provided for @adminFilterStatusAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los estados'**
+  String get adminFilterStatusAll;
+
+  /// No description provided for @adminFilterStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activos'**
+  String get adminFilterStatusActive;
+
+  /// No description provided for @adminFilterStatusBanned.
+  ///
+  /// In es, this message translates to:
+  /// **'Baneados'**
+  String get adminFilterStatusBanned;
+
+  /// No description provided for @adminNoUsersFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontraron usuarios'**
+  String get adminNoUsersFound;
+
+  /// No description provided for @adminUserNoName.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin nombre'**
+  String get adminUserNoName;
+
+  /// No description provided for @adminUserStatusBanned.
+  ///
+  /// In es, this message translates to:
+  /// **'Baneado'**
+  String get adminUserStatusBanned;
+
+  /// No description provided for @adminUserStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get adminUserStatusActive;
+
+  /// No description provided for @adminTooltipUnban.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbanear'**
+  String get adminTooltipUnban;
+
+  /// No description provided for @adminTooltipBan.
+  ///
+  /// In es, this message translates to:
+  /// **'Banear'**
+  String get adminTooltipBan;
+
+  /// No description provided for @adminTooltipChangeRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar Rol'**
+  String get adminTooltipChangeRole;
+
+  /// No description provided for @adminRoleUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get adminRoleUser;
+
+  /// No description provided for @adminRoleStaffShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Staff'**
+  String get adminRoleStaffShort;
+
+  /// No description provided for @adminRoleAdminShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Admin'**
+  String get adminRoleAdminShort;
+
+  /// No description provided for @adminTooltipDeleteUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar Usuario'**
+  String get adminTooltipDeleteUser;
+
+  /// No description provided for @adminDeleteUserTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar Usuario'**
+  String get adminDeleteUserTitle;
+
+  /// No description provided for @adminDeleteUserConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Está seguro de eliminar a {name}?'**
+  String adminDeleteUserConfirm(String name);
+
+  /// No description provided for @adminDeleteUserSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario eliminado'**
+  String get adminDeleteUserSuccess;
+
+  /// No description provided for @adminCreateEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear Evento'**
+  String get adminCreateEvent;
+
+  /// No description provided for @adminAddClue.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar Pista'**
+  String get adminAddClue;
+
+  /// No description provided for @adminNoCluesFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay pistas configuradas'**
+  String get adminNoCluesFound;
+
+  /// No description provided for @adminEditClue.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Pista'**
+  String get adminEditClue;
+
+  /// No description provided for @adminClueDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista eliminada'**
+  String get adminClueDeleted;
+
+  /// No description provided for @adminClueUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista actualizada'**
+  String get adminClueUpdated;
+
+  /// No description provided for @adminClueCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista creada'**
+  String get adminClueCreated;
+
+  /// No description provided for @adminAddSegment.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar Segmento'**
+  String get adminAddSegment;
+
+  /// No description provided for @adminEditSegment.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Segmento'**
+  String get adminEditSegment;
+
+  /// No description provided for @adminSegmentDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Segmento eliminado'**
+  String get adminSegmentDeleted;
+
+  /// No description provided for @adminSegmentUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Segmento actualizado'**
+  String get adminSegmentUpdated;
+
+  /// No description provided for @adminSegmentCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Segmento creado'**
+  String get adminSegmentCreated;
+
+  /// No description provided for @adminMixerPerfect.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Perfecto! Has dominado la mezcla.'**
+  String get adminMixerPerfect;
+
+  /// No description provided for @adminNeonMixologyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración: Neon Mixology'**
+  String get adminNeonMixologyTitle;
+
+  /// No description provided for @adminMinigameSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes del Minijuego'**
+  String get adminMinigameSettings;
+
+  /// No description provided for @adminTimeLimitLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de tiempo: {seconds}s'**
+  String adminTimeLimitLabel(int seconds);
+
+  /// No description provided for @adminTestMixerButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Probar Mezclador'**
+  String get adminTestMixerButton;
+
+  /// No description provided for @adminMixerDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'En este minijuego, los jugadores deben mezclar colores básicos para igualar el cóctel objetivo.'**
+  String get adminMixerDescription;
+
+  /// No description provided for @adminSequenceConfigTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración: Secuencia'**
+  String get adminSequenceConfigTitle;
+
+  /// No description provided for @adminSequenceLengthLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Longitud de secuencia: {length}'**
+  String adminSequenceLengthLabel(int length);
+
+  /// No description provided for @adminTestMiniguardButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Probar Miniguard'**
+  String get adminTestMiniguardButton;
+
+  /// No description provided for @adminMinigameSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Minijuego completado!'**
+  String get adminMinigameSuccess;
+
+  /// No description provided for @adminBanUserTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Banear Usuario'**
+  String get adminBanUserTitle;
+
+  /// No description provided for @adminBanUserConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Estás seguro que deseas {action} a {name}?'**
+  String adminBanUserConfirm(String action, String name);
+
+  /// No description provided for @adminBanUserSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario {status} exitosamente'**
+  String adminBanUserSuccess(String status);
+
+  /// No description provided for @adminBanUserStatusUnbanned.
+  ///
+  /// In es, this message translates to:
+  /// **'No baneado'**
+  String get adminBanUserStatusUnbanned;
+
+  /// No description provided for @adminBanUserStatusBanned.
+  ///
+  /// In es, this message translates to:
+  /// **'Baneado'**
+  String get adminBanUserStatusBanned;
+
+  /// No description provided for @adminBanUserActionUnban.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbanear'**
+  String get adminBanUserActionUnban;
+
+  /// No description provided for @adminBanUserActionBan.
+  ///
+  /// In es, this message translates to:
+  /// **'Banear'**
+  String get adminBanUserActionBan;
+
+  /// No description provided for @adminChangeRoleTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar Rol'**
+  String get adminChangeRoleTitle;
+
+  /// No description provided for @adminChangeRoleConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cambiar rol de {name} a {role}?'**
+  String adminChangeRoleConfirm(String name, String role);
+
+  /// No description provided for @adminChangeRoleSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol cambiado a {role}'**
+  String adminChangeRoleSuccess(String role);
+
+  /// No description provided for @adminEnterValidRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa una tasa válida'**
+  String get adminEnterValidRate;
+
+  /// No description provided for @adminRateUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa actualizada'**
+  String get adminRateUpdated;
+
+  /// No description provided for @adminErrorUpdatingRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Error actualizando tasa'**
+  String get adminErrorUpdatingRate;
+
+  /// No description provided for @adminEditPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Plan'**
+  String get adminEditPlan;
+
+  /// No description provided for @adminCloversCost.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo (Clovers)'**
+  String get adminCloversCost;
+
+  /// No description provided for @adminAmountToReceive.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto a recibir'**
+  String get adminAmountToReceive;
+
+  /// No description provided for @adminReceptionSimulation.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulación de recepción'**
+  String get adminReceptionSimulation;
+
+  /// No description provided for @adminInvalidCloversCost.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo inválido'**
+  String get adminInvalidCloversCost;
+
+  /// No description provided for @adminInvalidUsdAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto USD inválido'**
+  String get adminInvalidUsdAmount;
+
+  /// No description provided for @adminWithdrawalPlansTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes de Retiro'**
+  String get adminWithdrawalPlansTitle;
+
+  /// No description provided for @adminAvailablePlans.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes disponibles'**
+  String get adminAvailablePlans;
+
+  /// No description provided for @adminBcvExchangeRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa BCV'**
+  String get adminBcvExchangeRate;
+
+  /// No description provided for @adminBcvRateDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa de cambio actual'**
+  String get adminBcvRateDesc;
+
+  /// No description provided for @adminOutdatedRateWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'La tasa puede estar desactualizada'**
+  String get adminOutdatedRateWarning;
+
+  /// No description provided for @adminNewRateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva tasa'**
+  String get adminNewRateLabel;
+
+  /// No description provided for @adminUpdateRateButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar Tasa'**
+  String get adminUpdateRateButton;
+
+  /// No description provided for @adminNewBcvRateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva Tasa BCV'**
+  String get adminNewBcvRateLabel;
+
+  /// No description provided for @adminConfirmWithdrawal.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar Retiro'**
+  String get adminConfirmWithdrawal;
+
+  /// No description provided for @adminRejectWithdrawal.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazar Retiro'**
+  String get adminRejectWithdrawal;
+
+  /// No description provided for @adminWithdrawalConfirmDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar {action} para {amount} USD de {name}'**
+  String adminWithdrawalConfirmDesc(String action, String amount, String name);
+
+  /// No description provided for @adminActionConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar'**
+  String get adminActionConfirm;
+
+  /// No description provided for @adminActionReject.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazar'**
+  String get adminActionReject;
+
+  /// No description provided for @userLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get userLabel;
+
+  /// No description provided for @adminConfirmLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar'**
+  String get adminConfirmLabel;
+
+  /// No description provided for @adminRejectLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazar'**
+  String get adminRejectLabel;
+
+  /// No description provided for @adminPendingRequestsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes'**
+  String get adminPendingRequestsTab;
+
+  /// No description provided for @adminCompletedRequestsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Completados'**
+  String get adminCompletedRequestsTab;
+
+  /// No description provided for @adminFailedRequestsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallidos'**
+  String get adminFailedRequestsTab;
+
+  /// No description provided for @adminAllRequestsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get adminAllRequestsTab;
+
+  /// No description provided for @adminNoRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin solicitudes'**
+  String get adminNoRequests;
+
+  /// No description provided for @adminMethodLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Método'**
+  String get adminMethodLabel;
+
+  /// No description provided for @adminDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get adminDateLabel;
+
+  /// No description provided for @adminConfirmPayment.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar Pago'**
+  String get adminConfirmPayment;
+
+  /// No description provided for @adminGameRequestApproved.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitud aprobada'**
+  String get adminGameRequestApproved;
+
+  /// No description provided for @adminGameRequestRejected.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitud rechazada'**
+  String get adminGameRequestRejected;
+
+  /// No description provided for @adminGameRequestApprovedDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitud {id} aprobada'**
+  String adminGameRequestApprovedDesc(String id);
+
+  /// No description provided for @adminGameRequestRejectedDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitud {id} rechazada'**
+  String adminGameRequestRejectedDesc(String id);
+
+  /// No description provided for @adminProcessedManuallyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Procesado manualmente por el admin'**
+  String get adminProcessedManuallyNote;
+
+  /// No description provided for @adminRejectedByAdminReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazado por el admin'**
+  String get adminRejectedByAdminReason;
+
+  /// No description provided for @adminSelectedLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicación seleccionada'**
+  String get adminSelectedLocation;
+
+  /// No description provided for @adminDefaultMaxParticipants.
+  ///
+  /// In es, this message translates to:
+  /// **'Default: 100'**
+  String get adminDefaultMaxParticipants;
 }
 
 class _AppLocalizationsDelegate

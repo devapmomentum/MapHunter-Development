@@ -69,10 +69,10 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
         if (sizeInMb > 2) {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text(
-                    '⚠️ La imagen es muy grande (máx 2MB). Intenta comprimirla.',
-                    style: TextStyle(color: Colors.white)),
+                    AppLocalizations.of(context)!.adminImageTooLarge,
+                    style: const TextStyle(color: Colors.white)),
                 backgroundColor: AppTheme.warningOrange,
               ),
             );
@@ -100,7 +100,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error al seleccionar imagen: $e')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.adminImageSelectError(e.toString()))),
         );
       }
     }
@@ -171,7 +171,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error al guardar: $e')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.adminSaveSponsorError(e.toString()))),
         );
       }
     } finally {
@@ -209,8 +209,8 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
         elevation: 0,
         title: Text(
           widget.sponsor == null
-              ? "Nuevo Patrocinador"
-              : "Editar Patrocinador",
+              ? AppLocalizations.of(context)!.adminNewSponsorTitle
+              : AppLocalizations.of(context)!.adminEditSponsorTitle,
           style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color),
         ),
         iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyMedium?.color),
@@ -232,7 +232,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                         style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color),
                         decoration: inputDecoration.copyWith(
                           labelText: AppLocalizations.of(context)!.brandNameLabel,
-                          hintText: "Ej. Coca-Cola, Nike...",
+                          hintText: AppLocalizations.of(context)!.adminBrandNameHint,
                           prefixIcon: Icon(Icons.abc, color: Theme.of(context).textTheme.bodyMedium?.color),
                         ),
                         validator: (value) => value == null || value.isEmpty
@@ -246,9 +246,9 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                         dropdownColor: Theme.of(context).cardTheme.color,
                         style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color),
                         decoration: inputDecoration.copyWith(
-                          labelText: "Plan",
+                          labelText: AppLocalizations.of(context)!.planLabel,
                           prefixIcon:
-                              Icon(Icons.star, color: AppTheme.lGoldAction),
+                              const Icon(Icons.star, color: AppTheme.lGoldAction),
                         ),
                         items: [
                           DropdownMenuItem(
@@ -293,8 +293,8 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                       const SizedBox(height: 24),
 
                       _buildImagePicker(
-                        label: "Logo de la Marca",
-                        description: "Visible en listas y créditos.",
+                        label: AppLocalizations.of(context)!.adminBrandLogoLabel,
+                        description: AppLocalizations.of(context)!.adminBrandLogoDesc,
                         type: 'logo',
                         file: _logoFile,
                         bytes: _logoBytes,
@@ -304,8 +304,8 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                       const SizedBox(height: 24),
 
                       _buildImagePicker(
-                        label: "Banner Publicitario",
-                        description: "Banner horizontal para menús.",
+                        label: AppLocalizations.of(context)!.adminAdBannerLabel,
+                        description: AppLocalizations.of(context)!.adminAdBannerDesc,
                         type: 'banner',
                         file: _bannerFile,
                         bytes: _bannerBytes,
@@ -344,9 +344,9 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    "REQUISITO CRÍTICO",
-                                    style: TextStyle(
+                                  Text(
+                                    AppLocalizations.of(context)!.adminCriticalRequirement,
+                                    style: const TextStyle(
                                       color: AppTheme.warningOrange,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 12,
@@ -354,7 +354,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                                     ),
                                   ),
                                   Text(
-                                    "El asset para minijuegos DEBE ser PNG con fondo transparente.",
+                                    AppLocalizations.of(context)!.adminMinigamePngRequirement,
                                     style: TextStyle(
                                       color: Colors.white.withOpacity(0.9),
                                       fontSize: 11,
@@ -369,9 +369,9 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                       const SizedBox(height: 16),
 
                       _buildImagePicker(
-                        label: "Asset Minijuego (La Manzana)",
+                        label: AppLocalizations.of(context)!.adminMinigameAssetLabel,
                         description:
-                            "Imagen PNG con fondo transparente (64x64px recomendado).",
+                            AppLocalizations.of(context)!.adminMinigameAssetDesc,
                         type: 'asset',
                         file: _assetFile,
                         bytes: _assetBytes,
@@ -476,7 +476,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                               Icon(Icons.add_photo_alternate,
                                   color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.3), size: 40),
                               const SizedBox(height: 8),
-                              Text("Toca para subir imagen",
+                              Text(AppLocalizations.of(context)!.adminTapToUpload,
                                   style: TextStyle(
                                       color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))),
                             ],
@@ -546,7 +546,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Vista previa del banner",
+            AppLocalizations.of(context)!.adminBannerPreviewTitle,
             style: TextStyle(
               color: textColor,
               fontWeight: FontWeight.bold,
@@ -562,7 +562,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
               color: Theme.of(context).cardTheme.color,
             ),
             child: Text(
-              "Sube un banner para ver la previsualizacion",
+              AppLocalizations.of(context)!.adminUploadBannerToPreview,
               style: TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12),
               textAlign: TextAlign.center,
             ),
@@ -586,7 +586,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Vista previa del banner",
+          AppLocalizations.of(context)!.adminBannerPreviewTitle,
           style: TextStyle(
             color: textColor,
             fontWeight: FontWeight.bold,

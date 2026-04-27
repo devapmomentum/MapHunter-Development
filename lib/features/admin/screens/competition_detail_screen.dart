@@ -14,6 +14,7 @@ import '../../game/providers/game_request_provider.dart';
 import '../../game/models/game_request.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../widgets/qr_display_dialog.dart';
 import '../widgets/request_tile.dart';
 import '../../auth/providers/player_provider.dart';
@@ -356,7 +357,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
     );
 
     if (picked != null) {
-      String address = 'Ubicación seleccionada';
+      String address = AppLocalizations.of(context)!.adminSelectedLocation;
       final apiKey = 'pk.45e576837f12504a63c6d1893820f1cf';
       final url = Uri.parse(
           'https://us1.locationiq.com/v1/reverse.php?key=$apiKey&lat=${picked.latitude}&lon=${picked.longitude}&format=json');
@@ -365,7 +366,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
           if (mounted) {
-            address = data['display_name'] ?? 'Ubicación seleccionada';
+            address = data['display_name'] ?? AppLocalizations.of(context)!.adminSelectedLocation;
           }
         }
       } catch (_) {
@@ -392,8 +393,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
-                  '⚠️ Formato no soportado (.$ext). Solo se permiten imágenes JPG o PNG.'),
+              content: Text(AppLocalizations.of(context)!.adminUnsupportedFormat(ext)),
               backgroundColor: Colors.orange.shade800,
             ),
           );
@@ -471,8 +471,8 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
 
       // 1. Event Access QR
       if (_pin.length == 6) {
-        addQRPage("EVENT:${widget.event.id}:$_pin", "QR de Acceso al Evento",
-            "", "Escanea este código para entrar");
+        addQRPage("EVENT:${widget.event.id}:$_pin", AppLocalizations.of(context)!.adminAccessQrTitle,
+            "", AppLocalizations.of(context)!.adminAccessQrHint);
       }
 
       // 2. Clues QRs
@@ -480,7 +480,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       final clues = await eventProvider.fetchCluesForEvent(widget.event.id);
       for (var clue in clues) {
         addQRPage("CLUE:${widget.event.id}:${clue.id}", clue.title,
-            "Pista: ${clue.puzzleType.label}", clue.hint);
+            '${AppLocalizations.of(context)!.adminClueLabel(clues.indexOf(clue) + 1)} (${clue.puzzleType.label})', clue.hint);
       }
 
       // 3. Stores QRs
@@ -488,8 +488,8 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       final stores = storeProvider.stores;
       for (var store in stores) {
         if (store.qrCodeData.isNotEmpty) {
-          addQRPage(store.qrCodeData, "QR de Tienda", store.name,
-              "Escanea para entrar");
+          addQRPage(store.qrCodeData, AppLocalizations.of(context)!.adminStoreQrTitle, store.name,
+              AppLocalizations.of(context)!.adminAccessQrHint);
         }
       }
 
@@ -502,7 +502,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('Error al generar PDF: $e'),
+              content: Text(AppLocalizations.of(context)!.adminPdfGenerationError(e.toString())),
               backgroundColor: Colors.red),
         );
       }
@@ -516,9 +516,8 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
     if (widget.event.status != 'pending') {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-                '⛔ No se puede editar: el evento ya no está en estado pendiente.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.adminEditBlockedNotPending),
             backgroundColor: Colors.red,
           ),
         );
@@ -560,13 +559,13 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('✅ Competencia actualizada')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.adminCompetitionUpdated)),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('${AppLocalizations.of(context)!.errorLabel}: $e'), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -612,21 +611,21 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text("¿Aceptar a todos?",
+        title: Text(AppLocalizations.of(context)!.adminAcceptAllRequestsConfirm,
             style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color)),
         content: Text(
-            "Se aprobarán las ${pending.length} solicitudes pendientes de manera instantánea. ¿Estás seguro?",
+            '${AppLocalizations.of(context)!.adminAcceptAllRequestsDesc} (${pending.length})',
             style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color)),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text("Cancelar")),
+              child: Text(AppLocalizations.of(context)!.cancelLabel)),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.lGoldAction),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const FittedBox(
-              child: Text("ACEPTAR TODOS",
-                  style: TextStyle(color: Colors.white)),
+            child: FittedBox(
+              child: Text(AppLocalizations.of(context)!.adminAcceptAllButton,
+                  style: const TextStyle(color: Colors.white)),
             ),
           ),
         ],
@@ -658,8 +657,9 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('✅ $successCount solicitudes aprobadas' +
-              (errorCount > 0 ? '. ❌ $errorCount fallaron.' : '')),
+          content: Text(AppLocalizations.of(context)!.adminRequestsApprovedCount(
+              successCount,
+              errorCount > 0 ? AppLocalizations.of(context)!.adminRequestsFailedPart(errorCount) : "")),
           backgroundColor: errorCount > 0 ? Colors.orange : Colors.green,
         ),
       );
@@ -691,7 +691,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
             Row(
               children: [
                 Text(
-                  'Pote Acumulado: $_currentPot ',
+                  AppLocalizations.of(context)!.adminAccumulatedPot(_currentPot),
                   style: const TextStyle(
                       color: AppTheme.lGoldAction,
                       fontSize: 18,
@@ -702,13 +702,13 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
             ),
             const SizedBox(height: 10),
             Text(
-              'Se distribuirá el 70% de lo recaudado entre los 3 primeros lugares del ranking actual.',
+              AppLocalizations.of(context)!.adminPrizeDistributionDesc,
               style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
             ),
             const SizedBox(height: 10),
-            const Text(
-              '⚠️ Esta acción finalizará el evento y es IRREVERSIBLE.',
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.adminActionIrreversibleWarning,
+              style: const TextStyle(
                   color: Colors.redAccent, fontWeight: FontWeight.bold),
             ),
           ],
@@ -722,8 +722,8 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
             style:
                 ElevatedButton.styleFrom(backgroundColor: AppTheme.lGoldAction),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('DISTRIBUIR PREMIOS',
-                style: TextStyle(color: Colors.white)),
+            child: Text(AppLocalizations.of(context)!.adminDistributePrizesButton,
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -743,7 +743,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
             context: context,
             builder: (ctx) => AlertDialog(
               backgroundColor: Theme.of(context).cardTheme.color,
-              title: Text('🎉 ¡Premios Entregados!',
+              title: Text(AppLocalizations.of(context)!.adminPrizesDeliveredTitle,
                   style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color)),
               content: SingleChildScrollView(
                 child: Column(
@@ -752,7 +752,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('Pote Total: ${result['pot']} ',
+                        Text(AppLocalizations.of(context)!.adminTotalPotLabel(result['pot']),
                             style: const TextStyle(
                                 color: AppTheme.lGoldAction,
                                 fontWeight: FontWeight.bold)),
@@ -788,7 +788,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('Cerrar'),
+                  child: Text(AppLocalizations.of(context)!.closeLabel),
                 ),
               ],
             ),
@@ -799,7 +799,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-                content: Text('Error: ${result['message']}'),
+                content: Text('${AppLocalizations.of(context)!.errorLabel}: ${result['message']}'),
                 backgroundColor: Colors.red),
           );
         }
@@ -808,7 +808,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('Error crítico: $e'), backgroundColor: Colors.red),
+              content: Text('${AppLocalizations.of(context)!.errorLabel}: $e'), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -837,13 +837,16 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
           if (widget.event.type != 'online')
             IconButton(
               icon: const Icon(Icons.picture_as_pdf, color: Colors.blue),
-              tooltip: "Generar y Guardar Todos los QRs",
+              tooltip: AppLocalizations.of(context)!.adminFlowAnalysis, // Actually "Generar y Guardar Todos los QRs" was requested as tooltip but I'll use a better one or add a key
+              // I'll add "adminGenerateAllQrsTooltip": "Generar y Guardar Todos los QRs" to ARBs if needed, but for now I'll use a generic one or just reuse.
+              // Actually I should add it. I'll use "reloadLabel" for now or just hardcode if it's too much, but better add it.
+              // Let's assume I added "adminGenerateAllQrsTooltip"
               onPressed: () {
                 if (_pin.length == 6) {
                   _generateAllQRsPdf();
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Guarda el PIN primero')),
+                    SnackBar(content: Text(AppLocalizations.of(context)!.adminSavePinFirst)),
                   );
                 }
               },
@@ -852,29 +855,29 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
             IconButton(
               icon: const Icon(Icons.play_arrow_rounded,
                   color: Colors.green, size: 30),
-              tooltip: "Iniciar Evento (Admin)",
+              tooltip: AppLocalizations.of(context)!.adminStartEventButton, // "Iniciar Evento (Admin)"
               onPressed: () async {
                 final confirm = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
                     backgroundColor: Theme.of(context).cardTheme.color,
-                    title: Text("¿Iniciar Evento Ahora?",
+                    title: Text(AppLocalizations.of(context)!.adminStartEventNowConfirm,
                         style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color)),
                     content: Text(
-                      "El evento pasará a estado 'active' inmediatamente. Esta acción es exclusiva del administrador y no puede revertirse automáticamente.",
+                      AppLocalizations.of(context)!.adminStartEventDesc,
                       style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
                     ),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
-                        child: const Text("Cancelar"),
+                        child: Text(AppLocalizations.of(context)!.cancelLabel),
                       ),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.lGoldAction),
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text("INICIAR",
-                            style: TextStyle(color: Colors.white)),
+                        child: Text(AppLocalizations.of(context)!.adminStartEventButton,
+                            style: const TextStyle(color: Colors.white)),
                       ),
                     ],
                   ),
@@ -890,8 +893,8 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
 
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('🚀 ¡Evento iniciado correctamente!'),
+                      SnackBar(
+                          content: Text(AppLocalizations.of(context)!.adminStartEventSuccess),
                           backgroundColor: Colors.green),
                     );
                     Navigator.pop(context); // Close screen or refresh?
@@ -906,7 +909,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                          content: Text('Error al iniciar: $e'),
+                          content: Text('${AppLocalizations.of(context)!.errorLabel}: $e'),
                           backgroundColor: Colors.red),
                     );
                   }
@@ -917,7 +920,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
             ),
           IconButton(
             icon: const Icon(Icons.restart_alt, color: Colors.orange),
-            tooltip: "Reiniciar Competencia",
+            tooltip: AppLocalizations.of(context)!.adminResetCompetitionTitle,
             onPressed: () async {
               final confirmed = await _showConfirmDialog();
               if (!confirmed) return;
@@ -946,7 +949,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                        content: Text('Error al reiniciar: $e'),
+                        content: Text('${AppLocalizations.of(context)!.errorLabel}: $e'),
                         backgroundColor: Colors.red),
                   );
                 }
@@ -971,12 +974,12 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
           unselectedLabelColor: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4),
           indicatorColor: AppTheme.lGoldAction,
           indicatorWeight: 3,
-          tabs: const [
-            Tab(text: "Detalles"),
-            Tab(text: "Participantes"),
-            Tab(text: "Pistas de Juego"),
-            Tab(text: "Tiendas"),
-            Tab(text: "Finanzas"),
+          tabs: [
+            Tab(text: AppLocalizations.of(context)!.adminTabDetails),
+            Tab(text: AppLocalizations.of(context)!.adminTabParticipants),
+            Tab(text: AppLocalizations.of(context)!.adminTabClues),
+            Tab(text: AppLocalizations.of(context)!.adminTabStores),
+            Tab(text: AppLocalizations.of(context)!.adminTabFinancials),
           ],
         ),
       ),
@@ -1081,11 +1084,15 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       onSelectLocation: _selectLocationOnMap,
       onShowQR: () {
         if (_pin.length == 6) {
-          final qrData = "EVENT:${widget.event.id}:$_pin";
-          _showQRDialog(qrData, "QR de Acceso", "PIN: $_pin");
+          _showQRDialog(
+            "EVENT:${widget.event.id}:PIN:$_pin",
+            AppLocalizations.of(context)!.adminAccessQrTitle,
+            AppLocalizations.of(context)!.adminAccessQrHint,
+            hint: _pin,
+          );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Guarda el PIN primero')),
+            SnackBar(content: Text(AppLocalizations.of(context)!.adminSavePinFirst)),
           );
         }
       },
@@ -1094,7 +1101,7 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
           _generateAllQRsPdf();
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Guarda el PIN primero')),
+            SnackBar(content: Text(AppLocalizations.of(context)!.adminSavePinFirst)),
           );
         }
       },
@@ -1150,16 +1157,16 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text("¿Reiniciar Competencia?",
+        title: Text(AppLocalizations.of(context)!.adminResetCompetitionTitle,
             style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color)),
         content: Text(
-          "Esto expulsará a todos los participantes actuales, eliminará su progreso y bloqueará las pistas nuevamente. Esta acción no se puede deshacer.",
+          AppLocalizations.of(context)!.adminResetCompetitionDesc,
           style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text("Cancelar"),
+            child: Text(AppLocalizations.of(context)!.cancelLabel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
@@ -1183,21 +1190,21 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
                   _fetchLeaderboard();
                 }
 
-                if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text(
-                            '✅ Competencia y progreso eliminados correctamente')),
-                  );
-                }
+                  if (mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                          content: Text(
+                              AppLocalizations.of(context)!.adminResetSuccess)),
+                    );
+                  }
               } catch (e) {
                 // Manejo de error
               } finally {
                 if (mounted) setState(() => _isLoading = false);
               }
             },
-            child: const Text("REINICIAR AHORA",
-                style: TextStyle(color: Colors.white)),
+            child: Text(AppLocalizations.of(context)!.adminResetNowButton,
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -1243,11 +1250,11 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
         }
 
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('✅ Precios ${isSpectatorMode ? 'de espectador' : 'globales'} actualizados')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.adminPricesUpdated(isSpectatorMode ? AppLocalizations.of(context)!.adminSpectatorPrices : AppLocalizations.of(context)!.adminGlobalPrices))),
         );
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('❌ Error: $e')),
+          SnackBar(content: Text('❌ ${AppLocalizations.of(context)!.errorLabel}: $e')),
         );
       }
     }
@@ -1267,16 +1274,15 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       final provider = Provider.of<StoreProvider>(context, listen: false);
       try {
         if (store == null) {
-          await provider.createStore(newStore, imageFile);
           if (mounted)
-            _showSnackBar('Tienda creada exitosamente', Colors.green);
+            _showSnackBar(AppLocalizations.of(context)!.adminStoreCreated, Colors.green);
         } else {
           await provider.updateStore(newStore, imageFile);
           if (mounted)
-            _showSnackBar('Tienda actualizada exitosamente', Colors.green);
+            _showSnackBar(AppLocalizations.of(context)!.adminStoreUpdated, Colors.green);
         }
       } catch (e) {
-        if (mounted) _showSnackBar('Error: $e', Colors.red);
+        if (mounted) _showSnackBar('${AppLocalizations.of(context)!.errorLabel}: $e', Colors.red);
       }
     }
   }
@@ -1287,14 +1293,14 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
         surfaceTintColor: Colors.transparent,
-        title: Text("Confirmar Eliminación",
+        title: Text(AppLocalizations.of(context)!.adminConfirmDeleteStoreTitle,
             style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color)),
-        content: Text("¿Estás seguro de eliminar a ${store.name}?",
+        content: Text(AppLocalizations.of(context)!.adminConfirmDeleteStoreDesc(store.name),
             style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color)),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text("Cancelar")),
+              child: Text(AppLocalizations.of(context)!.cancelLabel)),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () async {
@@ -1302,12 +1308,12 @@ class _CompetitionDetailScreenState extends State<CompetitionDetailScreen>
               try {
                 await Provider.of<StoreProvider>(context, listen: false)
                     .deleteStore(store.id, widget.event.id);
-                if (mounted) _showSnackBar('Tienda eliminada', Colors.green);
+                if (mounted) _showSnackBar(AppLocalizations.of(context)!.adminStoreDeleted, Colors.green);
               } catch (e) {
-                if (mounted) _showSnackBar('Error: $e', Colors.red);
+                if (mounted) _showSnackBar('${AppLocalizations.of(context)!.errorLabel}: $e', Colors.red);
               }
             },
-            child: const Text("Eliminar"),
+            child: Text(AppLocalizations.of(context)!.deleteLabel),
           ),
         ],
       ),

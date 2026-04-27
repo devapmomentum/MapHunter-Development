@@ -380,7 +380,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                                   title: Text(log.actionType,
                                       style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 14)),
                                   subtitle: Text(
-                                    'Por: ${log.adminEmail ?? log.adminId ?? 'Sistema'} \nTabla: ${log.targetTable}',
+                                    '${AppLocalizations.of(context)!.adminByLabel} ${log.adminEmail ?? log.adminId ?? AppLocalizations.of(context)!.adminSystemLabel} \n${AppLocalizations.of(context)!.adminTableLabel} ${log.targetTable}',
                                     style: TextStyle(fontSize: 12, color: secondaryTextColor?.withOpacity(0.6)),
                                   ),
                                   trailing: Column(

@@ -36,7 +36,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error al cargar patrocinadores: $e')),
+          SnackBar(content: Text('${AppLocalizations.of(context)!.adminErrorLoadingSponsors}: $e')),
         );
       }
     }
@@ -53,7 +53,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
         title: Text(AppLocalizations.of(context)!.deleteSponsor,
             style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
         content: Text(
-          '¿Estás seguro de que deseas eliminar a "${sponsor.name}"?\n\nEsta acción no se puede deshacer.',
+          AppLocalizations.of(context)!.adminDeleteSponsorConfirm(sponsor.name),
           style: TextStyle(color: textColor?.withOpacity(0.7))),
         actions: [
           TextButton(
@@ -82,7 +82,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error al eliminar: $e')),
+            SnackBar(content: Text('${AppLocalizations.of(context)!.adminErrorDeletingSponsor}: $e')),
           );
         }
       }

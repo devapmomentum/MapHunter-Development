@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../game/widgets/minigames/drink_mixer_minigame.dart';
 import '../../../game/models/clue.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class DrinkMixerConfigScreen extends StatefulWidget {
   const DrinkMixerConfigScreen({super.key});
@@ -28,7 +29,7 @@ class _DrinkMixerConfigScreenState extends State<DrinkMixerConfigScreen> {
           onSuccess: () {
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('¡Mezcla perfecta! Cliente satisfecho.')),
+              SnackBar(content: Text(AppLocalizations.of(context)!.adminMixerPerfect)),
             );
           },
         ),
@@ -40,7 +41,7 @@ class _DrinkMixerConfigScreenState extends State<DrinkMixerConfigScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Configurar Cócteles de Neón'),
+        title: Text(AppLocalizations.of(context)!.adminNeonMixologyTitle),
         backgroundColor: Colors.black,
       ),
       body: Padding(
@@ -48,14 +49,14 @@ class _DrinkMixerConfigScreenState extends State<DrinkMixerConfigScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Ajustes del Minijuego',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            Text(
+              AppLocalizations.of(context)!.adminMinigameSettings,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
             
             // Tiempo Limite
-            Text('Tiempo Límite: ${_timeLimit.toInt()} segundos'),
+            Text(AppLocalizations.of(context)!.adminTimeLimitLabel(_timeLimit.toInt())),
             Slider(
               value: _timeLimit,
               min: 30,
@@ -75,7 +76,7 @@ class _DrinkMixerConfigScreenState extends State<DrinkMixerConfigScreen> {
               child: ElevatedButton.icon(
                 onPressed: _testMinigame,
                 icon: const Icon(Icons.local_bar),
-                label: const Text('PROBAR MEZCLADOR'),
+                label: Text(AppLocalizations.of(context)!.adminTestMixerButton),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.pinkAccent,
                   foregroundColor: Colors.white,
@@ -86,18 +87,18 @@ class _DrinkMixerConfigScreenState extends State<DrinkMixerConfigScreen> {
             ),
             
             const SizedBox(height: 20),
-            const Card(
+            Card(
               color: Colors.white10,
               child: Padding(
-                padding: EdgeInsets.all(15.0),
+                padding: const EdgeInsets.all(15.0),
                 child: Column(
                   children: [
-                    Icon(Icons.info_outline, color: Colors.blueAccent),
-                    SizedBox(height: 10),
+                    const Icon(Icons.info_outline, color: Colors.blueAccent),
+                    const SizedBox(height: 10),
                     Text(
-                      'Este minijuego desafía al jugador a mezclar colores primarios (Rojo, Azul, Amarillo) para igualar un cóctel objetivo generado aleatoriamente.',
+                      AppLocalizations.of(context)!.adminMixerDescription,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white70),
+                      style: const TextStyle(color: Colors.white70),
                     ),
                   ],
                 ),

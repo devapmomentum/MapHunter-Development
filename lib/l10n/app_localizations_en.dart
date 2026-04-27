@@ -3364,10 +3364,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get saveLabel => 'SAVE';
+  String get saveLabel => 'Save';
 
   @override
-  String get cancelLabel => 'CANCEL';
+  String get cancelLabel => 'Cancel';
 
   @override
   String get approveLabel => 'APPROVE';
@@ -3570,7 +3570,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allLabel => 'All';
 
   @override
-  String get adminLabel => 'Admin';
+  String get adminLabel => 'ADMINISTRATION';
 
   @override
   String get anyDateLabel => 'Any Date';
@@ -4140,4 +4140,1535 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get buyButton => 'BUY';
+
+  @override
+  String get adminControlPanelAccess => 'Control panel access';
+
+  @override
+  String get adminEmailLabel => 'Administrative Email';
+
+  @override
+  String get adminPleaseEnterEmail => 'Please enter your email';
+
+  @override
+  String get adminEnterPanelButton => 'ENTER THE PANEL';
+
+  @override
+  String get adminEnterAsPlayer => 'Enter as Player';
+
+  @override
+  String get closeLabel => 'Close';
+
+  @override
+  String get reloadLabel => 'Recargar';
+
+  @override
+  String get retryLabel => 'Reintentar';
+
+  @override
+  String get editLabel => 'Editar';
+
+  @override
+  String get adminByLabel => 'Made by';
+
+  @override
+  String get adminSystemLabel => 'System';
+
+  @override
+  String get adminTableLabel => 'Board';
+
+  @override
+  String get adminPriceLabel => 'Price (USD)';
+
+  @override
+  String get adminCloversQuantityLabel => 'Number of Clovers';
+
+  @override
+  String get adminActivePlan => 'Active Plan';
+
+  @override
+  String get adminVisibleToUsers => 'Visible to users';
+
+  @override
+  String get adminHiddenFromUsers => 'Hidden from users';
+
+  @override
+  String get adminInvalidPrice => 'Invalid price';
+
+  @override
+  String get adminInvalidQuantity => 'Invalid quantity';
+
+  @override
+  String get adminPlansManagementTitle => 'Clover Plan Management';
+
+  @override
+  String get adminCloverPlansTitle => 'Available Plans';
+
+  @override
+  String get adminInactiveStatus => 'IDLE';
+
+  @override
+  String get adminSavePinFirst =>
+      'You must save the PIN before starting the event';
+
+  @override
+  String get adminAccessQrTitle => 'Access QR';
+
+  @override
+  String get adminAccessQrHint => 'Scan to enter';
+
+  @override
+  String get adminManageCompetitionsTitle => 'Manage Competencies';
+
+  @override
+  String get adminStatusInProgress => 'In Progress';
+
+  @override
+  String get adminStatusUpcoming => 'Next';
+
+  @override
+  String get adminStatusFinished => 'Finished';
+
+  @override
+  String get adminFilterEventType => 'Event Type';
+
+  @override
+  String get adminFilterAll => 'All types';
+
+  @override
+  String get adminFilterOnline => 'On-line';
+
+  @override
+  String get adminFilterOnSite => 'In person';
+
+  @override
+  String get adminSearchHint => 'Search by title...';
+
+  @override
+  String get adminNoCompetitionsFound => 'No skills found';
+
+  @override
+  String get adminNoLocation => 'Location not specified';
+
+  @override
+  String get adminViewDetailsAndRequests => 'SEE DETAILS AND REQUESTS';
+
+  @override
+  String get adminLogoutConfirmTitle => 'Sign Out';
+
+  @override
+  String get adminLogoutConfirmDesc =>
+      'Are you sure you want to exit the administration panel?';
+
+  @override
+  String get adminRoleAdmin => 'ADMINISTRATOR';
+
+  @override
+  String get adminRoleStaff => 'STAFF';
+
+  @override
+  String get adminPlayerModeTooltip => 'Go to Player Mode';
+
+  @override
+  String get adminLogoutTooltip => 'Sign Out';
+
+  @override
+  String get adminStatActiveUsers => 'Active Users';
+
+  @override
+  String get adminStatCreatedEvents => 'Created Events';
+
+  @override
+  String get adminStatTreasury => 'Treasury';
+
+  @override
+  String get adminStatTreasuryDesc => 'Funds accumulated on the platform.';
+
+  @override
+  String get adminStatGrossIncome => 'Gross Income';
+
+  @override
+  String get adminStatGrossIncomeDesc => 'Total collected by the platform.';
+
+  @override
+  String get adminStatPendingRequests => 'Pending Requests';
+
+  @override
+  String get adminMinigameMemoryTitle => 'Memory Sequence';
+
+  @override
+  String get adminMinigameMemorySubtitle => 'Pattern Repeat Challenge';
+
+  @override
+  String get adminMinigameCocktailTitle => 'Cocktail Mixer';
+
+  @override
+  String get adminMinigameCocktailSubtitle => 'Color mixing game';
+
+  @override
+  String get adminMinigamesTitle => 'Minigame Management';
+
+  @override
+  String get adminMinigamesSubtitle =>
+      'Configure the parameters of the games included in the competitions.';
+
+  @override
+  String get adminCreateEventTitle => 'Create Event';
+
+  @override
+  String get adminCreateEventSubtitle =>
+      'Set up the details of your new competition.';
+
+  @override
+  String get adminEventModality => 'Event Modality';
+
+  @override
+  String get adminEventOnSite => 'In person';
+
+  @override
+  String get adminEventOnline => 'On-line';
+
+  @override
+  String get adminBasicInfo => 'Basic Information';
+
+  @override
+  String get adminEventTitleLabel => 'Event Title';
+
+  @override
+  String get adminEventTitleHint => 'Ex. Great Race Asthoria';
+
+  @override
+  String get adminDescriptionLabel => 'Description';
+
+  @override
+  String get adminDescriptionHint => 'Explain what the event is about...';
+
+  @override
+  String get adminSponsorsLabel => 'Sponsors';
+
+  @override
+  String get adminSponsorsSubtitleEnabled => 'Enabled sponsors';
+
+  @override
+  String get adminSponsorsSubtitleDisabled => 'No sponsors';
+
+  @override
+  String get adminSelectiveSponsorsLabel => 'Manual Sponsor Selection';
+
+  @override
+  String get adminSelectiveSponsorsSubtitleEnabled =>
+      'Manually selected sponsors';
+
+  @override
+  String get adminSelectiveSponsorsSubtitleDisabled =>
+      'All active sponsors will be used';
+
+  @override
+  String get adminNoActiveSponsors => 'There are no active sponsors';
+
+  @override
+  String get adminDateTimeLabel => 'Start Date and Time';
+
+  @override
+  String get adminImageSelected => 'Selected image';
+
+  @override
+  String get adminSelectCoverImage => 'Select cover image';
+
+  @override
+  String get adminGameConfig => 'Game Settings';
+
+  @override
+  String get adminMaxParticipants => 'Maximum Participants';
+
+  @override
+  String get adminRequiredField => 'Required field';
+
+  @override
+  String get adminInvalidVal => 'Invalid value';
+
+  @override
+  String get adminBetPrice => 'Bet Price';
+
+  @override
+  String get adminEntryFee => 'Entry Price';
+
+  @override
+  String get adminFreeEntry => 'Leave empty for FREE';
+
+  @override
+  String get adminCreateEventSuccess => 'Event created successfully';
+
+  @override
+  String get adminClueType => 'Clue Type';
+
+  @override
+  String get adminMinigameType => 'Minigame Type';
+
+  @override
+  String get adminEventTitle => 'Event Title';
+
+  @override
+  String get adminSummaryTab => 'Summary';
+
+  @override
+  String get adminSettingsTab => 'Settings';
+
+  @override
+  String get adminLocationsTab => 'Locations';
+
+  @override
+  String get adminBasicInfoTab => 'Basic Info';
+
+  @override
+  String get adminWinnersCount => 'Number of Winners';
+
+  @override
+  String adminPlanUpdated(String name) {
+    return 'Updated $name plan';
+  }
+
+  @override
+  String adminEditCloverPlan(String name) {
+    return 'Edit Plan: $name';
+  }
+
+  @override
+  String adminCloversLabelCount(int count) {
+    return '$count Clovers';
+  }
+
+  @override
+  String adminPlanLabel(String type) {
+    return 'Plan: $type';
+  }
+
+  @override
+  String adminMinVal(int n) {
+    return 'Minimum: $n';
+  }
+
+  @override
+  String adminMaxVal(int n) {
+    return 'Maximum: $n';
+  }
+
+  @override
+  String adminCreateEventError(String msg) {
+    return 'Error creating event: $msg';
+  }
+
+  @override
+  String adminClueStep(String type, int current, int total) {
+    return '$type $current of $total';
+  }
+
+  @override
+  String adminPrizeLabel(int number) {
+    return 'Award #$number';
+  }
+
+  @override
+  String get adminPrizesConfig => 'Prize Settings';
+
+  @override
+  String get adminAccessPin => 'Access PIN';
+
+  @override
+  String get adminGenerateQR => 'Generate QR';
+
+  @override
+  String get adminInitialClue => 'Initial Track';
+
+  @override
+  String get adminMinigameGenerator => 'Minigame Generator';
+
+  @override
+  String get adminClueGenerator => 'Track Generator';
+
+  @override
+  String get adminGenerate => 'TRIGGER';
+
+  @override
+  String get adminChallengeType => 'Challenge Type';
+
+  @override
+  String get adminClueTitle => 'Track Title';
+
+  @override
+  String get adminHangmanClue => 'Hangman\'s Clue';
+
+  @override
+  String get adminClueInstruction => 'Track Instruction';
+
+  @override
+  String get adminXpReward => 'XP Reward';
+
+  @override
+  String get adminGeolocation => 'Geolocation';
+
+  @override
+  String get adminLocationHintLabel => 'Location Reference';
+
+  @override
+  String get adminLatitude => 'Latitude';
+
+  @override
+  String get adminLongitude => 'Length';
+
+  @override
+  String get adminUseEventLocation => 'Use Event Location';
+
+  @override
+  String get adminMyLocation => 'My Location';
+
+  @override
+  String get adminAlliedStores => 'Allied Stores';
+
+  @override
+  String get adminNoStoresAdded => 'No stores added';
+
+  @override
+  String get adminViewStoreQR => 'See Store QR';
+
+  @override
+  String get adminAddStore => 'Add Store';
+
+  @override
+  String get adminPlayerStorePrices => 'Player Store Prices';
+
+  @override
+  String get adminPlayerStoreSubtitle => 'Set the costs of powers for players';
+
+  @override
+  String get adminSpectatorPrices => 'Spectator Prices';
+
+  @override
+  String get adminSpectatorPricesSubtitle => 'Set costs for viewers';
+
+  @override
+  String get adminPublishButton => 'POST COMPETITION';
+
+  @override
+  String get adminSystemTitle => 'MANAGEMENT SYSTEM';
+
+  @override
+  String get adminSystemSubtitle => 'Control panel and global management';
+
+  @override
+  String get adminWelcomeTitle => 'Welcome to the Control Panel';
+
+  @override
+  String get adminWelcomeSubtitle =>
+      'Manage events, users and the platform\'s economy';
+
+  @override
+  String get adminDashboard => 'Dashboard';
+
+  @override
+  String get adminCompetitions => 'Competencies';
+
+  @override
+  String get adminOnlineMode => 'Online Mode';
+
+  @override
+  String get adminUsers => 'Users';
+
+  @override
+  String get adminCloverPlans => 'Clubs Plans';
+
+  @override
+  String get adminWithdrawalPlans => 'Withdrawals';
+
+  @override
+  String get adminGameRequests => 'Requests';
+
+  @override
+  String get adminOutflow => 'Expenses';
+
+  @override
+  String get adminStripeOrders => 'Stripe Orders';
+
+  @override
+  String get adminMerchandise => 'Commodity';
+
+  @override
+  String get adminMetrics => 'Metrics';
+
+  @override
+  String get adminMinigames => 'Minigames';
+
+  @override
+  String get adminSponsors => 'Sponsors';
+
+  @override
+  String get adminAuditLogs => 'Audit';
+
+  @override
+  String get adminSettings => 'Settings';
+
+  @override
+  String adminWinnerRecommendation(int rec, int max) {
+    return 'Recommended: $rec winners for $max participants';
+  }
+
+  @override
+  String adminPinGenerated(String pin) {
+    return 'Generated PIN: $pin';
+  }
+
+  @override
+  String adminMinClueWarning(String type) {
+    return 'At least one $type is required';
+  }
+
+  @override
+  String adminProductsCount(int count) {
+    return '$count products';
+  }
+
+  @override
+  String adminDefaultPrice(int price) {
+    return 'Base price: $price ☘️';
+  }
+
+  @override
+  String adminUnsupportedFormat(String ext) {
+    return 'Unsupported format: $ext';
+  }
+
+  @override
+  String adminClueLabel(int index) {
+    return 'Track $index';
+  }
+
+  @override
+  String get adminStoreQrTitle => 'Store QR';
+
+  @override
+  String adminPdfGenerationError(String e) {
+    return 'PDF generation error: $e';
+  }
+
+  @override
+  String get adminEditBlockedNotPending =>
+      'You cannot edit an event that is no longer pending';
+
+  @override
+  String get adminCompetitionUpdated => 'Updated competition';
+
+  @override
+  String get adminAcceptAllRequestsConfirm => 'Approve all?';
+
+  @override
+  String get adminAcceptAllRequestsDesc =>
+      'All pending registration requests will be approved.';
+
+  @override
+  String get adminAcceptAllButton => 'Approve All';
+
+  @override
+  String adminRequestsApprovedCount(int successCount, String failedPart) {
+    return '$successCount requests approved.$failedPart';
+  }
+
+  @override
+  String adminRequestsFailedPart(int count) {
+    return ' $count failed.';
+  }
+
+  @override
+  String adminAccumulatedPot(int pot) {
+    return 'Accumulated pot: $pot';
+  }
+
+  @override
+  String get adminPrizeDistributionDesc =>
+      'Distribute the accumulated jackpot among the winners.';
+
+  @override
+  String get adminActionIrreversibleWarning => 'This action is irreversible.';
+
+  @override
+  String get adminDistributePrizesButton => 'Distribute Prizes';
+
+  @override
+  String get adminPrizesDeliveredTitle => 'Prizes awarded';
+
+  @override
+  String adminTotalPotLabel(String amount) {
+    return 'Total Jackpot: $amount';
+  }
+
+  @override
+  String get adminFlowAnalysis => 'Flow Analysis';
+
+  @override
+  String get adminStartEventButton => 'Start Event';
+
+  @override
+  String get adminStartEventNowConfirm => 'Start now?';
+
+  @override
+  String get adminStartEventDesc =>
+      'The event will begin immediately for all participants.';
+
+  @override
+  String get adminStartEventSuccess => 'Event started successfully';
+
+  @override
+  String get adminResetCompetitionTitle => 'Restart Competition';
+
+  @override
+  String get adminTabDetails => 'Details';
+
+  @override
+  String get adminTabParticipants => 'Participants';
+
+  @override
+  String get adminTabClues => 'Tracks';
+
+  @override
+  String get adminTabStores => 'Stores';
+
+  @override
+  String get adminTabFinancials => 'Finance';
+
+  @override
+  String get adminResetCompetitionDesc =>
+      'All progress will be erased and returned to pending status.';
+
+  @override
+  String get adminResetSuccess => 'Competition restarted';
+
+  @override
+  String get adminResetNowButton => 'Reboot Now';
+
+  @override
+  String adminPricesUpdated(String type) {
+    return 'Prices updated: $type';
+  }
+
+  @override
+  String get adminGlobalPrices => 'Global Prices';
+
+  @override
+  String get adminStoreCreated => 'Store created';
+
+  @override
+  String get adminStoreUpdated => 'Updated store';
+
+  @override
+  String get adminConfirmDeleteStoreTitle => 'Delete Store';
+
+  @override
+  String adminConfirmDeleteStoreDesc(String name) {
+    return 'Are you sure you want to delete store $name?';
+  }
+
+  @override
+  String get adminStoreDeleted => 'Store removed';
+
+  @override
+  String get adminDeleteEventConfirmTitle => 'Delete Event';
+
+  @override
+  String adminDeleteEventConfirmDesc(String name) {
+    return 'Are you sure you want to remove the $name event?';
+  }
+
+  @override
+  String get adminDeleteEventSuccess => 'Deleted event';
+
+  @override
+  String adminDeleteEventError(String error) {
+    return 'Error deleting event: $error';
+  }
+
+  @override
+  String get adminTimeFilterToday => 'Today';
+
+  @override
+  String get adminTimeFilterWeek => 'Week';
+
+  @override
+  String get adminOnlineEventHistory => 'Online Event History';
+
+  @override
+  String adminEventsAtHour(int real, int avg) {
+    return 'Real: $real | Avg: $avg';
+  }
+
+  @override
+  String get adminClearFilter => 'Clean Filter';
+
+  @override
+  String get adminHourlyDistributionReal => 'Real Distribution';
+
+  @override
+  String get adminHourlyDistributionAvg => 'Daily Average';
+
+  @override
+  String get adminHourlyChartTapTooltip => 'Events';
+
+  @override
+  String get adminHourlyChartAvgTooltip => 'Average';
+
+  @override
+  String get adminParticipantsLabel => 'Participants';
+
+  @override
+  String get averageLabel => 'Promedio';
+
+  @override
+  String get adminEventMetricsTitle => 'Event Metrics';
+
+  @override
+  String get adminTotalEvents => 'Total Events';
+
+  @override
+  String get adminPeakHourVzla => 'Peak Hour (Vzla)';
+
+  @override
+  String get adminTimeFilterAll => 'All';
+
+  @override
+  String get adminNoEventsForFilter => 'There are no events for this filter';
+
+  @override
+  String get adminExchangeRateTitle => 'Exchange Rate';
+
+  @override
+  String get adminGatewayFeeTitle => 'Catwalk Commission';
+
+  @override
+  String get adminRechargeButtonTitle => 'Balance Top-Ups';
+
+  @override
+  String get adminMerchandiseStoreTitle => 'Merchandise Store';
+
+  @override
+  String get adminPaymentMethodsTitle => 'Payment Methods';
+
+  @override
+  String get adminPagoMovilTitle => 'Mobile Payment Data';
+
+  @override
+  String get adminVersionControlTitle => 'Version Control';
+
+  @override
+  String get adminPowerBasePricesTitle => 'Power Base Prices';
+
+  @override
+  String get adminMinigameTimingTitle => 'Minigame Times';
+
+  @override
+  String get adminPaymentMethodsUpdated => 'Updated payment methods';
+
+  @override
+  String get adminPaymentMethodsUpdateError => 'Error updating payment methods';
+
+  @override
+  String get adminInvalidFormat => 'Invalid format';
+
+  @override
+  String get adminVersionConfigUpdated => 'Updated version settings';
+
+  @override
+  String get adminVersionConfigUpdateError => 'Error updating version settings';
+
+  @override
+  String get adminRechargeEnabled => 'Recharges enabled';
+
+  @override
+  String get adminRechargeDisabled => 'Recharges disabled';
+
+  @override
+  String get adminRechargeUpdateError => 'Error updating refills';
+
+  @override
+  String get adminStoreEnabled => 'Store enabled';
+
+  @override
+  String get adminStoreDisabled => 'Store disabled';
+
+  @override
+  String get adminStoreUpdateError => 'Error updating store';
+
+  @override
+  String get adminMinigameTimeInvalid => 'Invalid minigame times';
+
+  @override
+  String get adminConfigSavedSuccess => 'Saved Settings';
+
+  @override
+  String get adminConfigSavedError => 'Error saving configuration';
+
+  @override
+  String get adminGlobalConfigTitle => 'Global Settings';
+
+  @override
+  String get adminGlobalConfigSubtitle =>
+      'System settings and general parameters';
+
+  @override
+  String get adminExpandAll => 'Expand all';
+
+  @override
+  String get adminCollapseAll => 'Collapse all';
+
+  @override
+  String get adminSearchSectionHint => 'Search section...';
+
+  @override
+  String get adminSaveConfig => 'Save Settings';
+
+  @override
+  String get adminExchangeRateDesc =>
+      'Official exchange rate for Bs/USD conversions.';
+
+  @override
+  String get adminEnterValidValue => 'Please enter a valid value';
+
+  @override
+  String get adminGatewayFeeDesc =>
+      'Commission percentage charged by the payment gateway.';
+
+  @override
+  String get adminGatewayFeeWarning =>
+      'This value directly affects the final cost for the user.';
+
+  @override
+  String get adminRechargeAvailable => 'Refills Available';
+
+  @override
+  String get adminRechargeMaintenance => 'Maintenance Recharges';
+
+  @override
+  String get adminStoreVisible => 'Visible Store';
+
+  @override
+  String get adminStoreHidden => 'Hidden Store';
+
+  @override
+  String get adminStoreVisibilityControl =>
+      'Controls whether users see the store tab.';
+
+  @override
+  String get adminEnableDisableMethods => 'Enable/Disable Methods';
+
+  @override
+  String get adminPurchaseFlow => 'Purchase Flow (Income)';
+
+  @override
+  String get adminWithdrawalFlow => 'Withdrawal Flow (Egress)';
+
+  @override
+  String get adminPagoMovilDataDesc => 'Data for users to make mobile payment.';
+
+  @override
+  String get adminBankCodeLabel => 'Bank Code';
+
+  @override
+  String get adminIdCardLabel => 'ID/RIF';
+
+  @override
+  String get adminPhoneLabel => 'Phone';
+
+  @override
+  String get adminVersionInfoDesc =>
+      'Control of the minimum version required to play.';
+
+  @override
+  String get adminPublishedVersion => 'Published Version';
+
+  @override
+  String get adminPublishedVersionDesc => 'Latest version available in stores.';
+
+  @override
+  String get adminMinVersionRequired => 'Minimum Version';
+
+  @override
+  String get adminMinVersionDesc => 'Users below this version will be blocked.';
+
+  @override
+  String get adminApkUrlLabel => 'APK Download URL';
+
+  @override
+  String get adminOfficialStoreUrls => 'Official Store URLs';
+
+  @override
+  String get adminStoreUrlsDesc => 'Direct links to Play Store and App Store.';
+
+  @override
+  String get adminPlayStoreUrl => 'Play Store URL';
+
+  @override
+  String get adminAppStoreUrl => 'App Store URL';
+
+  @override
+  String get adminMaintenanceMode => 'Maintenance Mode';
+
+  @override
+  String get adminMaintenanceModeActive => 'Asset';
+
+  @override
+  String get adminMaintenanceModeInactive => 'Idle';
+
+  @override
+  String get adminSaveVersion => 'Save Version';
+
+  @override
+  String get adminPowerPricesDesc => 'Base cost in credits for each power.';
+
+  @override
+  String get adminSecondsHint => 'seconds';
+
+  @override
+  String get adminMinigameTimingDesc =>
+      'Minimum waiting time to complete minigames by difficulty.';
+
+  @override
+  String get adminEnableMinTimings => 'Enable Time Validation';
+
+  @override
+  String get adminValidationActive => 'Activated';
+
+  @override
+  String get adminValidationInactive => 'Disabled';
+
+  @override
+  String get adminEasy => 'Easy';
+
+  @override
+  String get adminMedium => 'Half';
+
+  @override
+  String get adminHard => 'Difficult';
+
+  @override
+  String get adminApproveRegistrationTitle => 'Approve Registration';
+
+  @override
+  String get adminRejectRegistrationTitle => 'Reject Registration';
+
+  @override
+  String adminApproveRegistrationConfirm(String user) {
+    return 'Do you want to approve the registration of $user?';
+  }
+
+  @override
+  String adminRejectRegistrationConfirm(String user) {
+    return 'Do you want to reject registration of $user?';
+  }
+
+  @override
+  String get adminFilterChipPending => 'Earrings';
+
+  @override
+  String get adminFilterChipApproved => 'Approved';
+
+  @override
+  String get adminFilterChipPaid => 'Paid';
+
+  @override
+  String get adminFilterChipRejected => 'Rejected';
+
+  @override
+  String get adminFilterChipAll => 'All';
+
+  @override
+  String get adminNoRequestsWithFilter =>
+      'There are no requests with this filter';
+
+  @override
+  String get adminSwipeDownToUpdate => 'Scroll down to refresh';
+
+  @override
+  String get noEmailLabel => 'Sin Email';
+
+  @override
+  String get adminUnknownEvent => 'Unknown Event';
+
+  @override
+  String adminStockLabelCount(int count) {
+    return 'Stock: $count';
+  }
+
+  @override
+  String get adminUnknownUser => 'Unknown User';
+
+  @override
+  String get adminStatusPendingLower => 'earring';
+
+  @override
+  String get adminStatusApprovedLower => 'approved';
+
+  @override
+  String get adminStatusShippedLower => 'sent';
+
+  @override
+  String get adminStatusDeliveredLower => 'delivered';
+
+  @override
+  String get adminStatusRejectedLower => 'refused';
+
+  @override
+  String get adminStatusCancelledLower => 'canceled';
+
+  @override
+  String get adminConfigSaved => 'Saved Settings';
+
+  @override
+  String get adminErrorSaving => 'Error saving';
+
+  @override
+  String adminEventGenerated(String id) {
+    return 'Event generated with ID: $id';
+  }
+
+  @override
+  String get adminGenerationFailed => 'Generation failure';
+
+  @override
+  String get adminNetworkError => 'Network error';
+
+  @override
+  String get adminOnlineAutomationTitle => 'Online Automation';
+
+  @override
+  String get adminOnlineAutomationSubtitle => 'Scheduling automatic events';
+
+  @override
+  String get adminGenerateNow => 'Generate Now';
+
+  @override
+  String get adminAutomationActive => 'Active Automation';
+
+  @override
+  String get adminAutomationDisabled => 'Automation Disabled';
+
+  @override
+  String get adminAutomationDesc =>
+      'If active, the system will generate events automatically.';
+
+  @override
+  String get adminCreationModeTitle => 'Creation Mode';
+
+  @override
+  String get adminCreationModeDesc => 'How new events should be created.';
+
+  @override
+  String get adminAutomaticLabel => 'Automatic';
+
+  @override
+  String get adminScheduledLabel => 'Programmed';
+
+  @override
+  String get adminScheduledHoursLabel => 'Scheduled Hours';
+
+  @override
+  String get adminNoSchedulesConfigured => 'There are no set schedules';
+
+  @override
+  String get adminSelectVenezuelaTime => 'Select time (Vzla)';
+
+  @override
+  String adminNextEventLabel(String time) {
+    return 'Next event: $time';
+  }
+
+  @override
+  String get adminGenerationParamsTitle => 'Generation Parameters';
+
+  @override
+  String get adminIntervalMinutesLabel => 'Interval (min)';
+
+  @override
+  String get adminMinCupPlayersLabel => 'Min Players';
+
+  @override
+  String get adminMaxCupPlayersLabel => 'Max Players';
+
+  @override
+  String get adminMinMinigamesLabel => 'Min Minigames';
+
+  @override
+  String get adminMaxMinigamesLabel => 'Max Minigames';
+
+  @override
+  String get adminMinEntryFeeLabel => 'Min Entry';
+
+  @override
+  String get adminMaxEntryFeeLabel => 'Max Entry';
+
+  @override
+  String get adminRandomFeeHint => 'Random cost between min and max';
+
+  @override
+  String get adminRoomStartTitle => 'Home of Room';
+
+  @override
+  String get adminWaitBeforeStartLabel => 'Wait (sec)';
+
+  @override
+  String get adminMinPlayersToStartLabel => 'Min to Start';
+
+  @override
+  String get adminMerchRedemptionsTab => 'Merchandise Exchanges';
+
+  @override
+  String get adminImageTooLarge => 'Image too large';
+
+  @override
+  String adminImageSelectError(String error) {
+    return 'Error when selecting image: $error';
+  }
+
+  @override
+  String adminSaveSponsorError(String error) {
+    return 'Error saving sponsor: $error';
+  }
+
+  @override
+  String get adminNewSponsorTitle => 'New Sponsor';
+
+  @override
+  String get adminEditSponsorTitle => 'Edit Sponsor';
+
+  @override
+  String get adminBrandNameHint => 'Brand name';
+
+  @override
+  String get planLabel => 'Plan';
+
+  @override
+  String get adminBrandLogoLabel => 'Brand Logo';
+
+  @override
+  String get adminBrandLogoDesc => 'It is shown in the list and details.';
+
+  @override
+  String get adminAdBannerLabel => 'Advertising Banner';
+
+  @override
+  String get adminAdBannerDesc => 'Shown during the game.';
+
+  @override
+  String get adminCriticalRequirement => 'Critical Requirement';
+
+  @override
+  String get adminMinigamePngRequirement => 'It must be transparent PNG.';
+
+  @override
+  String get adminMinigameAssetLabel => 'Minigame Asset';
+
+  @override
+  String get adminMinigameAssetDesc => 'Interactive element in the minigame.';
+
+  @override
+  String get adminTapToUpload => 'Tap to upload';
+
+  @override
+  String get adminBannerPreviewTitle => 'Banner Preview';
+
+  @override
+  String get adminUploadBannerToPreview => 'Upload a banner to see the preview';
+
+  @override
+  String get adminErrorLoadingSponsors => 'Error loading sponsors';
+
+  @override
+  String adminDeleteSponsorConfirm(String name) {
+    return 'Do you want to remove $name?';
+  }
+
+  @override
+  String get adminErrorDeletingSponsor => 'Error removing sponsor';
+
+  @override
+  String get adminVerifyAndCredit => 'Verify and Pay';
+
+  @override
+  String get adminVerifyAndCreditDesc =>
+      'The payment will be verified on Stripe and the balance will be credited to the user.';
+
+  @override
+  String get adminVerifyStripeWarning => 'Make sure the session ID is correct.';
+
+  @override
+  String get adminVerifyingStripe => 'Verifying on Stripe...';
+
+  @override
+  String get adminStripeSuccess => 'Payment verified successfully';
+
+  @override
+  String get adminStripeFailed => 'Stripe verification failed';
+
+  @override
+  String adminStripeStatus(String status) {
+    return 'Status: $status';
+  }
+
+  @override
+  String adminCopied(String text) {
+    return 'Copied: $text';
+  }
+
+  @override
+  String get adminLongPressCopy => 'Press and hold to copy ID';
+
+  @override
+  String get adminCloseLabel => 'Close';
+
+  @override
+  String get adminStatusSuccessful => 'Successful';
+
+  @override
+  String get adminStatusPending => 'Earring';
+
+  @override
+  String get adminStatusExpired => 'Expired';
+
+  @override
+  String get adminStatusError => 'Mistake';
+
+  @override
+  String get adminStatusCancelled => 'Canceled';
+
+  @override
+  String get unknownLabel => 'Desconocido';
+
+  @override
+  String get adminTotalLabel => 'Total';
+
+  @override
+  String get adminSuccessfulLabel => 'Successful';
+
+  @override
+  String get adminPendingLabel => 'Earrings';
+
+  @override
+  String get adminExpiredLabel => 'Expired';
+
+  @override
+  String get adminErrorsLabel => 'Errors';
+
+  @override
+  String get adminRevenueLabel => 'Income';
+
+  @override
+  String get adminStateLabel => 'State';
+
+  @override
+  String get adminVerifyBeforeComplete => 'Check before completing';
+
+  @override
+  String get adminCreditManually => 'Pay Manually';
+
+  @override
+  String get adminViewStripeInvoice => 'View Stripe Invoice';
+
+  @override
+  String get adminStatusAll => 'All';
+
+  @override
+  String get adminStripeOrdersTitle => 'Stripe Orders';
+
+  @override
+  String get adminUserManagementTitle => 'User Management';
+
+  @override
+  String get adminSearchUserHint => 'Search by name or email...';
+
+  @override
+  String get adminFilterStatusAll => 'All states';
+
+  @override
+  String get adminFilterStatusActive => 'Assets';
+
+  @override
+  String get adminFilterStatusBanned => 'Banned';
+
+  @override
+  String get adminNoUsersFound => 'No users found';
+
+  @override
+  String get adminUserNoName => 'Unnamed';
+
+  @override
+  String get adminUserStatusBanned => 'Banned';
+
+  @override
+  String get adminUserStatusActive => 'Asset';
+
+  @override
+  String get adminTooltipUnban => 'Unban';
+
+  @override
+  String get adminTooltipBan => 'Ban';
+
+  @override
+  String get adminTooltipChangeRole => 'Change Role';
+
+  @override
+  String get adminRoleUser => 'User';
+
+  @override
+  String get adminRoleStaffShort => 'Staff';
+
+  @override
+  String get adminRoleAdminShort => 'Admin';
+
+  @override
+  String get adminTooltipDeleteUser => 'Delete User';
+
+  @override
+  String get adminDeleteUserTitle => 'Delete User';
+
+  @override
+  String adminDeleteUserConfirm(String name) {
+    return 'Are you sure to remove $name?';
+  }
+
+  @override
+  String get adminDeleteUserSuccess => 'Deleted user';
+
+  @override
+  String get adminCreateEvent => 'Create Event';
+
+  @override
+  String get adminAddClue => 'Add Track';
+
+  @override
+  String get adminNoCluesFound => 'No tracks configured';
+
+  @override
+  String get adminEditClue => 'Edit Track';
+
+  @override
+  String get adminClueDeleted => 'Deleted track';
+
+  @override
+  String get adminClueUpdated => 'Updated track';
+
+  @override
+  String get adminClueCreated => 'Track created';
+
+  @override
+  String get adminAddSegment => 'Add Segment';
+
+  @override
+  String get adminEditSegment => 'Edit Segment';
+
+  @override
+  String get adminSegmentDeleted => 'Deleted segment';
+
+  @override
+  String get adminSegmentUpdated => 'Updated segment';
+
+  @override
+  String get adminSegmentCreated => 'Created segment';
+
+  @override
+  String get adminMixerPerfect => 'Perfect! You\'ve mastered the mix.';
+
+  @override
+  String get adminNeonMixologyTitle => 'Setup: Neon Mixology';
+
+  @override
+  String get adminMinigameSettings => 'Minigame Settings';
+
+  @override
+  String adminTimeLimitLabel(int seconds) {
+    return 'Time limit: ${seconds}s';
+  }
+
+  @override
+  String get adminTestMixerButton => 'Try Mixer';
+
+  @override
+  String get adminMixerDescription =>
+      'In this minigame, players must mix basic colors to match the target cocktail.';
+
+  @override
+  String get adminSequenceConfigTitle => 'Settings: Sequence';
+
+  @override
+  String adminSequenceLengthLabel(int length) {
+    return 'Sequence length: $length';
+  }
+
+  @override
+  String get adminTestMiniguardButton => 'Try Miniguard';
+
+  @override
+  String get adminMinigameSuccess => 'Minigame completed!';
+
+  @override
+  String get adminBanUserTitle => 'Ban User';
+
+  @override
+  String adminBanUserConfirm(String action, String name) {
+    return 'Are you sure you want to $action $name?';
+  }
+
+  @override
+  String adminBanUserSuccess(String status) {
+    return 'User $status successfully';
+  }
+
+  @override
+  String get adminBanUserStatusUnbanned => 'Unbanned';
+
+  @override
+  String get adminBanUserStatusBanned => 'Banned';
+
+  @override
+  String get adminBanUserActionUnban => 'Unban';
+
+  @override
+  String get adminBanUserActionBan => 'Ban';
+
+  @override
+  String get adminChangeRoleTitle => 'Change Role';
+
+  @override
+  String adminChangeRoleConfirm(String name, String role) {
+    return 'Change role of $name to $role?';
+  }
+
+  @override
+  String adminChangeRoleSuccess(String role) {
+    return 'Role changed to $role';
+  }
+
+  @override
+  String get adminEnterValidRate => 'Enter a valid rate';
+
+  @override
+  String get adminRateUpdated => 'Rate updated';
+
+  @override
+  String get adminErrorUpdatingRate => 'Error updating rate';
+
+  @override
+  String get adminEditPlan => 'Edit Plan';
+
+  @override
+  String get adminCloversCost => 'Cost (Clovers)';
+
+  @override
+  String get adminAmountToReceive => 'Amount to receive';
+
+  @override
+  String get adminReceptionSimulation => 'Reception simulation';
+
+  @override
+  String get adminInvalidCloversCost => 'Invalid cost';
+
+  @override
+  String get adminInvalidUsdAmount => 'Invalid USD amount';
+
+  @override
+  String get adminWithdrawalPlansTitle => 'Withdrawal Plans';
+
+  @override
+  String get adminAvailablePlans => 'Available plans';
+
+  @override
+  String get adminBcvExchangeRate => 'BCV Rate';
+
+  @override
+  String get adminBcvRateDesc => 'Current exchange rate';
+
+  @override
+  String get adminOutdatedRateWarning => 'Rate may be outdated';
+
+  @override
+  String get adminNewRateLabel => 'New rate';
+
+  @override
+  String get adminUpdateRateButton => 'Update Rate';
+
+  @override
+  String get adminNewBcvRateLabel => 'New BCV Rate';
+
+  @override
+  String get adminConfirmWithdrawal => 'Confirm Withdrawal';
+
+  @override
+  String get adminRejectWithdrawal => 'Reject Withdrawal';
+
+  @override
+  String adminWithdrawalConfirmDesc(String action, String amount, String name) {
+    return 'Confirm $action for $amount USD from $name';
+  }
+
+  @override
+  String get adminActionConfirm => 'Confirm';
+
+  @override
+  String get adminActionReject => 'Reject';
+
+  @override
+  String get userLabel => 'User';
+
+  @override
+  String get adminConfirmLabel => 'Confirm';
+
+  @override
+  String get adminRejectLabel => 'Reject';
+
+  @override
+  String get adminPendingRequestsTab => 'Pending';
+
+  @override
+  String get adminCompletedRequestsTab => 'Completed';
+
+  @override
+  String get adminFailedRequestsTab => 'Failed';
+
+  @override
+  String get adminAllRequestsTab => 'All';
+
+  @override
+  String get adminNoRequests => 'No requests';
+
+  @override
+  String get adminMethodLabel => 'Method';
+
+  @override
+  String get adminDateLabel => 'Date';
+
+  @override
+  String get adminConfirmPayment => 'Confirm Payment';
+
+  @override
+  String get adminGameRequestApproved => 'Request approved';
+
+  @override
+  String get adminGameRequestRejected => 'Request rejected';
+
+  @override
+  String adminGameRequestApprovedDesc(String id) {
+    return 'Request $id approved';
+  }
+
+  @override
+  String adminGameRequestRejectedDesc(String id) {
+    return 'Request $id rejected';
+  }
+
+  @override
+  String get adminProcessedManuallyNote => 'Manually processed by admin';
+
+  @override
+  String get adminRejectedByAdminReason => 'Rejected by admin';
+
+  @override
+  String get adminSelectedLocation => 'Selected location';
+
+  @override
+  String get adminDefaultMaxParticipants => 'Default: 100';
 }
