@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+String globalLanguageCode = 'es';
+
 class LanguageProvider with ChangeNotifier {
   static const String _languageKey = 'selected_language';
   Locale _currentLocale = const Locale('es');
@@ -15,6 +17,7 @@ class LanguageProvider with ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     final languageCode = prefs.getString(_languageKey) ?? 'es';
     _currentLocale = Locale(languageCode);
+    globalLanguageCode = languageCode;
     notifyListeners();
   }
 
@@ -22,6 +25,7 @@ class LanguageProvider with ChangeNotifier {
     if (_currentLocale.languageCode == languageCode) return;
 
     _currentLocale = Locale(languageCode);
+    globalLanguageCode = languageCode;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_languageKey, languageCode);
     notifyListeners();

@@ -3474,6 +3474,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reconnectionFailedLabel => 'RECONEXIÓN FALLIDA';
 
   @override
+  String get willBeDisconnected =>
+      'Serás desconectado si no se recupera la conexión';
+
+  @override
   String get exitLabel => 'SALIR';
 
   @override

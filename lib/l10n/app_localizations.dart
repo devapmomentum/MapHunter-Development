@@ -6431,6 +6431,12 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
+  /// **'Serás desconectado si no se recupera la conexión'**
+  String get willBeDisconnected;
+
+  ///
+  ///
+  /// In es, this message translates to:
   /// **'SALIR'**
   String get exitLabel;
 

@@ -4500,6 +4500,10 @@
   "@reconnectionFailedLabel": {
     "description": ""
   },
+  "willBeDisconnected": "Serás desconectado si no se recupera la conexión",
+  "@willBeDisconnected": {
+    "description": ""
+  },
   "exitLabel": "SALIR",
   "@exitLabel": {
     "description": ""

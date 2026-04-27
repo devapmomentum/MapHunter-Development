@@ -88,9 +88,8 @@ Future<void> main() async {
 
   // 1. Pantalla de error amigable para el usuario
   ErrorWidget.builder = (FlutterErrorDetails details) {
-    // Detectar idioma sin contexto usando el locale del sistema
-    final locale = PlatformDispatcher.instance.locale.languageCode;
-    final isEn = locale == 'en';
+    // Detectar idioma usando la variable global sincronizada
+    final isEn = globalLanguageCode == 'en';
 
     final String title = isEn ? 'UPS! SOMETHING FAILED' : 'UPS! ALGO FALLÓ';
     final String subtitle = isEn ? 'ANOMALY DETECTED' : 'ANOMALÍA DETECTADA';

@@ -4524,6 +4524,10 @@
   "@reconnectionFailedLabel": {
     "description": ""
   },
+  "willBeDisconnected": "You will be disconnected if connection is not recovered",
+  "@willBeDisconnected": {
+    "description": ""
+  },
   "exitLabel": "EXIT",
   "@exitLabel": {
     "description": ""
