@@ -50,7 +50,7 @@ class _CompetitionsManagementScreenState
             style: TextStyle(
                 color: Theme.of(context).textTheme.displayLarge?.color)),
         content: Text(
-          '¿Estás seguro de que deseas eliminar "${event.title}"?\n\nEsta acción no se puede deshacer.',
+          '¿Estás seguro de que deseas eliminar "${event.getLocalizedTitle(Localizations.localeOf(context).languageCode)}"?\n\nEsta acción no se puede deshacer.',
           style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
         ),
         actions: [
@@ -226,7 +226,7 @@ class _CompetitionsManagementScreenState
                     items: const [
                       DropdownMenuItem(
                         value: 'all',
-                        child: Text('Todos'),
+                        child: Text('All'),
                       ),
                       DropdownMenuItem(
                         value: 'online',
@@ -234,7 +234,7 @@ class _CompetitionsManagementScreenState
                       ),
                       DropdownMenuItem(
                         value: 'on_site',
-                        child: Text('Presencial'),
+                        child: Text('On-site'),
                       ),
                     ],
                     onChanged: (value) {
@@ -364,7 +364,9 @@ class _CompetitionsManagementScreenState
                                     ),
                                   ),
                                   title: Text(
-                                    event.title,
+                                    event.getLocalizedTitle(
+                                        Localizations.localeOf(context)
+                                            .languageCode),
                                     style: TextStyle(
                                       color: Theme.of(context)
                                           .textTheme

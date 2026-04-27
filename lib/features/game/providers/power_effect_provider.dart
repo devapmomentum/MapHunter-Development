@@ -569,7 +569,6 @@ class PowerEffectProvider extends ChangeNotifier
 
         _feedbackQueue.add(PowerFeedbackEvent(
           PowerFeedbackType.returnSuccess,
-          message: '¡Ataque devuelto exitosamente!',
           relatedPlayerName: attackerId,
         ));
       }
@@ -604,12 +603,10 @@ class PowerEffectProvider extends ChangeNotifier
         }
       }
 
-      final powerDisplayName = _getPowerDisplayName(giftPowerSlug);
-
       _feedbackQueue.add(PowerFeedbackEvent(
         PowerFeedbackType.giftReceived,
-        message: '¡$gifterName te ha regalado un $powerDisplayName!',
-        relatedPlayerName: gifterName,
+        relatedPlayerName: attackerId,
+        extraData: giftPowerSlug,
       ));
     }
   }

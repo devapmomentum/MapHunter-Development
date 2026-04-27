@@ -12,6 +12,7 @@ import 'game_mode_selector_screen.dart';
 import '../../auth/screens/login_screen.dart';
 import '../../../shared/widgets/coin_image.dart';
 import '../services/betting_service.dart';
+import '../../../l10n/app_localizations.dart';
 
 class WinnerCelebrationScreen extends StatefulWidget {
   final String eventId;
@@ -476,11 +477,11 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
 
   String _getCelebrationMessage() {
     if (_finalPosition == 1) {
-      return '¡Eres el Campeón!';
+      return AppLocalizations.of(context)!.champion;
     } else if (_finalPosition >= 1 && _finalPosition <= 3) {
-      return '¡Podio Merecido!';
+      return AppLocalizations.of(context)!.podiumDeserved;
     } else {
-      return '¡Carrera Completada!';
+      return AppLocalizations.of(context)!.raceCompleted;
     }
   }
 
@@ -501,7 +502,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
     final outcome = _betOutcome;
     if (outcome == null) {
       return _buildBetOutcomeMessage(
-        'No se pudo cargar el resultado de apuestas.',
+        AppLocalizations.of(context)!.betOutcomeLoadError,
         AppTheme.primaryPurple,
       );
     }
@@ -509,7 +510,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
     final isResolved = outcome['is_resolved'] == true;
     if (!isResolved) {
       return _buildBetOutcomeMessage(
-        'Calculando resultado de apuestas...',
+        AppLocalizations.of(context)!.calculatingBetOutcome,
         AppTheme.accentGold,
         showLoader: true,
       );
@@ -522,7 +523,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
     final userWinnings = (outcome['user_winnings'] as num?)?.toInt() ?? 0;
     final runnerCommission = (outcome['runner_commission'] as num?)?.toInt() ?? 0;
 
-    final headerText = won ? 'Ganaste la apuesta' : 'Perdiste la apuesta';
+    final headerText = won ? AppLocalizations.of(context)!.wonTheBet : AppLocalizations.of(context)!.lostTheBet;
     final accent = won ? AppTheme.accentGold : AppTheme.primaryPurple;
 
     return ClipRRect(
@@ -560,11 +561,11 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                _buildBetStatRow('Pote', totalPool),
-                _buildBetStatRow('Ganadores', totalWinners),
-                _buildBetStatRow('Pago por ticket', payout),
-                _buildBetStatRow('Comision ganador', runnerCommission),
-                if (won) _buildBetStatRow('Tu ganancia', userWinnings, highlight: true),
+                _buildBetStatRow(AppLocalizations.of(context)!.pool, totalPool),
+                _buildBetStatRow(AppLocalizations.of(context)!.winnersLabel, totalWinners),
+                _buildBetStatRow(AppLocalizations.of(context)!.payoutPerTicket, payout),
+                _buildBetStatRow(AppLocalizations.of(context)!.runnerCommission, runnerCommission),
+                if (won) _buildBetStatRow(AppLocalizations.of(context)!.yourWinnings, userWinnings, highlight: true),
               ],
             ),
           ),
@@ -692,18 +693,18 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Cerrar Sesión',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.logout,
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  '¿Estás seguro que deseas cerrar sesión?',
+                Text(
+                  AppLocalizations.of(context)!.logoutConfirmDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 24),
                 Row(
@@ -711,8 +712,8 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                     Expanded(
                       child: TextButton(
                         onPressed: () => Navigator.pop(ctx),
-                        child: const Text('CANCELAR',
-                            style: TextStyle(
+                        child: Text(AppLocalizations.of(context)!.cancel.toUpperCase(),
+                            style: const TextStyle(
                                 color: Colors.white54,
                                 fontWeight: FontWeight.bold)),
                       ),
@@ -741,8 +742,8 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12)),
                         ),
-                        child: const Text('SALIR',
-                            style: TextStyle(
+                        child: Text(AppLocalizations.of(context)!.exit.toUpperCase(),
+                            style: const TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 15)),
                       ),
                     ),
@@ -913,15 +914,15 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
             ),
 
             if (_isLoading)
-              const Center(
+              Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(color: AppTheme.accentGold),
-                    SizedBox(height: 20),
+                    const CircularProgressIndicator(color: AppTheme.accentGold),
+                    const SizedBox(height: 20),
                     Text(
-                      "Sincronizando resultados del podio...",
-                      style: TextStyle(color: Colors.white70),
+                      AppLocalizations.of(context)!.syncingPodium,
+                      style: const TextStyle(color: Colors.white70),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -942,7 +943,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                   screenHeight * (isSmallScreen ? 0.03 : 0.08)),
                           // Header Title
                           Text(
-                            '¡COMPETENCIA\nFINALIZADA!',
+                            AppLocalizations.of(context)!.competitionFinished,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: AppTheme.accentGold,
@@ -970,15 +971,15 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                     color: Colors.orange.withOpacity(0.5),
                                     width: 1),
                               ),
-                              child: const Row(
+                              child: Row(
                                 children: [
-                                  Icon(Icons.info_outline,
+                                  const Icon(Icons.info_outline,
                                       color: Colors.orange, size: 20),
-                                  SizedBox(width: 10),
+                                  const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
-                                      'La sincronización del podio puede tardar unos momentos. Sal y vuelve a entrar al evento para ver los resultados actualizados.',
-                                      style: TextStyle(
+                                      AppLocalizations.of(context)!.podiumSyncWait,
+                                      style: const TextStyle(
                                         color: Colors.orange,
                                         fontSize: 12,
                                         height: 1.4,
@@ -1032,9 +1033,9 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                             children: [
-                                              const Text(
-                                                'TU POSICIÓN',
-                                                style: TextStyle(
+                                              Text(
+                                                AppLocalizations.of(context)!.yourPosition,
+                                                style: const TextStyle(
                                                   color: Colors.white70,
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.bold,
@@ -1152,10 +1153,10 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                       color:
                                           AppTheme.accentGold.withOpacity(0.02),
                                     ),
-                                    child: const Row(
+                                    child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        SizedBox(
+                                        const SizedBox(
                                           width: 18,
                                           height: 18,
                                           child: CircularProgressIndicator(
@@ -1163,11 +1164,11 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                             color: AppTheme.accentGold,
                                           ),
                                         ),
-                                        SizedBox(width: 12),
+                                        const SizedBox(width: 12),
                                         Text(
-                                          'Cargando tu posición...',
+                                          AppLocalizations.of(context)!.loadingYourPosition,
                                           textAlign: TextAlign.center,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                               color: Colors.white70,
                                               fontSize: 14),
                                         ),
@@ -1179,7 +1180,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                             )
                           else if (_isLoadingBetOutcome)
                             _buildBetOutcomeMessage(
-                              'Calculando resultado de apuestas...',
+                              AppLocalizations.of(context)!.calculatingBetOutcome,
                               AppTheme.accentGold,
                               showLoader: true,
                             )
@@ -1187,7 +1188,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                             _buildBetOutcomeCard(isSmallScreen)
                           else if (_betOutcomeError)
                             _buildBetOutcomeMessage(
-                              'No se pudo cargar el resultado de apuestas.',
+                              AppLocalizations.of(context)!.betOutcomeLoadError,
                               AppTheme.primaryPurple,
                             )
                           else
@@ -1220,10 +1221,10 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                       color: AppTheme.primaryPurple
                                           .withOpacity(0.02),
                                     ),
-                                    child: const Text(
-                                      'No participaste en esta competencia.\nAquí tienes el podio final:',
+                                    child: Text(
+                                      AppLocalizations.of(context)!.didNotParticipate,
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           color: Colors.white70, fontSize: 13),
                                     ),
                                   ),
@@ -1258,7 +1259,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                               return Column(
                                 children: [
                                   Text(
-                                    'PODIO DE LA CARRERA',
+                                    AppLocalizations.of(context)!.racePodium,
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: isSmallScreen ? 14 : 18,
@@ -1361,10 +1362,10 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                             const CircularProgressIndicator(
                                 color: AppTheme.accentGold)
                           else
-                            const Text(
-                              'Fallo en la sincronización del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.',
+                            Text(
+                              AppLocalizations.of(context)!.podiumSyncError,
                               textAlign: TextAlign.center,
-                              style: TextStyle(
+                              style: const TextStyle(
                                   color: Colors.white54, fontSize: 12),
                             ),
 
@@ -1394,7 +1395,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                               color: Colors.white, size: 20),
                                           const SizedBox(width: 10),
                                           Text(
-                                            '$_completedClues Pistas completadas',
+                                            AppLocalizations.of(context)!.cluesCompleted(_completedClues),
                                             style: TextStyle(
                                               color: Colors.white,
                                               fontSize: isSmallScreen ? 14 : 16,
@@ -1465,9 +1466,9 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                                     BorderRadius.circular(20),
                                               ),
                                             ),
-                                            child: const Text(
-                                              'VOLVER AL INICIO',
-                                              style: TextStyle(
+                                            child: Text(
+                                              AppLocalizations.of(context)!.backToStart,
+                                              style: const TextStyle(
                                                 fontSize: 18,
                                                 fontWeight: FontWeight.bold,
                                                 letterSpacing: 1.5,

@@ -362,13 +362,13 @@ class PhysicalClue extends Clue {
   String get typeName {
     switch (type) {
       case ClueType.qrScan:
-        return 'Escanear QR';
+        return 'Scan QR';
       case ClueType.geolocation:
-        return 'Ubicación';
+        return 'Location';
       case ClueType.npcInteraction:
-        return 'Tiendita';
+        return 'Merchant';
       default:
-        return 'Física';
+        return 'Physical';
     }
   }
 
@@ -439,7 +439,7 @@ class OnlineClue extends Clue {
   }
 
   @override
-  String get typeName => 'Minijuego';
+  String get typeName => 'Mission';
 
   @override
   String get typeIcon => '🎮';

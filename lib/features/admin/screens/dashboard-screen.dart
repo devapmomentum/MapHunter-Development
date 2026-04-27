@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../services/admin_service.dart';
 import 'event_creation_screen.dart';
@@ -389,10 +390,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         onTap: () {
                           if (index < views.length) {
                             setState(() => _selectedIndex = index);
-                          } else {
                             ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content: Text("Módulo en desarrollo")));
+                                SnackBar(
+                                    content: Text(AppLocalizations.of(context)!.moduleUnderDevelopment)));
                           }
                         },
                         child: AnimatedContainer(

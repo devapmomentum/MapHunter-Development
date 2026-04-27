@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../auth/providers/profile_registration_provider.dart';
 import '../../auth/widgets/phone_input_field.dart';
@@ -67,8 +68,8 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
       if (mounted) {
         Navigator.pop(context, true); // Return true on success
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Perfil de pago actualizado'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.paymentProfileUpdated),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -132,9 +133,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                     child: const Icon(Icons.person_pin, color: AppTheme.accentGold, size: 24),
                   ),
                   const SizedBox(width: 15),
-                  const Text(
-                    'COMPLETAR DATOS',
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.completeData,
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -146,9 +147,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
               ),
               const SizedBox(height: 20),
               
-              const Text(
-                'Para realizar operaciones de pago móvil, necesitamos completar tu perfil con datos válidos.',
-                style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+              Text(
+                AppLocalizations.of(context)!.paymentProfileUpdateDesc,
+                style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
               ),
               const SizedBox(height: 24),
               
@@ -168,7 +169,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                             value: _documentType,
                             dropdownColor: const Color(0xFF1C1C1E),
                             style: const TextStyle(color: Colors.white),
-                            decoration: _inputDecoration('Tipo', true),
+                            decoration: _inputDecoration(AppLocalizations.of(context)!.typeLabel, true),
                             items: ['V', 'E', 'J', 'G'].map((type) {
                               return DropdownMenuItem(
                                 value: type,
@@ -188,10 +189,10 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                             keyboardType: TextInputType.number,
                             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                             style: const TextStyle(color: Colors.white),
-                            decoration: _inputDecoration('Cédula / RIF (Números)', true),
+                            decoration: _inputDecoration(AppLocalizations.of(context)!.idRifNumbers, true),
                             validator: (value) {
-                              if (value == null || value.isEmpty) return 'Requerido';
-                              if (value.length < 5) return 'Inválido';
+                              if (value == null || value.isEmpty) return AppLocalizations.of(context)!.required;
+                              if (value.length < 5) return AppLocalizations.of(context)!.invalid;
                               return null;
                             },
                           ),
@@ -215,9 +216,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                   Expanded(
                     child: TextButton(
                       onPressed: _isLoading ? null : () => Navigator.pop(context, false),
-                      child: const Text(
-                        'CANCELAR',
-                        style: TextStyle(color: Colors.white54, fontWeight: FontWeight.bold),
+                      child: Text(
+                        AppLocalizations.of(context)!.cancel.toUpperCase(),
+                        style: const TextStyle(color: Colors.white54, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -243,9 +244,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                               valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
                             ),
                           )
-                        : const Text(
-                            'GUARDAR',
-                            style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0),
+                        : Text(
+                            AppLocalizations.of(context)!.save,
+                            style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0),
                           ),
                     ),
                   ),

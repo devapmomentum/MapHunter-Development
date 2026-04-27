@@ -7,6 +7,7 @@ import '../../../auth/providers/player_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
+import '../../../../l10n/app_localizations.dart';
 
 import 'game_over_overlay.dart';
 
@@ -109,7 +110,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
           _secondsRemaining--;
         } else {
           _stopTimer();
-          _loseLife("¡Se acabó el tiempo!");
+          _loseLife(AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -193,7 +194,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
     if (_wrongAttempts >= _maxAttempts) {
       _stopTimer();
       _isGameOver = true;
-      _loseLife("¡Te han ahorcado!");
+      _loseLife(AppLocalizations.of(context)!.youWereHanged);
     }
   }
 
@@ -214,15 +215,14 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "SISTEMA BLOQUEADO",
-            message:
-                "Te has quedado sin vidas. No puedes continuar en este minijuego.",
+            title: AppLocalizations.of(context)!.systemBlockedTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
-            message: "$reason\nHas perdido 1 vida.",
+            title: AppLocalizations.of(context)!.failedTitle,
+            message: AppLocalizations.of(context)!.failedWithLivesLost(reason),
             retry: true,
             showShop: false);
       }
@@ -317,8 +317,8 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                   child: ShaderMask(
                     shaderCallback: (bounds) =>
                         AppTheme.goldGradient.createShader(bounds),
-                    child: const Text(
-                      "AHORCADO",
+                    child: Text(
+                      AppLocalizations.of(context)!.hangmanTitle,
                       style: TextStyle(
                           color: Colors.white,
                           fontSize: 24,
@@ -351,7 +351,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
-                              "Pista: ${widget.clue.riddleQuestion}",
+                              AppLocalizations.of(context)!.hintLabel(widget.clue.riddleQuestion!),
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontStyle: FontStyle.italic,

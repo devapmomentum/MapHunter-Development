@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../models/clue.dart';
@@ -9,6 +10,7 @@ import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 
 import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
@@ -241,11 +243,11 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
   void _handleTimeOut() {
     _stopTimer();
     setState(() => _isGameOver = true);
-    _loseLife("¡Se acabó el tiempo!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _handleGiveUp() {
-    _loseLife("Te has rendido.");
+    _loseLife(AppLocalizations.of(context)!.gaveUpReason);
   }
 
   void _loseLife(String reason) async {
@@ -259,13 +261,13 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
+            title: AppLocalizations.of(context)!.failedTitle,
             message: "$reason",
             retry: true,
             showShop: false);
@@ -294,7 +296,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
           Column(
             children: [
               const SizedBox(height: 10),
-              const Text("ORDENA EL ROMPECABEZAS",
+              Text(AppLocalizations.of(context)!.slidingPuzzleTitle,
                   style: TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 18,
@@ -471,8 +473,10 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle =
+                              AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage =
+                              AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

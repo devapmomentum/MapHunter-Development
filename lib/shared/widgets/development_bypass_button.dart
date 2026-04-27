@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../features/auth/providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 /// A development bypass button that is ONLY visible to admin users.
 ///
@@ -21,7 +22,7 @@ class DevelopmentBypassButton extends StatelessWidget {
   final VoidCallback onBypass;
 
   /// Label text for the button.
-  final String label;
+  final String? label;
 
   /// Optional icon (defaults to a bug icon).
   final IconData icon;
@@ -29,7 +30,7 @@ class DevelopmentBypassButton extends StatelessWidget {
   const DevelopmentBypassButton({
     super.key,
     required this.onBypass,
-    this.label = 'DEV: Saltar QR',
+    this.label, // Remove hardcoded default here to use it in build if null
     this.icon = Icons.developer_mode,
   });
 
@@ -70,25 +71,25 @@ class DevelopmentBypassButton extends StatelessWidget {
                   Icon(Icons.warning_amber_rounded,
                       color: Colors.orange.shade400, size: 24),
                   const SizedBox(width: 8),
-                  const Text('Bypass de Desarrollo',
-                      style: TextStyle(color: Colors.white, fontSize: 16)),
+                  Text(AppLocalizations.of(context)!.devBypassTitle,
+                      style: const TextStyle(color: Colors.white, fontSize: 16)),
                 ],
               ),
-              content: const Text(
-                '¿Saltar la validación QR? Este bypass solo está disponible para administradores.',
-                style: TextStyle(color: Colors.white70),
+              content: Text(
+                AppLocalizations.of(context)!.devBypassDesc,
+                style: const TextStyle(color: Colors.white70),
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('Cancelar'),
+                  child: Text(AppLocalizations.of(context)!.cancel),
                 ),
                 TextButton(
                   onPressed: () {
                     Navigator.pop(ctx);
                     onBypass();
                   },
-                  child: Text('Confirmar',
+                  child: Text(AppLocalizations.of(context)!.confirm,
                       style: TextStyle(color: Colors.orange.shade400)),
                 ),
               ],
@@ -97,7 +98,7 @@ class DevelopmentBypassButton extends StatelessWidget {
         },
         icon: Icon(icon, size: 18),
         label: Text(
-          label,
+          label ?? AppLocalizations.of(context)!.devSkipQR,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
         ),
       ),

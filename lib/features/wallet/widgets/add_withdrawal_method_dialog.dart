@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/payment_method_provider.dart';
@@ -73,7 +74,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
     
     if (_selectedType == 'pago_movil' && _selectedBankCode == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Selecciona un banco')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.selectBank)),
       );
       return;
     }
@@ -83,7 +84,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
       if (email.isEmpty) {
         final label = _selectedType == 'stripe' ? 'Stripe' : 'PayPal';
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Ingresa tu email de $label')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.enterPaypalEmail)),
         );
         return;
       }
@@ -92,7 +93,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
               .hasMatch(email);
       if (!emailValid) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ingresa un email válido')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.paypalEmailInvalid)),
         );
         return;
       }
@@ -105,10 +106,10 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
       final paymentProvider = Provider.of<PaymentMethodProvider>(context, listen: false);
       final player = playerProvider.currentPlayer;
 
-      if (player == null) throw Exception('Usuario no identificado');
+      if (player == null) throw Exception(AppLocalizations.of(context)!.userNotIdentifiedError);
       if (_selectedType == 'pago_movil' && 
           (player.cedula == null || player.phone == null)) {
-         throw Exception('Perfil incompleto (DNI y Teléfono requeridos para Pago Móvil)');
+         throw Exception(AppLocalizations.of(context)!.incompleteProfileError);
       }
 
       final data = PaymentMethodCreate(
@@ -127,8 +128,8 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
         if (success) {
           Navigator.pop(context, true);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Método de retiro agregado'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.withdrawalMethodAdded),
               backgroundColor: AppTheme.successGreen,
             ),
           );
@@ -188,7 +189,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                   children: [
                     Expanded(
                       child: _buildTypeSelector(
-                        'P. MÓVIL', 
+                        AppLocalizations.of(context)!.pagoMovil, 
                         AppTheme.secondaryPink, 
                         _selectedType == 'pago_movil',
                         () => setState(() => _selectedType = 'pago_movil'),
@@ -197,7 +198,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _buildTypeSelector(
-                        'STRIPE', 
+                        AppLocalizations.of(context)!.stripe.toUpperCase(), 
                         const Color(0xFF635BFF), 
                         _selectedType == 'stripe',
                         () => setState(() => _selectedType = 'stripe'),
@@ -206,7 +207,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _buildTypeSelector(
-                        'PAYPAL', 
+                        AppLocalizations.of(context)!.paypal.toUpperCase(), 
                         const Color(0xFF0070BA), 
                         _selectedType == 'paypal',
                         () => setState(() => _selectedType = 'paypal'),
@@ -229,32 +230,32 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: AppTheme.secondaryPink.withOpacity(0.3)),
                           ),
-                          child: const Row(
+                          child: Row(
                             children: [
-                              Icon(Icons.lock_outline, color: AppTheme.secondaryPink, size: 20),
+                              const Icon(Icons.lock_outline, color: AppTheme.secondaryPink, size: 20),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  'Por seguridad, solo puedes retirar a cuentas asociadas a tu identidad registrada.',
-                                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                                  AppLocalizations.of(context)!.securityWithdrawalWarning,
+                                  style: const TextStyle(color: Colors.white70, fontSize: 12),
                                 ),
                               ),
                             ],
                           ),
                         ),
                         const SizedBox(height: 20),
-                        _buildReadOnlyField('Cédula de Identidad', dni, Icons.badge),
+                        _buildReadOnlyField(AppLocalizations.of(context)!.idPassportLabel, dni, Icons.badge),
                         const SizedBox(height: 12),
-                        _buildReadOnlyField('Teléfono Móvil', phone, Icons.phone_android),
+                        _buildReadOnlyField(AppLocalizations.of(context)!.phoneNumberLabel, phone, Icons.phone_android),
                         const SizedBox(height: 20),
                         DropdownButtonFormField<String>(
                           dropdownColor: const Color(0xFF1C1C1E),
                           style: const TextStyle(color: Colors.white, fontSize: 14),
-                          hint: const Text(
-                            'Selecciona tu banco',
-                            style: TextStyle(color: Colors.white60, fontSize: 14),
+                          hint: Text(
+                            AppLocalizations.of(context)!.selectBank,
+                            style: const TextStyle(color: Colors.white60, fontSize: 14),
                           ),
-                          decoration: _inputDecoration('Banco'),
+                          decoration: _inputDecoration(AppLocalizations.of(context)!.issuingBank),
                           value: _selectedBankCode,
                           isExpanded: true,
                           menuMaxHeight: 300,
@@ -281,7 +282,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                         ),
                       ] else ...[
                         Text(
-                          _selectedType == 'stripe' ? 'CONFIGURACIÓN STRIPE' : 'CONFIGURACIÓN PAYPAL',
+                          _selectedType == 'stripe' ? AppLocalizations.of(context)!.addStripeTitle : AppLocalizations.of(context)!.addPaypalTitle,
                           style: const TextStyle(color: Colors.white60, fontSize: 12, fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 12),
@@ -289,7 +290,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
                           style: const TextStyle(color: Colors.white, fontSize: 14),
-                          decoration: _inputDecoration('Email de tu cuenta ${_selectedType == 'stripe' ? 'Stripe' : 'PayPal'}').copyWith(
+                          decoration: _inputDecoration(AppLocalizations.of(context)!.emailLabelWithPlatform(_selectedType == 'stripe' ? 'Stripe' : 'PayPal')).copyWith(
                             prefixIcon: Icon(
                               Icons.email_outlined, 
                               color: _selectedType == 'stripe' ? const Color(0xFF635BFF) : const Color(0xFF0070BA), 
@@ -297,8 +298,8 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                             ),
                           ),
                           validator: (value) {
-                            if (value == null || value.isEmpty) return 'Por favor ingresa un email';
-                            if (!value.contains('@')) return 'Email inválido';
+                            if (value == null || value.isEmpty) return AppLocalizations.of(context)!.paypalEmailRequired;
+                            if (!value.contains('@')) return AppLocalizations.of(context)!.paypalEmailInvalid;
                             return null;
                           },
                         ),
@@ -313,7 +314,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                             ),
                           ),
                           child: Text(
-                            'Asegúrate de que este email corresponde a tu cuenta de ${_selectedType == 'stripe' ? 'Stripe' : 'PayPal'} para evitar retrasos en el procesamiento.',
+                            AppLocalizations.of(context)!.paypalEmailWarning,
                             style: const TextStyle(color: Colors.white70, fontSize: 11),
                           ),
                         ),
@@ -327,7 +328,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                     Expanded(
                       child: TextButton(
                         onPressed: _isLoading ? null : () => Navigator.pop(context),
-                        child: const Text('CANCELAR', style: TextStyle(color: Colors.white54, fontWeight: FontWeight.bold, fontSize: 12)),
+                        child: Text(AppLocalizations.of(context)!.cancel.toUpperCase(), style: const TextStyle(color: Colors.white54, fontWeight: FontWeight.bold, fontSize: 12)),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -354,7 +355,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                                 color: _selectedType == 'pago_movil' ? Colors.black : Colors.white
                               ),
                             )
-                          : const Text('GUARDAR', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0)),
+                          : Text(AppLocalizations.of(context)!.save.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0)),
                       ),
                     ),
                   ],

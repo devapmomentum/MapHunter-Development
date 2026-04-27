@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
+import '../../../l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
@@ -320,8 +321,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         icon: const Icon(Icons.cancel_outlined,
             color: Colors.redAccent, size: 48),
-        title: const Text(
-          'Evento Cancelado',
+        title: Text(
+          AppLocalizations.of(context)!.eventCancelled,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white,
@@ -330,8 +331,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           ),
         ),
         content: Text(
-          'No se inscribieron suficientes jugadores antes de que finalizara el tiempo.\n\n'
-          'Se necesitaban $_minPlayersToStart jugadores y solo se inscribieron $_playerCount.',
+          AppLocalizations.of(context)!.notEnoughPlayersDesc(_minPlayersToStart.toString(), _playerCount.toString()),
           textAlign: TextAlign.center,
           style: const TextStyle(color: Colors.white70, height: 1.5),
         ),
@@ -350,7 +350,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                 Navigator.of(context).pop(); // close dialog
                 Navigator.of(context).pop(); // back to scenarios
               },
-              child: const Text('VOLVER A SALAS',
+              child: Text(AppLocalizations.of(context)!.backToRooms,
                   style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ),
@@ -492,18 +492,18 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     final bool isWaitingAdmin = _waitingForAdmin && !isAutomatedOnline;
 
     final String headerText = _waitingForAdmin
-        ? (isAutomatedOnline ? 'SALA DE ESPERA' : 'CUENTA REGRESIVA FINALIZADA')
-        : 'PREPÁRATE';
+        ? (isAutomatedOnline ? AppLocalizations.of(context)!.waitingRoom : AppLocalizations.of(context)!.countdownFinished)
+        : AppLocalizations.of(context)!.getReady;
     final String titleText = _waitingForAdmin
         ? (isAutomatedOnline
-            ? 'ESPERANDO JUGADORES...'
-            : 'ESPERANDO AL ADMINISTRADOR')
-        : 'LA AVENTURA COMIENZA PRONTO';
+            ? AppLocalizations.of(context)!.waitingPlayers
+            : AppLocalizations.of(context)!.waitingAdmin)
+        : AppLocalizations.of(context)!.adventureStartsSoon;
     final String subtitleText = _waitingForAdmin
         ? (isAutomatedOnline
-            ? 'Iniciamos cuando lleguen $_minPlayersToStart jugadores\no cuando la sala esté llena.'
-            : 'El contador ha terminado.\nEsperando señal del administrador para iniciar el evento...')
-        : 'El tesoro aguarda por el más valiente.\nManténte alerta.';
+            ? AppLocalizations.of(context)!.waitingPlayersDesc(_minPlayersToStart.toString())
+            : AppLocalizations.of(context)!.waitingAdminDesc)
+        : AppLocalizations.of(context)!.treasureAwaitsDesc;
     final IconData iconData = _waitingForAdmin
         ? (isAutomatedOnline ? Icons.people : Icons.admin_panel_settings)
         : Icons.hourglass_empty;
@@ -679,8 +679,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         const SizedBox(height: 12),
                                         Text(
                                           isAutomatedOnline
-                                              ? "ESPERANDO JUGADORES"
-                                              : "ESPERANDO INICIO MANUAL",
+                                              ? AppLocalizations.of(context)!.waitingPlayers.toUpperCase()
+                                              : AppLocalizations.of(context)!.waitingManualStart,
                                           style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 12,
@@ -723,8 +723,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                           const SizedBox(height: 6),
                                           Text(
                                             _playerCount >= _minPlayersToStart
-                                                ? 'Iniciando...'
-                                                : 'jugadores mínimos para comenzar',
+                                            ? AppLocalizations.of(context)!.startingSoon
+                                            : AppLocalizations.of(context)!.minPlayersToStartLabel,
                                             style: const TextStyle(
                                               color: Colors.white54,
                                               fontSize: 11,
@@ -733,18 +733,16 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         ] else ...[
                                           RichText(
                                             textAlign: TextAlign.center,
-                                            text: const TextSpan(
-                                              style: TextStyle(
+                                            text: TextSpan(
+                                              style: const TextStyle(
                                                 color: Colors.white70,
                                                 fontSize: 12,
                                                 fontFamily: 'Roboto',
                                               ),
                                               children: [
-                                                TextSpan(
-                                                    text:
-                                                        "El administrador debe presionar "),
-                                                TextSpan(
-                                                  text: "PLAY",
+                                                TextSpan(text: AppLocalizations.of(context)!.adminMustPressPlay),
+                                                const TextSpan(
+                                                  text: " PLAY",
                                                   style: TextStyle(
                                                     color: Colors.orangeAccent,
                                                     fontWeight: FontWeight.bold,
@@ -755,7 +753,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                           ),
                                         const SizedBox(height: 12),
                                         Text(
-                                          "Participantes: $_participantCount / $_maxParticipants",
+                                          AppLocalizations.of(context)!.participantsCount(_participantCount.toString(), _maxParticipants.toString()),
                                           style: const TextStyle(
                                             color: Colors.orangeAccent,
                                             fontSize: 14,
@@ -815,7 +813,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                     child: Column(
                                       children: [
                                         Text(
-                                          "TIEMPO RESTANTE",
+                                          AppLocalizations.of(context)!.timeRemaining,
                                           style: TextStyle(
                                             color: currentSubtitleColor,
                                             fontSize: 10,
@@ -826,7 +824,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         ),
                                         const SizedBox(height: 16),
                                         Text(
-                                          "${_timeLeft!.inDays}d ${_timeLeft!.inHours % 24}h ${_timeLeft!.inMinutes % 60}m ${_timeLeft!.inSeconds % 60}s",
+                                          "${_timeLeft!.inDays}${AppLocalizations.of(context)!.daysShort} ${_timeLeft!.inHours % 24}${AppLocalizations.of(context)!.hoursShort} ${_timeLeft!.inMinutes % 60}${AppLocalizations.of(context)!.minutesShort} ${_timeLeft!.inSeconds % 60}${AppLocalizations.of(context)!.secondsShort}",
                                           style: TextStyle(
                                             color: isDarkMode
                                                 ? Colors.white
@@ -841,7 +839,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         ),
                                         const SizedBox(height: 16),
                                         Text(
-                                          "Participantes: $_participantCount / $_maxParticipants",
+                                          AppLocalizations.of(context)!.participantsCount(_participantCount.toString(), _maxParticipants.toString()),
                                           style: TextStyle(
                                             color: (isDarkMode ? secondaryAccent : primaryAccent).withOpacity(0.8),
                                             fontSize: 13,
@@ -936,9 +934,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                       ),
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        child: const Text(
-                          "VOLVER A ESCENARIOS",
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.backToScenarios,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 1.2,

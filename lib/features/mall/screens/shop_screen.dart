@@ -7,6 +7,7 @@ import '../widgets/shop_item_card.dart';
 import '../../game/providers/game_provider.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key});
@@ -67,7 +68,7 @@ class _ShopScreenState extends State<ShopScreen> {
 
       if (eventId == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Error: Debes estar en un evento para comprar.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.shopErrorEvent)),
         );
         return;
       }
@@ -85,8 +86,8 @@ class _ShopScreenState extends State<ShopScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(isSpectator 
-              ? 'No tienes suficientes tréboles para esta cantidad' 
-              : 'No tienes suficientes monedas para esta cantidad'),
+              ? AppLocalizations.of(context)!.insufficientClovers 
+              : AppLocalizations.of(context)!.insufficientCoins),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -118,8 +119,10 @@ class _ShopScreenState extends State<ShopScreen> {
       if (purchasedCount > 0) {
         await _showQuickFeedback(
           icon: item.icon,
-          title: purchasedCount > 1 ? '¡Compras Exitosas!' : '¡Compra Exitosa!',
-          message: 'Has obtenido $purchasedCount x ${item.name}',
+          title: purchasedCount > 1 
+              ? AppLocalizations.of(context)!.purchasesSuccess 
+              : AppLocalizations.of(context)!.purchaseSuccess,
+          message: AppLocalizations.of(context)!.obtainedItem(purchasedCount, item.name),
           accentColor: AppTheme.successGreen,
         );
 
@@ -134,8 +137,8 @@ class _ShopScreenState extends State<ShopScreen> {
 
       if (!overallSuccess) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Algunas compras fallaron o alcanzaste un límite.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.somePurchasesFailed),
             backgroundColor: AppTheme.warningOrange,
           ),
         );
@@ -151,7 +154,7 @@ class _ShopScreenState extends State<ShopScreen> {
         
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Error: $errorMsg'),
+            content: Text(AppLocalizations.of(context)!.unexpectedError(errorMsg)),
             backgroundColor: Colors.red,
           ),
         );
@@ -174,7 +177,7 @@ class _ShopScreenState extends State<ShopScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppTheme.darkBg,
-        title: const Text('La Tiendita'),
+        title: Text(AppLocalizations.of(context)!.shop),
         actions: [
           // Vidas
           Center(
@@ -261,22 +264,22 @@ class _ShopScreenState extends State<ShopScreen> {
                         ),
                       ),
                       const SizedBox(width: 16),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              '¡Bienvenido!',
-                              style: TextStyle(
+                              Text(
+                                AppLocalizations.of(context)!.welcomeTitle,
+                                style: const TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                               ),
                             ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             Text(
-                              'Compra poderes para tu aventura',
-                              style: TextStyle(
+                              AppLocalizations.of(context)!.shopWelcomeDesc,
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 14,
                               ),

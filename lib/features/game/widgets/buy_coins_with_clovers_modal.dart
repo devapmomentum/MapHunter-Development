@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../shared/widgets/loading_indicator.dart';
@@ -39,8 +40,8 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
 
     if (currentClovers < cloversCost) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No tienes tréboles suficientes para este plan.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.notEnoughClovers),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -62,7 +63,7 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('¡Has obtenido $coins monedas!'),
+            content: Text(AppLocalizations.of(context)!.obtainedCoins(coins.toString())),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -72,7 +73,7 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error en la transacción: $e'),
+            content: Text(AppLocalizations.of(context)!.transactionError(e.toString())),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -120,13 +121,13 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
                 child: const Icon(Icons.currency_exchange_rounded, color: AppTheme.accentGold, size: 28),
               ),
               const SizedBox(width: 16),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Comprar Monedas',
-                      style: TextStyle(
+                      AppLocalizations.of(context)!.buyCoins,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.w900,
@@ -134,8 +135,8 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
                       ),
                     ),
                     Text(
-                      'Usa tus tréboles para obtener monedas',
-                      style: TextStyle(color: Colors.white54, fontSize: 13),
+                      AppLocalizations.of(context)!.buyCoinsSubtitle,
+                      style: const TextStyle(color: Colors.white54, fontSize: 13),
                     ),
                   ],
                 ),
@@ -156,9 +157,9 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Tus Tréboles:',
-                  style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
+                Text(
+                  AppLocalizations.of(context)!.trebolesTitle,
+                  style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
                 ),
                 Row(
                   children: [
@@ -272,15 +273,15 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.cardBg,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('Confirmar Compra', style: TextStyle(color: Colors.white)),
+        title: Text(AppLocalizations.of(context)!.confirmPurchase, style: const TextStyle(color: Colors.white)),
         content: Text(
-          '¿Deseas canjear $cloversCost tréboles por $coins monedas?',
+          AppLocalizations.of(context)!.exchangeConfirm(cloversCost.toString(), coins.toString()),
           style: const TextStyle(color: Colors.white70),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar', style: TextStyle(color: Colors.white54)),
+            child: Text(AppLocalizations.of(context)!.cancel, style: const TextStyle(color: Colors.white54)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -292,7 +293,7 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
-            child: const Text('Canjear', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(AppLocalizations.of(context)!.exchange, style: const TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),

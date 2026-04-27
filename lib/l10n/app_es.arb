@@ -1,0 +1,1788 @@
+{
+  "@@locale": "es",
+  "languageChanged": "Idioma cambiado a Español",
+  "loginTitle": "INICIA TU AVENTURA",
+  "emailLabel": "EMAIL",
+  "passwordLabel": "CONTRASEÑA",
+  "forgotPassword": "¿Olvidaste tu contraseña?",
+  "loginButton": "INICIAR SESIÓN",
+  "loadingPhrases": "Calibrando brújula...,Descifrando mapas antiguos...,Escondiendo tesoros...,Convocando a los espíritus...,Afilando espadas...",
+  "treasureHunt": "Búsqueda del tesoro ☘️",
+  "emailHint": "Ingresa tu email",
+  "emailInvalid": "Email inválido",
+  "passwordHint": "Ingresa tu contraseña",
+  "passwordTooShort": "Mínimo 6 caracteres",
+  "tutorialWelcomeTitle": "¡BIENVENIDO AGENTE!",
+  "tutorialWelcomeDesc": "Estás dentro del Protocolo Asthoria. Tu objetivo: recolectar los Tréboles Dorados antes que tus rivales.",
+  "tutorialBaseTitle": "ESTA ES TU BASE",
+  "tutorialBaseDesc": "Aquí verás tu progreso, vidas y el acceso a todas las secciones del sistema: Pistas, Inventario y Ranking.",
+  "tutorialCluesTitle": "RUIDO EN EL MAPA",
+  "tutorialCluesDesc": "Cada punto el mapa es una pista. Algunas son online (hackeo directo) y otras físicas (debes buscar el QR real).",
+  "tutorialRaceTitle": "LA CARRERA",
+  "tutorialRaceDesc": "Observa la pista superior: muestra en tiempo real tu posición respecto a los demás jugadores. ¡No te dejes alcanzar!",
+  "tutorialShopTitle": "MERCADO DE PODERES",
+  "tutorialShopDesc": "Usa tus monedas para comprar ventajas tácticas. Los Escudos bloquean ataques y los Sabotajes frenan a otros.",
+  "tutorialArsenalTitle": "TU ARSENAL",
+  "tutorialArsenalDesc": "Desde aquí puedes activar tus poderes. Toca un ítem para usarlo en el momento justo del juego.",
+  "tutorialHackTitle": "SISTEMA DE HACKEO",
+  "tutorialHackDesc": "Cada pista es una misión diferente. Resuélvelo rápido para obtener el Trébol Dorado de esta zona.",
+  "tutorialDangerTitle": "ZONA DE PELIGRO",
+  "tutorialDangerDesc": "Si fallas o el tiempo se acaba, perderás una vida. Al llegar a 0 vidas, quedarás fuera de la pista temporalmente.",
+  "tutorialRankingTitle": "TABLA DE LÍDERES",
+  "tutorialRankingDesc": "Aquí verás quién domina la ciudad. El XP acumulado determina tu nivel y prestigio como Agente.",
+  "tutorialScenariosTitle": "PANTALLA DE ESCENARIOS",
+  "tutorialScenariosDesc": "Aquí aparecen todos los eventos disponibles. Selecciona uno para entrar a la carrera.",
+  "tutorialEventStatusTitle": "ESTADO DEL EVENTO",
+  "tutorialEventStatusDesc": "Los eventos pueden estar ACTIVOS (puedes jugar ya), PENDIENTES (aún no comienzan) o COMPLETADOS (ya finalizaron).",
+  "tutorialGeoTitle": "GEOLOCALIZACIÓN",
+  "tutorialGeoDesc": "Algunos eventos requieren que estés cerca del lugar físico para poder entrar. Si aparece 'Fuera de Rango', acércate al punto de inicio.",
+  "tutorialFrozenTitle": "CONGELADO/DESCONGELADO",
+  "tutorialFrozenDesc": "Si un evento aparece congelado (con icono de candado), significa que aún no cumples los requisitos para entrar (puede ser por distancia, cupo lleno, o que aún no inicia).",
+  "tutorialModeTitle": "SELECCIÓN DE MODO",
+  "tutorialModeDesc": "MapHunter tiene dos modos de juego: PRESENCIAL (debes estar en el lugar físico) y ONLINE (juega desde cualquier parte).",
+  "tutorialPresentialTitle": "MODO PRESENCIAL",
+  "tutorialPresentialDesc": "Este modo requiere que estés físicamente en los lugares de las pistas. Usa tu GPS para navegar y encontrar los códigos QR reales.",
+  "tutorialOnlineTitle": "MODO ONLINE",
+  "tutorialOnlineDesc": "Juega desde tu casa. Todas las misiones son digitales y no requieren moverte. Perfecto para practicar o competir a distancia.",
+  "tutorialHotColdTitle": "SISTEMA FRÍO/CALIENTE",
+  "tutorialHotColdDesc": "En modo presencial, tu pantalla te dirá qué tan cerca estás del código QR. Sigue las indicaciones de temperatura para encontrarlo.",
+  "tutorialNavigationTitle": "NAVEGANDO AL OBJETIVO",
+  "tutorialNavigationDesc": "CONGELADO significa muy lejos (500m+), FRÍO (200m+), TIBIO (50m+), CALIENTE (10m+). Cuando veas '¡AQUÍ ESTÁ!' significa que llegaste.",
+  "tutorialInZoneTitle": "EN LA ZONA",
+  "tutorialInZoneDesc": "Cuando estés a menos de 20 metros, aparecerá el botón 'ESCANEAR AHORA'. Busca el código QR físico y escanéalo para desbloquear el evento.",
+  "tutorialClueScannerTitle": "ESCANEANDO PISTAS",
+  "tutorialClueScannerDesc": "Ya estás en el juego. Cada punto del mapa es una pista que debes completar. Navega hacia ella usando el sistema frío/caliente.",
+  "tutorialLlegasteTitle": "LLEGASTE A LA ZONA",
+  "tutorialLlegasteDesc": "Cuando estés cerca (menos de 35m), aparecerá el botón 'ESCANEAR CÓDIGO'. Busca el QR físico y escanéalo para desbloquear el misión.",
+  "tutorialChallengeTitle": "COMPLETA EL DESAFÍO",
+  "tutorialChallengeDesc": "Después de escanear, resolverás una misión. ¡Si la completas, ganas el Trébol Dorado de esa pista! ¡Cuidado con tus vidas!",
+  "tutorialSpectatorTitle": "ESTÁS OBSERVANDO",
+  "tutorialSpectatorDesc": "En el modo espectador puedes seguir la carrera de otros jugadores en tiempo real. ¡Elige a tu favorito!",
+  "tutorialBettingTitle": "POTE DE APUESTAS",
+  "tutorialBettingDesc": "Puedes apostar tréboles a tu jugador favorito. Si él gana, tú también ganas. ¡Mira cómo sube el premio total!",
+  "tutorialSabotageTitle": "SABOTAJE TÁCTICO",
+  "tutorialSabotageDesc": "Desde la tienda de espectador puedes comprar poderes para frenar a los jugadores que no quieres que ganen. ¡Tú controlas el caos!",
+  "tutorialPodioTitle": "EL PODIO",
+  "tutorialPodioDesc": "Sigue el ranking en tiempo real. Los tres primeros lugares recibirán los mayores premios del evento.",
+  "minigameSuccess": "¡Misión completada!",
+  "minijuego": "MISIÓN",
+  "minigameFailure": "¡FALLASTE!",
+  "minigameTimeUp": "¡Se acabó el tiempo!",
+  "minigameNoLives": "Te has quedado sin vidas. No puedes continuar.",
+  "retry": "REINTENTAR",
+  "exit": "SALIR",
+  "shop": "TIENDA",
+  "back": "ATRÁS",
+  "next": "SIGUIENTE",
+  "readyToPlay": "¡LISTO PARA JUGAR!",
+  "skipTutorial": "OMITIR TUTORIAL",
+  "identityConfirmed": "IDENTIDAD CONFIRMADA",
+  "pistas": "PISTAS",
+  "items": "ITEMS",
+  "rank": "RANK",
+  "racePosition": "POSICIÓN EN CARRERA",
+  "active": "ACTIVO",
+  "pending": "PENDIENTE",
+  "completed": "Completada",
+  "congelado": "CONGELADO",
+  "frio": "FRÍO",
+  "tibio": "TIBIO",
+  "caliente": "CALIENTE",
+  "aquiEsta": "¡AQUÍ ESTÁ!",
+  "presencial": "PRESENCIAL",
+  "online": "ONLINE",
+  "actual": "ACTUAL",
+  "escanearAhora": "ESCANEAR AHORA",
+  "escanearCodigo": "ESCANEAR CÓDIGO",
+  "vigilanciaActiva": "VIGILANCIA ACTIVA",
+  "poteTotal": "POTE TOTAL",
+  "apostarAhora": "APOSTAR AHORA",
+  "congelar": "CONGELAR",
+  "difuminar": "DIFUMINAR",
+  "saboteaRivales": "SABOTEA A LOS RIVALES",
+  "oneLifeRemaining": "1 VIDA RESTANTE",
+  "playerID": "ID DE JUGADOR",
+  "whatDoYouWantToDo": "¿Qué deseas hacer?",
+  "changeMode": "CAMBIAR MODO",
+  "logout": "CERRAR SESIÓN",
+  "cancel": "Cancelar",
+  "experienceXP": "EXPERIENCIA (XP)",
+  "totalXP": "XP Total",
+  "clovers": "Tréboles",
+  "won": "Ganados",
+  "visualization": "VISUALIZACIÓN",
+  "autoTheme": "Tema Automático",
+  "autoThemeDesc": "Cambia según la hora del día",
+  "darkMode": "Modo Oscuro",
+  "activated": "Activado",
+  "disabled": "Desactivado",
+  "profileManagement": "GESTIÓN DE PERFIL",
+  "changeAvatar": "Cambiar Personaje / Avatar",
+  "editInfo": "Editar Información",
+  "adminPanel": "Panel de Administración",
+  "supportAndAccount": "SOPORTE Y CUENTA",
+  "supportCenter": "Centro de Soporte",
+  "supportCenterDesc": "Para dudas técnicas o problemas con tu cuenta, contacta a nuestro equipo de soporte.",
+  "deleteAccount": "Eliminar Cuenta Permanentemente",
+  "language": "Idioma",
+  "dontHaveAccount": "¿No tienes cuenta? ",
+  "register": "Regístrate",
+  "selectYourMode": "SELECCIONA TU MODO",
+  "howDoYouWantToParticipate": "¿Cómo deseas participar hoy?",
+  "presentialMode": "MODO PRESENCIAL",
+  "presentialModeDesc": "Vive la aventura en el mundo real. Requiere GPS y escanear códigos QR en ubicaciones físicas.",
+  "onlineMode": "MODO ONLINE",
+  "onlineModeDesc": "Participa desde cualquier lugar. Acceso mediante código PIN y multijuegos digitales.",
+  "localMode": "MODO LOCAL",
+  "localModeDesc": "Juega en casa con amigos. Próximamente.",
+  "comingSoon": "Próximamente",
+  "featureComingSoon": "La sección \"{name}\" estará disponible muy pronto. ¡Mantente atento a las actualizaciones!",
+  "logoutConfirmTitle": "¿CERRAR SESIÓN?",
+  "logoutConfirmDesc": "¿Estás seguro de que deseas salir? Tendrás que iniciar sesión de nuevo para jugar.",
+  "logoutOptionsDesc": "Puedes cambiar de modo de juego o cerrar tu sesión.",
+  "confirmExit": "SALIR",
+  "chooseYourAdventure": "ELIGE TU AVENTURA",
+  "treasureHuntDesc": "¡Embárcate en una emocionante búsqueda del tesoro resolviendo pistas intrigantes para descubrir el gran premio oculto!",
+  "all": "Todos",
+  "inProgress": "En curso",
+  "upcoming": "Próximos",
+  "finished": "Finalizados",
+  "noCompetitionsAvailable": "No hay competencias disponibles",
+  "gameModes": "Modos",
+  "scenarios": "Escenarios",
+  "wallet": "Wallet",
+  "aboutUs": "Conócenos",
+  "terms": "Términos",
+  "support": "Soporte",
+  "knowUsTitle": "Conócenos",
+  "knowUsDesc": "MapHunter es una experiencia de búsqueda del tesoro con realidad aumentada. ¡Explora, resuelve pistas y compite por premios increíbles!",
+  "totalXPLabel": "XP Total",
+  "cloversLabel": "Tréboles",
+  "wonEventsLabel": "Ganados",
+  "rankNovice": "Novato",
+  "rankSpeedrunner": "Velocista",
+  "rankWarrior": "Guerrero",
+  "rankStrategist": "Estratega",
+  "rankBalanced": "Equilibrado",
+  "inventory": "Inventario",
+  "liveFeed": "En Vivo",
+  "sabotage": "Sabotajes",
+  "profile": "Perfil",
+  "local": "Local",
+  "exitEvent": "Salir del Evento",
+  "exitEventDesc": "¿Estás seguro de que deseas salir del evento actual? Tu progreso se guardará, pero dejarás la carrera momentáneamente.",
+  "understood": "ENTENDIDO",
+  "helpCenter": "Centro de Ayuda",
+  "needHelp": "¿Necesitas ayuda con el protocolo Asthoria?",
+  "contactSupport": "Contactar Soporte Técnico",
+  "termsAndConditions": "términos y condiciones de uso.",
+  "contactingSystem": "Contactando con el sistema central...",
+  "saveChanges": "GUARDAR CAMBIOS",
+  "profileUpdated": "Perfil actualizado correctamente",
+  "emailChangeTitle": "Cambio de Email",
+  "emailChangeDesc": "Al cambiar tu correo, se enviará un email de verificación. No podrás participar en eventos hasta que lo verifiques.\\n\\n¿Deseas continuar?",
+  "yesChange": "SÍ, CAMBIAR",
+  "emailVerificationSent": "Se envió un email de verificación a tu nuevo correo. Verifícalo para continuar jugando.",
+  "enterPassword": "Debes ingresar tu contraseña",
+  "delete": "Borrar",
+  "temporaryStamps": "SELLOS TEMPORALES",
+  "collectStampsHint": "Inicia una visión para recolectar sellos",
+  "editProfile": "EDITAR PERFIL",
+  "fullName": "NOMBRE COMPLETO",
+  "enterName": "Ingresa tu nombre",
+  "bannedWordsError": "El nombre contiene palabras no permitidas",
+  "invalidEmailFormat": "Formato de email inválido",
+  "enterEmail": "Ingresa tu email",
+  "errorTitle": "Error",
+  "errorDesc": "Hemos detectado una anomalía en el sistema. Estamos trabajando para restaurar la conexión.",
+  "completedClue": "Pista Completada",
+  "clueAlreadyCompleted": "¡Ya completaste este desafío!",
+  "missionCompleted": "¡MISIÓN COMPLETADA!",
+  "clueLoadError": "Error al cargar pistas",
+  "noCluesAvailable": "No hay pistas disponibles",
+  "completePreviousClueFirst": "Debes completar la pista anterior primero.",
+  "unlock": "DESBLOQUEAR",
+  "scanQrToUnlockDesc": "Para acceder a esta misión, debes encontrar el código QR en la ubicación real.",
+  "scanQr": "ESCANEAR QR",
+  "incorrectQrCode": "Código QR incorrecto para esta misión.",
+  "competitionFinished": "¡COMPETENCIA FINALIZADA!",
+  "podiumSyncWait": "La sincronización del podio puede tardar unos momentos. Sal y vuelve a entrar al evento para ver los resultados actualizados.",
+  "yourPosition": "TU POSICIÓN",
+  "loadingYourPosition": "Cargando tu posición...",
+  "didNotParticipate": "No participaste en esta competencia.\nAquí tienes el podio final:",
+  "racePodium": "PODIO DE LA CARRERA",
+  "podiumSyncError": "Fallo en la sincronización del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.",
+  "cluesCompleted": "{count} Pistas completadas",
+  "backToStart": "VOLVER AL INICIO",
+  "syncingPodium": "Sincronizando resultados del podio...",
+  "betOutcomeLoadError": "No se pudo cargar el resultado de apuestas.",
+  "calculatingBetOutcome": "Calculando resultado de apuestas...",
+  "wonTheBet": "Ganaste la apuesta",
+  "lostTheBet": "Perdiste la apuesta",
+  "pool": "Pote",
+  "winnersLabel": "Ganadores",
+  "payoutPerTicket": "Pago por ticket",
+  "runnerCommission": "Comisión ganador",
+  "yourWinnings": "Tu ganancia",
+  "champion": "¡Eres el Campeón!",
+  "podiumDeserved": "¡Podio Merecido!",
+  "raceCompleted": "¡Carrera Completada!",
+  "exitCompetitionTitle": "¿Salir de la competencia?",
+  "exitCompetitionDesc": "No se perderá tu progreso.",
+  "challengeCompleted": "¡DESAFÍO COMPLETADO!",
+  "waitingForFinalResults": "Esperando resultados finales...",
+  "rankLabel": "RANK",
+  "liveLeaderboard": "TABLA DE POSICIONES EN VIVO",
+  "live": "EN VIVO",
+  "liveActivity": "ACTIVIDAD EN VIVO",
+  "updating": "Actualizando...",
+  "noRecentActivity": "Sin actividad reciente",
+  "locked": "Bloqueada",
+  "resetEmailSent": "Transmisión enviada. Revisa tu correo.",
+  "yourIdentity": "TU IDENTIDAD",
+  "identityTutorialDesc": "Ingresa tu cédula y teléfono correctamente. Estos datos son vitales para validar tu identidad en el gremio.",
+  "accessData": "DATOS DE ACCESO",
+  "accessDataTutorialDesc": "Tu correo y contraseña serán tus credenciales únicas para entrar al mundo de MapHunter. ¡No las compartas!",
+  "guildTerms": "TÉRMINOS DEL GREMIO",
+  "guildTermsTutorialDesc": "Lee con atención y acepta las reglas del juego para poder registrarte y comenzar tu aventura.",
+  "acceptTermsWarning": "Debes aceptar los términos y condiciones para continuar.",
+  "registrationSuccess": "¡Registro exitoso!",
+  "checkEmailToActivate": "Por favor, revisa tu correo para activar tu cuenta antes de iniciar sesión.",
+  "existingData": "Datos Existentes",
+  "existingDataDesc": "Ya existe una cuenta registrada con este correo o teléfono. Por favor, intenta iniciar sesión o recupera tu contraseña.",
+  "createAccount": "CREAR CUENTA",
+  "joinAdventure": "Únete a la aventura ☘️",
+  "idPassportLabel": "CÉDULA / PASAPORTE",
+  "idHint": "Ingresa tu identificación",
+  "idTooShort": "Mínimo 5 caracteres",
+  "fullNameLabel": "NOMBRE COMPLETO",
+  "fullNameHint": "Ingresa tu nombre",
+  "fullNameInvalid": "Ingresa Nombre y Apellido",
+  "nameBannedWords": "El nombre contiene palabras no permitidas",
+  "confirmPasswordLabel": "CONFIRMAR CONTRASEÑA",
+  "confirmPasswordHint": "Confirma tu contraseña",
+  "passwordsDoNotMatch": "Las contraseñas no coinciden",
+  "iAcceptThe": "Acepto los ",
+  "explorerName": "EXPLORADOR",
+  "explorerDesc": "Experto en mapas y brújulas legendarias.",
+  "hackerName": "HACKER",
+  "hackerDesc": "Capaz de descifrar cualquier código de red.",
+  "warriorName": "CYBER GUERRERO",
+  "warriorDesc": "Fuerza bruta y reflejos aumentados.",
+  "specialistName": "ESPECIALISTA",
+  "specialistDesc": "Usa visión VR para ver lo invisible.",
+  "explorerFemaleName": "EXPLORADORA",
+  "explorerFemaleDesc": "Busca reliquias en lo desconocido.",
+  "hackerFemaleName": "CIBER-HACKER",
+  "hackerFemaleDesc": "Domina la red con elegancia letal.",
+  "warriorFemaleName": "ASESINA NEON",
+  "warriorFemaleDesc": "Silenciosa como una sombra eléctrica.",
+  "specialistFemaleName": "ESPECIALISTA",
+  "specialistFemaleDesc": "Tecnología de punta a su servicio.",
+  "chooseYourIdentity": "ELIGE TU IDENTIDAD",
+  "confirmIdentity": "CONFIRMAR IDENTIDAD",
+  "storyLine1": "Año 2084. El mundo digital y el físico se han fusionado.",
+  "storyLine2": "Bajo las calles neón de la ciudad, se ocultan secretos de una era olvidada.",
+  "storyLine3": "Tú, un Cazador de élite, has sido convocado para recuperar las Reliquias de Red.",
+  "storyLine4": "El administrador ha aprobado tu incursión. Estás dentro.",
+  "storyLine5": "Recuerda: El tiempo es dinero, y los rivales no perdonan.",
+  "storyLine6": "¡Tu búsqueda comienza ahora!",
+  "incomingMailContinue": "CORREO ENTRANTE... [CONTINUAR]",
+  "startMission": "INICIAR MISIÓN",
+  "passwordUpdatedSuccess": "¡Contraseña actualizada con éxito!",
+  "resetAccess": "RESTABLECER ACCESO",
+  "enterNewSecurityKey": "Ingresa tu nueva clave de seguridad",
+  "newPasswordLabel": "NUEVA CONTRASEÑA",
+  "updatePasswordButton": "ACTUALIZAR CONTRASEÑA",
+  "cancelAndBackToLogin": "CANCELAR Y VOLVER AL LOGIN",
+  "requiredField": "Este campo es obligatorio",
+  "verificationRequired": "VERIFICACIÓN REQUERIDA",
+  "verificationEmailDesc": "Debes verificar tu correo electrónico antes de participar en eventos. Revisa tu bandeja de entrada.",
+  "editEmail": "EDITAR CORREO",
+  "iVerified": "YA VERIFIQUÉ",
+  "emailVerifiedSuccess": "¡Email verificado! Ya puedes participar.",
+  "emailNotVerified": "Tu email aún no está verificado. Revisa tu bandeja.",
+  "joinAsPlayer": "INSCRIBIRSE JUGADOR",
+  "playerMode": "MODO JUGADOR",
+  "spectatorMode": "MODO ESPECTADOR",
+  "warning": "¡ADVERTENCIA!",
+  "enterAsSpectator": "ENTRAR COMO ESPECTADOR",
+  "viewPodium": "VER PODIO",
+  "enterEvent": "ENTRAR AL EVENTO",
+  "registerFree": "INSCRIBETE (GRATIS)",
+  "registerWithFee": "INSCRIBETE",
+  "loot": "BOTÍN",
+  "bets": "APUESTAS",
+  "inProgressCaps": "EN CURSO",
+  "waitingAdmin": "ESPERANDO AL ADMINISTRADOR",
+  "maxPlayersLabel": "MÁX",
+  "finishedCaps": "FINALIZADA",
+  "phoneNumberLabel": "NÚMERO DE TELÉFONO",
+  "selectCountry": "SELECCIONA TU PAÍS",
+  "searchCountry": "Buscar país o código...",
+  "protocolVersion": "ASTHORIA PROTOCOL v1.0.5",
+  "by": "POR",
+  "createAccountCaps": "CREAR CUENTA",
+  "treasureHuntEmoji": "Búsqueda del tesoro ☘️",
+  "trainingMode": "MODO ENTRENAMIENTO",
+  "playPractice": "JUGAR PRÁCTICA",
+  "missionTraining": "MISIÓN: ENTRENAMIENTO",
+  "practiceArena": "Arena de Práctica",
+  "currentStation": "ESTACIÓN ACTUAL",
+  "scanningStation": "ESCANEANDO ESTACIÓN...",
+  "yourEquipment": "TU EQUIPO",
+  "selectTacticalModule": "Selecciona un módulo táctico para activarlo.",
+  "digitalShield": "Escudo Digital",
+  "blockNextSabotage": "Bloquea el próximo sabotaje de un oponente.",
+  "use": "USAR",
+  "emptyInventory": "Inventario vacío",
+  "defenseModuleActivated": "¡Módulo de Defensa Activado!",
+  "system": "SISTEMA",
+  "continue_": "CONTINUAR",
+  "playMinigame": "JUGAR MISIÓN",
+  "viewRanking": "VER RANKING",
+  "okLetsGo": "OK, VAMOS",
+  "finishAndPlay": "FINALIZAR Y JUGAR",
+  "welcomeRecruit": "¡Bienvenido, Recluta! Esta es una simulación de un evento real. Tu objetivo es encontrar estaciones y ganar XP.",
+  "readRiddle": "Primero, lee el acertijo en la pestaña de 'Pistas'. Te dirá dónde está el nodo de red oculto.",
+  "reachedStation": "¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el misión.",
+  "overcomeChallenge": "Supera este desafío para avanzar. Los bots están jugando al mismo tiempo, ¡no te demores!",
+  "excellentXP": "¡Excelente! Has ganado XP. Mira cómo has subido en el Ranking contra los otros bots.",
+  "realGamePowers": "En el juego real, otros pueden atacarte. Te he dado un 'Escudo' en tu inventario. Protégete.",
+  "readyForRealArena": "Estás listo para la arena real. Completa tu entrenamiento y domina la red.",
+  "sabotageBlocked": "🛡️ ¡SABOTAJE BLOQUEADO! Tu escudo te protegió del ataque.",
+  "frozenBotAttack": "⚠️ ¡CONGELADO! No te protegiste a tiempo del ataque del bot.",
+  "accountBlocked": "Cuenta Bloqueada",
+  "accountBlockedDesc": "Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en misións durante este tiempo.",
+  "removeBanAdmin": "REMOVER BAN (ADMIN)",
+  "serverError": "Error del Servidor",
+  "couldNotStartMinigame": "No pudimos iniciar el misión. Código: {error}",
+  "@couldNotStartMinigame": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "accessDenied": "⛔ Acceso Denegado",
+  "bannedFromCompetition": "Has sido baneado de esta competencia por un administrador.",
+  "changeClue": "Cambiar Pista",
+  "surrenderTitle": "¿RENDIRSE?",
+  "surrenderDesc": "¡Lástima! Si te rindes, NO podrás desbloquear la siguiente pista porque no resolviste este desafío.",
+  "missionCanceled": "MISIÓN CANCELADA",
+  "lostLifeDesc": "Has perdido una vida (-1 ❤️). Reinténtalo cuando estés listo.",
+  "validatingResult": "Validando resultado...",
+  "connectionError": "Error de conexion",
+  "couldNotValidateResult": "No se pudo validar el resultado. Debes reintentar el misión.",
+  "suspiciousActivity": "Actividad Sospechosa",
+  "suspiciousActivityDesc": "Se ha detectado algo sospechoso, que no lo vuelva a intentar o será baneado permanentemente.",
+  "removeBansFlagsAdmin": "REMOVER BANS / FLAGS (ADMIN)",
+  "permanentlyBanned": "Baneado Permanentemente",
+  "permanentlyBannedDesc": "Has sido baneado permanentemente del sistema por actividad sospechosa reiterada. Esta es una medida definitiva.",
+  "sessionExpired": "Sesion expirada",
+  "sessionExpiredDesc": "Tu sesion expiro. Debes reintentar el misión.",
+  "unstableConnection": "Conexion inestable",
+  "unstableConnectionDesc": "Tu conexion cambio durante el misión. Asegurate de tener una conexion estable e intentalo de nuevo.",
+  "validationFailed": "Validacion fallida",
+  "decipherCode": "Descifra el código",
+  "guessImage": "Adivina la imagen",
+  "solveChallenge": "¡Resuelve el desafío!",
+  "instrSlidingPuzzle": "Ordena los números (1 al 8)",
+  "instrTicTacToe": "Gana a la Vieja",
+  "instrHangman": "Adivina la palabra",
+  "instrTetris": "Completa las líneas",
+  "instrFindDifference": "Encuentra el icono extra y toca ese cuadro",
+  "instrFlags": "Adivina las banderas",
+  "instrMinesweeper": "Limpia las minas",
+  "instrSnake": "Maneja la culebrita",
+  "instrBlockFill": "Rellena los bloques",
+  "instrMemorySequence": "Recuerda la secuencia",
+  "instrDrinkMixer": "Iguala el cóctel",
+  "instrFastNumber": "Captura el número",
+  "instrBagShuffle": "Sigue la bolsa",
+  "instrEmojiMovie": "Adivina la película",
+  "instrVirusTap": "¡Aplasta los virus!",
+  "instrDroneDodge": "Esquiva obstáculos",
+  "instrHolographicPanels": "Elige el mayor valor",
+  "instrMissingOperator": "Completa la ecuación",
+  "instrPrimeNetwork": "Solo números primos",
+  "instrPercentageCalculation": "Calcula el porcentaje",
+  "instrChronologicalOrder": "Ordena por fecha",
+  "instrCapitalCities": "Selecciona la capital",
+  "instrTrueFalse": "Verdadero o Falso",
+  "deleteAccountConfirmTitle": "Borrar Cuenta Permanentemente",
+  "deleteAccountWarning": "Esta acción ELIMINARÁ permanentemente:",
+  "deleteAccountItems": "• Todo tu progreso\n• Tus ítems y monedas\n• Tu historial de eventos\n• Todos tus datos",
+  "enterPasswordToDelete": "Ingresa tu contraseña:",
+  "passwordHintDelete": "Contraseña",
+  "accountDeletedSuccess": "Tu cuenta ha sido eliminada permanentemente.",
+  "wrongPassword": "Contraseña incorrecta",
+  "spectatorWarningTitle": "¡ADVERTENCIA!",
+  "spectatorWarningDesc": "En el modo espectador no puedes ganar premios ni completar pistas. Solo serás testigo de la carrera. ¿Deseas continuar?",
+  "howToParticipate": "¿Cómo deseas participar en esta aventura?",
+  "recharge": "RECARGAR",
+  "withdraw": "RETIRAR",
+  "recentHistory": "HISTORIAL RECIENTE",
+  "viewAll": "Ver Todo",
+  "noRecentTransactions": "No hay transacciones recientes",
+  "cancelOrder": "Cancelar Orden",
+  "cancelOrderConfirm": "¿Estás seguro de que quieres cancelar esta orden pendiente?",
+  "yesCancel": "Sí, Cancelar",
+  "orderCancelled": "Orden cancelada",
+  "withdrawalCancelled": "Retiro cancelado y tréboles devueltos",
+  "cancelError": "Error al cancelar",
+  "rechargeMaintenance": "Mantenimiento de Recargas",
+  "rechargeMaintenanceDesc": "El sistema de recargas está temporalmente en mantenimiento. Inténtalo de nuevo más tarde.",
+  "trebolesTitle": "TRÉBOLES:",
+  "underMaintenance": "En Mantenimiento",
+  "maintenanceMessage": "El sistema de recargas está temporalmente en mantenimiento.\n\nPronto estará disponible nuevamente. Disculpa las molestias.",
+  "buyClovers": "Comprar Tréboles",
+  "selectPlan": "Selecciona un plan de tréboles:",
+  "pay": "Pagar",
+  "payWithCard": "Pagar con Tarjeta",
+  "savedCardUsed": "Se usará tu tarjeta guardada",
+  "useAnother": "Usar otra",
+  "useSaved": "Usar guardada",
+  "saveCard": "Guardar tarjeta para futuros pagos",
+  "saveCardSub": "Tu próxima recarga será más rápida",
+  "withdrawClovers": "Retirar Tréboles",
+  "selectWithdrawAmount": "Selecciona cuántos tréboles quieres retirar:",
+  "cost": "Costo",
+  "no": "No",
+  "completeData": "COMPLETAR DATOS",
+  "paymentProfileUpdateDesc": "Para realizar operaciones de pago móvil, necesitamos completar tu perfil con datos válidos.",
+  "typeLabel": "Tipo",
+  "idRifNumbers": "Cédula / RIF (Números)",
+  "required": "Requerido",
+  "invalid": "Inválido",
+  "save": "GUARDAR",
+  "paymentProfileUpdated": "Perfil de pago actualizado",
+  "addPagoMovil": "AÑADIR PAGO MÓVIL",
+  "addPaypal": "AÑADIR PAYPAL",
+  "pagoMovil": "PAGO MÓVIL",
+  "paypal": "PAYPAL",
+  "linkedDataDesc": "Se vincularán estos datos para tus retiros:",
+  "selectBank": "Selecciona tu banco",
+  "issuingBank": "Banco Emisor",
+  "enterPaypalEmail": "Ingresa el correo electrónico de tu cuenta PayPal:",
+  "paypalEmailLabel": "Correo de PayPal",
+  "paypalEmailRequired": "El correo es obligatorio",
+  "paypalEmailInvalid": "Email inválido",
+  "paypalEmailWarning": "Asegúrate de que sea tu correo principal de PayPal para evitar retrasos.",
+  "selectBankError": "Por favor selecciona un banco",
+  "paymentMethodAdded": "Método de pago agregado correctamente",
+  "editPagoMovil": "EDITAR PAGO MÓVIL",
+  "changeBank": "Cambiar banco",
+  "selectBankLabel": "Selecciona Banco",
+  "update": "ACTUALIZAR",
+  "pagoMovilUpdated": "Pago Móvil actualizado",
+  "selectWithdrawalMethod": "Selecciona Método de Retiro",
+  "noWithdrawalMethods": "No hay métodos de retiro disponibles",
+  "addMethod": "Agregar Método",
+  "addStripe": "Agregar Stripe",
+  "stripeConfigSubtitle": "Configura tu email para retiros internacionales",
+  "linkedStripeAccount": "Cuenta vinculada de Stripe",
+  "linkedStripeSubtitle": "Transferencia automática directa",
+  "stripe": "Stripe",
+  "emailNotConfigured": "Email no configurado",
+  "phoneNotConfigured": "Teléfono no configurado",
+  "pagoMovilBank": "Pago Móvil - Banco",
+  "addStripeTitle": "CONFIGURACIÓN STRIPE",
+  "addPaypalTitle": "CONFIGURACIÓN PAYPAL",
+  "emailLabelWithPlatform": "Email de tu cuenta {platform}",
+  "securityWithdrawalWarning": "Por seguridad, solo puedes retirar a cuentas asociadas a tu identidad registrada.",
+  "incompleteProfileError": "Perfil incompleto (DNI y Teléfono requeridos para Pago Móvil)",
+  "withdrawalMethodAdded": "Método de retiro agregado",
+  "deleteMethodError": "Error eliminando método",
+  "buyCoins": "Comprar Monedas",
+  "buyCoinsSubtitle": "Usa tus tréboles para obtener monedas",
+  "notEnoughClovers": "No tienes tréboles suficientes para este plan.",
+  "obtainedCoins": "¡Has obtenido {amount} monedas!",
+  "transactionError": "Error en la transacción: {error}",
+  "confirmPurchase": "Confirmar Compra",
+  "exchangeConfirm": "¿Deseas canjear {clovers} tréboles por {coins} monedas?",
+  "exchange": "Canjear",
+  "placeBets": "Realizar Apuestas",
+  "insufficientCloversForBet": "Saldo insuficiente de tréboles para esta apuesta.",
+  "betsPlacedSuccess": "¡Apuestas realizadas con éxito!",
+  "betFailed": "Falló la apuesta",
+  "insufficientClovers": "No tienes suficientes tréboles para esta cantidad",
+  "invalidBetAmount": "Monto de apuesta inválido",
+  "noRacersAvailable": "No hay corredores disponibles",
+  "cluesLabel": "Pistas",
+  "betStatusBet": "APOSTADO",
+  "totalToPay": "Total a pagar:",
+  "betButton": "APOSTAR ({count})",
+  "updateRequiredTitle": "¡Actualización Requerida!",
+  "updateRequiredDesc": "Tu versión actual ({current}) ya no es compatible. Descarga la versión {min} o superior para seguir jugando.",
+  "downloadNewVersion": "DESCARGAR NUEVA VERSIÓN",
+  "contactAdminForLink": "Contacta al administrador para obtener el enlace de descarga.",
+  "noLivesTitle": "¡SIN VIDAS!",
+  "noLivesMessage": "¡Te han robado tu última vida!\nNecesitas comprar más vidas para continuar.",
+  "lifeStealBanner": "¡{name} te ha quitado una vida!",
+  "giftReceivedBanner": "🎁 ¡Has recibido un regalo!",
+  "blurAttemptBanner": "🌫️ ¡{name} intentó nublarte!",
+  "blurSuccessBanner": "🌫️ ¡{name} te nubló la vista!",
+  "spectatorName": "Un espectador",
+  "accountSuspended": "Cuenta Suspendida",
+  "verificationEmailResent": "Correo de verificación reenviado",
+  "recoverAccess": "RECUPERAR ACCESO",
+  "recoverAccessDesc": "Si perdiste el acceso a tu cuenta, ingresa tu correo para recibir un enlace de recuperación.",
+  "guildEmail": "CORREO DEL GREMIO",
+  "locationRequired": "Se requieren permisos de ubicación para participar",
+  "locationRequiredDesc": "Para identificar pistas y participar en eventos, necesitamos acceso a tu ubicación.",
+  "activateLocation": "ACTIVAR UBICACIÓN",
+  "skipForNow": "SALTAR POR AHORA",
+  "close": "CERRAR",
+  "loading": "CARGANDO...",
+  "reload": "RECARGAR",
+  "missionAvailable": "MISIÓN DISPONIBLE",
+  "sendLink": "ENVIAR ENLACE",
+  "userNotIdentifiedError": "Usuario no identificado. Inicia sesión de nuevo.",
+  "paidEventTitle": "💰 Evento de Pago",
+  "eventCostLabel": "Este evento cuesta",
+  "yourBalanceLabel": ".\n\nTu saldo:",
+  "payAndEnter": "PAGAR Y ENTRAR",
+  "insufficientBalanceTitle": "Saldo Insuficiente",
+  "onlyHaveLabel": ".\nSolo tienes",
+  "availableLabel": "Disponible",
+  "goToWallet": "IR A BILLETERA",
+  "goToProfile": "IR A MI PERFIL",
+  "alreadyVerified": "YA VERIFIQUÉ",
+  "backToScenarios": "VOLVER A ESCENARIOS",
+  "confirmEnrollment": "Confirmar Inscripción",
+  "afterPaymentLabel": "Después del pago:",
+  "minigameNotImplemented": "Misión no implementado",
+  "redirectingToPlayerMode": "⚠️ Redirigiendo al modo Jugador...",
+  "redirectingToGameApproved": "Redirigiendo a la competencia: solicitud aprobada...",
+  "eventNotFound": "Evento no encontrado",
+  "gameFinished": "¡JUEGO FINALIZADO!",
+  "waitingRaceStart": "Esperando que comience la carrera...",
+  "spectatorTutorialTitle": "MODO ESPECTADOR",
+  "spectatorTutorialWhatIs": "👁️ ¿Qué es el Modo Espectador?",
+  "spectatorTutorialWhatIsDesc": "Observa la carrera en tiempo real sin participar. Podrás ver el progreso de cada jugador, las pistas resueltas y los eventos que ocurren durante el juego.",
+  "spectatorTutorialPowers": "⚡ Poderes y Sabotajes",
+  "spectatorTutorialPowersDesc": "Compra poderes en la Tienda usando tréboles. Usa tus poderes para sabotear jugadores (congelar, difuminar, etc.) o enviar ayuda (escudos, invisibilidad). Toca un poder de tu inventario para usarlo.",
+  "spectatorTutorialCurrency": "💰 Moneda del Juego",
+  "spectatorTutorialCurrencyDesc": "Los tréboles son la moneda del juego. Puedes recargarlos desde la Wallet. Úsalos para comprar poderes y apostar.",
+  "activityTab": "Actividad",
+  "rankingTab": "Ranking",
+  "storeTab": "Tienda",
+  "myPowersTitle": "MIS PODERES (Toca para usar)",
+  "sendHelpTitle": "ENVIAR AYUDA",
+  "sabotagePlayerTitle": "SABOTEAR JUGADOR",
+  "chooseAllyToHelp": "Elige un aliado para enviar {power}",
+  "chooseVictimToSabotage": "Elige una víctima para {power}",
+  "noPlayersAvailable": "No hay jugadores disponibles",
+  "giftSentTo": "🎁 ¡Regalo enviado a {name}!",
+  "attackBlockedByShield": "🛡️ ¡Ataque bloqueado por escudo!",
+  "sabotagedPlayerWith": "¡Has saboteado a {name} con {power}!",
+  "attackReflected": "¡El ataque a {name} fue reflejado!",
+  "waitingActivity": "Esperando actividad...",
+  "exitSpectatorTitle": "¿Salir del modo espectador?",
+  "exitSpectatorDesc": "Perderás la vista en tiempo real de la carrera.",
+  "exitSpectatorDescBet": "Si tienes apuestas activas, seguirán vigentes. Podrás volver a entrar en cualquier momento.",
+  "myActiveBets": "Mis Apuestas Activas",
+  "noBetsPlaced": "No has realizado apuestas en este evento.",
+  "unknownRacer": "Corredor Desconocido",
+  "betAmountLabel": "Apuesta:",
+  "fakeGpsDetectedTitle": "Ubicación Falsa Detectada",
+  "fakeGpsDetectedDesc": "Para jugar limpio, debes desactivar las aplicaciones de ubicación falsa (Fake GPS).\n\nEl juego se detendrá hasta que uses tu ubicación real.",
+  "exitGame": "SALIR DEL JUEGO",
+  "scannedCodeNotMatch": "El código escaneado no coincide.",
+  "codeNotMatch": "El código no coincide.",
+  "tempFrozen": "CONGELADO",
+  "tempCold": "FRÍO",
+  "tempWarm": "TIBIO",
+  "tempHot": "CALIENTE",
+  "tempFound": "¡AQUÍ ESTÁ!",
+  "enterSixDigits": "Ingresa los 6 dígitos",
+  "codeFoundTitle": "¡CÓDIGO ENCONTRADO!",
+  "unlockedScenarioDesc": "Has desbloqueado el acceso al escenario.",
+  "requestAccess": "SOLICITAR ACCESO",
+  "confirmRequestTitle": "Confirmar Solicitud",
+  "eventCostPrefix": "Este evento tiene un costo de ",
+  "requestButton": "SOLICITAR",
+  "stopSearchTitle": "¿DETENER BÚSQUEDA?",
+  "stopSearchDesc": "Si sales ahora, podrías perder el progreso de tu búsqueda actual.",
+  "initialClueTitle": "PISTA INICIAL",
+  "metersFromTarget": "{meters}m del objetivo",
+  "restoreRealGps": "RESTAURAR GPS REAL",
+  "gpsIssuesPrompt": "¿PROBLEMAS CON EL GPS? ESTOY AQUÍ",
+  "youAreInZone": "¡ESTÁS EN LA ZONA!",
+  "scanEventQr": "Escanea el QR del evento",
+  "waitingRoom": "SALA DE ESPERA",
+  "countdownFinished": "CUENTA REGRESIVA FINALIZADA",
+  "getReady": "PREPÁRATE",
+  "waitingPlayers": "ESPERANDO JUGADORES...",
+  "adventureStartsSoon": "LA AVENTURA COMIENZA PRONTO",
+  "waitingPlayersDesc": "Iniciamos cuando lleguen {min} jugadores\no cuando la sala esté llena.",
+  "waitingAdminDesc": "El contador ha terminado.\nEsperando señal del administrador para iniciar el evento...",
+  "treasureAwaitsDesc": "El tesoro aguarda por el más valiente.\nManténte alerta.",
+  "waitingManualStart": "ESPERANDO INICIO MANUAL",
+  "startingSoon": "Iniciando...",
+  "minPlayersToStartLabel": "jugadores mínimos para comenzar",
+  "adminMustPressPlay": "El administrador debe presionar ",
+  "participantsCount": "Participantes: {count} / {max}",
+  "eventCancelled": "Evento Cancelado",
+  "notEnoughPlayersDesc": "No se inscribieron suficientes jugadores antes de que finalizara el tiempo.\n\nSe necesitaban {min} jugadores y solo se inscribieron {count}.",
+  "backToRooms": "VOLVER A SALAS",
+  "daysLabel": "DÍAS",
+  "hoursLabel": "HRS",
+  "minutesLabel": "MIN",
+  "secondsLabel": "SEG",
+  "timeRemaining": "TIEMPO RESTANTE",
+  "daysShort": "d",
+  "hoursShort": "h",
+  "minutesShort": "m",
+  "secondsShort": "s",
+  "requestSentMsg": "¡Solicitud enviada! Espera la aprobación del administrador.",
+  "alreadyRequestedMsg": "Ya tienes una solicitud pendiente para este evento.",
+  "alreadyParticipantMsg": "¡Ya eres participante de este evento! Puedes empezar a jugar.",
+  "eventFullMsg": "¡Evento lleno! El límite es de {max} participantes. Puedes entrar como espectador.",
+  "enterButton": "ENTRAR",
+  "suspendedMsg": "Has sido suspendido de esta competencia. No puedes participar.",
+  "unexpectedError": "Error inesperado: {error}",
+  "requestStatusTitle": "Estado de la solicitud",
+  "enterGame": "ENTRAR AL JUEGO",
+  "newRadioMessage": "¡NUEVO MENSAJE DE RADIO!",
+  "tuningFrequency": "Sintonizando frecuencia...",
+  "requestedAccessTo": "Has solicitado acceso a:",
+  "statusLabel": "ESTADO:",
+  "participantsLabel": "PARTICIPANTES:",
+  "pendingStatus": "PENDIENTE",
+  "rejectedStatus": "RECHAZADA",
+  "requestToJoin": "SOLICITAR UNIRME",
+  "viewStatus": "VER ESTADO",
+  "requestApproved": "¡SOLICITUD APROBADA!",
+  "enteringEvent": "Entrando al evento...",
+  "welcomePlayer": "¡Bienvenido {name}!",
+  "competitionStartsIn": "LA COMPETENCIA INICIA EN:",
+  "competitionInProgress": "¡COMPETENCIA EN CURSO!",
+  "runForClues": "¡Corre a buscar las pistas!",
+  "wouldYouLikeToParticipate": "¿Te gustaría participar?",
+  "sendRequestToAdmin": "Envía tu solicitud para que el administrador la revise.",
+  "sendRequestButton": "ENVIAR SOLICITUD",
+  "viewRequestStatus": "VER ESTADO DE SOLICITUD",
+  "playerAlreadyFinished": "⛔ Este jugador ya terminó la carrera.",
+  "couldNotLaunchPower": "No se pudo lanzar el poder",
+  "raceFinishedNoPowers": "¡Carrera terminada! No puedes usar poderes.",
+  "targetFinishedRace": "El objetivo ya terminó la carrera.",
+  "previousButton": "Anterior",
+  "cancelButton": "Cancelar",
+  "notEnoughCloves": "No tienes tréboles suficientes. Recarga en la tienda.",
+  "invalidQrCode": "Código QR no válido",
+  "gameInitError": "Error al inicializar el juego.",
+  "emailVerifiedMsg": "Email verificado correctamente. ¡Bienvenido!",
+  "emailNotVerifiedMsg": "Aún no has verificado tu email.",
+  "continueButton": "Continuar",
+  "locationSearch": "Búsqueda por Ubicación",
+  "physicalPresenceRequired": "Esta pista requiere presencia física.",
+  "clueCompletedMsg": "¡Pista completada correctamente!",
+  "turboModeActivated": "¡MODO TURBO ACTIVADO! 🍊💨",
+  "notPrimeAlarm": "¡ALARMA! No es Primo. -1 Vida",
+  "calculationError": "¡ERROR DE CÁLCULO! -1 Vida",
+  "incorrectAlarm": "¡INCORRECTO! -1 Vida",
+  "noFlagsLeft": "No quedan banderas 🚩",
+  "errorMinusLife": "¡ERROR! -1 Vida",
+  "failedKeepSearching": "¡Fallaste! Sigue buscando.",
+  "speedIncreased": "¡VELOCIDAD AUMENTADA!",
+  "crashMinusLife": "¡CRASH! -1 Vida. Tiempo reiniciado.",
+  "modesTitle": "MODOS",
+  "howToPlayToday": "¿Cómo deseas jugar hoy?",
+  "presencialMode": "MODO PRESENCIAL",
+  "presencialDesc": "Aventura real con GPS y códigos QR.",
+  "onlineDesc": "Juega desde cualquier lugar.",
+  "verificationRequiredTitle": "VERIFICACIÓN REQUERIDA",
+  "verificationRequiredDesc": "Debes verificar tu correo electrónico antes de acceder a las diferentes secciones.\n\nRevisa tu bandeja de entrada o dirígete a tu perfil para actualizar o reenviar el enlace de verificación.",
+  "trainingDesc": "Practica y sube de nivel.",
+  "noCoordsError": "Error: La pista no tiene coordenadas definidas.",
+  "clueNotFoundError": "Error: Pista no encontrada.",
+  "locationDisabled": "Los servicios de ubicación están desactivados.",
+  "locationDenied": "Permiso de ubicación denegado.",
+  "locationPermanentlyDenied": "Los permisos de ubicación están denegados permanentemente.",
+  "locationFound": "¡Ubicación Encontrada!",
+  "coldLabel": "❄️ FRÍO",
+  "lukewarmLabel": "🌡️ TIBIO",
+  "hotLabel": "🔥 CALIENTE",
+  "veryNearLabel": "🎯 ¡MUY CERCA!",
+  "metersLabel": "metros",
+  "approachLocationHint": "Acércate a la ubicación indicada para desbloquear.",
+  "scanQrTitle": "ESCANEAR QR",
+  "findClueQrHint": "Busca el código QR de la pista",
+  "pointCameraQrHint": "Apunta la cámara al código QR",
+  "automaticScanHint": "El escaneo es automático",
+  "processingLabel": "Procesando...",
+  "minigameLoadError": "Error: No se pudo cargar el misión. {error}",
+  "cooldownActiveTitle": "Cooldown activo",
+  "waitCooldownDesc": "Espera {seconds} s para volver a entrar al misión.",
+  "nextButton": "Siguiente",
+  "storyTitle": "Protocolo Asthoria",
+  "storySubtitle": "El Salto del Tiempo",
+  "storyDescription": "Año 2412. Te despiertas en una ciudad de neón y metal frío. No recuerdas cómo llegaste aquí, pero tu armadura de caballero desentona con las pantallas holográficas que te rodean.\n\nUn anciano que se hace llamar \"El Arquitecto\" te contacta por un visor: un experimento de alquimia prohibida te lanzó al futuro.\n\nPara volver a tu hogar en el Reino de Asthoria, debes localizar 9 Fallas Temporales (códigos QR) y extraer su energía a través de simulaciones de datos.",
+  "skipButton": "Saltar",
+  "startButton": "COMENZAR",
+  "noBalance": "Sin Saldo",
+  "limitReachedMsg": "Límite alcanzado: máximo {count} {name} por evento.",
+  "purchaseSuccessMsg": "¡{name} comprado con {price} tréboles!",
+  "historyTitle": "HISTORIAL",
+  "filterSuccessful": "Exitoso",
+  "filterPending": "Pendiente",
+  "filterCancelled": "Cancelado",
+  "filterExpired": "Expirado",
+  "paymentCompleted": "Pago completado. Actualizando...",
+  "stripeNotAvailable": "Los pagos no están disponibles en esta plataforma.",
+  "resumingPayment": "Retomando pago...",
+  "unknownError": "Error desconocido",
+  "invalidServerResponse": "Respuesta inválida del servidor",
+  "couldNotOpenPaymentUrl": "No se pudo abrir la URL de pago",
+  "couldNotRecoverPaymentData": "No se pudo recuperar los datos de pago. Intenta crear una nueva compra.",
+  "completePaymentWebWarning": "Para completar este pago en web, por favor crea una nueva compra.",
+  "paymentCompletedSuccess": "Pago completado exitosamente. Actualizando...",
+  "paymentVerified": "¡Pago verificado! Actualizando saldo...",
+  "expiresShort": "Expira",
+  "noMovementsYet": "No tienes movimientos aún.",
+  "noTransactionsFilter": "No hay transacciones",
+  "cancellingWithdrawal": "Cancelando retiro y devolviendo saldo...",
+  "cancellingOrder": "Cancelando orden...",
+  "errorLoadingHistory": "Error cargando historial: {error}",
+  "completePayment": "Completar Pago",
+  "viewInvoice": "Ver Factura",
+  "openPaymentGateway": "Abrir pasarela de pago",
+  "iAlreadyCompletedPayment": "Ya completé mi pago",
+  "initializingPaymentEngine": "Inicializando motor de pagos...",
+  "welcomeTitle": "¡Bienvenido!",
+  "shopWelcomeDesc": "Compra poderes para tu aventura",
+  "insufficientCoins": "No tienes suficientes monedas para esta cantidad",
+  "purchaseSuccess": "¡Compra Exitosa!",
+  "purchasesSuccess": "¡Compras Exitosas!",
+  "obtainedItem": "Has obtenido {count} x {name}",
+  "shopErrorEvent": "Error: Debes estar en un evento para comprar.",
+  "somePurchasesFailed": "Algunas compras fallaron o alcanzaste un límite.",
+  "betVictoryCommission": "COMISION POR APUESTAS A TU VICTORIA",
+  "attackCommission": "COMISIÓN POR ATAQUE",
+  "prizeObtained": "PREMIO OBTENIDO",
+  "betWinnings": "GANANCIA DE APUESTA",
+  "powerPurchase": "COMPRA DE PODER",
+  "eventEntry": "ENTRADA A EVENTO",
+  "cloverPayment": "PAGO CON TRÉBOLES",
+  "cloverPurchase": "COMPRA DE TRÉBOLES",
+  "balanceWithdrawal": "RETIRO DE SALDO",
+  "balanceRecharge": "RECARGA DE SALDO",
+  "genericTransaction": "TRANSACCIÓN",
+  "securePayment": "Pago Seguro",
+  "webviewWebNotice": "La pasarela de pagos se abre en una pestaña nueva por seguridad del navegador.",
+  "webviewLaunchErrorManual": "No se pudo abrir automáticamente la pasarela. Usa el botón para reintentar.",
+  "webviewLaunchErrorTabs": "No se pudo abrir la pasarela en una nueva pestaña. Usa el botón para reintentar.",
+  "availableProducts": "Productos Disponibles",
+  "noProductsAvailable": "No hay productos disponibles por el momento.",
+  "insufficientBalanceToProcess": "Saldo insuficiente al procesar el pago.",
+  "errorProcessingPayment": "Error procesando el pago.",
+  "bet": "Apostar",
+  "myBets": "Mis Apuestas",
+  "devBypassTitle": "Bypass de Desarrollo",
+  "devBypassDesc": "¿Saltar la validación QR? Este bypass solo está disponible para administradores.",
+  "devSkipQR": "DEV: Saltar QR",
+  "confirm": "Confirmar",
+  "cancelOrderTitle": "Cancelar Orden",
+  "yesCancelLabel": "SÍ, CANCELAR",
+  "upsSomethingFailed": "¡UPS! ALGO FALLÓ",
+  "anomalyDetected": "ANOMALÍA DETECTADA",
+  "userNotIdentified": "Usuario no identificado",
+  "errorUpdating": "Error actualizando",
+  "defenseInUse": "Defensa en uso",
+  "globalStoreName": "Tienda Global",
+  "globalStoreDesc": "Catálogo de poderes disponibles para el evento online.",
+  "mall": "Mall",
+  "goToMall": "Ir al Mall",
+  "noGamePlayerIdTitle": "Sin gamePlayerId",
+  "noGamePlayerIdMessage": "Aún no entras al evento activo",
+  "errorSendingBlur": "Error enviando Pantalla Borrosa: {error}",
+  "@errorSendingBlur": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noVictimsTitle": "Sin Víctimas",
+  "noVictimsMessage": "No hay otros jugadores disponibles para sabotear.",
+  "selectYourVictim": "SELECCIONA TU VÍCTIMA",
+  "rivalNoGamePlayerId": "El rival no tiene gamePlayerId",
+  "attackSentTo": "¡Ataque enviado correctamente a {name}!",
+  "@attackSentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "powerActivated": "¡{name} activado correctamente!",
+  "@powerActivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotUsePowerFinished": "⚠️ No puedes usar poderes porque ya terminaste la carrera.",
+  "targetFinished": "⚠️ El objetivo ya terminó la carrera.",
+  "errorUsingItem": "Error: No se pudo usar el objeto (¿Sin munición o error de conexión?)",
+  "visitStoreToBuy": "Visita La Tiendita para comprar poderes",
+  "attackSent": "¡ATAQUE ENVIADO!",
+  "usedLabel": "¡USADO!",
+  "launchedLabel": "¡LANZADO!",
+  "targetLabel": "Objetivo: {name}",
+  "@targetLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorLoadingHistory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "operationCancelled": "Operación cancelada o pendiente.",
+  "notAuthenticated": "Error: No hay usuario autenticado.",
+  "scanQR": "ESCANEAR QR",
+  "errorCreatingStripeAccount": "No se pudo crear la cuenta de Stripe",
+  "errorGeneratingOnboardingLink": "No se pudo generar el enlace de registro",
+  "errorOpeningBrowser": "No se pudo abrir el navegador",
+  "errorCancelling": "Error al cancelar",
+  "paymentMethodNotAvailable": "Método no disponible por el momento",
+  "noWithdrawalPlans": "No hay planes de retiro disponibles",
+  "exchangeMaintenanceTitle": "El sistema de cambio está en mantenimiento temporal.",
+  "exchangeMaintenanceDesc": "Los retiros no están disponibles en este momento.",
+  "confirmWithdrawal": "Confirmar Retiro",
+  "inMaintenance": "En Mantenimiento",
+  "withdrawalInProcess": "Retiro en proceso. Se confirmara pronto.",
+  "withdrawalSuccess": "¡Retiro procesado exitosamente!",
+  "@featureComingSoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stripeVerified": "Cuenta de Stripe Verificada",
+  "completeStripeRegistration": "COMPLETAR REGISTRO STRIPE",
+  "receiveStripePayments": "RECIBIR PAGOS POR STRIPE",
+  "missingStripeData": "Faltan datos para habilitar tus cobros automáticamente.",
+  "linkStripeAccount": "Vincula tu cuenta para retirar tus premios de forma instantánea.",
+  "continueLabel": "CONTINUAR",
+  "linkNow": "VINCULAR AHORA",
+  "automatedStripeNote": "Tu cuenta está vinculada. El dinero se enviará automáticamente a tu balance de Stripe.",
+  "fakeGpsTitle": "⛔ Ubicación Falsa",
+  "errorJoiningEvent": "Error al inscribirse. Intenta de nuevo.",
+  "eventFullTitle": "¡EVENTO LLENO!",
+  "eventFullDesc": "El cupo de jugadores activos ({max}) ha sido alcanzado.",
+  "@eventFullDesc": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "spectatorAlternative": "No te preocupes, aún puedes vivir la experiencia desde el modo espectador.",
+  "spectatorModeCaps": "MODO ESPECTADOR",
+  "backToHomeCaps": "VOLVER AL INICIO",
+  "suspendedObserve": "🚫 SUSPENDIDO - OBSERVAR",
+  "allModality": "Todos",
+  "presencialModality": "Presencial",
+  "onlineModality": "Online",
+  "modes": "Modalidades",
+  "store": "Tienda",
+  "exitApp": "Salir de la App",
+  "comingSoonCaps": "PRÓXIMAMENTE",
+  "errorUsingPower": "Error al usar el poder",
+  "noActivePlayers": "No hay jugadores activos",
+  "congratulations": "¡FELICIDADES!",
+  "results": "Resultados",
+  "youHaveWon": "Has ganado {amount}",
+  "@youHaveWon": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noPrizesWon": "No obtuviste premios en este evento.",
+  "powerShop": "TIENDA DE PODERES",
+  "noPowersAvailable": "No hay poderes disponibles",
+  "maxed": "MÁXIMO",
+  "buyPowerQuestion": "¿Comprar {name}?",
+  "@buyPowerQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "priceWithClovers": "{amount} tréboles",
+  "@priceWithClovers": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "yourBalance": "Tu saldo: {amount}",
+  "@yourBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cloversPremiumWarning": "Los tréboles son moneda premium",
+  "insufficientCloversStore": "Tréboles insuficientes. Recarga en la tienda.",
+  "transactionFailed": "La transacción no pudo completarse",
+  "powerFreeze": "Congelar",
+  "powerShield": "Escudo",
+  "powerInvisibility": "Invisible",
+  "powerLifeSteal": "Robar Vida",
+  "powerBlurScreen": "Difuminar",
+  "powerReturn": "Retornar",
+  "powerBlackScreen": "Pantalla Negra",
+  "powerExtraLife": "Vida Extra",
+  "trainingCompleted": "¡ENTRENAMIENTO COMPLETADO!",
+  "cloverCollectedMsg": "¡Trébol Dorado {current} de {total} recolectado!",
+  "@cloverCollectedMsg": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLocation": "SIGUIENTE UBICACIÓN",
+  "masteredMinigameTraining": "Has dominado este misión en modo entrenamiento.",
+  "nextMissionUnlocked": "¡Siguiente misión desbloqueada en el mapa!",
+  "backToMap": "VOLVER AL MAPA",
+  "errorLabel": "Error",
+  "quickShop": "TIENDA RÁPIDA",
+  "player": "Jugador",
+  "itemPurchasedMsg": "{icon} {name} comprado",
+  "@itemPurchasedMsg": {
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "max": "MÁX",
+  "allMissionsCompleted": "¡Has completado todas las misiones!",
+  "go": "¡YA!",
+  "letsPlay": "¡A JUGAR!",
+  "errorNetwork": "Revisa tu conexión a internet, la aventura no puede comenzar sin conexión.",
+  "errorEmailRegistered": "Este correo ya está registrado. Intenta iniciar sesión.",
+  "errorInvalidCredentials": "Credenciales incorrectas. Verifica tu email y contraseña.",
+  "errorUserNotFound": "No existe una cuenta con este correo electrónico.",
+  "errorPasswordTooShort": "La contraseña es muy corta.",
+  "errorPasswordSameAsOld": "La nueva contraseña debe ser diferente a la anterior.",
+  "errorAccountSuspended": "Tu cuenta ha sido suspendida permanentemente.",
+  "errorUnexpected": "Ocurrió un error inesperado ({message})",
+  "@errorUnexpected": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "stripePaymentFailed": "El pago falló: {message}",
+  "stripeViewMore": "VER MÁS",
+  "stripeRejectionDetail": "Detalle del Rechazo",
+  "stripeErrorCode": "Código de Error: {code}",
+  "stripeDeclineReason": "Razón del Rechazo: {reason}",
+  "stripeStripeMessage": "Mensaje de la Pasarela: {message}",
+  "stripeSuggestion": "Verifica tu saldo o contacta a tu banco.",
+  "stripeUnderstood": "ENTENDIDO",
+  "stripeProcessError": "Error de Procesamiento",
+  "stripeUnexpectedError": "Ocurrió un error inesperado durante el pago.",
+  "missionUnlocked": "¡Siguiente misión desbloqueada en el mapa!",
+  "mineDetonated": "¡Mina detonada! Escudos restantes: {count}",
+  "@mineDetonated": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "genericErrorMinusLife": "¡ERROR! -1 Vida",
+  "incorrectMinusLife": "¡INCORRECTO! -1 Vida",
+  "targetAlreadyFinished": "El objetivo ya terminó la carrera.",
+  "noMoreFlags": "No quedan banderas 🚩",
+  "timeUp": "¡Tiempo agotado!",
+  "boomNoShields": "¡BOOM! Te quedaste sin escudos.",
+  "outOfGlobalLives": "Te has quedado sin vidas globales.",
+  "explosionTitle": "¡EXPLOSIÓN!",
+  "lostALifeMsg": "{reason}\nHas perdido 1 vida.",
+  "@lostALifeMsg": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "livesObtained": "¡VIDAS OBTENIDAS!",
+  "canContinuePlaying": "Puedes continuar jugando.",
+  "tapToOpenLongPressToFlag": "Toca para abrir. Mantén para marcar 🚩",
+  "tapOnlyPrimeNumbers": "TOCA SOLO LOS NÚMEROS PRIMOS",
+  "figuresLabel": "Cifras: {count} / {total}",
+  "@figuresLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfTime": "Se acabó el tiempo.",
+  "alarmNotPrime": "Activaste una alarma (No primo).",
+  "lostLifeReason": "Has perdido 1 vida.",
+  "liveRace": "🏁 CARRERA EN VIVO",
+  "surrender": "RENDIRSE",
+  "tapAvatarHint": "👆 Toca un avatar para usar poderes",
+  "finishLine": "META",
+  "startLine": "START",
+  "executingPower": "Ejecutando poder...",
+  "powerLaunchError": "No se pudo lanzar el poder",
+  "youLabel": "TÚ",
+  "yourself": "Ti mismo",
+  "rival": "Rival",
+  "waitingRoomNoPowers": "⛔ Ya terminaste la carrera. No puedes usar poderes en la sala de espera.",
+  "hitWall": "¡Chocaste con la pared!",
+  "hitSelf": "¡Te mordiste la cola!",
+  "hitRock": "¡Chocaste con una roca!",
+  "crashAttemptsLeft": "¡Choque! Intentos restantes: {count}. Reiniciando...",
+  "@crashAttemptsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfAttempts": "¡Agotaste tus intentos!",
+  "failedTitle": "¡FALLASTE!",
+  "howMuchIs": "¿CUÁNTO ES EL?",
+  "ofLabel": "DE",
+  "chooseResult": "ELIGE EL RESULTADO",
+  "progressHeader": "PROGRESO",
+  "timeHeader": "TIEMPO",
+  "wrongCalculationNoLives": "Cálculo erróneo. Sin vidas.",
+  "versionLabel": "Versión {number}",
+  "@versionLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesTitle": "¿Qué hay de nuevo?",
+  "anomaliesDetected": "Detección de nuevas anomalías corregidas y optimizaciones de red completadas:",
+  "performanceImprovements": "Mejoras de rendimiento y corrección de errores generales.",
+  "cloverObtained": "TRÉBOL OBTENIDO",
+  "goldenClover": "Trébol Dorado {number}",
+  "@goldenClover": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "skipLabel": "SALTAR",
+  "systemUpdated": "SISTEMA ACTUALIZADO",
+  "receivedAndUnderstood": "RECIBIDO Y ENTENDIDO",
+  "incorrectAnswer": "RESPUESTA INCORRECTA",
+  "guessTheMovie": "ADIVINA LA PELÍCULA",
+  "failTryAgain": "¡Fallaste! Sigue buscando.",
+  "avoidBombs": "¡Evita las bombas!",
+  "drawTitle": "¡EMPATE!",
+  "drawMessage": "Nadie gana esta ronda.\n¡Inténtalo de nuevo!",
+  "fakeGpsDetected": "Ubicación Falsa Detectada",
+  "verifyCode": "VERIFICAR CÓDIGO",
+  "giftReceived": "¡{name} te ha regalado un {power}!",
+  "@giftReceived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidSession": "Sesión no válida.",
+  "suspendedMessage": "Estás suspendido de esta competencia. Solo puedes observar.",
+  "entryFeeMessage": "Este evento requiere una inscripción de {fee} tréboles",
+  "@entryFeeMessage": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "serveCocktail": "SERVIR CÓCTEL",
+  "criticalError": "ERROR CRÍTICO",
+  "syncFailure": "FALLO DE SINCRONÍA",
+  "captureTheNumber": "CAPTURA EL NÚMERO",
+  "avoidTheBombs": "¡Evita las bombas!",
+  "loadingChallenge": "Cargando desafío...",
+  "whatIsTheCapital": "¿CUÁL ES LA CAPITAL DE ESTA BANDERA?",
+  "activeShieldMsg": "Escudo Activo: Bloqueará el próximo ataque",
+  "mustLoginToSpectate": "Debes iniciar sesión para observar.",
+  "droneCrash": "¡Dron estrellado!",
+  "whichResultIsGreater": "¿Cuál resultado es MAYOR?",
+  "wrongChoiceNoLives": "Elección incorrecta. Sin vidas.",
+  "@stripePaymentFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "@stripeErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@stripeDeclineReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "@stripeStripeMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "changeModeOrExit": "Puedes cambiar de modo de juego o salir de la aplicación.",
+  "storyTitle1": "Trébol Dorado 1",
+  "storySubtitle1": "El Despertar",
+  "storyTitle2": "Trébol Dorado 2",
+  "storySubtitle2": "El Código de Acceso",
+  "storyTitle3": "Trébol Dorado 3",
+  "storySubtitle3": "Archivos Históricos",
+  "storyTitle4": "Trébol Dorado 4",
+  "storySubtitle4": "La Señal Oculta",
+  "storyTitle5": "Trébol Dorado 5",
+  "storySubtitle5": "Laberinto Urbano",
+  "storyTitle6": "Trébol Dorado 6",
+  "storySubtitle6": "Realidad Codificada",
+  "storyTitle7": "Trébol Dorado 7",
+  "storySubtitle7": "El Nexo",
+  "storyTitle8": "Trébol Dorado 8",
+  "storySubtitle8": "Paradoja Final",
+  "storyTitle9": "Trébol Dorado 9",
+  "storySubtitle9": "Soberanía Global",
+  "storyDesc1": "El mapa de tu reino está corrupto en la base de datos del futuro. Deberás reconstruirlo pieza por pieza para calibrar tu brújula temporal.",
+  "storyDesc2": "La terminal de seguridad no reconoce tu lenguaje antiguo. Deberás descifrar las palabras clave antes de que el sistema te bloquee permanentemente.",
+  "storyDesc3": "Para confirmar tu procedencia, el ordenador central te pondrá a prueba sobre los símbolos de los reinos que dejaron de existir hace siglos.",
+  "storyDesc4": "El camino hacia la zona de carga está plagado de peligros ocultos. Deberás avanzar con extrema precaución para no activar las defensas automáticas.",
+  "storyDesc5": "Los circuitos de la ciudad están al límite. Deberás navegar por el flujo de información sin tocar las paredes de datos o el sistema colapsará.",
+  "storyDesc6": "Una imagen de tu castillo está fragmentada por el tiempo. Deberás restaurarla completamente para anclar tu mente al pasado.",
+  "storyDesc7": "El futuro está intentando engañarte con una copia falsa de tu realidad. Deberás encontrar las anomalías en la matriz para romper el encantamiento.",
+  "storyDesc8": "Un último ajuste de sistemas antes de la gran apertura del portal. Cada segundo cuenta.",
+  "storyDesc9": "La realidad se está desmoronando mientras el portal se abre. Deberás estabilizar la brecha cuántica con precisión perfecta para permitir tu regreso a Asthoria.",
+  "establishConnection": "ESTABLECER CONEXIÓN",
+  "calibratingSystems": "SISTEMAS CALIBRANDO...",
+  "calculationErrorMinusLife": "¡ERROR DE CÁLCULO! -1 Vida",
+  "incorrectAttemptsLeft": "Incorrecto. Te quedan {count} intentos.",
+  "@incorrectAttemptsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchandiseError": "Error de Mercancía: {message}",
+  "@merchandiseError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGeneral": "Error: {message}",
+  "@errorGeneral": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleUnderDevelopment": "Módulo en desarrollo",
+  "noProductsConfigured": "No hay productos configurados aún.",
+  "deleteProduct": "Eliminar Producto",
+  "deleteProductConfirm": "¿Estás seguro de que deseas eliminar '{name}'?",
+  "@deleteProductConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveLabel": "GUARDAR",
+  "cancelLabel": "CANCELAR",
+  "approveLabel": "APROBAR",
+  "rejectLabel": "RECHAZAR",
+  "markAsSent": "MARCAR ENVIADO",
+  "markAsDelivered": "MARCAR ENTREGADO",
+  "whatCountryIsThisFlag": "¿DE QUÉ PAÍS ES ESTA BANDERA?",
+  "eventLocationNotDefined": "El evento no tiene ubicación definida.",
+  "noRedemptionsInStatus": "No hay solicitudes en este estado.",
+  "bronzeLevel": "BRONCE (Básico)",
+  "silverLevel": "PLATA (Intermedio)",
+  "goldLevel": "ORO (Premium)",
+  "saveSponsor": "GUARDAR PATROCINADOR",
+  "redemptionRequests": "Solicitudes de Canje",
+  "processProductRequests": "Procesa las solicitudes de productos de los usuarios.",
+  "attackBlocked": "¡ATAQUE BLOQUEADO!",
+  "shieldBroken": "¡ESCUDO ROTO!",
+  "attackWasBlocked": "¡TU ATAQUE FUE BLOQUEADO!",
+  "exitEventTitle": "¿Salir del Evento?",
+  "connectionLostDuringMinigame": "¡Perdiste conexión durante el misión!\nHas perdido una vida.",
+  "shieldBrokenToast": "🛡️💔 ¡ESCUDO ROTO!",
+  "attackBlockedToast": "🛡️ ¡ATAQUE BLOQUEADO!",
+  "attackBlockedByEnemyToast": "⛔ ¡TU ATAQUE FUE BLOQUEADO!",
+  "targetHadShield": "El objetivo tenía un escudo activo",
+  "youHaveLivesNow": "Ahora tienes {count} vidas.\nPuedes continuar jugando.",
+  "@youHaveLivesNow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stillNoLives": "Aún no tienes vidas.\nNecesitas comprar más vidas para continuar.",
+  "noLivesTitleLabel": "¡SIN VIDAS!",
+  "exitEventMessage": "Si sales ahora, podrías perder tu progreso o tu posición en el ranking.",
+  "connectionLostGeneral": "Perdiste conexión a internet.\nPor favor, reconéctate e inicia sesión.",
+  "lowSignalLabel": "SEÑAL BAJA",
+  "reconnectingLabel": "RECONECTANDO...",
+  "reconnectionFailedLabel": "RECONEXIÓN FALLIDA",
+  "exitLabel": "SALIR",
+  "merchandiseManagementTitle": "Gestión de Mercancía",
+  "merchandiseManagementSubtitle": "Configura los productos que los usuarios pueden canjear.",
+  "newProduct": "Nuevo Producto",
+  "editProduct": "Editar Producto",
+  "deleteLabel": "ELIMINAR",
+  "nameLabel": "Nombre",
+  "subtitleLabel": "Subtítulo (Opcional)",
+  "categoryLabel": "Categoría",
+  "priceLabel": "Precio (PTS)",
+  "imageUrlLabel": "URL Imagen",
+  "descriptionLabel": "Descripción",
+  "stockLabel": "Stock Disponible",
+  "sponsorSavedSuccessfully": "Patrocinador guardado correctamente",
+  "recommendedFormats": "FORMATOS RECOMENDADOS",
+  "bannerGuideline": "Banner: 1200x260 px (ratio 4.6:1), PNG o WebP sin compresión agresiva.",
+  "logoGuideline": "Logo: 512x512 px, PNG con fondo transparente para mejor legibilidad.",
+  "minigameAssetGuideline": "Misión: PNG 64x64 px transparente (obligatorio).",
+  "basicInformation": "Información Básica",
+  "imagesAndAssets": "Imágenes y Assets",
+  "brandNameLabel": "Nombre de la Marca/Patrocinador",
+  "activeVisibleInGame": "Activo (Visible en el juego)",
+  "inactiveLabel": "Inactivo",
+  "deleteSponsor": "Eliminar Patrocinador",
+  "sponsorDeletedSuccessfully": "Patrocinador eliminado correctamente",
+  "newSponsor": "Nuevo Patrocinador",
+  "manageSponsors": "Gestionar Patrocinadores",
+  "noSponsorsRegistered": "No hay patrocinadores registrados",
+  "activeLabel": "ACTIVO",
+  "auditTitle": "Auditoría",
+  "errorLoadingLogs": "Error cargando logs",
+  "actionLabel": "Acción",
+  "allLabel": "Todas/os",
+  "adminLabel": "Admin",
+  "anyDateLabel": "Cualquier Fecha",
+  "noLogsFound": "No se encontraron registros",
+  "registrationApproved": "✅ Inscripción aprobada",
+  "registrationRejected": "🚫 Inscripción rechazada",
+  "droneCrashNoLives": "¡Te estrellaste! Sin vidas.",
+  "youLost": "Perdiste",
+  "surviveLabel": "SOBREVIVE",
+  "timerLabel": "TIEMPO",
+  "goalLabel": "META",
+  "trueFalseChallenge": "DESAFÍO VERDADERO O FALSO",
+  "aboutLabel": "SOBRE:",
+  "realityLabel": "LA REALIDAD:",
+  "timeOut": "Se acabó el tiempo.",
+  "statementTrue": "¡Correcto! Es verdad.",
+  "statementFalse": "¡Correcto! Es falso.",
+  "incorrectAnswerMsg": "Esa respuesta fue incorrecta.",
+  "tryAgainTitle": "REINTENTAR",
+  "deleteClueTitle": "Eliminar Pista",
+  "deleteClueConfirm": "¿Estás seguro de que quieres eliminar esta pista? Esta acción no se puede deshacer.",
+  "clueDeleted": "Pista eliminada",
+  "titleRequired": "El título es requerido",
+  "clueUpdated": "Pista actualizada",
+  "clueAdded": "Pista agregada",
+  "configTitle": "CONFIGURACIÓN",
+  "minigameType": "Tipo de Misión",
+  "clueTitle": "Título de la Pista",
+  "playerInstruction": "Instrucción para el Jugador",
+  "secretAnswer": "Respuesta Secreta",
+  "xpReward": "Recompensa XP",
+  "locationOptional": "UBICACIÓN (OPCIONAL)",
+  "visualReference": "Referencia Visual (ej: Planta)",
+  "eventLocation": "EVENTO",
+  "myGps": "MI GPS",
+  "createClue": "CREAR PISTA",
+  "editClue": "Editar Pista / Misión",
+  "newClue": "Nueva Pista",
+  "historicalEventUnknown": "Evento Desconocido",
+  "ancientLabel": "{year} a.C.",
+  "@ancientLabel": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "currentEraLabel": "{year} d.C.",
+  "@currentEraLabel": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventsTitle": "ORDENA LOS EVENTOS",
+  "orderEventsInstructions": "Selecciona dos tarjetas para intercambiar su posición.\nEl más antiguo debe ir arriba.",
+  "checkOrderButton": "VERIFICAR ORDEN",
+  "correctOrderWas": "El orden correcto era:",
+  "wrongOrder": "Orden Incorrecto",
+  "hangmanTitle": "AHORCADO",
+  "hintLabel": "Pista: {hint}",
+  "@hintLabel": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "youWereHanged": "¡Te han ahorcado!",
+  "systemBlockedTitle": "SISTEMA BLOQUEADO",
+  "outOfLivesMessage": "Te has quedado sin vidas. No puedes continuar en este misión.",
+  "failedWithLivesLost": "{reason}\nHas perdido 1 vida.",
+  "@failedWithLivesLost": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "slidingPuzzleTitle": "ORDENA EL ROMPECABEZAS",
+  "gaveUpReason": "Te has rendido.",
+  "goalLabelShort": "META",
+  "nextLabel": "SIGUIENTE",
+  "tetrisControlsInstructions": "Desliza para mover • Toca para rotar",
+  "stateLabel": "ESTADO:",
+  "watchTheNumber": "¡ATENTO AL NÚMERO!",
+  "enterTheNumber": "INGRESA EL NÚMERO",
+  "preparingLabel": "PREPARANDO...",
+  "fastCaptureLabel": "CAPTURA VELOZ",
+  "wrongCodeLabel": "CÓDIGO INCORRECTO",
+  "attemptsExhaustedReason": "Se agotaron los intentos.",
+  "surrenderReason": "Abandono.",
+  "bombExplodedReason": "¡Explotó una bomba! 💥",
+  "lostReason": "Perdiste",
+  "trueLabel": "VERDADERO",
+  "falseLabel": "FALSO",
+  "restartLevelTitle": "¿REINICIAR NIVEL?",
+  "restartLevelCostMessage": "Reiniciar el nivel te costará 1 VIDA.\n¿Deseas continuar?",
+  "restartLabel": "REINICIAR",
+  "systemRestartedTitle": "SISTEMA REINICIADO",
+  "lifeDeductedMessage": "Se ha descontado -1 ❤️ de tu cuenta",
+  "blockFillInstructions": "Desliza el dedo para rellenar todo el camino",
+  "waitingLabel": "ESPERANDO...",
+  "memorizeLabel": "MEMORIZA...",
+  "observeLabel": "OBSERVA",
+  "yourTurnLabel": "TU TURNO",
+  "goodJobLabel": "¡BIEN!",
+  "wrongSequenceReason": "Secuencia Incorrecta.",
+  "levelLabelShort": "NIVEL",
+  "ticTacToeTitle": "GANA A LA VIEJA (Tic Tac Toe)",
+  "aiWinReason": "¡La vieja te ha ganado!",
+  "capitalOfThisFlag": "La capital de esta bandera:",
+  "isLabel": "es:",
+  "matchCocktailTitle": "IGUALA EL CÓCTEL",
+  "mixIngredientsHint": "Mezcla los ingredientes para igualar el color objetivo.",
+  "targetLabelShort": "OBJETIVO",
+  "yourMixLabel": "TU MEZCLA",
+  "colorErrorTitle": "ERROR DE COLOR",
+  "theMovieFor": "La película para",
+  "anomalyMode": "MODO ANOMALÍA",
+  "findDifferentIcon": "ENCUENTRA EL ICONO DIFERENTE",
+  "tooManyErrors": "Demasiados errores",
+  "systemMissingOperator": "SISTEMA: OPERADOR FALTANTE",
+  "timeLabel": "TIEMPO",
+  "timeLabelWithSeconds": "TIEMPO: {seconds}",
+  "@timeLabelWithSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "progressLabel": "PROGRESO",
+  "objectiveLabel": "OBJETIVO",
+  "wrongOperatorNoLives": "Operador incorrecto. Sin vidas.",
+  "calculationErrorNoLives": "Cálculo erróneo. Sin vidas.",
+  "gameOverReason": "El juego ha terminado.",
+  "bagShuffleTitle": "EL TRILE: SIGUE EL COLOR",
+  "memorizePosition": "MEMORIZA LA POSICIÓN",
+  "hereTheyGo": "¡AQUÍ VAN!",
+  "tapCorrectBag": "TOCA LA BOLSA CORRECTA",
+  "lookFor": "BUSCA: ",
+  "shuffling": "MEZCLANDO...",
+  "incorrectSelection": "Selección incorrecta",
+  "redColor": "ROJO",
+  "greenColor": "VERDE",
+  "blueColor": "AZUL",
+  "systemLocked": "SISTEMA BLOQUEADO",
+  "targetLost": "OBJETIVO PERDIDO",
+  "abandonReason": "Abandono.",
+  "powerActivatedLabel": "¡PODER ACTIVADO!",
+  "appliedToLabel": "Aplicado a: {name}",
+  "@appliedToLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveLabel": "EN VIVO",
+  "gameOverTitle": "GAME OVER",
+  "outOfGlobalLivesWithReason": "{reason}\nTe has quedado sin vidas globales.",
+  "@outOfGlobalLivesWithReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "failedWithReason": "{reason}\nHas perdido 1 vida.",
+  "@failedWithReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "correctAnswers": "Correctas: {count} / {total}",
+  "@correctAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "enterStore": "Entrar a Tienda",
+  "scanToEnterHint": "Para entrar debes escanear el código QR ubicado en la tienda física.",
+  "devBypassQr": "DEV: Entrar sin QR",
+  "scanQrButton": "ESCANEAR QR",
+  "incorrectQrCodeTitle": "CÓDIGO INCORRECTO",
+  "incorrectQrDetail": "El código QR escaneado no pertenece a esta tienda. Intenta de nuevo.",
+  "understoodButton": "ENTENDIDO",
+  "onlineStoreTitle": "Tienda Online",
+  "alliedStoresTitle": "Tiendas Aliadas",
+  "storeDirectoryTitle": "Directorio de Tiendas",
+  "searchSabotagesHint": "Busca sabotajes y vidas en las tiendas aliadas.",
+  "loadingStores": "Cargando...",
+  "noStoresAvailableTitle": "No hay tiendas disponibles",
+  "noStoresAvailableDetail": "Aún no se han registrado tiendas para este evento",
+  "merchandiseStoreTitle": "TIENDA",
+  "merchandiseCategories": "CATEGORÍAS",
+  "merchandiseAllCategory": "Todos",
+  "premiumStoreTitle": "PREMIUM STORE",
+  "redeemCloversHint": "Canjea tus Tréboles",
+  "noProductsInCategory": "No hay productos en esta categoría.",
+  "outOfStock": "AGOTADO",
+  "availableLabelStatus": "DISPONIBLE",
+  "missingCloversCount": "FALTAN {count}",
+  "@missingCloversCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redeemButton": "CANJEAR",
+  "lockedButton": "BLOQUEADO",
+  "confirmRedemptionTitle": "Confirmar Canje",
+  "confirmRedemptionDetail": "¿Deseas canjear '{item}'?",
+  "@confirmRedemptionDetail": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "costLabel": "Costo:",
+  "yesRedeemButton": "SÍ, CANJEAR",
+  "redemptionSentMessage": "⏳ Solicitud enviada. Un administrador revisará tu canje pronto.",
+  "tf_q1": "El Sol es una estrella.",
+  "tf_q2": "La Gran Muralla China es visible desde la Luna.",
+  "tf_q2_c": "Es un mito; no se ve a simple vista.",
+  "tf_q3": "El agua hierve a 90°C a nivel del mar.",
+  "tf_q3_c": "Hierve a 100°C.",
+  "tf_q4": "Los delfines son mamíferos.",
+  "tf_q5": "El cuerpo humano adulto tiene 206 huesos.",
+  "tf_q6": "El sonido viaja más rápido que la luz.",
+  "tf_q6_c": "La luz es 1 millón de veces más rápida.",
+  "tf_q7": "Los pingüinos pueden volar.",
+  "tf_q7_c": "Son aves nadadoras, no voladoras.",
+  "tf_q8": "El elemento químico del oro es Au.",
+  "tf_q9": "Júpiter es el planeta más grande del Sistema Solar.",
+  "tf_q10": "Las nubes están hechas de algodón.",
+  "tf_q10_c": "Están hechas de vapor y gotas de agua.",
+  "tf_q11": "El diamante es el material natural más duro.",
+  "tf_q12": "La ballena azul es el animal más grande del mundo.",
+  "tf_q13": "Los gatos siempre caen de pie.",
+  "tf_q13_c": "Tienen gran equilibrio, pero no siempre.",
+  "tf_q14": "La atmósfera tiene más oxígeno que nitrógeno.",
+  "tf_q14_c": "Tiene un 78% de nitrógeno.",
+  "tf_q15": "Venus es el planeta más caliente del Sistema Solar.",
+  "selectPaymentMethod": "Selecciona el Método de Pago",
+  "creditDebitCard": "Tarjeta de Crédito / Débito",
+  "cardDescription": "Visa, Mastercard, Amex — pago en USD",
+  "noPaymentMethods": "No hay métodos de pago disponibles por ahora",
+  "soldOut": "AGOTADO",
+  "buyButton": "COMPRAR",
+  "@cluesCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@emailLabelWithPlatform": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "@obtainedCoins": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@transactionError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@exchangeConfirm": {
+    "placeholders": {
+      "clovers": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "@betButton": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateRequiredDesc": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "@lifeStealBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blurAttemptBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blurSuccessBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@chooseAllyToHelp": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "@chooseVictimToSabotage": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "@giftSentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@sabotagedPlayerWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "@attackReflected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@metersFromTarget": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "@waitingPlayersDesc": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "@participantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "@notEnoughPlayersDesc": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@eventFullMsg": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "@unexpectedError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@welcomePlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@minigameLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@waitCooldownDesc": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "@limitReachedMsg": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@purchaseSuccessMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@obtainedItem": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

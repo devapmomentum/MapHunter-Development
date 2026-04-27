@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 class ExitProtectionWrapper extends StatelessWidget {
   final Widget child;
-  final String title;
-  final String message;
+  final String? title;
+  final String? message;
   final bool enableProtection;
   /// Optional custom exit callback. When provided, this is called instead of
   /// the default `Navigator.pop`. Use it to navigate to a specific screen
@@ -15,8 +15,8 @@ class ExitProtectionWrapper extends StatelessWidget {
   const ExitProtectionWrapper({
     super.key,
     required this.child,
-    this.title = "¿Salir del Evento?",
-    this.message = "Si sales ahora, podrías perder tu progreso o tu posición en el ranking.",
+    this.title,
+    this.message,
     this.enableProtection = true,
     this.onExit,
   });
@@ -24,6 +24,9 @@ class ExitProtectionWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!enableProtection) return child;
+
+    final displayTitle = title ?? AppLocalizations.of(context)!.exitEventTitle;
+    final displayMessage = message ?? AppLocalizations.of(context)!.exitEventMessage;
 
     return PopScope(
       canPop: false,
@@ -77,7 +80,7 @@ class ExitProtectionWrapper extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        title,
+                        displayTitle,
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
@@ -86,7 +89,7 @@ class ExitProtectionWrapper extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        message,
+                        displayMessage,
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: Colors.white70, fontSize: 14),
                       ),
@@ -96,9 +99,9 @@ class ExitProtectionWrapper extends StatelessWidget {
                           Expanded(
                             child: TextButton(
                               onPressed: () => Navigator.pop(context, false),
-                              child: const Text(
-                                'CANCELAR',
-                                style: TextStyle(color: Colors.white54, fontWeight: FontWeight.bold),
+                              child: Text(
+                                AppLocalizations.of(context)!.cancelLabel.toUpperCase(),
+                                style: const TextStyle(color: Colors.white54, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ),
@@ -113,9 +116,9 @@ class ExitProtectionWrapper extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
-                              child: const Text(
-                                'SALIR',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                              child: Text(
+                                AppLocalizations.of(context)!.exitLabel.toUpperCase(),
+                                style: const TextStyle(fontWeight: FontWeight.bold),
                               ),
                             ),
                           ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'loading_indicator.dart';
 
 class LoadingOverlay {
-  static void show(BuildContext context, {String message = 'Cargando...'}) {
+  static void show(BuildContext context, {String message = ''}) {
     showDialog(
       context: context,
       barrierDismissible: false,

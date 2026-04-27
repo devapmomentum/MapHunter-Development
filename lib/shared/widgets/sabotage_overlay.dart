@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../features/game/providers/game_provider.dart';
 import '../../features/game/providers/game_provider.dart';
@@ -77,9 +78,8 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
   bool _showReturnSuccessAnimation = false;
   String? _returnSuccessAttackerName;
   String? _returnSuccessPowerSlug;
-  String _noLivesTitle = '¡SIN VIDAS!';
-  String _noLivesMessage =
-      '¡Te han robado tu última vida!\nNecesitas comprar más vidas para continuar.';
+  String _noLivesTitle = '';
+  String _noLivesMessage = '';
   bool _noLivesCanRetry = false;
   bool _noLivesShowShop = true;
 
@@ -106,6 +106,11 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
     // Usamos PostFrameCallback para asegurar que los Providers estén disponibles
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+
+      setState(() {
+        _noLivesTitle = AppLocalizations.of(context)!.noLivesTitle;
+        _noLivesMessage = AppLocalizations.of(context)!.noLivesMessage;
+      });
 
       debugPrint(
           '[DEBUG] 🎭 SabotageOverlay.initState() - PostFrameCallback START');
@@ -193,7 +198,7 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
     String name = _resolvePlayerNameFromLeaderboard(attackerId);
 
     // 2. If ambiguous and we have an ID, try remote fetch (Async/Slow)
-    if (name == 'Un espectador' &&
+    if (name == AppLocalizations.of(context)!.spectatorName &&
         attackerId != null &&
         attackerId.isNotEmpty) {
       final realName = await _gameProviderRef?.getPlayerName(attackerId);
@@ -237,7 +242,7 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
           _lifeStealCasterName = resolvedName;
         });
 
-        _showLifeStealBanner('¡$resolvedName te ha quitado una vida!');
+        _showLifeStealBanner(AppLocalizations.of(context)!.lifeStealBanner(resolvedName));
 
         // Actualizar vidas del jugador y del GameProvider
         // para que puzzle_screen detecte el cambio
@@ -259,9 +264,8 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
             if (lives <= 0) {
               setState(() {
                 _showNoLivesFromSteal = true;
-                _noLivesTitle = '¡SIN VIDAS!';
-                _noLivesMessage =
-                    '¡Te han robado tu última vida!\nNecesitas comprar más vidas para continuar.';
+                _noLivesTitle = AppLocalizations.of(context)!.noLivesTitle;
+                _noLivesMessage = AppLocalizations.of(context)!.noLivesMessage;
                 _noLivesCanRetry = false;
                 _noLivesShowShop = true;
               });
@@ -309,6 +313,9 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
           _returnSuccessPowerSlug = slug;
         });
 
+        // Show banner with localized message
+        _showLifeStealBanner(AppLocalizations.of(context)!.attackReflected(attackerName));
+
         // Set timer to hide return success card
         Timer(const Duration(seconds: 4), () {
           if (mounted) {
@@ -334,9 +341,15 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
         break;
 
       case PowerFeedbackType.giftReceived:
-        final giftMsg = event.message.isNotEmpty
-            ? '🎁 ${event.message}'
-            : '🎁 ¡Has recibido un regalo!';
+        final attackerId = event.relatedPlayerName;
+        final giftPowerSlug = event.extraData as String?;
+        
+        final gifterName = await _resolveNameWithFallback(attackerId);
+        if (!mounted) return;
+
+        final powerDisplayName = _getPowerDisplayName(giftPowerSlug);
+        final giftMsg = '🎁 ${AppLocalizations.of(context)!.giftReceived(gifterName, powerDisplayName)}';
+        
         _showGiftBanner(giftMsg);
         _playerProviderRef?.refreshProfile();
         break;
@@ -655,20 +668,20 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
   // ... resto de métodos ...
   String _resolvePlayerNameFromLeaderboard(String? casterGamePlayerId) {
     if (casterGamePlayerId == null || casterGamePlayerId.isEmpty)
-      return 'Un espectador';
+      return AppLocalizations.of(context)!.spectatorName;
 
     // Use cached ref instead of context.read
     final gameProvider = _gameProviderRef;
-    if (gameProvider == null) return 'Un espectador';
+    if (gameProvider == null) return AppLocalizations.of(context)!.spectatorName;
 
     final match = gameProvider.leaderboard.whereType<Player>().firstWhere(
           (p) =>
               p.gamePlayerId == casterGamePlayerId ||
               p.id == casterGamePlayerId,
           orElse: () => Player(
-              userId: '', name: 'Un espectador', email: '', avatarUrl: ''),
+              userId: '', name: AppLocalizations.of(context)!.spectatorName, email: '', avatarUrl: ''),
         );
-    return match.name.isNotEmpty ? match.name : 'Un espectador';
+    return match.name.isNotEmpty ? match.name : AppLocalizations.of(context)!.spectatorName;
   }
 
   @override
@@ -748,8 +761,8 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
 
             final bool isProtected = isPlayerInvisible || isInvisible;
             final String msg = isProtected
-                ? '🌫️ ¡$attackerName intentó nublarte!'
-                : '🌫️ ¡$attackerName te nubló la vista!';
+                ? AppLocalizations.of(context)!.blurAttemptBanner(attackerName)
+                : AppLocalizations.of(context)!.blurSuccessBanner(attackerName);
             _showLifeStealBanner(msg);
           });
         }
@@ -844,8 +857,8 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
 
             if (_showAttackBlockedAnimation) ...[
               ShieldBreakingEffect(
-                title: '¡ATAQUE BLOQUEADO!',
-                subtitle: 'El objetivo tenía un escudo activo',
+                title: AppLocalizations.of(context)!.attackBlockedToast,
+                subtitle: AppLocalizations.of(context)!.targetHadShield,
               ),
               _DefenseFeedbackToast(action: defenseAction),
             ],
@@ -1012,15 +1025,15 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
               setState(() {
                 _showNoLivesFromSteal = true;
                 if (lives > 0) {
-                  _noLivesTitle = '¡VIDAS OBTENIDAS!';
+                  _noLivesTitle = AppLocalizations.of(context)!.livesObtained;
                   _noLivesMessage =
-                      'Ahora tienes $lives vidas.\nPuedes continuar jugando.';
+                      AppLocalizations.of(context)!.youHaveLivesNow(lives);
                   _noLivesCanRetry = true;
                   _noLivesShowShop = false;
                 } else {
-                  _noLivesTitle = '¡SIN VIDAS!';
+                  _noLivesTitle = AppLocalizations.of(context)!.noLivesTitleLabel;
                   _noLivesMessage =
-                      'Aún no tienes vidas.\nNecesitas comprar más vidas para continuar.';
+                      AppLocalizations.of(context)!.stillNoLives;
                   _noLivesCanRetry = false;
                   _noLivesShowShop = true;
                 }
@@ -1028,6 +1041,31 @@ class _SabotageOverlayState extends State<SabotageOverlay> {
             }
           : null,
     );
+  }
+
+  String _getPowerDisplayName(String? slug) {
+    if (slug == null) return '';
+    final l10n = AppLocalizations.of(context)!;
+    switch (slug) {
+      case 'freeze':
+        return l10n.powerFreeze;
+      case 'shield':
+        return l10n.powerShield;
+      case 'invisibility':
+        return l10n.powerInvisibility;
+      case 'life_steal':
+        return l10n.powerLifeSteal;
+      case 'blur_screen':
+        return l10n.powerBlurScreen;
+      case 'return':
+        return l10n.powerReturn;
+      case 'black_screen':
+        return l10n.powerBlackScreen;
+      case 'extra_life':
+        return l10n.powerExtraLife;
+      default:
+        return slug.replaceAll('_', ' ').toUpperCase();
+    }
   }
 }
 
@@ -1083,15 +1121,15 @@ class _DefenseFeedbackToast extends StatelessWidget {
     }
 
     // Aquí solo llegamos si action == DefenseAction.shieldBlocked o shieldBroken, O attackBlockedByEnemy
-    String message = '🛡️ ¡ATAQUE BLOQUEADO!';
+    String message = AppLocalizations.of(context)!.attackBlockedToast;
     Color bgColor = Colors.black.withOpacity(0.9);
 
     if (action == DefenseAction.shieldBroken) {
-      message = '🛡️💔 ¡ESCUDO ROTO!';
+      message = AppLocalizations.of(context)!.shieldBrokenToast;
     } else if (action == DefenseAction.shieldBlocked) {
-      message = '🛡️ ¡ATAQUE BLOQUEADO!';
+      message = AppLocalizations.of(context)!.attackBlockedToast;
     } else if (action == DefenseAction.attackBlockedByEnemy) {
-      message = '⛔ ¡TU ATAQUE FUE BLOQUEADO!';
+      message = AppLocalizations.of(context)!.attackBlockedByEnemyToast;
       bgColor = Colors.red.withOpacity(0.9);
     }
 

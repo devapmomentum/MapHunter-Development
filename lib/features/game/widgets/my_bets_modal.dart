@@ -5,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/player_provider.dart';
 import '../services/betting_service.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class MyBetsModal extends StatefulWidget {
   final String eventId;
@@ -60,11 +61,11 @@ class _MyBetsModalState extends State<MyBetsModal> {
               borderRadius: BorderRadius.circular(2),
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.all(16.0),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
             child: Text(
-              "Mis Apuestas Activas",
-              style: TextStyle(
+              AppLocalizations.of(context)!.myActiveBets,
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -76,10 +77,10 @@ class _MyBetsModalState extends State<MyBetsModal> {
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator(color: AppTheme.accentGold))
                 : _bets.isEmpty
-                    ? const Center(
+                    ? Center(
                         child: Text(
-                          "No has realizado apuestas en este evento.",
-                          style: TextStyle(color: Colors.white54),
+                          AppLocalizations.of(context)!.noBetsPlaced,
+                          style: const TextStyle(color: Colors.white54),
                         ),
                       )
                     : ListView.builder(
@@ -88,7 +89,7 @@ class _MyBetsModalState extends State<MyBetsModal> {
                         itemBuilder: (context, index) {
                           final bet = _bets[index];
                           final amount = bet['amount'];
-                          final racerName = bet['profiles']?['name'] ?? 'Corredor Desconocido';
+                          final racerName = bet['profiles']?['name'] ?? AppLocalizations.of(context)!.unknownRacer;
                           // Parse date if needed, or just show amount/racer
 
                           return Card(
@@ -111,7 +112,7 @@ class _MyBetsModalState extends State<MyBetsModal> {
                               subtitle: Row(
                                 children: [
                                   Text(
-                                    'Apuesta: $amount ',
+                                    '${AppLocalizations.of(context)!.betAmountLabel} $amount ',
                                     style: const TextStyle(color: Colors.white70),
                                   ),
                                   const CoinImage(size: 14),

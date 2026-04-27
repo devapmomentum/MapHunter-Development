@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/providers/payment_methods_config_provider.dart';
 import '../providers/payment_method_provider.dart';
@@ -58,7 +59,7 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
     
     if (!success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(paymentProvider.error ?? 'Error eliminando método')),
+        SnackBar(content: Text(paymentProvider.error ?? AppLocalizations.of(context)!.deleteMethodError)),
       );
     }
     
@@ -82,9 +83,9 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Selecciona Método de Retiro',
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.selectWithdrawalMethod,
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -141,7 +142,7 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
                  displayMethods.insert(0, {
                    'id': 'stripe_connected_account',
                    'type': 'stripe',
-                   'identifier': 'Cuenta vinculada de Stripe',
+                   'identifier': AppLocalizations.of(context)!.linkedStripeAccount,
                    'is_automated': true,
                  });
               }
@@ -155,9 +156,9 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
                         const Icon(Icons.account_balance_wallet_outlined,
                             size: 48, color: Colors.white24),
                         const SizedBox(height: 12),
-                        const Text(
-                          'No hay métodos de retiro disponibles',
-                          style: TextStyle(color: Colors.white60),
+                        Text(
+                          AppLocalizations.of(context)!.noWithdrawalMethods,
+                          style: const TextStyle(color: Colors.white60),
                         ),
                         TextButton(
                           onPressed: () async {
@@ -169,8 +170,8 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
                               _loadMethods();
                             }
                           },
-                          child: const Text('Agregar Método',
-                              style: TextStyle(color: AppTheme.accentGold)),
+                          child: Text(AppLocalizations.of(context)!.addMethod,
+                              style: const TextStyle(color: AppTheme.accentGold)),
                         ),
                       ],
                     ),
@@ -209,15 +210,15 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
                           },
                           leading: const Icon(Icons.credit_card_rounded,
                               color: Color(0xFF635BFF)),
-                          title: const Text(
-                            'Agregar Stripe',
-                            style: TextStyle(
+                          title: Text(
+                            AppLocalizations.of(context)!.addStripe,
+                            style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold),
                           ),
-                          subtitle: const Text(
-                            'Configura tu email para retiros internacionales',
-                            style: TextStyle(color: Colors.white70),
+                          subtitle: Text(
+                            AppLocalizations.of(context)!.stripeConfigSubtitle,
+                            style: const TextStyle(color: Colors.white70),
                           ),
                           trailing: const Icon(Icons.add_circle_outline,
                               color: Color(0xFF635BFF)),
@@ -235,15 +236,15 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
                     final isAutomated = method['is_automated'] == true;
 
                     final title = isAutomated
-                        ? 'Cuenta Stripe vinculada'
+                        ? AppLocalizations.of(context)!.linkedStripeAccount
                         : (isStripe
-                            ? 'Stripe'
-                            : (isPaypal ? 'PayPal' : 'Pago Móvil - Banco ${method['bank_code'] ?? '???'}'));
+                            ? AppLocalizations.of(context)!.stripe
+                            : (isPaypal ? AppLocalizations.of(context)!.paypal : '${AppLocalizations.of(context)!.pagoMovilBank} ${method['bank_code'] ?? '???'}'));
                     final subtitle = isAutomated
-                        ? 'Transferencia automática directa'
+                        ? AppLocalizations.of(context)!.linkedStripeSubtitle
                         : (isStripe || isPaypal
-                            ? (method['identifier'] ?? 'Email no configurado')
-                            : (method['phone_number'] ?? 'Teléfono no configurado'));
+                            ? (method['identifier'] ?? AppLocalizations.of(context)!.emailNotConfigured)
+                            : (method['phone_number'] ?? AppLocalizations.of(context)!.phoneNotConfigured));
                     final icon = isStripe || isPaypal
                         ? Icons.account_balance_wallet_rounded
                         : Icons.phone_android;

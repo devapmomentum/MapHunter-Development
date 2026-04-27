@@ -10,6 +10,7 @@ import 'game_over_overlay.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ChronologicalOrderMinigame extends StatefulWidget {
   final Clue clue;
@@ -41,7 +42,11 @@ class HistoricalEvent {
     );
   }
 
-  String get yearLabel => year < 0 ? '${year.abs()} a.C.' : '$year d.C.';
+  String get yearLabel => year < 0 
+    ? AppLocalizations.of(_staticContext!)!.ancientLabel(year.abs().toString()) 
+    : AppLocalizations.of(_staticContext!)!.currentEraLabel(year.toString());
+    
+  static BuildContext? _staticContext; // Global context hack for model getter localization (not ideal but works for this simple case)
 }
 
 class _ChronologicalOrderMinigameState
@@ -132,7 +137,7 @@ class _ChronologicalOrderMinigameState
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "Se acabó el tiempo.");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -215,7 +220,7 @@ class _ChronologicalOrderMinigameState
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "Orden incorrecto.\n\n$correctionText",
+            reason: "${AppLocalizations.of(context)!.wrongOrder}\n\n$correctionText",
             lives: newLives);
       } else {
         showDialog(
@@ -223,13 +228,13 @@ class _ChronologicalOrderMinigameState
           barrierDismissible: false,
           builder: (context) => AlertDialog(
             backgroundColor: AppTheme.surfaceDark,
-            title: const Text("ORDEN INCORRECTO",
-                style: TextStyle(color: AppTheme.dangerRed)),
+            title: Text(AppLocalizations.of(context)!.wrongOrder,
+                style: const TextStyle(color: AppTheme.dangerRed)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("El orden correcto era:",
-                    style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.correctOrderWas,
+                    style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 12),
                 Text(correctionText,
                     textAlign: TextAlign.center,
@@ -246,8 +251,8 @@ class _ChronologicalOrderMinigameState
                   _generateRound();
                   _startTimer();
                 },
-                child: const Text("REINTENTAR",
-                    style: TextStyle(color: AppTheme.accentGold)),
+                child: Text(AppLocalizations.of(context)!.tryAgainTitle,
+                    style: const TextStyle(color: AppTheme.accentGold)),
               ),
             ],
           ),
@@ -273,8 +278,8 @@ class _ChronologicalOrderMinigameState
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = currentLives <= 0 ? "GAME OVER" : "INTENTA DE NUEVO";
-        _overlayMessage = reason ?? "Orden incorrecto";
+        _overlayTitle = currentLives <= 0 ? AppLocalizations.of(context)!.gameOverTitle : AppLocalizations.of(context)!.tryAgainTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.wrongOrder;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -293,6 +298,7 @@ class _ChronologicalOrderMinigameState
 
   @override
   Widget build(BuildContext context) {
+    HistoricalEvent._staticContext = context;
     return Stack(
       children: [
         Column(
@@ -321,7 +327,7 @@ class _ChronologicalOrderMinigameState
                               fontWeight: FontWeight.bold)),
                     ],
                   ),
-                  const Text("ORDENA LOS EVENTOS",
+                  Text(AppLocalizations.of(context)!.orderEventsTitle,
                       style: TextStyle(
                           color: Colors.white70,
                           fontSize: 12,
@@ -331,13 +337,10 @@ class _ChronologicalOrderMinigameState
             ),
 
             const SizedBox(height: 5),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Text(
-                "Selecciona dos tarjetas para intercambiar su posición.\nEl más antiguo debe ir arriba.",
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white60, fontSize: 13),
-              ),
+            Text(
+              AppLocalizations.of(context)!.orderEventsInstructions,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white60, fontSize: 13),
             ),
 
             const SizedBox(height: 15),
@@ -443,8 +446,8 @@ class _ChronologicalOrderMinigameState
                         borderRadius: BorderRadius.circular(30)),
                   ),
                   onPressed: _checkOrder,
-                  child: const Text("VERIFICAR ORDEN",
-                      style: TextStyle(
+                  child: Text(AppLocalizations.of(context)!.checkOrderButton,
+                      style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.1)),

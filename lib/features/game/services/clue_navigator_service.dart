@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/clue.dart';
@@ -74,15 +75,15 @@ class ClueNavigatorService {
       // but handle gracefully by showing info
       debugPrint('[ClueNavigator] WARNING: PhysicalClue in online mode');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Esta pista requiere presencia física.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.physicalPresenceRequired),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Error: No se pudo cargar el minijuego. $e'),
+          content: Text(AppLocalizations.of(context)!.minigameLoadError(e.toString())),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -135,23 +136,23 @@ class ClueNavigatorService {
               borderRadius: BorderRadius.circular(16),
               side: const BorderSide(color: Colors.orange, width: 1.5),
             ),
-            title: const Text(
-              'Cooldown activo',
-              style: TextStyle(
+            title: Text(
+              AppLocalizations.of(context)!.cooldownActiveTitle,
+              style: const TextStyle(
                 color: Colors.orange,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
-              'Espera $remaining s para volver a entrar al minijuego.',
+              AppLocalizations.of(context)!.waitCooldownDesc(remaining.toString()),
               style: const TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text(
-                  'ENTENDIDO',
-                  style: TextStyle(
+                child: Text(
+                  AppLocalizations.of(context)!.understood,
+                  style: const TextStyle(
                     color: Colors.orange,
                     fontWeight: FontWeight.bold,
                   ),
@@ -227,8 +228,8 @@ class ClueNavigatorService {
       case ClueType.geolocation:
         // Already handled - If it got here it is marked as complete
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('¡Pista completada correctamente!'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.clueCompletedMsg),
             backgroundColor: AppTheme.successGreen,
           ),
         );

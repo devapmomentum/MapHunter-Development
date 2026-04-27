@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../mall/providers/merchandise_provider.dart';
 import '../models/merchandise_item.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 
 class MerchandiseManagementScreen extends StatefulWidget {
@@ -51,16 +52,16 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Gestión de Tienda",
+                        AppLocalizations.of(context)!.merchandiseManagementTitle,
                         style: TextStyle(
                           color: Theme.of(context).textTheme.bodyLarge?.color,
-                          fontSize: 22, // Ligeramente más pequeño para evitar overflow
+                          fontSize: 22,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "Configura los productos que los usuarios pueden canjear.",
+                        AppLocalizations.of(context)!.merchandiseManagementSubtitle,
                         style: TextStyle(
                           color: Theme.of(context).textTheme.bodySmall?.color,
                           fontSize: 12,
@@ -95,7 +96,7 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
         children: [
           Icon(Icons.storefront, size: 64, color: Colors.grey.withOpacity(0.5)),
           const SizedBox(height: 16),
-          const Text("No hay productos configurados aún."),
+          Text(AppLocalizations.of(context)!.noProductsConfigured),
         ],
       ),
     );
@@ -217,16 +218,19 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("Eliminar Producto"),
-        content: Text("¿Estás seguro de que deseas eliminar '${item.name}'?"),
+        title: Text(AppLocalizations.of(context)!.deleteProduct),
+        content: Text(AppLocalizations.of(context)!.deleteProductConfirm(item.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("Cancelar")),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(AppLocalizations.of(context)!.cancelLabel),
+          ),
           TextButton(
             onPressed: () {
               context.read<MerchandiseProvider>().deleteItem(item.id);
               Navigator.pop(ctx);
             },
-            child: const Text("Eliminar", style: TextStyle(color: Colors.red)),
+            child: Text(AppLocalizations.of(context)!.deleteLabel, style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -269,7 +273,7 @@ class _MerchandiseItemFormState extends State<MerchandiseItemForm> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.item == null ? "Nuevo Producto" : "Editar Producto"),
+      title: Text(widget.item == null ? AppLocalizations.of(context)!.newProduct : AppLocalizations.of(context)!.editProduct),
       content: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -278,41 +282,41 @@ class _MerchandiseItemFormState extends State<MerchandiseItemForm> {
             children: [
               TextFormField(
                 controller: _nameCtrl,
-                decoration: const InputDecoration(labelText: "Nombre"),
-                validator: (v) => v!.isEmpty ? "Campo requerido" : null,
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.nameLabel),
+                validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.requiredField : null,
               ),
               TextFormField(
                 controller: _subtitleCtrl,
-                decoration: const InputDecoration(labelText: "Subtítulo (Opcional)"),
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.subtitleLabel),
               ),
               TextFormField(
                 controller: _categoryCtrl,
-                decoration: const InputDecoration(labelText: "Categoría"),
-                validator: (v) => v!.isEmpty ? "Campo requerido" : null,
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.categoryLabel),
+                validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.requiredField : null,
               ),
               TextFormField(
                 controller: _priceCtrl,
-                decoration: const InputDecoration(labelText: "Precio (PTS)"),
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.priceLabel),
                 keyboardType: TextInputType.number,
-                validator: (v) => v!.isEmpty ? "Campo requerido" : null,
+                validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.requiredField : null,
               ),
               TextFormField(
                 controller: _imageCtrl,
-                decoration: const InputDecoration(labelText: "URL Imagen"),
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.imageUrlLabel),
               ),
               TextFormField(
                 controller: _descCtrl,
-                decoration: const InputDecoration(labelText: "Descripción"),
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.descriptionLabel),
                 maxLines: 2,
               ),
               TextFormField(
                 controller: _stockCtrl,
-                decoration: const InputDecoration(labelText: "Stock Disponible"),
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.stockLabel),
                 keyboardType: TextInputType.number,
-                validator: (v) => v!.isEmpty ? "Campo requerido" : null,
+                validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.requiredField : null,
               ),
               SwitchListTile(
-                title: const Text("Disponible"),
+                title: Text(AppLocalizations.of(context)!.availableLabel),
                 value: _isAvailable,
                 onChanged: (v) => setState(() => _isAvailable = v),
               ),
@@ -321,7 +325,7 @@ class _MerchandiseItemFormState extends State<MerchandiseItemForm> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancelar")),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.cancelLabel)),
         ElevatedButton(
           onPressed: () {
             if (_formKey.currentState!.validate()) {
@@ -341,7 +345,7 @@ class _MerchandiseItemFormState extends State<MerchandiseItemForm> {
               Navigator.pop(context);
             }
           },
-          child: const Text("Guardar"),
+          child: Text(AppLocalizations.of(context)!.saveLabel),
         ),
       ],
     );

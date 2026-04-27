@@ -246,7 +246,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 label: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(
-                                    '📍 Presencial',
+                                    '📍 On-site',
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14),

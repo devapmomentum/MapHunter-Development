@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'dart:convert';
 import 'package:intl/intl.dart';
 import '../services/admin_service.dart';
@@ -95,17 +96,21 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
         endDate: _selectedDateRange?.end,
       );
 
-      setState(() {
-        _logs.addAll(newLogs);
-        _offset += newLogs.length;
-        if (newLogs.length < _limit) {
-          _hasMore = false;
-        }
-      });
+      if (mounted) {
+        setState(() {
+          _logs.addAll(newLogs);
+          _offset += newLogs.length;
+          if (newLogs.length < _limit) {
+            _hasMore = false;
+          }
+        });
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error cargando logs: $e')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${AppLocalizations.of(context)!.errorLoadingLogs}: $e')),
+        );
+      }
     } finally {
       if (mounted) {
         setState(() {
@@ -166,7 +171,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
       dropdownColor: Theme.of(context).cardTheme.color,
       style: TextStyle(color: textColor, fontSize: 14),
       decoration: InputDecoration(
-        labelText: 'Acción',
+        labelText: AppLocalizations.of(context)!.actionLabel,
         labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
         filled: true,
         fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
@@ -185,7 +190,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
       items: [
-        DropdownMenuItem(value: null, child: Text('Todas', style: TextStyle(color: textColor))),
+        DropdownMenuItem(value: null, child: Text(AppLocalizations.of(context)!.allLabel, style: TextStyle(color: textColor))),
         ..._actionTypes.map((type) => DropdownMenuItem(
               value: type,
               child: Text(type, style: TextStyle(color: textColor)),
@@ -208,7 +213,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
       dropdownColor: Theme.of(context).cardTheme.color,
       style: TextStyle(color: textColor, fontSize: 14),
       decoration: InputDecoration(
-        labelText: 'Admin',
+        labelText: AppLocalizations.of(context)!.adminLabel,
         labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
         filled: true,
         fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
@@ -227,7 +232,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
       items: [
-        DropdownMenuItem(value: null, child: Text('Todos', style: TextStyle(color: textColor))),
+        DropdownMenuItem(value: null, child: Text(AppLocalizations.of(context)!.allLabel, style: TextStyle(color: textColor))),
         ..._admins.map((p) => DropdownMenuItem(
               value: p.userId,
               child: Text(p.name.isNotEmpty ? p.name : p.email, style: TextStyle(color: textColor)),
@@ -251,7 +256,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        title: Text('Auditoría', 
+        title: Text(AppLocalizations.of(context)!.auditTitle, 
             style: TextStyle(color: textColor, fontWeight: FontWeight.bold, letterSpacing: 0.5)),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -303,7 +308,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                               icon: Icon(Icons.date_range, size: 18, color: primaryColor),
                               label: Text(
                                 _selectedDateRange == null
-                                    ? 'Cualquier Fecha'
+                                    ? AppLocalizations.of(context)!.anyDateLabel
                                     : '${DateFormat('dd/MM').format(_selectedDateRange!.start)} - ${DateFormat('dd/MM').format(_selectedDateRange!.end)}',
                                 style: TextStyle(fontSize: 13, color: textColor),
                                 overflow: TextOverflow.ellipsis,
@@ -338,7 +343,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
               child: _logs.isEmpty && _isLoading
                   ? Center(child: CircularProgressIndicator(color: primaryColor))
                   : _logs.isEmpty
-                      ? Center(child: Text('No se encontraron logs', style: TextStyle(color: textColor?.withOpacity(0.5))))
+                      ? Center(child: Text(AppLocalizations.of(context)!.noLogsFound, style: TextStyle(color: textColor?.withOpacity(0.5))))
                       : ListView.builder(
                           controller: _scrollController,
                           padding: const EdgeInsets.only(bottom: 24),

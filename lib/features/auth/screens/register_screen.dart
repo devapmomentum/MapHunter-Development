@@ -19,6 +19,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import '../../../core/services/terms_service.dart';
 import '../widgets/phone_input_field.dart';
+import '../../../l10n/app_localizations.dart';
 
 // RE-FORCE CLEAN VERSION - NO _isDarkMode
 class RegisterScreen extends StatefulWidget {
@@ -86,21 +87,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
         pageBuilder: (context, _, __) => CyberTutorialOverlay(
           steps: [
             TutorialStep(
-              title: "TU IDENTIDAD",
-              description:
-                  "Ingresa tu cédula y teléfono correctamente. Estos datos son vitales para validar tu identidad en el gremio.",
+              title: AppLocalizations.of(context)!.yourIdentity,
+              description: AppLocalizations.of(context)!.identityTutorialDesc,
               icon: Icons.badge_outlined,
             ),
             TutorialStep(
-              title: "DATOS DE ACCESO",
-              description:
-                  "Tu correo y contraseña serán tus credenciales únicas para entrar al mundo de MapHunter. ¡No las compartas!",
+              title: AppLocalizations.of(context)!.accessData,
+              description: AppLocalizations.of(context)!.accessDataTutorialDesc,
               icon: Icons.vpn_key_outlined,
             ),
             TutorialStep(
-              title: "TÉRMINOS DEL GREMIO",
-              description:
-                  "Lee con atención y acepta las reglas del juego para poder registrarte y comenzar tu aventura.",
+              title: AppLocalizations.of(context)!.guildTerms,
+              description: AppLocalizations.of(context)!.guildTermsTutorialDesc,
               icon: Icons.gavel_outlined,
             ),
           ],
@@ -136,9 +134,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (!_acceptedTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content:
-              Text('Debes aceptar los términos y condiciones para continuar.'),
+              Text(AppLocalizations.of(context)!.acceptTermsWarning),
           backgroundColor: Colors.orange,
         ),
       );
@@ -177,23 +175,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
       // Mostrar mensaje claro de éxito
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Row(
+          content: Row(
             children: [
-              Icon(Icons.mark_email_read_outlined, color: Colors.white),
-              SizedBox(width: 12),
+              const Icon(Icons.mark_email_read_outlined, color: Colors.white),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '¡Registro exitoso!',
+                      AppLocalizations.of(context)!.registrationSuccess,
                       style:
-                          TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                     Text(
-                      'Por favor, revisa tu correo para activar tu cuenta antes de iniciar sesión.',
-                      style: TextStyle(fontSize: 14),
+                      AppLocalizations.of(context)!.checkEmailToActivate,
+                      style: const TextStyle(fontSize: 14),
                     ),
                   ],
                 ),
@@ -226,7 +224,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } catch (e) {
       if (!mounted) return;
 
-      final errorMsg = ErrorHandler.getFriendlyErrorMessage(e);
+      final errorMsg = ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!);
 
       // Si el error indica que los datos ya existen, mostrar un Pop-up (Dialog)
       if (errorMsg.toLowerCase().contains('registrado') || 
@@ -241,16 +239,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
               borderRadius: BorderRadius.circular(16),
               side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
             ),
-            title: const Row(
+            title: Row(
               children: [
-                Icon(Icons.warning_amber_rounded, color: AppTheme.dangerRed),
-                SizedBox(width: 8),
-                Text('Datos Existentes', style: TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
+                const Icon(Icons.warning_amber_rounded, color: AppTheme.dangerRed),
+                const SizedBox(width: 8),
+                Text(AppLocalizations.of(context)!.existingData, style: const TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
               ],
             ),
             content: Text(
               errorMsg.contains('Ocurrió un error') 
-                  ? 'Ya existe una cuenta registrada con este correo o teléfono. Por favor, intenta iniciar sesión o recupera tu contraseña.'
+                  ? AppLocalizations.of(context)!.existingDataDesc
                   : errorMsg,
               style: const TextStyle(color: Colors.white70),
             ),
@@ -259,7 +257,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 onPressed: () {
                   Navigator.of(ctx).pop();
                 },
-                child: const Text('ENTENDIDO', style: TextStyle(color: Colors.white)),
+                child: Text(AppLocalizations.of(context)!.understood, style: const TextStyle(color: Colors.white)),
               ),
             ],
           ),
@@ -449,7 +447,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  'CREAR CUENTA',
+                                  AppLocalizations.of(context)!.createAccount,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyLarge
@@ -462,7 +460,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  "Únete a la aventura ☘️",
+                                  AppLocalizations.of(context)!.joinAdventure,
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: Colors.white.withOpacity(0.9),
@@ -523,17 +521,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                                .allow(RegExp(r'[0-9]')),
                                            LengthLimitingTextInputFormatter(15),
                                         ],
-                                        decoration: const InputDecoration(
-                                          labelText: 'CÉDULA / PASAPORTE',
+                                        decoration: InputDecoration(
+                                          labelText: AppLocalizations.of(context)!.idPassportLabel,
                                           prefixIcon:
-                                              Icon(Icons.badge_outlined),
+                                              const Icon(Icons.badge_outlined),
                                           hintText: '12345678',
                                         ),
                                         validator: (value) {
                                            if (value == null || value.isEmpty)
-                                             return 'Ingresa tu identificación';
+                                             return AppLocalizations.of(context)!.idHint;
                                            if (value.length < 5)
-                                             return 'Mínimo 5 caracteres';
+                                             return AppLocalizations.of(context)!.idTooShort;
                                            return null;
                                         },
                                       ),
@@ -557,21 +555,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     FilteringTextInputFormatter.allow(
                                         RegExp(r'[a-zA-ZñÑáéíóúÁÉÍÓÚ0-9\s]')),
                                   ],
-                                  decoration: const InputDecoration(
-                                    labelText: 'NOMBRE COMPLETO',
-                                    prefixIcon: Icon(Icons.person_outline),
+                                  decoration: InputDecoration(
+                                    labelText: AppLocalizations.of(context)!.fullNameLabel,
+                                    prefixIcon: const Icon(Icons.person_outline),
                                   ),
                                   validator: (value) {
                                     if (value == null || value.trim().isEmpty) {
-                                      return 'Ingresa tu nombre';
+                                      return AppLocalizations.of(context)!.fullNameHint;
                                     }
                                     if (!value.trim().contains(' ')) {
-                                      return 'Ingresa Nombre y Apellido';
+                                      return AppLocalizations.of(context)!.fullNameInvalid;
                                     }
                                     final lowerName = value.toLowerCase();
                                     for (final word in _bannedWords) {
                                       if (lowerName.contains(word))
-                                        return 'El nombre contiene palabras no permitidas';
+                                        return AppLocalizations.of(context)!.nameBannedWords;
                                     }
                                     return null;
                                   },
@@ -587,18 +585,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       keyboardType: TextInputType.emailAddress,
                                       style:
                                           const TextStyle(color: Colors.white),
-                                      decoration: const InputDecoration(
-                                        labelText: 'EMAIL',
-                                        prefixIcon: Icon(Icons.email_outlined),
+                                      decoration: InputDecoration(
+                                        labelText: AppLocalizations.of(context)!.emailLabel,
+                                        prefixIcon: const Icon(Icons.email_outlined),
                                       ),
                                       onChanged: (value) => setState(() {}),
                                       validator: (value) {
                                         if (value == null || value.isEmpty)
-                                          return 'Ingresa tu email';
+                                          return AppLocalizations.of(context)!.emailHint;
                                         final emailRegex = RegExp(
                                             r'^[\w\.\-]+@[\w\.\-]+\.[a-zA-Z]{2,}$');
                                         if (!emailRegex.hasMatch(value.trim()))
-                                          return 'Formato de email inv\u00e1lido';
+                                          return AppLocalizations.of(context)!.emailInvalid;
                                         return null;
                                       },
                                     ),
@@ -698,7 +696,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   obscureText: !_isPasswordVisible,
                                   style: const TextStyle(color: Colors.white),
                                   decoration: InputDecoration(
-                                    labelText: 'CONTRASEÑA',
+                                    labelText: AppLocalizations.of(context)!.passwordLabel,
                                     prefixIcon: const Icon(Icons.lock_outline),
                                     suffixIcon: IconButton(
                                       icon: Icon(_isPasswordVisible
@@ -711,9 +709,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty)
-                                      return 'Ingresa tu contraseña';
+                                      return AppLocalizations.of(context)!.passwordHint;
                                     if (value.length < 6)
-                                      return 'Mínimo 6 caracteres';
+                                      return AppLocalizations.of(context)!.passwordTooShort;
                                     return null;
                                   },
                                 ),
@@ -725,7 +723,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   obscureText: !_isConfirmPasswordVisible,
                                   style: const TextStyle(color: Colors.white),
                                   decoration: InputDecoration(
-                                    labelText: 'CONFIRMAR CONTRASEÑA',
+                                    labelText: AppLocalizations.of(context)!.confirmPasswordLabel,
                                     prefixIcon: const Icon(Icons.lock_outline),
                                     suffixIcon: IconButton(
                                       icon: Icon(_isConfirmPasswordVisible
@@ -738,9 +736,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty)
-                                      return 'Confirma tu contraseña';
+                                      return AppLocalizations.of(context)!.confirmPasswordHint;
                                     if (value != _passwordController.text)
-                                      return 'Las contraseñas no coinciden';
+                                      return AppLocalizations.of(context)!.passwordsDoNotMatch;
                                     return null;
                                   },
                                 ),
@@ -758,15 +756,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     title: RichText(
                                       text: TextSpan(
                                         children: [
-                                          const TextSpan(
-                                            text: "Acepto los ",
-                                            style: TextStyle(
+                                          TextSpan(
+                                            text: AppLocalizations.of(context)!.iAcceptThe,
+                                            style: const TextStyle(
                                                 color: Colors.white70,
                                                 fontSize: 13),
                                           ),
                                           TextSpan(
                                             text:
-                                                "términos y condiciones de uso.",
+                                                AppLocalizations.of(context)!.termsAndConditions,
                                             style: TextStyle(
                                               color: isDarkMode
                                                   ? dGoldMain
@@ -843,9 +841,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                                         Color>(Colors.black54),
                                               ),
                                             )
-                                          : const Text(
-                                              'CREAR CUENTA',
-                                              style: TextStyle(
+                                          : Text(
+                                              AppLocalizations.of(context)!.createAccount,
+                                              style: const TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.w900,
                                                 letterSpacing: 1.5,

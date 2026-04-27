@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import '../../auth/providers/player_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/widgets/cyber_tutorial_overlay.dart';
@@ -115,7 +116,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                       Column(
                         children: [
                           Text(
-                            "SELECCIONA TU MODO",
+                            AppLocalizations.of(context)!.selectYourMode,
                             style: TextStyle(
                                 fontFamily: 'Orbitron',
                                 fontSize: 24,
@@ -133,9 +134,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: 8),
-                          const Text(
-                            "¿Cómo deseas participar hoy?",
-                            style: TextStyle(
+                          Text(
+                            AppLocalizations.of(context)!.howDoYouWantToParticipate,
+                            style: const TextStyle(
                               fontFamily: 'Roboto',
                               fontSize: 14,
                               color: Colors
@@ -155,9 +156,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                           children: [
                             // MODO PRESENCIAL
                             _buildModeCard(
-                              title: "MODO PRESENCIAL",
+                              title: AppLocalizations.of(context)!.presentialMode,
                               description:
-                                  "Vive la aventura en el mundo real. Requiere GPS y escanear códigos QR en ubicaciones físicas.",
+                                  AppLocalizations.of(context)!.presentialModeDesc,
                               icon: Icons.location_on_outlined,
                               color: AppTheme.dGoldMain, // Dorado
                               onTap: () {
@@ -179,9 +180,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
 
                             // MODO ONLINE
                             _buildModeCard(
-                              title: "MODO ONLINE",
+                              title: AppLocalizations.of(context)!.onlineMode,
                               description:
-                                  "Participa desde cualquier lugar. Acceso mediante código PIN y multijuegos digitales.",
+                                  AppLocalizations.of(context)!.onlineModeDesc,
                               icon: Icons.wifi,
                               color: const Color(0xFF00F0FF), // Azul Cyber / Cyan
                               onTap: () {
@@ -221,9 +222,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
 
                             // MODO LOCAL
                             _buildModeCard(
-                              title: "MODO LOCAL",
+                              title: AppLocalizations.of(context)!.localMode,
                               description:
-                                  "Juega en casa con amigos. Un modo diseñado para disfrutar sin desplazamientos.",
+                                  AppLocalizations.of(context)!.localModeDesc,
                               icon: Icons.home_outlined,
                               color: const Color(0xFF9D4EDD), // Morado Cyber
                               onTap: () {
@@ -264,8 +265,8 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                                 onPressed: _showLogoutDialog,
                                 icon: const Icon(Icons.logout_rounded,
                                     color: Colors.white, size: 20),
-                                label: const Text("CERRAR SESIÓN",
-                                    style: TextStyle(
+                                label: Text(AppLocalizations.of(context)!.logout,
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 14,
                                       fontFamily: 'Orbitron',
@@ -349,9 +350,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                 ),
                 const SizedBox(height: 20),
                 // Title
-                const Text(
-                  '¿CERRAR SESIÓN?',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.logoutConfirmTitle,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -361,10 +362,10 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                 ),
                 const SizedBox(height: 12),
                 // Subtitle
-                const Text(
-                  '¿Estás seguro de que deseas salir? Tendrás que iniciar sesión de nuevo para jugar.',
+                Text(
+                  AppLocalizations.of(context)!.logoutConfirmDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
                     height: 1.4,
@@ -386,9 +387,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                                 color: Colors.white.withOpacity(0.2)),
                           ),
                         ),
-                        child: const Text(
-                          'CANCELAR',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.cancel.toUpperCase(),
+                          style: const TextStyle(
                             color: Colors.white70,
                             fontWeight: FontWeight.bold,
                             fontFamily: 'Orbitron',
@@ -418,9 +419,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                           ),
                           elevation: 0,
                         ),
-                        child: const Text(
-                          'SALIR',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.confirmExit,
+                          style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontFamily: 'Orbitron',
                             fontSize: 12,
@@ -483,9 +484,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                       color: purpleAccent, size: 32),
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Próximamente',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.comingSoon,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -495,7 +496,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'El "$featureName" estará listo muy pronto. ¡Estamos trabajando para brindarte la mejor experiencia!',
+                  AppLocalizations.of(context)!.featureComingSoon(featureName),
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
@@ -513,9 +514,9 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                       ),
                       elevation: 0,
                     ),
-                    child: const Text(
-                      'ENTENDIDO',
-                      style: TextStyle(
+                    child: Text(
+                      AppLocalizations.of(context)!.understood,
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Orbitron',
                         letterSpacing: 1.2,

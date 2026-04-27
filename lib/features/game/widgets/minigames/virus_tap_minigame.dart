@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:math';
 import '../../models/clue.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -115,7 +116,7 @@ class _VirusTapMinigameState extends State<VirusTapMinigame> {
           }
         } else {
           _gameTimer?.cancel();
-          _loseLife("¡Tiempo agotado!");
+          _loseLife(AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -202,7 +203,7 @@ class _VirusTapMinigameState extends State<VirusTapMinigame> {
         // Visual feedback?
         _items.remove(item);
       });
-      await _loseLife("¡Explotó una bomba! 💥");
+      await _loseLife(AppLocalizations.of(context)!.bombExplodedReason);
     }
   }
 
@@ -219,7 +220,7 @@ class _VirusTapMinigameState extends State<VirusTapMinigame> {
       if (!mounted) return;
 
       if (newLives <= 0) {
-        _endGame(win: false, reason: "Sin vidas. $reason", lives: newLives);
+        _endGame(win: false, reason: "${AppLocalizations.of(context)!.outOfLivesMessage} $reason", lives: newLives);
       } else {
         // En lugar de resumir, mostramos el overlay de fallo para que reinicien el nivel
         // Esto es más consistente con el resto de minijuegos
@@ -248,8 +249,8 @@ class _VirusTapMinigameState extends State<VirusTapMinigame> {
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = "FALLASTE";
-        _overlayMessage = reason ?? "Perdiste";
+        _overlayTitle = AppLocalizations.of(context)!.failedTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.lostReason;
         _canRetry = currentLives > 0; // Only allow retry if lives remain
         _showShopButton = true;
       });
@@ -318,12 +319,12 @@ class _VirusTapMinigameState extends State<VirusTapMinigame> {
                           : AppTheme.accentGold),
                   Column(
                     children: [
-                      Text("META: $_winScore",
+                      Text("${AppLocalizations.of(context)!.goalLabelShort}: $_winScore",
                           style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Colors.white54)),
                       const SizedBox(height: 4),
-                      const Text("¡Evita las bombas!",
+                      Text(AppLocalizations.of(context)!.avoidTheBombs,
                           style:
                               TextStyle(color: Colors.white30, fontSize: 10)),
                     ],

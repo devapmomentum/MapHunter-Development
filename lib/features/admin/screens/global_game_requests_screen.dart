@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../game/providers/game_request_provider.dart';
 import '../../game/models/game_request.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 class GlobalGameRequestsScreen extends StatefulWidget {
@@ -45,7 +46,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text("Cancelar")),
+              child: Text(AppLocalizations.of(context)!.cancelLabel)),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: approve ? AppTheme.successGreen : AppTheme.dangerRed,
@@ -68,7 +69,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
         if (mounted) {
           if (result['success'] == true) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('✅ Inscripción aprobada'), backgroundColor: AppTheme.successGreen),
+              SnackBar(content: Text(AppLocalizations.of(context)!.registrationApproved), backgroundColor: AppTheme.successGreen),
             );
           } else {
              ScaffoldMessenger.of(context).showSnackBar(
@@ -79,8 +80,8 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
       } else {
         await provider.rejectRequest(request.id);
         if (mounted) {
-           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('🚫 Inscripción rechazada'), backgroundColor: AppTheme.dangerRed),
+            ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(AppLocalizations.of(context)!.registrationRejected), backgroundColor: AppTheme.dangerRed),
           );
         }
       }
@@ -262,7 +263,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                       onPressed: () => _handleAction(request, false),
-                      child: const Text("Rechazar"),
+                      child: Text(AppLocalizations.of(context)!.rejectLabel),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -274,7 +275,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                       onPressed: () => _handleAction(request, true),
-                      child: const Text("Aprobar"),
+                      child: Text(AppLocalizations.of(context)!.approveLabel),
                     ),
                   ),
                 ],

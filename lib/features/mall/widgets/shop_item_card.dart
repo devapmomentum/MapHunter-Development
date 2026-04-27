@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/power_item.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ShopItemCard extends StatefulWidget {
   final PowerItem item;
@@ -202,7 +203,7 @@ class _ShopItemCardState extends State<ShopItemCard> {
         border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Text(
-        atLimit ? 'AGOTADO' : '$currentOwned/${isLife ? 3 : widget.maxPerEvent}',
+        atLimit ? (AppLocalizations.of(context)?.soldOut ?? 'SOLD OUT') : '$currentOwned/${isLife ? 3 : widget.maxPerEvent}',
         style: TextStyle(
           color: color,
           fontSize: 10,
@@ -270,11 +271,11 @@ class _ShopItemCardState extends State<ShopItemCard> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       child: _isPurchasing
-        ? const Row(
+        ? Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SizedBox(
+              const SizedBox(
                 width: 14,
                 height: 14,
                 child: CircularProgressIndicator(
@@ -282,10 +283,10 @@ class _ShopItemCardState extends State<ShopItemCard> {
                   color: Colors.white,
                 ),
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Text(
-                'Cargando...',
-                style: TextStyle(
+                AppLocalizations.of(context)?.loading ?? 'Loading...',
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
@@ -293,9 +294,9 @@ class _ShopItemCardState extends State<ShopItemCard> {
             ],
           )
         : atLimit
-          ? const Text(
-              'AGOTADO', 
-              style: TextStyle(
+          ? Text(
+              AppLocalizations.of(context)?.soldOut ?? 'SOLD OUT', 
+              style: const TextStyle(
                 fontWeight: FontWeight.bold, 
                 color: Colors.white,
                 letterSpacing: 1.2,
@@ -305,9 +306,9 @@ class _ShopItemCardState extends State<ShopItemCard> {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  'Comprar',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                Text(
+                  AppLocalizations.of(context)?.buyButton ?? 'BUY',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(width: 6),
                 const Icon(Icons.monetization_on, size: 14, color: Colors.amber),

@@ -16,6 +16,7 @@ import '../widgets/transaction_card.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../l10n/app_localizations.dart';
 
 class TransactionHistoryScreen extends StatefulWidget {
   const TransactionHistoryScreen({super.key});
@@ -30,13 +31,13 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   late Future<List<TransactionItem>> _transactionsFuture;
 
   String _selectedFilter =
-      'Todos'; // 'Todos', 'Exitoso', 'Pendiente', 'Cancelado', 'Expirado'
+      'All'; // 'All', 'Successful', 'Pending', 'Cancelled', 'Expired'
   final List<String> _filters = [
-    'Todos',
-    'Exitoso',
-    'Pendiente',
-    'Cancelado',
-    'Expirado'
+    'All',
+    'Successful',
+    'Pending',
+    'Cancelled',
+    'Expired'
   ];
 
   @override
@@ -74,8 +75,8 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     if (result == true) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Pago completado. Actualizando...'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.paymentCompleted),
           backgroundColor: AppTheme.successGreen,
         ),
       );
@@ -87,8 +88,8 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     if (!StripeService.isAvailable) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Stripe no está disponible en este momento.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.stripeNotAvailable),
             backgroundColor: Colors.orange,
           ),
         );
@@ -97,7 +98,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     }
 
     try {
-      LoadingOverlay.show(context, message: 'Retomando pago...');
+      LoadingOverlay.show(context, message: AppLocalizations.of(context)!.resumingPayment);
 
       final response = await Supabase.instance.client.functions.invoke(
         'stripe-resume-payment',
@@ -107,13 +108,13 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
       if (mounted) LoadingOverlay.hide(context);
 
       if (response.status != 200) {
-        final errorMsg = (response.data as Map<String, dynamic>?)?['error'] ?? 'Error desconocido';
+        final errorMsg = (response.data as Map<String, dynamic>?)?['error'] ?? AppLocalizations.of(context)!.unknownError;
         throw Exception(errorMsg);
       }
 
       final data = response.data as Map<String, dynamic>;
       if (data['success'] != true) {
-        throw Exception(data['error'] ?? 'Respuesta inválida del servidor');
+        throw Exception(data['error'] ?? AppLocalizations.of(context)!.invalidServerResponse);
       }
 
       final paymentData = data['data'] as Map<String, dynamic>;
@@ -134,20 +135,20 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
           });
           return;
         } else {
-          throw Exception('No se pudo abrir la URL de pago');
+          throw Exception(AppLocalizations.of(context)!.couldNotOpenPaymentUrl);
         }
       }
 
       // For mobile PaymentIntent orders, we need a client_secret
       if (clientSecret == null || clientSecret.isEmpty) {
-        throw Exception('No se pudo recuperar los datos de pago. Intenta crear una nueva compra.');
+        throw Exception(AppLocalizations.of(context)!.couldNotRecoverPaymentData);
       }
 
       if (kIsWeb) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Para completar este pago en web, por favor crea una nueva compra.'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.completePaymentWebWarning),
               backgroundColor: Colors.orange,
             ),
           );
@@ -202,8 +203,8 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
       // If we get here, payment succeeded
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Pago completado exitosamente. Actualizando...'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.paymentCompletedSuccess),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -217,7 +218,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Error en el pago: ${e.error.localizedMessage ?? e.error.message ?? "Error"}'),
+              content: Text(AppLocalizations.of(context)!.unexpectedError(e.error.localizedMessage ?? e.error.message ?? "Error")),
               backgroundColor: AppTheme.dangerRed,
             ),
           );
@@ -259,8 +260,8 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     if (result == true) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('¡Pago verificado! Actualizando saldo...'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.paymentVerified),
           backgroundColor: AppTheme.successGreen,
         ),
       );
@@ -272,7 +273,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   }
 
   List<TransactionItem> _filterTransactions(List<TransactionItem> allItems) {
-    if (_selectedFilter == 'Todos') {
+    if (_selectedFilter == 'All') {
       return allItems;
     }
 
@@ -280,15 +281,15 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
       final status = tx.status.toLowerCase();
 
       switch (_selectedFilter) {
-        case 'Exitoso':
+        case 'Successful':
           return status == 'completed' ||
               status == 'success' ||
               status == 'paid';
-        case 'Pendiente':
+        case 'Pending':
           return status == 'pending';
-        case 'Cancelado':
+        case 'Cancelled':
           return status == 'cancelled';
-        case 'Expirado':
+        case 'Expired':
           return status == 'expired';
         default:
           return true;
@@ -341,9 +342,9 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                           color: AppTheme.accentGold,
                         ),
                         const SizedBox(width: 16),
-                        const Text(
-                          'HISTORIAL',
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.historyTitle,
+                          style: const TextStyle(
                             color: AppTheme.accentGold,
                             fontFamily: 'Orbitron',
                             fontSize: 22,
@@ -377,28 +378,34 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
 
                         IconData icon;
                         Color iconColor;
-                        String shortLabel = filter;
+                        String shortLabel;
+                        final l10n = AppLocalizations.of(context)!;
+
                         switch (filter) {
-                          case 'Exitoso':
+                          case 'Successful':
                             icon = Icons.check_circle_outline;
                             iconColor = AppTheme.successGreen;
+                            shortLabel = l10n.filterSuccessful;
                             break;
-                          case 'Pendiente':
+                          case 'Pending':
                             icon = Icons.access_time_rounded;
                             iconColor = Colors.orangeAccent;
+                            shortLabel = l10n.filterPending;
                             break;
-                          case 'Fallido':
+                          case 'Cancelled':
                             icon = Icons.error_outline_rounded;
                             iconColor = AppTheme.dangerRed;
+                            shortLabel = l10n.filterCancelled;
                             break;
-                          case 'Expirado':
+                          case 'Expired':
                             icon = Icons.timer_off_outlined;
                             iconColor = Colors.grey;
-                            shortLabel = "Expira";
+                            shortLabel = l10n.expiresShort;
                             break;
                           default:
                             icon = Icons.all_inclusive_rounded;
                             iconColor = AppTheme.accentGold;
+                            shortLabel = l10n.all;
                         }
 
                         return Expanded(
@@ -478,7 +485,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                                       size: 48, color: AppTheme.dangerRed),
                                   const SizedBox(height: 16),
                                   Text(
-                                    'Error al cargar historial:\n${snapshot.error}',
+                                    AppLocalizations.of(context)!.errorLoadingHistory(snapshot.error.toString()),
                                     textAlign: TextAlign.center,
                                     style:
                                         const TextStyle(color: Colors.white70),
@@ -489,7 +496,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                                     style: ElevatedButton.styleFrom(
                                         backgroundColor:
                                             AppTheme.primaryPurple),
-                                    child: const Text("Reintentar"),
+                                    child: Text(AppLocalizations.of(context)!.retry),
                                   )
                                 ],
                               ),
@@ -510,8 +517,8 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                                 const SizedBox(height: 16),
                                 Text(
                                   allItems.isEmpty
-                                      ? 'No tienes movimientos aún.'
-                                      : 'No hay transacciones ${_selectedFilter != 'Todos' ? '$_selectedFilter(s)' : ''}',
+                                      ? AppLocalizations.of(context)!.noMovementsYet
+                                      : AppLocalizations.of(context)!.noTransactionsFilter,
                                   style: const TextStyle(color: Colors.white54),
                                 ),
                               ],
@@ -542,27 +549,27 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                                         context: context,
                                         builder: (context) => AlertDialog(
                                           backgroundColor: AppTheme.cardBg,
-                                          title: const Text('Cancelar Orden',
-                                              style: TextStyle(
+                                          title: Text(AppLocalizations.of(context)!.cancelOrderTitle,
+                                              style: const TextStyle(
                                                   color: Colors.white)),
-                                          content: const Text(
-                                            '¿Estás seguro de que quieres cancelar esta orden pendiente?',
-                                            style: TextStyle(
+                                          content: Text(
+                                            AppLocalizations.of(context)!.cancelOrderConfirm,
+                                            style: const TextStyle(
                                                 color: Colors.white70),
                                           ),
                                           actions: [
                                             TextButton(
                                               onPressed: () =>
                                                   Navigator.pop(context, false),
-                                              child: const Text('No',
-                                                  style: TextStyle(
+                                              child: Text(AppLocalizations.of(context)!.no,
+                                                  style: const TextStyle(
                                                       color: Colors.white54)),
                                             ),
                                             TextButton(
                                               onPressed: () =>
                                                   Navigator.pop(context, true),
-                                              child: const Text('Sí, Cancelar',
-                                                  style: TextStyle(
+                                              child: Text(AppLocalizations.of(context)!.yesCancelLabel,
+                                                  style: const TextStyle(
                                                       color:
                                                           AppTheme.dangerRed)),
                                             ),
@@ -575,10 +582,10 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                                       try {
                                         bool success;
                                         if (item.canCancelWithdrawal) {
-                                          LoadingOverlay.show(context, message: 'Cancelando retiro y devolviendo saldo...');
+                                          LoadingOverlay.show(context, message: AppLocalizations.of(context)!.cancellingWithdrawal);
                                           success = await _repository.cancelWithdrawal(item.id);
                                         } else {
-                                          LoadingOverlay.show(context, message: 'Cancelando orden...');
+                                          LoadingOverlay.show(context, message: AppLocalizations.of(context)!.cancellingOrder);
                                           success = await _repository.cancelOrder(item.id);
                                         }
 
@@ -587,8 +594,8 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                                           ScaffoldMessenger.of(context).showSnackBar(
                                             SnackBar(
                                               content: Text(success 
-                                                ? (item.canCancelWithdrawal ? 'Retiro cancelado y tréboles devueltos' : 'Orden cancelada exitosamente')
-                                                : 'Error al cancelar'),
+                                                ? (item.canCancelWithdrawal ? AppLocalizations.of(context)!.withdrawalCancelled : AppLocalizations.of(context)!.orderCancelled)
+                                                : AppLocalizations.of(context)!.cancelError),
                                               backgroundColor: success ? AppTheme.successGreen : AppTheme.dangerRed,
                                             ),
                                           );

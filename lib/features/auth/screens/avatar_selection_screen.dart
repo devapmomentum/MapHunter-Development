@@ -11,6 +11,7 @@ import '../../../shared/widgets/loading_indicator.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
 import '../../game/screens/training_center_screen.dart';
 import '../widgets/avatar_card.dart';
+import '../../../l10n/app_localizations.dart';
 
 class AvatarSelectionScreen extends StatefulWidget {
   final String? eventId;
@@ -53,43 +54,43 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
   final List<Map<String, String>> _avatars = [
     {
       'id': 'explorer_m',
-      'name': 'EXPLORADOR',
-      'desc': 'Experto en mapas y brújulas legendarias.'
+      'nameKey': 'explorerName',
+      'descKey': 'explorerDesc'
     },
     {
       'id': 'hacker_m',
-      'name': 'HACKER',
-      'desc': 'Capaz de descifrar cualquier código de red.'
+      'nameKey': 'hackerName',
+      'descKey': 'hackerDesc'
     },
     {
       'id': 'warrior_m',
-      'name': 'CYBER GUERRERO',
-      'desc': 'Fuerza bruta y reflejos aumentados.'
+      'nameKey': 'warriorName',
+      'descKey': 'warriorDesc'
     },
     {
       'id': 'spec_m',
-      'name': 'ESPECIALISTA',
-      'desc': 'Usa visión VR para ver lo invisible.'
+      'nameKey': 'specialistName',
+      'descKey': 'specialistDesc'
     },
     {
       'id': 'explorer_f',
-      'name': 'EXPLORADORA',
-      'desc': 'Busca reliquias en lo desconocido.'
+      'nameKey': 'explorerFemaleName',
+      'descKey': 'explorerFemaleDesc'
     },
     {
       'id': 'hacker_f',
-      'name': 'CIBER-HACKER',
-      'desc': 'Domina la red con elegancia letal.'
+      'nameKey': 'hackerFemaleName',
+      'descKey': 'hackerFemaleDesc'
     },
     {
       'id': 'warrior_f',
-      'name': 'ASESINA NEON',
-      'desc': 'Silenciosa como una sombra eléctrica.'
+      'nameKey': 'warriorFemaleName',
+      'descKey': 'warriorFemaleDesc'
     },
     {
       'id': 'spec_f',
-      'name': 'ESPECIALISTA',
-      'desc': 'Tecnología de punta a su servicio.'
+      'nameKey': 'specialistFemaleName',
+      'descKey': 'specialistFemaleDesc'
     },
   ];
 
@@ -189,6 +190,46 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
     final avatarId = _avatars[realIndex]['id'];
     if (avatarId != null) {
       _loadVideoForAvatar(avatarId);
+    }
+  }
+
+  String _getTranslatedValue(String key) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (key) {
+      case 'explorerName':
+        return l10n.explorerName;
+      case 'explorerDesc':
+        return l10n.explorerDesc;
+      case 'hackerName':
+        return l10n.hackerName;
+      case 'hackerDesc':
+        return l10n.hackerDesc;
+      case 'warriorName':
+        return l10n.warriorName;
+      case 'warriorDesc':
+        return l10n.warriorDesc;
+      case 'specialistName':
+        return l10n.specialistName;
+      case 'specialistDesc':
+        return l10n.specialistDesc;
+      case 'explorerFemaleName':
+        return l10n.explorerFemaleName;
+      case 'explorerFemaleDesc':
+        return l10n.explorerFemaleDesc;
+      case 'hackerFemaleName':
+        return l10n.hackerFemaleName;
+      case 'hackerFemaleDesc':
+        return l10n.hackerFemaleDesc;
+      case 'warriorFemaleName':
+        return l10n.warriorFemaleName;
+      case 'warriorFemaleDesc':
+        return l10n.warriorFemaleDesc;
+      case 'specialistFemaleName':
+        return l10n.specialistFemaleName;
+      case 'specialistFemaleDesc':
+        return l10n.specialistFemaleDesc;
+      default:
+        return key;
     }
   }
 
@@ -384,9 +425,9 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                         color: dGoldMain,
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        'ELIGE TU IDENTIDAD',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.chooseYourIdentity,
+                        style: const TextStyle(
                           fontFamily: 'Orbitron',
                           fontSize: 24,
                           letterSpacing: 2,
@@ -444,14 +485,14 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                               opacity: isSelected ? 1.0 : 0.4,
                               duration: const Duration(milliseconds: 300),
                               child: Center(
-                                child: AvatarCard(
-                                  avatarId: avatar['id']!,
-                                  name: avatar['name']!,
-                                  description: avatar['desc']!,
-                                  isSelected: isSelected,
-                                  primaryAccent: theme['primary']!,
-                                  secondaryAccent: theme['secondary']!,
-                                ),
+                                  child: AvatarCard(
+                                    avatarId: avatar['id']!,
+                                    name: _getTranslatedValue(avatar['nameKey']!),
+                                    description: _getTranslatedValue(avatar['descKey']!),
+                                    isSelected: isSelected,
+                                    primaryAccent: theme['primary']!,
+                                    secondaryAccent: theme['secondary']!,
+                                  ),
                               ),
                             ),
                           );
@@ -528,9 +569,9 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                                       Colors.black),
                                 ),
                               )
-                            : const Text(
-                                'CONFIRMAR IDENTIDAD',
-                                style: TextStyle(
+                            : Text(
+                                AppLocalizations.of(context)!.confirmIdentity,
+                                style: const TextStyle(
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: 1.5,
                                   fontSize: 16,

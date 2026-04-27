@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/error_handler.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class StripeOrdersScreen extends StatefulWidget {
@@ -203,7 +204,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
           } else if (details is Map && details['message'] is String) {
             errorMsg = details['message'] as String;
           } else {
-            errorMsg = ErrorHandler.getFriendlyErrorMessage(e);
+            errorMsg = ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!);
           }
           // Also show stripe_status if available
           final stripeStatus = details is Map ? details['stripe_status'] as String? : null;
@@ -211,7 +212,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
             errorMsg += '\nEstado en Stripe: "$stripeStatus"';
           }
         } else {
-          errorMsg = ErrorHandler.getFriendlyErrorMessage(e);
+          errorMsg = ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!);
         }
 
         ScaffoldMessenger.of(context).showSnackBar(

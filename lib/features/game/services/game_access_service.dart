@@ -7,6 +7,7 @@ import '../../auth/providers/player_provider.dart';
 import '../providers/game_request_provider.dart';
 import '../../../core/enums/user_role.dart';
 import '../../../core/enums/entry_types.dart';
+import '../../../../l10n/app_localizations.dart';
 
 enum AccessResultType {
   allowed,
@@ -80,6 +81,7 @@ class GameAccessService {
     // Spectators bypass most validation - they just want to watch
     if (role == UserRole.spectator) {
       return _checkSpectatorAccess(
+        context: context,
         playerProvider: playerProvider,
         requestProvider: requestProvider,
         scenario: scenario,
@@ -114,19 +116,19 @@ class GameAccessService {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
-          return GameAccessResult(AccessResultType.deniedPermissions, message: 'Se requieren permisos de ubicación para participar');
+          return GameAccessResult(AccessResultType.deniedPermissions, message: AppLocalizations.of(context)!.locationRequired);
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
-        return GameAccessResult(AccessResultType.deniedForever, message: 'Los permisos de ubicación están denegados permanentemente.');
+        return GameAccessResult(AccessResultType.deniedForever, message: AppLocalizations.of(context)!.locationRequired);
       }
 
       // Check for Fake GPS
       try {
         final position = await Geolocator.getCurrentPosition(timeLimit: const Duration(seconds: 5));
         if (position.isMocked) {
-           return GameAccessResult(AccessResultType.fakeGps, message: 'Se ha detectado el uso de una aplicación de ubicación falsa.');
+           return GameAccessResult(AccessResultType.fakeGps, message: AppLocalizations.of(context)!.fakeGpsDetected);
         }
       } catch (e) {
         // Ignore location errors here for now, proceed
@@ -135,7 +137,7 @@ class GameAccessService {
 
     // 2. Auth Session Check
     if (playerProvider.currentPlayer == null) {
-       return GameAccessResult(AccessResultType.sessionInvalid, message: 'Sesión no válida.');
+       return GameAccessResult(AccessResultType.sessionInvalid, message: AppLocalizations.of(context)!.invalidSession);
     }
     
     final String userId = playerProvider.currentPlayer!.userId;
@@ -154,7 +156,7 @@ class GameAccessService {
            // NEW: Allow banned users to spectate
            return GameAccessResult(
              AccessResultType.bannedSpectator,
-             message: 'Estás suspendido de esta competencia. Solo puedes observar.',
+             message: AppLocalizations.of(context)!.suspendedMessage,
              role: UserRole.spectator,
              isReadOnly: true,
            );
@@ -210,7 +212,7 @@ class GameAccessService {
     if (entryFee != null && entryFee > 0) {
       return GameAccessResult(
         AccessResultType.needsPayment,
-        message: 'Este evento requiere una inscripción de ${entryFee.toStringAsFixed(2)} tréboles',
+        message: AppLocalizations.of(context)!.entryFeeMessage(entryFee.toStringAsFixed(2)),
         data: {'entryFee': entryFee},
       );
     }
@@ -224,6 +226,7 @@ class GameAccessService {
   /// Spectators can watch any event they have basic access to.
   /// They bypass GPS, participation, and payment checks.
   Future<GameAccessResult> _checkSpectatorAccess({
+    required BuildContext context,
     required PlayerProvider playerProvider,
     required GameRequestProvider requestProvider,
     required Scenario scenario,
@@ -232,7 +235,7 @@ class GameAccessService {
     if (playerProvider.currentPlayer == null) {
       return GameAccessResult(
         AccessResultType.sessionInvalid,
-        message: 'Debes iniciar sesión para observar.',
+        message: AppLocalizations.of(context)!.mustLoginToSpectate,
       );
     }
 

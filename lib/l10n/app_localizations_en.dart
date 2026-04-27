@@ -1,0 +1,4103 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get languageChanged => 'Language changed to English';
+
+  @override
+  String get loginTitle => 'START YOUR ADVENTURE';
+
+  @override
+  String get emailLabel => 'EMAIL';
+
+  @override
+  String get passwordLabel => 'PASSWORD';
+
+  @override
+  String get forgotPassword => 'Forgot your password?';
+
+  @override
+  String get loginButton => 'LOG IN';
+
+  @override
+  String get loadingPhrases =>
+      'Calibrating compass...,Deciphering ancient maps...,Hiding treasures...,Summoning spirits...,Sharpening swords...';
+
+  @override
+  String get treasureHunt => 'Treasure Hunt ☘️';
+
+  @override
+  String get emailHint => 'Enter your email';
+
+  @override
+  String get emailInvalid => 'Invalid email';
+
+  @override
+  String get passwordHint => 'Enter your password';
+
+  @override
+  String get passwordTooShort => 'Minimum 6 characters';
+
+  @override
+  String get tutorialWelcomeTitle => 'WELCOME AGENT!';
+
+  @override
+  String get tutorialWelcomeDesc =>
+      'You are inside the Asthoria Protocol. Your goal: collect the Golden Clovers before your rivals.';
+
+  @override
+  String get tutorialBaseTitle => 'THIS IS YOUR BASE';
+
+  @override
+  String get tutorialBaseDesc =>
+      'Here you will see your progress, lives and access to all system sections: Clues, Inventory and Ranking.';
+
+  @override
+  String get tutorialCluesTitle => 'NOISE ON THE MAP';
+
+  @override
+  String get tutorialCluesDesc =>
+      'Each point on the map is a clue. Some are online (direct hacking) and others physical (you must search for the real QR).';
+
+  @override
+  String get tutorialRaceTitle => 'THE RACE';
+
+  @override
+  String get tutorialRaceDesc =>
+      'Observe the upper track: it shows in real time your position relative to other players. Don\'t let them catch you!';
+
+  @override
+  String get tutorialShopTitle => 'POWER MARKET';
+
+  @override
+  String get tutorialShopDesc =>
+      'Use your coins to buy tactical advantages. Shields block attacks and Sabotages slow others down.';
+
+  @override
+  String get tutorialArsenalTitle => 'YOUR ARSENAL';
+
+  @override
+  String get tutorialArsenalDesc =>
+      'From here you can activate your powers. Tap an item to use it at the right moment of the game.';
+
+  @override
+  String get tutorialHackTitle => 'HACKING SYSTEM';
+
+  @override
+  String get tutorialHackDesc =>
+      'Each clue is a different minigame. Solve it quickly to get the Golden Clover of this area.';
+
+  @override
+  String get tutorialDangerTitle => 'DANGER ZONE';
+
+  @override
+  String get tutorialDangerDesc =>
+      'If you fail or time runs out, you will lose a life. Upon reaching 0 lives, you will be temporarily out of the track.';
+
+  @override
+  String get tutorialRankingTitle => 'LEADERBOARD';
+
+  @override
+  String get tutorialRankingDesc =>
+      'Here you will see who dominates the city. The accumulated XP determines your level and prestige as an Agent.';
+
+  @override
+  String get tutorialScenariosTitle => 'SCENARIOS SCREEN';
+
+  @override
+  String get tutorialScenariosDesc =>
+      'Here all available events appear. Select one to enter the race.';
+
+  @override
+  String get tutorialEventStatusTitle => 'EVENT STATUS';
+
+  @override
+  String get tutorialEventStatusDesc =>
+      'Events can be ACTIVE (you can play now), PENDING (not started yet) or COMPLETED (already finished).';
+
+  @override
+  String get tutorialGeoTitle => 'GEOLOCATION';
+
+  @override
+  String get tutorialGeoDesc =>
+      'Some events require you to be near the physical location to enter. If \'Out of Range\' appears, move closer to the starting point.';
+
+  @override
+  String get tutorialFrozenTitle => 'FROZEN/UNFROZEN';
+
+  @override
+  String get tutorialFrozenDesc =>
+      'If an event appears frozen (with a lock icon), it means you don\'t yet meet the requirements to enter (it could be due to distance, full capacity, or not starting yet).';
+
+  @override
+  String get tutorialModeTitle => 'MODE SELECTION';
+
+  @override
+  String get tutorialModeDesc =>
+      'MapHunter has two game modes: PRESENTIAL (you must be at the physical location) and ONLINE (play from anywhere).';
+
+  @override
+  String get tutorialPresentialTitle => 'PRESENTIAL MODE';
+
+  @override
+  String get tutorialPresentialDesc =>
+      'This mode requires you to be physically at the clue locations. Use your GPS to navigate and find the real QR codes.';
+
+  @override
+  String get tutorialOnlineTitle => 'ONLINE MODE';
+
+  @override
+  String get tutorialOnlineDesc =>
+      'Play from your home. All minigames are digital and don\'t require moving. Perfect for practicing or competing from a distance.';
+
+  @override
+  String get tutorialHotColdTitle => 'HOT/COLD SYSTEM';
+
+  @override
+  String get tutorialHotColdDesc =>
+      'In presential mode, your screen will tell you how close you are to the QR code. Follow the temperature indications to find it.';
+
+  @override
+  String get tutorialNavigationTitle => 'NAVIGATING TO TARGET';
+
+  @override
+  String get tutorialNavigationDesc =>
+      'FROZEN means very far (500m+), COLD (200m+), WARM (50m+), HOT (10m+). When you see \'HERE IT IS!\' it means you arrived.';
+
+  @override
+  String get tutorialInZoneTitle => 'IN THE ZONE';
+
+  @override
+  String get tutorialInZoneDesc =>
+      'When you are less than 20 meters away, the \'SCAN NOW\' button will appear. Look for the physical QR code and scan it to unlock the event.';
+
+  @override
+  String get tutorialClueScannerTitle => 'SCANNING CLUES';
+
+  @override
+  String get tutorialClueScannerDesc =>
+      'You are already in the game. Each point on the map is a clue you must complete. Navigate to it using the hot/cold system.';
+
+  @override
+  String get tutorialLlegasteTitle => 'ARRIVED AT THE ZONE';
+
+  @override
+  String get tutorialLlegasteDesc =>
+      'When you are close (less than 35m), the \'SCAN CODE\' button will appear. Look for the physical QR and scan it to unlock the mission.';
+
+  @override
+  String get tutorialChallengeTitle => 'COMPLETE THE CHALLENGE';
+
+  @override
+  String get tutorialChallengeDesc =>
+      'After scanning, you will solve a mission. If you complete it, you win the Golden Clover of that clue. Watch your lives!';
+
+  @override
+  String get tutorialSpectatorTitle => 'YOU ARE WATCHING';
+
+  @override
+  String get tutorialSpectatorDesc =>
+      'In spectator mode you can follow the race of other players in real time. Choose your favorite!';
+
+  @override
+  String get tutorialBettingTitle => 'BETTING POT';
+
+  @override
+  String get tutorialBettingDesc =>
+      'You can bet clovers on your favorite player. If they win, you win too. Watch how the total prize goes up!';
+
+  @override
+  String get tutorialSabotageTitle => 'TACTICAL SABOTAGE';
+
+  @override
+  String get tutorialSabotageDesc =>
+      'From the spectator shop you can buy powers to slow down players you don\'t want to win. You control the chaos!';
+
+  @override
+  String get tutorialPodioTitle => 'THE PODIUM';
+
+  @override
+  String get tutorialPodioDesc =>
+      'Follow the ranking in real time. The top three places will receive the biggest prizes of the event.';
+
+  @override
+  String get minigameSuccess => 'Mission completed!';
+
+  @override
+  String get minijuego => 'MISSION';
+
+  @override
+  String get minigameFailure => 'FAILED!';
+
+  @override
+  String get minigameTimeUp => 'Time\'s up!';
+
+  @override
+  String get minigameNoLives =>
+      'You\'ve run out of lives. You cannot continue.';
+
+  @override
+  String get retry => 'RETRY';
+
+  @override
+  String get exit => 'EXIT';
+
+  @override
+  String get shop => 'SHOP';
+
+  @override
+  String get back => 'BACK';
+
+  @override
+  String get next => 'NEXT';
+
+  @override
+  String get readyToPlay => 'READY TO PLAY!';
+
+  @override
+  String get skipTutorial => 'SKIP TUTORIAL';
+
+  @override
+  String get identityConfirmed => 'IDENTITY CONFIRMED';
+
+  @override
+  String get pistas => 'CLUES';
+
+  @override
+  String get items => 'ITEMS';
+
+  @override
+  String get rank => 'RANK';
+
+  @override
+  String get racePosition => 'RACE POSITION';
+
+  @override
+  String get active => 'ACTIVE';
+
+  @override
+  String get pending => 'PENDING';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get congelado => 'FROZEN';
+
+  @override
+  String get frio => 'COLD';
+
+  @override
+  String get tibio => 'WARM';
+
+  @override
+  String get caliente => 'HOT';
+
+  @override
+  String get aquiEsta => 'HERE IT IS!';
+
+  @override
+  String get presencial => 'PRESENTIAL';
+
+  @override
+  String get online => 'ONLINE';
+
+  @override
+  String get actual => 'CURRENT';
+
+  @override
+  String get escanearAhora => 'SCAN NOW';
+
+  @override
+  String get escanearCodigo => 'SCAN CODE';
+
+  @override
+  String get vigilanciaActiva => 'ACTIVE SURVEILLANCE';
+
+  @override
+  String get poteTotal => 'TOTAL POT';
+
+  @override
+  String get apostarAhora => 'BET NOW';
+
+  @override
+  String get congelar => 'FREEZE';
+
+  @override
+  String get difuminar => 'BLUR';
+
+  @override
+  String get saboteaRivales => 'SABOTAGE RIVALS';
+
+  @override
+  String get oneLifeRemaining => '1 LIFE REMAINING';
+
+  @override
+  String get playerID => 'PLAYER ID';
+
+  @override
+  String get whatDoYouWantToDo => 'What do you want to do?';
+
+  @override
+  String get changeMode => 'CHANGE MODE';
+
+  @override
+  String get logout => 'LOGOUT';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get experienceXP => 'EXPERIENCE (XP)';
+
+  @override
+  String get totalXP => 'Total XP';
+
+  @override
+  String get clovers => 'Clovers';
+
+  @override
+  String get won => 'Won';
+
+  @override
+  String get visualization => 'VISUALIZATION';
+
+  @override
+  String get autoTheme => 'Auto Theme';
+
+  @override
+  String get autoThemeDesc => 'Changes by time of day';
+
+  @override
+  String get darkMode => 'Dark Mode';
+
+  @override
+  String get activated => 'Activated';
+
+  @override
+  String get disabled => 'Disabled';
+
+  @override
+  String get profileManagement => 'PROFILE MANAGEMENT';
+
+  @override
+  String get changeAvatar => 'Change Character / Avatar';
+
+  @override
+  String get editInfo => 'Edit Information';
+
+  @override
+  String get adminPanel => 'Admin Dashboard';
+
+  @override
+  String get supportAndAccount => 'SUPPORT & ACCOUNT';
+
+  @override
+  String get supportCenter => 'Support Center';
+
+  @override
+  String get supportCenterDesc =>
+      'For technical questions or account issues, contact our support team.';
+
+  @override
+  String get deleteAccount => 'Permanently Delete Account';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get dontHaveAccount => 'Don\'t have an account? ';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get selectYourMode => 'SELECT YOUR MODE';
+
+  @override
+  String get howDoYouWantToParticipate =>
+      'How do you want to participate today?';
+
+  @override
+  String get presentialMode => 'PRESENTIAL MODE';
+
+  @override
+  String get presentialModeDesc =>
+      'Live the adventure in the real world. Requires GPS and scanning QR codes in physical locations.';
+
+  @override
+  String get onlineMode => 'ONLINE MODE';
+
+  @override
+  String get onlineModeDesc =>
+      'Participate from anywhere. Access via PIN code and digital multijames.';
+
+  @override
+  String get localMode => 'LOCAL MODE';
+
+  @override
+  String get localModeDesc => 'Play at home with friends. Coming soon.';
+
+  @override
+  String get comingSoon => 'Coming Soon';
+
+  @override
+  String featureComingSoon(String name) {
+    return 'The section \"$name\" will be available very soon. Stay tuned for updates!';
+  }
+
+  @override
+  String get logoutConfirmTitle => 'LOG OUT?';
+
+  @override
+  String get logoutConfirmDesc =>
+      'Are you sure you want to exit? You will have to log in again to play.';
+
+  @override
+  String get logoutOptionsDesc => 'You can change your game mode or log out.';
+
+  @override
+  String get confirmExit => 'EXIT';
+
+  @override
+  String get chooseYourAdventure => 'CHOOSE YOUR ADVENTURE';
+
+  @override
+  String get treasureHuntDesc =>
+      'Embark on an exciting treasure hunt by solving intriguing clues to discover the great hidden prize!';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get inProgress => 'In Progress';
+
+  @override
+  String get upcoming => 'Upcoming';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get noCompetitionsAvailable => 'No competitions available';
+
+  @override
+  String get gameModes => 'Modes';
+
+  @override
+  String get scenarios => 'Scenarios';
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
+  String get aboutUs => 'About Us';
+
+  @override
+  String get terms => 'Terms';
+
+  @override
+  String get support => 'Support';
+
+  @override
+  String get knowUsTitle => 'About Us';
+
+  @override
+  String get knowUsDesc =>
+      'MapHunter is an augmented reality treasure hunt experience. Explore, solve clues and compete for amazing prizes!';
+
+  @override
+  String get totalXPLabel => 'Total XP';
+
+  @override
+  String get cloversLabel => 'Clovers';
+
+  @override
+  String get wonEventsLabel => 'Won';
+
+  @override
+  String get rankNovice => 'Novice';
+
+  @override
+  String get rankSpeedrunner => 'Speedrunner';
+
+  @override
+  String get rankWarrior => 'Warrior';
+
+  @override
+  String get rankStrategist => 'Strategist';
+
+  @override
+  String get rankBalanced => 'Balanced';
+
+  @override
+  String get inventory => 'Inventory';
+
+  @override
+  String get liveFeed => 'Live Feed';
+
+  @override
+  String get sabotage => 'Sabotages';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get local => 'Local';
+
+  @override
+  String get exitEvent => 'Exit Event';
+
+  @override
+  String get exitEventDesc =>
+      'Are you sure you want to exit the current event? Your progress will be saved, but you will momentarily leave the race.';
+
+  @override
+  String get understood => 'UNDERSTOOD';
+
+  @override
+  String get helpCenter => 'Help Center';
+
+  @override
+  String get needHelp => 'Need help with the Asthoria protocol?';
+
+  @override
+  String get contactSupport => 'Contact Technical Support';
+
+  @override
+  String get termsAndConditions => 'terms and conditions of use.';
+
+  @override
+  String get contactingSystem => 'Contacting the central system...';
+
+  @override
+  String get saveChanges => 'SAVE CHANGES';
+
+  @override
+  String get profileUpdated => 'Profile updated successfully';
+
+  @override
+  String get emailChangeTitle => 'Email Change';
+
+  @override
+  String get emailChangeDesc =>
+      'By changing your email, a verification email will be sent. You will not be able to participate in events until you verify it.\\n\\nDo you wish to continue?';
+
+  @override
+  String get yesChange => 'YES, CHANGE';
+
+  @override
+  String get emailVerificationSent =>
+      'A verification email was sent to your new email. Verify it to continue playing.';
+
+  @override
+  String get enterPassword => 'You must enter your password';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get temporaryStamps => 'TEMPORARY STAMPS';
+
+  @override
+  String get collectStampsHint => 'Start a vision to collect stamps';
+
+  @override
+  String get editProfile => 'EDIT PROFILE';
+
+  @override
+  String get fullName => 'FULL NAME';
+
+  @override
+  String get enterName => 'Enter your name';
+
+  @override
+  String get bannedWordsError => 'The name contains forbidden words';
+
+  @override
+  String get invalidEmailFormat => 'Invalid email format';
+
+  @override
+  String get enterEmail => 'Enter your email';
+
+  @override
+  String get errorTitle => 'Error';
+
+  @override
+  String get errorDesc =>
+      'We have detected a system anomaly. We are working to restore the connection.';
+
+  @override
+  String get completedClue => 'Clue Completed';
+
+  @override
+  String get clueAlreadyCompleted => 'You already completed this challenge!';
+
+  @override
+  String get missionCompleted => 'MISSION COMPLETED!';
+
+  @override
+  String get clueLoadError => 'Error loading clues';
+
+  @override
+  String get noCluesAvailable => 'No clues available';
+
+  @override
+  String get completePreviousClueFirst =>
+      'You must complete the previous clue first.';
+
+  @override
+  String get unlock => 'UNLOCK';
+
+  @override
+  String get scanQrToUnlockDesc =>
+      'To access this mission, you must find the QR code at the physical location.';
+
+  @override
+  String get scanQr => 'SCAN QR';
+
+  @override
+  String get incorrectQrCode => 'Incorrect QR code for this mission.';
+
+  @override
+  String get competitionFinished => 'COMPETITION FINISHED!';
+
+  @override
+  String get podiumSyncWait =>
+      'Podium synchronization may take a few moments. Exit and re-enter the event to see updated results.';
+
+  @override
+  String get yourPosition => 'YOUR POSITION';
+
+  @override
+  String get loadingYourPosition => 'Loading your position...';
+
+  @override
+  String get didNotParticipate =>
+      'You did not participate in this competition.\nHere is the final podium:';
+
+  @override
+  String get racePodium => 'RACE PODIUM';
+
+  @override
+  String get podiumSyncError =>
+      'Podium synchronization failed. Exit and re-enter the competition to see respective positions.';
+
+  @override
+  String cluesCompleted(Object count) {
+    return '$count Clues completed';
+  }
+
+  @override
+  String get backToStart => 'BACK TO START';
+
+  @override
+  String get syncingPodium => 'Syncing podium results...';
+
+  @override
+  String get betOutcomeLoadError => 'Could not load betting results.';
+
+  @override
+  String get calculatingBetOutcome => 'Calculating betting results...';
+
+  @override
+  String get wonTheBet => 'You won the bet';
+
+  @override
+  String get lostTheBet => 'You lost the bet';
+
+  @override
+  String get pool => 'Pool';
+
+  @override
+  String get winnersLabel => 'Winners';
+
+  @override
+  String get payoutPerTicket => 'Payout per ticket';
+
+  @override
+  String get runnerCommission => 'Runner commission';
+
+  @override
+  String get yourWinnings => 'Your winnings';
+
+  @override
+  String get champion => 'You are the Champion!';
+
+  @override
+  String get podiumDeserved => 'Well Deserved Podium!';
+
+  @override
+  String get raceCompleted => 'Race Completed!';
+
+  @override
+  String get exitCompetitionTitle => 'Exit competition?';
+
+  @override
+  String get exitCompetitionDesc => 'Your progress will not be lost.';
+
+  @override
+  String get challengeCompleted => 'CHALLENGE COMPLETED!';
+
+  @override
+  String get waitingForFinalResults => 'Waiting for final results...';
+
+  @override
+  String get rankLabel => 'RANK';
+
+  @override
+  String get liveLeaderboard => 'LIVE LEADERBOARD';
+
+  @override
+  String get live => 'LIVE';
+
+  @override
+  String get liveActivity => 'LIVE ACTIVITY';
+
+  @override
+  String get updating => 'Updating...';
+
+  @override
+  String get noRecentActivity => 'No recent activity';
+
+  @override
+  String get locked => 'Locked';
+
+  @override
+  String get resetEmailSent => 'Transmission sent. Check your email.';
+
+  @override
+  String get yourIdentity => 'YOUR IDENTITY';
+
+  @override
+  String get identityTutorialDesc =>
+      'Enter your ID and phone correctly. These data are vital to validate your identity in the guild.';
+
+  @override
+  String get accessData => 'ACCESS DATA';
+
+  @override
+  String get accessDataTutorialDesc =>
+      'Your email and password will be your unique credentials to enter the world of MapHunter. Do not share them!';
+
+  @override
+  String get guildTerms => 'GUILD TERMS';
+
+  @override
+  String get guildTermsTutorialDesc =>
+      'Read carefully and accept the rules of the game to be able to register and start your adventure.';
+
+  @override
+  String get acceptTermsWarning =>
+      'You must accept the terms and conditions to continue.';
+
+  @override
+  String get registrationSuccess => 'Registration successful!';
+
+  @override
+  String get checkEmailToActivate =>
+      'Please, check your email to activate your account before logging in.';
+
+  @override
+  String get existingData => 'Existing Data';
+
+  @override
+  String get existingDataDesc =>
+      'An account is already registered with this email or phone. Please, try to log in or recover your password.';
+
+  @override
+  String get createAccount => 'CREATE ACCOUNT';
+
+  @override
+  String get joinAdventure => 'Join the adventure ☘️';
+
+  @override
+  String get idPassportLabel => 'ID / PASSPORT';
+
+  @override
+  String get idHint => 'Enter your identification';
+
+  @override
+  String get idTooShort => 'Minimum 5 characters';
+
+  @override
+  String get fullNameLabel => 'FULL NAME';
+
+  @override
+  String get fullNameHint => 'Enter your name';
+
+  @override
+  String get fullNameInvalid => 'Enter First and Last Name';
+
+  @override
+  String get nameBannedWords => 'The name contains banned words';
+
+  @override
+  String get confirmPasswordLabel => 'CONFIRM PASSWORD';
+
+  @override
+  String get confirmPasswordHint => 'Confirm your password';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get iAcceptThe => 'I accept the ';
+
+  @override
+  String get explorerName => 'EXPLORER';
+
+  @override
+  String get explorerDesc => 'Expert in legendary maps and compasses.';
+
+  @override
+  String get hackerName => 'HACKER';
+
+  @override
+  String get hackerDesc => 'Capable of deciphering any network code.';
+
+  @override
+  String get warriorName => 'CYBER WARRIOR';
+
+  @override
+  String get warriorDesc => 'Brute strength and increased reflexes.';
+
+  @override
+  String get specialistName => 'SPECIALIST';
+
+  @override
+  String get specialistDesc => 'Uses VR vision to see the invisible.';
+
+  @override
+  String get explorerFemaleName => 'EXPLORER';
+
+  @override
+  String get explorerFemaleDesc => 'Searches for relics in the unknown.';
+
+  @override
+  String get hackerFemaleName => 'CYBER-HACKER';
+
+  @override
+  String get hackerFemaleDesc => 'Master of the network with lethal elegance.';
+
+  @override
+  String get warriorFemaleName => 'NEON ASSASSIN';
+
+  @override
+  String get warriorFemaleDesc => 'Silent as an electric shadow.';
+
+  @override
+  String get specialistFemaleName => 'SPECIALIST';
+
+  @override
+  String get specialistFemaleDesc => 'Cutting-edge technology at your service.';
+
+  @override
+  String get chooseYourIdentity => 'CHOOSE YOUR IDENTITY';
+
+  @override
+  String get confirmIdentity => 'CONFIRM IDENTITY';
+
+  @override
+  String get storyLine1 =>
+      'Year 2084. The digital and physical worlds have merged.';
+
+  @override
+  String get storyLine2 =>
+      'Beneath the neon streets of the city, secrets of a forgotten era are hidden.';
+
+  @override
+  String get storyLine3 =>
+      'You, an elite Hunter, have been summoned to recover the Red Relics.';
+
+  @override
+  String get storyLine4 =>
+      'The administrator has approved your incursion. You are in.';
+
+  @override
+  String get storyLine5 =>
+      'Remember: Time is money, and rivals do not forgive.';
+
+  @override
+  String get storyLine6 => 'Your search begins now!';
+
+  @override
+  String get incomingMailContinue => 'INCOMING MAIL... [CONTINUE]';
+
+  @override
+  String get startMission => 'START MISSION';
+
+  @override
+  String get passwordUpdatedSuccess => 'Password updated successfully!';
+
+  @override
+  String get resetAccess => 'RESET ACCESS';
+
+  @override
+  String get enterNewSecurityKey => 'Enter your new security key';
+
+  @override
+  String get newPasswordLabel => 'NEW PASSWORD';
+
+  @override
+  String get updatePasswordButton => 'UPDATE PASSWORD';
+
+  @override
+  String get cancelAndBackToLogin => 'CANCEL AND BACK TO LOGIN';
+
+  @override
+  String get requiredField => 'This field is required';
+
+  @override
+  String get verificationRequired => 'VERIFICATION REQUIRED';
+
+  @override
+  String get verificationEmailDesc =>
+      'You must verify your email before participating in events. Check your inbox.';
+
+  @override
+  String get editEmail => 'EDIT EMAIL';
+
+  @override
+  String get iVerified => 'I VERIFIED';
+
+  @override
+  String get emailVerifiedSuccess => 'Email verified! You can now participate.';
+
+  @override
+  String get emailNotVerified =>
+      'Your email is not verified yet. Check your inbox.';
+
+  @override
+  String get joinAsPlayer => 'JOIN AS PLAYER';
+
+  @override
+  String get playerMode => 'PLAYER MODE';
+
+  @override
+  String get spectatorMode => 'SPECTATOR MODE';
+
+  @override
+  String get warning => 'WARNING!';
+
+  @override
+  String get enterAsSpectator => 'ENTER AS SPECTATOR';
+
+  @override
+  String get viewPodium => 'VIEW PODIUM';
+
+  @override
+  String get enterEvent => 'ENTER EVENT';
+
+  @override
+  String get registerFree => 'REGISTER (FREE)';
+
+  @override
+  String get registerWithFee => 'REGISTER';
+
+  @override
+  String get loot => 'LOOT';
+
+  @override
+  String get bets => 'BETS';
+
+  @override
+  String get inProgressCaps => 'IN PROGRESS';
+
+  @override
+  String get waitingAdmin => 'WAITING FOR ADMIN';
+
+  @override
+  String get maxPlayersLabel => 'MAX';
+
+  @override
+  String get finishedCaps => 'FINISHED';
+
+  @override
+  String get phoneNumberLabel => 'PHONE NUMBER';
+
+  @override
+  String get selectCountry => 'SELECT YOUR COUNTRY';
+
+  @override
+  String get searchCountry => 'Search country or code...';
+
+  @override
+  String get protocolVersion => 'ASTHORIA PROTOCOL v1.0.5';
+
+  @override
+  String get by => 'BY';
+
+  @override
+  String get createAccountCaps => 'CREATE ACCOUNT';
+
+  @override
+  String get treasureHuntEmoji => 'Treasure Hunt ☘️';
+
+  @override
+  String get trainingMode => 'TRAINING MODE';
+
+  @override
+  String get playPractice => 'PLAY PRACTICE';
+
+  @override
+  String get missionTraining => 'MISSION: TRAINING';
+
+  @override
+  String get practiceArena => 'Practice Arena';
+
+  @override
+  String get currentStation => 'CURRENT STATION';
+
+  @override
+  String get scanningStation => 'SCANNING STATION...';
+
+  @override
+  String get yourEquipment => 'YOUR EQUIPMENT';
+
+  @override
+  String get selectTacticalModule => 'Select a tactical module to activate it.';
+
+  @override
+  String get digitalShield => 'Digital Shield';
+
+  @override
+  String get blockNextSabotage => 'Blocks the next sabotage from an opponent.';
+
+  @override
+  String get use => 'USE';
+
+  @override
+  String get emptyInventory => 'Empty Inventory';
+
+  @override
+  String get defenseModuleActivated => 'Defense Module Activated!';
+
+  @override
+  String get system => 'SYSTEM';
+
+  @override
+  String get continue_ => 'CONTINUE';
+
+  @override
+  String get playMinigame => 'PLAY MINIGAME';
+
+  @override
+  String get viewRanking => 'VIEW RANKING';
+
+  @override
+  String get okLetsGo => 'OK, LET\'S GO';
+
+  @override
+  String get finishAndPlay => 'FINISH AND PLAY';
+
+  @override
+  String get welcomeRecruit =>
+      'Welcome, Recruit! This is a simulation of a real event. Your goal is to find stations and earn XP.';
+
+  @override
+  String get readRiddle =>
+      'First, read the riddle in the \'Clues\' tab. It will tell you where the hidden network node is.';
+
+  @override
+  String get reachedStation =>
+      'You have reached the station! Simulate scanning the QR code to unlock the minigame.';
+
+  @override
+  String get overcomeChallenge =>
+      'Overcome this challenge to advance. Bots are playing at the same time, don\'t delay!';
+
+  @override
+  String get excellentXP =>
+      'Excellent! You have earned XP. See how you\'ve climbed the Ranking against the other bots.';
+
+  @override
+  String get realGamePowers =>
+      'In the real game, others can attack you. I\'ve given you a \'Shield\' in your inventory. Protect yourself.';
+
+  @override
+  String get readyForRealArena =>
+      'You are ready for the real arena. Complete your training and dominate the network.';
+
+  @override
+  String get sabotageBlocked =>
+      '🛡️ SABOTAGE BLOCKED! Your shield protected you from the attack.';
+
+  @override
+  String get frozenBotAttack =>
+      '⚠️ FROZEN! You didn\'t protect yourself in time from the bot\'s attack.';
+
+  @override
+  String get accountBlocked => 'Account Blocked';
+
+  @override
+  String get accountBlockedDesc =>
+      'Your account has been blocked for 5 minutes due to suspicious activity. You will not be able to participate in minigames during this time.';
+
+  @override
+  String get removeBanAdmin => 'REMOVE BAN (ADMIN)';
+
+  @override
+  String get serverError => 'Server Error';
+
+  @override
+  String couldNotStartMinigame(String error) {
+    return 'We could not start the minigame. Code: $error';
+  }
+
+  @override
+  String get accessDenied => '⛔ Access Denied';
+
+  @override
+  String get bannedFromCompetition =>
+      'You have been banned from this competition by an administrator.';
+
+  @override
+  String get changeClue => 'Change Clue';
+
+  @override
+  String get surrenderTitle => 'SURRENDER?';
+
+  @override
+  String get surrenderDesc =>
+      'Too bad! If you surrender, you will NOT be able to unlock the next clue because you didn\'t solve this challenge.';
+
+  @override
+  String get missionCanceled => 'MISSION CANCELED';
+
+  @override
+  String get lostLifeDesc =>
+      'You have lost a life (-1 ❤️). Retry when you are ready.';
+
+  @override
+  String get validatingResult => 'Validating result...';
+
+  @override
+  String get connectionError => 'Connection error';
+
+  @override
+  String get couldNotValidateResult =>
+      'Could not validate the result. You must retry the minigame.';
+
+  @override
+  String get suspiciousActivity => 'Suspicious Activity';
+
+  @override
+  String get suspiciousActivityDesc =>
+      'Something suspicious has been detected, do not try it again or you will be permanently banned.';
+
+  @override
+  String get removeBansFlagsAdmin => 'REMOVE BANS / FLAGS (ADMIN)';
+
+  @override
+  String get permanentlyBanned => 'Permanently Banned';
+
+  @override
+  String get permanentlyBannedDesc =>
+      'You have been permanently banned from the system due to repeated suspicious activity. This is a final measure.';
+
+  @override
+  String get sessionExpired => 'Session expired';
+
+  @override
+  String get sessionExpiredDesc =>
+      'Your session expired. You must retry the minigame.';
+
+  @override
+  String get unstableConnection => 'Unstable connection';
+
+  @override
+  String get unstableConnectionDesc =>
+      'Your connection changed during the minigame. Make sure you have a stable connection and try again.';
+
+  @override
+  String get validationFailed => 'Validation failed';
+
+  @override
+  String get decipherCode => 'Decipher the code';
+
+  @override
+  String get guessImage => 'Guess the image';
+
+  @override
+  String get solveChallenge => 'Solve the challenge!';
+
+  @override
+  String get instrSlidingPuzzle => 'Sort the numbers (1 to 8)';
+
+  @override
+  String get instrTicTacToe => 'Beat the Noughts and Crosses';
+
+  @override
+  String get instrHangman => 'Guess the word';
+
+  @override
+  String get instrTetris => 'Complete the lines';
+
+  @override
+  String get instrFindDifference => 'Find the extra icon and tap that box';
+
+  @override
+  String get instrFlags => 'Guess the flags';
+
+  @override
+  String get instrMinesweeper => 'Clear the mines';
+
+  @override
+  String get instrSnake => 'Handle the little snake';
+
+  @override
+  String get instrBlockFill => 'Fill the blocks';
+
+  @override
+  String get instrMemorySequence => 'Remember the sequence';
+
+  @override
+  String get instrDrinkMixer => 'Match the cocktail';
+
+  @override
+  String get instrFastNumber => 'Capture the number';
+
+  @override
+  String get instrBagShuffle => 'Follow the bag';
+
+  @override
+  String get instrEmojiMovie => 'Guess the movie';
+
+  @override
+  String get instrVirusTap => 'Smash the viruses!';
+
+  @override
+  String get instrDroneDodge => 'Dodge obstacles';
+
+  @override
+  String get instrHolographicPanels => 'Choose the highest value';
+
+  @override
+  String get instrMissingOperator => 'Complete the equation';
+
+  @override
+  String get instrPrimeNetwork => 'Only prime numbers';
+
+  @override
+  String get instrPercentageCalculation => 'Calculate the percentage';
+
+  @override
+  String get instrChronologicalOrder => 'Sort by date';
+
+  @override
+  String get instrCapitalCities => 'Select the capital';
+
+  @override
+  String get instrTrueFalse => 'True or False';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Permanently Delete Account';
+
+  @override
+  String get deleteAccountWarning => 'This action will PERMANENTLY remove:';
+
+  @override
+  String get deleteAccountItems =>
+      '• All your progress\n• Your items and coins\n• Your event history\n• All your data';
+
+  @override
+  String get enterPasswordToDelete => 'Enter your password:';
+
+  @override
+  String get passwordHintDelete => 'Password';
+
+  @override
+  String get accountDeletedSuccess =>
+      'Your account has been permanently deleted.';
+
+  @override
+  String get wrongPassword => 'Incorrect password';
+
+  @override
+  String get spectatorWarningTitle => 'WARNING!';
+
+  @override
+  String get spectatorWarningDesc =>
+      'In spectator mode you cannot win prizes or complete clues. You will only be a witness to the race. Do you wish to continue?';
+
+  @override
+  String get howToParticipate =>
+      'How do you want to participate in this adventure?';
+
+  @override
+  String get recharge => 'RECHARGE';
+
+  @override
+  String get withdraw => 'WITHDRAW';
+
+  @override
+  String get recentHistory => 'RECENT HISTORY';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get noRecentTransactions => 'No recent transactions';
+
+  @override
+  String get cancelOrder => 'Cancel Order';
+
+  @override
+  String get cancelOrderConfirm =>
+      'Are you sure you want to cancel this pending order?';
+
+  @override
+  String get yesCancel => 'Yes, Cancel';
+
+  @override
+  String get orderCancelled => 'Order cancelled';
+
+  @override
+  String get withdrawalCancelled => 'Withdrawal cancelled and clovers returned';
+
+  @override
+  String get cancelError => 'Error cancelling';
+
+  @override
+  String get rechargeMaintenance => 'Recharge Maintenance';
+
+  @override
+  String get rechargeMaintenanceDesc =>
+      'The recharge system is temporarily under maintenance. Try again later.';
+
+  @override
+  String get trebolesTitle => 'CLOVERS:';
+
+  @override
+  String get underMaintenance => 'Under Maintenance';
+
+  @override
+  String get maintenanceMessage =>
+      'The recharge system is temporarily under maintenance.\n\nIt will be available again soon. Sorry for the inconvenience.';
+
+  @override
+  String get buyClovers => 'Buy Clovers';
+
+  @override
+  String get selectPlan => 'Select a clover plan:';
+
+  @override
+  String get pay => 'Pay';
+
+  @override
+  String get payWithCard => 'Pay with Card';
+
+  @override
+  String get savedCardUsed => 'Your saved card will be used';
+
+  @override
+  String get useAnother => 'Use another';
+
+  @override
+  String get useSaved => 'Use saved';
+
+  @override
+  String get saveCard => 'Save card for future payments';
+
+  @override
+  String get saveCardSub => 'Your next recharge will be faster';
+
+  @override
+  String get withdrawClovers => 'Withdraw Clovers';
+
+  @override
+  String get selectWithdrawAmount =>
+      'Select how many clovers you want to withdraw:';
+
+  @override
+  String get cost => 'Cost';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get completeData => 'COMPLETE DATA';
+
+  @override
+  String get paymentProfileUpdateDesc =>
+      'To perform mobile payment operations, we need to complete your profile with valid data.';
+
+  @override
+  String get typeLabel => 'Type';
+
+  @override
+  String get idRifNumbers => 'ID / RIF (Numbers)';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get invalid => 'Invalid';
+
+  @override
+  String get save => 'SAVE';
+
+  @override
+  String get paymentProfileUpdated => 'Payment profile updated';
+
+  @override
+  String get addPagoMovil => 'ADD MOBILE PAYMENT';
+
+  @override
+  String get addPaypal => 'ADD PAYPAL';
+
+  @override
+  String get pagoMovil => 'MOBILE PAYMENT';
+
+  @override
+  String get paypal => 'PAYPAL';
+
+  @override
+  String get linkedDataDesc => 'This data will be linked for your withdrawals:';
+
+  @override
+  String get selectBank => 'Select your bank';
+
+  @override
+  String get issuingBank => 'Issuing Bank';
+
+  @override
+  String get enterPaypalEmail => 'Enter your PayPal account email:';
+
+  @override
+  String get paypalEmailLabel => 'PayPal Email';
+
+  @override
+  String get paypalEmailRequired => 'Email is required';
+
+  @override
+  String get paypalEmailInvalid => 'Invalid email';
+
+  @override
+  String get paypalEmailWarning =>
+      'Make sure it\'s your main PayPal email to avoid delays.';
+
+  @override
+  String get selectBankError => 'Please select a bank';
+
+  @override
+  String get paymentMethodAdded => 'Payment method added successfully';
+
+  @override
+  String get editPagoMovil => 'EDIT MOBILE PAYMENT';
+
+  @override
+  String get changeBank => 'Change bank';
+
+  @override
+  String get selectBankLabel => 'Select Bank';
+
+  @override
+  String get update => 'UPDATE';
+
+  @override
+  String get pagoMovilUpdated => 'Mobile Payment updated';
+
+  @override
+  String get selectWithdrawalMethod => 'Select Withdrawal Method';
+
+  @override
+  String get noWithdrawalMethods => 'No withdrawal methods available';
+
+  @override
+  String get addMethod => 'Add Method';
+
+  @override
+  String get addStripe => 'Add Stripe';
+
+  @override
+  String get stripeConfigSubtitle =>
+      'Set up your email for international withdrawals';
+
+  @override
+  String get linkedStripeAccount => 'Linked Stripe Account';
+
+  @override
+  String get linkedStripeSubtitle => 'Direct automatic transfer';
+
+  @override
+  String get stripe => 'Stripe';
+
+  @override
+  String get emailNotConfigured => 'Email not configured';
+
+  @override
+  String get phoneNotConfigured => 'Phone not configured';
+
+  @override
+  String get pagoMovilBank => 'Mobile Payment - Bank';
+
+  @override
+  String get addStripeTitle => 'STRIPE CONFIGURATION';
+
+  @override
+  String get addPaypalTitle => 'PAYPAL CONFIGURATION';
+
+  @override
+  String emailLabelWithPlatform(Object platform) {
+    return 'Email of your $platform account';
+  }
+
+  @override
+  String get securityWithdrawalWarning =>
+      'For security, you can only withdraw to accounts associated with your registered identity.';
+
+  @override
+  String get incompleteProfileError =>
+      'Incomplete profile (DNI and Phone required for Mobile Payment)';
+
+  @override
+  String get withdrawalMethodAdded => 'Withdrawal method added';
+
+  @override
+  String get deleteMethodError => 'Error deleting method';
+
+  @override
+  String get buyCoins => 'Buy Coins';
+
+  @override
+  String get buyCoinsSubtitle => 'Use your clovers to get coins';
+
+  @override
+  String get notEnoughClovers =>
+      'You don\'t have enough clovers for this plan.';
+
+  @override
+  String obtainedCoins(Object amount) {
+    return 'You have obtained $amount coins!';
+  }
+
+  @override
+  String transactionError(Object error) {
+    return 'Transaction error: $error';
+  }
+
+  @override
+  String get confirmPurchase => 'Confirm Purchase';
+
+  @override
+  String exchangeConfirm(Object clovers, Object coins) {
+    return 'Do you want to exchange $clovers clovers for $coins coins?';
+  }
+
+  @override
+  String get exchange => 'Exchange';
+
+  @override
+  String get placeBets => 'Place Bets';
+
+  @override
+  String get insufficientCloversForBet =>
+      'Insufficient clover balance for this bet.';
+
+  @override
+  String get betsPlacedSuccess => 'Bets placed successfully!';
+
+  @override
+  String get betFailed => 'Bet failed';
+
+  @override
+  String get insufficientClovers =>
+      'You don\'t have enough clovers for this amount';
+
+  @override
+  String get invalidBetAmount => 'Invalid bet amount';
+
+  @override
+  String get noRacersAvailable => 'No racers available';
+
+  @override
+  String get cluesLabel => 'Clues';
+
+  @override
+  String get betStatusBet => 'BET';
+
+  @override
+  String get totalToPay => 'Total to pay:';
+
+  @override
+  String betButton(Object count) {
+    return 'BET ($count)';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Update Required!';
+
+  @override
+  String updateRequiredDesc(Object current, Object min) {
+    return 'Your current version ($current) is no longer compatible. Please download version $min or higher to continue playing.';
+  }
+
+  @override
+  String get downloadNewVersion => 'DOWNLOAD NEW VERSION';
+
+  @override
+  String get contactAdminForLink =>
+      'Contact the administrator to get the download link.';
+
+  @override
+  String get noLivesTitle => 'NO LIVES!';
+
+  @override
+  String get noLivesMessage =>
+      'Your last life has been stolen!\nYou need to buy more lives to continue.';
+
+  @override
+  String lifeStealBanner(Object name) {
+    return '¡$name has taken a life from you!';
+  }
+
+  @override
+  String get giftReceivedBanner => '🎁 You have received a gift!';
+
+  @override
+  String blurAttemptBanner(Object name) {
+    return '🌫️ $name tried to blur you!';
+  }
+
+  @override
+  String blurSuccessBanner(Object name) {
+    return '🌫️ $name blurred your vision!';
+  }
+
+  @override
+  String get spectatorName => 'A spectator';
+
+  @override
+  String get accountSuspended => 'Account Suspended';
+
+  @override
+  String get verificationEmailResent => 'Verification email resent';
+
+  @override
+  String get recoverAccess => 'RECOVER ACCESS';
+
+  @override
+  String get recoverAccessDesc =>
+      'If you lost access to your account, enter your email to receive a recovery link.';
+
+  @override
+  String get guildEmail => 'GUILD EMAIL';
+
+  @override
+  String get locationRequired =>
+      'Location permissions are required to participate';
+
+  @override
+  String get locationRequiredDesc =>
+      'To identify clues and participate in events, we need access to your location.';
+
+  @override
+  String get activateLocation => 'ACTIVATE LOCATION';
+
+  @override
+  String get skipForNow => 'SKIP FOR NOW';
+
+  @override
+  String get close => 'CLOSE';
+
+  @override
+  String get loading => 'LOADING...';
+
+  @override
+  String get reload => 'RELOAD';
+
+  @override
+  String get missionAvailable => 'MISSION AVAILABLE';
+
+  @override
+  String get sendLink => 'SEND LINK';
+
+  @override
+  String get userNotIdentifiedError =>
+      'User not identified. Please log in again.';
+
+  @override
+  String get paidEventTitle => '💰 Paid Event';
+
+  @override
+  String get eventCostLabel => 'This event costs';
+
+  @override
+  String get yourBalanceLabel => '.\n\nYour balance:';
+
+  @override
+  String get payAndEnter => 'PAY AND ENTER';
+
+  @override
+  String get insufficientBalanceTitle => 'Insufficient Balance';
+
+  @override
+  String get onlyHaveLabel => '.\nYou only have';
+
+  @override
+  String get availableLabel => 'Available';
+
+  @override
+  String get goToWallet => 'GO TO WALLET';
+
+  @override
+  String get goToProfile => 'GO TO PROFILE';
+
+  @override
+  String get alreadyVerified => 'I VERIFIED';
+
+  @override
+  String get backToScenarios => 'BACK TO SCENARIOS';
+
+  @override
+  String get confirmEnrollment => 'Confirm Enrollment';
+
+  @override
+  String get afterPaymentLabel => 'After payment:';
+
+  @override
+  String get minigameNotImplemented => 'Minigame not implemented';
+
+  @override
+  String get redirectingToPlayerMode => '⚠️ Redirecting to Player mode...';
+
+  @override
+  String get redirectingToGameApproved =>
+      'Redirecting to the competition: request approved...';
+
+  @override
+  String get eventNotFound => 'Event not found';
+
+  @override
+  String get gameFinished => 'GAME FINISHED!';
+
+  @override
+  String get waitingRaceStart => 'Waiting for the race to start...';
+
+  @override
+  String get spectatorTutorialTitle => 'SPECTATOR MODE';
+
+  @override
+  String get spectatorTutorialWhatIs => '👁️ What is Spectator Mode?';
+
+  @override
+  String get spectatorTutorialWhatIsDesc =>
+      'Watch the race in real time without participating. You can see each player\'s progress, solved clues, and events that occur during the game.';
+
+  @override
+  String get spectatorTutorialPowers => '⚡ Powers and Sabotages';
+
+  @override
+  String get spectatorTutorialPowersDesc =>
+      'Buy powers in the Shop using clovers. Use your powers to sabotage players (freeze, blur, etc.) or send help (shields, invisibility). Tap a power from your inventory to use it.';
+
+  @override
+  String get spectatorTutorialCurrency => '💰 Game Currency';
+
+  @override
+  String get spectatorTutorialCurrencyDesc =>
+      'Clovers are the game currency. You can recharge them from the Wallet. Use them to buy powers and bet.';
+
+  @override
+  String get activityTab => 'Activity';
+
+  @override
+  String get rankingTab => 'Ranking';
+
+  @override
+  String get storeTab => 'Store';
+
+  @override
+  String get myPowersTitle => 'MY POWERS (Tap to use)';
+
+  @override
+  String get sendHelpTitle => 'SEND HELP';
+
+  @override
+  String get sabotagePlayerTitle => 'SABOTAGE PLAYER';
+
+  @override
+  String chooseAllyToHelp(Object power) {
+    return 'Choose an ally to send $power';
+  }
+
+  @override
+  String chooseVictimToSabotage(Object power) {
+    return 'Choose a victim for $power';
+  }
+
+  @override
+  String get noPlayersAvailable => 'No players available';
+
+  @override
+  String giftSentTo(Object name) {
+    return '🎁 Gift sent to $name!';
+  }
+
+  @override
+  String get attackBlockedByShield => '🛡️ Attack blocked by shield!';
+
+  @override
+  String sabotagedPlayerWith(Object name, Object power) {
+    return 'You sabotaged $name with $power!';
+  }
+
+  @override
+  String attackReflected(Object name) {
+    return 'The attack on $name was reflected!';
+  }
+
+  @override
+  String get waitingActivity => 'Waiting for activity...';
+
+  @override
+  String get exitSpectatorTitle => 'Exit spectator mode?';
+
+  @override
+  String get exitSpectatorDesc =>
+      'You will lose the real-time view of the race.';
+
+  @override
+  String get exitSpectatorDescBet =>
+      'If you have active bets, they will remain valid. You can re-enter at any time.';
+
+  @override
+  String get myActiveBets => 'My Active Bets';
+
+  @override
+  String get noBetsPlaced => 'You haven\'t placed any bets on this event.';
+
+  @override
+  String get unknownRacer => 'Unknown Racer';
+
+  @override
+  String get betAmountLabel => 'Bet:';
+
+  @override
+  String get fakeGpsDetectedTitle => 'Fake GPS Detected';
+
+  @override
+  String get fakeGpsDetectedDesc =>
+      'To play fair, you must disable fake location apps (Fake GPS).\n\nThe game will stop until you use your real location.';
+
+  @override
+  String get exitGame => 'EXIT GAME';
+
+  @override
+  String get scannedCodeNotMatch => 'The scanned code does not match.';
+
+  @override
+  String get codeNotMatch => 'The code does not match.';
+
+  @override
+  String get tempFrozen => 'FROZEN';
+
+  @override
+  String get tempCold => 'COLD';
+
+  @override
+  String get tempWarm => 'WARM';
+
+  @override
+  String get tempHot => 'HOT';
+
+  @override
+  String get tempFound => 'IT\'S HERE!';
+
+  @override
+  String get enterSixDigits => 'Enter the 6 digits';
+
+  @override
+  String get codeFoundTitle => 'CODE FOUND!';
+
+  @override
+  String get unlockedScenarioDesc =>
+      'You have unlocked access to the scenario.';
+
+  @override
+  String get requestAccess => 'REQUEST ACCESS';
+
+  @override
+  String get confirmRequestTitle => 'Confirm Request';
+
+  @override
+  String get eventCostPrefix => 'This event has a cost of ';
+
+  @override
+  String get requestButton => 'REQUEST';
+
+  @override
+  String get stopSearchTitle => 'STOP SEARCH?';
+
+  @override
+  String get stopSearchDesc =>
+      'If you exit now, you might lose the progress of your current search.';
+
+  @override
+  String get initialClueTitle => 'INITIAL CLUE';
+
+  @override
+  String metersFromTarget(Object meters) {
+    return '${meters}m from target';
+  }
+
+  @override
+  String get restoreRealGps => 'RESTORE REAL GPS';
+
+  @override
+  String get gpsIssuesPrompt => 'GPS PROBLEMS? I\'M HERE';
+
+  @override
+  String get youAreInZone => 'YOU ARE IN THE ZONE!';
+
+  @override
+  String get scanEventQr => 'Scan the event QR';
+
+  @override
+  String get waitingRoom => 'WAITING ROOM';
+
+  @override
+  String get countdownFinished => 'COUNTDOWN FINISHED';
+
+  @override
+  String get getReady => 'GET READY';
+
+  @override
+  String get waitingPlayers => 'WAITING FOR PLAYERS...';
+
+  @override
+  String get adventureStartsSoon => 'ADVENTURE STARTS SOON';
+
+  @override
+  String waitingPlayersDesc(Object min) {
+    return 'Starting when $min players arrive\nor when the room is full.';
+  }
+
+  @override
+  String get waitingAdminDesc =>
+      'The countdown has ended.\nWaiting for admin signal to start the event...';
+
+  @override
+  String get treasureAwaitsDesc =>
+      'The treasure awaits the bravest.\nStay alert.';
+
+  @override
+  String get waitingManualStart => 'WAITING FOR MANUAL START';
+
+  @override
+  String get startingSoon => 'Starting soon...';
+
+  @override
+  String get minPlayersToStartLabel => 'minimum players to start';
+
+  @override
+  String get adminMustPressPlay => 'The admin must press ';
+
+  @override
+  String participantsCount(Object count, Object max) {
+    return 'Participants: $count / $max';
+  }
+
+  @override
+  String get eventCancelled => 'Event Cancelled';
+
+  @override
+  String notEnoughPlayersDesc(Object count, Object min) {
+    return 'Not enough players joined before time ran out.\n\n$min players were needed and only $count joined.';
+  }
+
+  @override
+  String get backToRooms => 'BACK TO ROOMS';
+
+  @override
+  String get daysLabel => 'DAYS';
+
+  @override
+  String get hoursLabel => 'HRS';
+
+  @override
+  String get minutesLabel => 'MIN';
+
+  @override
+  String get secondsLabel => 'SEC';
+
+  @override
+  String get timeRemaining => 'TIME REMAINING';
+
+  @override
+  String get daysShort => 'd';
+
+  @override
+  String get hoursShort => 'h';
+
+  @override
+  String get minutesShort => 'm';
+
+  @override
+  String get secondsShort => 's';
+
+  @override
+  String get requestSentMsg => 'Request sent! Wait for admin approval.';
+
+  @override
+  String get alreadyRequestedMsg =>
+      'You already have a pending request for this event.';
+
+  @override
+  String get alreadyParticipantMsg =>
+      'You are already a participant of this event! You can start playing.';
+
+  @override
+  String eventFullMsg(Object max) {
+    return 'Event full! The limit is $max participants. You can enter as a spectator.';
+  }
+
+  @override
+  String get enterButton => 'ENTER';
+
+  @override
+  String get suspendedMsg =>
+      'You have been suspended from this competition. You cannot participate.';
+
+  @override
+  String unexpectedError(Object error) {
+    return 'Unexpected error: $error';
+  }
+
+  @override
+  String get requestStatusTitle => 'Request status';
+
+  @override
+  String get enterGame => 'ENTER GAME';
+
+  @override
+  String get newRadioMessage => 'NEW RADIO MESSAGE!';
+
+  @override
+  String get tuningFrequency => 'Tuning frequency...';
+
+  @override
+  String get requestedAccessTo => 'You have requested access to:';
+
+  @override
+  String get statusLabel => 'STATUS:';
+
+  @override
+  String get participantsLabel => 'PARTICIPANTS:';
+
+  @override
+  String get pendingStatus => 'PENDING';
+
+  @override
+  String get rejectedStatus => 'REJECTED';
+
+  @override
+  String get requestToJoin => 'REQUEST TO JOIN';
+
+  @override
+  String get viewStatus => 'VIEW STATUS';
+
+  @override
+  String get requestApproved => 'REQUEST APPROVED!';
+
+  @override
+  String get enteringEvent => 'Entering event...';
+
+  @override
+  String welcomePlayer(Object name) {
+    return 'Welcome $name!';
+  }
+
+  @override
+  String get competitionStartsIn => 'THE COMPETITION STARTS IN:';
+
+  @override
+  String get competitionInProgress => 'COMPETITION IN PROGRESS!';
+
+  @override
+  String get runForClues => 'Run to find the clues!';
+
+  @override
+  String get wouldYouLikeToParticipate => 'Would you like to participate?';
+
+  @override
+  String get sendRequestToAdmin =>
+      'Send your request for the administrator to review.';
+
+  @override
+  String get sendRequestButton => 'SEND REQUEST';
+
+  @override
+  String get viewRequestStatus => 'VIEW REQUEST STATUS';
+
+  @override
+  String get playerAlreadyFinished =>
+      '⛔ This player already finished the race.';
+
+  @override
+  String get couldNotLaunchPower => 'Could not launch power';
+
+  @override
+  String get raceFinishedNoPowers => 'Race finished! You cannot use powers.';
+
+  @override
+  String get targetFinishedRace => 'The target already finished the race.';
+
+  @override
+  String get previousButton => 'Previous';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
+  String get notEnoughCloves =>
+      'You don\'t have enough cloves. Refill in the shop.';
+
+  @override
+  String get invalidQrCode => 'Invalid QR code';
+
+  @override
+  String get gameInitError => 'Error initializing game.';
+
+  @override
+  String get emailVerifiedMsg => 'Email verified successfully. Welcome!';
+
+  @override
+  String get emailNotVerifiedMsg => 'You have not verified your email yet.';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get locationSearch => 'Location Search';
+
+  @override
+  String get physicalPresenceRequired =>
+      'This clue requires physical presence.';
+
+  @override
+  String get clueCompletedMsg => 'Clue completed successfully!';
+
+  @override
+  String get turboModeActivated => 'TURBO MODE ACTIVATED! 🍊💨';
+
+  @override
+  String get notPrimeAlarm => 'ALARM! Not a Prime. -1 Life';
+
+  @override
+  String get calculationError => 'CALCULATION ERROR! -1 Life';
+
+  @override
+  String get incorrectAlarm => 'INCORRECT! -1 Life';
+
+  @override
+  String get noFlagsLeft => 'No flags left 🚩';
+
+  @override
+  String get errorMinusLife => 'ERROR! -1 Life';
+
+  @override
+  String get failedKeepSearching => 'You failed! Keep searching.';
+
+  @override
+  String get speedIncreased => 'SPEED INCREASED!';
+
+  @override
+  String get crashMinusLife => 'CRASH! -1 Life. Time restarted.';
+
+  @override
+  String get modesTitle => 'MODES';
+
+  @override
+  String get howToPlayToday => 'How do you want to play today?';
+
+  @override
+  String get presencialMode => 'PRESENTIAL MODE';
+
+  @override
+  String get presencialDesc => 'Real adventure with GPS and QR codes.';
+
+  @override
+  String get onlineDesc => 'Play from anywhere.';
+
+  @override
+  String get verificationRequiredTitle => 'VERIFICATION REQUIRED';
+
+  @override
+  String get verificationRequiredDesc =>
+      'You must verify your email before accessing the different sections.\n\nCheck your inbox or go to your profile to update or resend the verification link.';
+
+  @override
+  String get trainingDesc => 'Practice and level up.';
+
+  @override
+  String get noCoordsError => 'Error: Clue has no coordinates defined.';
+
+  @override
+  String get clueNotFoundError => 'Error: Clue not found.';
+
+  @override
+  String get locationDisabled => 'Location services are disabled.';
+
+  @override
+  String get locationDenied => 'Location permission denied.';
+
+  @override
+  String get locationPermanentlyDenied =>
+      'Location permissions are permanently denied.';
+
+  @override
+  String get locationFound => 'Location Found!';
+
+  @override
+  String get coldLabel => '❄️ COLD';
+
+  @override
+  String get lukewarmLabel => '🌡️ LUKEWARM';
+
+  @override
+  String get hotLabel => '🔥 HOT';
+
+  @override
+  String get veryNearLabel => '🎯 VERY NEAR!';
+
+  @override
+  String get metersLabel => 'meters';
+
+  @override
+  String get approachLocationHint =>
+      'Approach the indicated location to unlock.';
+
+  @override
+  String get scanQrTitle => 'SCAN QR';
+
+  @override
+  String get findClueQrHint => 'Look for the clue QR code';
+
+  @override
+  String get pointCameraQrHint => 'Point the camera at the QR code';
+
+  @override
+  String get automaticScanHint => 'The scan is automatic';
+
+  @override
+  String get processingLabel => 'Processing...';
+
+  @override
+  String minigameLoadError(Object error) {
+    return 'Error: Could not load the minigame. $error';
+  }
+
+  @override
+  String get cooldownActiveTitle => 'Cooldown active';
+
+  @override
+  String waitCooldownDesc(Object seconds) {
+    return 'Wait $seconds s to re-enter the minigame.';
+  }
+
+  @override
+  String get nextButton => 'Next';
+
+  @override
+  String get storyTitle => 'Asthoria Protocol';
+
+  @override
+  String get storySubtitle => 'The Time Jump';
+
+  @override
+  String get storyDescription =>
+      'Year 2412. You wake up in a city of neon and cold metal. You don\'t remember how you got here, but your knight armor clashes with the holographic screens surrounding you.\n\nAn old man who calls himself \'The Architect\' contacts you through a visor: a forbidden alchemy experiment threw you into the future.\n\nTo return to your home in the Kingdom of Asthoria, you must locate 9 Time Rifts (QR codes) and extract their energy through data simulations.';
+
+  @override
+  String get skipButton => 'Skip';
+
+  @override
+  String get startButton => 'START';
+
+  @override
+  String get noBalance => 'No Balance';
+
+  @override
+  String limitReachedMsg(Object count, Object name) {
+    return 'Limit reached: maximum $count $name per event.';
+  }
+
+  @override
+  String purchaseSuccessMsg(Object name, Object price) {
+    return '$name purchased with $price clovers!';
+  }
+
+  @override
+  String get historyTitle => 'HISTORY';
+
+  @override
+  String get filterSuccessful => 'Successful';
+
+  @override
+  String get filterPending => 'Pending';
+
+  @override
+  String get filterCancelled => 'Cancelled';
+
+  @override
+  String get filterExpired => 'Expired';
+
+  @override
+  String get paymentCompleted => 'Payment completed. Updating...';
+
+  @override
+  String get stripeNotAvailable =>
+      'Payments are not available on this platform.';
+
+  @override
+  String get resumingPayment => 'Resuming payment...';
+
+  @override
+  String get unknownError => 'Unknown error';
+
+  @override
+  String get invalidServerResponse => 'Invalid server response';
+
+  @override
+  String get couldNotOpenPaymentUrl => 'Could not open payment URL';
+
+  @override
+  String get couldNotRecoverPaymentData =>
+      'Could not recover payment data. Try creating a new purchase.';
+
+  @override
+  String get completePaymentWebWarning =>
+      'To complete this payment on web, please create a new purchase.';
+
+  @override
+  String get paymentCompletedSuccess =>
+      'Payment completed successfully. Updating...';
+
+  @override
+  String get paymentVerified => 'Payment verified! Updating balance...';
+
+  @override
+  String get expiresShort => 'Expires';
+
+  @override
+  String get noMovementsYet => 'You don\'t have any movements yet.';
+
+  @override
+  String get noTransactionsFilter => 'No transactions';
+
+  @override
+  String get cancellingWithdrawal =>
+      'Cancelling withdrawal and returning balance...';
+
+  @override
+  String get cancellingOrder => 'Cancelling order...';
+
+  @override
+  String errorLoadingHistory(String error) {
+    return 'Error loading history: $error';
+  }
+
+  @override
+  String get completePayment => 'Complete Payment';
+
+  @override
+  String get viewInvoice => 'View Invoice';
+
+  @override
+  String get openPaymentGateway => 'Open payment gateway';
+
+  @override
+  String get iAlreadyCompletedPayment => 'I already completed my payment';
+
+  @override
+  String get initializingPaymentEngine => 'Initializing payment engine...';
+
+  @override
+  String get welcomeTitle => 'Welcome!';
+
+  @override
+  String get shopWelcomeDesc => 'Buy powers for your adventure';
+
+  @override
+  String get insufficientCoins =>
+      'You don\'t have enough coins for this amount';
+
+  @override
+  String get purchaseSuccess => 'Successful Purchase!';
+
+  @override
+  String get purchasesSuccess => 'Successful Purchases!';
+
+  @override
+  String obtainedItem(Object count, Object name) {
+    return 'You have obtained $count x $name';
+  }
+
+  @override
+  String get shopErrorEvent => 'Error: You must be in an event to purchase.';
+
+  @override
+  String get somePurchasesFailed =>
+      'Some purchases failed or you reached a limit.';
+
+  @override
+  String get betVictoryCommission => 'COMMISSION FOR BETS ON YOUR VICTORY';
+
+  @override
+  String get attackCommission => 'ATTACK COMMISSION';
+
+  @override
+  String get prizeObtained => 'PRIZE OBTAINED';
+
+  @override
+  String get betWinnings => 'BET WINNINGS';
+
+  @override
+  String get powerPurchase => 'POWER PURCHASE';
+
+  @override
+  String get eventEntry => 'EVENT ENTRY';
+
+  @override
+  String get cloverPayment => 'CLOVER PAYMENT';
+
+  @override
+  String get cloverPurchase => 'CLOVER PURCHASE';
+
+  @override
+  String get balanceWithdrawal => 'BALANCE WITHDRAWAL';
+
+  @override
+  String get balanceRecharge => 'BALANCE RECHARGE';
+
+  @override
+  String get genericTransaction => 'TRANSACTION';
+
+  @override
+  String get securePayment => 'Secure Payment';
+
+  @override
+  String get webviewWebNotice =>
+      'The payment gateway opens in a new tab for browser security.';
+
+  @override
+  String get webviewLaunchErrorManual =>
+      'Could not automatically open the gateway. Use the button to retry.';
+
+  @override
+  String get webviewLaunchErrorTabs =>
+      'Could not open the gateway in a new tab. Use the button to retry.';
+
+  @override
+  String get availableProducts => 'Available Products';
+
+  @override
+  String get noProductsAvailable => 'No products available at the moment.';
+
+  @override
+  String get insufficientBalanceToProcess =>
+      'Insufficient balance when processing payment.';
+
+  @override
+  String get errorProcessingPayment => 'Error processing payment.';
+
+  @override
+  String get bet => 'Bet';
+
+  @override
+  String get myBets => 'My Bets';
+
+  @override
+  String get devBypassTitle => 'Development Bypass';
+
+  @override
+  String get devBypassDesc =>
+      'Skip QR validation? This bypass is only available to administrators.';
+
+  @override
+  String get devSkipQR => 'DEV: Skip QR';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get cancelOrderTitle => 'Cancel Order';
+
+  @override
+  String get yesCancelLabel => 'YES, CANCEL';
+
+  @override
+  String get upsSomethingFailed => 'UPS! SOMETHING FAILED';
+
+  @override
+  String get anomalyDetected => 'ANOMALY DETECTED';
+
+  @override
+  String get userNotIdentified => 'User not identified';
+
+  @override
+  String get errorUpdating => 'Error updating';
+
+  @override
+  String get defenseInUse => 'Defense in use';
+
+  @override
+  String get globalStoreName => 'Global Store';
+
+  @override
+  String get globalStoreDesc =>
+      'Catalog of powers available for the online event.';
+
+  @override
+  String get mall => 'Mall';
+
+  @override
+  String get goToMall => 'Go to Mall';
+
+  @override
+  String get noGamePlayerIdTitle => 'No gamePlayerId';
+
+  @override
+  String get noGamePlayerIdMessage =>
+      'You haven\'t entered the active event yet';
+
+  @override
+  String errorSendingBlur(String error) {
+    return 'Error sending Blurred Screen: $error';
+  }
+
+  @override
+  String get noVictimsTitle => 'No Victims';
+
+  @override
+  String get noVictimsMessage => 'No other players available to sabotage.';
+
+  @override
+  String get selectYourVictim => 'SELECT YOUR VICTIM';
+
+  @override
+  String get rivalNoGamePlayerId => 'Rival has no gamePlayerId';
+
+  @override
+  String attackSentTo(String name) {
+    return 'Attack successfully sent to $name!';
+  }
+
+  @override
+  String powerActivated(String name) {
+    return '$name activated successfully!';
+  }
+
+  @override
+  String get cannotUsePowerFinished =>
+      '⚠️ You cannot use powers because you already finished the race.';
+
+  @override
+  String get targetFinished => '⚠️ The target already finished the race.';
+
+  @override
+  String get errorUsingItem =>
+      'Error: Could not use item (Out of ammo or connection error?)';
+
+  @override
+  String get visitStoreToBuy => 'Visit The Store to buy powers';
+
+  @override
+  String get attackSent => 'ATTACK SENT!';
+
+  @override
+  String get usedLabel => 'USED!';
+
+  @override
+  String get launchedLabel => 'LAUNCHED!';
+
+  @override
+  String targetLabel(String name) {
+    return 'Target: $name';
+  }
+
+  @override
+  String get operationCancelled => 'Operation cancelled or pending.';
+
+  @override
+  String get notAuthenticated => 'Error: User not authenticated.';
+
+  @override
+  String get scanQR => 'SCAN QR';
+
+  @override
+  String get errorCreatingStripeAccount => 'Could not create Stripe account';
+
+  @override
+  String get errorGeneratingOnboardingLink =>
+      'Could not generate onboarding link';
+
+  @override
+  String get errorOpeningBrowser => 'Could not open browser';
+
+  @override
+  String get errorCancelling => 'Error cancelling';
+
+  @override
+  String get paymentMethodNotAvailable => 'Method not available at the moment';
+
+  @override
+  String get noWithdrawalPlans => 'No withdrawal plans available';
+
+  @override
+  String get exchangeMaintenanceTitle =>
+      'The exchange system is under temporary maintenance.';
+
+  @override
+  String get exchangeMaintenanceDesc =>
+      'Withdrawals are not available at this time.';
+
+  @override
+  String get confirmWithdrawal => 'Confirm Withdrawal';
+
+  @override
+  String get inMaintenance => 'In Maintenance';
+
+  @override
+  String get withdrawalInProcess =>
+      'Withdrawal in process. It will be confirmed soon.';
+
+  @override
+  String get withdrawalSuccess => 'Withdrawal processed successfully!';
+
+  @override
+  String get stripeVerified => 'Stripe Account Verified';
+
+  @override
+  String get completeStripeRegistration => 'COMPLETE STRIPE REGISTRATION';
+
+  @override
+  String get receiveStripePayments => 'RECEIVE PAYMENTS VIA STRIPE';
+
+  @override
+  String get missingStripeData =>
+      'Data is missing to enable your payments automatically.';
+
+  @override
+  String get linkStripeAccount =>
+      'Link your account to withdraw your prizes instantly.';
+
+  @override
+  String get continueLabel => 'CONTINUE';
+
+  @override
+  String get linkNow => 'LINK NOW';
+
+  @override
+  String get automatedStripeNote =>
+      'Your account is linked. Money will be automatically sent to your Stripe balance.';
+
+  @override
+  String get fakeGpsTitle => '⛔ Fake Location';
+
+  @override
+  String get errorJoiningEvent => 'Error joining. Please try again.';
+
+  @override
+  String get eventFullTitle => 'EVENT FULL!';
+
+  @override
+  String eventFullDesc(int max) {
+    return 'The active player capacity ($max) has been reached.';
+  }
+
+  @override
+  String get spectatorAlternative =>
+      'Don\'t worry, you can still live the experience from spectator mode.';
+
+  @override
+  String get spectatorModeCaps => 'SPECTATOR MODE';
+
+  @override
+  String get backToHomeCaps => 'BACK TO START';
+
+  @override
+  String get suspendedObserve => '🚫 SUSPENDED - OBSERVE';
+
+  @override
+  String get allModality => 'All';
+
+  @override
+  String get presencialModality => 'On-site';
+
+  @override
+  String get onlineModality => 'Online';
+
+  @override
+  String get modes => 'Modes';
+
+  @override
+  String get store => 'Store';
+
+  @override
+  String get exitApp => 'Exit App';
+
+  @override
+  String get comingSoonCaps => 'COMING SOON';
+
+  @override
+  String get errorUsingPower => 'Error using power';
+
+  @override
+  String get noActivePlayers => 'No active players';
+
+  @override
+  String get congratulations => 'CONGRATULATIONS!';
+
+  @override
+  String get results => 'Results';
+
+  @override
+  String youHaveWon(String amount) {
+    return 'You have won $amount';
+  }
+
+  @override
+  String get noPrizesWon => 'No prizes won in this event.';
+
+  @override
+  String get powerShop => 'POWER SHOP';
+
+  @override
+  String get noPowersAvailable => 'No powers available';
+
+  @override
+  String get maxed => 'MAXED';
+
+  @override
+  String buyPowerQuestion(String name) {
+    return 'Buy $name?';
+  }
+
+  @override
+  String priceWithClovers(String amount) {
+    return '$amount clovers';
+  }
+
+  @override
+  String yourBalance(String amount) {
+    return 'Your balance: $amount';
+  }
+
+  @override
+  String get cloversPremiumWarning => 'Clovers are premium currency';
+
+  @override
+  String get insufficientCloversStore =>
+      'Insufficient clovers. Top up in the store.';
+
+  @override
+  String get transactionFailed => 'Transaction could not be completed';
+
+  @override
+  String get powerFreeze => 'Freeze';
+
+  @override
+  String get powerShield => 'Shield';
+
+  @override
+  String get powerInvisibility => 'Invisibility';
+
+  @override
+  String get powerLifeSteal => 'Life Steal';
+
+  @override
+  String get powerBlurScreen => 'Blur Screen';
+
+  @override
+  String get powerReturn => 'Return';
+
+  @override
+  String get powerBlackScreen => 'Black Screen';
+
+  @override
+  String get powerExtraLife => 'Extra Life';
+
+  @override
+  String get trainingCompleted => 'TRAINING COMPLETED!';
+
+  @override
+  String cloverCollectedMsg(String current, String total) {
+    return 'Golden Clover $current of $total collected!';
+  }
+
+  @override
+  String get nextLocation => 'NEXT LOCATION';
+
+  @override
+  String get masteredMinigameTraining =>
+      'You have mastered this minigame in training mode.';
+
+  @override
+  String get nextMissionUnlocked => 'Next mission unlocked on the map!';
+
+  @override
+  String get backToMap => 'BACK TO MAP';
+
+  @override
+  String get errorLabel => 'Error';
+
+  @override
+  String get quickShop => 'QUICK SHOP';
+
+  @override
+  String get player => 'Player';
+
+  @override
+  String itemPurchasedMsg(String icon, String name) {
+    return '$icon $name purchased';
+  }
+
+  @override
+  String get max => 'MAX';
+
+  @override
+  String get allMissionsCompleted => 'You have completed all missions!';
+
+  @override
+  String get go => 'GO!';
+
+  @override
+  String get letsPlay => 'LET\'S PLAY!';
+
+  @override
+  String get errorNetwork =>
+      'Check your internet connection, the adventure cannot start without connection.';
+
+  @override
+  String get errorEmailRegistered =>
+      'This email is already registered. Try logging in.';
+
+  @override
+  String get errorInvalidCredentials =>
+      'Incorrect credentials. Check your email and password.';
+
+  @override
+  String get errorUserNotFound =>
+      'There is no account with this email address.';
+
+  @override
+  String get errorPasswordTooShort => 'The password is too short.';
+
+  @override
+  String get errorPasswordSameAsOld =>
+      'The new password must be different from the previous one.';
+
+  @override
+  String get errorAccountSuspended =>
+      'Your account has been permanently suspended.';
+
+  @override
+  String errorUnexpected(String message) {
+    return 'An unexpected error occurred ($message)';
+  }
+
+  @override
+  String stripePaymentFailed(String message) {
+    return 'Payment failed: $message';
+  }
+
+  @override
+  String get stripeViewMore => 'VIEW MORE';
+
+  @override
+  String get stripeRejectionDetail => 'Rejection Detail';
+
+  @override
+  String stripeErrorCode(String code) {
+    return 'Error Code: $code';
+  }
+
+  @override
+  String stripeDeclineReason(String reason) {
+    return 'Decline Reason: $reason';
+  }
+
+  @override
+  String stripeStripeMessage(String message) {
+    return 'Gateway Message: $message';
+  }
+
+  @override
+  String get stripeSuggestion => 'Check your balance or contact your bank.';
+
+  @override
+  String get stripeUnderstood => 'UNDERSTOOD';
+
+  @override
+  String get stripeProcessError => 'Processing Error';
+
+  @override
+  String get stripeUnexpectedError =>
+      'An unexpected error occurred during payment.';
+
+  @override
+  String get missionUnlocked => 'Next mission unlocked on the map!';
+
+  @override
+  String mineDetonated(String count) {
+    return 'Mine detonated! Shields remaining: $count';
+  }
+
+  @override
+  String get genericErrorMinusLife => 'ERROR! -1 Life';
+
+  @override
+  String get incorrectMinusLife => 'Incorrect! -1 Life';
+
+  @override
+  String get targetAlreadyFinished => 'The target already finished the race.';
+
+  @override
+  String get noMoreFlags => 'No flags left 🚩';
+
+  @override
+  String get timeUp => 'Time\'s up!';
+
+  @override
+  String get boomNoShields => 'BOOM! You\'re out of shields.';
+
+  @override
+  String get outOfGlobalLives => 'You\'ve run out of global lives.';
+
+  @override
+  String get explosionTitle => 'EXPLOSION!';
+
+  @override
+  String lostALifeMsg(String reason) {
+    return '$reason\nYou have lost 1 life.';
+  }
+
+  @override
+  String get livesObtained => 'LIVES OBTAINED!';
+
+  @override
+  String get canContinuePlaying => 'You can continue playing.';
+
+  @override
+  String get tapToOpenLongPressToFlag => 'Tap to open. Long press to flag 🚩';
+
+  @override
+  String get tapOnlyPrimeNumbers => 'TAP ONLY PRIME NUMBERS';
+
+  @override
+  String figuresLabel(String count, String total) {
+    return 'Figures: $count / $total';
+  }
+
+  @override
+  String get outOfTime => 'Out of time.';
+
+  @override
+  String get alarmNotPrime => 'Alarm triggered! (Not a prime).';
+
+  @override
+  String get lostLifeReason => 'You lost 1 life.';
+
+  @override
+  String get liveRace => '🏁 LIVE RACE';
+
+  @override
+  String get surrender => 'SURRENDER';
+
+  @override
+  String get tapAvatarHint => '👆 Tap an avatar to use powers';
+
+  @override
+  String get finishLine => 'FINISH';
+
+  @override
+  String get startLine => 'START';
+
+  @override
+  String get executingPower => 'Executing power...';
+
+  @override
+  String get powerLaunchError => 'Could not launch power';
+
+  @override
+  String get youLabel => 'YOU';
+
+  @override
+  String get yourself => 'Yourself';
+
+  @override
+  String get rival => 'Rival';
+
+  @override
+  String get waitingRoomNoPowers =>
+      '⛔ You already finished the race. You cannot use powers in the waiting room.';
+
+  @override
+  String get hitWall => 'You hit the wall!';
+
+  @override
+  String get hitSelf => 'You bit your tail!';
+
+  @override
+  String get hitRock => 'You hit a rock!';
+
+  @override
+  String crashAttemptsLeft(String count) {
+    return 'Crash! Attempts left: $count. Restarting...';
+  }
+
+  @override
+  String get outOfAttempts => 'You\'re out of attempts!';
+
+  @override
+  String get failedTitle => 'FAILED!';
+
+  @override
+  String get howMuchIs => 'HOW MUCH IS';
+
+  @override
+  String get ofLabel => 'OF';
+
+  @override
+  String get chooseResult => 'CHOOSE THE RESULT';
+
+  @override
+  String get progressHeader => 'PROGRESS';
+
+  @override
+  String get timeHeader => 'TIME';
+
+  @override
+  String get wrongCalculationNoLives => 'Wrong calculation. Out of lives.';
+
+  @override
+  String versionLabel(String number) {
+    return 'Version $number';
+  }
+
+  @override
+  String get updatesTitle => 'What\'s New';
+
+  @override
+  String get anomaliesDetected =>
+      'Detection of new corrected anomalies and completed network optimizations:';
+
+  @override
+  String get performanceImprovements =>
+      'Performance improvements and general bug fixes.';
+
+  @override
+  String get cloverObtained => 'CLOVER OBTAINED';
+
+  @override
+  String goldenClover(String number) {
+    return 'Golden Clover $number';
+  }
+
+  @override
+  String get skipLabel => 'SKIP';
+
+  @override
+  String get systemUpdated => 'SYSTEM UPDATED';
+
+  @override
+  String get receivedAndUnderstood => 'RECEIVED AND UNDERSTOOD';
+
+  @override
+  String get incorrectAnswer => 'INCORRECT ANSWER';
+
+  @override
+  String get guessTheMovie => 'GUESS THE MOVIE';
+
+  @override
+  String get failTryAgain => 'You failed! Keep looking.';
+
+  @override
+  String get avoidBombs => 'Avoid the bombs!';
+
+  @override
+  String get drawTitle => 'DRAW!';
+
+  @override
+  String get drawMessage => 'Nobody wins this round.\nTry again!';
+
+  @override
+  String get fakeGpsDetected => 'Fake GPS Detected';
+
+  @override
+  String get verifyCode => 'VERIFY CODE';
+
+  @override
+  String giftReceived(String name, String power) {
+    return '$name has gifted you a $power!';
+  }
+
+  @override
+  String get invalidSession => 'Invalid session.';
+
+  @override
+  String get suspendedMessage =>
+      'You are suspended from this competition. You can only spectate.';
+
+  @override
+  String entryFeeMessage(String fee) {
+    return 'This event requires an entry fee of $fee clovers';
+  }
+
+  @override
+  String get serveCocktail => 'SERVE COCKTAIL';
+
+  @override
+  String get criticalError => 'CRITICAL ERROR';
+
+  @override
+  String get syncFailure => 'SYNC FAILURE';
+
+  @override
+  String get captureTheNumber => 'CAPTURE THE NUMBER';
+
+  @override
+  String get avoidTheBombs => 'Avoid the bombs!';
+
+  @override
+  String get loadingChallenge => 'Loading challenge...';
+
+  @override
+  String get whatIsTheCapital => 'WHAT IS THE CAPITAL OF THIS FLAG?';
+
+  @override
+  String get activeShieldMsg => 'Active Shield: Will block the next attack';
+
+  @override
+  String get mustLoginToSpectate => 'You must log in to spectate.';
+
+  @override
+  String get droneCrash => 'Drone crash!';
+
+  @override
+  String get whichResultIsGreater => 'Which result is GREATER?';
+
+  @override
+  String get wrongChoiceNoLives => 'Wrong choice. Out of lives.';
+
+  @override
+  String get changeModeOrExit =>
+      'You can change the game mode or exit the application.';
+
+  @override
+  String get storyTitle1 => 'Golden Clover 1';
+
+  @override
+  String get storySubtitle1 => 'The Awakening';
+
+  @override
+  String get storyTitle2 => 'Golden Clover 2';
+
+  @override
+  String get storySubtitle2 => 'The Access Code';
+
+  @override
+  String get storyTitle3 => 'Golden Clover 3';
+
+  @override
+  String get storySubtitle3 => 'Historical Archives';
+
+  @override
+  String get storyTitle4 => 'Golden Clover 4';
+
+  @override
+  String get storySubtitle4 => 'The Hidden Signal';
+
+  @override
+  String get storyTitle5 => 'Golden Clover 5';
+
+  @override
+  String get storySubtitle5 => 'Urban Labyrinth';
+
+  @override
+  String get storyTitle6 => 'Golden Clover 6';
+
+  @override
+  String get storySubtitle6 => 'Encoded Reality';
+
+  @override
+  String get storyTitle7 => 'Golden Clover 7';
+
+  @override
+  String get storySubtitle7 => 'The Nexus';
+
+  @override
+  String get storyTitle8 => 'Golden Clover 8';
+
+  @override
+  String get storySubtitle8 => 'Final Paradox';
+
+  @override
+  String get storyTitle9 => 'Golden Clover 9';
+
+  @override
+  String get storySubtitle9 => 'Global Sovereignty';
+
+  @override
+  String get storyDesc1 =>
+      'The map of your kingdom is corrupt in the database of the future. You must reconstruct it piece by piece to calibrate your temporal compass.';
+
+  @override
+  String get storyDesc2 =>
+      'The security terminal does not recognize your ancient language. You must decipher the keywords before the system locks you out permanently.';
+
+  @override
+  String get storyDesc3 =>
+      'To confirm your origin, the central computer will test you on the symbols of the kingdoms that ceased to exist centuries ago.';
+
+  @override
+  String get storyDesc4 =>
+      'The path to the loading zone is riddled with hidden dangers. You must proceed with extreme caution to not activate the automatic defenses.';
+
+  @override
+  String get storyDesc5 =>
+      'The city\'s circuits are at their limit. You must navigate through the information flow without touching the data walls or the system will collapse.';
+
+  @override
+  String get storyDesc6 =>
+      'An image of your castle is fragmented by time. You must restore it completely to anchor your mind to the past.';
+
+  @override
+  String get storyDesc7 =>
+      'The future is trying to deceive you with a fake copy of your reality. You must find the anomalies in the matrix to break the enchantment.';
+
+  @override
+  String get storyDesc8 =>
+      'One last system adjustment before the grand opening of the portal. Every second counts.';
+
+  @override
+  String get storyDesc9 =>
+      'Reality is crumbling as the portal opens. You must stabilize the quantum breach with perfect precision to allow your return to Asthoria.';
+
+  @override
+  String get establishConnection => 'ESTABLISH CONNECTION';
+
+  @override
+  String get calibratingSystems => 'SYSTEMS CALIBRATING...';
+
+  @override
+  String get calculationErrorMinusLife => 'CALCULATION ERROR! -1 Life';
+
+  @override
+  String incorrectAttemptsLeft(int count) {
+    return 'Incorrect. You have $count attempts left.';
+  }
+
+  @override
+  String merchandiseError(String message) {
+    return 'Merchandise Error: $message';
+  }
+
+  @override
+  String errorGeneral(String message) {
+    return 'Error: $message';
+  }
+
+  @override
+  String get moduleUnderDevelopment => 'Module under development';
+
+  @override
+  String get noProductsConfigured => 'No products configured yet.';
+
+  @override
+  String get deleteProduct => 'Delete Product';
+
+  @override
+  String deleteProductConfirm(String name) {
+    return 'Are you sure you want to delete \'$name\'?';
+  }
+
+  @override
+  String get saveLabel => 'SAVE';
+
+  @override
+  String get cancelLabel => 'CANCEL';
+
+  @override
+  String get approveLabel => 'APPROVE';
+
+  @override
+  String get rejectLabel => 'REJECT';
+
+  @override
+  String get markAsSent => 'MARK AS SENT';
+
+  @override
+  String get markAsDelivered => 'MARK AS DELIVERED';
+
+  @override
+  String get whatCountryIsThisFlag => 'WHICH COUNTRY DOES THIS FLAG BELONG TO?';
+
+  @override
+  String get eventLocationNotDefined =>
+      'The event does not have a defined location.';
+
+  @override
+  String get noRedemptionsInStatus => 'No redemptions found in this status.';
+
+  @override
+  String get bronzeLevel => 'BRONZE (Basic)';
+
+  @override
+  String get silverLevel => 'SILVER (Intermediate)';
+
+  @override
+  String get goldLevel => 'GOLD (Premium)';
+
+  @override
+  String get saveSponsor => 'SAVE SPONSOR';
+
+  @override
+  String get redemptionRequests => 'Redemption Requests';
+
+  @override
+  String get processProductRequests => 'Process user product requests.';
+
+  @override
+  String get attackBlocked => 'ATTACK BLOCKED!';
+
+  @override
+  String get shieldBroken => 'SHIELD BROKEN!';
+
+  @override
+  String get attackWasBlocked => 'YOUR ATTACK WAS BLOCKED!';
+
+  @override
+  String get exitEventTitle => 'Exit Event?';
+
+  @override
+  String get connectionLostDuringMinigame =>
+      'Connection lost during minigame!\nYou have lost a life.';
+
+  @override
+  String get shieldBrokenToast => '🛡️💔 SHIELD BROKEN!';
+
+  @override
+  String get attackBlockedToast => '🛡️ ATTACK BLOCKED!';
+
+  @override
+  String get attackBlockedByEnemyToast => '⛔ YOUR ATTACK WAS BLOCKED!';
+
+  @override
+  String get targetHadShield => 'The target had an active shield';
+
+  @override
+  String youHaveLivesNow(int count) {
+    return 'You now have $count lives.\nYou can continue playing.';
+  }
+
+  @override
+  String get stillNoLives =>
+      'You still have no lives.\nYou need to buy more lives to continue.';
+
+  @override
+  String get noLivesTitleLabel => 'NO LIVES!';
+
+  @override
+  String get exitEventMessage =>
+      'If you leave now, you could lose your progress or your ranking position.';
+
+  @override
+  String get connectionLostGeneral =>
+      'You lost your internet connection.\nPlease reconnect and log in.';
+
+  @override
+  String get lowSignalLabel => 'LOW SIGNAL';
+
+  @override
+  String get reconnectingLabel => 'RECONNECTING...';
+
+  @override
+  String get reconnectionFailedLabel => 'RECONNECTION FAILED';
+
+  @override
+  String get exitLabel => 'EXIT';
+
+  @override
+  String get merchandiseManagementTitle => 'Merchandise Management';
+
+  @override
+  String get merchandiseManagementSubtitle =>
+      'Configure the products that users can redeem.';
+
+  @override
+  String get newProduct => 'New Product';
+
+  @override
+  String get editProduct => 'Edit Product';
+
+  @override
+  String get deleteLabel => 'DELETE';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get subtitleLabel => 'Subtitle (Optional)';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get priceLabel => 'Price (PTS)';
+
+  @override
+  String get imageUrlLabel => 'Image URL';
+
+  @override
+  String get descriptionLabel => 'Description';
+
+  @override
+  String get stockLabel => 'Available Stock';
+
+  @override
+  String get sponsorSavedSuccessfully => 'Sponsor saved successfully';
+
+  @override
+  String get recommendedFormats => 'RECOMMENDED FORMATS';
+
+  @override
+  String get bannerGuideline =>
+      'Banner: 1200x260 px (ratio 4.6:1), PNG or WebP without aggressive compression.';
+
+  @override
+  String get logoGuideline =>
+      'Logo: 512x512 px, PNG with transparent background for better readability.';
+
+  @override
+  String get minigameAssetGuideline =>
+      'Minigame: PNG 64x64 px transparent (mandatory).';
+
+  @override
+  String get basicInformation => 'Basic Information';
+
+  @override
+  String get imagesAndAssets => 'Images and Assets';
+
+  @override
+  String get brandNameLabel => 'Brand/Sponsor Name';
+
+  @override
+  String get activeVisibleInGame => 'Active (Visible in game)';
+
+  @override
+  String get inactiveLabel => 'Inactive';
+
+  @override
+  String get deleteSponsor => 'Delete Sponsor';
+
+  @override
+  String get sponsorDeletedSuccessfully => 'Sponsor deleted successfully';
+
+  @override
+  String get newSponsor => 'New Sponsor';
+
+  @override
+  String get manageSponsors => 'Manage Sponsors';
+
+  @override
+  String get noSponsorsRegistered => 'No sponsors registered';
+
+  @override
+  String get activeLabel => 'ACTIVE';
+
+  @override
+  String get auditTitle => 'Audit';
+
+  @override
+  String get errorLoadingLogs => 'Error loading logs';
+
+  @override
+  String get actionLabel => 'Action';
+
+  @override
+  String get allLabel => 'All';
+
+  @override
+  String get adminLabel => 'Admin';
+
+  @override
+  String get anyDateLabel => 'Any Date';
+
+  @override
+  String get noLogsFound => 'No logs found';
+
+  @override
+  String get registrationApproved => '✅ Registration approved';
+
+  @override
+  String get registrationRejected => '🚫 Registration rejected';
+
+  @override
+  String get droneCrashNoLives => 'Crash! Out of lives.';
+
+  @override
+  String get youLost => 'You lost';
+
+  @override
+  String get surviveLabel => 'SURVIVE';
+
+  @override
+  String get timerLabel => 'TIME';
+
+  @override
+  String get goalLabel => 'GOAL';
+
+  @override
+  String get trueFalseChallenge => 'TRUE OR FALSE CHALLENGE';
+
+  @override
+  String get aboutLabel => 'ABOUT:';
+
+  @override
+  String get realityLabel => 'THE REALITY:';
+
+  @override
+  String get timeOut => 'Time\'s up.';
+
+  @override
+  String get statementTrue => 'Correct! It is true.';
+
+  @override
+  String get statementFalse => 'Correct! It is false.';
+
+  @override
+  String get incorrectAnswerMsg => 'That answer was wrong.';
+
+  @override
+  String get tryAgainTitle => 'TRY AGAIN';
+
+  @override
+  String get deleteClueTitle => 'Delete Clue';
+
+  @override
+  String get deleteClueConfirm =>
+      'Are you sure you want to delete this clue? This action cannot be undone.';
+
+  @override
+  String get clueDeleted => 'Clue deleted';
+
+  @override
+  String get titleRequired => 'Title is required';
+
+  @override
+  String get clueUpdated => 'Clue updated';
+
+  @override
+  String get clueAdded => 'Clue added';
+
+  @override
+  String get configTitle => 'CONFIGURATION';
+
+  @override
+  String get minigameType => 'Minigame Type';
+
+  @override
+  String get clueTitle => 'Clue Title';
+
+  @override
+  String get playerInstruction => 'Player Instruction';
+
+  @override
+  String get secretAnswer => 'Secret Answer';
+
+  @override
+  String get xpReward => 'XP Reward';
+
+  @override
+  String get locationOptional => 'LOCATION (OPTIONAL)';
+
+  @override
+  String get visualReference => 'Visual Reference (e.g., Plant)';
+
+  @override
+  String get eventLocation => 'EVENT';
+
+  @override
+  String get myGps => 'MY GPS';
+
+  @override
+  String get createClue => 'CREATE CLUE';
+
+  @override
+  String get editClue => 'Edit Clue / Minigame';
+
+  @override
+  String get newClue => 'New Clue';
+
+  @override
+  String get historicalEventUnknown => 'Unknown Event';
+
+  @override
+  String ancientLabel(String year) {
+    return '$year B.C.';
+  }
+
+  @override
+  String currentEraLabel(String year) {
+    return '$year A.D.';
+  }
+
+  @override
+  String get orderEventsTitle => 'ORDER THE EVENTS';
+
+  @override
+  String get orderEventsInstructions =>
+      'Select two cards to swap their positions.\nThe oldest should be at the top.';
+
+  @override
+  String get checkOrderButton => 'VERIFY ORDER';
+
+  @override
+  String get correctOrderWas => 'The correct order was:';
+
+  @override
+  String get wrongOrder => 'Wrong Order';
+
+  @override
+  String get hangmanTitle => 'HANGMAN';
+
+  @override
+  String hintLabel(String hint) {
+    return 'Hint: $hint';
+  }
+
+  @override
+  String get youWereHanged => 'You have been hanged!';
+
+  @override
+  String get systemBlockedTitle => 'SYSTEM BLOCKED';
+
+  @override
+  String get outOfLivesMessage =>
+      'You have run out of lives. You cannot continue in this minigame.';
+
+  @override
+  String failedWithLivesLost(String reason) {
+    return '$reason\nYou have lost 1 life.';
+  }
+
+  @override
+  String get slidingPuzzleTitle => 'SLIDING PUZZLE';
+
+  @override
+  String get gaveUpReason => 'You gave up.';
+
+  @override
+  String get goalLabelShort => 'GOAL';
+
+  @override
+  String get nextLabel => 'NEXT';
+
+  @override
+  String get tetrisControlsInstructions => 'Swipe to move • Tap to rotate';
+
+  @override
+  String get stateLabel => 'STATE:';
+
+  @override
+  String get watchTheNumber => 'WATCH THE NUMBER!';
+
+  @override
+  String get enterTheNumber => 'ENTER THE NUMBER';
+
+  @override
+  String get preparingLabel => 'PREPARING...';
+
+  @override
+  String get fastCaptureLabel => 'FAST CAPTURE';
+
+  @override
+  String get wrongCodeLabel => 'WRONG CODE';
+
+  @override
+  String get attemptsExhaustedReason => 'Attempts exhausted.';
+
+  @override
+  String get surrenderReason => 'Surrender.';
+
+  @override
+  String get bombExplodedReason => 'A bomb exploded! 💥';
+
+  @override
+  String get lostReason => 'You lost';
+
+  @override
+  String get trueLabel => 'TRUE';
+
+  @override
+  String get falseLabel => 'FALSE';
+
+  @override
+  String get restartLevelTitle => 'RESTART LEVEL?';
+
+  @override
+  String get restartLevelCostMessage =>
+      'Restarting the level will cost you 1 LIFE.\nDo you wish to continue?';
+
+  @override
+  String get restartLabel => 'RESTART';
+
+  @override
+  String get systemRestartedTitle => 'SYSTEM RESTARTED';
+
+  @override
+  String get lifeDeductedMessage => '1 ❤️ has been deducted from your account';
+
+  @override
+  String get blockFillInstructions =>
+      'Swipe your finger to fill the entire path';
+
+  @override
+  String get waitingLabel => 'WAITING...';
+
+  @override
+  String get memorizeLabel => 'MEMORIZE...';
+
+  @override
+  String get observeLabel => 'OBSERVE';
+
+  @override
+  String get yourTurnLabel => 'YOUR TURN';
+
+  @override
+  String get goodJobLabel => 'GOOD!';
+
+  @override
+  String get wrongSequenceReason => 'Wrong Sequence.';
+
+  @override
+  String get levelLabelShort => 'LEVEL';
+
+  @override
+  String get ticTacToeTitle => 'BEAT THE AI (Tic Tac Toe)';
+
+  @override
+  String get aiWinReason => 'The AI has defeated you!';
+
+  @override
+  String get capitalOfThisFlag => 'The capital of this flag:';
+
+  @override
+  String get isLabel => 'is:';
+
+  @override
+  String get matchCocktailTitle => 'MATCH THE COCKTAIL';
+
+  @override
+  String get mixIngredientsHint => 'Mix ingredients to match the target color.';
+
+  @override
+  String get targetLabelShort => 'TARGET';
+
+  @override
+  String get yourMixLabel => 'YOUR MIX';
+
+  @override
+  String get colorErrorTitle => 'COLOR ERROR';
+
+  @override
+  String get theMovieFor => 'The movie for';
+
+  @override
+  String get anomalyMode => 'ANOMALY MODE';
+
+  @override
+  String get findDifferentIcon => 'FIND THE DIFFERENT ICON';
+
+  @override
+  String get tooManyErrors => 'Too many errors';
+
+  @override
+  String get systemMissingOperator => 'SYSTEM: MISSING OPERATOR';
+
+  @override
+  String get timeLabel => 'Time';
+
+  @override
+  String timeLabelWithSeconds(String seconds) {
+    return 'Time: $seconds';
+  }
+
+  @override
+  String get progressLabel => 'Progress';
+
+  @override
+  String get objectiveLabel => 'OBJETIVO';
+
+  @override
+  String get wrongOperatorNoLives => 'Operador incorrecto. Sin vidas.';
+
+  @override
+  String get calculationErrorNoLives => 'Calculation error. Out of lives.';
+
+  @override
+  String get gameOverReason => 'The game has ended.';
+
+  @override
+  String get bagShuffleTitle => 'THE SHUFFLE: FOLLOW THE COLOR';
+
+  @override
+  String get memorizePosition => 'MEMORIZE THE POSITION';
+
+  @override
+  String get hereTheyGo => 'HERE THEY GO!';
+
+  @override
+  String get tapCorrectBag => 'TAP THE CORRECT BAG';
+
+  @override
+  String get lookFor => 'LOOK FOR: ';
+
+  @override
+  String get shuffling => 'SHUFFLING...';
+
+  @override
+  String get incorrectSelection => 'Incorrect selection';
+
+  @override
+  String get redColor => 'RED';
+
+  @override
+  String get greenColor => 'GREEN';
+
+  @override
+  String get blueColor => 'BLUE';
+
+  @override
+  String get systemLocked => 'SYSTEM LOCKED';
+
+  @override
+  String get targetLost => 'TARGET LOST';
+
+  @override
+  String get abandonReason => 'Abandonment.';
+
+  @override
+  String get powerActivatedLabel => 'POWER ACTIVATED!';
+
+  @override
+  String appliedToLabel(String name) {
+    return 'Applied to: $name';
+  }
+
+  @override
+  String get liveLabel => 'LIVE';
+
+  @override
+  String get gameOverTitle => 'GAME OVER';
+
+  @override
+  String outOfGlobalLivesWithReason(String reason) {
+    return '$reason\nYou\'ve run out of global lives.';
+  }
+
+  @override
+  String failedWithReason(String reason) {
+    return '$reason\nYou have lost 1 life.';
+  }
+
+  @override
+  String correctAnswers(int count, int total) {
+    return 'Correct: $count / $total';
+  }
+
+  @override
+  String get enterStore => 'Enter Store';
+
+  @override
+  String get scanToEnterHint =>
+      'To enter, you must scan the QR code located in the physical store.';
+
+  @override
+  String get devBypassQr => 'DEV: Enter without QR';
+
+  @override
+  String get scanQrButton => 'SCAN QR';
+
+  @override
+  String get incorrectQrCodeTitle => 'INCORRECT CODE';
+
+  @override
+  String get incorrectQrDetail =>
+      'The scanned QR code does not belong to this store. Try again.';
+
+  @override
+  String get understoodButton => 'UNDERSTOOD';
+
+  @override
+  String get onlineStoreTitle => 'Online Store';
+
+  @override
+  String get alliedStoresTitle => 'Allied Stores';
+
+  @override
+  String get storeDirectoryTitle => 'Store Directory';
+
+  @override
+  String get searchSabotagesHint =>
+      'Look for sabotages and lives in the allied stores.';
+
+  @override
+  String get loadingStores => 'Loading...';
+
+  @override
+  String get noStoresAvailableTitle => 'No stores available';
+
+  @override
+  String get noStoresAvailableDetail =>
+      'No stores have been registered for this event yet.';
+
+  @override
+  String get merchandiseStoreTitle => 'STORE';
+
+  @override
+  String get merchandiseCategories => 'CATEGORIES';
+
+  @override
+  String get merchandiseAllCategory => 'All';
+
+  @override
+  String get premiumStoreTitle => 'PREMIUM STORE';
+
+  @override
+  String get redeemCloversHint => 'Redeem your Clovers';
+
+  @override
+  String get noProductsInCategory => 'There are no products in this category.';
+
+  @override
+  String get outOfStock => 'OUT OF STOCK';
+
+  @override
+  String get availableLabelStatus => 'AVAILABLE';
+
+  @override
+  String missingCloversCount(int count) {
+    return 'MISSING $count';
+  }
+
+  @override
+  String get redeemButton => 'REDEEM';
+
+  @override
+  String get lockedButton => 'LOCKED';
+
+  @override
+  String get confirmRedemptionTitle => 'Confirm Redemption';
+
+  @override
+  String confirmRedemptionDetail(String item) {
+    return 'Do you want to redeem \'$item\'?';
+  }
+
+  @override
+  String get costLabel => 'Cost:';
+
+  @override
+  String get yesRedeemButton => 'YES, REDEEM';
+
+  @override
+  String get redemptionSentMessage =>
+      '⏳ Request sent. An administrator will review your redemption soon.';
+
+  @override
+  String get tf_q1 => 'The Sun is a star.';
+
+  @override
+  String get tf_q2 => 'The Great Wall of China is visible from the Moon.';
+
+  @override
+  String get tf_q2_c => 'It\'s a myth; it cannot be seen with the naked eye.';
+
+  @override
+  String get tf_q3 => 'Water boils at 90°C at sea level.';
+
+  @override
+  String get tf_q3_c => 'It boils at 100°C.';
+
+  @override
+  String get tf_q4 => 'Dolphins are mammals.';
+
+  @override
+  String get tf_q5 => 'The adult human body has 206 bones.';
+
+  @override
+  String get tf_q6 => 'Sound travels faster than light.';
+
+  @override
+  String get tf_q6_c => 'Light is 1 million times faster.';
+
+  @override
+  String get tf_q7 => 'Penguins can fly.';
+
+  @override
+  String get tf_q7_c => 'They are swimming birds, not flying ones.';
+
+  @override
+  String get tf_q8 => 'The chemical symbol for gold is Au.';
+
+  @override
+  String get tf_q9 => 'Jupiter is the largest planet in the Solar System.';
+
+  @override
+  String get tf_q10 => 'Clouds are made of cotton.';
+
+  @override
+  String get tf_q10_c => 'They are made of water vapor and droplets.';
+
+  @override
+  String get tf_q11 => 'Diamond is the hardest natural material.';
+
+  @override
+  String get tf_q12 => 'The blue whale is the largest animal in the world.';
+
+  @override
+  String get tf_q13 => 'Cats always land on their feet.';
+
+  @override
+  String get tf_q13_c => 'They have great balance, but not always.';
+
+  @override
+  String get tf_q14 => 'The atmosphere has more oxygen than nitrogen.';
+
+  @override
+  String get tf_q14_c => 'It has 78% nitrogen.';
+
+  @override
+  String get tf_q15 => 'Venus is the hottest planet in the Solar System.';
+
+  @override
+  String get selectPaymentMethod => 'Select Payment Method';
+
+  @override
+  String get creditDebitCard => 'Credit / Debit Card';
+
+  @override
+  String get cardDescription => 'Visa, Mastercard, Amex — USD payment';
+
+  @override
+  String get noPaymentMethods => 'No payment methods available right now';
+
+  @override
+  String get soldOut => 'SOLD OUT';
+
+  @override
+  String get buyButton => 'BUY';
+}

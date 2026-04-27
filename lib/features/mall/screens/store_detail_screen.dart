@@ -12,6 +12,7 @@ import '../../../core/providers/app_mode_provider.dart';
 import '../../game/models/event.dart';
 import '../../game/providers/event_provider.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class StoreDetailScreen extends StatefulWidget {
   final MallStore store;
@@ -49,8 +50,8 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
       if (eventId == null) {
         debugPrint('StoreDetailScreen: ❌ Purchase failed - No eventId found');
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('Error: Debes estar en un evento para comprar.')),
+          SnackBar(
+              content: Text(AppLocalizations.of(context)!.shopErrorEvent)),
         );
         return;
       }
@@ -62,8 +63,8 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
       // Validar monedas totales
       if ((playerProvider.currentPlayer?.coins ?? 0) < totalCost) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No tienes suficientes monedas para esta cantidad'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.insufficientCoins),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -113,8 +114,10 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
 
         await _showQuickFeedback(
           icon: item.icon,
-          title: successCount > 1 ? '¡Compras Exitosas!' : '¡Compra Exitosa!',
-          message: 'Has obtenido $successCount x ${item.name}',
+          title: successCount > 1 
+              ? AppLocalizations.of(context)!.purchasesSuccess 
+              : AppLocalizations.of(context)!.purchaseSuccess,
+          message: AppLocalizations.of(context)!.obtainedItem(successCount, item.name),
           accentColor: AppTheme.successGreen,
         );
 
@@ -126,8 +129,8 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(errorMessage.contains('máximo')
-                ? 'Límite alcanzado ($successCount comprados)'
-                : 'Error parcial: $errorMessage'),
+                ? AppLocalizations.of(context)!.limitReachedMsg(successCount, item.name)
+                : AppLocalizations.of(context)!.unexpectedError(errorMessage)),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -198,7 +201,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                         children: [
                           Expanded(
                             child: Text(
-                              "Productos Disponibles",
+                              AppLocalizations.of(context)!.availableProducts,
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
@@ -337,12 +340,12 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                             "DEBUG: StoreDetailScreen: id=$eventId, displayProducts=${displayProducts.length}, CustomPricesFound=${currentEvent?.storePrices.length ?? 0}, Prices=${currentEvent?.storePrices}");
 
                         if (displayProducts.isEmpty) {
-                          return const Padding(
-                            padding: EdgeInsets.all(20.0),
+                          return Padding(
+                            padding: const EdgeInsets.all(20.0),
                             child: Center(
                               child: Text(
-                                "No hay productos disponibles por el momento.",
-                                style: TextStyle(color: Colors.white54),
+                                AppLocalizations.of(context)!.noProductsAvailable,
+                                style: const TextStyle(color: Colors.white54),
                               ),
                             ),
                           );
@@ -440,7 +443,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                     const CircularProgressIndicator(color: AppTheme.accentGold),
                     const SizedBox(height: 16),
                     Text(
-                      'Cargando...',
+                      AppLocalizations.of(context)!.loading,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,

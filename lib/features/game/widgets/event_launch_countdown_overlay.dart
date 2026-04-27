@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:audioplayers/audioplayers.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Full-screen black overlay with a 5→0 countdown.
 /// Shown the moment an online event transitions from pending → active,
@@ -122,7 +123,7 @@ class _EventLaunchCountdownOverlayState
   Widget build(BuildContext context) {
     if (_done) return const SizedBox.shrink();
 
-    final String label = _showGo ? '¡A JUGAR!' : '$_counter';
+    final String label = _showGo ? AppLocalizations.of(context)!.letsPlay : '$_counter';
     final Color color =
         _showGo ? const Color(0xFFFECB00) : Colors.white;
 

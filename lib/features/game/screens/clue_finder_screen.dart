@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:provider/provider.dart';
@@ -209,7 +210,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                   color: Colors.red, size: 40),
               const SizedBox(width: 10),
               Expanded(
-                  child: Text("Ubicación Falsa Detectada",
+                  child: Text(AppLocalizations.of(context)!.fakeGpsDetected,
                       style: TextStyle(
                           color: isDarkMode
                               ? Colors.white
@@ -993,7 +994,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                           if (scanned != null)
                                             _handleScannedCode(scanned);
                                         },
-                                        child: const Text("VERIFICAR CÓDIGO",
+                                        child: Text(AppLocalizations.of(context)!.verifyCode,
                                             style: TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 15)),

@@ -1,22 +1,23 @@
 import 'dart:io';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../features/auth/services/auth_service.dart';
+import '../../l10n/app_localizations.dart';
 
 class ErrorHandler {
-  static String getFriendlyErrorMessage(Object error) {
+  static String getFriendlyErrorMessage(Object error, AppLocalizations l10n) {
     if (error is AuthUserException) {
       return error.message;
     }
 
     if (error is SocketException) {
-      return 'Revisa tu conexión a internet, la aventura no puede comenzar sin conexión.';
+      return l10n.errorNetwork;
     }
 
     // FunctionException: extract the friendly message from details['error']
     // instead of showing the raw exception toString.
     if (error is FunctionException) {
       if (error.status == 409 || error.toString().contains('409')) {
-        return 'Este correo ya está registrado. Intenta iniciar sesión.';
+        return l10n.errorEmailRegistered;
       }
       final details = error.details;
       if (details is Map && details['error'] is String) {
@@ -32,7 +33,7 @@ class ErrorHandler {
     if (message.contains('409') || 
         message.contains('conflict') || 
         message.contains('already exists')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return l10n.errorEmailRegistered;
     }
 
     // Errores de conexión / Red
@@ -40,7 +41,7 @@ class ErrorHandler {
         message.contains('failed host lookup') || 
         message.contains('connection refused') ||
         message.contains('network is unreachable')) {
-      return 'Revisa tu conexión a internet, la aventura no puede comenzar sin conexión.';
+      return l10n.errorNetwork;
     }
 
     // Errores de Login
@@ -49,39 +50,39 @@ class ErrorHandler {
         message.contains('invalid_credentials') ||
         message.contains('wrong password') || 
         message.contains('invalid email or password')) {
-      return 'Credenciales incorrectas. Verifica tu email y contraseña.';
+      return l10n.errorInvalidCredentials;
     }
 
     if (message.contains('user not found')) {
-      return 'No existe una cuenta con este correo electrónico.';
+      return l10n.errorUserNotFound;
     }
 
     // Errores de Registro
     if (message.contains('user already registered') || 
         message.contains('unique violation')) {
-      return 'Ya existe una cuenta registrada con este correo.';
+      return l10n.errorEmailRegistered;
     }
     if (message.contains('profiles_id_fkey') || 
         message.contains('foreign key constraint')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return l10n.errorEmailRegistered;
     }
     if (message.contains('is invalid') && message.contains('email')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return l10n.errorEmailRegistered;
     }
     
     if (message.contains('password should be at least')) {
-        return 'La contraseña es muy corta.';
+        return l10n.errorPasswordTooShort;
     }
     
     if (message.contains('422') || message.contains('different from the old password')) {
-        return 'La nueva contraseña debe ser diferente a la anterior.';
+        return l10n.errorPasswordSameAsOld;
     }
 
     // Errores de Baneo
     if (message.contains('suspendida') || 
         message.contains('banned') || 
         message.contains('bloqueada')) {
-      return 'Tu cuenta ha sido suspendida permanentemente.';
+      return l10n.errorAccountSuspended;
     }
 
     // Mensaje por defecto (limpiamos un poco el mensaje técnico si es posible)
@@ -89,6 +90,6 @@ class ErrorHandler {
       return message.split('exception:').last.trim();
     }
 
-    return 'Ocurrió un error inesperado ($message).';
+    return l10n.errorUnexpected(message);
   }
 }

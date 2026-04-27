@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import '../../models/clue.dart';
@@ -76,101 +77,21 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
 
     // Listado local robusto de preguntas para asegurar variedad inmediata
     final List<TFStatement> localStatements = [
-      // CIENCIA Y NATURALEZA
-      TFStatement("El Sol es una estrella.", true),
-      TFStatement("La Gran Muralla China es visible desde la Luna.", false,
-          correction: "Es un mito; no se ve a simple vista."),
-      TFStatement("El agua hierve a 90°C a nivel del mar.", false,
-          correction: "Hierve a 100°C."),
-      TFStatement("Los delfines son mamíferos.", true),
-      TFStatement("El cuerpo humano adulto tiene 206 huesos.", true),
-      TFStatement("El sonido viaja más rápido que la luz.", false,
-          correction: "La luz es 1 millón de veces más rápida."),
-      TFStatement("Los pingüinos pueden volar.", false,
-          correction: "Son aves nadadoras, no voladoras."),
-      TFStatement("El elemento químico del oro es Au.", true),
-      TFStatement("Júpiter es el planeta más grande del Sistema Solar.", true),
-      TFStatement("Las nubes están hechas de algodón.", false,
-          correction: "Están hechas de vapor y gotas de agua."),
-      TFStatement("El diamante es el material natural más duro.", true),
-      TFStatement("La ballena azul es el animal más grande del mundo.", true),
-      TFStatement("Los gatos siempre caen de pie.", false,
-          correction: "Tienen gran equilibrio, pero no siempre."),
-      TFStatement("La atmósfera tiene más oxígeno que nitrógeno.", false,
-          correction: "Tiene un 78% de nitrógeno."),
-      TFStatement("Venus es el planeta más caliente del Sistema Solar.", true),
-
-      // GEOGRAFÍA Y PAÍSES
-      TFStatement("París es la capital de Italia.", false,
-          correction: "Es la capital de Francia."),
-      TFStatement("La Amazonía es la selva más grande del mundo.", true),
-      TFStatement("Viena es la capital de Austria.", true),
-      TFStatement("El Everest es la montaña más alta del mundo.", true),
-      TFStatement("La capital de Estados Unidos es Nueva York.", false,
-          correction: "Es Washington D.C."),
-      TFStatement("Chile es el país más largo y angosto del mundo.", true),
-      TFStatement("El desierto del Sahara es el desierto cálido más grande.",
-          true,
-          correction: "El desierto más grande es la Antártida (polar)."),
-      TFStatement("Rusia es el país más grande por territorio.", true),
-      TFStatement("El río Amazonas es el más caudaloso del mundo.", true),
-      TFStatement("Australia es una isla y un continente.", true),
-      TFStatement("La capital de Japón es Kioto.", false,
-          correction: "Es Tokio."),
-      TFStatement("España limita al sur con Portugal.", false,
-          correction: "Limita al oeste con Portugal."),
-      TFStatement("El Vaticano es el país más pequeño del mundo.", true),
-      TFStatement("Islandia es un país tropical.", false,
-          correction: "Está cerca del círculo polar ártico."),
-      TFStatement("El canal de Panamá une el Atlántico con el Pacífico.", true),
-
-      // HISTORIA Y CULTURA
-      TFStatement("Pitágoras fue un famoso pintor.", false,
-          correction: "Fue un matemático griego."),
-      TFStatement("Cristóbal Colón llegó a América en 1492.", true),
-      TFStatement("La Mona Lisa fue pintada por Van Gogh.", false,
-          correction: "Fue pintada por Leonardo da Vinci."),
-      TFStatement("El abecedario español tiene 27 letras.", true),
-      TFStatement("Batman pertenece a Marvel.", false,
-          correction: "Pertenece a DC Comics."),
-      TFStatement("Los vikingos usaban cascos con cuernos.", false,
-          correction: "Es un mito de óperas y películas."),
-      TFStatement("La Revolución Francesa comenzó en 1789.", true),
-      TFStatement("El Titanic se hundió en su primer viaje.", true),
-      TFStatement("Albert Einstein recibió el Nobel por la relatividad.", false,
-          correction: "Lo recibió por el efecto fotoeléctrico."),
-      TFStatement("Julio César fue un emperador romano.", false,
-          correction: "Fue dictador; el primer emperador fue Augusto."),
-      TFStatement("La Segunda Guerra Mundial terminó en 1945.", true),
-      TFStatement("El Quijote fue escrito por Cervantes.", true),
-      TFStatement("Los números romanos usan la letra 'K'.", false,
-          correction: "No existe la K en números romanos."),
-      TFStatement("El muro de Berlín cayó en 1989.", true),
-      TFStatement(
-          "Beethoven era sordo cuando compuso su novena sinfonía.", true),
-
-      // ENTRETENIMIENTO Y GENERAL
-      TFStatement("Spider-Man fue creado por Stan Lee.", true),
-      TFStatement("El símbolo químico del agua es H2O.", true),
-      TFStatement("Mario Bros es un dentista.", false,
-          correction: "Es un fontanero (plomero)."),
-      TFStatement("La estatua de la Libertad fue un regalo de Francia.", true),
-      TFStatement("Un año bisiesto tiene 366 días.", true),
-      TFStatement("El ajedrez se inventó en Rusia.", false,
-          correction: "Se cree que se originó en la India."),
-      TFStatement("La miel nunca caduca.", true),
-      TFStatement("Los pulpos tienen tres corazones.", true),
-      TFStatement(
-          "El idioma con más hablantes nativos es el chino mandarín.", true),
-      TFStatement("Facebook fue creado por Mark Zuckerberg.", true),
-      TFStatement("Las cebras son negras con rayas blancas.", true,
-          correction: "Genéticamente son negras; el blanco es ausencia de color."),
-      TFStatement("El Monopoly se inventó durante la Gran Depresión.", true),
-      TFStatement("Los mosquitos tienen dientes.", true,
-          correction: "Tienen 47 pequeñas cerdas dentadas."),
-      TFStatement("La bandera de Japón tiene un sol rojo.", true),
-      TFStatement("El fútbol se juega con 12 jugadores por equipo.", false,
-          correction: "Se juega con 11 jugadores."),
+      TFStatement(AppLocalizations.of(context)!.tf_q1, true),
+      TFStatement(AppLocalizations.of(context)!.tf_q2, false, correction: AppLocalizations.of(context)!.tf_q2_c),
+      TFStatement(AppLocalizations.of(context)!.tf_q3, false, correction: AppLocalizations.of(context)!.tf_q3_c),
+      TFStatement(AppLocalizations.of(context)!.tf_q4, true),
+      TFStatement(AppLocalizations.of(context)!.tf_q5, true),
+      TFStatement(AppLocalizations.of(context)!.tf_q6, false, correction: AppLocalizations.of(context)!.tf_q6_c),
+      TFStatement(AppLocalizations.of(context)!.tf_q7, false, correction: AppLocalizations.of(context)!.tf_q7_c),
+      TFStatement(AppLocalizations.of(context)!.tf_q8, true),
+      TFStatement(AppLocalizations.of(context)!.tf_q9, true),
+      TFStatement(AppLocalizations.of(context)!.tf_q10, false, correction: AppLocalizations.of(context)!.tf_q10_c),
+      TFStatement(AppLocalizations.of(context)!.tf_q11, true),
+      TFStatement(AppLocalizations.of(context)!.tf_q12, true),
+      TFStatement(AppLocalizations.of(context)!.tf_q13, false, correction: AppLocalizations.of(context)!.tf_q13_c),
+      TFStatement(AppLocalizations.of(context)!.tf_q14, false, correction: AppLocalizations.of(context)!.tf_q14_c),
+      TFStatement(AppLocalizations.of(context)!.tf_q15, true),
     ];
 
     // Intentar cargar datos de la base de datos
@@ -243,7 +164,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "Se acabó el tiempo.");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.timeOut);
         }
       });
     });
@@ -304,15 +225,15 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
       if (!mounted) return;
 
       final correctionText = _currentStatement.isTrue
-          ? "La afirmación era VERDADERA."
+          ? AppLocalizations.of(context)!.statementTrue
           : (_currentStatement.correction.isNotEmpty
               ? _currentStatement.correction
-              : "La afirmación era FALSA.");
+              : AppLocalizations.of(context)!.statementFalse);
 
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "Incorrecto.\n\n$correctionText",
+            reason: "${AppLocalizations.of(context)!.incorrectAnswer}.\n\n$correctionText",
             lives: newLives);
       } else {
         showDialog(
@@ -320,12 +241,12 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
           barrierDismissible: false,
           builder: (context) => AlertDialog(
             backgroundColor: AppTheme.surfaceDark,
-            title: const Text("¡RESPUESTA INCORRECTA!",
+            title: Text(AppLocalizations.of(context)!.incorrectAnswer,
                 style: TextStyle(color: AppTheme.dangerRed, fontSize: 18)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("Sobre:", style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.aboutLabel, style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 8),
                 Text(_currentStatement.text,
                     textAlign: TextAlign.center,
@@ -334,8 +255,8 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                         fontWeight: FontWeight.bold,
                         fontSize: 16)),
                 const SizedBox(height: 15),
-                const Text("La realidad es:",
-                    style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.realityLabel,
+                    style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 8),
                 Text(correctionText,
                     textAlign: TextAlign.center,
@@ -352,8 +273,8 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                   _generateRound();
                   _startTimer();
                 },
-                child: const Text("CONTINUAR",
-                    style: TextStyle(color: AppTheme.accentGold)),
+                child: Text(AppLocalizations.of(context)!.trueLabel,
+                    style: const TextStyle(color: AppTheme.accentGold)),
               ),
             ],
           ),
@@ -379,8 +300,8 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = currentLives <= 0 ? "GAME OVER" : "INTENTA DE NUEVO";
-        _overlayMessage = reason ?? "Respuesta incorrecta";
+        _overlayTitle = currentLives <= 0 ? "GAME OVER" : AppLocalizations.of(context)!.tryAgainTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.incorrectAnswerMsg;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -396,14 +317,14 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
           child: _allStatements.isEmpty ||
                   (_allStatements.length == 1 &&
                       _allStatements.first.text.contains("Error"))
-              ? const Center(
+              ? Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      CircularProgressIndicator(color: AppTheme.accentGold),
-                      SizedBox(height: 10),
-                      Text("Cargando desafío...",
-                          style: TextStyle(color: Colors.white70)),
+                      const CircularProgressIndicator(color: AppTheme.accentGold),
+                      const SizedBox(height: 10),
+                      Text(AppLocalizations.of(context)!.loadingChallenge,
+                          style: const TextStyle(color: Colors.white70)),
                     ],
                   ),
                 )
@@ -427,9 +348,9 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                           ),
                         ],
                       ),
-                      child: const Text(
-                        "DESAFÍO: VERDADERO O FALSO",
-                        style: TextStyle(
+                      child: Text(
+                        AppLocalizations.of(context)!.trueFalseChallenge,
+                        style: const TextStyle(
                           color: AppTheme.accentGold,
                           fontSize: 14,
                           fontWeight: FontWeight.w900,
@@ -450,7 +371,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                         Expanded(
                           child: _buildStatItem(
                             icon: Icons.timer_outlined,
-                            label: "TIEMPO",
+                            label: AppLocalizations.of(context)!.timerLabel,
                             value: "$_secondsRemaining",
                             color: _secondsRemaining < 10
                                 ? AppTheme.dangerRed
@@ -461,7 +382,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                         Expanded(
                           child: _buildStatItem(
                             icon: Icons.bolt_rounded,
-                            label: "META",
+                            label: AppLocalizations.of(context)!.goalLabel,
                             value: "$_score / $_targetScore",
                             color: AppTheme.successGreen,
                           ),
@@ -538,7 +459,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                       children: [
                         Expanded(
                           child: _buildActionButton(
-                            label: "FALSO",
+                            label: AppLocalizations.of(context)!.falseLabel,
                             color: AppTheme.dangerRed,
                             icon: Icons.close_rounded,
                             onPressed: () => _handleSelection(false),
@@ -547,7 +468,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                         const SizedBox(width: 20),
                         Expanded(
                           child: _buildActionButton(
-                            label: "VERDAD",
+                            label: AppLocalizations.of(context)!.trueLabel,
                             color: AppTheme.successGreen,
                             icon: Icons.check_rounded,
                             onPressed: () => _handleSelection(true),

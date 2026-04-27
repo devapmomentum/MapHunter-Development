@@ -11,6 +11,7 @@ import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import 'game_over_overlay.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class FlagsMinigame extends StatefulWidget {
   final Clue clue;
@@ -152,7 +153,7 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
         });
       } else {
         _timer?.cancel();
-        _loseGlobalLife("¡Se acabó el tiempo!", timeOut: true);
+        _loseGlobalLife(AppLocalizations.of(context)!.timeUp, timeOut: true);
       }
     });
   }
@@ -204,7 +205,7 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
       });
 
       if (_localAttempts <= 0) {
-        _loseGlobalLife("¡Demasiados errores!");
+        _loseGlobalLife(AppLocalizations.of(context)!.tooManyErrors);
       } else {
         // Al fallar, barajamos las opciones para que no sea solo adivinar por eliminación estática
         setState(() {
@@ -213,7 +214,7 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("Incorrecto. Te quedan $_localAttempts intentos."),
+            content: Text(AppLocalizations.of(context)!.incorrectAttemptsLeft(_localAttempts)),
             backgroundColor: AppTheme.warningOrange,
             duration: const Duration(milliseconds: 600),
           ),
@@ -260,14 +261,14 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas globales.\n$reason",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfGlobalLivesWithReason(reason),
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
-            message: "$reason\nHas perdido 1 vida.",
+            title: AppLocalizations.of(context)!.failedTitle,
+            message: AppLocalizations.of(context)!.failedWithReason(reason),
             retry: true,
             showShop: false);
       }
@@ -355,9 +356,9 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
 
                   const SizedBox(height: 20),
 
-                  const Text(
-                    "¿DE QUÉ PAÍS ES ESTA BANDERA?",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.whatCountryIsThisFlag,
+                    style: const TextStyle(
                         color: AppTheme.primaryPurple,
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
@@ -367,10 +368,10 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        "Aciertos: $_score / $_targetScore",
-                        style: const TextStyle(color: Colors.white70),
-                      ),
+                        Text(
+                          AppLocalizations.of(context)!.correctAnswers(_score, _targetScore),
+                          style: const TextStyle(color: Colors.white70),
+                        ),
                       const SizedBox(width: 20),
                       // Intentos Locales (Visual)
                       Row(
@@ -517,8 +518,8 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

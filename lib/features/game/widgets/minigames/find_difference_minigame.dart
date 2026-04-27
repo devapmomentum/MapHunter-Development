@@ -9,6 +9,7 @@ import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'game_over_overlay.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../mall/screens/mall_screen.dart';
 
 class FindDifferenceMinigame extends StatefulWidget {
@@ -133,7 +134,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
       if (_secondsRemaining > 0) {
         setState(() => _secondsRemaining--);
       } else {
-        _handleFailure("Tiempo agotado");
+        _handleFailure(AppLocalizations.of(context)!.timeUp);
       }
     });
   }
@@ -212,13 +213,13 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
     });
     // Shake or visual feedback could go here
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text("¡Fallaste! Sigue buscando."),
-        duration: Duration(milliseconds: 500),
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(AppLocalizations.of(context)!.failTryAgain),
+        duration: const Duration(milliseconds: 500),
         backgroundColor: Colors.redAccent));
 
     if (_localAttempts <= 0) {
-      _handleFailure("Demasiados errores");
+      _handleFailure(AppLocalizations.of(context)!.tooManyErrors);
     }
   }
 
@@ -235,13 +236,13 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
+            title: AppLocalizations.of(context)!.failedTitle,
             message: "$reason",
             retry: true,
             showShop: false);
@@ -266,9 +267,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
                 const SizedBox(height: 8),
 
                 // 2. Instructions
-                const Text(
-                  "ENCUENTRA EL ICONO DIFERENTE",
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.findDifferentIcon,
+                  style: const TextStyle(
                     color: Colors.white38,
                     fontSize: 10,
                     fontWeight: FontWeight.w900,
@@ -342,8 +343,8 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }
@@ -382,9 +383,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
             ],
           ),
           Container(height: 20, width: 1, color: Colors.white12),
-          const Text(
-            "MODO ANOMALÍA",
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.anomalyMode,
+            style: const TextStyle(
               color: Colors.white38,
               fontSize: 10,
               fontWeight: FontWeight.bold,
@@ -497,9 +498,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
                             BoxShadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 30)
                           ],
                         ),
-                        child: const Text(
-                          "ANOMALÍA DETECTADA",
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.anomalyDetected,
+                          style: const TextStyle(
                             color: Color(0xFF150826),
                             fontWeight: FontWeight.w900,
                             fontSize: 14,

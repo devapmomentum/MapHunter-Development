@@ -12,6 +12,7 @@ import 'login_screen.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/version_check_service.dart';
 import '../../../shared/widgets/maintenance_screen.dart';
+import '../../../l10n/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -26,13 +27,11 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _pulseController;
   late AnimationController _shimmerTitleController;
 
-  final List<String> _loadingPhrases = [
-    "Calibrando brújula...",
-    "Descifrando mapas antiguos...",
-    "Escondiendo tesoros...",
-    "Convocando a los espíritus...",
-    "Afilando espadas...",
-  ];
+  List<String> _getTranslatedPhrases(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) return ["Loading..."];
+    return l10n.loadingPhrases.split(',');
+  }
 
   int _phraseIndex = 0;
 
@@ -131,7 +130,7 @@ class _SplashScreenState extends State<SplashScreen>
       await Future.delayed(const Duration(milliseconds: 800));
       if (mounted) {
         setState(() {
-          _phraseIndex = (i + 1) % _loadingPhrases.length;
+          _phraseIndex = (i + 1) % _getTranslatedPhrases(context).length;
         });
       }
     }
@@ -195,7 +194,7 @@ class _SplashScreenState extends State<SplashScreen>
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     child: Text(
-                      _loadingPhrases[_phraseIndex],
+                      _getTranslatedPhrases(context)[_phraseIndex],
                       key: ValueKey<int>(_phraseIndex),
                       style: const TextStyle(
                         color: Colors.white70,

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../models/clue.dart';
@@ -97,7 +98,7 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
       } else {
         _timer?.cancel();
         _isGameOver = true; // FIX: Bloquear interacciones inmediatamente
-        _loseGlobalLife("¡Tiempo agotado!", timeOut: true);
+        _loseGlobalLife(AppLocalizations.of(context)!.timeUp, timeOut: true);
       }
     });
   }
@@ -205,9 +206,9 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
           _grid[r][c].isFlagged = true;
           _flagsAvailable--;
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text("No quedan banderas 🚩"),
-              duration: Duration(milliseconds: 500)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(AppLocalizations.of(context)!.noMoreFlags),
+              duration: const Duration(milliseconds: 500)));
         }
       }
     });
@@ -254,12 +255,12 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
           }
         }
       });
-      _loseGlobalLife("¡BOOM! Te quedaste sin escudos.");
+      _loseGlobalLife(AppLocalizations.of(context)!.boomNoShields);
     } else {
       // Feedback de escudo roto
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("¡Mina detonada! Escudos restantes: $_shields"),
+          content: Text(AppLocalizations.of(context)!.mineDetonated(_shields.toString())),
           backgroundColor: AppTheme.dangerRed,
           duration: const Duration(seconds: 1),
         ),
@@ -296,8 +297,8 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas globales.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfGlobalLives,
             retry: false,
             showShop: true);
       } else {
@@ -305,8 +306,8 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
         Future.delayed(const Duration(seconds: 1), () {
           if (mounted) {
             _showOverlayState(
-                title: "¡EXPLOSIÓN!",
-                message: "$reason\nHas perdido 1 vida.",
+                title: AppLocalizations.of(context)!.explosionTitle,
+                message: AppLocalizations.of(context)!.lostALifeMsg(reason),
                 retry: true,
                 showShop: false);
           }
@@ -430,8 +431,8 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
                 },
               ),
 
-              const Text("Toca para abrir. Mantén para marcar 🚩",
-                  style: TextStyle(color: Colors.white54, fontSize: 12)),
+              Text(AppLocalizations.of(context)!.tapToOpenLongPressToFlag,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12)),
               const SizedBox(height: 10),
 
               // GRID
@@ -502,8 +503,8 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

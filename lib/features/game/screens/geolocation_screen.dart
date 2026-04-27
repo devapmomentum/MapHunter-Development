@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:geolocator/geolocator.dart';
 import '../providers/game_provider.dart';
@@ -53,14 +54,14 @@ class _GeolocationScreenState extends State<GeolocationScreen>
 
       if (_targetClue?.latitude == null || _targetClue?.longitude == null) {
         setState(() {
-          _errorMsg = "Error: La pista no tiene coordenadas definidas.";
+          _errorMsg = AppLocalizations.of(context)!.noCoordsError;
           _isLoading = false;
         });
         return;
       }
     } catch (e) {
       setState(() {
-        _errorMsg = "Error: Pista no encontrada.";
+        _errorMsg = AppLocalizations.of(context)!.clueNotFoundError;
         _isLoading = false;
       });
       return;
@@ -73,7 +74,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       setState(() {
-        _errorMsg = 'Los servicios de ubicación están desactivados.';
+        _errorMsg = AppLocalizations.of(context)!.locationDisabled;
         _isLoading = false;
       });
       return;
@@ -84,7 +85,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
         setState(() {
-          _errorMsg = 'Permiso de ubicación denegado.';
+          _errorMsg = AppLocalizations.of(context)!.locationDenied;
           _isLoading = false;
         });
         return;
@@ -93,8 +94,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
 
     if (permission == LocationPermission.deniedForever) {
       setState(() {
-        _errorMsg =
-            'Los permisos de ubicación están denegados permanentemente.';
+        _errorMsg = AppLocalizations.of(context)!.locationPermanentlyDenied;
         _isLoading = false;
       });
       return;
@@ -208,9 +208,9 @@ class _GeolocationScreenState extends State<GeolocationScreen>
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              '¡Ubicación Encontrada!',
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.locationFound,
+              style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -235,7 +235,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
                 Navigator.pop(context); // Close dialog
                 Navigator.pop(context); // Close screen
               },
-              child: const Text('Continuar'),
+              child: Text(AppLocalizations.of(context)!.continueButton),
             ),
           ),
         ],
@@ -244,10 +244,10 @@ class _GeolocationScreenState extends State<GeolocationScreen>
   }
 
   String _getProximityText() {
-    if (_currentDistance > 300) return '❄️ FRÍO';
-    if (_currentDistance > 100) return '🌡️ TIBIO';
-    if (_currentDistance > 50) return '🔥 CALIENTE';
-    return '🎯 ¡MUY CERCA!';
+    if (_currentDistance > 300) return AppLocalizations.of(context)!.coldLabel;
+    if (_currentDistance > 100) return AppLocalizations.of(context)!.lukewarmLabel;
+    if (_currentDistance > 50) return AppLocalizations.of(context)!.hotLabel;
+    return AppLocalizations.of(context)!.veryNearLabel;
   }
 
   Color _getProximityColor() {
@@ -270,7 +270,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
     if (_errorMsg.isNotEmpty) {
       return Scaffold(
         appBar: AppBar(
-            title: const Text('Error'), backgroundColor: AppTheme.darkBg),
+            title: Text(AppLocalizations.of(context)!.serverError), backgroundColor: AppTheme.darkBg),
         backgroundColor: AppTheme.darkBg,
         body: Center(
           child: Padding(
@@ -283,7 +283,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Búsqueda por Ubicación'),
+        title: Text(AppLocalizations.of(context)!.locationSearch),
         backgroundColor: AppTheme.darkBg,
         actions: [
 
@@ -350,7 +350,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
 
               // Distance
               Text(
-                '${_currentDistance.toInt()} metros',
+                '${_currentDistance.toInt()} ${AppLocalizations.of(context)!.metersLabel}',
                 style: const TextStyle(
                   fontSize: 24,
                   color: Colors.white70,
@@ -397,14 +397,14 @@ class _GeolocationScreenState extends State<GeolocationScreen>
                   color: AppTheme.cardBg,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.tips_and_updates, color: AppTheme.accentGold),
-                    SizedBox(width: 12),
+                    const Icon(Icons.tips_and_updates, color: AppTheme.accentGold),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Acércate a la ubicación indicada para desbloquear.',
-                        style: TextStyle(color: Colors.white70),
+                        AppLocalizations.of(context)!.approachLocationHint,
+                        style: const TextStyle(color: Colors.white70),
                       ),
                     ),
                   ],

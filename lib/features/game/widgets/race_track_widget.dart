@@ -10,6 +10,7 @@ import '../services/race_logic_service.dart';
 import 'power_selector_bottom_sheet.dart';
 import 'player_group_selector.dart';
 import '../../../shared/widgets/loading_indicator.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// RaceTrackWidget displays the race progress with interactive avatar selection.
 ///
@@ -64,11 +65,10 @@ class RaceTrackWidget extends StatelessWidget {
     Future<void> handleAvatarTap(RacerViewModel vm) async {
       if (isReadOnly) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-                '⛔ Ya terminaste la carrera. No puedes usar poderes en la sala de espera.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.waitingRoomNoPowers),
             backgroundColor: Colors.grey,
-            duration: Duration(seconds: 2),
+            duration: const Duration(seconds: 2),
           ),
         );
         return;
@@ -99,10 +99,10 @@ class RaceTrackWidget extends StatelessWidget {
           selectedRacer.data.completedCluesCount >= totalClues;
       if (isTargetFinished) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('⛔ Este jugador ya terminó la carrera.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.playerAlreadyFinished),
             backgroundColor: Colors.grey,
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
           ),
         );
         return;
@@ -118,8 +118,8 @@ class RaceTrackWidget extends StatelessWidget {
       final selectedPower = await PowerSelectorBottomSheet.show(
         context: context,
         targetName: selectedRacer.isMe
-            ? 'Ti mismo'
-            : (selectedRacer.data.label ?? 'Rival'),
+            ? AppLocalizations.of(context)!.yourself
+            : (selectedRacer.data.label ?? AppLocalizations.of(context)!.rival),
         isTargetSelf: isTargetSelf,
         inventory: me.inventory,
       );
@@ -131,7 +131,7 @@ class RaceTrackWidget extends StatelessWidget {
         context: context,
         powerSlug: selectedPower.id,
         targetId: selectedRacer.data.id,
-        targetName: selectedRacer.data.label ?? 'Rival',
+        targetName: selectedRacer.data.label ?? AppLocalizations.of(context)!.rival,
         isTargetSelf: isTargetSelf,
         playerProvider: playerProvider,
         effectProvider: effectProvider,
@@ -179,7 +179,7 @@ class RaceTrackWidget extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          '🏁 CARRERA EN VIVO',
+                          AppLocalizations.of(context)!.liveRace,
                           style: TextStyle(
                             color: AppTheme.accentGold,
                             fontWeight: FontWeight.w900,
@@ -204,9 +204,9 @@ class RaceTrackWidget extends StatelessWidget {
                                 color: AppTheme.dangerRed.withOpacity(0.5)),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Text(
-                            'RENDIRSE',
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.surrender,
+                            style: const TextStyle(
                               color: AppTheme.dangerRed,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
@@ -222,7 +222,7 @@ class RaceTrackWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 4, bottom: 8),
                     child: Text(
-                      '👆 Toca un avatar para usar poderes',
+                      AppLocalizations.of(context)!.tapAvatarHint,
                       style: TextStyle(
                         color: Colors.white60,
                         fontSize: 10,
@@ -279,9 +279,9 @@ class RaceTrackWidget extends StatelessWidget {
                                       color: Colors.black, size: 24),
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
-                                  "META",
-                                  style: TextStyle(
+                                Text(
+                                  AppLocalizations.of(context)!.finishLine,
+                                  style: const TextStyle(
                                       color: Colors.white60,
                                       fontSize: 8,
                                       fontWeight: FontWeight.w900,
@@ -295,7 +295,7 @@ class RaceTrackWidget extends StatelessWidget {
                           Positioned(
                               left: 0,
                               top: trackTop + 5,
-                              child: Text("START",
+                              child: Text(AppLocalizations.of(context)!.startLine,
                                   style: TextStyle(
                                       fontSize: 8,
                                       color: currentTextSec.withOpacity(0.5)))),
@@ -343,15 +343,15 @@ class RaceTrackWidget extends StatelessWidget {
                     color: Colors.black.withOpacity(0.5),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const LoadingIndicator(fontSize: 14),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         Text(
-                          'Ejecutando poder...',
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.executingPower,
+                          style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 12,
                           ),
@@ -395,8 +395,8 @@ class RaceTrackWidget extends StatelessWidget {
 
       if (result == PowerUseResult.error) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se pudo lanzar el poder'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.powerLaunchError),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -404,15 +404,15 @@ class RaceTrackWidget extends StatelessWidget {
         // Handled by SabotageOverlay via PowerEffectProvider.notifyAttackBlocked()
       } else if (result == PowerUseResult.gameFinished) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('¡Carrera terminada! No puedes usar poderes.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.raceFinishedNoPowers),
             backgroundColor: Colors.grey,
           ),
         );
       } else if (result == PowerUseResult.targetFinished) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('El objetivo ya terminó la carrera.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.targetAlreadyFinished),
             backgroundColor: Colors.grey,
           ),
         );
@@ -673,7 +673,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    vm.isMe ? 'TÚ' : _getShortName(vm.data.label ?? 'J'),
+                    vm.isMe ? AppLocalizations.of(context)!.youLabel : _getShortName(vm.data.label ?? AppLocalizations.of(context)!.rival),
                     style: TextStyle(
                       color: vm.isMe ? Colors.black : currentText,
                       fontSize: 8,
@@ -767,8 +767,8 @@ class _LiveIndicatorState extends State<_LiveIndicator>
                   color: const Color(0xFFE33E5D).withOpacity(0.4),
                   blurRadius: 8)
             ]),
-        child: const Text(
-          'LIVE',
+        child: Text(
+          AppLocalizations.of(context)!.liveLabel,
           style: TextStyle(
             color: Colors.white,
             fontSize: 9,
@@ -864,8 +864,8 @@ class _PowerExecutedDialogState extends State<_PowerExecutedDialog>
                     child: Text(
                       widget.customTitle ??
                           (widget.isAttack
-                              ? '¡ATAQUE ENVIADO!'
-                              : '¡PODER ACTIVADO!'),
+                              ? AppLocalizations.of(context)!.attackSent
+                              : AppLocalizations.of(context)!.powerActivatedLabel),
                       style: TextStyle(
                         color: widget.customColor ?? AppTheme.accentGold,
                         fontSize: 20,
@@ -880,8 +880,8 @@ class _PowerExecutedDialogState extends State<_PowerExecutedDialog>
                       color: Colors.transparent,
                       child: Text(
                         widget.isAttack
-                            ? 'Objetivo: ${widget.targetName}'
-                            : 'Aplicado a: ${widget.targetName}',
+                            ? AppLocalizations.of(context)!.targetLabel(widget.targetName)
+                            : AppLocalizations.of(context)!.appliedToLabel(widget.targetName),
                         style:
                             const TextStyle(color: Colors.white, fontSize: 10),
                       ),

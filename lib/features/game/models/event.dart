@@ -2,8 +2,8 @@ import 'package:latlong2/latlong.dart';
 
 class GameEvent {
   final String id;
-  final String title;
-  final String description; // Esta sería la "pista para solucionar el puzzle"
+  final dynamic title; // String or Map<String, dynamic>
+  final dynamic description; // String or Map<String, dynamic>
   final String locationName;
   final double latitude;
   final double longitude;
@@ -64,11 +64,25 @@ class GameEvent {
   bool get isActive => status == 'active';
   bool get isPending => status == 'pending';
 
+  String getLocalizedTitle(String locale) {
+    if (title is Map) {
+      return title[locale] ?? title['es'] ?? title['en'] ?? '';
+    }
+    return title.toString();
+  }
+
+  String getLocalizedDescription(String locale) {
+    if (description is Map) {
+      return description[locale] ?? description['es'] ?? description['en'] ?? '';
+    }
+    return description.toString();
+  }
+
   factory GameEvent.fromJson(Map<String, dynamic> json) {
     return GameEvent(
       id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
+      title: json['title'],
+      description: json['description'],
       locationName: json['location_name'] ?? '',
       latitude: (json['latitude'] is num)
           ? (json['latitude'] as num).toDouble()
@@ -138,8 +152,8 @@ class GameEvent {
 
   GameEvent copyWith({
     String? id,
-    String? title,
-    String? description,
+    dynamic title,
+    dynamic description,
     String? locationName,
     double? latitude,
     double? longitude,

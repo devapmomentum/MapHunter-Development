@@ -1,0 +1,1786 @@
+{
+  "@@locale": "en",
+  "languageChanged": "Language changed to English",
+  "loginTitle": "START YOUR ADVENTURE",
+  "emailLabel": "EMAIL",
+  "passwordLabel": "PASSWORD",
+  "forgotPassword": "Forgot your password?",
+  "loginButton": "LOG IN",
+  "loadingPhrases": "Calibrating compass...,Deciphering ancient maps...,Hiding treasures...,Summoning spirits...,Sharpening swords...",
+  "treasureHunt": "Treasure Hunt ☘️",
+  "emailHint": "Enter your email",
+  "emailInvalid": "Invalid email",
+  "passwordHint": "Enter your password",
+  "passwordTooShort": "Minimum 6 characters",
+  "tutorialWelcomeTitle": "WELCOME AGENT!",
+  "tutorialWelcomeDesc": "You are inside the Asthoria Protocol. Your goal: collect the Golden Clovers before your rivals.",
+  "tutorialBaseTitle": "THIS IS YOUR BASE",
+  "tutorialBaseDesc": "Here you will see your progress, lives and access to all system sections: Clues, Inventory and Ranking.",
+  "tutorialCluesTitle": "NOISE ON THE MAP",
+  "tutorialCluesDesc": "Each point on the map is a clue. Some are online (direct hacking) and others physical (you must search for the real QR).",
+  "tutorialRaceTitle": "THE RACE",
+  "tutorialRaceDesc": "Observe the upper track: it shows in real time your position relative to other players. Don't let them catch you!",
+  "tutorialShopTitle": "POWER MARKET",
+  "tutorialShopDesc": "Use your coins to buy tactical advantages. Shields block attacks and Sabotages slow others down.",
+  "tutorialArsenalTitle": "YOUR ARSENAL",
+  "tutorialArsenalDesc": "From here you can activate your powers. Tap an item to use it at the right moment of the game.",
+  "tutorialHackTitle": "HACKING SYSTEM",
+  "tutorialHackDesc": "Each clue is a different mission. Solve it quickly to get the Golden Clover of this area.",
+  "tutorialDangerTitle": "DANGER ZONE",
+  "tutorialDangerDesc": "If you fail or time runs out, you will lose a life. Upon reaching 0 lives, you will be temporarily out of the track.",
+  "tutorialRankingTitle": "LEADERBOARD",
+  "tutorialRankingDesc": "Here you will see who dominates the city. The accumulated XP determines your level and prestige as an Agent.",
+  "tutorialScenariosTitle": "SCENARIOS SCREEN",
+  "tutorialScenariosDesc": "Here all available events appear. Select one to enter the race.",
+  "tutorialEventStatusTitle": "EVENT STATUS",
+  "tutorialEventStatusDesc": "Events can be ACTIVE (you can play now), PENDING (not started yet) or COMPLETED (already finished).",
+  "tutorialGeoTitle": "GEOLOCATION",
+  "tutorialGeoDesc": "Some events require you to be near the physical location to enter. If 'Out of Range' appears, move closer to the starting point.",
+  "tutorialFrozenTitle": "FROZEN/UNFROZEN",
+  "tutorialFrozenDesc": "If an event appears frozen (with a lock icon), it means you don't yet meet the requirements to enter (it could be due to distance, full capacity, or not starting yet).",
+  "tutorialModeTitle": "MODE SELECTION",
+  "tutorialModeDesc": "MapHunter has two game modes: ON-SITE (you must be at the physical location) and ONLINE (play from anywhere).",
+  "tutorialPresentialTitle": "ON-SITE MODE",
+  "tutorialPresentialDesc": "This mode requires you to be physically at the clue locations. Use your GPS to navigate and find the real QR codes.",
+  "tutorialOnlineTitle": "ONLINE MODE",
+  "tutorialOnlineDesc": "Play from your home. All missions are digital and don't require moving. Perfect for practicing or competing from a distance.",
+  "tutorialHotColdTitle": "HOT/COLD SYSTEM",
+  "tutorialHotColdDesc": "In on-site mode, your screen will tell you how close you are to the QR code. Follow the temperature indications to find it.",
+  "tutorialNavigationTitle": "NAVIGATING TO TARGET",
+  "tutorialNavigationDesc": "FROZEN means very far (500m+), COLD (200m+), WARM (50m+), HOT (10m+). When you see 'HERE IT IS!' it means you arrived.",
+  "tutorialInZoneTitle": "IN THE ZONE",
+  "tutorialInZoneDesc": "When you are less than 20 meters away, the 'SCAN NOW' button will appear. Look for the physical QR code and scan it to unlock the event.",
+  "tutorialClueScannerTitle": "SCANNING CLUES",
+  "tutorialClueScannerDesc": "You are already in the game. Each point on the map is a clue you must complete. Navigate to it using the hot/cold system.",
+  "tutorialLlegasteTitle": "ARRIVED AT THE ZONE",
+  "tutorialLlegasteDesc": "When you are close (less than 35m), the 'SCAN CODE' button will appear. Look for the physical QR and scan it to unlock the mission.",
+  "tutorialChallengeTitle": "COMPLETE THE CHALLENGE",
+  "tutorialChallengeDesc": "After scanning, you will solve a mission. If you complete it, you win the Golden Clover of that clue. Watch your lives!",
+  "tutorialSpectatorTitle": "YOU ARE WATCHING",
+  "tutorialSpectatorDesc": "In spectator mode you can follow the race of other players in real time. Choose your favorite!",
+  "tutorialBettingTitle": "BETTING POT",
+  "tutorialBettingDesc": "You can bet clovers on your favorite player. If they win, you win too. Watch how the total prize goes up!",
+  "tutorialSabotageTitle": "TACTICAL SABOTAGE",
+  "tutorialSabotageDesc": "From the spectator shop you can buy powers to slow down players you don't want to win. You control the chaos!",
+  "tutorialPodioTitle": "THE PODIUM",
+  "tutorialPodioDesc": "Follow the ranking in real time. The top three places will receive the biggest prizes of the event.",
+  "minigameSuccess": "Mission completed!",
+  "minijuego": "MISSION",
+  "minigameFailure": "FAILED!",
+  "minigameTimeUp": "Time's up!",
+  "minigameNoLives": "You've run out of lives. You cannot continue.",
+  "retry": "RETRY",
+  "exit": "EXIT",
+  "shop": "SHOP",
+  "back": "BACK",
+  "next": "NEXT",
+  "readyToPlay": "READY TO PLAY!",
+  "skipTutorial": "SKIP TUTORIAL",
+  "identityConfirmed": "IDENTITY CONFIRMED",
+  "pistas": "CLUES",
+  "items": "ITEMS",
+  "rank": "RANK",
+  "racePosition": "RACE POSITION",
+  "active": "ACTIVE",
+  "pending": "PENDING",
+  "completed": "Completed",
+  "congelado": "FROZEN",
+  "frio": "COLD",
+  "tibio": "WARM",
+  "caliente": "HOT",
+  "aquiEsta": "HERE IT IS!",
+  "presencial": "ON-SITE",
+  "online": "ONLINE",
+  "actual": "CURRENT",
+  "escanearAhora": "SCAN NOW",
+  "escanearCodigo": "SCAN CODE",
+  "vigilanciaActiva": "ACTIVE SURVEILLANCE",
+  "poteTotal": "TOTAL POT",
+  "apostarAhora": "BET NOW",
+  "congelar": "FREEZE",
+  "difuminar": "BLUR",
+  "saboteaRivales": "SABOTAGE RIVALS",
+  "oneLifeRemaining": "1 LIFE REMAINING",
+  "playerID": "PLAYER ID",
+  "whatDoYouWantToDo": "What do you want to do?",
+  "changeMode": "CHANGE MODE",
+  "logout": "LOGOUT",
+  "cancel": "Cancel",
+  "experienceXP": "EXPERIENCE (XP)",
+  "totalXP": "Total XP",
+  "clovers": "Clovers",
+  "won": "Won",
+  "visualization": "VISUALIZATION",
+  "autoTheme": "Auto Theme",
+  "autoThemeDesc": "Changes by time of day",
+  "darkMode": "Dark Mode",
+  "activated": "Activated",
+  "disabled": "Disabled",
+  "profileManagement": "PROFILE MANAGEMENT",
+  "changeAvatar": "Change Character / Avatar",
+  "editInfo": "Edit Information",
+  "adminPanel": "Admin Dashboard",
+  "supportAndAccount": "SUPPORT & ACCOUNT",
+  "supportCenter": "Support Center",
+  "supportCenterDesc": "For technical questions or account issues, contact our support team.",
+  "deleteAccount": "Permanently Delete Account",
+  "language": "Language",
+  "dontHaveAccount": "Don't have an account? ",
+  "register": "Register",
+  "selectYourMode": "SELECT YOUR MODE",
+  "howDoYouWantToParticipate": "How do you want to participate today?",
+  "presentialMode": "ON-SITE MODE",
+  "presentialModeDesc": "Live the adventure in the real world. Requires GPS and scanning QR codes in physical locations.",
+  "onlineMode": "ONLINE MODE",
+  "onlineModeDesc": "Participate from anywhere. Access via PIN code and digital missions.",
+  "localMode": "LOCAL MODE",
+  "localModeDesc": "Play at home with friends. Coming soon.",
+  "comingSoon": "Coming Soon",
+  "featureComingSoon": "The section \"{name}\" will be available very soon. Stay tuned for updates!",
+  "logoutConfirmTitle": "LOG OUT?",
+  "logoutConfirmDesc": "Are you sure you want to exit? You will have to log in again to play.",
+  "logoutOptionsDesc": "You can change your game mode or log out.",
+  "confirmExit": "EXIT",
+  "chooseYourAdventure": "CHOOSE YOUR ADVENTURE",
+  "treasureHuntDesc": "Embark on an exciting treasure hunt by solving intriguing clues to discover the great hidden prize!",
+  "all": "All",
+  "inProgress": "In Progress",
+  "upcoming": "Upcoming",
+  "finished": "Finished",
+  "noCompetitionsAvailable": "No competitions available",
+  "gameModes": "Modes",
+  "scenarios": "Scenarios",
+  "wallet": "Wallet",
+  "aboutUs": "About Us",
+  "terms": "Terms",
+  "support": "Support",
+  "knowUsTitle": "About Us",
+  "knowUsDesc": "MapHunter is an augmented reality treasure hunt experience. Explore, solve clues and compete for amazing prizes!",
+  "totalXPLabel": "Total XP",
+  "cloversLabel": "Clovers",
+  "wonEventsLabel": "Won",
+  "rankNovice": "Novice",
+  "rankSpeedrunner": "Speedrunner",
+  "rankWarrior": "Warrior",
+  "rankStrategist": "Strategist",
+  "rankBalanced": "Balanced",
+  "inventory": "Inventory",
+  "liveFeed": "Live Feed",
+  "sabotage": "Sabotages",
+  "profile": "Profile",
+  "local": "Local",
+  "exitEvent": "Exit Event",
+  "exitEventDesc": "Are you sure you want to exit the current event? Your progress will be saved, but you will momentarily leave the race.",
+  "understood": "UNDERSTOOD",
+  "helpCenter": "Help Center",
+  "needHelp": "Need help with the Asthoria protocol?",
+  "contactSupport": "Contact Technical Support",
+  "termsAndConditions": "terms and conditions of use.",
+  "contactingSystem": "Contacting the central system...",
+  "saveChanges": "SAVE CHANGES",
+  "profileUpdated": "Profile updated successfully",
+  "emailChangeTitle": "Email Change",
+  "emailChangeDesc": "By changing your email, a verification email will be sent. You will not be able to participate in events until you verify it.\\n\\nDo you wish to continue?",
+  "yesChange": "YES, CHANGE",
+  "emailVerificationSent": "A verification email was sent to your new email. Verify it to continue playing.",
+  "enterPassword": "You must enter your password",
+  "delete": "Delete",
+  "temporaryStamps": "TEMPORARY STAMPS",
+  "collectStampsHint": "Start a vision to collect stamps",
+  "editProfile": "EDIT PROFILE",
+  "fullName": "FULL NAME",
+  "enterName": "Enter your name",
+  "bannedWordsError": "The name contains forbidden words",
+  "invalidEmailFormat": "Invalid email format",
+  "enterEmail": "Enter your email",
+  "errorTitle": "Error",
+  "errorDesc": "We have detected a system anomaly. We are working to restore the connection.",
+  "completedClue": "Clue Completed",
+  "clueAlreadyCompleted": "You already completed this challenge!",
+  "missionCompleted": "MISSION COMPLETED!",
+  "clueLoadError": "Error loading clues",
+  "noCluesAvailable": "No clues available",
+  "completePreviousClueFirst": "You must complete the previous clue first.",
+  "unlock": "UNLOCK",
+  "scanQrToUnlockDesc": "To access this mission, you must find the QR code at the physical location.",
+  "scanQr": "SCAN QR",
+  "incorrectQrCode": "Incorrect QR code for this mission.",
+  "competitionFinished": "COMPETITION FINISHED!",
+  "podiumSyncWait": "Podium synchronization may take a few moments. Exit and re-enter the event to see updated results.",
+  "yourPosition": "YOUR POSITION",
+  "loadingYourPosition": "Loading your position...",
+  "didNotParticipate": "You did not participate in this competition.\nHere is the final podium:",
+  "racePodium": "RACE PODIUM",
+  "podiumSyncError": "Podium synchronization failed. Exit and re-enter the competition to see respective positions.",
+  "cluesCompleted": "{count} Clues completed",
+  "backToStart": "BACK TO START",
+  "syncingPodium": "Syncing podium results...",
+  "betOutcomeLoadError": "Could not load betting results.",
+  "calculatingBetOutcome": "Calculating betting results...",
+  "wonTheBet": "You won the bet",
+  "lostTheBet": "You lost the bet",
+  "pool": "Pool",
+  "winnersLabel": "Winners",
+  "payoutPerTicket": "Payout per ticket",
+  "runnerCommission": "Runner commission",
+  "yourWinnings": "Your winnings",
+  "champion": "You are the Champion!",
+  "podiumDeserved": "Well Deserved Podium!",
+  "raceCompleted": "Race Completed!",
+  "exitCompetitionTitle": "Exit competition?",
+  "exitCompetitionDesc": "Your progress will not be lost.",
+  "challengeCompleted": "CHALLENGE COMPLETED!",
+  "waitingForFinalResults": "Waiting for final results...",
+  "rankLabel": "RANK",
+  "liveLeaderboard": "LIVE LEADERBOARD",
+  "live": "LIVE",
+  "liveActivity": "LIVE ACTIVITY",
+  "updating": "Updating...",
+  "noRecentActivity": "No recent activity",
+  "locked": "Locked",
+  "resetEmailSent": "Transmission sent. Check your email.",
+  "yourIdentity": "YOUR IDENTITY",
+  "identityTutorialDesc": "Enter your ID and phone correctly. These data are vital to validate your identity in the guild.",
+  "accessData": "ACCESS DATA",
+  "accessDataTutorialDesc": "Your email and password will be your unique credentials to enter the world of MapHunter. Do not share them!",
+  "guildTerms": "GUILD TERMS",
+  "guildTermsTutorialDesc": "Read carefully and accept the rules of the game to be able to register and start your adventure.",
+  "acceptTermsWarning": "You must accept the terms and conditions to continue.",
+  "registrationSuccess": "Registration successful!",
+  "checkEmailToActivate": "Please, check your email to activate your account before logging in.",
+  "existingData": "Existing Data",
+  "existingDataDesc": "An account is already registered with this email or phone. Please, try to log in or recover your password.",
+  "createAccount": "CREATE ACCOUNT",
+  "joinAdventure": "Join the adventure ☘️",
+  "idPassportLabel": "ID / PASSPORT",
+  "idHint": "Enter your identification",
+  "idTooShort": "Minimum 5 characters",
+  "fullNameLabel": "FULL NAME",
+  "fullNameHint": "Enter your name",
+  "fullNameInvalid": "Enter First and Last Name",
+  "nameBannedWords": "The name contains banned words",
+  "confirmPasswordLabel": "CONFIRM PASSWORD",
+  "confirmPasswordHint": "Confirm your password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "iAcceptThe": "I accept the ",
+  "explorerName": "EXPLORER",
+  "explorerDesc": "Expert in legendary maps and compasses.",
+  "hackerName": "HACKER",
+  "hackerDesc": "Capable of deciphering any network code.",
+  "warriorName": "CYBER WARRIOR",
+  "warriorDesc": "Brute strength and increased reflexes.",
+  "specialistName": "SPECIALIST",
+  "specialistDesc": "Uses VR vision to see the invisible.",
+  "explorerFemaleName": "EXPLORER",
+  "explorerFemaleDesc": "Searches for relics in the unknown.",
+  "hackerFemaleName": "CYBER-HACKER",
+  "hackerFemaleDesc": "Master of the network with lethal elegance.",
+  "warriorFemaleName": "NEON ASSASSIN",
+  "warriorFemaleDesc": "Silent as an electric shadow.",
+  "specialistFemaleName": "SPECIALIST",
+  "specialistFemaleDesc": "Cutting-edge technology at your service.",
+  "chooseYourIdentity": "CHOOSE YOUR IDENTITY",
+  "confirmIdentity": "CONFIRM IDENTITY",
+  "storyLine1": "Year 2084. The digital and physical worlds have merged.",
+  "storyLine2": "Beneath the neon streets of the city, secrets of a forgotten era are hidden.",
+  "storyLine3": "You, an elite Hunter, have been summoned to recover the Red Relics.",
+  "storyLine4": "The administrator has approved your incursion. You are in.",
+  "storyLine5": "Remember: Time is money, and rivals do not forgive.",
+  "storyLine6": "Your search begins now!",
+  "incomingMailContinue": "INCOMING MAIL... [CONTINUE]",
+  "startMission": "START MISSION",
+  "passwordUpdatedSuccess": "Password updated successfully!",
+  "resetAccess": "RESET ACCESS",
+  "enterNewSecurityKey": "Enter your new security key",
+  "newPasswordLabel": "NEW PASSWORD",
+  "updatePasswordButton": "UPDATE PASSWORD",
+  "cancelAndBackToLogin": "CANCEL AND BACK TO LOGIN",
+  "requiredField": "This field is required",
+  "verificationRequired": "VERIFICATION REQUIRED",
+  "verificationEmailDesc": "You must verify your email before participating in events. Check your inbox.",
+  "editEmail": "EDIT EMAIL",
+  "iVerified": "I VERIFIED",
+  "emailVerifiedSuccess": "Email verified! You can now participate.",
+  "emailNotVerified": "Your email is not verified yet. Check your inbox.",
+  "joinAsPlayer": "JOIN AS PLAYER",
+  "playerMode": "PLAYER MODE",
+  "spectatorMode": "SPECTATOR MODE",
+  "warning": "WARNING!",
+  "enterAsSpectator": "ENTER AS SPECTATOR",
+  "viewPodium": "VIEW PODIUM",
+  "enterEvent": "ENTER EVENT",
+  "registerFree": "REGISTER (FREE)",
+  "registerWithFee": "REGISTER",
+  "loot": "LOOT",
+  "bets": "BETS",
+  "inProgressCaps": "IN PROGRESS",
+  "waitingAdmin": "WAITING FOR ADMIN",
+  "maxPlayersLabel": "MAX",
+  "finishedCaps": "FINISHED",
+  "phoneNumberLabel": "PHONE NUMBER",
+  "selectCountry": "SELECT YOUR COUNTRY",
+  "searchCountry": "Search country or code...",
+  "protocolVersion": "ASTHORIA PROTOCOL v1.0.5",
+  "by": "BY",
+  "createAccountCaps": "CREATE ACCOUNT",
+  "treasureHuntEmoji": "Treasure Hunt ☘️",
+  "trainingMode": "TRAINING MODE",
+  "playPractice": "PLAY PRACTICE",
+  "missionTraining": "MISSION: TRAINING",
+  "practiceArena": "Practice Arena",
+  "currentStation": "CURRENT STATION",
+  "scanningStation": "SCANNING STATION...",
+  "yourEquipment": "YOUR EQUIPMENT",
+  "selectTacticalModule": "Select a tactical module to activate it.",
+  "digitalShield": "Digital Shield",
+  "blockNextSabotage": "Blocks the next sabotage from an opponent.",
+  "use": "USE",
+  "emptyInventory": "Empty Inventory",
+  "defenseModuleActivated": "Defense Module Activated!",
+  "system": "SYSTEM",
+  "continue_": "CONTINUE",
+  "playMinigame": "PLAY MISSION",
+  "viewRanking": "VIEW RANKING",
+  "okLetsGo": "OK, LET'S GO",
+  "finishAndPlay": "FINISH AND PLAY",
+  "welcomeRecruit": "Welcome, Recruit! This is a simulation of a real event. Your goal is to find stations and earn XP.",
+  "readRiddle": "First, read the riddle in the 'Clues' tab. It will tell you where the hidden network node is.",
+  "reachedStation": "You have reached the station! Simulate scanning the QR code to unlock the mission.",
+  "overcomeChallenge": "Overcome this challenge to advance. Bots are playing at the same time, don't delay!",
+  "excellentXP": "Excellent! You have earned XP. See how you've climbed the Ranking against the other bots.",
+  "realGamePowers": "In the real game, others can attack you. I've given you a 'Shield' in your inventory. Protect yourself.",
+  "readyForRealArena": "You are ready for the real arena. Complete your training and dominate the network.",
+  "sabotageBlocked": "🛡️ SABOTAGE BLOCKED! Your shield protected you from the attack.",
+  "frozenBotAttack": "⚠️ FROZEN! You didn't protect yourself in time from the bot's attack.",
+  "accountBlocked": "Account Blocked",
+  "accountBlockedDesc": "Your account has been blocked for 5 minutes due to suspicious activity. You will not be able to participate in missions during this time.",
+  "removeBanAdmin": "REMOVE BAN (ADMIN)",
+  "serverError": "Server Error",
+  "couldNotStartMinigame": "We could not start the mission. Code: {error}",
+  "@couldNotStartMinigame": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "accessDenied": "⛔ Access Denied",
+  "bannedFromCompetition": "You have been banned from this competition by an administrator.",
+  "changeClue": "Change Clue",
+  "surrenderTitle": "SURRENDER?",
+  "surrenderDesc": "Too bad! If you surrender, you will NOT be able to unlock the next clue because you didn't solve this challenge.",
+  "missionCanceled": "MISSION CANCELED",
+  "lostLifeDesc": "You have lost a life (-1 ❤️). Retry when you are ready.",
+  "validatingResult": "Validating result...",
+  "connectionError": "Connection error",
+  "couldNotValidateResult": "Could not validate the result. You must retry the mission.",
+  "suspiciousActivity": "Suspicious Activity",
+  "suspiciousActivityDesc": "Something suspicious has been detected, do not try it again or you will be permanently banned.",
+  "removeBansFlagsAdmin": "REMOVE BANS / FLAGS (ADMIN)",
+  "permanentlyBanned": "Permanently Banned",
+  "permanentlyBannedDesc": "You have been permanently banned from the system due to repeated suspicious activity. This is a final measure.",
+  "sessionExpired": "Session expired",
+  "sessionExpiredDesc": "Your session expired. You must retry the mission.",
+  "unstableConnection": "Unstable connection",
+  "unstableConnectionDesc": "Your connection changed during the mission. Make sure you have a stable connection and try again.",
+  "validationFailed": "Validation failed",
+  "decipherCode": "Decipher the code",
+  "guessImage": "Guess the image",
+  "solveChallenge": "Solve the challenge!",
+  "instrSlidingPuzzle": "Sort the numbers (1 to 8)",
+  "instrTicTacToe": "Beat the Noughts and Crosses",
+  "instrHangman": "Guess the word",
+  "instrTetris": "Complete the lines",
+  "instrFindDifference": "Find the extra icon and tap that box",
+  "instrFlags": "Guess the flags",
+  "instrMinesweeper": "Clear the mines",
+  "instrSnake": "Handle the little snake",
+  "instrBlockFill": "Fill the blocks",
+  "instrMemorySequence": "Remember the sequence",
+  "instrDrinkMixer": "Match the cocktail",
+  "instrFastNumber": "Capture the number",
+  "instrBagShuffle": "Follow the bag",
+  "instrEmojiMovie": "Guess the movie",
+  "instrVirusTap": "Smash the viruses!",
+  "instrDroneDodge": "Dodge obstacles",
+  "instrHolographicPanels": "Choose the highest value",
+  "instrMissingOperator": "Complete the equation",
+  "instrPrimeNetwork": "Only prime numbers",
+  "instrPercentageCalculation": "Calculate the percentage",
+  "instrChronologicalOrder": "Sort by date",
+  "instrCapitalCities": "Select the capital",
+  "instrTrueFalse": "True or False",
+  "deleteAccountConfirmTitle": "Permanently Delete Account",
+  "deleteAccountWarning": "This action will PERMANENTLY remove:",
+  "deleteAccountItems": "• All your progress\n• Your items and coins\n• Your event history\n• All your data",
+  "enterPasswordToDelete": "Enter your password:",
+  "passwordHintDelete": "Password",
+  "accountDeletedSuccess": "Your account has been permanently deleted.",
+  "wrongPassword": "Incorrect password",
+  "spectatorWarningTitle": "WARNING!",
+  "spectatorWarningDesc": "In spectator mode you cannot win prizes or complete clues. You will only be a witness to the race. Do you wish to continue?",
+  "howToParticipate": "How do you want to participate in this adventure?",
+  "recharge": "RECHARGE",
+  "withdraw": "WITHDRAW",
+  "recentHistory": "RECENT HISTORY",
+  "viewAll": "View All",
+  "noRecentTransactions": "No recent transactions",
+  "cancelOrder": "Cancel Order",
+  "cancelOrderConfirm": "Are you sure you want to cancel this pending order?",
+  "yesCancel": "Yes, Cancel",
+  "orderCancelled": "Order cancelled",
+  "withdrawalCancelled": "Withdrawal cancelled and clovers returned",
+  "cancelError": "Error cancelling",
+  "rechargeMaintenance": "Recharge Maintenance",
+  "rechargeMaintenanceDesc": "The recharge system is temporarily under maintenance. Try again later.",
+  "trebolesTitle": "CLOVERS:",
+  "underMaintenance": "Under Maintenance",
+  "maintenanceMessage": "The recharge system is temporarily under maintenance.\n\nIt will be available again soon. Sorry for the inconvenience.",
+  "buyClovers": "Buy Clovers",
+  "selectPlan": "Select a clover plan:",
+  "pay": "Pay",
+  "payWithCard": "Pay with Card",
+  "savedCardUsed": "Your saved card will be used",
+  "useAnother": "Use another",
+  "useSaved": "Use saved",
+  "saveCard": "Save card for future payments",
+  "saveCardSub": "Your next recharge will be faster",
+  "withdrawClovers": "Withdraw Clovers",
+  "selectWithdrawAmount": "Select how many clovers you want to withdraw:",
+  "cost": "Cost",
+  "no": "No",
+  "completeData": "COMPLETE DATA",
+  "paymentProfileUpdateDesc": "To perform mobile payment operations, we need to complete your profile with valid data.",
+  "typeLabel": "Type",
+  "idRifNumbers": "ID / RIF (Numbers)",
+  "required": "Required",
+  "invalid": "Invalid",
+  "save": "SAVE",
+  "paymentProfileUpdated": "Payment profile updated",
+  "addPagoMovil": "ADD MOBILE PAYMENT",
+  "addPaypal": "ADD PAYPAL",
+  "pagoMovil": "MOBILE PAYMENT",
+  "paypal": "PAYPAL",
+  "linkedDataDesc": "This data will be linked for your withdrawals:",
+  "selectBank": "Select your bank",
+  "issuingBank": "Issuing Bank",
+  "enterPaypalEmail": "Enter your PayPal account email:",
+  "paypalEmailLabel": "PayPal Email",
+  "paypalEmailRequired": "Email is required",
+  "paypalEmailInvalid": "Invalid email",
+  "paypalEmailWarning": "Make sure it's your main PayPal email to avoid delays.",
+  "selectBankError": "Please select a bank",
+  "paymentMethodAdded": "Payment method added successfully",
+  "editPagoMovil": "EDIT MOBILE PAYMENT",
+  "changeBank": "Change bank",
+  "selectBankLabel": "Select Bank",
+  "update": "UPDATE",
+  "pagoMovilUpdated": "Mobile Payment updated",
+  "selectWithdrawalMethod": "Select Withdrawal Method",
+  "noWithdrawalMethods": "No withdrawal methods available",
+  "addMethod": "Add Method",
+  "addStripe": "Add Stripe",
+  "stripeConfigSubtitle": "Set up your email for international withdrawals",
+  "linkedStripeAccount": "Linked Stripe Account",
+  "linkedStripeSubtitle": "Direct automatic transfer",
+  "stripe": "Stripe",
+  "emailNotConfigured": "Email not configured",
+  "phoneNotConfigured": "Phone not configured",
+  "pagoMovilBank": "Mobile Payment - Bank",
+  "addStripeTitle": "STRIPE CONFIGURATION",
+  "addPaypalTitle": "PAYPAL CONFIGURATION",
+  "emailLabelWithPlatform": "Email of your {platform} account",
+  "securityWithdrawalWarning": "For security, you can only withdraw to accounts associated with your registered identity.",
+  "incompleteProfileError": "Incomplete profile (DNI and Phone required for Mobile Payment)",
+  "withdrawalMethodAdded": "Withdrawal method added",
+  "deleteMethodError": "Error deleting method",
+  "buyCoins": "Buy Coins",
+  "buyCoinsSubtitle": "Use your clovers to get coins",
+  "notEnoughClovers": "You don't have enough clovers for this plan.",
+  "obtainedCoins": "You have obtained {amount} coins!",
+  "transactionError": "Transaction error: {error}",
+  "confirmPurchase": "Confirm Purchase",
+  "exchangeConfirm": "Do you want to exchange {clovers} clovers for {coins} coins?",
+  "exchange": "Exchange",
+  "placeBets": "Place Bets",
+  "insufficientCloversForBet": "Insufficient clover balance for this bet.",
+  "betsPlacedSuccess": "Bets placed successfully!",
+  "betFailed": "Bet failed",
+  "insufficientClovers": "You don't have enough clovers for this amount",
+  "invalidBetAmount": "Invalid bet amount",
+  "noRacersAvailable": "No racers available",
+  "cluesLabel": "Clues",
+  "betStatusBet": "BET",
+  "totalToPay": "Total to pay:",
+  "betButton": "BET ({count})",
+  "updateRequiredTitle": "Update Required!",
+  "updateRequiredDesc": "Your current version ({current}) is no longer compatible. Please download version {min} or higher to continue playing.",
+  "downloadNewVersion": "DOWNLOAD NEW VERSION",
+  "contactAdminForLink": "Contact the administrator to get the download link.",
+  "noLivesTitle": "NO LIVES!",
+  "noLivesMessage": "Your last life has been stolen!\nYou need to buy more lives to continue.",
+  "lifeStealBanner": "¡{name} has taken a life from you!",
+  "giftReceivedBanner": "🎁 You have received a gift!",
+  "blurAttemptBanner": "🌫️ {name} tried to blur you!",
+  "blurSuccessBanner": "🌫️ {name} blurred your vision!",
+  "spectatorName": "A spectator",
+  "accountSuspended": "Account Suspended",
+  "verificationEmailResent": "Verification email resent",
+  "recoverAccess": "RECOVER ACCESS",
+  "recoverAccessDesc": "If you lost access to your account, enter your email to receive a recovery link.",
+  "guildEmail": "GUILD EMAIL",
+  "locationRequired": "Location permissions are required to participate",
+  "locationRequiredDesc": "To identify clues and participate in events, we need access to your location.",
+  "activateLocation": "ACTIVATE LOCATION",
+  "skipForNow": "SKIP FOR NOW",
+  "close": "CLOSE",
+  "loading": "LOADING...",
+  "reload": "RELOAD",
+  "missionAvailable": "MISSION AVAILABLE",
+  "sendLink": "SEND LINK",
+  "userNotIdentifiedError": "User not identified. Please log in again.",
+  "paidEventTitle": "💰 Paid Event",
+  "eventCostLabel": "This event costs",
+  "yourBalanceLabel": ".\n\nYour balance:",
+  "payAndEnter": "PAY AND ENTER",
+  "insufficientBalanceTitle": "Insufficient Balance",
+  "onlyHaveLabel": ".\nYou only have",
+  "availableLabel": "Available",
+  "goToWallet": "GO TO WALLET",
+  "goToProfile": "GO TO PROFILE",
+  "alreadyVerified": "I VERIFIED",
+  "backToScenarios": "BACK TO SCENARIOS",
+  "confirmEnrollment": "Confirm Enrollment",
+  "afterPaymentLabel": "After payment:",
+  "minigameNotImplemented": "Mission not implemented",
+  "redirectingToPlayerMode": "⚠️ Redirecting to Player mode...",
+  "redirectingToGameApproved": "Redirecting to the competition: request approved...",
+  "eventNotFound": "Event not found",
+  "gameFinished": "GAME FINISHED!",
+  "waitingRaceStart": "Waiting for the race to start...",
+  "spectatorTutorialTitle": "SPECTATOR MODE",
+  "spectatorTutorialWhatIs": "👁️ What is Spectator Mode?",
+  "spectatorTutorialWhatIsDesc": "Watch the race in real time without participating. You can see each player's progress, solved clues, and events that occur during the game.",
+  "spectatorTutorialPowers": "⚡ Powers and Sabotages",
+  "spectatorTutorialPowersDesc": "Buy powers in the Shop using clovers. Use your powers to sabotage players (freeze, blur, etc.) or send help (shields, invisibility). Tap a power from your inventory to use it.",
+  "spectatorTutorialCurrency": "💰 Game Currency",
+  "spectatorTutorialCurrencyDesc": "Clovers are the game currency. You can recharge them from the Wallet. Use them to buy powers and bet.",
+  "activityTab": "Activity",
+  "rankingTab": "Ranking",
+  "storeTab": "Store",
+  "myPowersTitle": "MY POWERS (Tap to use)",
+  "sendHelpTitle": "SEND HELP",
+  "sabotagePlayerTitle": "SABOTAGE PLAYER",
+  "chooseAllyToHelp": "Choose an ally to send {power}",
+  "chooseVictimToSabotage": "Choose a victim for {power}",
+  "noPlayersAvailable": "No players available",
+  "giftSentTo": "🎁 Gift sent to {name}!",
+  "attackBlockedByShield": "🛡️ Attack blocked by shield!",
+  "sabotagedPlayerWith": "You sabotaged {name} with {power}!",
+  "attackReflected": "The attack on {name} was reflected!",
+  "waitingActivity": "Waiting for activity...",
+  "exitSpectatorTitle": "Exit spectator mode?",
+  "exitSpectatorDesc": "You will lose the real-time view of the race.",
+  "exitSpectatorDescBet": "If you have active bets, they will remain valid. You can re-enter at any time.",
+  "myActiveBets": "My Active Bets",
+  "noBetsPlaced": "You haven't placed any bets on this event.",
+  "unknownRacer": "Unknown Racer",
+  "betAmountLabel": "Bet:",
+  "fakeGpsDetectedTitle": "Fake GPS Detected",
+  "fakeGpsDetectedDesc": "To play fair, you must disable fake location apps (Fake GPS).\n\nThe game will stop until you use your real location.",
+  "exitGame": "EXIT GAME",
+  "scannedCodeNotMatch": "The scanned code does not match.",
+  "codeNotMatch": "The code does not match.",
+  "tempFrozen": "FROZEN",
+  "tempCold": "COLD",
+  "tempWarm": "WARM",
+  "tempHot": "HOT",
+  "tempFound": "IT'S HERE!",
+  "enterSixDigits": "Enter the 6 digits",
+  "codeFoundTitle": "CODE FOUND!",
+  "unlockedScenarioDesc": "You have unlocked access to the scenario.",
+  "requestAccess": "REQUEST ACCESS",
+  "confirmRequestTitle": "Confirm Request",
+  "eventCostPrefix": "This event has a cost of ",
+  "requestButton": "REQUEST",
+  "stopSearchTitle": "STOP SEARCH?",
+  "stopSearchDesc": "If you exit now, you might lose the progress of your current search.",
+  "initialClueTitle": "INITIAL CLUE",
+  "metersFromTarget": "{meters}m from target",
+  "restoreRealGps": "RESTORE REAL GPS",
+  "gpsIssuesPrompt": "GPS PROBLEMS? I'M HERE",
+  "youAreInZone": "YOU ARE IN THE ZONE!",
+  "scanEventQr": "Scan the event QR",
+  "waitingRoom": "WAITING ROOM",
+  "countdownFinished": "COUNTDOWN FINISHED",
+  "getReady": "GET READY",
+  "waitingPlayers": "WAITING FOR PLAYERS...",
+  "adventureStartsSoon": "ADVENTURE STARTS SOON",
+  "waitingPlayersDesc": "Starting when {min} players arrive\nor when the room is full.",
+  "waitingAdminDesc": "The countdown has ended.\nWaiting for admin signal to start the event...",
+  "treasureAwaitsDesc": "The treasure awaits the bravest.\nStay alert.",
+  "waitingManualStart": "WAITING FOR MANUAL START",
+  "startingSoon": "Starting soon...",
+  "minPlayersToStartLabel": "minimum players to start",
+  "adminMustPressPlay": "The admin must press ",
+  "participantsCount": "Participants: {count} / {max}",
+  "eventCancelled": "Event Cancelled",
+  "notEnoughPlayersDesc": "Not enough players joined before time ran out.\n\n{min} players were needed and only {count} joined.",
+  "backToRooms": "BACK TO ROOMS",
+  "daysLabel": "DAYS",
+  "hoursLabel": "HRS",
+  "minutesLabel": "MIN",
+  "secondsLabel": "SEC",
+  "timeRemaining": "TIME REMAINING",
+  "daysShort": "d",
+  "hoursShort": "h",
+  "minutesShort": "m",
+  "secondsShort": "s",
+  "requestSentMsg": "Request sent! Wait for admin approval.",
+  "alreadyRequestedMsg": "You already have a pending request for this event.",
+  "alreadyParticipantMsg": "You are already a participant of this event! You can start playing.",
+  "eventFullMsg": "Event full! The limit is {max} participants. You can enter as a spectator.",
+  "enterButton": "ENTER",
+  "suspendedMsg": "You have been suspended from this competition. You cannot participate.",
+  "unexpectedError": "Unexpected error: {error}",
+  "requestStatusTitle": "Request status",
+  "enterGame": "ENTER GAME",
+  "newRadioMessage": "NEW RADIO MESSAGE!",
+  "tuningFrequency": "Tuning frequency...",
+  "requestedAccessTo": "You have requested access to:",
+  "statusLabel": "STATUS:",
+  "participantsLabel": "PARTICIPANTS:",
+  "pendingStatus": "PENDING",
+  "rejectedStatus": "REJECTED",
+  "requestToJoin": "REQUEST TO JOIN",
+  "viewStatus": "VIEW STATUS",
+  "requestApproved": "REQUEST APPROVED!",
+  "enteringEvent": "Entering event...",
+  "welcomePlayer": "Welcome {name}!",
+  "competitionStartsIn": "THE COMPETITION STARTS IN:",
+  "competitionInProgress": "COMPETITION IN PROGRESS!",
+  "runForClues": "Run to find the clues!",
+  "wouldYouLikeToParticipate": "Would you like to participate?",
+  "sendRequestToAdmin": "Send your request for the administrator to review.",
+  "sendRequestButton": "SEND REQUEST",
+  "viewRequestStatus": "VIEW REQUEST STATUS",
+  "playerAlreadyFinished": "⛔ This player already finished the race.",
+  "couldNotLaunchPower": "Could not launch power",
+  "raceFinishedNoPowers": "Race finished! You cannot use powers.",
+  "targetFinishedRace": "The target already finished the race.",
+  "previousButton": "Previous",
+  "cancelButton": "Cancel",
+  "notEnoughCloves": "You don't have enough cloves. Refill in the shop.",
+  "invalidQrCode": "Invalid QR code",
+  "gameInitError": "Error initializing game.",
+  "emailVerifiedMsg": "Email verified successfully. Welcome!",
+  "emailNotVerifiedMsg": "You have not verified your email yet.",
+  "continueButton": "Continue",
+  "locationSearch": "Location Search",
+  "physicalPresenceRequired": "This clue requires physical presence.",
+  "clueCompletedMsg": "Clue completed successfully!",
+  "turboModeActivated": "TURBO MODE ACTIVATED! 🍊💨",
+  "notPrimeAlarm": "ALARM! Not a Prime. -1 Life",
+  "calculationError": "CALCULATION ERROR! -1 Life",
+  "incorrectAlarm": "INCORRECT! -1 Life",
+  "noFlagsLeft": "No flags left 🚩",
+  "errorMinusLife": "ERROR! -1 Life",
+  "failedKeepSearching": "You failed! Keep searching.",
+  "speedIncreased": "SPEED INCREASED!",
+  "crashMinusLife": "CRASH! -1 Life. Time restarted.",
+  "modesTitle": "MODES",
+  "howToPlayToday": "How do you want to play today?",
+  "presencialMode": "ON-SITE MODE",
+  "presencialDesc": "Real adventure with GPS and QR codes.",
+  "onlineDesc": "Play from anywhere.",
+  "verificationRequiredTitle": "VERIFICATION REQUIRED",
+  "verificationRequiredDesc": "You must verify your email before accessing the different sections.\n\nCheck your inbox or go to your profile to update or resend the verification link.",
+  "trainingDesc": "Practice and level up.",
+  "noCoordsError": "Error: Clue has no coordinates defined.",
+  "clueNotFoundError": "Error: Clue not found.",
+  "locationDisabled": "Location services are disabled.",
+  "locationDenied": "Location permission denied.",
+  "locationPermanentlyDenied": "Location permissions are permanently denied.",
+  "locationFound": "Location Found!",
+  "coldLabel": "❄️ COLD",
+  "lukewarmLabel": "🌡️ LUKEWARM",
+  "hotLabel": "🔥 HOT",
+  "veryNearLabel": "🎯 VERY NEAR!",
+  "metersLabel": "meters",
+  "approachLocationHint": "Approach the indicated location to unlock.",
+  "scanQrTitle": "SCAN QR",
+  "findClueQrHint": "Look for the clue QR code",
+  "pointCameraQrHint": "Point the camera at the QR code",
+  "automaticScanHint": "The scan is automatic",
+  "processingLabel": "Processing...",
+  "minigameLoadError": "Error: Could not load the mission. {error}",
+  "cooldownActiveTitle": "Cooldown active",
+  "waitCooldownDesc": "Wait {seconds} s to re-enter the mission.",
+  "nextButton": "Next",
+  "storyTitle": "Asthoria Protocol",
+  "storySubtitle": "The Time Jump",
+  "storyDescription": "Year 2412. You wake up in a city of neon and cold metal. You don't remember how you got here, but your knight armor clashes with the holographic screens surrounding you.\n\nAn old man who calls himself 'The Architect' contacts you through a visor: a forbidden alchemy experiment threw you into the future.\n\nTo return to your home in the Kingdom of Asthoria, you must locate 9 Time Rifts (QR codes) and extract their energy through data simulations.",
+  "skipButton": "Skip",
+  "startButton": "START",
+  "noBalance": "No Balance",
+  "limitReachedMsg": "Limit reached: maximum {count} {name} per event.",
+  "purchaseSuccessMsg": "{name} purchased with {price} clovers!",
+  "historyTitle": "HISTORY",
+  "filterSuccessful": "Successful",
+  "filterPending": "Pending",
+  "filterCancelled": "Cancelled",
+  "filterExpired": "Expired",
+  "paymentCompleted": "Payment completed. Updating...",
+  "stripeNotAvailable": "Payments are not available on this platform.",
+  "resumingPayment": "Resuming payment...",
+  "unknownError": "Unknown error",
+  "invalidServerResponse": "Invalid server response",
+  "couldNotOpenPaymentUrl": "Could not open payment URL",
+  "couldNotRecoverPaymentData": "Could not recover payment data. Try creating a new purchase.",
+  "completePaymentWebWarning": "To complete this payment on web, please create a new purchase.",
+  "paymentCompletedSuccess": "Payment completed successfully. Updating...",
+  "paymentVerified": "Payment verified! Updating balance...",
+  "expiresShort": "Expires",
+  "noMovementsYet": "You don't have any movements yet.",
+  "noTransactionsFilter": "No transactions",
+  "cancellingWithdrawal": "Cancelling withdrawal and returning balance...",
+  "cancellingOrder": "Cancelling order...",
+  "errorLoadingHistory": "Error loading history: {error}",
+  "completePayment": "Complete Payment",
+  "viewInvoice": "View Invoice",
+  "openPaymentGateway": "Open payment gateway",
+  "iAlreadyCompletedPayment": "I already completed my payment",
+  "initializingPaymentEngine": "Initializing payment engine...",
+  "welcomeTitle": "Welcome!",
+  "shopWelcomeDesc": "Buy powers for your adventure",
+  "insufficientCoins": "You don't have enough coins for this amount",
+  "purchaseSuccess": "Successful Purchase!",
+  "purchasesSuccess": "Successful Purchases!",
+  "obtainedItem": "You have obtained {count} x {name}",
+  "shopErrorEvent": "Error: You must be in an event to purchase.",
+  "somePurchasesFailed": "Some purchases failed or you reached a limit.",
+  "betVictoryCommission": "COMMISSION FOR BETS ON YOUR VICTORY",
+  "attackCommission": "ATTACK COMMISSION",
+  "prizeObtained": "PRIZE OBTAINED",
+  "betWinnings": "BET WINNINGS",
+  "powerPurchase": "POWER PURCHASE",
+  "eventEntry": "EVENT ENTRY",
+  "cloverPayment": "CLOVER PAYMENT",
+  "cloverPurchase": "CLOVER PURCHASE",
+  "balanceWithdrawal": "BALANCE WITHDRAWAL",
+  "balanceRecharge": "BALANCE RECHARGE",
+  "genericTransaction": "TRANSACTION",
+  "securePayment": "Secure Payment",
+  "webviewWebNotice": "The payment gateway opens in a new tab for browser security.",
+  "webviewLaunchErrorManual": "Could not automatically open the gateway. Use the button to retry.",
+  "webviewLaunchErrorTabs": "Could not open the gateway in a new tab. Use the button to retry.",
+  "availableProducts": "Available Products",
+  "noProductsAvailable": "No products available at the moment.",
+  "insufficientBalanceToProcess": "Insufficient balance when processing payment.",
+  "errorProcessingPayment": "Error processing payment.",
+  "bet": "Bet",
+  "myBets": "My Bets",
+  "devBypassTitle": "Development Bypass",
+  "devBypassDesc": "Skip QR validation? This bypass is only available to administrators.",
+  "devSkipQR": "DEV: Skip QR",
+  "confirm": "Confirm",
+  "cancelOrderTitle": "Cancel Order",
+  "yesCancelLabel": "YES, CANCEL",
+  "upsSomethingFailed": "UPS! SOMETHING FAILED",
+  "anomalyDetected": "ANOMALY DETECTED",
+  "userNotIdentified": "User not identified",
+  "errorUpdating": "Error updating",
+  "defenseInUse": "Defense in use",
+  "globalStoreName": "Global Store",
+  "globalStoreDesc": "Catalog of powers available for the online event.",
+  "mall": "Mall",
+  "goToMall": "Go to Mall",
+  "noGamePlayerIdTitle": "No gamePlayerId",
+  "noGamePlayerIdMessage": "You haven't entered the active event yet",
+  "errorSendingBlur": "Error sending Blurred Screen: {error}",
+  "@errorSendingBlur": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noVictimsTitle": "No Victims",
+  "noVictimsMessage": "No other players available to sabotage.",
+  "selectYourVictim": "SELECT YOUR VICTIM",
+  "rivalNoGamePlayerId": "Rival has no gamePlayerId",
+  "attackSentTo": "Attack successfully sent to {name}!",
+  "@attackSentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "powerActivated": "{name} activated successfully!",
+  "@powerActivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotUsePowerFinished": "⚠️ You cannot use powers because you already finished the race.",
+  "targetFinished": "⚠️ The target already finished the race.",
+  "errorUsingItem": "Error: Could not use item (Out of ammo or connection error?)",
+  "visitStoreToBuy": "Visit The Store to buy powers",
+  "attackSent": "ATTACK SENT!",
+  "usedLabel": "USED!",
+  "launchedLabel": "LAUNCHED!",
+  "targetLabel": "Target: {name}",
+  "@targetLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorLoadingHistory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "operationCancelled": "Operation cancelled or pending.",
+  "notAuthenticated": "Error: User not authenticated.",
+  "scanQR": "SCAN QR",
+  "errorCreatingStripeAccount": "Could not create Stripe account",
+  "errorGeneratingOnboardingLink": "Could not generate onboarding link",
+  "errorOpeningBrowser": "Could not open browser",
+  "errorCancelling": "Error cancelling",
+  "paymentMethodNotAvailable": "Method not available at the moment",
+  "noWithdrawalPlans": "No withdrawal plans available",
+  "exchangeMaintenanceTitle": "The exchange system is under temporary maintenance.",
+  "exchangeMaintenanceDesc": "Withdrawals are not available at this time.",
+  "confirmWithdrawal": "Confirm Withdrawal",
+  "inMaintenance": "In Maintenance",
+  "withdrawalInProcess": "Withdrawal in process. It will be confirmed soon.",
+  "withdrawalSuccess": "Withdrawal processed successfully!",
+  "@featureComingSoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stripeVerified": "Stripe Account Verified",
+  "completeStripeRegistration": "COMPLETE STRIPE REGISTRATION",
+  "receiveStripePayments": "RECEIVE PAYMENTS VIA STRIPE",
+  "missingStripeData": "Data is missing to enable your payments automatically.",
+  "linkStripeAccount": "Link your account to withdraw your prizes instantly.",
+  "continueLabel": "CONTINUE",
+  "linkNow": "LINK NOW",
+  "automatedStripeNote": "Your account is linked. Money will be automatically sent to your Stripe balance.",
+  "fakeGpsTitle": "⛔ Fake Location",
+  "errorJoiningEvent": "Error joining. Please try again.",
+  "eventFullTitle": "EVENT FULL!",
+  "eventFullDesc": "The active player capacity ({max}) has been reached.",
+  "@eventFullDesc": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "spectatorAlternative": "Don't worry, you can still live the experience from spectator mode.",
+  "spectatorModeCaps": "SPECTATOR MODE",
+  "backToHomeCaps": "BACK TO START",
+  "suspendedObserve": "🚫 SUSPENDED - OBSERVE",
+  "allModality": "All",
+  "presencialModality": "On-site",
+  "onlineModality": "Online",
+  "modes": "Modes",
+  "store": "Store",
+  "exitApp": "Exit App",
+  "comingSoonCaps": "COMING SOON",
+  "errorUsingPower": "Error using power",
+  "noActivePlayers": "No active players",
+  "congratulations": "CONGRATULATIONS!",
+  "results": "Results",
+  "youHaveWon": "You have won {amount}",
+  "@youHaveWon": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noPrizesWon": "No prizes won in this event.",
+  "powerShop": "POWER SHOP",
+  "noPowersAvailable": "No powers available",
+  "maxed": "MAXED",
+  "buyPowerQuestion": "Buy {name}?",
+  "@buyPowerQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "priceWithClovers": "{amount} clovers",
+  "@priceWithClovers": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "yourBalance": "Your balance: {amount}",
+  "@yourBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cloversPremiumWarning": "Clovers are premium currency",
+  "insufficientCloversStore": "Insufficient clovers. Top up in the store.",
+  "transactionFailed": "Transaction could not be completed",
+  "powerFreeze": "Freeze",
+  "powerShield": "Shield",
+  "powerInvisibility": "Invisibility",
+  "powerLifeSteal": "Life Steal",
+  "powerBlurScreen": "Blur Screen",
+  "powerReturn": "Return",
+  "powerBlackScreen": "Black Screen",
+  "powerExtraLife": "Extra Life",
+  "trainingCompleted": "TRAINING COMPLETED!",
+  "cloverCollectedMsg": "Golden Clover {current} of {total} collected!",
+  "@cloverCollectedMsg": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLocation": "NEXT LOCATION",
+  "masteredMinigameTraining": "You have mastered this mission in training mode.",
+  "nextMissionUnlocked": "Next mission unlocked on the map!",
+  "backToMap": "BACK TO MAP",
+  "errorLabel": "Error",
+  "quickShop": "QUICK SHOP",
+  "player": "Player",
+  "itemPurchasedMsg": "{icon} {name} purchased",
+  "@itemPurchasedMsg": {
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "max": "MAX",
+  "allMissionsCompleted": "You have completed all missions!",
+  "go": "GO!",
+  "letsPlay": "LET'S PLAY!",
+  "errorNetwork": "Check your internet connection, the adventure cannot start without connection.",
+  "errorEmailRegistered": "This email is already registered. Try logging in.",
+  "errorInvalidCredentials": "Incorrect credentials. Check your email and password.",
+  "errorUserNotFound": "There is no account with this email address.",
+  "errorPasswordTooShort": "The password is too short.",
+  "errorPasswordSameAsOld": "The new password must be different from the previous one.",
+  "errorAccountSuspended": "Your account has been permanently suspended.",
+  "errorUnexpected": "An unexpected error occurred ({message})",
+  "@errorUnexpected": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "stripePaymentFailed": "Payment failed: {message}",
+  "stripeViewMore": "VIEW MORE",
+  "stripeRejectionDetail": "Rejection Detail",
+  "stripeErrorCode": "Error Code: {code}",
+  "stripeDeclineReason": "Decline Reason: {reason}",
+  "stripeStripeMessage": "Gateway Message: {message}",
+  "stripeSuggestion": "Check your balance or contact your bank.",
+  "stripeUnderstood": "UNDERSTOOD",
+  "stripeProcessError": "Processing Error",
+  "stripeUnexpectedError": "An unexpected error occurred during payment.",
+  "missionUnlocked": "Next mission unlocked on the map!",
+  "mineDetonated": "Mine detonated! Shields remaining: {count}",
+  "@mineDetonated": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "genericErrorMinusLife": "ERROR! -1 Life",
+  "incorrectMinusLife": "Incorrect! -1 Life",
+  "targetAlreadyFinished": "The target already finished the race.",
+  "noMoreFlags": "No flags left 🚩",
+  "timeUp": "Time's up!",
+  "boomNoShields": "BOOM! You're out of shields.",
+  "outOfGlobalLives": "You've run out of global lives.",
+  "explosionTitle": "EXPLOSION!",
+  "lostALifeMsg": "{reason}\nYou have lost 1 life.",
+  "@lostALifeMsg": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "livesObtained": "LIVES OBTAINED!",
+  "canContinuePlaying": "You can continue playing.",
+  "tapToOpenLongPressToFlag": "Tap to open. Long press to flag 🚩",
+  "tapOnlyPrimeNumbers": "TAP ONLY PRIME NUMBERS",
+  "figuresLabel": "Figures: {count} / {total}",
+  "@figuresLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLabel": "Time",
+  "timeLabelWithSeconds": "Time: {seconds}",
+  "@timeLabelWithSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "progressLabel": "Progress",
+  "outOfTime": "Out of time.",
+  "alarmNotPrime": "Alarm triggered! (Not a prime).",
+  "lostLifeReason": "You lost 1 life.",
+  "liveRace": "🏁 LIVE RACE",
+  "surrender": "SURRENDER",
+  "tapAvatarHint": "👆 Tap an avatar to use powers",
+  "finishLine": "FINISH",
+  "startLine": "START",
+  "executingPower": "Executing power...",
+  "powerLaunchError": "Could not launch power",
+  "youLabel": "YOU",
+  "yourself": "Yourself",
+  "rival": "Rival",
+  "waitingRoomNoPowers": "⛔ You already finished the race. You cannot use powers in the waiting room.",
+  "hitWall": "You hit the wall!",
+  "hitSelf": "You bit your tail!",
+  "hitRock": "You hit a rock!",
+  "crashAttemptsLeft": "Crash! Attempts left: {count}. Restarting...",
+  "@crashAttemptsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfAttempts": "You're out of attempts!",
+  "failedTitle": "FAILED!",
+  "howMuchIs": "HOW MUCH IS",
+  "ofLabel": "OF",
+  "chooseResult": "CHOOSE THE RESULT",
+  "progressHeader": "PROGRESS",
+  "timeHeader": "TIME",
+  "wrongCalculationNoLives": "Wrong calculation. Out of lives.",
+  "versionLabel": "Version {number}",
+  "@versionLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesTitle": "What's New",
+  "anomaliesDetected": "Detection of new corrected anomalies and completed network optimizations:",
+  "performanceImprovements": "Performance improvements and general bug fixes.",
+  "cloverObtained": "CLOVER OBTAINED",
+  "goldenClover": "Golden Clover {number}",
+  "@goldenClover": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "skipLabel": "SKIP",
+  "systemUpdated": "SYSTEM UPDATED",
+  "receivedAndUnderstood": "RECEIVED AND UNDERSTOOD",
+  "incorrectAnswer": "INCORRECT ANSWER",
+  "guessTheMovie": "GUESS THE MOVIE",
+  "failTryAgain": "You failed! Keep looking.",
+  "avoidBombs": "Avoid the bombs!",
+  "drawTitle": "DRAW!",
+  "drawMessage": "Nobody wins this round.\nTry again!",
+  "fakeGpsDetected": "Fake GPS Detected",
+  "verifyCode": "VERIFY CODE",
+  "giftReceived": "{name} has gifted you a {power}!",
+  "@giftReceived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidSession": "Invalid session.",
+  "suspendedMessage": "You are suspended from this competition. You can only spectate.",
+  "entryFeeMessage": "This event requires an entry fee of {fee} clovers",
+  "@entryFeeMessage": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "serveCocktail": "SERVE COCKTAIL",
+  "criticalError": "CRITICAL ERROR",
+  "syncFailure": "SYNC FAILURE",
+  "captureTheNumber": "CAPTURE THE NUMBER",
+  "avoidTheBombs": "Avoid the bombs!",
+  "loadingChallenge": "Loading challenge...",
+  "whatIsTheCapital": "WHAT IS THE CAPITAL OF THIS FLAG?",
+  "activeShieldMsg": "Active Shield: Will block the next attack",
+  "mustLoginToSpectate": "You must log in to spectate.",
+  "droneCrash": "Drone crash!",
+  "whichResultIsGreater": "Which result is GREATER?",
+  "wrongChoiceNoLives": "Wrong choice. Out of lives.",
+  "@stripePaymentFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "@stripeErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@stripeDeclineReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "@stripeStripeMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "changeModeOrExit": "You can change the game mode or exit the application.",
+  "storyTitle1": "Golden Clover 1",
+  "storySubtitle1": "The Awakening",
+  "storyTitle2": "Golden Clover 2",
+  "storySubtitle2": "The Access Code",
+  "storyTitle3": "Golden Clover 3",
+  "storySubtitle3": "Historical Archives",
+  "storyTitle4": "Golden Clover 4",
+  "storySubtitle4": "The Hidden Signal",
+  "storyTitle5": "Golden Clover 5",
+  "storySubtitle5": "Urban Labyrinth",
+  "storyTitle6": "Golden Clover 6",
+  "storySubtitle6": "Encoded Reality",
+  "storyTitle7": "Golden Clover 7",
+  "storySubtitle7": "The Nexus",
+  "storyTitle8": "Golden Clover 8",
+  "storySubtitle8": "Final Paradox",
+  "storyTitle9": "Golden Clover 9",
+  "storySubtitle9": "Global Sovereignty",
+  "storyDesc1": "The map of your kingdom is corrupt in the database of the future. You must reconstruct it piece by piece to calibrate your temporal compass.",
+  "storyDesc2": "The security terminal does not recognize your ancient language. You must decipher the keywords before the system locks you out permanently.",
+  "storyDesc3": "To confirm your origin, the central computer will test you on the symbols of the kingdoms that ceased to exist centuries ago.",
+  "storyDesc4": "The path to the loading zone is riddled with hidden dangers. You must proceed with extreme caution to not activate the automatic defenses.",
+  "storyDesc5": "The city's circuits are at their limit. You must navigate through the information flow without touching the data walls or the system will collapse.",
+  "storyDesc6": "An image of your castle is fragmented by time. You must restore it completely to anchor your mind to the past.",
+  "storyDesc7": "The future is trying to deceive you with a fake copy of your reality. You must find the anomalies in the matrix to break the enchantment.",
+  "storyDesc8": "One last system adjustment before the grand opening of the portal. Every second counts.",
+  "storyDesc9": "Reality is crumbling as the portal opens. You must stabilize the quantum breach with perfect precision to allow your return to Asthoria.",
+  "establishConnection": "ESTABLISH CONNECTION",
+  "calibratingSystems": "SYSTEMS CALIBRATING...",
+  "calculationErrorMinusLife": "CALCULATION ERROR! -1 Life",
+  "incorrectAttemptsLeft": "Incorrect. You have {count} attempts left.",
+  "@incorrectAttemptsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "merchandiseError": "Merchandise Error: {message}",
+  "@merchandiseError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGeneral": "Error: {message}",
+  "@errorGeneral": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleUnderDevelopment": "Module under development",
+  "noProductsConfigured": "No products configured yet.",
+  "deleteProduct": "Delete Product",
+  "deleteProductConfirm": "Are you sure you want to delete '{name}'?",
+  "@deleteProductConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveLabel": "SAVE",
+  "cancelLabel": "CANCEL",
+  "approveLabel": "APPROVE",
+  "rejectLabel": "REJECT",
+  "markAsSent": "MARK AS SENT",
+  "markAsDelivered": "MARK AS DELIVERED",
+  "whatCountryIsThisFlag": "WHICH COUNTRY DOES THIS FLAG BELONG TO?",
+  "eventLocationNotDefined": "The event does not have a defined location.",
+  "noRedemptionsInStatus": "No redemptions found in this status.",
+  "bronzeLevel": "BRONZE (Basic)",
+  "silverLevel": "SILVER (Intermediate)",
+  "goldLevel": "GOLD (Premium)",
+  "saveSponsor": "SAVE SPONSOR",
+  "redemptionRequests": "Redemption Requests",
+  "processProductRequests": "Process user product requests.",
+  "attackBlocked": "ATTACK BLOCKED!",
+  "shieldBroken": "SHIELD BROKEN!",
+  "attackWasBlocked": "YOUR ATTACK WAS BLOCKED!",
+  "exitEventTitle": "Exit Event?",
+  "connectionLostDuringMinigame": "Connection lost during mission!\nYou have lost a life.",
+  "shieldBrokenToast": "🛡️💔 SHIELD BROKEN!",
+  "attackBlockedToast": "🛡️ ATTACK BLOCKED!",
+  "attackBlockedByEnemyToast": "⛔ YOUR ATTACK WAS BLOCKED!",
+  "targetHadShield": "The target had an active shield",
+  "youHaveLivesNow": "You now have {count} lives.\nYou can continue playing.",
+  "@youHaveLivesNow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stillNoLives": "You still have no lives.\nYou need to buy more lives to continue.",
+  "noLivesTitleLabel": "NO LIVES!",
+  "exitEventMessage": "If you leave now, you could lose your progress or your ranking position.",
+  "connectionLostGeneral": "You lost your internet connection.\nPlease reconnect and log in.",
+  "lowSignalLabel": "LOW SIGNAL",
+  "reconnectingLabel": "RECONNECTING...",
+  "reconnectionFailedLabel": "RECONNECTION FAILED",
+  "exitLabel": "EXIT",
+  "merchandiseManagementTitle": "Merchandise Management",
+  "merchandiseManagementSubtitle": "Configure the products that users can redeem.",
+  "newProduct": "New Product",
+  "editProduct": "Edit Product",
+  "deleteLabel": "DELETE",
+  "nameLabel": "Name",
+  "subtitleLabel": "Subtitle (Optional)",
+  "categoryLabel": "Category",
+  "priceLabel": "Price (PTS)",
+  "imageUrlLabel": "Image URL",
+  "descriptionLabel": "Description",
+  "stockLabel": "Available Stock",
+  "sponsorSavedSuccessfully": "Sponsor saved successfully",
+  "recommendedFormats": "RECOMMENDED FORMATS",
+  "bannerGuideline": "Banner: 1200x260 px (ratio 4.6:1), PNG or WebP without aggressive compression.",
+  "logoGuideline": "Logo: 512x512 px, PNG with transparent background for better readability.",
+  "minigameAssetGuideline": "Mission: PNG 64x64 px transparent (mandatory).",
+  "basicInformation": "Basic Information",
+  "imagesAndAssets": "Images and Assets",
+  "brandNameLabel": "Brand/Sponsor Name",
+  "activeVisibleInGame": "Active (Visible in game)",
+  "inactiveLabel": "Inactive",
+  "deleteSponsor": "Delete Sponsor",
+  "sponsorDeletedSuccessfully": "Sponsor deleted successfully",
+  "newSponsor": "New Sponsor",
+  "manageSponsors": "Manage Sponsors",
+  "noSponsorsRegistered": "No sponsors registered",
+  "activeLabel": "ACTIVE",
+  "auditTitle": "Audit",
+  "errorLoadingLogs": "Error loading logs",
+  "actionLabel": "Action",
+  "allLabel": "All",
+  "adminLabel": "Admin",
+  "anyDateLabel": "Any Date",
+  "noLogsFound": "No logs found",
+  "registrationApproved": "✅ Registration approved",
+  "registrationRejected": "🚫 Registration rejected",
+  "droneCrashNoLives": "Crash! Out of lives.",
+  "youLost": "You lost",
+  "surviveLabel": "SURVIVE",
+  "timerLabel": "TIME",
+  "goalLabel": "GOAL",
+  "trueFalseChallenge": "TRUE OR FALSE CHALLENGE",
+  "aboutLabel": "ABOUT:",
+  "realityLabel": "THE REALITY:",
+  "timeOut": "Time's up.",
+  "statementTrue": "Correct! It is true.",
+  "statementFalse": "Correct! It is false.",
+  "incorrectAnswerMsg": "That answer was wrong.",
+  "tryAgainTitle": "TRY AGAIN",
+  "deleteClueTitle": "Delete Clue",
+  "deleteClueConfirm": "Are you sure you want to delete this clue? This action cannot be undone.",
+  "clueDeleted": "Clue deleted",
+  "titleRequired": "Title is required",
+  "clueUpdated": "Clue updated",
+  "clueAdded": "Clue added",
+  "configTitle": "CONFIGURATION",
+  "minigameType": "Mission Type",
+  "clueTitle": "Clue Title",
+  "playerInstruction": "Player Instruction",
+  "secretAnswer": "Secret Answer",
+  "xpReward": "XP Reward",
+  "locationOptional": "LOCATION (OPTIONAL)",
+  "visualReference": "Visual Reference (e.g., Plant)",
+  "eventLocation": "EVENT",
+  "myGps": "MY GPS",
+  "createClue": "CREATE CLUE",
+  "editClue": "Edit Clue / Mission",
+  "newClue": "New Clue",
+  "historicalEventUnknown": "Unknown Event",
+  "ancientLabel": "{year} B.C.",
+  "@ancientLabel": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "currentEraLabel": "{year} A.D.",
+  "@currentEraLabel": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventsTitle": "ORDER THE EVENTS",
+  "orderEventsInstructions": "Select two cards to swap their positions.\nThe oldest should be at the top.",
+  "checkOrderButton": "VERIFY ORDER",
+  "correctOrderWas": "The correct order was:",
+  "wrongOrder": "Wrong Order",
+  "hangmanTitle": "HANGMAN",
+  "hintLabel": "Hint: {hint}",
+  "@hintLabel": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "youWereHanged": "You have been hanged!",
+  "systemBlockedTitle": "SYSTEM BLOCKED",
+  "outOfLivesMessage": "You have run out of lives. You cannot continue in this mission.",
+  "failedWithLivesLost": "{reason}\nYou have lost 1 life.",
+  "@failedWithLivesLost": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "slidingPuzzleTitle": "SLIDING PUZZLE",
+  "gaveUpReason": "You gave up.",
+  "goalLabelShort": "GOAL",
+  "nextLabel": "NEXT",
+  "tetrisControlsInstructions": "Swipe to move • Tap to rotate",
+  "stateLabel": "STATE:",
+  "watchTheNumber": "WATCH THE NUMBER!",
+  "enterTheNumber": "ENTER THE NUMBER",
+  "preparingLabel": "PREPARING...",
+  "fastCaptureLabel": "FAST CAPTURE",
+  "wrongCodeLabel": "WRONG CODE",
+  "attemptsExhaustedReason": "Attempts exhausted.",
+  "surrenderReason": "Surrender.",
+  "bombExplodedReason": "A bomb exploded! 💥",
+  "lostReason": "You lost",
+  "trueLabel": "TRUE",
+  "falseLabel": "FALSE",
+  "restartLevelTitle": "RESTART LEVEL?",
+  "restartLevelCostMessage": "Restarting the level will cost you 1 LIFE.\nDo you wish to continue?",
+  "restartLabel": "RESTART",
+  "systemRestartedTitle": "SYSTEM RESTARTED",
+  "lifeDeductedMessage": "1 ❤️ has been deducted from your account",
+  "blockFillInstructions": "Swipe your finger to fill the entire path",
+  "waitingLabel": "WAITING...",
+  "memorizeLabel": "MEMORIZE...",
+  "observeLabel": "OBSERVE",
+  "yourTurnLabel": "YOUR TURN",
+  "goodJobLabel": "GOOD!",
+  "wrongSequenceReason": "Wrong Sequence.",
+  "levelLabelShort": "LEVEL",
+  "ticTacToeTitle": "BEAT THE AI (Tic Tac Toe)",
+  "aiWinReason": "The AI has defeated you!",
+  "capitalOfThisFlag": "The capital of this flag:",
+  "isLabel": "is:",
+  "matchCocktailTitle": "MATCH THE COCKTAIL",
+  "mixIngredientsHint": "Mix ingredients to match the target color.",
+  "targetLabelShort": "TARGET",
+  "yourMixLabel": "YOUR MIX",
+  "colorErrorTitle": "COLOR ERROR",
+  "theMovieFor": "The movie for",
+  "anomalyMode": "ANOMALY MODE",
+  "findDifferentIcon": "FIND THE DIFFERENT ICON",
+  "tooManyErrors": "Too many errors",
+  "systemMissingOperator": "SYSTEM: MISSING OPERATOR",
+  "calculationErrorNoLives": "Calculation error. Out of lives.",
+  "gameOverReason": "The game has ended.",
+  "bagShuffleTitle": "THE SHUFFLE: FOLLOW THE COLOR",
+  "memorizePosition": "MEMORIZE THE POSITION",
+  "hereTheyGo": "HERE THEY GO!",
+  "tapCorrectBag": "TAP THE CORRECT BAG",
+  "lookFor": "LOOK FOR: ",
+  "shuffling": "SHUFFLING...",
+  "incorrectSelection": "Incorrect selection",
+  "redColor": "RED",
+  "greenColor": "GREEN",
+  "blueColor": "BLUE",
+  "systemLocked": "SYSTEM LOCKED",
+  "targetLost": "TARGET LOST",
+  "abandonReason": "Abandonment.",
+  "powerActivatedLabel": "POWER ACTIVATED!",
+  "appliedToLabel": "Applied to: {name}",
+  "@appliedToLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveLabel": "LIVE",
+  "gameOverTitle": "GAME OVER",
+  "outOfGlobalLivesWithReason": "{reason}\nYou've run out of global lives.",
+  "@outOfGlobalLivesWithReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "failedWithReason": "{reason}\nYou have lost 1 life.",
+  "@failedWithReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "correctAnswers": "Correct: {count} / {total}",
+  "@correctAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "enterStore": "Enter Store",
+  "scanToEnterHint": "To enter, you must scan the QR code located in the physical store.",
+  "devBypassQr": "DEV: Enter without QR",
+  "scanQrButton": "SCAN QR",
+  "incorrectQrCodeTitle": "INCORRECT CODE",
+  "incorrectQrDetail": "The scanned QR code does not belong to this store. Try again.",
+  "understoodButton": "UNDERSTOOD",
+  "onlineStoreTitle": "Online Store",
+  "alliedStoresTitle": "Allied Stores",
+  "storeDirectoryTitle": "Store Directory",
+  "searchSabotagesHint": "Look for sabotages and lives in the allied stores.",
+  "loadingStores": "Loading...",
+  "noStoresAvailableTitle": "No stores available",
+  "noStoresAvailableDetail": "No stores have been registered for this event yet.",
+  "merchandiseStoreTitle": "STORE",
+  "merchandiseCategories": "CATEGORIES",
+  "merchandiseAllCategory": "All",
+  "premiumStoreTitle": "PREMIUM STORE",
+  "redeemCloversHint": "Redeem your Clovers",
+  "noProductsInCategory": "There are no products in this category.",
+  "outOfStock": "OUT OF STOCK",
+  "availableLabelStatus": "AVAILABLE",
+  "missingCloversCount": "MISSING {count}",
+  "@missingCloversCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redeemButton": "REDEEM",
+  "lockedButton": "LOCKED",
+  "confirmRedemptionTitle": "Confirm Redemption",
+  "confirmRedemptionDetail": "Do you want to redeem '{item}'?",
+  "@confirmRedemptionDetail": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "costLabel": "Cost:",
+  "yesRedeemButton": "YES, REDEEM",
+  "redemptionSentMessage": "⏳ Request sent. An administrator will review your redemption soon.",
+  "tf_q1": "The Sun is a star.",
+  "tf_q2": "The Great Wall of China is visible from the Moon.",
+  "tf_q2_c": "It's a myth; it cannot be seen with the naked eye.",
+  "tf_q3": "Water boils at 90°C at sea level.",
+  "tf_q3_c": "It boils at 100°C.",
+  "tf_q4": "Dolphins are mammals.",
+  "tf_q5": "The adult human body has 206 bones.",
+  "tf_q6": "Sound travels faster than light.",
+  "tf_q6_c": "Light is 1 million times faster.",
+  "tf_q7": "Penguins can fly.",
+  "tf_q7_c": "They are swimming birds, not flying ones.",
+  "tf_q8": "The chemical symbol for gold is Au.",
+  "tf_q9": "Jupiter is the largest planet in the Solar System.",
+  "tf_q10": "Clouds are made of cotton.",
+  "tf_q10_c": "They are made of water vapor and droplets.",
+  "tf_q11": "Diamond is the hardest natural material.",
+  "tf_q12": "The blue whale is the largest animal in the world.",
+  "tf_q13": "Cats always land on their feet.",
+  "tf_q13_c": "They have great balance, but not always.",
+  "tf_q14": "The atmosphere has more oxygen than nitrogen.",
+  "tf_q14_c": "It has 78% nitrogen.",
+  "tf_q15": "Venus is the hottest planet in the Solar System.",
+  "selectPaymentMethod": "Select Payment Method",
+  "creditDebitCard": "Credit / Debit Card",
+  "cardDescription": "Visa, Mastercard, Amex — USD payment",
+  "noPaymentMethods": "No payment methods available right now",
+  "soldOut": "SOLD OUT",
+  "buyButton": "BUY",
+  "@cluesCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@emailLabelWithPlatform": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "@obtainedCoins": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@transactionError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@exchangeConfirm": {
+    "placeholders": {
+      "clovers": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "@betButton": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateRequiredDesc": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "@lifeStealBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blurAttemptBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blurSuccessBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@chooseAllyToHelp": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "@chooseVictimToSabotage": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "@giftSentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@sabotagedPlayerWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "@attackReflected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@metersFromTarget": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "@waitingPlayersDesc": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "@participantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "@notEnoughPlayersDesc": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@eventFullMsg": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "@unexpectedError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@welcomePlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@minigameLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@waitCooldownDesc": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "@limitReachedMsg": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@purchaseSuccessMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@obtainedItem": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@ import '../models/scenario.dart';
 import '../models/event.dart';
 
 class ScenarioMapper {
-  static Scenario fromEvent(GameEvent event) {
+  static Scenario fromEvent(GameEvent event, {String locale = 'es'}) {
     String location = event.locationName;
     if (location.isEmpty) {
       location = '${event.latitude.toStringAsFixed(4)}, ${event.longitude.toStringAsFixed(4)}';
@@ -10,8 +10,8 @@ class ScenarioMapper {
 
     return Scenario(
       id: event.id,
-      name: event.title,
-      description: event.description,
+      name: event.getLocalizedTitle(locale),
+      description: event.getLocalizedDescription(locale),
       location: location,
       state: location,
       imageUrl: event.imageUrl,
@@ -30,7 +30,7 @@ class ScenarioMapper {
     );
   }
 
-  static List<Scenario> fromEvents(List<GameEvent> events) {
-    return events.map(fromEvent).toList();
+  static List<Scenario> fromEvents(List<GameEvent> events, {String locale = 'es'}) {
+    return events.map((e) => fromEvent(e, locale: locale)).toList();
   }
 }

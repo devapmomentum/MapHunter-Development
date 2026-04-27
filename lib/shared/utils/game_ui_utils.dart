@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 void showGameSnackBar(BuildContext context, {required String title, required String message, bool isError = false}) {
   ScaffoldMessenger.of(context).showSnackBar(
@@ -120,7 +121,7 @@ void showGameDialog(BuildContext context, {required String title, required Strin
                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                    padding: const EdgeInsets.symmetric(vertical: 12),
                  ),
-                 child: const Text('ENTENDIDO', style: TextStyle(fontWeight: FontWeight.bold)),
+                  child: Text(AppLocalizations.of(context)!.understood.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold)),
                ),
              )
           ],
