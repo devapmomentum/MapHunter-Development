@@ -1628,11 +1628,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get confirmPurchase => 'Confirmar Compra';
 
   @override
-  String buyItemConfirm(String item) {
-    return '¿Estás seguro de que deseas comprar $item?';
-  }
-
-  @override
   String exchangeConfirm(String clovers, String coins) {
     return '¿Deseas canjear $clovers tréboles por $coins monedas?';
   }

@@ -228,7 +228,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                               icon: Icons.home_outlined,
                               color: const Color(0xFF9D4EDD), // Morado Cyber
                               onTap: () {
-                                _showComingSoonDialog("Modo Local");
+                                _showComingSoonDialog(AppLocalizations.of(context)!.localMode);
                               },
                             ),
                           ],

@@ -3116,17 +3116,11 @@ abstract class AppLocalizations {
   /// **'Error en la transacción: {error}'**
   String transactionError(String error);
 
-  /// No description provided for @confirmPurchase.
+  ///
   ///
   /// In es, this message translates to:
   /// **'Confirmar Compra'**
   String get confirmPurchase;
-
-  /// No description provided for @buyItemConfirm.
-  ///
-  /// In es, this message translates to:
-  /// **'¿Estás seguro de que deseas comprar {item}?'**
-  String buyItemConfirm(String item);
 
   /// No description provided for @exchangeConfirm.
   ///

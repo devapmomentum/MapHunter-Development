@@ -1625,11 +1625,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmPurchase => 'Confirm Purchase';
 
   @override
-  String buyItemConfirm(String item) {
-    return 'Are you sure you want to buy $item?';
-  }
-
-  @override
   String exchangeConfirm(String clovers, String coins) {
     return 'Do you want to exchange $clovers clovers for $coins coins?';
   }
