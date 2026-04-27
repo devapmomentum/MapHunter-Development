@@ -219,14 +219,14 @@ class RaceLogicService {
     String motivation = "";
     if (me != null) {
       if (me.completedCluesCount == 0)
-        motivation = "¡La carrera comienza! 🏃💨";
+        motivation = "raceStart";
       else if (me.completedCluesCount >= totalClues && totalClues > 0)
-        motivation = "¡META ALCANZADA! 🎉";
+        motivation = "raceFinish";
       else if (leader != null && _normalizeId(me.id) == _normalizeId(leader.id))
-        motivation = "¡Vas LÍDER! 🏆";
+        motivation = "raceLeader";
       else
         motivation =
-            "Pista ${me.completedCluesCount} de $totalClues. ¡Sigue así! 🚀";
+            "raceProgress|${me.completedCluesCount}|$totalClues";
     }
 
     return RaceViewData(

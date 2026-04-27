@@ -115,7 +115,7 @@ class ClueCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              clue.title,
+                              clue.getLocalizedTitle(Localizations.localeOf(context).languageCode),
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w900,

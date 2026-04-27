@@ -313,7 +313,10 @@ serve(async (req: Request) => {
                 date: eventDate.toISOString(),
                 max_participants: playerCount,
                 pin: pin,
-                clue: '🏆 ¡Felicidades! Has completado el circuito online.',
+                clue: {
+                    es: '🏆 ¡Felicidades! Has completado el circuito online.',
+                    en: '🏆 Congratulations! You have completed the online circuit.'
+                },
                 type: 'online',
                 entry_fee: entryFee,
                 status: 'pending',   // ← starts pending; activated by auto_start_online_event RPC

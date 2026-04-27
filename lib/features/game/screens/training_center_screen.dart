@@ -484,7 +484,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(clue.title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'Orbitron')),
+                Text(clue.getLocalizedTitle(Localizations.localeOf(context).languageCode), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'Orbitron')),
                 const SizedBox(height: 10),
                 Text(clue.hint, style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.4)),
               ],

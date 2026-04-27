@@ -117,7 +117,8 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
           title: successCount > 1 
               ? AppLocalizations.of(context)!.purchasesSuccess 
               : AppLocalizations.of(context)!.purchaseSuccess,
-          message: AppLocalizations.of(context)!.obtainedItem(successCount, item.name),
+          message: AppLocalizations.of(context)!
+              .obtainedItem(successCount.toString(), item.name),
           accentColor: AppTheme.successGreen,
         );
 
@@ -129,7 +130,8 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(errorMessage.contains('máximo')
-                ? AppLocalizations.of(context)!.limitReachedMsg(successCount, item.name)
+                ? AppLocalizations.of(context)!
+                    .limitReachedMsg(successCount.toString(), item.name)
                 : AppLocalizations.of(context)!.unexpectedError(errorMessage)),
             backgroundColor: AppTheme.dangerRed,
           ),

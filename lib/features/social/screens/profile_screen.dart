@@ -42,12 +42,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String _getLocalizedRank(String profession) {
     final l10n = AppLocalizations.of(context)!;
     switch (profession.toLowerCase()) {
-      case 'novice': return l10n.rankNovice;
-      case 'speedrunner': return l10n.rankSpeedrunner;
-      case 'warrior': return l10n.rankWarrior;
-      case 'strategist': return l10n.rankStrategist;
-      case 'balanced': return l10n.rankBalanced;
-      default: return profession;
+      case 'novice':
+      case 'novato':
+        return l10n.rankNovice;
+      case 'speedrunner':
+      case 'velocista':
+        return l10n.rankSpeedrunner;
+      case 'warrior':
+      case 'guerrero':
+        return l10n.rankWarrior;
+      case 'strategist':
+      case 'estratega':
+        return l10n.rankStrategist;
+      case 'balanced':
+      case 'equilibrado':
+        return l10n.rankBalanced;
+      default:
+        return profession;
     }
   }
 

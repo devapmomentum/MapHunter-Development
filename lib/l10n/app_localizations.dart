@@ -134,6 +134,72 @@ abstract class AppLocalizations {
   /// **'INICIAR SESIÓN'**
   String get loginButton;
 
+  /// No description provided for @level.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel'**
+  String get level;
+
+  /// No description provided for @progress.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso'**
+  String get progress;
+
+  /// No description provided for @raceStart.
+  ///
+  /// In es, this message translates to:
+  /// **'¡La carrera comienza! 🏃💨'**
+  String get raceStart;
+
+  /// No description provided for @raceFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'¡META ALCANZADA! 🎉'**
+  String get raceFinish;
+
+  /// No description provided for @raceLeader.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Vas LÍDER! 🏆'**
+  String get raceLeader;
+
+  /// No description provided for @raceClose.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Te estás acercando!'**
+  String get raceClose;
+
+  /// No description provided for @raceProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista {current} de {total}. ¡Sigue así! 🚀'**
+  String raceProgress(Object current, Object total);
+
+  /// No description provided for @objective.
+  ///
+  /// In es, this message translates to:
+  /// **'OBJETIVO'**
+  String get objective;
+
+  /// No description provided for @findLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Encuentra la ubicación...'**
+  String get findLocation;
+
+  /// No description provided for @searchingGps.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando señal GPS... Esto puede tardar unos segundos dependiendo de tu ubicación.'**
+  String get searchingGps;
+
+  /// No description provided for @scanNow.
+  ///
+  /// In es, this message translates to:
+  /// **'ESCANEAR AHORA'**
+  String get scanNow;
+
   /// No description provided for @loadingPhrases.
   ///
   /// In es, this message translates to:
@@ -419,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutorialLlegasteDesc.
   ///
   /// In es, this message translates to:
-  /// **'Cuando estés cerca (menos de 35m), aparecerá el botón \'ESCANEAR CÓDIGO\'. Busca el QR físico y escanéalo para desbloquear el minijuego.'**
+  /// **'Cuando estés cerca (menos de 35m), aparecerá el botón \'ESCANEAR CÓDIGO\'. Busca el QR físico y escanéalo para desbloquear el misión.'**
   String get tutorialLlegasteDesc;
 
   /// No description provided for @tutorialChallengeTitle.
@@ -1374,7 +1440,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'{count} Pistas completadas'**
-  String cluesCompleted(Object count);
+  String cluesCompleted(String count);
 
   /// No description provided for @backToStart.
   ///
@@ -2135,7 +2201,7 @@ abstract class AppLocalizations {
   /// No description provided for @playMinigame.
   ///
   /// In es, this message translates to:
-  /// **'JUGAR MINIJUEGO'**
+  /// **'JUGAR MISIÓN'**
   String get playMinigame;
 
   /// No description provided for @viewRanking.
@@ -2171,7 +2237,7 @@ abstract class AppLocalizations {
   /// No description provided for @reachedStation.
   ///
   /// In es, this message translates to:
-  /// **'¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el minijuego.'**
+  /// **'¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el misión.'**
   String get reachedStation;
 
   /// No description provided for @overcomeChallenge.
@@ -2219,7 +2285,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountBlockedDesc.
   ///
   /// In es, this message translates to:
-  /// **'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.'**
+  /// **'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en misións durante este tiempo.'**
   String get accountBlockedDesc;
 
   /// No description provided for @removeBanAdmin.
@@ -2237,7 +2303,7 @@ abstract class AppLocalizations {
   /// No description provided for @couldNotStartMinigame.
   ///
   /// In es, this message translates to:
-  /// **'No pudimos iniciar el minijuego. Código: {error}'**
+  /// **'No pudimos iniciar el misión. Código: {error}'**
   String couldNotStartMinigame(String error);
 
   /// No description provided for @accessDenied.
@@ -2297,7 +2363,7 @@ abstract class AppLocalizations {
   /// No description provided for @couldNotValidateResult.
   ///
   /// In es, this message translates to:
-  /// **'No se pudo validar el resultado. Debes reintentar el minijuego.'**
+  /// **'No se pudo validar el resultado. Debes reintentar el misión.'**
   String get couldNotValidateResult;
 
   /// No description provided for @suspiciousActivity.
@@ -2339,7 +2405,7 @@ abstract class AppLocalizations {
   /// No description provided for @sessionExpiredDesc.
   ///
   /// In es, this message translates to:
-  /// **'Tu sesion expiro. Debes reintentar el minijuego.'**
+  /// **'Tu sesion expiro. Debes reintentar el misión.'**
   String get sessionExpiredDesc;
 
   /// No description provided for @unstableConnection.
@@ -2351,7 +2417,7 @@ abstract class AppLocalizations {
   /// No description provided for @unstableConnectionDesc.
   ///
   /// In es, this message translates to:
-  /// **'Tu conexion cambio durante el minijuego. Asegurate de tener una conexion estable e intentalo de nuevo.'**
+  /// **'Tu conexion cambio durante el misión. Asegurate de tener una conexion estable e intentalo de nuevo.'**
   String get unstableConnectionDesc;
 
   /// No description provided for @validationFailed.
@@ -2994,7 +3060,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Email de tu cuenta {platform}'**
-  String emailLabelWithPlatform(Object platform);
+  String emailLabelWithPlatform(String platform);
 
   /// No description provided for @securityWithdrawalWarning.
   ///
@@ -3042,13 +3108,13 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'¡Has obtenido {amount} monedas!'**
-  String obtainedCoins(Object amount);
+  String obtainedCoins(String amount);
 
   /// No description provided for @transactionError.
   ///
   /// In es, this message translates to:
   /// **'Error en la transacción: {error}'**
-  String transactionError(Object error);
+  String transactionError(String error);
 
   /// No description provided for @confirmPurchase.
   ///
@@ -3060,7 +3126,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'¿Deseas canjear {clovers} tréboles por {coins} monedas?'**
-  String exchangeConfirm(Object clovers, Object coins);
+  String exchangeConfirm(String clovers, String coins);
 
   /// No description provided for @exchange.
   ///
@@ -3132,7 +3198,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'APOSTAR ({count})'**
-  String betButton(Object count);
+  String betButton(String count);
 
   /// No description provided for @updateRequiredTitle.
   ///
@@ -3144,7 +3210,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Tu versión actual ({current}) ya no es compatible. Descarga la versión {min} o superior para seguir jugando.'**
-  String updateRequiredDesc(Object current, Object min);
+  String updateRequiredDesc(String current, String min);
 
   /// No description provided for @downloadNewVersion.
   ///
@@ -3174,7 +3240,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'¡{name} te ha quitado una vida!'**
-  String lifeStealBanner(Object name);
+  String lifeStealBanner(String name);
 
   /// No description provided for @giftReceivedBanner.
   ///
@@ -3186,13 +3252,13 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'🌫️ ¡{name} intentó nublarte!'**
-  String blurAttemptBanner(Object name);
+  String blurAttemptBanner(String name);
 
   /// No description provided for @blurSuccessBanner.
   ///
   /// In es, this message translates to:
   /// **'🌫️ ¡{name} te nubló la vista!'**
-  String blurSuccessBanner(Object name);
+  String blurSuccessBanner(String name);
 
   /// No description provided for @spectatorName.
   ///
@@ -3371,7 +3437,7 @@ abstract class AppLocalizations {
   /// No description provided for @minigameNotImplemented.
   ///
   /// In es, this message translates to:
-  /// **'Minijuego no implementado'**
+  /// **'Misión no implementado'**
   String get minigameNotImplemented;
 
   /// No description provided for @redirectingToPlayerMode.
@@ -3486,13 +3552,13 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Elige un aliado para enviar {power}'**
-  String chooseAllyToHelp(Object power);
+  String chooseAllyToHelp(String power);
 
   /// No description provided for @chooseVictimToSabotage.
   ///
   /// In es, this message translates to:
   /// **'Elige una víctima para {power}'**
-  String chooseVictimToSabotage(Object power);
+  String chooseVictimToSabotage(String power);
 
   /// No description provided for @noPlayersAvailable.
   ///
@@ -3504,7 +3570,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'🎁 ¡Regalo enviado a {name}!'**
-  String giftSentTo(Object name);
+  String giftSentTo(String name);
 
   /// No description provided for @attackBlockedByShield.
   ///
@@ -3516,13 +3582,13 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'¡Has saboteado a {name} con {power}!'**
-  String sabotagedPlayerWith(Object name, Object power);
+  String sabotagedPlayerWith(String name, String power);
 
   /// No description provided for @attackReflected.
   ///
   /// In es, this message translates to:
   /// **'¡El ataque a {name} fue reflejado!'**
-  String attackReflected(Object name);
+  String attackReflected(String name);
 
   /// No description provided for @waitingActivity.
   ///
@@ -3696,7 +3762,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'{meters}m del objetivo'**
-  String metersFromTarget(Object meters);
+  String metersFromTarget(String meters);
 
   /// No description provided for @restoreRealGps.
   ///
@@ -3756,7 +3822,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Iniciamos cuando lleguen {min} jugadores\no cuando la sala esté llena.'**
-  String waitingPlayersDesc(Object min);
+  String waitingPlayersDesc(String min);
 
   /// No description provided for @waitingAdminDesc.
   ///
@@ -3798,7 +3864,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Participantes: {count} / {max}'**
-  String participantsCount(Object count, Object max);
+  String participantsCount(String count, String max);
 
   /// No description provided for @eventCancelled.
   ///
@@ -3810,7 +3876,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'No se inscribieron suficientes jugadores antes de que finalizara el tiempo.\n\nSe necesitaban {min} jugadores y solo se inscribieron {count}.'**
-  String notEnoughPlayersDesc(Object count, Object min);
+  String notEnoughPlayersDesc(String min, String count);
 
   /// No description provided for @backToRooms.
   ///
@@ -3894,7 +3960,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'¡Evento lleno! El límite es de {max} participantes. Puedes entrar como espectador.'**
-  String eventFullMsg(Object max);
+  String eventFullMsg(String max);
 
   /// No description provided for @enterButton.
   ///
@@ -3912,7 +3978,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Error inesperado: {error}'**
-  String unexpectedError(Object error);
+  String unexpectedError(String error);
 
   /// No description provided for @requestStatusTitle.
   ///
@@ -3996,7 +4062,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'¡Bienvenido {name}!'**
-  String welcomePlayer(Object name);
+  String welcomePlayer(String name);
 
   /// No description provided for @competitionStartsIn.
   ///
@@ -4337,8 +4403,8 @@ abstract class AppLocalizations {
   /// No description provided for @minigameLoadError.
   ///
   /// In es, this message translates to:
-  /// **'Error: No se pudo cargar el minijuego. {error}'**
-  String minigameLoadError(Object error);
+  /// **'Error: No se pudo cargar el misión. {error}'**
+  String minigameLoadError(String error);
 
   /// No description provided for @cooldownActiveTitle.
   ///
@@ -4349,8 +4415,8 @@ abstract class AppLocalizations {
   /// No description provided for @waitCooldownDesc.
   ///
   /// In es, this message translates to:
-  /// **'Espera {seconds} s para volver a entrar al minijuego.'**
-  String waitCooldownDesc(Object seconds);
+  /// **'Espera {seconds} s para volver a entrar al misión.'**
+  String waitCooldownDesc(String seconds);
 
   /// No description provided for @nextButton.
   ///
@@ -4398,13 +4464,13 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Límite alcanzado: máximo {count} {name} por evento.'**
-  String limitReachedMsg(Object count, Object name);
+  String limitReachedMsg(String count, String name);
 
   /// No description provided for @purchaseSuccessMsg.
   ///
   /// In es, this message translates to:
   /// **'¡{name} comprado con {price} tréboles!'**
-  String purchaseSuccessMsg(Object name, Object price);
+  String purchaseSuccessMsg(String name, String price);
 
   /// No description provided for @historyTitle.
   ///
@@ -4596,7 +4662,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Has obtenido {count} x {name}'**
-  String obtainedItem(Object count, Object name);
+  String obtainedItem(String count, String name);
 
   /// No description provided for @shopErrorEvent.
   ///
@@ -5315,7 +5381,7 @@ abstract class AppLocalizations {
   /// No description provided for @masteredMinigameTraining.
   ///
   /// In es, this message translates to:
-  /// **'Has dominado este minijuego en modo entrenamiento.'**
+  /// **'Has dominado este misión en modo entrenamiento.'**
   String get masteredMinigameTraining;
 
   /// No description provided for @nextMissionUnlocked.
@@ -6281,7 +6347,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectionLostDuringMinigame.
   ///
   /// In es, this message translates to:
-  /// **'¡Perdiste conexión durante el minijuego!\nHas perdido una vida.'**
+  /// **'¡Perdiste conexión durante el misión!\nHas perdido una vida.'**
   String get connectionLostDuringMinigame;
 
   /// No description provided for @shieldBrokenToast.
@@ -6461,7 +6527,7 @@ abstract class AppLocalizations {
   /// No description provided for @minigameAssetGuideline.
   ///
   /// In es, this message translates to:
-  /// **'Minijuego: PNG 64x64 px transparente (obligatorio).'**
+  /// **'Misión: PNG 64x64 px transparente (obligatorio).'**
   String get minigameAssetGuideline;
 
   /// No description provided for @basicInformation.
@@ -6707,7 +6773,7 @@ abstract class AppLocalizations {
   /// No description provided for @minigameType.
   ///
   /// In es, this message translates to:
-  /// **'Tipo de Minijuego'**
+  /// **'Tipo de Misión'**
   String get minigameType;
 
   /// No description provided for @clueTitle.
@@ -6767,7 +6833,7 @@ abstract class AppLocalizations {
   /// No description provided for @editClue.
   ///
   /// In es, this message translates to:
-  /// **'Editar Pista / Minijuego'**
+  /// **'Editar Pista / Misión'**
   String get editClue;
 
   /// No description provided for @newClue.
@@ -6851,7 +6917,7 @@ abstract class AppLocalizations {
   /// No description provided for @outOfLivesMessage.
   ///
   /// In es, this message translates to:
-  /// **'Te has quedado sin vidas. No puedes continuar en este minijuego.'**
+  /// **'Te has quedado sin vidas. No puedes continuar en este misión.'**
   String get outOfLivesMessage;
 
   /// No description provided for @failedWithLivesLost.

@@ -133,7 +133,7 @@ class LeaderboardCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        player.localizedProfession,
+                        player.getLocalizedProfession(context),
                         style: const TextStyle(
                           fontSize: 12,
                           color: Colors.white70,

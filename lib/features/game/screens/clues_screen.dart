@@ -252,7 +252,7 @@ class _CluesScreenState extends State<CluesScreen> {
           borderRadius: BorderRadius.circular(24),
           side: const BorderSide(color: AppTheme.secondaryPink, width: 1.5),
         ),
-        title: Text(clue.title ?? AppLocalizations.of(context)!.completedClue, 
+        title: Text(clue.getLocalizedTitle(Localizations.localeOf(context).languageCode), 
           style: const TextStyle(color: Colors.white, fontFamily: 'Orbitron', fontWeight: FontWeight.bold, fontSize: 18)),
         content: SingleChildScrollView(
           child: Column(

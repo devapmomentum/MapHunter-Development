@@ -223,8 +223,8 @@ enum PuzzleType {
 /// Base abstract class for all clues
 abstract class Clue {
   final String id;
-  final String title;
-  final String description; // DEPRECATED: Ya no se usa como pista. Se mantiene por compatibilidad DB.
+  final dynamic title; // String or Map<String, dynamic>
+  final dynamic description; // String or Map<String, dynamic>
   final String hint;
   final ClueType type;
   final int xpReward;
@@ -272,7 +272,10 @@ abstract class Clue {
   factory Clue.mock(PuzzleType type) {
     return PhysicalClue(
       id: 'practice_${type.name}',
-      title: 'ZONA DE ENTRENAMIENTO',
+      title: {
+        'es': 'ZONA DE ENTRENAMIENTO',
+        'en': 'PRACTICE ZONE',
+      },
       hint: 'Practica este minijuego para dominar el evento.',
       type: ClueType.minigame,
       xpReward: 0,
@@ -280,6 +283,37 @@ abstract class Clue {
       isLocked: false,
       puzzleType: type,
     );
+  }
+
+  String getLocalizedTitle(String locale) {
+    if (title is Map) {
+      return title[locale] ?? title['es'] ?? title['en'] ?? '';
+    }
+    String str = title.toString();
+    if (locale == 'en') {
+      if (str.startsWith('Minijuego')) {
+        return str.replaceFirst('Minijuego', 'Mission');
+      }
+      if (str.contains('Competencia Online')) {
+        return str.replaceFirst('Competencia Online', 'Online Competition');
+      }
+      if (str == 'Nivel') return 'Level';
+      if (str == 'Progreso') return 'Progress';
+      // Profesiones / Ranks
+      if (str == 'Novato' || str == 'Novice') return 'Novice';
+      if (str == 'Guerrero' || str == 'Warrior') return 'Warrior';
+      if (str == 'Velocista' || str == 'Speedrunner') return 'Speedrunner';
+      if (str == 'Estratega' || str == 'Strategist') return 'Strategist';
+      if (str == 'Equilibrado' || str == 'Balanced') return 'Balanced';
+    }
+    return str;
+  }
+
+  String getLocalizedDescription(String locale) {
+    if (description is Map) {
+      return description[locale] ?? description['es'] ?? description['en'] ?? '';
+    }
+    return description.toString();
   }
 
   /// Abstract getters

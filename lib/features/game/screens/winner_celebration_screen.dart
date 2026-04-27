@@ -1395,7 +1395,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
                                               color: Colors.white, size: 20),
                                           const SizedBox(width: 10),
                                           Text(
-                                            AppLocalizations.of(context)!.cluesCompleted(_completedClues),
+                                            AppLocalizations.of(context)!.cluesCompleted(_completedClues.toString()),
                                             style: TextStyle(
                                               color: Colors.white,
                                               fontSize: isSmallScreen ? 14 : 16,

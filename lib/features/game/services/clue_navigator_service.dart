@@ -38,7 +38,7 @@ class ClueNavigatorService {
     final isOnlineMode = appMode.isOnlineMode;
     
     debugPrint('[ClueNavigator] ====================================');
-    debugPrint('[ClueNavigator] Navigating to clue: ${clue.title}');
+    debugPrint('[ClueNavigator] Navigating to clue: ${clue.getLocalizedTitle("en")}');
     debugPrint('[ClueNavigator] App Mode: ${isOnlineMode ? "ONLINE" : "PRESENCIAL"}');
     debugPrint('[ClueNavigator] Clue Type: ${clue.runtimeType} (${clue.type})');
     debugPrint('[ClueNavigator] ====================================');

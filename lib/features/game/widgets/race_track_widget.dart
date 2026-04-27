@@ -321,15 +321,34 @@ class RaceTrackWidget extends StatelessWidget {
                 if (!compact) ...[
                   const SizedBox(height: 8),
                   Center(
-                    child: Text(
-                      raceView.motivationText,
-                      style: TextStyle(
-                        color: currentTextSec.withOpacity(0.7),
-                        fontSize: 10,
-                        fontStyle: FontStyle.italic,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
+                    child: Builder(builder: (context) {
+                      final raw = raceView.motivationText;
+                      String translated = raw;
+                      final l10n = AppLocalizations.of(context)!;
+
+                      if (raw == 'raceStart') {
+                        translated = l10n.raceStart;
+                      } else if (raw == 'raceFinish') {
+                        translated = l10n.raceFinish;
+                      } else if (raw == 'raceLeader') {
+                        translated = l10n.raceLeader;
+                      } else if (raw.startsWith('raceProgress|')) {
+                        final parts = raw.split('|');
+                        if (parts.length == 3) {
+                          translated = l10n.raceProgress(parts[1], parts[2]);
+                        }
+                      }
+
+                      return Text(
+                        translated,
+                        style: TextStyle(
+                          color: currentTextSec.withOpacity(0.7),
+                          fontSize: 10,
+                          fontStyle: FontStyle.italic,
+                        ),
+                        textAlign: TextAlign.center,
+                      );
+                    }),
                   ),
                 ],
               ],

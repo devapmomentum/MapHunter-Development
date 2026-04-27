@@ -27,6 +27,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loginButton => 'INICIAR SESIÓN';
 
   @override
+  String get level => 'Nivel';
+
+  @override
+  String get progress => 'Progreso';
+
+  @override
+  String get raceStart => '¡La carrera comienza! 🏃💨';
+
+  @override
+  String get raceFinish => '¡META ALCANZADA! 🎉';
+
+  @override
+  String get raceLeader => '¡Vas LÍDER! 🏆';
+
+  @override
+  String get raceClose => '¡Te estás acercando!';
+
+  @override
+  String raceProgress(Object current, Object total) {
+    return 'Pista $current de $total. ¡Sigue así! 🚀';
+  }
+
+  @override
+  String get objective => 'OBJETIVO';
+
+  @override
+  String get findLocation => 'Encuentra la ubicación...';
+
+  @override
+  String get searchingGps =>
+      'Buscando señal GPS... Esto puede tardar unos segundos dependiendo de tu ubicación.';
+
+  @override
+  String get scanNow => 'ESCANEAR AHORA';
+
+  @override
   String get loadingPhrases =>
       'Calibrando brújula...,Descifrando mapas antiguos...,Escondiendo tesoros...,Convocando a los espíritus...,Afilando espadas...';
 
@@ -190,7 +226,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tutorialLlegasteDesc =>
-      'Cuando estés cerca (menos de 35m), aparecerá el botón \'ESCANEAR CÓDIGO\'. Busca el QR físico y escanéalo para desbloquear el minijuego.';
+      'Cuando estés cerca (menos de 35m), aparecerá el botón \'ESCANEAR CÓDIGO\'. Busca el QR físico y escanéalo para desbloquear el misión.';
 
   @override
   String get tutorialChallengeTitle => 'COMPLETA EL DESAFÍO';
@@ -691,7 +727,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fallo en la sincronización del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.';
 
   @override
-  String cluesCompleted(Object count) {
+  String cluesCompleted(String count) {
     return '$count Pistas completadas';
   }
 
@@ -1089,7 +1125,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get continue_ => 'CONTINUAR';
 
   @override
-  String get playMinigame => 'JUGAR MINIJUEGO';
+  String get playMinigame => 'JUGAR MISIÓN';
 
   @override
   String get viewRanking => 'VER RANKING';
@@ -1110,7 +1146,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reachedStation =>
-      '¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el minijuego.';
+      '¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el misión.';
 
   @override
   String get overcomeChallenge =>
@@ -1141,7 +1177,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accountBlockedDesc =>
-      'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.';
+      'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en misións durante este tiempo.';
 
   @override
   String get removeBanAdmin => 'REMOVER BAN (ADMIN)';
@@ -1151,7 +1187,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String couldNotStartMinigame(String error) {
-    return 'No pudimos iniciar el minijuego. Código: $error';
+    return 'No pudimos iniciar el misión. Código: $error';
   }
 
   @override
@@ -1186,7 +1222,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get couldNotValidateResult =>
-      'No se pudo validar el resultado. Debes reintentar el minijuego.';
+      'No se pudo validar el resultado. Debes reintentar el misión.';
 
   @override
   String get suspiciousActivity => 'Actividad Sospechosa';
@@ -1210,14 +1246,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionExpiredDesc =>
-      'Tu sesion expiro. Debes reintentar el minijuego.';
+      'Tu sesion expiro. Debes reintentar el misión.';
 
   @override
   String get unstableConnection => 'Conexion inestable';
 
   @override
   String get unstableConnectionDesc =>
-      'Tu conexion cambio durante el minijuego. Asegurate de tener una conexion estable e intentalo de nuevo.';
+      'Tu conexion cambio durante el misión. Asegurate de tener una conexion estable e intentalo de nuevo.';
 
   @override
   String get validationFailed => 'Validacion fallida';
@@ -1550,7 +1586,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addPaypalTitle => 'CONFIGURACIÓN PAYPAL';
 
   @override
-  String emailLabelWithPlatform(Object platform) {
+  String emailLabelWithPlatform(String platform) {
     return 'Email de tu cuenta $platform';
   }
 
@@ -1579,12 +1615,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'No tienes tréboles suficientes para este plan.';
 
   @override
-  String obtainedCoins(Object amount) {
+  String obtainedCoins(String amount) {
     return '¡Has obtenido $amount monedas!';
   }
 
   @override
-  String transactionError(Object error) {
+  String transactionError(String error) {
     return 'Error en la transacción: $error';
   }
 
@@ -1592,7 +1628,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get confirmPurchase => 'Confirmar Compra';
 
   @override
-  String exchangeConfirm(Object clovers, Object coins) {
+  String exchangeConfirm(String clovers, String coins) {
     return '¿Deseas canjear $clovers tréboles por $coins monedas?';
   }
 
@@ -1632,7 +1668,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get totalToPay => 'Total a pagar:';
 
   @override
-  String betButton(Object count) {
+  String betButton(String count) {
     return 'APOSTAR ($count)';
   }
 
@@ -1640,7 +1676,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get updateRequiredTitle => '¡Actualización Requerida!';
 
   @override
-  String updateRequiredDesc(Object current, Object min) {
+  String updateRequiredDesc(String current, String min) {
     return 'Tu versión actual ($current) ya no es compatible. Descarga la versión $min o superior para seguir jugando.';
   }
 
@@ -1659,7 +1695,7 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Te han robado tu última vida!\nNecesitas comprar más vidas para continuar.';
 
   @override
-  String lifeStealBanner(Object name) {
+  String lifeStealBanner(String name) {
     return '¡$name te ha quitado una vida!';
   }
 
@@ -1667,12 +1703,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get giftReceivedBanner => '🎁 ¡Has recibido un regalo!';
 
   @override
-  String blurAttemptBanner(Object name) {
+  String blurAttemptBanner(String name) {
     return '🌫️ ¡$name intentó nublarte!';
   }
 
   @override
-  String blurSuccessBanner(Object name) {
+  String blurSuccessBanner(String name) {
     return '🌫️ ¡$name te nubló la vista!';
   }
 
@@ -1768,7 +1804,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get afterPaymentLabel => 'Después del pago:';
 
   @override
-  String get minigameNotImplemented => 'Minijuego no implementado';
+  String get minigameNotImplemented => 'Misión no implementado';
 
   @override
   String get redirectingToPlayerMode => '⚠️ Redirigiendo al modo Jugador...';
@@ -1829,12 +1865,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sabotagePlayerTitle => 'SABOTEAR JUGADOR';
 
   @override
-  String chooseAllyToHelp(Object power) {
+  String chooseAllyToHelp(String power) {
     return 'Elige un aliado para enviar $power';
   }
 
   @override
-  String chooseVictimToSabotage(Object power) {
+  String chooseVictimToSabotage(String power) {
     return 'Elige una víctima para $power';
   }
 
@@ -1842,7 +1878,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noPlayersAvailable => 'No hay jugadores disponibles';
 
   @override
-  String giftSentTo(Object name) {
+  String giftSentTo(String name) {
     return '🎁 ¡Regalo enviado a $name!';
   }
 
@@ -1850,12 +1886,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get attackBlockedByShield => '🛡️ ¡Ataque bloqueado por escudo!';
 
   @override
-  String sabotagedPlayerWith(Object name, Object power) {
+  String sabotagedPlayerWith(String name, String power) {
     return '¡Has saboteado a $name con $power!';
   }
 
   @override
-  String attackReflected(Object name) {
+  String attackReflected(String name) {
     return '¡El ataque a $name fue reflejado!';
   }
 
@@ -1948,7 +1984,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get initialClueTitle => 'PISTA INICIAL';
 
   @override
-  String metersFromTarget(Object meters) {
+  String metersFromTarget(String meters) {
     return '${meters}m del objetivo';
   }
 
@@ -1980,7 +2016,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adventureStartsSoon => 'LA AVENTURA COMIENZA PRONTO';
 
   @override
-  String waitingPlayersDesc(Object min) {
+  String waitingPlayersDesc(String min) {
     return 'Iniciamos cuando lleguen $min jugadores\no cuando la sala esté llena.';
   }
 
@@ -2005,7 +2041,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adminMustPressPlay => 'El administrador debe presionar ';
 
   @override
-  String participantsCount(Object count, Object max) {
+  String participantsCount(String count, String max) {
     return 'Participantes: $count / $max';
   }
 
@@ -2013,7 +2049,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventCancelled => 'Evento Cancelado';
 
   @override
-  String notEnoughPlayersDesc(Object count, Object min) {
+  String notEnoughPlayersDesc(String min, String count) {
     return 'No se inscribieron suficientes jugadores antes de que finalizara el tiempo.\n\nSe necesitaban $min jugadores y solo se inscribieron $count.';
   }
 
@@ -2060,7 +2096,7 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Ya eres participante de este evento! Puedes empezar a jugar.';
 
   @override
-  String eventFullMsg(Object max) {
+  String eventFullMsg(String max) {
     return '¡Evento lleno! El límite es de $max participantes. Puedes entrar como espectador.';
   }
 
@@ -2072,7 +2108,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Has sido suspendido de esta competencia. No puedes participar.';
 
   @override
-  String unexpectedError(Object error) {
+  String unexpectedError(String error) {
     return 'Error inesperado: $error';
   }
 
@@ -2116,7 +2152,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get enteringEvent => 'Entrando al evento...';
 
   @override
-  String welcomePlayer(Object name) {
+  String welcomePlayer(String name) {
     return '¡Bienvenido $name!';
   }
 
@@ -2297,16 +2333,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get processingLabel => 'Procesando...';
 
   @override
-  String minigameLoadError(Object error) {
-    return 'Error: No se pudo cargar el minijuego. $error';
+  String minigameLoadError(String error) {
+    return 'Error: No se pudo cargar el misión. $error';
   }
 
   @override
   String get cooldownActiveTitle => 'Cooldown activo';
 
   @override
-  String waitCooldownDesc(Object seconds) {
-    return 'Espera $seconds s para volver a entrar al minijuego.';
+  String waitCooldownDesc(String seconds) {
+    return 'Espera $seconds s para volver a entrar al misión.';
   }
 
   @override
@@ -2332,12 +2368,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noBalance => 'Sin Saldo';
 
   @override
-  String limitReachedMsg(Object count, Object name) {
+  String limitReachedMsg(String count, String name) {
     return 'Límite alcanzado: máximo $count $name por evento.';
   }
 
   @override
-  String purchaseSuccessMsg(Object name, Object price) {
+  String purchaseSuccessMsg(String name, String price) {
     return '¡$name comprado con $price tréboles!';
   }
 
@@ -2442,7 +2478,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchasesSuccess => '¡Compras Exitosas!';
 
   @override
-  String obtainedItem(Object count, Object name) {
+  String obtainedItem(String count, String name) {
     return 'Has obtenido $count x $name';
   }
 
@@ -2845,7 +2881,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get masteredMinigameTraining =>
-      'Has dominado este minijuego en modo entrenamiento.';
+      'Has dominado este misión en modo entrenamiento.';
 
   @override
   String get nextMissionUnlocked =>
@@ -3390,7 +3426,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get connectionLostDuringMinigame =>
-      '¡Perdiste conexión durante el minijuego!\nHas perdido una vida.';
+      '¡Perdiste conexión durante el misión!\nHas perdido una vida.';
 
   @override
   String get shieldBrokenToast => '🛡️💔 ¡ESCUDO ROTO!';
@@ -3489,7 +3525,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get minigameAssetGuideline =>
-      'Minijuego: PNG 64x64 px transparente (obligatorio).';
+      'Misión: PNG 64x64 px transparente (obligatorio).';
 
   @override
   String get basicInformation => 'Información Básica';
@@ -3614,7 +3650,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get configTitle => 'CONFIGURACIÓN';
 
   @override
-  String get minigameType => 'Tipo de Minijuego';
+  String get minigameType => 'Tipo de Misión';
 
   @override
   String get clueTitle => 'Título de la Pista';
@@ -3644,7 +3680,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get createClue => 'CREAR PISTA';
 
   @override
-  String get editClue => 'Editar Pista / Minijuego';
+  String get editClue => 'Editar Pista / Misión';
 
   @override
   String get newClue => 'Nueva Pista';
@@ -3694,7 +3730,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get outOfLivesMessage =>
-      'Te has quedado sin vidas. No puedes continuar en este minijuego.';
+      'Te has quedado sin vidas. No puedes continuar en este misión.';
 
   @override
   String failedWithLivesLost(String reason) {

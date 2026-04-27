@@ -900,7 +900,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
                     : AppTheme.accentGold,
               ),
               title: Text(
-                clue.title,
+                clue.getLocalizedTitle(Localizations.localeOf(context).languageCode),
                 style: TextStyle(
                   color: isCurrentClue ? AppTheme.secondaryPink : Colors.white,
                   fontWeight:
@@ -908,7 +908,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
                 ),
               ),
               subtitle: Text(
-                clue.hint.isNotEmpty ? clue.hint : clue.title,
+                clue.hint.isNotEmpty ? clue.hint : clue.getLocalizedTitle(Localizations.localeOf(context).languageCode),
                 style: const TextStyle(color: Colors.white70, fontSize: 11),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
