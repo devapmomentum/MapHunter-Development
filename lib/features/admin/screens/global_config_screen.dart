@@ -1610,26 +1610,6 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
   }
 
   String _getPowerLocalizedName(BuildContext context, PowerItem power) {
-    final l10n = AppLocalizations.of(context)!;
-    switch (power.id) {
-      case 'black_screen':
-        return l10n.powerBlackScreen;
-      case 'blur_screen':
-        return l10n.powerBlurScreen;
-      case 'extra_life':
-        return l10n.powerExtraLife;
-      case 'return':
-        return l10n.powerReturn;
-      case 'freeze':
-        return l10n.powerFreeze;
-      case 'shield':
-        return l10n.powerShield;
-      case 'life_steal':
-        return l10n.powerLifeSteal;
-      case 'invisibility':
-        return l10n.powerInvisibility;
-      default:
-        return power.name;
-    }
+    return power.getLocalizedName(context);
   }
 }

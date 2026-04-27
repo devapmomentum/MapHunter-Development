@@ -3708,10 +3708,28 @@
   "@powerExtraLife": {
     "description": ""
   },
+  "powerBlackScreenDesc": "Blinds the opponent for 25s",
+  "@powerBlackScreenDesc": {},
+  "powerBlurScreenDesc": "Applies a blur effect on all opponents' screens.",
+  "@powerBlurScreenDesc": {},
+  "powerExtraLifeDesc": "Recovers a lost life",
+  "@powerExtraLifeDesc": {},
+  "powerReturnDesc": "Returns the attack to the source",
+  "@powerReturnDesc": {},
+  "powerFreezeDesc": "Freezes the opponent for 30s",
+  "@powerFreezeDesc": {},
+  "powerShieldDesc": "Blocks sabotages for 120s",
+  "@powerShieldDesc": {},
+  "powerLifeStealDesc": "Steals a life from an opponent",
+  "@powerLifeStealDesc": {},
+  "powerInvisibilityDesc": "Makes you invisible for 45s",
+  "@powerInvisibilityDesc": {},
   "trainingCompleted": "TRAINING COMPLETED!",
   "@trainingCompleted": {
     "description": ""
   },
+  "quickShopTitle": "QUICK SHOP",
+  "@quickShopTitle": {},
   "cloverCollectedMsg": "Golden Clover {current} of {total} collected!",
   "@cloverCollectedMsg": {
     "placeholders": {

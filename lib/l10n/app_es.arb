@@ -3700,10 +3700,28 @@
   "@powerExtraLife": {
     "description": ""
   },
+  "powerBlackScreenDesc": "Ciega al rival por 25s",
+  "@powerBlackScreenDesc": {},
+  "powerBlurScreenDesc": "Aplica un efecto borroso sobre la pantalla de todos los rivales.",
+  "@powerBlurScreenDesc": {},
+  "powerExtraLifeDesc": "Recupera una vida perdida",
+  "@powerExtraLifeDesc": {},
+  "powerReturnDesc": "Devuelve el ataque al origen",
+  "@powerReturnDesc": {},
+  "powerFreezeDesc": "Congela al rival por 30s",
+  "@powerFreezeDesc": {},
+  "powerShieldDesc": "Bloquea sabotajes por 120s",
+  "@powerShieldDesc": {},
+  "powerLifeStealDesc": "Roba una vida a un rival",
+  "@powerLifeStealDesc": {},
+  "powerInvisibilityDesc": "Te vuelve invisible por 45s",
+  "@powerInvisibilityDesc": {},
   "trainingCompleted": "¡ENTRENAMIENTO COMPLETADO!",
   "@trainingCompleted": {
     "description": ""
   },
+  "quickShopTitle": "TIENDA RÁPIDA",
+  "@quickShopTitle": {},
   "cloverCollectedMsg": "¡Trébol Dorado {current} de {total} recolectado!",
   "@cloverCollectedMsg": {
     "placeholders": {

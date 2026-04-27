@@ -122,7 +122,7 @@ class _ShopScreenState extends State<ShopScreen> {
           title: purchasedCount > 1 
               ? AppLocalizations.of(context)!.purchasesSuccess 
               : AppLocalizations.of(context)!.purchaseSuccess,
-          message: AppLocalizations.of(context)!.obtainedItem(purchasedCount.toString(), item.name),
+          message: AppLocalizations.of(context)!.obtainedItem(purchasedCount.toString(), item.getLocalizedName(context)),
           accentColor: AppTheme.successGreen,
         );
 

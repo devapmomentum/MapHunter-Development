@@ -3116,11 +3116,17 @@ abstract class AppLocalizations {
   /// **'Error en la transacción: {error}'**
   String transactionError(String error);
 
-  ///
+  /// No description provided for @confirmPurchase.
   ///
   /// In es, this message translates to:
   /// **'Confirmar Compra'**
   String get confirmPurchase;
+
+  /// No description provided for @buyItemConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Estás seguro de que deseas comprar {item}?'**
+  String buyItemConfirm(String item);
 
   /// No description provided for @exchangeConfirm.
   ///
@@ -5366,11 +5372,65 @@ abstract class AppLocalizations {
   /// **'Vida Extra'**
   String get powerExtraLife;
 
+  /// No description provided for @powerBlackScreenDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Ciega al rival por 25s'**
+  String get powerBlackScreenDesc;
+
+  /// No description provided for @powerBlurScreenDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplica un efecto borroso sobre la pantalla de todos los rivales.'**
+  String get powerBlurScreenDesc;
+
+  /// No description provided for @powerExtraLifeDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Recupera una vida perdida'**
+  String get powerExtraLifeDesc;
+
+  /// No description provided for @powerReturnDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Devuelve el ataque al origen'**
+  String get powerReturnDesc;
+
+  /// No description provided for @powerFreezeDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Congela al rival por 30s'**
+  String get powerFreezeDesc;
+
+  /// No description provided for @powerShieldDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloquea sabotajes por 120s'**
+  String get powerShieldDesc;
+
+  /// No description provided for @powerLifeStealDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Roba una vida a un rival'**
+  String get powerLifeStealDesc;
+
+  /// No description provided for @powerInvisibilityDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Te vuelve invisible por 45s'**
+  String get powerInvisibilityDesc;
+
   ///
   ///
   /// In es, this message translates to:
   /// **'¡ENTRENAMIENTO COMPLETADO!'**
   String get trainingCompleted;
+
+  /// No description provided for @quickShopTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'TIENDA RÁPIDA'**
+  String get quickShopTitle;
 
   /// No description provided for @cloverCollectedMsg.
   ///

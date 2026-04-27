@@ -1625,6 +1625,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmPurchase => 'Confirm Purchase';
 
   @override
+  String buyItemConfirm(String item) {
+    return 'Are you sure you want to buy $item?';
+  }
+
+  @override
   String exchangeConfirm(String clovers, String coins) {
     return 'Do you want to exchange $clovers clovers for $coins coins?';
   }
@@ -2869,7 +2874,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get powerExtraLife => 'Extra Life';
 
   @override
+  String get powerBlackScreenDesc => 'Blinds the opponent for 25s';
+
+  @override
+  String get powerBlurScreenDesc =>
+      'Applies a blur effect on all opponents\' screens.';
+
+  @override
+  String get powerExtraLifeDesc => 'Recovers a lost life';
+
+  @override
+  String get powerReturnDesc => 'Returns the attack to the source';
+
+  @override
+  String get powerFreezeDesc => 'Freezes the opponent for 30s';
+
+  @override
+  String get powerShieldDesc => 'Blocks sabotages for 120s';
+
+  @override
+  String get powerLifeStealDesc => 'Steals a life from an opponent';
+
+  @override
+  String get powerInvisibilityDesc => 'Makes you invisible for 45s';
+
+  @override
   String get trainingCompleted => 'TRAINING COMPLETED!';
+
+  @override
+  String get quickShopTitle => 'QUICK SHOP';
 
   @override
   String cloverCollectedMsg(String current, String total) {
