@@ -21,7 +21,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get passwordLabel => 'CONTRASEÑA';
 
   @override
-  String get forgotPassword => '¿Olvidaste tu contraseña?';
+  String get forgotPassword => '¿¿Olvidaste tu contraseña?';
 
   @override
   String get loginButton => 'INICIAR SESIÓN';
@@ -33,10 +33,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get progress => 'Progreso';
 
   @override
-  String get raceStart => '¡La carrera comienza! 🏃💨';
+  String get raceStart => '¡¡La carrera comienza! 🏃💨';
 
   @override
-  String get raceFinish => '¡META ALCANZADA! 🎉';
+  String get raceFinish => '¡¡META ALCANZADA! 🎉';
 
   @override
   String get raceLeader => '¡Vas LÍDER! 🏆';
@@ -45,7 +45,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get raceClose => '¡Te estás acercando!';
 
   @override
-  String raceProgress(Object current, Object total) {
+  String raceProgress(String current, String total) {
     return 'Pista $current de $total. ¡Sigue así! 🚀';
   }
 
@@ -233,7 +233,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tutorialChallengeDesc =>
-      'Después de escanear, resolverás una misión. ¡Si la completas, ganas el Trébol Dorado de esa pista! ¡Cuidado con tus vidas!';
+      'Después de escanear, resolverás una misión. ¡Si la completas, ganas el Trébol Dorado de esa pista! ¡Cuidado con tus vidasí!';
 
   @override
   String get tutorialSpectatorTitle => 'ESTÁS OBSERVANDO';
@@ -822,7 +822,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accessDataTutorialDesc =>
-      'Tu correo y contraseña serán tus credenciales únicas para entrar al mundo de MapHunter. ¡No las compartas!';
+      'Tu correo y contraseña serán tus credenciales únicas para entrar al mundo de MapHunter. ¡No las compartasí!';
 
   @override
   String get guildTerms => 'TÉRMINOS DEL GREMIO';
@@ -1616,7 +1616,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String obtainedCoins(String amount) {
-    return '¡Has obtenido $amount monedas!';
+    return '¡Has obtenido $amount monedasí!';
   }
 
   @override
@@ -1959,6 +1959,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get codeFoundTitle => '¡CÓDIGO ENCONTRADO!';
 
   @override
+  String get codeFoundDesc =>
+      'Has descifrado el código de seguridad. ¡Misión cumplida!';
+
+  @override
   String get unlockedScenarioDesc => 'Has desbloqueado el acceso al escenario.';
 
   @override
@@ -2163,7 +2167,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get competitionInProgress => '¡COMPETENCIA EN CURSO!';
 
   @override
-  String get runForClues => '¡Corre a buscar las pistas!';
+  String get runForClues => '¡Corre a buscar las pistasí!';
 
   @override
   String get wouldYouLikeToParticipate => '¿Te gustaría participar?';
@@ -2475,7 +2479,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseSuccess => '¡Compra Exitosa!';
 
   @override
-  String get purchasesSuccess => '¡Compras Exitosas!';
+  String get purchasesSuccess => '¡Compras Exitosasí!';
 
   @override
   String obtainedItem(String count, String name) {
@@ -3166,7 +3170,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get failTryAgain => '¡Fallaste! Sigue buscando.';
 
   @override
-  String get avoidBombs => '¡Evita las bombas!';
+  String get avoidBombs => '¡Evita las bombasí!';
 
   @override
   String get drawTitle => '¡EMPATE!';
@@ -3210,7 +3214,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get captureTheNumber => 'CAPTURA EL NÚMERO';
 
   @override
-  String get avoidTheBombs => '¡Evita las bombas!';
+  String get avoidTheBombs => '¡Evita las bombasí!';
 
   @override
   String get loadingChallenge => 'Cargando desafío...';

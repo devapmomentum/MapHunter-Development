@@ -45,7 +45,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get raceClose => 'You\'re getting closer!';
 
   @override
-  String raceProgress(Object current, Object total) {
+  String raceProgress(String current, String total) {
     return 'Clue $current of $total. Keep it up! 🚀';
   }
 
@@ -1954,6 +1954,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeFoundTitle => 'CODE FOUND!';
+
+  @override
+  String get codeFoundDesc =>
+      'You have deciphered the security code. Mission accomplished!';
 
   @override
   String get unlockedScenarioDesc =>
@@ -3875,10 +3879,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressLabel => 'Progress';
 
   @override
-  String get objectiveLabel => 'OBJETIVO';
+  String get objectiveLabel => 'Objective';
 
   @override
-  String get wrongOperatorNoLives => 'Operador incorrecto. Sin vidas.';
+  String get wrongOperatorNoLives => 'Wrong operator! You have no lives left.';
 
   @override
   String get calculationErrorNoLives => 'Calculation error. Out of lives.';

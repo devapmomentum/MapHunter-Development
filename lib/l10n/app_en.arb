@@ -1,372 +1,1489 @@
 {
   "@@locale": "en",
   "languageChanged": "Language changed to English",
+  "@languageChanged": {
+    "description": ""
+  },
   "loginTitle": "START YOUR ADVENTURE",
+  "@loginTitle": {
+    "description": ""
+  },
   "emailLabel": "EMAIL",
+  "@emailLabel": {
+    "description": ""
+  },
   "passwordLabel": "PASSWORD",
+  "@passwordLabel": {
+    "description": ""
+  },
   "forgotPassword": "Forgot your password?",
+  "@forgotPassword": {
+    "description": ""
+  },
   "loginButton": "LOG IN",
+  "@loginButton": {
+    "description": ""
+  },
   "level": "Level",
+  "@level": {
+    "description": ""
+  },
   "progress": "Progress",
+  "@progress": {
+    "description": ""
+  },
   "raceStart": "The race begins! 🏃💨",
+  "@raceStart": {
+    "description": ""
+  },
   "raceFinish": "FINISH LINE REACHED! 🎉",
+  "@raceFinish": {
+    "description": ""
+  },
   "raceLeader": "You are the LEADER! 🏆",
+  "@raceLeader": {
+    "description": ""
+  },
   "raceClose": "You're getting closer!",
+  "@raceClose": {
+    "description": ""
+  },
   "raceProgress": "Clue {current} of {total}. Keep it up! 🚀",
+  "@raceProgress": {
+    "description": "Progress in the current race",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "objective": "OBJECTIVE",
+  "@objective": {
+    "description": ""
+  },
   "findLocation": "Find the location...",
+  "@findLocation": {
+    "description": ""
+  },
   "searchingGps": "Searching for GPS signal... This may take a few seconds depending on your location.",
+  "@searchingGps": {
+    "description": ""
+  },
   "scanNow": "SCAN NOW",
+  "@scanNow": {
+    "description": ""
+  },
   "loadingPhrases": "Calibrating compass...,Deciphering ancient maps...,Hiding treasures...,Summoning spirits...,Sharpening swords...",
+  "@loadingPhrases": {
+    "description": ""
+  },
   "treasureHunt": "Treasure Hunt ☘️",
+  "@treasureHunt": {
+    "description": ""
+  },
   "emailHint": "Enter your email",
+  "@emailHint": {
+    "description": ""
+  },
   "emailInvalid": "Invalid email",
+  "@emailInvalid": {
+    "description": ""
+  },
   "passwordHint": "Enter your password",
+  "@passwordHint": {
+    "description": ""
+  },
   "passwordTooShort": "Minimum 6 characters",
+  "@passwordTooShort": {
+    "description": ""
+  },
   "tutorialWelcomeTitle": "WELCOME AGENT!",
+  "@tutorialWelcomeTitle": {
+    "description": ""
+  },
   "tutorialWelcomeDesc": "You are inside the Asthoria Protocol. Your goal: collect the Golden Clovers before your rivals.",
+  "@tutorialWelcomeDesc": {
+    "description": ""
+  },
   "tutorialBaseTitle": "THIS IS YOUR BASE",
+  "@tutorialBaseTitle": {
+    "description": ""
+  },
   "tutorialBaseDesc": "Here you will see your progress, lives and access to all system sections: Clues, Inventory and Ranking.",
+  "@tutorialBaseDesc": {
+    "description": ""
+  },
   "tutorialCluesTitle": "NOISE ON THE MAP",
+  "@tutorialCluesTitle": {
+    "description": ""
+  },
   "tutorialCluesDesc": "Each point on the map is a clue. Some are online (direct hacking) and others physical (you must search for the real QR).",
+  "@tutorialCluesDesc": {
+    "description": ""
+  },
   "tutorialRaceTitle": "THE RACE",
+  "@tutorialRaceTitle": {
+    "description": ""
+  },
   "tutorialRaceDesc": "Observe the upper track: it shows in real time your position relative to other players. Don't let them catch you!",
+  "@tutorialRaceDesc": {
+    "description": ""
+  },
   "tutorialShopTitle": "POWER MARKET",
+  "@tutorialShopTitle": {
+    "description": ""
+  },
   "tutorialShopDesc": "Use your coins to buy tactical advantages. Shields block attacks and Sabotages slow others down.",
+  "@tutorialShopDesc": {
+    "description": ""
+  },
   "tutorialArsenalTitle": "YOUR ARSENAL",
+  "@tutorialArsenalTitle": {
+    "description": ""
+  },
   "tutorialArsenalDesc": "From here you can activate your powers. Tap an item to use it at the right moment of the game.",
+  "@tutorialArsenalDesc": {
+    "description": ""
+  },
   "tutorialHackTitle": "HACKING SYSTEM",
+  "@tutorialHackTitle": {
+    "description": ""
+  },
   "tutorialHackDesc": "Each clue is a different mission. Solve it quickly to get the Golden Clover of this area.",
+  "@tutorialHackDesc": {
+    "description": ""
+  },
   "tutorialDangerTitle": "DANGER ZONE",
+  "@tutorialDangerTitle": {
+    "description": ""
+  },
   "tutorialDangerDesc": "If you fail or time runs out, you will lose a life. Upon reaching 0 lives, you will be temporarily out of the track.",
+  "@tutorialDangerDesc": {
+    "description": ""
+  },
   "tutorialRankingTitle": "LEADERBOARD",
+  "@tutorialRankingTitle": {
+    "description": ""
+  },
   "tutorialRankingDesc": "Here you will see who dominates the city. The accumulated XP determines your level and prestige as an Agent.",
+  "@tutorialRankingDesc": {
+    "description": ""
+  },
   "tutorialScenariosTitle": "SCENARIOS SCREEN",
+  "@tutorialScenariosTitle": {
+    "description": ""
+  },
   "tutorialScenariosDesc": "Here all available events appear. Select one to enter the race.",
+  "@tutorialScenariosDesc": {
+    "description": ""
+  },
   "tutorialEventStatusTitle": "EVENT STATUS",
+  "@tutorialEventStatusTitle": {
+    "description": ""
+  },
   "tutorialEventStatusDesc": "Events can be ACTIVE (you can play now), PENDING (not started yet) or COMPLETED (already finished).",
+  "@tutorialEventStatusDesc": {
+    "description": ""
+  },
   "tutorialGeoTitle": "GEOLOCATION",
+  "@tutorialGeoTitle": {
+    "description": ""
+  },
   "tutorialGeoDesc": "Some events require you to be near the physical location to enter. If 'Out of Range' appears, move closer to the starting point.",
+  "@tutorialGeoDesc": {
+    "description": ""
+  },
   "tutorialFrozenTitle": "FROZEN/UNFROZEN",
+  "@tutorialFrozenTitle": {
+    "description": ""
+  },
   "tutorialFrozenDesc": "If an event appears frozen (with a lock icon), it means you don't yet meet the requirements to enter (it could be due to distance, full capacity, or not starting yet).",
+  "@tutorialFrozenDesc": {
+    "description": ""
+  },
   "tutorialModeTitle": "MODE SELECTION",
+  "@tutorialModeTitle": {
+    "description": ""
+  },
   "tutorialModeDesc": "MapHunter has two game modes: ON-SITE (you must be at the physical location) and ONLINE (play from anywhere).",
+  "@tutorialModeDesc": {
+    "description": ""
+  },
   "tutorialPresentialTitle": "ON-SITE MODE",
+  "@tutorialPresentialTitle": {
+    "description": ""
+  },
   "tutorialPresentialDesc": "This mode requires you to be physically at the clue locations. Use your GPS to navigate and find the real QR codes.",
+  "@tutorialPresentialDesc": {
+    "description": ""
+  },
   "tutorialOnlineTitle": "ONLINE MODE",
+  "@tutorialOnlineTitle": {
+    "description": ""
+  },
   "tutorialOnlineDesc": "Play from your home. All missions are digital and don't require moving. Perfect for practicing or competing from a distance.",
+  "@tutorialOnlineDesc": {
+    "description": ""
+  },
   "tutorialHotColdTitle": "HOT/COLD SYSTEM",
+  "@tutorialHotColdTitle": {
+    "description": ""
+  },
   "tutorialHotColdDesc": "In on-site mode, your screen will tell you how close you are to the QR code. Follow the temperature indications to find it.",
+  "@tutorialHotColdDesc": {
+    "description": ""
+  },
   "tutorialNavigationTitle": "NAVIGATING TO TARGET",
+  "@tutorialNavigationTitle": {
+    "description": ""
+  },
   "tutorialNavigationDesc": "FROZEN means very far (500m+), COLD (200m+), WARM (50m+), HOT (10m+). When you see 'HERE IT IS!' it means you arrived.",
+  "@tutorialNavigationDesc": {
+    "description": ""
+  },
   "tutorialInZoneTitle": "IN THE ZONE",
+  "@tutorialInZoneTitle": {
+    "description": ""
+  },
   "tutorialInZoneDesc": "When you are less than 20 meters away, the 'SCAN NOW' button will appear. Look for the physical QR code and scan it to unlock the event.",
+  "@tutorialInZoneDesc": {
+    "description": ""
+  },
   "tutorialClueScannerTitle": "SCANNING CLUES",
+  "@tutorialClueScannerTitle": {
+    "description": ""
+  },
   "tutorialClueScannerDesc": "You are already in the game. Each point on the map is a clue you must complete. Navigate to it using the hot/cold system.",
+  "@tutorialClueScannerDesc": {
+    "description": ""
+  },
   "tutorialLlegasteTitle": "ARRIVED AT THE ZONE",
+  "@tutorialLlegasteTitle": {
+    "description": ""
+  },
   "tutorialLlegasteDesc": "When you are close (less than 35m), the 'SCAN CODE' button will appear. Look for the physical QR and scan it to unlock the mission.",
+  "@tutorialLlegasteDesc": {
+    "description": ""
+  },
   "tutorialChallengeTitle": "COMPLETE THE CHALLENGE",
+  "@tutorialChallengeTitle": {
+    "description": ""
+  },
   "tutorialChallengeDesc": "After scanning, you will solve a mission. If you complete it, you win the Golden Clover of that clue. Watch your lives!",
+  "@tutorialChallengeDesc": {
+    "description": ""
+  },
   "tutorialSpectatorTitle": "YOU ARE WATCHING",
+  "@tutorialSpectatorTitle": {
+    "description": ""
+  },
   "tutorialSpectatorDesc": "In spectator mode you can follow the race of other players in real time. Choose your favorite!",
+  "@tutorialSpectatorDesc": {
+    "description": ""
+  },
   "tutorialBettingTitle": "BETTING POT",
+  "@tutorialBettingTitle": {
+    "description": ""
+  },
   "tutorialBettingDesc": "You can bet clovers on your favorite player. If they win, you win too. Watch how the total prize goes up!",
+  "@tutorialBettingDesc": {
+    "description": ""
+  },
   "tutorialSabotageTitle": "TACTICAL SABOTAGE",
+  "@tutorialSabotageTitle": {
+    "description": ""
+  },
   "tutorialSabotageDesc": "From the spectator shop you can buy powers to slow down players you don't want to win. You control the chaos!",
+  "@tutorialSabotageDesc": {
+    "description": ""
+  },
   "tutorialPodioTitle": "THE PODIUM",
+  "@tutorialPodioTitle": {
+    "description": ""
+  },
   "tutorialPodioDesc": "Follow the ranking in real time. The top three places will receive the biggest prizes of the event.",
+  "@tutorialPodioDesc": {
+    "description": ""
+  },
   "minigameSuccess": "Mission completed!",
+  "@minigameSuccess": {
+    "description": ""
+  },
   "minijuego": "MISSION",
+  "@minijuego": {
+    "description": ""
+  },
   "minigameFailure": "FAILED!",
+  "@minigameFailure": {
+    "description": ""
+  },
   "minigameTimeUp": "Time's up!",
+  "@minigameTimeUp": {
+    "description": ""
+  },
   "minigameNoLives": "You've run out of lives. You cannot continue.",
+  "@minigameNoLives": {
+    "description": ""
+  },
   "retry": "RETRY",
+  "@retry": {
+    "description": ""
+  },
   "exit": "EXIT",
+  "@exit": {
+    "description": ""
+  },
   "shop": "SHOP",
+  "@shop": {
+    "description": ""
+  },
   "back": "BACK",
+  "@back": {
+    "description": ""
+  },
   "next": "NEXT",
+  "@next": {
+    "description": ""
+  },
   "readyToPlay": "READY TO PLAY!",
+  "@readyToPlay": {
+    "description": ""
+  },
   "skipTutorial": "SKIP TUTORIAL",
+  "@skipTutorial": {
+    "description": ""
+  },
   "identityConfirmed": "IDENTITY CONFIRMED",
+  "@identityConfirmed": {
+    "description": ""
+  },
   "pistas": "CLUES",
+  "@pistas": {
+    "description": ""
+  },
   "items": "ITEMS",
+  "@items": {
+    "description": ""
+  },
   "rank": "RANK",
+  "@rank": {
+    "description": ""
+  },
   "racePosition": "RACE POSITION",
+  "@racePosition": {
+    "description": ""
+  },
   "active": "ACTIVE",
+  "@active": {
+    "description": ""
+  },
   "pending": "PENDING",
+  "@pending": {
+    "description": ""
+  },
   "completed": "Completed",
+  "@completed": {
+    "description": ""
+  },
   "congelado": "FROZEN",
+  "@congelado": {
+    "description": ""
+  },
   "frio": "COLD",
+  "@frio": {
+    "description": ""
+  },
   "tibio": "WARM",
+  "@tibio": {
+    "description": ""
+  },
   "caliente": "HOT",
+  "@caliente": {
+    "description": ""
+  },
   "aquiEsta": "HERE IT IS!",
+  "@aquiEsta": {
+    "description": ""
+  },
   "presencial": "ON-SITE",
+  "@presencial": {
+    "description": ""
+  },
   "online": "ONLINE",
+  "@online": {
+    "description": ""
+  },
   "actual": "CURRENT",
+  "@actual": {
+    "description": ""
+  },
   "escanearAhora": "SCAN NOW",
+  "@escanearAhora": {
+    "description": ""
+  },
   "escanearCodigo": "SCAN CODE",
+  "@escanearCodigo": {
+    "description": ""
+  },
   "vigilanciaActiva": "ACTIVE SURVEILLANCE",
+  "@vigilanciaActiva": {
+    "description": ""
+  },
   "poteTotal": "TOTAL POT",
+  "@poteTotal": {
+    "description": ""
+  },
   "apostarAhora": "BET NOW",
+  "@apostarAhora": {
+    "description": ""
+  },
   "congelar": "FREEZE",
+  "@congelar": {
+    "description": ""
+  },
   "difuminar": "BLUR",
+  "@difuminar": {
+    "description": ""
+  },
   "saboteaRivales": "SABOTAGE RIVALS",
+  "@saboteaRivales": {
+    "description": ""
+  },
   "oneLifeRemaining": "1 LIFE REMAINING",
+  "@oneLifeRemaining": {
+    "description": ""
+  },
   "playerID": "PLAYER ID",
+  "@playerID": {
+    "description": ""
+  },
   "whatDoYouWantToDo": "What do you want to do?",
+  "@whatDoYouWantToDo": {
+    "description": ""
+  },
   "changeMode": "CHANGE MODE",
+  "@changeMode": {
+    "description": ""
+  },
   "logout": "LOGOUT",
+  "@logout": {
+    "description": ""
+  },
   "cancel": "Cancel",
+  "@cancel": {
+    "description": ""
+  },
   "experienceXP": "EXPERIENCE (XP)",
+  "@experienceXP": {
+    "description": ""
+  },
   "totalXP": "Total XP",
+  "@totalXP": {
+    "description": ""
+  },
   "clovers": "Clovers",
+  "@clovers": {
+    "description": ""
+  },
   "won": "Won",
+  "@won": {
+    "description": ""
+  },
   "visualization": "VISUALIZATION",
+  "@visualization": {
+    "description": ""
+  },
   "autoTheme": "Auto Theme",
+  "@autoTheme": {
+    "description": ""
+  },
   "autoThemeDesc": "Changes by time of day",
+  "@autoThemeDesc": {
+    "description": ""
+  },
   "darkMode": "Dark Mode",
+  "@darkMode": {
+    "description": ""
+  },
   "activated": "Activated",
+  "@activated": {
+    "description": ""
+  },
   "disabled": "Disabled",
+  "@disabled": {
+    "description": ""
+  },
   "profileManagement": "PROFILE MANAGEMENT",
+  "@profileManagement": {
+    "description": ""
+  },
   "changeAvatar": "Change Character / Avatar",
+  "@changeAvatar": {
+    "description": ""
+  },
   "editInfo": "Edit Information",
+  "@editInfo": {
+    "description": ""
+  },
   "adminPanel": "Admin Dashboard",
+  "@adminPanel": {
+    "description": ""
+  },
   "supportAndAccount": "SUPPORT & ACCOUNT",
+  "@supportAndAccount": {
+    "description": ""
+  },
   "supportCenter": "Support Center",
+  "@supportCenter": {
+    "description": ""
+  },
   "supportCenterDesc": "For technical questions or account issues, contact our support team.",
+  "@supportCenterDesc": {
+    "description": ""
+  },
   "deleteAccount": "Permanently Delete Account",
+  "@deleteAccount": {
+    "description": ""
+  },
   "language": "Language",
+  "@language": {
+    "description": ""
+  },
   "dontHaveAccount": "Don't have an account? ",
+  "@dontHaveAccount": {
+    "description": ""
+  },
   "register": "Register",
+  "@register": {
+    "description": ""
+  },
   "selectYourMode": "SELECT YOUR MODE",
+  "@selectYourMode": {
+    "description": ""
+  },
   "howDoYouWantToParticipate": "How do you want to participate today?",
+  "@howDoYouWantToParticipate": {
+    "description": ""
+  },
   "presentialMode": "ON-SITE MODE",
+  "@presentialMode": {
+    "description": ""
+  },
   "presentialModeDesc": "Live the adventure in the real world. Requires GPS and scanning QR codes in physical locations.",
+  "@presentialModeDesc": {
+    "description": ""
+  },
   "onlineMode": "ONLINE MODE",
+  "@onlineMode": {
+    "description": ""
+  },
   "onlineModeDesc": "Participate from anywhere. Access via PIN code and digital missions.",
+  "@onlineModeDesc": {
+    "description": ""
+  },
   "localMode": "LOCAL MODE",
+  "@localMode": {
+    "description": ""
+  },
   "localModeDesc": "Play at home with friends. Coming soon.",
+  "@localModeDesc": {
+    "description": ""
+  },
   "comingSoon": "Coming Soon",
+  "@comingSoon": {
+    "description": ""
+  },
   "featureComingSoon": "The section \"{name}\" will be available very soon. Stay tuned for updates!",
+  "@featureComingSoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "logoutConfirmTitle": "LOG OUT?",
+  "@logoutConfirmTitle": {
+    "description": ""
+  },
   "logoutConfirmDesc": "Are you sure you want to exit? You will have to log in again to play.",
+  "@logoutConfirmDesc": {
+    "description": ""
+  },
   "logoutOptionsDesc": "You can change your game mode or log out.",
+  "@logoutOptionsDesc": {
+    "description": ""
+  },
   "confirmExit": "EXIT",
+  "@confirmExit": {
+    "description": ""
+  },
   "chooseYourAdventure": "CHOOSE YOUR ADVENTURE",
+  "@chooseYourAdventure": {
+    "description": ""
+  },
   "treasureHuntDesc": "Embark on an exciting treasure hunt by solving intriguing clues to discover the great hidden prize!",
+  "@treasureHuntDesc": {
+    "description": ""
+  },
   "all": "All",
+  "@all": {
+    "description": ""
+  },
   "inProgress": "In Progress",
+  "@inProgress": {
+    "description": ""
+  },
   "upcoming": "Upcoming",
+  "@upcoming": {
+    "description": ""
+  },
   "finished": "Finished",
+  "@finished": {
+    "description": ""
+  },
   "noCompetitionsAvailable": "No competitions available",
+  "@noCompetitionsAvailable": {
+    "description": ""
+  },
   "gameModes": "Modes",
+  "@gameModes": {
+    "description": ""
+  },
   "scenarios": "Scenarios",
+  "@scenarios": {
+    "description": ""
+  },
   "wallet": "Wallet",
+  "@wallet": {
+    "description": ""
+  },
   "aboutUs": "About Us",
+  "@aboutUs": {
+    "description": ""
+  },
   "terms": "Terms",
+  "@terms": {
+    "description": ""
+  },
   "support": "Support",
+  "@support": {
+    "description": ""
+  },
   "knowUsTitle": "About Us",
+  "@knowUsTitle": {
+    "description": ""
+  },
   "knowUsDesc": "MapHunter is an augmented reality treasure hunt experience. Explore, solve clues and compete for amazing prizes!",
+  "@knowUsDesc": {
+    "description": ""
+  },
   "totalXPLabel": "Total XP",
+  "@totalXPLabel": {
+    "description": ""
+  },
   "cloversLabel": "Clovers",
+  "@cloversLabel": {
+    "description": ""
+  },
   "wonEventsLabel": "Won",
+  "@wonEventsLabel": {
+    "description": ""
+  },
   "rankNovice": "Novice",
+  "@rankNovice": {
+    "description": ""
+  },
   "rankSpeedrunner": "Speedrunner",
+  "@rankSpeedrunner": {
+    "description": ""
+  },
   "rankWarrior": "Warrior",
+  "@rankWarrior": {
+    "description": ""
+  },
   "rankStrategist": "Strategist",
+  "@rankStrategist": {
+    "description": ""
+  },
   "rankBalanced": "Balanced",
+  "@rankBalanced": {
+    "description": ""
+  },
   "inventory": "Inventory",
+  "@inventory": {
+    "description": ""
+  },
   "liveFeed": "Live Feed",
+  "@liveFeed": {
+    "description": ""
+  },
   "sabotage": "Sabotages",
+  "@sabotage": {
+    "description": ""
+  },
   "profile": "Profile",
+  "@profile": {
+    "description": ""
+  },
   "local": "Local",
+  "@local": {
+    "description": ""
+  },
   "exitEvent": "Exit Event",
+  "@exitEvent": {
+    "description": ""
+  },
   "exitEventDesc": "Are you sure you want to exit the current event? Your progress will be saved, but you will momentarily leave the race.",
+  "@exitEventDesc": {
+    "description": ""
+  },
   "understood": "UNDERSTOOD",
+  "@understood": {
+    "description": ""
+  },
   "helpCenter": "Help Center",
+  "@helpCenter": {
+    "description": ""
+  },
   "needHelp": "Need help with the Asthoria protocol?",
+  "@needHelp": {
+    "description": ""
+  },
   "contactSupport": "Contact Technical Support",
+  "@contactSupport": {
+    "description": ""
+  },
   "termsAndConditions": "terms and conditions of use.",
+  "@termsAndConditions": {
+    "description": ""
+  },
   "contactingSystem": "Contacting the central system...",
+  "@contactingSystem": {
+    "description": ""
+  },
   "saveChanges": "SAVE CHANGES",
+  "@saveChanges": {
+    "description": ""
+  },
   "profileUpdated": "Profile updated successfully",
+  "@profileUpdated": {
+    "description": ""
+  },
   "emailChangeTitle": "Email Change",
+  "@emailChangeTitle": {
+    "description": ""
+  },
   "emailChangeDesc": "By changing your email, a verification email will be sent. You will not be able to participate in events until you verify it.\\n\\nDo you wish to continue?",
+  "@emailChangeDesc": {
+    "description": ""
+  },
   "yesChange": "YES, CHANGE",
+  "@yesChange": {
+    "description": ""
+  },
   "emailVerificationSent": "A verification email was sent to your new email. Verify it to continue playing.",
+  "@emailVerificationSent": {
+    "description": ""
+  },
   "enterPassword": "You must enter your password",
+  "@enterPassword": {
+    "description": ""
+  },
   "delete": "Delete",
+  "@delete": {
+    "description": ""
+  },
   "temporaryStamps": "TEMPORARY STAMPS",
+  "@temporaryStamps": {
+    "description": ""
+  },
   "collectStampsHint": "Start a vision to collect stamps",
+  "@collectStampsHint": {
+    "description": ""
+  },
   "editProfile": "EDIT PROFILE",
+  "@editProfile": {
+    "description": ""
+  },
   "fullName": "FULL NAME",
+  "@fullName": {
+    "description": ""
+  },
   "enterName": "Enter your name",
+  "@enterName": {
+    "description": ""
+  },
   "bannedWordsError": "The name contains forbidden words",
+  "@bannedWordsError": {
+    "description": ""
+  },
   "invalidEmailFormat": "Invalid email format",
+  "@invalidEmailFormat": {
+    "description": ""
+  },
   "enterEmail": "Enter your email",
+  "@enterEmail": {
+    "description": ""
+  },
   "errorTitle": "Error",
+  "@errorTitle": {
+    "description": ""
+  },
   "errorDesc": "We have detected a system anomaly. We are working to restore the connection.",
+  "@errorDesc": {
+    "description": ""
+  },
   "completedClue": "Clue Completed",
+  "@completedClue": {
+    "description": ""
+  },
   "clueAlreadyCompleted": "You already completed this challenge!",
+  "@clueAlreadyCompleted": {
+    "description": ""
+  },
   "missionCompleted": "MISSION COMPLETED!",
+  "@missionCompleted": {
+    "description": ""
+  },
   "clueLoadError": "Error loading clues",
+  "@clueLoadError": {
+    "description": ""
+  },
   "noCluesAvailable": "No clues available",
+  "@noCluesAvailable": {
+    "description": ""
+  },
   "completePreviousClueFirst": "You must complete the previous clue first.",
+  "@completePreviousClueFirst": {
+    "description": ""
+  },
   "unlock": "UNLOCK",
+  "@unlock": {
+    "description": ""
+  },
   "scanQrToUnlockDesc": "To access this mission, you must find the QR code at the physical location.",
+  "@scanQrToUnlockDesc": {
+    "description": ""
+  },
   "scanQr": "SCAN QR",
+  "@scanQr": {
+    "description": ""
+  },
   "incorrectQrCode": "Incorrect QR code for this mission.",
+  "@incorrectQrCode": {
+    "description": ""
+  },
   "competitionFinished": "COMPETITION FINISHED!",
+  "@competitionFinished": {
+    "description": ""
+  },
   "podiumSyncWait": "Podium synchronization may take a few moments. Exit and re-enter the event to see updated results.",
+  "@podiumSyncWait": {
+    "description": ""
+  },
   "yourPosition": "YOUR POSITION",
+  "@yourPosition": {
+    "description": ""
+  },
   "loadingYourPosition": "Loading your position...",
+  "@loadingYourPosition": {
+    "description": ""
+  },
   "didNotParticipate": "You did not participate in this competition.\nHere is the final podium:",
+  "@didNotParticipate": {
+    "description": ""
+  },
   "racePodium": "RACE PODIUM",
+  "@racePodium": {
+    "description": ""
+  },
   "podiumSyncError": "Podium synchronization failed. Exit and re-enter the competition to see respective positions.",
+  "@podiumSyncError": {
+    "description": ""
+  },
   "cluesCompleted": "{count} Clues completed",
+  "@cluesCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "backToStart": "BACK TO START",
+  "@backToStart": {
+    "description": ""
+  },
   "syncingPodium": "Syncing podium results...",
+  "@syncingPodium": {
+    "description": ""
+  },
   "betOutcomeLoadError": "Could not load betting results.",
+  "@betOutcomeLoadError": {
+    "description": ""
+  },
   "calculatingBetOutcome": "Calculating betting results...",
+  "@calculatingBetOutcome": {
+    "description": ""
+  },
   "wonTheBet": "You won the bet",
+  "@wonTheBet": {
+    "description": ""
+  },
   "lostTheBet": "You lost the bet",
+  "@lostTheBet": {
+    "description": ""
+  },
   "pool": "Pool",
+  "@pool": {
+    "description": ""
+  },
   "winnersLabel": "Winners",
+  "@winnersLabel": {
+    "description": ""
+  },
   "payoutPerTicket": "Payout per ticket",
+  "@payoutPerTicket": {
+    "description": ""
+  },
   "runnerCommission": "Runner commission",
+  "@runnerCommission": {
+    "description": ""
+  },
   "yourWinnings": "Your winnings",
+  "@yourWinnings": {
+    "description": ""
+  },
   "champion": "You are the Champion!",
+  "@champion": {
+    "description": ""
+  },
   "podiumDeserved": "Well Deserved Podium!",
+  "@podiumDeserved": {
+    "description": ""
+  },
   "raceCompleted": "Race Completed!",
+  "@raceCompleted": {
+    "description": ""
+  },
   "exitCompetitionTitle": "Exit competition?",
+  "@exitCompetitionTitle": {
+    "description": ""
+  },
   "exitCompetitionDesc": "Your progress will not be lost.",
+  "@exitCompetitionDesc": {
+    "description": ""
+  },
   "challengeCompleted": "CHALLENGE COMPLETED!",
+  "@challengeCompleted": {
+    "description": ""
+  },
   "waitingForFinalResults": "Waiting for final results...",
+  "@waitingForFinalResults": {
+    "description": ""
+  },
   "rankLabel": "RANK",
+  "@rankLabel": {
+    "description": ""
+  },
   "liveLeaderboard": "LIVE LEADERBOARD",
+  "@liveLeaderboard": {
+    "description": ""
+  },
   "live": "LIVE",
+  "@live": {
+    "description": ""
+  },
   "liveActivity": "LIVE ACTIVITY",
+  "@liveActivity": {
+    "description": ""
+  },
   "updating": "Updating...",
+  "@updating": {
+    "description": ""
+  },
   "noRecentActivity": "No recent activity",
+  "@noRecentActivity": {
+    "description": ""
+  },
   "locked": "Locked",
+  "@locked": {
+    "description": ""
+  },
   "resetEmailSent": "Transmission sent. Check your email.",
+  "@resetEmailSent": {
+    "description": ""
+  },
   "yourIdentity": "YOUR IDENTITY",
+  "@yourIdentity": {
+    "description": ""
+  },
   "identityTutorialDesc": "Enter your ID and phone correctly. These data are vital to validate your identity in the guild.",
+  "@identityTutorialDesc": {
+    "description": ""
+  },
   "accessData": "ACCESS DATA",
+  "@accessData": {
+    "description": ""
+  },
   "accessDataTutorialDesc": "Your email and password will be your unique credentials to enter the world of MapHunter. Do not share them!",
+  "@accessDataTutorialDesc": {
+    "description": ""
+  },
   "guildTerms": "GUILD TERMS",
+  "@guildTerms": {
+    "description": ""
+  },
   "guildTermsTutorialDesc": "Read carefully and accept the rules of the game to be able to register and start your adventure.",
+  "@guildTermsTutorialDesc": {
+    "description": ""
+  },
   "acceptTermsWarning": "You must accept the terms and conditions to continue.",
+  "@acceptTermsWarning": {
+    "description": ""
+  },
   "registrationSuccess": "Registration successful!",
+  "@registrationSuccess": {
+    "description": ""
+  },
   "checkEmailToActivate": "Please, check your email to activate your account before logging in.",
+  "@checkEmailToActivate": {
+    "description": ""
+  },
   "existingData": "Existing Data",
+  "@existingData": {
+    "description": ""
+  },
   "existingDataDesc": "An account is already registered with this email or phone. Please, try to log in or recover your password.",
+  "@existingDataDesc": {
+    "description": ""
+  },
   "createAccount": "CREATE ACCOUNT",
+  "@createAccount": {
+    "description": ""
+  },
   "joinAdventure": "Join the adventure ☘️",
+  "@joinAdventure": {
+    "description": ""
+  },
   "idPassportLabel": "ID / PASSPORT",
+  "@idPassportLabel": {
+    "description": ""
+  },
   "idHint": "Enter your identification",
+  "@idHint": {
+    "description": ""
+  },
   "idTooShort": "Minimum 5 characters",
+  "@idTooShort": {
+    "description": ""
+  },
   "fullNameLabel": "FULL NAME",
+  "@fullNameLabel": {
+    "description": ""
+  },
   "fullNameHint": "Enter your name",
+  "@fullNameHint": {
+    "description": ""
+  },
   "fullNameInvalid": "Enter First and Last Name",
+  "@fullNameInvalid": {
+    "description": ""
+  },
   "nameBannedWords": "The name contains banned words",
+  "@nameBannedWords": {
+    "description": ""
+  },
   "confirmPasswordLabel": "CONFIRM PASSWORD",
+  "@confirmPasswordLabel": {
+    "description": ""
+  },
   "confirmPasswordHint": "Confirm your password",
+  "@confirmPasswordHint": {
+    "description": ""
+  },
   "passwordsDoNotMatch": "Passwords do not match",
+  "@passwordsDoNotMatch": {
+    "description": ""
+  },
   "iAcceptThe": "I accept the ",
+  "@iAcceptThe": {
+    "description": ""
+  },
   "explorerName": "EXPLORER",
+  "@explorerName": {
+    "description": ""
+  },
   "explorerDesc": "Expert in legendary maps and compasses.",
+  "@explorerDesc": {
+    "description": ""
+  },
   "hackerName": "HACKER",
+  "@hackerName": {
+    "description": ""
+  },
   "hackerDesc": "Capable of deciphering any network code.",
+  "@hackerDesc": {
+    "description": ""
+  },
   "warriorName": "CYBER WARRIOR",
+  "@warriorName": {
+    "description": ""
+  },
   "warriorDesc": "Brute strength and increased reflexes.",
+  "@warriorDesc": {
+    "description": ""
+  },
   "specialistName": "SPECIALIST",
+  "@specialistName": {
+    "description": ""
+  },
   "specialistDesc": "Uses VR vision to see the invisible.",
+  "@specialistDesc": {
+    "description": ""
+  },
   "explorerFemaleName": "EXPLORER",
+  "@explorerFemaleName": {
+    "description": ""
+  },
   "explorerFemaleDesc": "Searches for relics in the unknown.",
+  "@explorerFemaleDesc": {
+    "description": ""
+  },
   "hackerFemaleName": "CYBER-HACKER",
+  "@hackerFemaleName": {
+    "description": ""
+  },
   "hackerFemaleDesc": "Master of the network with lethal elegance.",
+  "@hackerFemaleDesc": {
+    "description": ""
+  },
   "warriorFemaleName": "NEON ASSASSIN",
+  "@warriorFemaleName": {
+    "description": ""
+  },
   "warriorFemaleDesc": "Silent as an electric shadow.",
+  "@warriorFemaleDesc": {
+    "description": ""
+  },
   "specialistFemaleName": "SPECIALIST",
+  "@specialistFemaleName": {
+    "description": ""
+  },
   "specialistFemaleDesc": "Cutting-edge technology at your service.",
+  "@specialistFemaleDesc": {
+    "description": ""
+  },
   "chooseYourIdentity": "CHOOSE YOUR IDENTITY",
+  "@chooseYourIdentity": {
+    "description": ""
+  },
   "confirmIdentity": "CONFIRM IDENTITY",
+  "@confirmIdentity": {
+    "description": ""
+  },
   "storyLine1": "Year 2084. The digital and physical worlds have merged.",
+  "@storyLine1": {
+    "description": ""
+  },
   "storyLine2": "Beneath the neon streets of the city, secrets of a forgotten era are hidden.",
+  "@storyLine2": {
+    "description": ""
+  },
   "storyLine3": "You, an elite Hunter, have been summoned to recover the Red Relics.",
+  "@storyLine3": {
+    "description": ""
+  },
   "storyLine4": "The administrator has approved your incursion. You are in.",
+  "@storyLine4": {
+    "description": ""
+  },
   "storyLine5": "Remember: Time is money, and rivals do not forgive.",
+  "@storyLine5": {
+    "description": ""
+  },
   "storyLine6": "Your search begins now!",
+  "@storyLine6": {
+    "description": ""
+  },
   "incomingMailContinue": "INCOMING MAIL... [CONTINUE]",
+  "@incomingMailContinue": {
+    "description": ""
+  },
   "startMission": "START MISSION",
+  "@startMission": {
+    "description": ""
+  },
   "passwordUpdatedSuccess": "Password updated successfully!",
+  "@passwordUpdatedSuccess": {
+    "description": ""
+  },
   "resetAccess": "RESET ACCESS",
+  "@resetAccess": {
+    "description": ""
+  },
   "enterNewSecurityKey": "Enter your new security key",
+  "@enterNewSecurityKey": {
+    "description": ""
+  },
   "newPasswordLabel": "NEW PASSWORD",
+  "@newPasswordLabel": {
+    "description": ""
+  },
   "updatePasswordButton": "UPDATE PASSWORD",
+  "@updatePasswordButton": {
+    "description": ""
+  },
   "cancelAndBackToLogin": "CANCEL AND BACK TO LOGIN",
+  "@cancelAndBackToLogin": {
+    "description": ""
+  },
   "requiredField": "This field is required",
+  "@requiredField": {
+    "description": ""
+  },
   "verificationRequired": "VERIFICATION REQUIRED",
+  "@verificationRequired": {
+    "description": ""
+  },
   "verificationEmailDesc": "You must verify your email before participating in events. Check your inbox.",
+  "@verificationEmailDesc": {
+    "description": ""
+  },
   "editEmail": "EDIT EMAIL",
+  "@editEmail": {
+    "description": ""
+  },
   "iVerified": "I VERIFIED",
+  "@iVerified": {
+    "description": ""
+  },
   "emailVerifiedSuccess": "Email verified! You can now participate.",
+  "@emailVerifiedSuccess": {
+    "description": ""
+  },
   "emailNotVerified": "Your email is not verified yet. Check your inbox.",
+  "@emailNotVerified": {
+    "description": ""
+  },
   "joinAsPlayer": "JOIN AS PLAYER",
+  "@joinAsPlayer": {
+    "description": ""
+  },
   "playerMode": "PLAYER MODE",
+  "@playerMode": {
+    "description": ""
+  },
   "spectatorMode": "SPECTATOR MODE",
+  "@spectatorMode": {
+    "description": ""
+  },
   "warning": "WARNING!",
+  "@warning": {
+    "description": ""
+  },
   "enterAsSpectator": "ENTER AS SPECTATOR",
+  "@enterAsSpectator": {
+    "description": ""
+  },
   "viewPodium": "VIEW PODIUM",
+  "@viewPodium": {
+    "description": ""
+  },
   "enterEvent": "ENTER EVENT",
+  "@enterEvent": {
+    "description": ""
+  },
   "registerFree": "REGISTER (FREE)",
+  "@registerFree": {
+    "description": ""
+  },
   "registerWithFee": "REGISTER",
+  "@registerWithFee": {
+    "description": ""
+  },
   "loot": "LOOT",
+  "@loot": {
+    "description": ""
+  },
   "bets": "BETS",
+  "@bets": {
+    "description": ""
+  },
   "inProgressCaps": "IN PROGRESS",
+  "@inProgressCaps": {
+    "description": ""
+  },
   "waitingAdmin": "WAITING FOR ADMIN",
+  "@waitingAdmin": {
+    "description": ""
+  },
   "maxPlayersLabel": "MAX",
+  "@maxPlayersLabel": {
+    "description": ""
+  },
   "finishedCaps": "FINISHED",
+  "@finishedCaps": {
+    "description": ""
+  },
   "phoneNumberLabel": "PHONE NUMBER",
+  "@phoneNumberLabel": {
+    "description": ""
+  },
   "selectCountry": "SELECT YOUR COUNTRY",
+  "@selectCountry": {
+    "description": ""
+  },
   "searchCountry": "Search country or code...",
+  "@searchCountry": {
+    "description": ""
+  },
   "protocolVersion": "ASTHORIA PROTOCOL v1.0.5",
+  "@protocolVersion": {
+    "description": ""
+  },
   "by": "BY",
+  "@by": {
+    "description": ""
+  },
   "createAccountCaps": "CREATE ACCOUNT",
+  "@createAccountCaps": {
+    "description": ""
+  },
   "treasureHuntEmoji": "Treasure Hunt ☘️",
+  "@treasureHuntEmoji": {
+    "description": ""
+  },
   "trainingMode": "TRAINING MODE",
+  "@trainingMode": {
+    "description": ""
+  },
   "playPractice": "PLAY PRACTICE",
+  "@playPractice": {
+    "description": ""
+  },
   "missionTraining": "MISSION: TRAINING",
+  "@missionTraining": {
+    "description": ""
+  },
   "practiceArena": "Practice Arena",
+  "@practiceArena": {
+    "description": ""
+  },
   "currentStation": "CURRENT STATION",
+  "@currentStation": {
+    "description": ""
+  },
   "scanningStation": "SCANNING STATION...",
+  "@scanningStation": {
+    "description": ""
+  },
   "yourEquipment": "YOUR EQUIPMENT",
+  "@yourEquipment": {
+    "description": ""
+  },
   "selectTacticalModule": "Select a tactical module to activate it.",
+  "@selectTacticalModule": {
+    "description": ""
+  },
   "digitalShield": "Digital Shield",
+  "@digitalShield": {
+    "description": ""
+  },
   "blockNextSabotage": "Blocks the next sabotage from an opponent.",
+  "@blockNextSabotage": {
+    "description": ""
+  },
   "use": "USE",
+  "@use": {
+    "description": ""
+  },
   "emptyInventory": "Empty Inventory",
+  "@emptyInventory": {
+    "description": ""
+  },
   "defenseModuleActivated": "Defense Module Activated!",
+  "@defenseModuleActivated": {
+    "description": ""
+  },
   "system": "SYSTEM",
+  "@system": {
+    "description": ""
+  },
   "continue_": "CONTINUE",
+  "@continue_": {
+    "description": ""
+  },
   "playMinigame": "PLAY MISSION",
+  "@playMinigame": {
+    "description": ""
+  },
   "viewRanking": "VIEW RANKING",
+  "@viewRanking": {
+    "description": ""
+  },
   "okLetsGo": "OK, LET'S GO",
+  "@okLetsGo": {
+    "description": ""
+  },
   "finishAndPlay": "FINISH AND PLAY",
+  "@finishAndPlay": {
+    "description": ""
+  },
   "welcomeRecruit": "Welcome, Recruit! This is a simulation of a real event. Your goal is to find stations and earn XP.",
+  "@welcomeRecruit": {
+    "description": ""
+  },
   "readRiddle": "First, read the riddle in the 'Clues' tab. It will tell you where the hidden network node is.",
+  "@readRiddle": {
+    "description": ""
+  },
   "reachedStation": "You have reached the station! Simulate scanning the QR code to unlock the mission.",
+  "@reachedStation": {
+    "description": ""
+  },
   "overcomeChallenge": "Overcome this challenge to advance. Bots are playing at the same time, don't delay!",
+  "@overcomeChallenge": {
+    "description": ""
+  },
   "excellentXP": "Excellent! You have earned XP. See how you've climbed the Ranking against the other bots.",
+  "@excellentXP": {
+    "description": ""
+  },
   "realGamePowers": "In the real game, others can attack you. I've given you a 'Shield' in your inventory. Protect yourself.",
+  "@realGamePowers": {
+    "description": ""
+  },
   "readyForRealArena": "You are ready for the real arena. Complete your training and dominate the network.",
+  "@readyForRealArena": {
+    "description": ""
+  },
   "sabotageBlocked": "🛡️ SABOTAGE BLOCKED! Your shield protected you from the attack.",
+  "@sabotageBlocked": {
+    "description": ""
+  },
   "frozenBotAttack": "⚠️ FROZEN! You didn't protect yourself in time from the bot's attack.",
+  "@frozenBotAttack": {
+    "description": ""
+  },
   "accountBlocked": "Account Blocked",
+  "@accountBlocked": {
+    "description": ""
+  },
   "accountBlockedDesc": "Your account has been blocked for 5 minutes due to suspicious activity. You will not be able to participate in missions during this time.",
+  "@accountBlockedDesc": {
+    "description": ""
+  },
   "removeBanAdmin": "REMOVE BAN (ADMIN)",
+  "@removeBanAdmin": {
+    "description": ""
+  },
   "serverError": "Server Error",
+  "@serverError": {
+    "description": ""
+  },
   "couldNotStartMinigame": "We could not start the mission. Code: {error}",
   "@couldNotStartMinigame": {
     "placeholders": {
@@ -376,438 +1493,1881 @@
     }
   },
   "accessDenied": "⛔ Access Denied",
+  "@accessDenied": {
+    "description": ""
+  },
   "bannedFromCompetition": "You have been banned from this competition by an administrator.",
+  "@bannedFromCompetition": {
+    "description": ""
+  },
   "changeClue": "Change Clue",
+  "@changeClue": {
+    "description": ""
+  },
   "surrenderTitle": "SURRENDER?",
+  "@surrenderTitle": {
+    "description": ""
+  },
   "surrenderDesc": "Too bad! If you surrender, you will NOT be able to unlock the next clue because you didn't solve this challenge.",
+  "@surrenderDesc": {
+    "description": ""
+  },
   "missionCanceled": "MISSION CANCELED",
+  "@missionCanceled": {
+    "description": ""
+  },
   "lostLifeDesc": "You have lost a life (-1 ❤️). Retry when you are ready.",
+  "@lostLifeDesc": {
+    "description": ""
+  },
   "validatingResult": "Validating result...",
+  "@validatingResult": {
+    "description": ""
+  },
   "connectionError": "Connection error",
+  "@connectionError": {
+    "description": ""
+  },
   "couldNotValidateResult": "Could not validate the result. You must retry the mission.",
+  "@couldNotValidateResult": {
+    "description": ""
+  },
   "suspiciousActivity": "Suspicious Activity",
+  "@suspiciousActivity": {
+    "description": ""
+  },
   "suspiciousActivityDesc": "Something suspicious has been detected, do not try it again or you will be permanently banned.",
+  "@suspiciousActivityDesc": {
+    "description": ""
+  },
   "removeBansFlagsAdmin": "REMOVE BANS / FLAGS (ADMIN)",
+  "@removeBansFlagsAdmin": {
+    "description": ""
+  },
   "permanentlyBanned": "Permanently Banned",
+  "@permanentlyBanned": {
+    "description": ""
+  },
   "permanentlyBannedDesc": "You have been permanently banned from the system due to repeated suspicious activity. This is a final measure.",
+  "@permanentlyBannedDesc": {
+    "description": ""
+  },
   "sessionExpired": "Session expired",
+  "@sessionExpired": {
+    "description": ""
+  },
   "sessionExpiredDesc": "Your session expired. You must retry the mission.",
+  "@sessionExpiredDesc": {
+    "description": ""
+  },
   "unstableConnection": "Unstable connection",
+  "@unstableConnection": {
+    "description": ""
+  },
   "unstableConnectionDesc": "Your connection changed during the mission. Make sure you have a stable connection and try again.",
+  "@unstableConnectionDesc": {
+    "description": ""
+  },
   "validationFailed": "Validation failed",
+  "@validationFailed": {
+    "description": ""
+  },
   "decipherCode": "Decipher the code",
+  "@decipherCode": {
+    "description": ""
+  },
   "guessImage": "Guess the image",
+  "@guessImage": {
+    "description": ""
+  },
   "solveChallenge": "Solve the challenge!",
+  "@solveChallenge": {
+    "description": ""
+  },
   "instrSlidingPuzzle": "Sort the numbers (1 to 8)",
+  "@instrSlidingPuzzle": {
+    "description": ""
+  },
   "instrTicTacToe": "Beat the Noughts and Crosses",
+  "@instrTicTacToe": {
+    "description": ""
+  },
   "instrHangman": "Guess the word",
+  "@instrHangman": {
+    "description": ""
+  },
   "instrTetris": "Complete the lines",
+  "@instrTetris": {
+    "description": ""
+  },
   "instrFindDifference": "Find the extra icon and tap that box",
+  "@instrFindDifference": {
+    "description": ""
+  },
   "instrFlags": "Guess the flags",
+  "@instrFlags": {
+    "description": ""
+  },
   "instrMinesweeper": "Clear the mines",
+  "@instrMinesweeper": {
+    "description": ""
+  },
   "instrSnake": "Handle the little snake",
+  "@instrSnake": {
+    "description": ""
+  },
   "instrBlockFill": "Fill the blocks",
+  "@instrBlockFill": {
+    "description": ""
+  },
   "instrMemorySequence": "Remember the sequence",
+  "@instrMemorySequence": {
+    "description": ""
+  },
   "instrDrinkMixer": "Match the cocktail",
+  "@instrDrinkMixer": {
+    "description": ""
+  },
   "instrFastNumber": "Capture the number",
+  "@instrFastNumber": {
+    "description": ""
+  },
   "instrBagShuffle": "Follow the bag",
+  "@instrBagShuffle": {
+    "description": ""
+  },
   "instrEmojiMovie": "Guess the movie",
+  "@instrEmojiMovie": {
+    "description": ""
+  },
   "instrVirusTap": "Smash the viruses!",
+  "@instrVirusTap": {
+    "description": ""
+  },
   "instrDroneDodge": "Dodge obstacles",
+  "@instrDroneDodge": {
+    "description": ""
+  },
   "instrHolographicPanels": "Choose the highest value",
+  "@instrHolographicPanels": {
+    "description": ""
+  },
   "instrMissingOperator": "Complete the equation",
+  "@instrMissingOperator": {
+    "description": ""
+  },
   "instrPrimeNetwork": "Only prime numbers",
+  "@instrPrimeNetwork": {
+    "description": ""
+  },
   "instrPercentageCalculation": "Calculate the percentage",
+  "@instrPercentageCalculation": {
+    "description": ""
+  },
   "instrChronologicalOrder": "Sort by date",
+  "@instrChronologicalOrder": {
+    "description": ""
+  },
   "instrCapitalCities": "Select the capital",
+  "@instrCapitalCities": {
+    "description": ""
+  },
   "instrTrueFalse": "True or False",
+  "@instrTrueFalse": {
+    "description": ""
+  },
   "deleteAccountConfirmTitle": "Permanently Delete Account",
+  "@deleteAccountConfirmTitle": {
+    "description": ""
+  },
   "deleteAccountWarning": "This action will PERMANENTLY remove:",
+  "@deleteAccountWarning": {
+    "description": ""
+  },
   "deleteAccountItems": "• All your progress\n• Your items and coins\n• Your event history\n• All your data",
+  "@deleteAccountItems": {
+    "description": ""
+  },
   "enterPasswordToDelete": "Enter your password:",
+  "@enterPasswordToDelete": {
+    "description": ""
+  },
   "passwordHintDelete": "Password",
+  "@passwordHintDelete": {
+    "description": ""
+  },
   "accountDeletedSuccess": "Your account has been permanently deleted.",
+  "@accountDeletedSuccess": {
+    "description": ""
+  },
   "wrongPassword": "Incorrect password",
+  "@wrongPassword": {
+    "description": ""
+  },
   "spectatorWarningTitle": "WARNING!",
+  "@spectatorWarningTitle": {
+    "description": ""
+  },
   "spectatorWarningDesc": "In spectator mode you cannot win prizes or complete clues. You will only be a witness to the race. Do you wish to continue?",
+  "@spectatorWarningDesc": {
+    "description": ""
+  },
   "howToParticipate": "How do you want to participate in this adventure?",
+  "@howToParticipate": {
+    "description": ""
+  },
   "recharge": "RECHARGE",
+  "@recharge": {
+    "description": ""
+  },
   "withdraw": "WITHDRAW",
+  "@withdraw": {
+    "description": ""
+  },
   "recentHistory": "RECENT HISTORY",
+  "@recentHistory": {
+    "description": ""
+  },
   "viewAll": "View All",
+  "@viewAll": {
+    "description": ""
+  },
   "noRecentTransactions": "No recent transactions",
+  "@noRecentTransactions": {
+    "description": ""
+  },
   "cancelOrder": "Cancel Order",
+  "@cancelOrder": {
+    "description": ""
+  },
   "cancelOrderConfirm": "Are you sure you want to cancel this pending order?",
+  "@cancelOrderConfirm": {
+    "description": ""
+  },
   "yesCancel": "Yes, Cancel",
+  "@yesCancel": {
+    "description": ""
+  },
   "orderCancelled": "Order cancelled",
+  "@orderCancelled": {
+    "description": ""
+  },
   "withdrawalCancelled": "Withdrawal cancelled and clovers returned",
+  "@withdrawalCancelled": {
+    "description": ""
+  },
   "cancelError": "Error cancelling",
+  "@cancelError": {
+    "description": ""
+  },
   "rechargeMaintenance": "Recharge Maintenance",
+  "@rechargeMaintenance": {
+    "description": ""
+  },
   "rechargeMaintenanceDesc": "The recharge system is temporarily under maintenance. Try again later.",
+  "@rechargeMaintenanceDesc": {
+    "description": ""
+  },
   "trebolesTitle": "CLOVERS:",
+  "@trebolesTitle": {
+    "description": ""
+  },
   "underMaintenance": "Under Maintenance",
+  "@underMaintenance": {
+    "description": ""
+  },
   "maintenanceMessage": "The recharge system is temporarily under maintenance.\n\nIt will be available again soon. Sorry for the inconvenience.",
+  "@maintenanceMessage": {
+    "description": ""
+  },
   "buyClovers": "Buy Clovers",
+  "@buyClovers": {
+    "description": ""
+  },
   "selectPlan": "Select a clover plan:",
+  "@selectPlan": {
+    "description": ""
+  },
   "pay": "Pay",
+  "@pay": {
+    "description": ""
+  },
   "payWithCard": "Pay with Card",
+  "@payWithCard": {
+    "description": ""
+  },
   "savedCardUsed": "Your saved card will be used",
+  "@savedCardUsed": {
+    "description": ""
+  },
   "useAnother": "Use another",
+  "@useAnother": {
+    "description": ""
+  },
   "useSaved": "Use saved",
+  "@useSaved": {
+    "description": ""
+  },
   "saveCard": "Save card for future payments",
+  "@saveCard": {
+    "description": ""
+  },
   "saveCardSub": "Your next recharge will be faster",
+  "@saveCardSub": {
+    "description": ""
+  },
   "withdrawClovers": "Withdraw Clovers",
+  "@withdrawClovers": {
+    "description": ""
+  },
   "selectWithdrawAmount": "Select how many clovers you want to withdraw:",
+  "@selectWithdrawAmount": {
+    "description": ""
+  },
   "cost": "Cost",
+  "@cost": {
+    "description": ""
+  },
   "no": "No",
+  "@no": {
+    "description": ""
+  },
   "completeData": "COMPLETE DATA",
+  "@completeData": {
+    "description": ""
+  },
   "paymentProfileUpdateDesc": "To perform mobile payment operations, we need to complete your profile with valid data.",
+  "@paymentProfileUpdateDesc": {
+    "description": ""
+  },
   "typeLabel": "Type",
+  "@typeLabel": {
+    "description": ""
+  },
   "idRifNumbers": "ID / RIF (Numbers)",
+  "@idRifNumbers": {
+    "description": ""
+  },
   "required": "Required",
+  "@required": {
+    "description": ""
+  },
   "invalid": "Invalid",
+  "@invalid": {
+    "description": ""
+  },
   "save": "SAVE",
+  "@save": {
+    "description": ""
+  },
   "paymentProfileUpdated": "Payment profile updated",
+  "@paymentProfileUpdated": {
+    "description": ""
+  },
   "addPagoMovil": "ADD MOBILE PAYMENT",
+  "@addPagoMovil": {
+    "description": ""
+  },
   "addPaypal": "ADD PAYPAL",
+  "@addPaypal": {
+    "description": ""
+  },
   "pagoMovil": "MOBILE PAYMENT",
+  "@pagoMovil": {
+    "description": ""
+  },
   "paypal": "PAYPAL",
+  "@paypal": {
+    "description": ""
+  },
   "linkedDataDesc": "This data will be linked for your withdrawals:",
+  "@linkedDataDesc": {
+    "description": ""
+  },
   "selectBank": "Select your bank",
+  "@selectBank": {
+    "description": ""
+  },
   "issuingBank": "Issuing Bank",
+  "@issuingBank": {
+    "description": ""
+  },
   "enterPaypalEmail": "Enter your PayPal account email:",
+  "@enterPaypalEmail": {
+    "description": ""
+  },
   "paypalEmailLabel": "PayPal Email",
+  "@paypalEmailLabel": {
+    "description": ""
+  },
   "paypalEmailRequired": "Email is required",
+  "@paypalEmailRequired": {
+    "description": ""
+  },
   "paypalEmailInvalid": "Invalid email",
+  "@paypalEmailInvalid": {
+    "description": ""
+  },
   "paypalEmailWarning": "Make sure it's your main PayPal email to avoid delays.",
+  "@paypalEmailWarning": {
+    "description": ""
+  },
   "selectBankError": "Please select a bank",
+  "@selectBankError": {
+    "description": ""
+  },
   "paymentMethodAdded": "Payment method added successfully",
+  "@paymentMethodAdded": {
+    "description": ""
+  },
   "editPagoMovil": "EDIT MOBILE PAYMENT",
+  "@editPagoMovil": {
+    "description": ""
+  },
   "changeBank": "Change bank",
+  "@changeBank": {
+    "description": ""
+  },
   "selectBankLabel": "Select Bank",
+  "@selectBankLabel": {
+    "description": ""
+  },
   "update": "UPDATE",
+  "@update": {
+    "description": ""
+  },
   "pagoMovilUpdated": "Mobile Payment updated",
+  "@pagoMovilUpdated": {
+    "description": ""
+  },
   "selectWithdrawalMethod": "Select Withdrawal Method",
+  "@selectWithdrawalMethod": {
+    "description": ""
+  },
   "noWithdrawalMethods": "No withdrawal methods available",
+  "@noWithdrawalMethods": {
+    "description": ""
+  },
   "addMethod": "Add Method",
+  "@addMethod": {
+    "description": ""
+  },
   "addStripe": "Add Stripe",
+  "@addStripe": {
+    "description": ""
+  },
   "stripeConfigSubtitle": "Set up your email for international withdrawals",
+  "@stripeConfigSubtitle": {
+    "description": ""
+  },
   "linkedStripeAccount": "Linked Stripe Account",
+  "@linkedStripeAccount": {
+    "description": ""
+  },
   "linkedStripeSubtitle": "Direct automatic transfer",
+  "@linkedStripeSubtitle": {
+    "description": ""
+  },
   "stripe": "Stripe",
+  "@stripe": {
+    "description": ""
+  },
   "emailNotConfigured": "Email not configured",
+  "@emailNotConfigured": {
+    "description": ""
+  },
   "phoneNotConfigured": "Phone not configured",
+  "@phoneNotConfigured": {
+    "description": ""
+  },
   "pagoMovilBank": "Mobile Payment - Bank",
+  "@pagoMovilBank": {
+    "description": ""
+  },
   "addStripeTitle": "STRIPE CONFIGURATION",
+  "@addStripeTitle": {
+    "description": ""
+  },
   "addPaypalTitle": "PAYPAL CONFIGURATION",
+  "@addPaypalTitle": {
+    "description": ""
+  },
   "emailLabelWithPlatform": "Email of your {platform} account",
+  "@emailLabelWithPlatform": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
   "securityWithdrawalWarning": "For security, you can only withdraw to accounts associated with your registered identity.",
+  "@securityWithdrawalWarning": {
+    "description": ""
+  },
   "incompleteProfileError": "Incomplete profile (DNI and Phone required for Mobile Payment)",
+  "@incompleteProfileError": {
+    "description": ""
+  },
   "withdrawalMethodAdded": "Withdrawal method added",
+  "@withdrawalMethodAdded": {
+    "description": ""
+  },
   "deleteMethodError": "Error deleting method",
+  "@deleteMethodError": {
+    "description": ""
+  },
   "buyCoins": "Buy Coins",
+  "@buyCoins": {
+    "description": ""
+  },
   "buyCoinsSubtitle": "Use your clovers to get coins",
+  "@buyCoinsSubtitle": {
+    "description": ""
+  },
   "notEnoughClovers": "You don't have enough clovers for this plan.",
+  "@notEnoughClovers": {
+    "description": ""
+  },
   "obtainedCoins": "You have obtained {amount} coins!",
+  "@obtainedCoins": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "transactionError": "Transaction error: {error}",
+  "@transactionError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "confirmPurchase": "Confirm Purchase",
+  "@confirmPurchase": {
+    "description": ""
+  },
   "exchangeConfirm": "Do you want to exchange {clovers} clovers for {coins} coins?",
+  "@exchangeConfirm": {
+    "placeholders": {
+      "clovers": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
   "exchange": "Exchange",
+  "@exchange": {
+    "description": ""
+  },
   "placeBets": "Place Bets",
+  "@placeBets": {
+    "description": ""
+  },
   "insufficientCloversForBet": "Insufficient clover balance for this bet.",
+  "@insufficientCloversForBet": {
+    "description": ""
+  },
   "betsPlacedSuccess": "Bets placed successfully!",
+  "@betsPlacedSuccess": {
+    "description": ""
+  },
   "betFailed": "Bet failed",
+  "@betFailed": {
+    "description": ""
+  },
   "insufficientClovers": "You don't have enough clovers for this amount",
+  "@insufficientClovers": {
+    "description": ""
+  },
   "invalidBetAmount": "Invalid bet amount",
+  "@invalidBetAmount": {
+    "description": ""
+  },
   "noRacersAvailable": "No racers available",
+  "@noRacersAvailable": {
+    "description": ""
+  },
   "cluesLabel": "Clues",
+  "@cluesLabel": {
+    "description": ""
+  },
   "betStatusBet": "BET",
+  "@betStatusBet": {
+    "description": ""
+  },
   "totalToPay": "Total to pay:",
+  "@totalToPay": {
+    "description": ""
+  },
   "betButton": "BET ({count})",
+  "@betButton": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "updateRequiredTitle": "Update Required!",
+  "@updateRequiredTitle": {
+    "description": ""
+  },
   "updateRequiredDesc": "Your current version ({current}) is no longer compatible. Please download version {min} or higher to continue playing.",
+  "@updateRequiredDesc": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "downloadNewVersion": "DOWNLOAD NEW VERSION",
+  "@downloadNewVersion": {
+    "description": ""
+  },
   "contactAdminForLink": "Contact the administrator to get the download link.",
+  "@contactAdminForLink": {
+    "description": ""
+  },
   "noLivesTitle": "NO LIVES!",
+  "@noLivesTitle": {
+    "description": ""
+  },
   "noLivesMessage": "Your last life has been stolen!\nYou need to buy more lives to continue.",
+  "@noLivesMessage": {
+    "description": ""
+  },
   "lifeStealBanner": "¡{name} has taken a life from you!",
+  "@lifeStealBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "giftReceivedBanner": "🎁 You have received a gift!",
+  "@giftReceivedBanner": {
+    "description": ""
+  },
   "blurAttemptBanner": "🌫️ {name} tried to blur you!",
+  "@blurAttemptBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "blurSuccessBanner": "🌫️ {name} blurred your vision!",
+  "@blurSuccessBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "spectatorName": "A spectator",
+  "@spectatorName": {
+    "description": ""
+  },
   "accountSuspended": "Account Suspended",
+  "@accountSuspended": {
+    "description": ""
+  },
   "verificationEmailResent": "Verification email resent",
+  "@verificationEmailResent": {
+    "description": ""
+  },
   "recoverAccess": "RECOVER ACCESS",
+  "@recoverAccess": {
+    "description": ""
+  },
   "recoverAccessDesc": "If you lost access to your account, enter your email to receive a recovery link.",
+  "@recoverAccessDesc": {
+    "description": ""
+  },
   "guildEmail": "GUILD EMAIL",
+  "@guildEmail": {
+    "description": ""
+  },
   "locationRequired": "Location permissions are required to participate",
+  "@locationRequired": {
+    "description": ""
+  },
   "locationRequiredDesc": "To identify clues and participate in events, we need access to your location.",
+  "@locationRequiredDesc": {
+    "description": ""
+  },
   "activateLocation": "ACTIVATE LOCATION",
+  "@activateLocation": {
+    "description": ""
+  },
   "skipForNow": "SKIP FOR NOW",
+  "@skipForNow": {
+    "description": ""
+  },
   "close": "CLOSE",
+  "@close": {
+    "description": ""
+  },
   "loading": "LOADING...",
+  "@loading": {
+    "description": ""
+  },
   "reload": "RELOAD",
+  "@reload": {
+    "description": ""
+  },
   "missionAvailable": "MISSION AVAILABLE",
+  "@missionAvailable": {
+    "description": ""
+  },
   "sendLink": "SEND LINK",
+  "@sendLink": {
+    "description": ""
+  },
   "userNotIdentifiedError": "User not identified. Please log in again.",
+  "@userNotIdentifiedError": {
+    "description": ""
+  },
   "paidEventTitle": "💰 Paid Event",
+  "@paidEventTitle": {
+    "description": ""
+  },
   "eventCostLabel": "This event costs",
+  "@eventCostLabel": {
+    "description": ""
+  },
   "yourBalanceLabel": ".\n\nYour balance:",
+  "@yourBalanceLabel": {
+    "description": ""
+  },
   "payAndEnter": "PAY AND ENTER",
+  "@payAndEnter": {
+    "description": ""
+  },
   "insufficientBalanceTitle": "Insufficient Balance",
+  "@insufficientBalanceTitle": {
+    "description": ""
+  },
   "onlyHaveLabel": ".\nYou only have",
+  "@onlyHaveLabel": {
+    "description": ""
+  },
   "availableLabel": "Available",
+  "@availableLabel": {
+    "description": ""
+  },
   "goToWallet": "GO TO WALLET",
+  "@goToWallet": {
+    "description": ""
+  },
   "goToProfile": "GO TO PROFILE",
+  "@goToProfile": {
+    "description": ""
+  },
   "alreadyVerified": "I VERIFIED",
+  "@alreadyVerified": {
+    "description": ""
+  },
   "backToScenarios": "BACK TO SCENARIOS",
+  "@backToScenarios": {
+    "description": ""
+  },
   "confirmEnrollment": "Confirm Enrollment",
+  "@confirmEnrollment": {
+    "description": ""
+  },
   "afterPaymentLabel": "After payment:",
+  "@afterPaymentLabel": {
+    "description": ""
+  },
   "minigameNotImplemented": "Mission not implemented",
+  "@minigameNotImplemented": {
+    "description": ""
+  },
   "redirectingToPlayerMode": "⚠️ Redirecting to Player mode...",
+  "@redirectingToPlayerMode": {
+    "description": ""
+  },
   "redirectingToGameApproved": "Redirecting to the competition: request approved...",
+  "@redirectingToGameApproved": {
+    "description": ""
+  },
   "eventNotFound": "Event not found",
+  "@eventNotFound": {
+    "description": ""
+  },
   "gameFinished": "GAME FINISHED!",
+  "@gameFinished": {
+    "description": ""
+  },
   "waitingRaceStart": "Waiting for the race to start...",
+  "@waitingRaceStart": {
+    "description": ""
+  },
   "spectatorTutorialTitle": "SPECTATOR MODE",
+  "@spectatorTutorialTitle": {
+    "description": ""
+  },
   "spectatorTutorialWhatIs": "👁️ What is Spectator Mode?",
+  "@spectatorTutorialWhatIs": {
+    "description": ""
+  },
   "spectatorTutorialWhatIsDesc": "Watch the race in real time without participating. You can see each player's progress, solved clues, and events that occur during the game.",
+  "@spectatorTutorialWhatIsDesc": {
+    "description": ""
+  },
   "spectatorTutorialPowers": "⚡ Powers and Sabotages",
+  "@spectatorTutorialPowers": {
+    "description": ""
+  },
   "spectatorTutorialPowersDesc": "Buy powers in the Shop using clovers. Use your powers to sabotage players (freeze, blur, etc.) or send help (shields, invisibility). Tap a power from your inventory to use it.",
+  "@spectatorTutorialPowersDesc": {
+    "description": ""
+  },
   "spectatorTutorialCurrency": "💰 Game Currency",
+  "@spectatorTutorialCurrency": {
+    "description": ""
+  },
   "spectatorTutorialCurrencyDesc": "Clovers are the game currency. You can recharge them from the Wallet. Use them to buy powers and bet.",
+  "@spectatorTutorialCurrencyDesc": {
+    "description": ""
+  },
   "activityTab": "Activity",
+  "@activityTab": {
+    "description": ""
+  },
   "rankingTab": "Ranking",
+  "@rankingTab": {
+    "description": ""
+  },
   "storeTab": "Store",
+  "@storeTab": {
+    "description": ""
+  },
   "myPowersTitle": "MY POWERS (Tap to use)",
+  "@myPowersTitle": {
+    "description": ""
+  },
   "sendHelpTitle": "SEND HELP",
+  "@sendHelpTitle": {
+    "description": ""
+  },
   "sabotagePlayerTitle": "SABOTAGE PLAYER",
+  "@sabotagePlayerTitle": {
+    "description": ""
+  },
   "chooseAllyToHelp": "Choose an ally to send {power}",
+  "@chooseAllyToHelp": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      }
+    }
+  },
   "chooseVictimToSabotage": "Choose a victim for {power}",
+  "@chooseVictimToSabotage": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      }
+    }
+  },
   "noPlayersAvailable": "No players available",
+  "@noPlayersAvailable": {
+    "description": ""
+  },
   "giftSentTo": "🎁 Gift sent to {name}!",
+  "@giftSentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "attackBlockedByShield": "🛡️ Attack blocked by shield!",
+  "@attackBlockedByShield": {
+    "description": ""
+  },
   "sabotagedPlayerWith": "You sabotaged {name} with {power}!",
+  "@sabotagedPlayerWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
   "attackReflected": "The attack on {name} was reflected!",
+  "@attackReflected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "waitingActivity": "Waiting for activity...",
+  "@waitingActivity": {
+    "description": ""
+  },
   "exitSpectatorTitle": "Exit spectator mode?",
+  "@exitSpectatorTitle": {
+    "description": ""
+  },
   "exitSpectatorDesc": "You will lose the real-time view of the race.",
+  "@exitSpectatorDesc": {
+    "description": ""
+  },
   "exitSpectatorDescBet": "If you have active bets, they will remain valid. You can re-enter at any time.",
+  "@exitSpectatorDescBet": {
+    "description": ""
+  },
   "myActiveBets": "My Active Bets",
+  "@myActiveBets": {
+    "description": ""
+  },
   "noBetsPlaced": "You haven't placed any bets on this event.",
+  "@noBetsPlaced": {
+    "description": ""
+  },
   "unknownRacer": "Unknown Racer",
+  "@unknownRacer": {
+    "description": ""
+  },
   "betAmountLabel": "Bet:",
+  "@betAmountLabel": {
+    "description": ""
+  },
   "fakeGpsDetectedTitle": "Fake GPS Detected",
+  "@fakeGpsDetectedTitle": {
+    "description": ""
+  },
   "fakeGpsDetectedDesc": "To play fair, you must disable fake location apps (Fake GPS).\n\nThe game will stop until you use your real location.",
+  "@fakeGpsDetectedDesc": {
+    "description": ""
+  },
   "exitGame": "EXIT GAME",
+  "@exitGame": {
+    "description": ""
+  },
   "scannedCodeNotMatch": "The scanned code does not match.",
+  "@scannedCodeNotMatch": {
+    "description": ""
+  },
   "codeNotMatch": "The code does not match.",
+  "@codeNotMatch": {
+    "description": ""
+  },
   "tempFrozen": "FROZEN",
+  "@tempFrozen": {
+    "description": ""
+  },
   "tempCold": "COLD",
+  "@tempCold": {
+    "description": ""
+  },
   "tempWarm": "WARM",
+  "@tempWarm": {
+    "description": ""
+  },
   "tempHot": "HOT",
+  "@tempHot": {
+    "description": ""
+  },
   "tempFound": "IT'S HERE!",
+  "@tempFound": {
+    "description": ""
+  },
   "enterSixDigits": "Enter the 6 digits",
+  "@enterSixDigits": {
+    "description": ""
+  },
   "codeFoundTitle": "CODE FOUND!",
+  "@codeFoundTitle": {
+    "description": ""
+  },
+  "codeFoundDesc": "You have deciphered the security code. Mission accomplished!",
+  "@codeFoundDesc": {
+    "description": ""
+  },
+  "objectiveLabel": "Objective",
+  "@objectiveLabel": {
+    "description": ""
+  },
+  "wrongOperatorNoLives": "Wrong operator! You have no lives left.",
+  "@wrongOperatorNoLives": {
+    "description": ""
+  },
   "unlockedScenarioDesc": "You have unlocked access to the scenario.",
+  "@unlockedScenarioDesc": {
+    "description": ""
+  },
   "requestAccess": "REQUEST ACCESS",
+  "@requestAccess": {
+    "description": ""
+  },
   "confirmRequestTitle": "Confirm Request",
+  "@confirmRequestTitle": {
+    "description": ""
+  },
   "eventCostPrefix": "This event has a cost of ",
+  "@eventCostPrefix": {
+    "description": ""
+  },
   "requestButton": "REQUEST",
+  "@requestButton": {
+    "description": ""
+  },
   "stopSearchTitle": "STOP SEARCH?",
+  "@stopSearchTitle": {
+    "description": ""
+  },
   "stopSearchDesc": "If you exit now, you might lose the progress of your current search.",
+  "@stopSearchDesc": {
+    "description": ""
+  },
   "initialClueTitle": "INITIAL CLUE",
+  "@initialClueTitle": {
+    "description": ""
+  },
   "metersFromTarget": "{meters}m from target",
+  "@metersFromTarget": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
   "restoreRealGps": "RESTORE REAL GPS",
+  "@restoreRealGps": {
+    "description": ""
+  },
   "gpsIssuesPrompt": "GPS PROBLEMS? I'M HERE",
+  "@gpsIssuesPrompt": {
+    "description": ""
+  },
   "youAreInZone": "YOU ARE IN THE ZONE!",
+  "@youAreInZone": {
+    "description": ""
+  },
   "scanEventQr": "Scan the event QR",
+  "@scanEventQr": {
+    "description": ""
+  },
   "waitingRoom": "WAITING ROOM",
+  "@waitingRoom": {
+    "description": ""
+  },
   "countdownFinished": "COUNTDOWN FINISHED",
+  "@countdownFinished": {
+    "description": ""
+  },
   "getReady": "GET READY",
+  "@getReady": {
+    "description": ""
+  },
   "waitingPlayers": "WAITING FOR PLAYERS...",
+  "@waitingPlayers": {
+    "description": ""
+  },
   "adventureStartsSoon": "ADVENTURE STARTS SOON",
+  "@adventureStartsSoon": {
+    "description": ""
+  },
   "waitingPlayersDesc": "Starting when {min} players arrive\nor when the room is full.",
+  "@waitingPlayersDesc": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "waitingAdminDesc": "The countdown has ended.\nWaiting for admin signal to start the event...",
+  "@waitingAdminDesc": {
+    "description": ""
+  },
   "treasureAwaitsDesc": "The treasure awaits the bravest.\nStay alert.",
+  "@treasureAwaitsDesc": {
+    "description": ""
+  },
   "waitingManualStart": "WAITING FOR MANUAL START",
+  "@waitingManualStart": {
+    "description": ""
+  },
   "startingSoon": "Starting soon...",
+  "@startingSoon": {
+    "description": ""
+  },
   "minPlayersToStartLabel": "minimum players to start",
+  "@minPlayersToStartLabel": {
+    "description": ""
+  },
   "adminMustPressPlay": "The admin must press ",
+  "@adminMustPressPlay": {
+    "description": ""
+  },
   "participantsCount": "Participants: {count} / {max}",
+  "@participantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "eventCancelled": "Event Cancelled",
+  "@eventCancelled": {
+    "description": ""
+  },
   "notEnoughPlayersDesc": "Not enough players joined before time ran out.\n\n{min} players were needed and only {count} joined.",
+  "@notEnoughPlayersDesc": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "backToRooms": "BACK TO ROOMS",
+  "@backToRooms": {
+    "description": ""
+  },
   "daysLabel": "DAYS",
+  "@daysLabel": {
+    "description": ""
+  },
   "hoursLabel": "HRS",
+  "@hoursLabel": {
+    "description": ""
+  },
   "minutesLabel": "MIN",
+  "@minutesLabel": {
+    "description": ""
+  },
   "secondsLabel": "SEC",
+  "@secondsLabel": {
+    "description": ""
+  },
   "timeRemaining": "TIME REMAINING",
+  "@timeRemaining": {
+    "description": ""
+  },
   "daysShort": "d",
+  "@daysShort": {
+    "description": ""
+  },
   "hoursShort": "h",
+  "@hoursShort": {
+    "description": ""
+  },
   "minutesShort": "m",
+  "@minutesShort": {
+    "description": ""
+  },
   "secondsShort": "s",
+  "@secondsShort": {
+    "description": ""
+  },
   "requestSentMsg": "Request sent! Wait for admin approval.",
+  "@requestSentMsg": {
+    "description": ""
+  },
   "alreadyRequestedMsg": "You already have a pending request for this event.",
+  "@alreadyRequestedMsg": {
+    "description": ""
+  },
   "alreadyParticipantMsg": "You are already a participant of this event! You can start playing.",
+  "@alreadyParticipantMsg": {
+    "description": ""
+  },
   "eventFullMsg": "Event full! The limit is {max} participants. You can enter as a spectator.",
+  "@eventFullMsg": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "enterButton": "ENTER",
+  "@enterButton": {
+    "description": ""
+  },
   "suspendedMsg": "You have been suspended from this competition. You cannot participate.",
+  "@suspendedMsg": {
+    "description": ""
+  },
   "unexpectedError": "Unexpected error: {error}",
+  "@unexpectedError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "requestStatusTitle": "Request status",
+  "@requestStatusTitle": {
+    "description": ""
+  },
   "enterGame": "ENTER GAME",
+  "@enterGame": {
+    "description": ""
+  },
   "newRadioMessage": "NEW RADIO MESSAGE!",
+  "@newRadioMessage": {
+    "description": ""
+  },
   "tuningFrequency": "Tuning frequency...",
+  "@tuningFrequency": {
+    "description": ""
+  },
   "requestedAccessTo": "You have requested access to:",
+  "@requestedAccessTo": {
+    "description": ""
+  },
   "statusLabel": "STATUS:",
+  "@statusLabel": {
+    "description": ""
+  },
   "participantsLabel": "PARTICIPANTS:",
+  "@participantsLabel": {
+    "description": ""
+  },
   "pendingStatus": "PENDING",
+  "@pendingStatus": {
+    "description": ""
+  },
   "rejectedStatus": "REJECTED",
+  "@rejectedStatus": {
+    "description": ""
+  },
   "requestToJoin": "REQUEST TO JOIN",
+  "@requestToJoin": {
+    "description": ""
+  },
   "viewStatus": "VIEW STATUS",
+  "@viewStatus": {
+    "description": ""
+  },
   "requestApproved": "REQUEST APPROVED!",
+  "@requestApproved": {
+    "description": ""
+  },
   "enteringEvent": "Entering event...",
+  "@enteringEvent": {
+    "description": ""
+  },
   "welcomePlayer": "Welcome {name}!",
+  "@welcomePlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "competitionStartsIn": "THE COMPETITION STARTS IN:",
+  "@competitionStartsIn": {
+    "description": ""
+  },
   "competitionInProgress": "COMPETITION IN PROGRESS!",
+  "@competitionInProgress": {
+    "description": ""
+  },
   "runForClues": "Run to find the clues!",
+  "@runForClues": {
+    "description": ""
+  },
   "wouldYouLikeToParticipate": "Would you like to participate?",
+  "@wouldYouLikeToParticipate": {
+    "description": ""
+  },
   "sendRequestToAdmin": "Send your request for the administrator to review.",
+  "@sendRequestToAdmin": {
+    "description": ""
+  },
   "sendRequestButton": "SEND REQUEST",
+  "@sendRequestButton": {
+    "description": ""
+  },
   "viewRequestStatus": "VIEW REQUEST STATUS",
+  "@viewRequestStatus": {
+    "description": ""
+  },
   "playerAlreadyFinished": "⛔ This player already finished the race.",
+  "@playerAlreadyFinished": {
+    "description": ""
+  },
   "couldNotLaunchPower": "Could not launch power",
+  "@couldNotLaunchPower": {
+    "description": ""
+  },
   "raceFinishedNoPowers": "Race finished! You cannot use powers.",
+  "@raceFinishedNoPowers": {
+    "description": ""
+  },
   "targetFinishedRace": "The target already finished the race.",
+  "@targetFinishedRace": {
+    "description": ""
+  },
   "previousButton": "Previous",
+  "@previousButton": {
+    "description": ""
+  },
   "cancelButton": "Cancel",
+  "@cancelButton": {
+    "description": ""
+  },
   "notEnoughCloves": "You don't have enough cloves. Refill in the shop.",
+  "@notEnoughCloves": {
+    "description": ""
+  },
   "invalidQrCode": "Invalid QR code",
+  "@invalidQrCode": {
+    "description": ""
+  },
   "gameInitError": "Error initializing game.",
+  "@gameInitError": {
+    "description": ""
+  },
   "emailVerifiedMsg": "Email verified successfully. Welcome!",
+  "@emailVerifiedMsg": {
+    "description": ""
+  },
   "emailNotVerifiedMsg": "You have not verified your email yet.",
+  "@emailNotVerifiedMsg": {
+    "description": ""
+  },
   "continueButton": "Continue",
+  "@continueButton": {
+    "description": ""
+  },
   "locationSearch": "Location Search",
+  "@locationSearch": {
+    "description": ""
+  },
   "physicalPresenceRequired": "This clue requires physical presence.",
+  "@physicalPresenceRequired": {
+    "description": ""
+  },
   "clueCompletedMsg": "Clue completed successfully!",
+  "@clueCompletedMsg": {
+    "description": ""
+  },
   "turboModeActivated": "TURBO MODE ACTIVATED! 🍊💨",
+  "@turboModeActivated": {
+    "description": ""
+  },
   "notPrimeAlarm": "ALARM! Not a Prime. -1 Life",
+  "@notPrimeAlarm": {
+    "description": ""
+  },
   "calculationError": "CALCULATION ERROR! -1 Life",
+  "@calculationError": {
+    "description": ""
+  },
   "incorrectAlarm": "INCORRECT! -1 Life",
+  "@incorrectAlarm": {
+    "description": ""
+  },
   "noFlagsLeft": "No flags left 🚩",
+  "@noFlagsLeft": {
+    "description": ""
+  },
   "errorMinusLife": "ERROR! -1 Life",
+  "@errorMinusLife": {
+    "description": ""
+  },
   "failedKeepSearching": "You failed! Keep searching.",
+  "@failedKeepSearching": {
+    "description": ""
+  },
   "speedIncreased": "SPEED INCREASED!",
+  "@speedIncreased": {
+    "description": ""
+  },
   "crashMinusLife": "CRASH! -1 Life. Time restarted.",
+  "@crashMinusLife": {
+    "description": ""
+  },
   "modesTitle": "MODES",
+  "@modesTitle": {
+    "description": ""
+  },
   "howToPlayToday": "How do you want to play today?",
+  "@howToPlayToday": {
+    "description": ""
+  },
   "presencialMode": "ON-SITE MODE",
+  "@presencialMode": {
+    "description": ""
+  },
   "presencialDesc": "Real adventure with GPS and QR codes.",
+  "@presencialDesc": {
+    "description": ""
+  },
   "onlineDesc": "Play from anywhere.",
+  "@onlineDesc": {
+    "description": ""
+  },
   "verificationRequiredTitle": "VERIFICATION REQUIRED",
+  "@verificationRequiredTitle": {
+    "description": ""
+  },
   "verificationRequiredDesc": "You must verify your email before accessing the different sections.\n\nCheck your inbox or go to your profile to update or resend the verification link.",
+  "@verificationRequiredDesc": {
+    "description": ""
+  },
   "trainingDesc": "Practice and level up.",
+  "@trainingDesc": {
+    "description": ""
+  },
   "noCoordsError": "Error: Clue has no coordinates defined.",
+  "@noCoordsError": {
+    "description": ""
+  },
   "clueNotFoundError": "Error: Clue not found.",
+  "@clueNotFoundError": {
+    "description": ""
+  },
   "locationDisabled": "Location services are disabled.",
+  "@locationDisabled": {
+    "description": ""
+  },
   "locationDenied": "Location permission denied.",
+  "@locationDenied": {
+    "description": ""
+  },
   "locationPermanentlyDenied": "Location permissions are permanently denied.",
+  "@locationPermanentlyDenied": {
+    "description": ""
+  },
   "locationFound": "Location Found!",
+  "@locationFound": {
+    "description": ""
+  },
   "coldLabel": "❄️ COLD",
+  "@coldLabel": {
+    "description": ""
+  },
   "lukewarmLabel": "🌡️ LUKEWARM",
+  "@lukewarmLabel": {
+    "description": ""
+  },
   "hotLabel": "🔥 HOT",
+  "@hotLabel": {
+    "description": ""
+  },
   "veryNearLabel": "🎯 VERY NEAR!",
+  "@veryNearLabel": {
+    "description": ""
+  },
   "metersLabel": "meters",
+  "@metersLabel": {
+    "description": ""
+  },
   "approachLocationHint": "Approach the indicated location to unlock.",
+  "@approachLocationHint": {
+    "description": ""
+  },
   "scanQrTitle": "SCAN QR",
+  "@scanQrTitle": {
+    "description": ""
+  },
   "findClueQrHint": "Look for the clue QR code",
+  "@findClueQrHint": {
+    "description": ""
+  },
   "pointCameraQrHint": "Point the camera at the QR code",
+  "@pointCameraQrHint": {
+    "description": ""
+  },
   "automaticScanHint": "The scan is automatic",
+  "@automaticScanHint": {
+    "description": ""
+  },
   "processingLabel": "Processing...",
+  "@processingLabel": {
+    "description": ""
+  },
   "minigameLoadError": "Error: Could not load the mission. {error}",
+  "@minigameLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "cooldownActiveTitle": "Cooldown active",
+  "@cooldownActiveTitle": {
+    "description": ""
+  },
   "waitCooldownDesc": "Wait {seconds} s to re-enter the mission.",
+  "@waitCooldownDesc": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "nextButton": "Next",
+  "@nextButton": {
+    "description": ""
+  },
   "storyTitle": "Asthoria Protocol",
+  "@storyTitle": {
+    "description": ""
+  },
   "storySubtitle": "The Time Jump",
+  "@storySubtitle": {
+    "description": ""
+  },
   "storyDescription": "Year 2412. You wake up in a city of neon and cold metal. You don't remember how you got here, but your knight armor clashes with the holographic screens surrounding you.\n\nAn old man who calls himself 'The Architect' contacts you through a visor: a forbidden alchemy experiment threw you into the future.\n\nTo return to your home in the Kingdom of Asthoria, you must locate 9 Time Rifts (QR codes) and extract their energy through data simulations.",
+  "@storyDescription": {
+    "description": ""
+  },
   "skipButton": "Skip",
+  "@skipButton": {
+    "description": ""
+  },
   "startButton": "START",
+  "@startButton": {
+    "description": ""
+  },
   "noBalance": "No Balance",
+  "@noBalance": {
+    "description": ""
+  },
   "limitReachedMsg": "Limit reached: maximum {count} {name} per event.",
+  "@limitReachedMsg": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseSuccessMsg": "{name} purchased with {price} clovers!",
+  "@purchaseSuccessMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "historyTitle": "HISTORY",
+  "@historyTitle": {
+    "description": ""
+  },
   "filterSuccessful": "Successful",
+  "@filterSuccessful": {
+    "description": ""
+  },
   "filterPending": "Pending",
+  "@filterPending": {
+    "description": ""
+  },
   "filterCancelled": "Cancelled",
+  "@filterCancelled": {
+    "description": ""
+  },
   "filterExpired": "Expired",
+  "@filterExpired": {
+    "description": ""
+  },
   "paymentCompleted": "Payment completed. Updating...",
+  "@paymentCompleted": {
+    "description": ""
+  },
   "stripeNotAvailable": "Payments are not available on this platform.",
+  "@stripeNotAvailable": {
+    "description": ""
+  },
   "resumingPayment": "Resuming payment...",
+  "@resumingPayment": {
+    "description": ""
+  },
   "unknownError": "Unknown error",
+  "@unknownError": {
+    "description": ""
+  },
   "invalidServerResponse": "Invalid server response",
+  "@invalidServerResponse": {
+    "description": ""
+  },
   "couldNotOpenPaymentUrl": "Could not open payment URL",
+  "@couldNotOpenPaymentUrl": {
+    "description": ""
+  },
   "couldNotRecoverPaymentData": "Could not recover payment data. Try creating a new purchase.",
+  "@couldNotRecoverPaymentData": {
+    "description": ""
+  },
   "completePaymentWebWarning": "To complete this payment on web, please create a new purchase.",
+  "@completePaymentWebWarning": {
+    "description": ""
+  },
   "paymentCompletedSuccess": "Payment completed successfully. Updating...",
+  "@paymentCompletedSuccess": {
+    "description": ""
+  },
   "paymentVerified": "Payment verified! Updating balance...",
+  "@paymentVerified": {
+    "description": ""
+  },
   "expiresShort": "Expires",
+  "@expiresShort": {
+    "description": ""
+  },
   "noMovementsYet": "You don't have any movements yet.",
+  "@noMovementsYet": {
+    "description": ""
+  },
   "noTransactionsFilter": "No transactions",
+  "@noTransactionsFilter": {
+    "description": ""
+  },
   "cancellingWithdrawal": "Cancelling withdrawal and returning balance...",
+  "@cancellingWithdrawal": {
+    "description": ""
+  },
   "cancellingOrder": "Cancelling order...",
+  "@cancellingOrder": {
+    "description": ""
+  },
   "errorLoadingHistory": "Error loading history: {error}",
+  "@errorLoadingHistory": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "completePayment": "Complete Payment",
+  "@completePayment": {
+    "description": ""
+  },
   "viewInvoice": "View Invoice",
+  "@viewInvoice": {
+    "description": ""
+  },
   "openPaymentGateway": "Open payment gateway",
+  "@openPaymentGateway": {
+    "description": ""
+  },
   "iAlreadyCompletedPayment": "I already completed my payment",
+  "@iAlreadyCompletedPayment": {
+    "description": ""
+  },
   "initializingPaymentEngine": "Initializing payment engine...",
+  "@initializingPaymentEngine": {
+    "description": ""
+  },
   "welcomeTitle": "Welcome!",
+  "@welcomeTitle": {
+    "description": ""
+  },
   "shopWelcomeDesc": "Buy powers for your adventure",
+  "@shopWelcomeDesc": {
+    "description": ""
+  },
   "insufficientCoins": "You don't have enough coins for this amount",
+  "@insufficientCoins": {
+    "description": ""
+  },
   "purchaseSuccess": "Successful Purchase!",
+  "@purchaseSuccess": {
+    "description": ""
+  },
   "purchasesSuccess": "Successful Purchases!",
+  "@purchasesSuccess": {
+    "description": ""
+  },
   "obtainedItem": "You have obtained {count} x {name}",
+  "@obtainedItem": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "shopErrorEvent": "Error: You must be in an event to purchase.",
+  "@shopErrorEvent": {
+    "description": ""
+  },
   "somePurchasesFailed": "Some purchases failed or you reached a limit.",
+  "@somePurchasesFailed": {
+    "description": ""
+  },
   "betVictoryCommission": "COMMISSION FOR BETS ON YOUR VICTORY",
+  "@betVictoryCommission": {
+    "description": ""
+  },
   "attackCommission": "ATTACK COMMISSION",
+  "@attackCommission": {
+    "description": ""
+  },
   "prizeObtained": "PRIZE OBTAINED",
+  "@prizeObtained": {
+    "description": ""
+  },
   "betWinnings": "BET WINNINGS",
+  "@betWinnings": {
+    "description": ""
+  },
   "powerPurchase": "POWER PURCHASE",
+  "@powerPurchase": {
+    "description": ""
+  },
   "eventEntry": "EVENT ENTRY",
+  "@eventEntry": {
+    "description": ""
+  },
   "cloverPayment": "CLOVER PAYMENT",
+  "@cloverPayment": {
+    "description": ""
+  },
   "cloverPurchase": "CLOVER PURCHASE",
+  "@cloverPurchase": {
+    "description": ""
+  },
   "balanceWithdrawal": "BALANCE WITHDRAWAL",
+  "@balanceWithdrawal": {
+    "description": ""
+  },
   "balanceRecharge": "BALANCE RECHARGE",
+  "@balanceRecharge": {
+    "description": ""
+  },
   "genericTransaction": "TRANSACTION",
+  "@genericTransaction": {
+    "description": ""
+  },
   "securePayment": "Secure Payment",
+  "@securePayment": {
+    "description": ""
+  },
   "webviewWebNotice": "The payment gateway opens in a new tab for browser security.",
+  "@webviewWebNotice": {
+    "description": ""
+  },
   "webviewLaunchErrorManual": "Could not automatically open the gateway. Use the button to retry.",
+  "@webviewLaunchErrorManual": {
+    "description": ""
+  },
   "webviewLaunchErrorTabs": "Could not open the gateway in a new tab. Use the button to retry.",
+  "@webviewLaunchErrorTabs": {
+    "description": ""
+  },
   "availableProducts": "Available Products",
+  "@availableProducts": {
+    "description": ""
+  },
   "noProductsAvailable": "No products available at the moment.",
+  "@noProductsAvailable": {
+    "description": ""
+  },
   "insufficientBalanceToProcess": "Insufficient balance when processing payment.",
+  "@insufficientBalanceToProcess": {
+    "description": ""
+  },
   "errorProcessingPayment": "Error processing payment.",
+  "@errorProcessingPayment": {
+    "description": ""
+  },
   "bet": "Bet",
+  "@bet": {
+    "description": ""
+  },
   "myBets": "My Bets",
+  "@myBets": {
+    "description": ""
+  },
   "devBypassTitle": "Development Bypass",
+  "@devBypassTitle": {
+    "description": ""
+  },
   "devBypassDesc": "Skip QR validation? This bypass is only available to administrators.",
+  "@devBypassDesc": {
+    "description": ""
+  },
   "devSkipQR": "DEV: Skip QR",
+  "@devSkipQR": {
+    "description": ""
+  },
   "confirm": "Confirm",
+  "@confirm": {
+    "description": ""
+  },
   "cancelOrderTitle": "Cancel Order",
+  "@cancelOrderTitle": {
+    "description": ""
+  },
   "yesCancelLabel": "YES, CANCEL",
+  "@yesCancelLabel": {
+    "description": ""
+  },
   "upsSomethingFailed": "UPS! SOMETHING FAILED",
+  "@upsSomethingFailed": {
+    "description": ""
+  },
   "anomalyDetected": "ANOMALY DETECTED",
+  "@anomalyDetected": {
+    "description": ""
+  },
   "userNotIdentified": "User not identified",
+  "@userNotIdentified": {
+    "description": ""
+  },
   "errorUpdating": "Error updating",
+  "@errorUpdating": {
+    "description": ""
+  },
   "defenseInUse": "Defense in use",
+  "@defenseInUse": {
+    "description": ""
+  },
   "globalStoreName": "Global Store",
+  "@globalStoreName": {
+    "description": ""
+  },
   "globalStoreDesc": "Catalog of powers available for the online event.",
+  "@globalStoreDesc": {
+    "description": ""
+  },
   "mall": "Mall",
+  "@mall": {
+    "description": ""
+  },
   "goToMall": "Go to Mall",
+  "@goToMall": {
+    "description": ""
+  },
   "noGamePlayerIdTitle": "No gamePlayerId",
+  "@noGamePlayerIdTitle": {
+    "description": ""
+  },
   "noGamePlayerIdMessage": "You haven't entered the active event yet",
+  "@noGamePlayerIdMessage": {
+    "description": ""
+  },
   "errorSendingBlur": "Error sending Blurred Screen: {error}",
   "@errorSendingBlur": {
     "placeholders": {
@@ -817,9 +3377,21 @@
     }
   },
   "noVictimsTitle": "No Victims",
+  "@noVictimsTitle": {
+    "description": ""
+  },
   "noVictimsMessage": "No other players available to sabotage.",
+  "@noVictimsMessage": {
+    "description": ""
+  },
   "selectYourVictim": "SELECT YOUR VICTIM",
+  "@selectYourVictim": {
+    "description": ""
+  },
   "rivalNoGamePlayerId": "Rival has no gamePlayerId",
+  "@rivalNoGamePlayerId": {
+    "description": ""
+  },
   "attackSentTo": "Attack successfully sent to {name}!",
   "@attackSentTo": {
     "placeholders": {
@@ -837,12 +3409,33 @@
     }
   },
   "cannotUsePowerFinished": "⚠️ You cannot use powers because you already finished the race.",
+  "@cannotUsePowerFinished": {
+    "description": ""
+  },
   "targetFinished": "⚠️ The target already finished the race.",
+  "@targetFinished": {
+    "description": ""
+  },
   "errorUsingItem": "Error: Could not use item (Out of ammo or connection error?)",
+  "@errorUsingItem": {
+    "description": ""
+  },
   "visitStoreToBuy": "Visit The Store to buy powers",
+  "@visitStoreToBuy": {
+    "description": ""
+  },
   "attackSent": "ATTACK SENT!",
+  "@attackSent": {
+    "description": ""
+  },
   "usedLabel": "USED!",
+  "@usedLabel": {
+    "description": ""
+  },
   "launchedLabel": "LAUNCHED!",
+  "@launchedLabel": {
+    "description": ""
+  },
   "targetLabel": "Target: {name}",
   "@targetLabel": {
     "placeholders": {
@@ -851,46 +3444,110 @@
       }
     }
   },
-  "@errorLoadingHistory": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "operationCancelled": "Operation cancelled or pending.",
+  "@operationCancelled": {
+    "description": ""
+  },
   "notAuthenticated": "Error: User not authenticated.",
+  "@notAuthenticated": {
+    "description": ""
+  },
   "scanQR": "SCAN QR",
+  "@scanQR": {
+    "description": ""
+  },
   "errorCreatingStripeAccount": "Could not create Stripe account",
+  "@errorCreatingStripeAccount": {
+    "description": ""
+  },
   "errorGeneratingOnboardingLink": "Could not generate onboarding link",
+  "@errorGeneratingOnboardingLink": {
+    "description": ""
+  },
   "errorOpeningBrowser": "Could not open browser",
+  "@errorOpeningBrowser": {
+    "description": ""
+  },
   "errorCancelling": "Error cancelling",
+  "@errorCancelling": {
+    "description": ""
+  },
   "paymentMethodNotAvailable": "Method not available at the moment",
+  "@paymentMethodNotAvailable": {
+    "description": ""
+  },
   "noWithdrawalPlans": "No withdrawal plans available",
+  "@noWithdrawalPlans": {
+    "description": ""
+  },
   "exchangeMaintenanceTitle": "The exchange system is under temporary maintenance.",
+  "@exchangeMaintenanceTitle": {
+    "description": ""
+  },
   "exchangeMaintenanceDesc": "Withdrawals are not available at this time.",
+  "@exchangeMaintenanceDesc": {
+    "description": ""
+  },
   "confirmWithdrawal": "Confirm Withdrawal",
+  "@confirmWithdrawal": {
+    "description": ""
+  },
   "inMaintenance": "In Maintenance",
+  "@inMaintenance": {
+    "description": ""
+  },
   "withdrawalInProcess": "Withdrawal in process. It will be confirmed soon.",
+  "@withdrawalInProcess": {
+    "description": ""
+  },
   "withdrawalSuccess": "Withdrawal processed successfully!",
-  "@featureComingSoon": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
+  "@withdrawalSuccess": {
+    "description": ""
   },
   "stripeVerified": "Stripe Account Verified",
+  "@stripeVerified": {
+    "description": ""
+  },
   "completeStripeRegistration": "COMPLETE STRIPE REGISTRATION",
+  "@completeStripeRegistration": {
+    "description": ""
+  },
   "receiveStripePayments": "RECEIVE PAYMENTS VIA STRIPE",
+  "@receiveStripePayments": {
+    "description": ""
+  },
   "missingStripeData": "Data is missing to enable your payments automatically.",
+  "@missingStripeData": {
+    "description": ""
+  },
   "linkStripeAccount": "Link your account to withdraw your prizes instantly.",
+  "@linkStripeAccount": {
+    "description": ""
+  },
   "continueLabel": "CONTINUE",
+  "@continueLabel": {
+    "description": ""
+  },
   "linkNow": "LINK NOW",
+  "@linkNow": {
+    "description": ""
+  },
   "automatedStripeNote": "Your account is linked. Money will be automatically sent to your Stripe balance.",
+  "@automatedStripeNote": {
+    "description": ""
+  },
   "fakeGpsTitle": "⛔ Fake Location",
+  "@fakeGpsTitle": {
+    "description": ""
+  },
   "errorJoiningEvent": "Error joining. Please try again.",
+  "@errorJoiningEvent": {
+    "description": ""
+  },
   "eventFullTitle": "EVENT FULL!",
+  "@eventFullTitle": {
+    "description": ""
+  },
   "eventFullDesc": "The active player capacity ({max}) has been reached.",
   "@eventFullDesc": {
     "placeholders": {
@@ -900,20 +3557,65 @@
     }
   },
   "spectatorAlternative": "Don't worry, you can still live the experience from spectator mode.",
+  "@spectatorAlternative": {
+    "description": ""
+  },
   "spectatorModeCaps": "SPECTATOR MODE",
+  "@spectatorModeCaps": {
+    "description": ""
+  },
   "backToHomeCaps": "BACK TO START",
+  "@backToHomeCaps": {
+    "description": ""
+  },
   "suspendedObserve": "🚫 SUSPENDED - OBSERVE",
+  "@suspendedObserve": {
+    "description": ""
+  },
   "allModality": "All",
+  "@allModality": {
+    "description": ""
+  },
   "presencialModality": "On-site",
+  "@presencialModality": {
+    "description": ""
+  },
   "onlineModality": "Online",
+  "@onlineModality": {
+    "description": ""
+  },
   "modes": "Modes",
+  "@modes": {
+    "description": ""
+  },
   "store": "Store",
+  "@store": {
+    "description": ""
+  },
   "exitApp": "Exit App",
+  "@exitApp": {
+    "description": ""
+  },
   "comingSoonCaps": "COMING SOON",
+  "@comingSoonCaps": {
+    "description": ""
+  },
   "errorUsingPower": "Error using power",
+  "@errorUsingPower": {
+    "description": ""
+  },
   "noActivePlayers": "No active players",
+  "@noActivePlayers": {
+    "description": ""
+  },
   "congratulations": "CONGRATULATIONS!",
+  "@congratulations": {
+    "description": ""
+  },
   "results": "Results",
+  "@results": {
+    "description": ""
+  },
   "youHaveWon": "You have won {amount}",
   "@youHaveWon": {
     "placeholders": {
@@ -923,9 +3625,21 @@
     }
   },
   "noPrizesWon": "No prizes won in this event.",
+  "@noPrizesWon": {
+    "description": ""
+  },
   "powerShop": "POWER SHOP",
+  "@powerShop": {
+    "description": ""
+  },
   "noPowersAvailable": "No powers available",
+  "@noPowersAvailable": {
+    "description": ""
+  },
   "maxed": "MAXED",
+  "@maxed": {
+    "description": ""
+  },
   "buyPowerQuestion": "Buy {name}?",
   "@buyPowerQuestion": {
     "placeholders": {
@@ -951,17 +3665,53 @@
     }
   },
   "cloversPremiumWarning": "Clovers are premium currency",
+  "@cloversPremiumWarning": {
+    "description": ""
+  },
   "insufficientCloversStore": "Insufficient clovers. Top up in the store.",
+  "@insufficientCloversStore": {
+    "description": ""
+  },
   "transactionFailed": "Transaction could not be completed",
+  "@transactionFailed": {
+    "description": ""
+  },
   "powerFreeze": "Freeze",
+  "@powerFreeze": {
+    "description": ""
+  },
   "powerShield": "Shield",
+  "@powerShield": {
+    "description": ""
+  },
   "powerInvisibility": "Invisibility",
+  "@powerInvisibility": {
+    "description": ""
+  },
   "powerLifeSteal": "Life Steal",
+  "@powerLifeSteal": {
+    "description": ""
+  },
   "powerBlurScreen": "Blur Screen",
+  "@powerBlurScreen": {
+    "description": ""
+  },
   "powerReturn": "Return",
+  "@powerReturn": {
+    "description": ""
+  },
   "powerBlackScreen": "Black Screen",
+  "@powerBlackScreen": {
+    "description": ""
+  },
   "powerExtraLife": "Extra Life",
+  "@powerExtraLife": {
+    "description": ""
+  },
   "trainingCompleted": "TRAINING COMPLETED!",
+  "@trainingCompleted": {
+    "description": ""
+  },
   "cloverCollectedMsg": "Golden Clover {current} of {total} collected!",
   "@cloverCollectedMsg": {
     "placeholders": {
@@ -974,12 +3724,33 @@
     }
   },
   "nextLocation": "NEXT LOCATION",
+  "@nextLocation": {
+    "description": ""
+  },
   "masteredMinigameTraining": "You have mastered this mission in training mode.",
+  "@masteredMinigameTraining": {
+    "description": ""
+  },
   "nextMissionUnlocked": "Next mission unlocked on the map!",
+  "@nextMissionUnlocked": {
+    "description": ""
+  },
   "backToMap": "BACK TO MAP",
+  "@backToMap": {
+    "description": ""
+  },
   "errorLabel": "Error",
+  "@errorLabel": {
+    "description": ""
+  },
   "quickShop": "QUICK SHOP",
+  "@quickShop": {
+    "description": ""
+  },
   "player": "Player",
+  "@player": {
+    "description": ""
+  },
   "itemPurchasedMsg": "{icon} {name} purchased",
   "@itemPurchasedMsg": {
     "placeholders": {
@@ -992,16 +3763,49 @@
     }
   },
   "max": "MAX",
+  "@max": {
+    "description": ""
+  },
   "allMissionsCompleted": "You have completed all missions!",
+  "@allMissionsCompleted": {
+    "description": ""
+  },
   "go": "GO!",
+  "@go": {
+    "description": ""
+  },
   "letsPlay": "LET'S PLAY!",
+  "@letsPlay": {
+    "description": ""
+  },
   "errorNetwork": "Check your internet connection, the adventure cannot start without connection.",
+  "@errorNetwork": {
+    "description": ""
+  },
   "errorEmailRegistered": "This email is already registered. Try logging in.",
+  "@errorEmailRegistered": {
+    "description": ""
+  },
   "errorInvalidCredentials": "Incorrect credentials. Check your email and password.",
+  "@errorInvalidCredentials": {
+    "description": ""
+  },
   "errorUserNotFound": "There is no account with this email address.",
+  "@errorUserNotFound": {
+    "description": ""
+  },
   "errorPasswordTooShort": "The password is too short.",
+  "@errorPasswordTooShort": {
+    "description": ""
+  },
   "errorPasswordSameAsOld": "The new password must be different from the previous one.",
+  "@errorPasswordSameAsOld": {
+    "description": ""
+  },
   "errorAccountSuspended": "Your account has been permanently suspended.",
+  "@errorAccountSuspended": {
+    "description": ""
+  },
   "errorUnexpected": "An unexpected error occurred ({message})",
   "@errorUnexpected": {
     "placeholders": {
@@ -1011,16 +3815,65 @@
     }
   },
   "stripePaymentFailed": "Payment failed: {message}",
+  "@stripePaymentFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "stripeViewMore": "VIEW MORE",
+  "@stripeViewMore": {
+    "description": ""
+  },
   "stripeRejectionDetail": "Rejection Detail",
+  "@stripeRejectionDetail": {
+    "description": ""
+  },
   "stripeErrorCode": "Error Code: {code}",
+  "@stripeErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "stripeDeclineReason": "Decline Reason: {reason}",
+  "@stripeDeclineReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "stripeStripeMessage": "Gateway Message: {message}",
+  "@stripeStripeMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "stripeSuggestion": "Check your balance or contact your bank.",
+  "@stripeSuggestion": {
+    "description": ""
+  },
   "stripeUnderstood": "UNDERSTOOD",
+  "@stripeUnderstood": {
+    "description": ""
+  },
   "stripeProcessError": "Processing Error",
+  "@stripeProcessError": {
+    "description": ""
+  },
   "stripeUnexpectedError": "An unexpected error occurred during payment.",
+  "@stripeUnexpectedError": {
+    "description": ""
+  },
   "missionUnlocked": "Next mission unlocked on the map!",
+  "@missionUnlocked": {
+    "description": ""
+  },
   "mineDetonated": "Mine detonated! Shields remaining: {count}",
   "@mineDetonated": {
     "placeholders": {
@@ -1030,13 +3883,37 @@
     }
   },
   "genericErrorMinusLife": "ERROR! -1 Life",
+  "@genericErrorMinusLife": {
+    "description": ""
+  },
   "incorrectMinusLife": "Incorrect! -1 Life",
+  "@incorrectMinusLife": {
+    "description": ""
+  },
   "targetAlreadyFinished": "The target already finished the race.",
+  "@targetAlreadyFinished": {
+    "description": ""
+  },
   "noMoreFlags": "No flags left 🚩",
+  "@noMoreFlags": {
+    "description": ""
+  },
   "timeUp": "Time's up!",
+  "@timeUp": {
+    "description": ""
+  },
   "boomNoShields": "BOOM! You're out of shields.",
+  "@boomNoShields": {
+    "description": ""
+  },
   "outOfGlobalLives": "You've run out of global lives.",
+  "@outOfGlobalLives": {
+    "description": ""
+  },
   "explosionTitle": "EXPLOSION!",
+  "@explosionTitle": {
+    "description": ""
+  },
   "lostALifeMsg": "{reason}\nYou have lost 1 life.",
   "@lostALifeMsg": {
     "placeholders": {
@@ -1046,9 +3923,21 @@
     }
   },
   "livesObtained": "LIVES OBTAINED!",
+  "@livesObtained": {
+    "description": ""
+  },
   "canContinuePlaying": "You can continue playing.",
+  "@canContinuePlaying": {
+    "description": ""
+  },
   "tapToOpenLongPressToFlag": "Tap to open. Long press to flag 🚩",
+  "@tapToOpenLongPressToFlag": {
+    "description": ""
+  },
   "tapOnlyPrimeNumbers": "TAP ONLY PRIME NUMBERS",
+  "@tapOnlyPrimeNumbers": {
+    "description": ""
+  },
   "figuresLabel": "Figures: {count} / {total}",
   "@figuresLabel": {
     "placeholders": {
@@ -1061,6 +3950,9 @@
     }
   },
   "timeLabel": "Time",
+  "@timeLabel": {
+    "description": ""
+  },
   "timeLabelWithSeconds": "Time: {seconds}",
   "@timeLabelWithSeconds": {
     "placeholders": {
@@ -1070,23 +3962,77 @@
     }
   },
   "progressLabel": "Progress",
+  "@progressLabel": {
+    "description": ""
+  },
   "outOfTime": "Out of time.",
+  "@outOfTime": {
+    "description": ""
+  },
   "alarmNotPrime": "Alarm triggered! (Not a prime).",
+  "@alarmNotPrime": {
+    "description": ""
+  },
   "lostLifeReason": "You lost 1 life.",
+  "@lostLifeReason": {
+    "description": ""
+  },
   "liveRace": "🏁 LIVE RACE",
+  "@liveRace": {
+    "description": ""
+  },
   "surrender": "SURRENDER",
+  "@surrender": {
+    "description": ""
+  },
   "tapAvatarHint": "👆 Tap an avatar to use powers",
+  "@tapAvatarHint": {
+    "description": ""
+  },
   "finishLine": "FINISH",
+  "@finishLine": {
+    "description": ""
+  },
   "startLine": "START",
+  "@startLine": {
+    "description": ""
+  },
   "executingPower": "Executing power...",
+  "@executingPower": {
+    "description": ""
+  },
   "powerLaunchError": "Could not launch power",
+  "@powerLaunchError": {
+    "description": ""
+  },
   "youLabel": "YOU",
+  "@youLabel": {
+    "description": ""
+  },
   "yourself": "Yourself",
+  "@yourself": {
+    "description": ""
+  },
   "rival": "Rival",
+  "@rival": {
+    "description": ""
+  },
   "waitingRoomNoPowers": "⛔ You already finished the race. You cannot use powers in the waiting room.",
+  "@waitingRoomNoPowers": {
+    "description": ""
+  },
   "hitWall": "You hit the wall!",
+  "@hitWall": {
+    "description": ""
+  },
   "hitSelf": "You bit your tail!",
+  "@hitSelf": {
+    "description": ""
+  },
   "hitRock": "You hit a rock!",
+  "@hitRock": {
+    "description": ""
+  },
   "crashAttemptsLeft": "Crash! Attempts left: {count}. Restarting...",
   "@crashAttemptsLeft": {
     "placeholders": {
@@ -1096,13 +4042,37 @@
     }
   },
   "outOfAttempts": "You're out of attempts!",
+  "@outOfAttempts": {
+    "description": ""
+  },
   "failedTitle": "FAILED!",
+  "@failedTitle": {
+    "description": ""
+  },
   "howMuchIs": "HOW MUCH IS",
+  "@howMuchIs": {
+    "description": ""
+  },
   "ofLabel": "OF",
+  "@ofLabel": {
+    "description": ""
+  },
   "chooseResult": "CHOOSE THE RESULT",
+  "@chooseResult": {
+    "description": ""
+  },
   "progressHeader": "PROGRESS",
+  "@progressHeader": {
+    "description": ""
+  },
   "timeHeader": "TIME",
+  "@timeHeader": {
+    "description": ""
+  },
   "wrongCalculationNoLives": "Wrong calculation. Out of lives.",
+  "@wrongCalculationNoLives": {
+    "description": ""
+  },
   "versionLabel": "Version {number}",
   "@versionLabel": {
     "placeholders": {
@@ -1112,9 +4082,21 @@
     }
   },
   "updatesTitle": "What's New",
+  "@updatesTitle": {
+    "description": ""
+  },
   "anomaliesDetected": "Detection of new corrected anomalies and completed network optimizations:",
+  "@anomaliesDetected": {
+    "description": ""
+  },
   "performanceImprovements": "Performance improvements and general bug fixes.",
+  "@performanceImprovements": {
+    "description": ""
+  },
   "cloverObtained": "CLOVER OBTAINED",
+  "@cloverObtained": {
+    "description": ""
+  },
   "goldenClover": "Golden Clover {number}",
   "@goldenClover": {
     "placeholders": {
@@ -1124,16 +4106,49 @@
     }
   },
   "skipLabel": "SKIP",
+  "@skipLabel": {
+    "description": ""
+  },
   "systemUpdated": "SYSTEM UPDATED",
+  "@systemUpdated": {
+    "description": ""
+  },
   "receivedAndUnderstood": "RECEIVED AND UNDERSTOOD",
+  "@receivedAndUnderstood": {
+    "description": ""
+  },
   "incorrectAnswer": "INCORRECT ANSWER",
+  "@incorrectAnswer": {
+    "description": ""
+  },
   "guessTheMovie": "GUESS THE MOVIE",
+  "@guessTheMovie": {
+    "description": ""
+  },
   "failTryAgain": "You failed! Keep looking.",
+  "@failTryAgain": {
+    "description": ""
+  },
   "avoidBombs": "Avoid the bombs!",
+  "@avoidBombs": {
+    "description": ""
+  },
   "drawTitle": "DRAW!",
+  "@drawTitle": {
+    "description": ""
+  },
   "drawMessage": "Nobody wins this round.\nTry again!",
+  "@drawMessage": {
+    "description": ""
+  },
   "fakeGpsDetected": "Fake GPS Detected",
+  "@fakeGpsDetected": {
+    "description": ""
+  },
   "verifyCode": "VERIFY CODE",
+  "@verifyCode": {
+    "description": ""
+  },
   "giftReceived": "{name} has gifted you a {power}!",
   "@giftReceived": {
     "placeholders": {
@@ -1146,7 +4161,13 @@
     }
   },
   "invalidSession": "Invalid session.",
+  "@invalidSession": {
+    "description": ""
+  },
   "suspendedMessage": "You are suspended from this competition. You can only spectate.",
+  "@suspendedMessage": {
+    "description": ""
+  },
   "entryFeeMessage": "This event requires an entry fee of {fee} clovers",
   "@entryFeeMessage": {
     "placeholders": {
@@ -1156,76 +4177,177 @@
     }
   },
   "serveCocktail": "SERVE COCKTAIL",
+  "@serveCocktail": {
+    "description": ""
+  },
   "criticalError": "CRITICAL ERROR",
+  "@criticalError": {
+    "description": ""
+  },
   "syncFailure": "SYNC FAILURE",
+  "@syncFailure": {
+    "description": ""
+  },
   "captureTheNumber": "CAPTURE THE NUMBER",
+  "@captureTheNumber": {
+    "description": ""
+  },
   "avoidTheBombs": "Avoid the bombs!",
+  "@avoidTheBombs": {
+    "description": ""
+  },
   "loadingChallenge": "Loading challenge...",
+  "@loadingChallenge": {
+    "description": ""
+  },
   "whatIsTheCapital": "WHAT IS THE CAPITAL OF THIS FLAG?",
+  "@whatIsTheCapital": {
+    "description": ""
+  },
   "activeShieldMsg": "Active Shield: Will block the next attack",
+  "@activeShieldMsg": {
+    "description": ""
+  },
   "mustLoginToSpectate": "You must log in to spectate.",
+  "@mustLoginToSpectate": {
+    "description": ""
+  },
   "droneCrash": "Drone crash!",
+  "@droneCrash": {
+    "description": ""
+  },
   "whichResultIsGreater": "Which result is GREATER?",
+  "@whichResultIsGreater": {
+    "description": ""
+  },
   "wrongChoiceNoLives": "Wrong choice. Out of lives.",
-  "@stripePaymentFailed": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
-  },
-  "@stripeErrorCode": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "@stripeDeclineReason": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "@stripeStripeMessage": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
+  "@wrongChoiceNoLives": {
+    "description": ""
   },
   "changeModeOrExit": "You can change the game mode or exit the application.",
+  "@changeModeOrExit": {
+    "description": ""
+  },
   "storyTitle1": "Golden Clover 1",
+  "@storyTitle1": {
+    "description": ""
+  },
   "storySubtitle1": "The Awakening",
+  "@storySubtitle1": {
+    "description": ""
+  },
   "storyTitle2": "Golden Clover 2",
+  "@storyTitle2": {
+    "description": ""
+  },
   "storySubtitle2": "The Access Code",
+  "@storySubtitle2": {
+    "description": ""
+  },
   "storyTitle3": "Golden Clover 3",
+  "@storyTitle3": {
+    "description": ""
+  },
   "storySubtitle3": "Historical Archives",
+  "@storySubtitle3": {
+    "description": ""
+  },
   "storyTitle4": "Golden Clover 4",
+  "@storyTitle4": {
+    "description": ""
+  },
   "storySubtitle4": "The Hidden Signal",
+  "@storySubtitle4": {
+    "description": ""
+  },
   "storyTitle5": "Golden Clover 5",
+  "@storyTitle5": {
+    "description": ""
+  },
   "storySubtitle5": "Urban Labyrinth",
+  "@storySubtitle5": {
+    "description": ""
+  },
   "storyTitle6": "Golden Clover 6",
+  "@storyTitle6": {
+    "description": ""
+  },
   "storySubtitle6": "Encoded Reality",
+  "@storySubtitle6": {
+    "description": ""
+  },
   "storyTitle7": "Golden Clover 7",
+  "@storyTitle7": {
+    "description": ""
+  },
   "storySubtitle7": "The Nexus",
+  "@storySubtitle7": {
+    "description": ""
+  },
   "storyTitle8": "Golden Clover 8",
+  "@storyTitle8": {
+    "description": ""
+  },
   "storySubtitle8": "Final Paradox",
+  "@storySubtitle8": {
+    "description": ""
+  },
   "storyTitle9": "Golden Clover 9",
+  "@storyTitle9": {
+    "description": ""
+  },
   "storySubtitle9": "Global Sovereignty",
+  "@storySubtitle9": {
+    "description": ""
+  },
   "storyDesc1": "The map of your kingdom is corrupt in the database of the future. You must reconstruct it piece by piece to calibrate your temporal compass.",
+  "@storyDesc1": {
+    "description": ""
+  },
   "storyDesc2": "The security terminal does not recognize your ancient language. You must decipher the keywords before the system locks you out permanently.",
+  "@storyDesc2": {
+    "description": ""
+  },
   "storyDesc3": "To confirm your origin, the central computer will test you on the symbols of the kingdoms that ceased to exist centuries ago.",
+  "@storyDesc3": {
+    "description": ""
+  },
   "storyDesc4": "The path to the loading zone is riddled with hidden dangers. You must proceed with extreme caution to not activate the automatic defenses.",
+  "@storyDesc4": {
+    "description": ""
+  },
   "storyDesc5": "The city's circuits are at their limit. You must navigate through the information flow without touching the data walls or the system will collapse.",
+  "@storyDesc5": {
+    "description": ""
+  },
   "storyDesc6": "An image of your castle is fragmented by time. You must restore it completely to anchor your mind to the past.",
+  "@storyDesc6": {
+    "description": ""
+  },
   "storyDesc7": "The future is trying to deceive you with a fake copy of your reality. You must find the anomalies in the matrix to break the enchantment.",
+  "@storyDesc7": {
+    "description": ""
+  },
   "storyDesc8": "One last system adjustment before the grand opening of the portal. Every second counts.",
+  "@storyDesc8": {
+    "description": ""
+  },
   "storyDesc9": "Reality is crumbling as the portal opens. You must stabilize the quantum breach with perfect precision to allow your return to Asthoria.",
+  "@storyDesc9": {
+    "description": ""
+  },
   "establishConnection": "ESTABLISH CONNECTION",
+  "@establishConnection": {
+    "description": ""
+  },
   "calibratingSystems": "SYSTEMS CALIBRATING...",
+  "@calibratingSystems": {
+    "description": ""
+  },
   "calculationErrorMinusLife": "CALCULATION ERROR! -1 Life",
+  "@calculationErrorMinusLife": {
+    "description": ""
+  },
   "incorrectAttemptsLeft": "Incorrect. You have {count} attempts left.",
   "@incorrectAttemptsLeft": {
     "placeholders": {
@@ -1251,8 +4373,17 @@
     }
   },
   "moduleUnderDevelopment": "Module under development",
+  "@moduleUnderDevelopment": {
+    "description": ""
+  },
   "noProductsConfigured": "No products configured yet.",
+  "@noProductsConfigured": {
+    "description": ""
+  },
   "deleteProduct": "Delete Product",
+  "@deleteProduct": {
+    "description": ""
+  },
   "deleteProductConfirm": "Are you sure you want to delete '{name}'?",
   "@deleteProductConfirm": {
     "placeholders": {
@@ -1262,29 +4393,101 @@
     }
   },
   "saveLabel": "SAVE",
+  "@saveLabel": {
+    "description": ""
+  },
   "cancelLabel": "CANCEL",
+  "@cancelLabel": {
+    "description": ""
+  },
   "approveLabel": "APPROVE",
+  "@approveLabel": {
+    "description": ""
+  },
   "rejectLabel": "REJECT",
+  "@rejectLabel": {
+    "description": ""
+  },
   "markAsSent": "MARK AS SENT",
+  "@markAsSent": {
+    "description": ""
+  },
   "markAsDelivered": "MARK AS DELIVERED",
+  "@markAsDelivered": {
+    "description": ""
+  },
   "whatCountryIsThisFlag": "WHICH COUNTRY DOES THIS FLAG BELONG TO?",
+  "@whatCountryIsThisFlag": {
+    "description": ""
+  },
   "eventLocationNotDefined": "The event does not have a defined location.",
+  "@eventLocationNotDefined": {
+    "description": ""
+  },
   "noRedemptionsInStatus": "No redemptions found in this status.",
+  "@noRedemptionsInStatus": {
+    "description": ""
+  },
   "bronzeLevel": "BRONZE (Basic)",
+  "@bronzeLevel": {
+    "description": ""
+  },
   "silverLevel": "SILVER (Intermediate)",
+  "@silverLevel": {
+    "description": ""
+  },
   "goldLevel": "GOLD (Premium)",
+  "@goldLevel": {
+    "description": ""
+  },
   "saveSponsor": "SAVE SPONSOR",
+  "@saveSponsor": {
+    "description": ""
+  },
   "redemptionRequests": "Redemption Requests",
+  "@redemptionRequests": {
+    "description": ""
+  },
   "processProductRequests": "Process user product requests.",
+  "@processProductRequests": {
+    "description": ""
+  },
   "attackBlocked": "ATTACK BLOCKED!",
+  "@attackBlocked": {
+    "description": ""
+  },
   "shieldBroken": "SHIELD BROKEN!",
+  "@shieldBroken": {
+    "description": ""
+  },
   "attackWasBlocked": "YOUR ATTACK WAS BLOCKED!",
+  "@attackWasBlocked": {
+    "description": ""
+  },
   "exitEventTitle": "Exit Event?",
+  "@exitEventTitle": {
+    "description": ""
+  },
   "connectionLostDuringMinigame": "Connection lost during mission!\nYou have lost a life.",
+  "@connectionLostDuringMinigame": {
+    "description": ""
+  },
   "shieldBrokenToast": "🛡️💔 SHIELD BROKEN!",
+  "@shieldBrokenToast": {
+    "description": ""
+  },
   "attackBlockedToast": "🛡️ ATTACK BLOCKED!",
+  "@attackBlockedToast": {
+    "description": ""
+  },
   "attackBlockedByEnemyToast": "⛔ YOUR ATTACK WAS BLOCKED!",
+  "@attackBlockedByEnemyToast": {
+    "description": ""
+  },
   "targetHadShield": "The target had an active shield",
+  "@targetHadShield": {
+    "description": ""
+  },
   "youHaveLivesNow": "You now have {count} lives.\nYou can continue playing.",
   "@youHaveLivesNow": {
     "placeholders": {
@@ -1294,83 +4497,317 @@
     }
   },
   "stillNoLives": "You still have no lives.\nYou need to buy more lives to continue.",
+  "@stillNoLives": {
+    "description": ""
+  },
   "noLivesTitleLabel": "NO LIVES!",
+  "@noLivesTitleLabel": {
+    "description": ""
+  },
   "exitEventMessage": "If you leave now, you could lose your progress or your ranking position.",
+  "@exitEventMessage": {
+    "description": ""
+  },
   "connectionLostGeneral": "You lost your internet connection.\nPlease reconnect and log in.",
+  "@connectionLostGeneral": {
+    "description": ""
+  },
   "lowSignalLabel": "LOW SIGNAL",
+  "@lowSignalLabel": {
+    "description": ""
+  },
   "reconnectingLabel": "RECONNECTING...",
+  "@reconnectingLabel": {
+    "description": ""
+  },
   "reconnectionFailedLabel": "RECONNECTION FAILED",
+  "@reconnectionFailedLabel": {
+    "description": ""
+  },
   "exitLabel": "EXIT",
+  "@exitLabel": {
+    "description": ""
+  },
   "merchandiseManagementTitle": "Merchandise Management",
+  "@merchandiseManagementTitle": {
+    "description": ""
+  },
   "merchandiseManagementSubtitle": "Configure the products that users can redeem.",
+  "@merchandiseManagementSubtitle": {
+    "description": ""
+  },
   "newProduct": "New Product",
+  "@newProduct": {
+    "description": ""
+  },
   "editProduct": "Edit Product",
+  "@editProduct": {
+    "description": ""
+  },
   "deleteLabel": "DELETE",
+  "@deleteLabel": {
+    "description": ""
+  },
   "nameLabel": "Name",
+  "@nameLabel": {
+    "description": ""
+  },
   "subtitleLabel": "Subtitle (Optional)",
+  "@subtitleLabel": {
+    "description": ""
+  },
   "categoryLabel": "Category",
+  "@categoryLabel": {
+    "description": ""
+  },
   "priceLabel": "Price (PTS)",
+  "@priceLabel": {
+    "description": ""
+  },
   "imageUrlLabel": "Image URL",
+  "@imageUrlLabel": {
+    "description": ""
+  },
   "descriptionLabel": "Description",
+  "@descriptionLabel": {
+    "description": ""
+  },
   "stockLabel": "Available Stock",
+  "@stockLabel": {
+    "description": ""
+  },
   "sponsorSavedSuccessfully": "Sponsor saved successfully",
+  "@sponsorSavedSuccessfully": {
+    "description": ""
+  },
   "recommendedFormats": "RECOMMENDED FORMATS",
+  "@recommendedFormats": {
+    "description": ""
+  },
   "bannerGuideline": "Banner: 1200x260 px (ratio 4.6:1), PNG or WebP without aggressive compression.",
+  "@bannerGuideline": {
+    "description": ""
+  },
   "logoGuideline": "Logo: 512x512 px, PNG with transparent background for better readability.",
+  "@logoGuideline": {
+    "description": ""
+  },
   "minigameAssetGuideline": "Mission: PNG 64x64 px transparent (mandatory).",
+  "@minigameAssetGuideline": {
+    "description": ""
+  },
   "basicInformation": "Basic Information",
+  "@basicInformation": {
+    "description": ""
+  },
   "imagesAndAssets": "Images and Assets",
+  "@imagesAndAssets": {
+    "description": ""
+  },
   "brandNameLabel": "Brand/Sponsor Name",
+  "@brandNameLabel": {
+    "description": ""
+  },
   "activeVisibleInGame": "Active (Visible in game)",
+  "@activeVisibleInGame": {
+    "description": ""
+  },
   "inactiveLabel": "Inactive",
+  "@inactiveLabel": {
+    "description": ""
+  },
   "deleteSponsor": "Delete Sponsor",
+  "@deleteSponsor": {
+    "description": ""
+  },
   "sponsorDeletedSuccessfully": "Sponsor deleted successfully",
+  "@sponsorDeletedSuccessfully": {
+    "description": ""
+  },
   "newSponsor": "New Sponsor",
+  "@newSponsor": {
+    "description": ""
+  },
   "manageSponsors": "Manage Sponsors",
+  "@manageSponsors": {
+    "description": ""
+  },
   "noSponsorsRegistered": "No sponsors registered",
+  "@noSponsorsRegistered": {
+    "description": ""
+  },
   "activeLabel": "ACTIVE",
+  "@activeLabel": {
+    "description": ""
+  },
   "auditTitle": "Audit",
+  "@auditTitle": {
+    "description": ""
+  },
   "errorLoadingLogs": "Error loading logs",
+  "@errorLoadingLogs": {
+    "description": ""
+  },
   "actionLabel": "Action",
+  "@actionLabel": {
+    "description": ""
+  },
   "allLabel": "All",
+  "@allLabel": {
+    "description": ""
+  },
   "adminLabel": "Admin",
+  "@adminLabel": {
+    "description": ""
+  },
   "anyDateLabel": "Any Date",
+  "@anyDateLabel": {
+    "description": ""
+  },
   "noLogsFound": "No logs found",
+  "@noLogsFound": {
+    "description": ""
+  },
   "registrationApproved": "✅ Registration approved",
+  "@registrationApproved": {
+    "description": ""
+  },
   "registrationRejected": "🚫 Registration rejected",
+  "@registrationRejected": {
+    "description": ""
+  },
   "droneCrashNoLives": "Crash! Out of lives.",
+  "@droneCrashNoLives": {
+    "description": ""
+  },
   "youLost": "You lost",
+  "@youLost": {
+    "description": ""
+  },
   "surviveLabel": "SURVIVE",
+  "@surviveLabel": {
+    "description": ""
+  },
   "timerLabel": "TIME",
+  "@timerLabel": {
+    "description": ""
+  },
   "goalLabel": "GOAL",
+  "@goalLabel": {
+    "description": ""
+  },
   "trueFalseChallenge": "TRUE OR FALSE CHALLENGE",
+  "@trueFalseChallenge": {
+    "description": ""
+  },
   "aboutLabel": "ABOUT:",
+  "@aboutLabel": {
+    "description": ""
+  },
   "realityLabel": "THE REALITY:",
+  "@realityLabel": {
+    "description": ""
+  },
   "timeOut": "Time's up.",
+  "@timeOut": {
+    "description": ""
+  },
   "statementTrue": "Correct! It is true.",
+  "@statementTrue": {
+    "description": ""
+  },
   "statementFalse": "Correct! It is false.",
+  "@statementFalse": {
+    "description": ""
+  },
   "incorrectAnswerMsg": "That answer was wrong.",
+  "@incorrectAnswerMsg": {
+    "description": ""
+  },
   "tryAgainTitle": "TRY AGAIN",
+  "@tryAgainTitle": {
+    "description": ""
+  },
   "deleteClueTitle": "Delete Clue",
+  "@deleteClueTitle": {
+    "description": ""
+  },
   "deleteClueConfirm": "Are you sure you want to delete this clue? This action cannot be undone.",
+  "@deleteClueConfirm": {
+    "description": ""
+  },
   "clueDeleted": "Clue deleted",
+  "@clueDeleted": {
+    "description": ""
+  },
   "titleRequired": "Title is required",
+  "@titleRequired": {
+    "description": ""
+  },
   "clueUpdated": "Clue updated",
+  "@clueUpdated": {
+    "description": ""
+  },
   "clueAdded": "Clue added",
+  "@clueAdded": {
+    "description": ""
+  },
   "configTitle": "CONFIGURATION",
+  "@configTitle": {
+    "description": ""
+  },
   "minigameType": "Mission Type",
+  "@minigameType": {
+    "description": ""
+  },
   "clueTitle": "Clue Title",
+  "@clueTitle": {
+    "description": ""
+  },
   "playerInstruction": "Player Instruction",
+  "@playerInstruction": {
+    "description": ""
+  },
   "secretAnswer": "Secret Answer",
+  "@secretAnswer": {
+    "description": ""
+  },
   "xpReward": "XP Reward",
+  "@xpReward": {
+    "description": ""
+  },
   "locationOptional": "LOCATION (OPTIONAL)",
+  "@locationOptional": {
+    "description": ""
+  },
   "visualReference": "Visual Reference (e.g., Plant)",
+  "@visualReference": {
+    "description": ""
+  },
   "eventLocation": "EVENT",
+  "@eventLocation": {
+    "description": ""
+  },
   "myGps": "MY GPS",
+  "@myGps": {
+    "description": ""
+  },
   "createClue": "CREATE CLUE",
+  "@createClue": {
+    "description": ""
+  },
   "editClue": "Edit Clue / Mission",
+  "@editClue": {
+    "description": ""
+  },
   "newClue": "New Clue",
+  "@newClue": {
+    "description": ""
+  },
   "historicalEventUnknown": "Unknown Event",
+  "@historicalEventUnknown": {
+    "description": ""
+  },
   "ancientLabel": "{year} B.C.",
   "@ancientLabel": {
     "placeholders": {
@@ -1388,11 +4825,29 @@
     }
   },
   "orderEventsTitle": "ORDER THE EVENTS",
+  "@orderEventsTitle": {
+    "description": ""
+  },
   "orderEventsInstructions": "Select two cards to swap their positions.\nThe oldest should be at the top.",
+  "@orderEventsInstructions": {
+    "description": ""
+  },
   "checkOrderButton": "VERIFY ORDER",
+  "@checkOrderButton": {
+    "description": ""
+  },
   "correctOrderWas": "The correct order was:",
+  "@correctOrderWas": {
+    "description": ""
+  },
   "wrongOrder": "Wrong Order",
+  "@wrongOrder": {
+    "description": ""
+  },
   "hangmanTitle": "HANGMAN",
+  "@hangmanTitle": {
+    "description": ""
+  },
   "hintLabel": "Hint: {hint}",
   "@hintLabel": {
     "placeholders": {
@@ -1402,8 +4857,17 @@
     }
   },
   "youWereHanged": "You have been hanged!",
+  "@youWereHanged": {
+    "description": ""
+  },
   "systemBlockedTitle": "SYSTEM BLOCKED",
+  "@systemBlockedTitle": {
+    "description": ""
+  },
   "outOfLivesMessage": "You have run out of lives. You cannot continue in this mission.",
+  "@outOfLivesMessage": {
+    "description": ""
+  },
   "failedWithLivesLost": "{reason}\nYou have lost 1 life.",
   "@failedWithLivesLost": {
     "placeholders": {
@@ -1413,65 +4877,245 @@
     }
   },
   "slidingPuzzleTitle": "SLIDING PUZZLE",
+  "@slidingPuzzleTitle": {
+    "description": ""
+  },
   "gaveUpReason": "You gave up.",
+  "@gaveUpReason": {
+    "description": ""
+  },
   "goalLabelShort": "GOAL",
+  "@goalLabelShort": {
+    "description": ""
+  },
   "nextLabel": "NEXT",
+  "@nextLabel": {
+    "description": ""
+  },
   "tetrisControlsInstructions": "Swipe to move • Tap to rotate",
+  "@tetrisControlsInstructions": {
+    "description": ""
+  },
   "stateLabel": "STATE:",
+  "@stateLabel": {
+    "description": ""
+  },
   "watchTheNumber": "WATCH THE NUMBER!",
+  "@watchTheNumber": {
+    "description": ""
+  },
   "enterTheNumber": "ENTER THE NUMBER",
+  "@enterTheNumber": {
+    "description": ""
+  },
   "preparingLabel": "PREPARING...",
+  "@preparingLabel": {
+    "description": ""
+  },
   "fastCaptureLabel": "FAST CAPTURE",
+  "@fastCaptureLabel": {
+    "description": ""
+  },
   "wrongCodeLabel": "WRONG CODE",
+  "@wrongCodeLabel": {
+    "description": ""
+  },
   "attemptsExhaustedReason": "Attempts exhausted.",
+  "@attemptsExhaustedReason": {
+    "description": ""
+  },
   "surrenderReason": "Surrender.",
+  "@surrenderReason": {
+    "description": ""
+  },
   "bombExplodedReason": "A bomb exploded! 💥",
+  "@bombExplodedReason": {
+    "description": ""
+  },
   "lostReason": "You lost",
+  "@lostReason": {
+    "description": ""
+  },
   "trueLabel": "TRUE",
+  "@trueLabel": {
+    "description": ""
+  },
   "falseLabel": "FALSE",
+  "@falseLabel": {
+    "description": ""
+  },
   "restartLevelTitle": "RESTART LEVEL?",
+  "@restartLevelTitle": {
+    "description": ""
+  },
   "restartLevelCostMessage": "Restarting the level will cost you 1 LIFE.\nDo you wish to continue?",
+  "@restartLevelCostMessage": {
+    "description": ""
+  },
   "restartLabel": "RESTART",
+  "@restartLabel": {
+    "description": ""
+  },
   "systemRestartedTitle": "SYSTEM RESTARTED",
+  "@systemRestartedTitle": {
+    "description": ""
+  },
   "lifeDeductedMessage": "1 ❤️ has been deducted from your account",
+  "@lifeDeductedMessage": {
+    "description": ""
+  },
   "blockFillInstructions": "Swipe your finger to fill the entire path",
+  "@blockFillInstructions": {
+    "description": ""
+  },
   "waitingLabel": "WAITING...",
+  "@waitingLabel": {
+    "description": ""
+  },
   "memorizeLabel": "MEMORIZE...",
+  "@memorizeLabel": {
+    "description": ""
+  },
   "observeLabel": "OBSERVE",
+  "@observeLabel": {
+    "description": ""
+  },
   "yourTurnLabel": "YOUR TURN",
+  "@yourTurnLabel": {
+    "description": ""
+  },
   "goodJobLabel": "GOOD!",
+  "@goodJobLabel": {
+    "description": ""
+  },
   "wrongSequenceReason": "Wrong Sequence.",
+  "@wrongSequenceReason": {
+    "description": ""
+  },
   "levelLabelShort": "LEVEL",
+  "@levelLabelShort": {
+    "description": ""
+  },
   "ticTacToeTitle": "BEAT THE AI (Tic Tac Toe)",
+  "@ticTacToeTitle": {
+    "description": ""
+  },
   "aiWinReason": "The AI has defeated you!",
+  "@aiWinReason": {
+    "description": ""
+  },
   "capitalOfThisFlag": "The capital of this flag:",
+  "@capitalOfThisFlag": {
+    "description": ""
+  },
   "isLabel": "is:",
+  "@isLabel": {
+    "description": ""
+  },
   "matchCocktailTitle": "MATCH THE COCKTAIL",
+  "@matchCocktailTitle": {
+    "description": ""
+  },
   "mixIngredientsHint": "Mix ingredients to match the target color.",
+  "@mixIngredientsHint": {
+    "description": ""
+  },
   "targetLabelShort": "TARGET",
+  "@targetLabelShort": {
+    "description": ""
+  },
   "yourMixLabel": "YOUR MIX",
+  "@yourMixLabel": {
+    "description": ""
+  },
   "colorErrorTitle": "COLOR ERROR",
+  "@colorErrorTitle": {
+    "description": ""
+  },
   "theMovieFor": "The movie for",
+  "@theMovieFor": {
+    "description": ""
+  },
   "anomalyMode": "ANOMALY MODE",
+  "@anomalyMode": {
+    "description": ""
+  },
   "findDifferentIcon": "FIND THE DIFFERENT ICON",
+  "@findDifferentIcon": {
+    "description": ""
+  },
   "tooManyErrors": "Too many errors",
+  "@tooManyErrors": {
+    "description": ""
+  },
   "systemMissingOperator": "SYSTEM: MISSING OPERATOR",
+  "@systemMissingOperator": {
+    "description": ""
+  },
   "calculationErrorNoLives": "Calculation error. Out of lives.",
+  "@calculationErrorNoLives": {
+    "description": ""
+  },
   "gameOverReason": "The game has ended.",
+  "@gameOverReason": {
+    "description": ""
+  },
   "bagShuffleTitle": "THE SHUFFLE: FOLLOW THE COLOR",
+  "@bagShuffleTitle": {
+    "description": ""
+  },
   "memorizePosition": "MEMORIZE THE POSITION",
+  "@memorizePosition": {
+    "description": ""
+  },
   "hereTheyGo": "HERE THEY GO!",
+  "@hereTheyGo": {
+    "description": ""
+  },
   "tapCorrectBag": "TAP THE CORRECT BAG",
+  "@tapCorrectBag": {
+    "description": ""
+  },
   "lookFor": "LOOK FOR: ",
+  "@lookFor": {
+    "description": ""
+  },
   "shuffling": "SHUFFLING...",
+  "@shuffling": {
+    "description": ""
+  },
   "incorrectSelection": "Incorrect selection",
+  "@incorrectSelection": {
+    "description": ""
+  },
   "redColor": "RED",
+  "@redColor": {
+    "description": ""
+  },
   "greenColor": "GREEN",
+  "@greenColor": {
+    "description": ""
+  },
   "blueColor": "BLUE",
+  "@blueColor": {
+    "description": ""
+  },
   "systemLocked": "SYSTEM LOCKED",
+  "@systemLocked": {
+    "description": ""
+  },
   "targetLost": "TARGET LOST",
+  "@targetLost": {
+    "description": ""
+  },
   "abandonReason": "Abandonment.",
+  "@abandonReason": {
+    "description": ""
+  },
   "powerActivatedLabel": "POWER ACTIVATED!",
+  "@powerActivatedLabel": {
+    "description": ""
+  },
   "appliedToLabel": "Applied to: {name}",
   "@appliedToLabel": {
     "placeholders": {
@@ -1481,7 +5125,13 @@
     }
   },
   "liveLabel": "LIVE",
+  "@liveLabel": {
+    "description": ""
+  },
   "gameOverTitle": "GAME OVER",
+  "@gameOverTitle": {
+    "description": ""
+  },
   "outOfGlobalLivesWithReason": "{reason}\nYou've run out of global lives.",
   "@outOfGlobalLivesWithReason": {
     "placeholders": {
@@ -1510,27 +5160,93 @@
     }
   },
   "enterStore": "Enter Store",
+  "@enterStore": {
+    "description": ""
+  },
   "scanToEnterHint": "To enter, you must scan the QR code located in the physical store.",
+  "@scanToEnterHint": {
+    "description": ""
+  },
   "devBypassQr": "DEV: Enter without QR",
+  "@devBypassQr": {
+    "description": ""
+  },
   "scanQrButton": "SCAN QR",
+  "@scanQrButton": {
+    "description": ""
+  },
   "incorrectQrCodeTitle": "INCORRECT CODE",
+  "@incorrectQrCodeTitle": {
+    "description": ""
+  },
   "incorrectQrDetail": "The scanned QR code does not belong to this store. Try again.",
+  "@incorrectQrDetail": {
+    "description": ""
+  },
   "understoodButton": "UNDERSTOOD",
+  "@understoodButton": {
+    "description": ""
+  },
   "onlineStoreTitle": "Online Store",
+  "@onlineStoreTitle": {
+    "description": ""
+  },
   "alliedStoresTitle": "Allied Stores",
+  "@alliedStoresTitle": {
+    "description": ""
+  },
   "storeDirectoryTitle": "Store Directory",
+  "@storeDirectoryTitle": {
+    "description": ""
+  },
   "searchSabotagesHint": "Look for sabotages and lives in the allied stores.",
+  "@searchSabotagesHint": {
+    "description": ""
+  },
   "loadingStores": "Loading...",
+  "@loadingStores": {
+    "description": ""
+  },
   "noStoresAvailableTitle": "No stores available",
+  "@noStoresAvailableTitle": {
+    "description": ""
+  },
   "noStoresAvailableDetail": "No stores have been registered for this event yet.",
+  "@noStoresAvailableDetail": {
+    "description": ""
+  },
   "merchandiseStoreTitle": "STORE",
+  "@merchandiseStoreTitle": {
+    "description": ""
+  },
   "merchandiseCategories": "CATEGORIES",
+  "@merchandiseCategories": {
+    "description": ""
+  },
   "merchandiseAllCategory": "All",
+  "@merchandiseAllCategory": {
+    "description": ""
+  },
   "premiumStoreTitle": "PREMIUM STORE",
+  "@premiumStoreTitle": {
+    "description": ""
+  },
   "redeemCloversHint": "Redeem your Clovers",
+  "@redeemCloversHint": {
+    "description": ""
+  },
   "noProductsInCategory": "There are no products in this category.",
+  "@noProductsInCategory": {
+    "description": ""
+  },
   "outOfStock": "OUT OF STOCK",
+  "@outOfStock": {
+    "description": ""
+  },
   "availableLabelStatus": "AVAILABLE",
+  "@availableLabelStatus": {
+    "description": ""
+  },
   "missingCloversCount": "MISSING {count}",
   "@missingCloversCount": {
     "placeholders": {
@@ -1540,8 +5256,17 @@
     }
   },
   "redeemButton": "REDEEM",
+  "@redeemButton": {
+    "description": ""
+  },
   "lockedButton": "LOCKED",
+  "@lockedButton": {
+    "description": ""
+  },
   "confirmRedemptionTitle": "Confirm Redemption",
+  "@confirmRedemptionTitle": {
+    "description": ""
+  },
   "confirmRedemptionDetail": "Do you want to redeem '{item}'?",
   "@confirmRedemptionDetail": {
     "placeholders": {
@@ -1551,247 +5276,127 @@
     }
   },
   "costLabel": "Cost:",
+  "@costLabel": {
+    "description": ""
+  },
   "yesRedeemButton": "YES, REDEEM",
+  "@yesRedeemButton": {
+    "description": ""
+  },
   "redemptionSentMessage": "⏳ Request sent. An administrator will review your redemption soon.",
+  "@redemptionSentMessage": {
+    "description": ""
+  },
   "tf_q1": "The Sun is a star.",
+  "@tf_q1": {
+    "description": ""
+  },
   "tf_q2": "The Great Wall of China is visible from the Moon.",
+  "@tf_q2": {
+    "description": ""
+  },
   "tf_q2_c": "It's a myth; it cannot be seen with the naked eye.",
+  "@tf_q2_c": {
+    "description": ""
+  },
   "tf_q3": "Water boils at 90°C at sea level.",
+  "@tf_q3": {
+    "description": ""
+  },
   "tf_q3_c": "It boils at 100°C.",
+  "@tf_q3_c": {
+    "description": ""
+  },
   "tf_q4": "Dolphins are mammals.",
+  "@tf_q4": {
+    "description": ""
+  },
   "tf_q5": "The adult human body has 206 bones.",
+  "@tf_q5": {
+    "description": ""
+  },
   "tf_q6": "Sound travels faster than light.",
+  "@tf_q6": {
+    "description": ""
+  },
   "tf_q6_c": "Light is 1 million times faster.",
+  "@tf_q6_c": {
+    "description": ""
+  },
   "tf_q7": "Penguins can fly.",
+  "@tf_q7": {
+    "description": ""
+  },
   "tf_q7_c": "They are swimming birds, not flying ones.",
+  "@tf_q7_c": {
+    "description": ""
+  },
   "tf_q8": "The chemical symbol for gold is Au.",
+  "@tf_q8": {
+    "description": ""
+  },
   "tf_q9": "Jupiter is the largest planet in the Solar System.",
+  "@tf_q9": {
+    "description": ""
+  },
   "tf_q10": "Clouds are made of cotton.",
+  "@tf_q10": {
+    "description": ""
+  },
   "tf_q10_c": "They are made of water vapor and droplets.",
+  "@tf_q10_c": {
+    "description": ""
+  },
   "tf_q11": "Diamond is the hardest natural material.",
+  "@tf_q11": {
+    "description": ""
+  },
   "tf_q12": "The blue whale is the largest animal in the world.",
+  "@tf_q12": {
+    "description": ""
+  },
   "tf_q13": "Cats always land on their feet.",
+  "@tf_q13": {
+    "description": ""
+  },
   "tf_q13_c": "They have great balance, but not always.",
+  "@tf_q13_c": {
+    "description": ""
+  },
   "tf_q14": "The atmosphere has more oxygen than nitrogen.",
+  "@tf_q14": {
+    "description": ""
+  },
   "tf_q14_c": "It has 78% nitrogen.",
+  "@tf_q14_c": {
+    "description": ""
+  },
   "tf_q15": "Venus is the hottest planet in the Solar System.",
+  "@tf_q15": {
+    "description": ""
+  },
   "selectPaymentMethod": "Select Payment Method",
+  "@selectPaymentMethod": {
+    "description": ""
+  },
   "creditDebitCard": "Credit / Debit Card",
+  "@creditDebitCard": {
+    "description": ""
+  },
   "cardDescription": "Visa, Mastercard, Amex — USD payment",
+  "@cardDescription": {
+    "description": ""
+  },
   "noPaymentMethods": "No payment methods available right now",
+  "@noPaymentMethods": {
+    "description": ""
+  },
   "soldOut": "SOLD OUT",
+  "@soldOut": {
+    "description": ""
+  },
   "buyButton": "BUY",
-  "@cluesCompleted": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "@emailLabelWithPlatform": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
-  "@obtainedCoins": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "@transactionError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@exchangeConfirm": {
-    "placeholders": {
-      "clovers": {
-        "type": "String"
-      },
-      "coins": {
-        "type": "String"
-      }
-    }
-  },
-  "@betButton": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "@updateRequiredDesc": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "min": {
-        "type": "String"
-      }
-    }
-  },
-  "@lifeStealBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@blurAttemptBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@blurSuccessBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@chooseAllyToHelp": {
-    "placeholders": {
-      "power": {
-        "type": "String"
-      }
-    }
-  },
-  "@chooseVictimToSabotage": {
-    "placeholders": {
-      "power": {
-        "type": "String"
-      }
-    }
-  },
-  "@giftSentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@sabotagedPlayerWith": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "power": {
-        "type": "String"
-      }
-    }
-  },
-  "@attackReflected": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@metersFromTarget": {
-    "placeholders": {
-      "meters": {
-        "type": "String"
-      }
-    }
-  },
-  "@waitingPlayersDesc": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      }
-    }
-  },
-  "@participantsCount": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@notEnoughPlayersDesc": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "@eventFullMsg": {
-    "placeholders": {
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@unexpectedError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@welcomePlayer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@minigameLoadError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@waitCooldownDesc": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@limitReachedMsg": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@purchaseSuccessMsg": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "@obtainedItem": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
+  "@buyButton": {
+    "description": ""
   }
 }
