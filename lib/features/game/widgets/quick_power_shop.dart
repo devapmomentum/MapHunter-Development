@@ -227,11 +227,11 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                 ),
                 // Items horizontal list
                 SizedBox(
-                  height: 80,
+                  height: 95,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 8),
+                        horizontal: 8, vertical: 10),
                     itemCount: items.length,
                     separatorBuilder: (_, __) => const SizedBox(width: 6),
                     itemBuilder: (context, index) {
@@ -295,8 +295,8 @@ class _QuickShopItem extends StatelessWidget {
         opacity: opacity,
         duration: const Duration(milliseconds: 200),
         child: Container(
-          width: 72,
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          width: 76,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
           decoration: BoxDecoration(
             color: item.color.withOpacity(0.12),
             borderRadius: BorderRadius.circular(12),
