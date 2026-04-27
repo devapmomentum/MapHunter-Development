@@ -11,7 +11,7 @@ import '../../../l10n/app_localizations.dart';
 /// Data class for each collapsible config section.
 class _ConfigSection {
   final String id;
-  final String title;
+  String title;
   final IconData icon;
   final GlobalKey sectionKey;
   bool isExpanded;
@@ -71,26 +71,43 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
 
   late final AppConfigService _configService;
 
-  late final List<_ConfigSection> _sections;
+  List<_ConfigSection> _sections = [];
 
   @override
   void initState() {
     super.initState();
     _configService = AppConfigService(supabaseClient: Supabase.instance.client);
 
-    _sections = [
-      _ConfigSection(id: 'exchange', title: AppLocalizations.of(context)!.adminExchangeRateTitle, icon: Icons.currency_exchange),
-      _ConfigSection(id: 'fee', title: AppLocalizations.of(context)!.adminGatewayFeeTitle, icon: Icons.percent),
-      _ConfigSection(id: 'recharge', title: AppLocalizations.of(context)!.adminRechargeButtonTitle, icon: Icons.add_card),
-      _ConfigSection(id: 'merchandise_store', title: AppLocalizations.of(context)!.adminMerchandiseStoreTitle, icon: Icons.storefront),
-      _ConfigSection(id: 'payment_methods', title: AppLocalizations.of(context)!.adminPaymentMethodsTitle, icon: Icons.tune),
-      _ConfigSection(id: 'pago_movil', title: AppLocalizations.of(context)!.adminPagoMovilTitle, icon: Icons.phone_android),
-      _ConfigSection(id: 'version', title: AppLocalizations.of(context)!.adminVersionControlTitle, icon: Icons.system_update_alt),
-      _ConfigSection(id: 'powers', title: AppLocalizations.of(context)!.adminPowerBasePricesTitle, icon: Icons.bolt),
-      _ConfigSection(id: 'minigame', title: AppLocalizations.of(context)!.adminMinigameTimingTitle, icon: Icons.timer),
-    ];
-
     _loadConfig();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final l10n = AppLocalizations.of(context)!;
+    if (_sections.isEmpty) {
+      _sections = [
+        _ConfigSection(id: 'exchange', title: l10n.adminExchangeRateTitle, icon: Icons.currency_exchange),
+        _ConfigSection(id: 'fee', title: l10n.adminGatewayFeeTitle, icon: Icons.percent),
+        _ConfigSection(id: 'recharge', title: l10n.adminRechargeButtonTitle, icon: Icons.add_card),
+        _ConfigSection(id: 'merchandise_store', title: l10n.adminMerchandiseStoreTitle, icon: Icons.storefront),
+        _ConfigSection(id: 'payment_methods', title: l10n.adminPaymentMethodsTitle, icon: Icons.tune),
+        _ConfigSection(id: 'pago_movil', title: l10n.adminPagoMovilTitle, icon: Icons.phone_android),
+        _ConfigSection(id: 'version', title: l10n.adminVersionControlTitle, icon: Icons.system_update_alt),
+        _ConfigSection(id: 'powers', title: l10n.adminPowerBasePricesTitle, icon: Icons.bolt),
+        _ConfigSection(id: 'minigame', title: l10n.adminMinigameTimingTitle, icon: Icons.timer),
+      ];
+    } else {
+      _sections[0].title = l10n.adminExchangeRateTitle;
+      _sections[1].title = l10n.adminGatewayFeeTitle;
+      _sections[2].title = l10n.adminRechargeButtonTitle;
+      _sections[3].title = l10n.adminMerchandiseStoreTitle;
+      _sections[4].title = l10n.adminPaymentMethodsTitle;
+      _sections[5].title = l10n.adminPagoMovilTitle;
+      _sections[6].title = l10n.adminVersionControlTitle;
+      _sections[7].title = l10n.adminPowerBasePricesTitle;
+      _sections[8].title = l10n.adminMinigameTimingTitle;
+    }
   }
 
   @override
@@ -963,12 +980,19 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             flow: 'purchase',
             methodId: method.id,
           );
+          final String label = method.id == 'stripe' 
+              ? AppLocalizations.of(context)!.creditDebitCard 
+              : method.label;
+          final String description = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.cardDescription
+              : method.description;
+
           return SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(method.label,
+            title: Text(label,
                 style: TextStyle(color: textColor)),
             subtitle: Text(
-              method.description,
+              description,
               style: TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
             ),
             value: enabled,
@@ -990,12 +1014,19 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             flow: 'withdrawal',
             methodId: method.id,
           );
+          final String label = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.stripe
+              : method.label;
+          final String description = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.internationalTransfer
+              : method.description;
+
           return SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(method.label,
+            title: Text(label,
                 style: TextStyle(color: textColor)),
             subtitle: Text(
-              method.description,
+              description,
               style: TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
             ),
             value: enabled,
@@ -1324,7 +1355,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        power.name,
+                        _getPowerLocalizedName(context, power),
                         style: TextStyle(
                             color: textColor,
                             fontSize: 13,
@@ -1576,5 +1607,29 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
       ),
     );
+  }
+
+  String _getPowerLocalizedName(BuildContext context, PowerItem power) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (power.id) {
+      case 'black_screen':
+        return l10n.powerBlackScreen;
+      case 'blur_screen':
+        return l10n.powerBlurScreen;
+      case 'extra_life':
+        return l10n.powerExtraLife;
+      case 'return':
+        return l10n.powerReturn;
+      case 'freeze':
+        return l10n.powerFreeze;
+      case 'shield':
+        return l10n.powerShield;
+      case 'life_steal':
+        return l10n.powerLifeSteal;
+      case 'invisibility':
+        return l10n.powerInvisibility;
+      default:
+        return power.name;
+    }
   }
 }

@@ -5387,6 +5387,10 @@
   "@creditDebitCard": {
     "description": ""
   },
+  "internationalTransfer": "International transfer",
+  "@internationalTransfer": {
+    "description": ""
+  },
   "cardDescription": "Visa, Mastercard, Amex — USD payment",
   "@cardDescription": {
     "description": ""

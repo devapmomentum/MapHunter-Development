@@ -5384,9 +5384,9 @@
     "description": ""
   },
   "creditDebitCard": "Tarjeta de Crédito / Débito",
-  "@creditDebitCard": {
-    "description": ""
-  },
+  "@creditDebitCard": {},
+  "internationalTransfer": "Transferencia internacional",
+  "@internationalTransfer": {},
   "cardDescription": "Visa, Mastercard, Amex — pago en USD",
   "@cardDescription": {
     "description": ""

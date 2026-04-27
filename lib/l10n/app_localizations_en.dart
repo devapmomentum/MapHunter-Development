@@ -4134,6 +4134,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditDebitCard => 'Credit / Debit Card';
 
   @override
+  String get internationalTransfer => 'International transfer';
+
+  @override
   String get cardDescription => 'Visa, Mastercard, Amex — USD payment';
 
   @override

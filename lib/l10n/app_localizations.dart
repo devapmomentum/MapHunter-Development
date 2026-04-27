@@ -7682,11 +7682,17 @@ abstract class AppLocalizations {
   /// **'Selecciona el Método de Pago'**
   String get selectPaymentMethod;
 
-  ///
+  /// No description provided for @creditDebitCard.
   ///
   /// In es, this message translates to:
   /// **'Tarjeta de Crédito / Débito'**
   String get creditDebitCard;
+
+  /// No description provided for @internationalTransfer.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencia internacional'**
+  String get internationalTransfer;
 
   ///
   ///
