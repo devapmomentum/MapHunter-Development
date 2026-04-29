@@ -920,23 +920,23 @@
   "@syncingPodium": {
     "description": ""
   },
-  "betOutcomeLoadError": "Could not load betting results.",
+  "betOutcomeLoadError": "Error loading results",
   "@betOutcomeLoadError": {
     "description": ""
   },
-  "calculatingBetOutcome": "Calculating betting results...",
+  "calculatingBetOutcome": "Calculating results...",
   "@calculatingBetOutcome": {
     "description": ""
   },
-  "wonTheBet": "You won the bet",
+  "wonTheBet": "YOU WON THE BET!",
   "@wonTheBet": {
     "description": ""
   },
-  "lostTheBet": "You lost the bet",
+  "lostTheBet": "YOU LOST THE BET",
   "@lostTheBet": {
     "description": ""
   },
-  "pool": "Pool",
+  "pool": "Total pool",
   "@pool": {
     "description": ""
   },
@@ -2242,9 +2242,13 @@
   "@eventCostLabel": {
     "description": ""
   },
-  "yourBalanceLabel": ".\n\nYour balance:",
+  "yourBalanceLabel": "Your balance: {amount}",
   "@yourBalanceLabel": {
-    "description": ""
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
   },
   "payAndEnter": "PAY AND ENTER",
   "@payAndEnter": {
@@ -2413,12 +2417,104 @@
       }
     }
   },
+  "liveActivityTitle": "LIVE ACTIVITY",
+  "@liveActivityTitle": {
+    "description": ""
+  },
   "waitingActivity": "Waiting for activity...",
   "@waitingActivity": {
     "description": ""
   },
+  "noActivePlayers": "No active players",
+  "@noActivePlayers": {
+    "description": ""
+  },
+  "eventStatusActive": "In Progress",
+  "@eventStatusActive": {
+    "description": ""
+  },
+  "eventStatusPending": "Pending",
+  "@eventStatusPending": {
+    "description": ""
+  },
+  "eventStatusFinished": "Finished",
+  "@eventStatusFinished": {
+    "description": ""
+  },
+  "powerStore": "POWER STORE",
+  "@powerStore": {
+    "description": ""
+  },
+  "maxLimitReached": "MAX LIMIT",
+  "@maxLimitReached": {
+    "description": ""
+  },
+  "buyPowerConfirm": "Buy {name}?",
+  "@buyPowerConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cloversPrice": "{amount} clovers",
+  "@cloversPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumCurrencyDisclaimer": "Clovers are premium currency",
+  "@premiumCurrencyDisclaimer": {
+    "description": ""
+  },
+  "insufficientCloversStoreMsg": "Insufficient clovers. Recharge in the wallet.",
+  "@insufficientCloversStoreMsg": {
+    "description": ""
+  },
+  "confirmPurchaseButton": "CONFIRM PURCHASE",
+  "@confirmPurchaseButton": {
+    "description": ""
+  },
+  "noBalanceButton": "NO BALANCE",
+  "@noBalanceButton": {
+    "description": ""
+  },
+  "transactionFailedError": "Transaction could not be completed",
+  "@transactionFailedError": {
+    "description": ""
+  },
+  "rankingHeader": "RANKING",
+  "@rankingHeader": {
+    "description": ""
+  },
+  "betResultsHeader": "Results",
+  "@betResultsHeader": {
+    "description": ""
+  },
+  "youWonAmount": "You won {amount}",
+  "@youWonAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noWinningsMessage": "You did not get any prizes in this event.",
+  "@noWinningsMessage": {
+    "description": ""
+  },
   "exitSpectatorTitle": "Exit spectator mode?",
   "@exitSpectatorTitle": {
+    "description": ""
+  },
+  "bannedFromCompetitionMessage": "You have been banned from the competition.",
+  "@bannedFromCompetitionMessage": {
+    "description": ""
+  },
+  "sessionResetByAdminMessage": "Your session in the event has been reset by an administrator.",
+  "@sessionResetByAdminMessage": {
     "description": ""
   },
   "exitSpectatorDesc": "You will lose the real-time view of the race.",
@@ -2626,6 +2722,10 @@
   },
   "eventCancelled": "Event Cancelled",
   "@eventCancelled": {
+    "description": ""
+  },
+  "eventCanceledByAdminDesc": "The match has been canceled by an administrator.",
+  "@eventCanceledByAdminDesc": {
     "description": ""
   },
   "notEnoughPlayersDesc": "Not enough players joined before time ran out.\n\n{min} players were needed and only {count} joined.",
@@ -3604,10 +3704,6 @@
   "@errorUsingPower": {
     "description": ""
   },
-  "noActivePlayers": "No active players",
-  "@noActivePlayers": {
-    "description": ""
-  },
   "congratulations": "CONGRATULATIONS!",
   "@congratulations": {
     "description": ""
@@ -4471,13 +4567,9 @@
     "description": ""
   },
   "attackBlocked": "ATTACK BLOCKED!",
-  "@attackBlocked": {
-    "description": ""
-  },
+  "@attackBlocked": {},
   "shieldBroken": "SHIELD BROKEN!",
-  "@shieldBroken": {
-    "description": ""
-  },
+  "@shieldBroken": {},
   "attackWasBlocked": "YOUR ATTACK WAS BLOCKED!",
   "@attackWasBlocked": {
     "description": ""
@@ -6188,7 +6280,7 @@
   "@adminNoRequestsWithFilter": {},
   "adminSwipeDownToUpdate": "Scroll down to refresh",
   "@adminSwipeDownToUpdate": {},
-  "noEmailLabel": "Sin Email",
+  "noEmailLabel": "No email",
   "@noEmailLabel": {},
   "adminUnknownEvent": "Unknown Event",
   "@adminUnknownEvent": {},
@@ -6392,7 +6484,7 @@
   "@adminStatusError": {},
   "adminStatusCancelled": "Canceled",
   "@adminStatusCancelled": {},
-  "unknownLabel": "Desconocido",
+  "unknownLabel": "Unknown",
   "@unknownLabel": {},
   "adminTotalLabel": "Total",
   "@adminTotalLabel": {},
@@ -6673,5 +6765,217 @@
   "adminSelectedLocation": "Selected location",
   "@adminSelectedLocation": {},
   "adminDefaultMaxParticipants": "Default: 100",
-  "@adminDefaultMaxParticipants": {}
+  "@adminDefaultMaxParticipants": {},
+  "youHaveBeenBlinded": "YOU HAVE BEEN BLINDED!",
+  "@youHaveBeenBlinded": {
+    "description": ""
+  },
+  "shieldActive": "SHIELD ACTIVE",
+  "@shieldActive": {},
+  "lifeStolenFromYou": "STOLE A LIFE FROM YOU!",
+  "@lifeStolenFromYou": {},
+  "sabotageSuccessful": "SABOTAGE SUCCESSFUL!",
+  "@sabotageSuccessful": {},
+  "noLivesToSteal": "No lives to steal!",
+  "@noLivesToSteal": {},
+  "shieldActiveSubtitle": "The target had an active shield",
+  "@shieldActiveSubtitle": {},
+  "reverse": "REVERSE",
+  "@reverse": {},
+  "returnFrom": "RETURN FROM:",
+  "@returnFrom": {},
+  "aRival": "A RIVAL",
+  "@aRival": {},
+  "youSufferYourPower": "YOU SUFFER YOUR POWER!",
+  "@youSufferYourPower": {},
+  "reverseSuccessful": "REVERSE SUCCESSFUL!",
+  "@reverseSuccessful": {},
+  "returnedAttackTo": "You returned {power} to {attacker}.",
+  "@returnedAttackTo": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      },
+      "attacker": {
+        "type": "String"
+      }
+    }
+  },
+  "keepPlaying": "Keep playing!",
+  "@keepPlaying": {},
+  "cloversObtained": "CLOVERS OBTAINED",
+  "@cloversObtained": {},
+  "invisibilityMode": "INVISIBILITY MODE",
+  "@invisibilityMode": {},
+  "returnActive": "🔄 Return active",
+  "@returnActive": {},
+  "congratulationsWinner": "CONGRATULATIONS {name}!",
+  "@congratulationsWinner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allCloversCollected": "Has collected ALL the clovers",
+  "@allCloversCollected": {},
+  "rankingTitle": "Ranking",
+  "@rankingTitle": {},
+  "moreCluesCompleted": "Most clues completed",
+  "@moreCluesCompleted": {},
+  "loadingRanking": "Loading ranking...",
+  "@loadingRanking": {},
+  "cluesCount": "{count} Clues",
+  "@cluesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSavingAvatar": "Error saving avatar",
+  "@errorSavingAvatar": {},
+  "validatePagoMovil": "Validate Mobile Payment",
+  "@validatePagoMovil": {},
+  "amountLabel": "Amount",
+  "@amountLabel": {},
+  "recipientDataTitle": "RECIPIENT DATA",
+  "@recipientDataTitle": {},
+  "bankLabel": "Bank",
+  "@bankLabel": {},
+  "cedulaLabel": "ID / Cedula",
+  "@cedulaLabel": {},
+  "phoneLabel": "Phone",
+  "@phoneLabel": {},
+  "copyData": "Copy data",
+  "@copyData": {},
+  "dataCopiedLabel": "Copied",
+  "@dataCopiedLabel": {},
+  "pagoMovilIssuer": "ISSUING MOBILE PAYMENT",
+  "@pagoMovilIssuer": {},
+  "addNew": "Add new",
+  "@addNew": {},
+  "noPagoMovilRegistered": "No mobile payment registered",
+  "@noPagoMovilRegistered": {},
+  "tapToAddOne": "Tap to add one",
+  "@tapToAddOne": {},
+  "last4DigitsReference": "Last 4 digits of the reference",
+  "@last4DigitsReference": {},
+  "enterLast4Digits": "Enter the last 4 digits",
+  "@enterLast4Digits": {},
+  "mustEnter4Digits": "You must enter 4 digits",
+  "@mustEnter4Digits": {},
+  "validateWithCedula": "Validate with ID",
+  "@validateWithCedula": {},
+  "validatePayment": "Validate Payment",
+  "@validatePayment": {},
+  "paymentNotFound": "Payment not found with those details. Verify reference and phone.",
+  "@paymentNotFound": {},
+  "paymentFoundNotProcessed": "Payment found but not yet processed. Try again in a few minutes.",
+  "@paymentFoundNotProcessed": {},
+  "paymentAlreadyProcessed": "This payment was already processed previously. Use another reference.",
+  "@paymentAlreadyProcessed": {},
+  "amountLessThenRequired": "The amount paid is less than required. Order not completed.",
+  "@amountLessThenRequired": {},
+  "noCedulaInProfile": "You don't have an ID registered in your profile.",
+  "@noCedulaInProfile": {},
+  "selectAPagoMovil": "Select a mobile payment",
+  "@selectAPagoMovil": {},
+  "validationError": "Error validating payment",
+  "@validationError": {},
+  "aPlayer": "a player",
+  "@aPlayer": {},
+  "allRivals": "all rivals",
+  "@allRivals": {},
+  "errorLoadingStore": "Error loading store",
+  "@errorLoadingStore": {},
+  "unbanFromCompetition": "Unban from Competition",
+  "@unbanFromCompetition": {},
+  "banFromCompetition": "Ban from Competition",
+  "@banFromCompetition": {},
+  "unbanConfirmation": "Allow this user access to this competition again?",
+  "@unbanConfirmation": {},
+  "banConfirmation": "Are you sure? The user will be expelled from this competition.",
+  "@banConfirmation": {},
+  "userUnbannedMsg": "User unbanned from competition",
+  "@userUnbannedMsg": {},
+  "userBannedMsg": "User banned from competition",
+  "@userBannedMsg": {},
+  "unbanButtonLabel": "UNBAN",
+  "@unbanButtonLabel": {},
+  "banButtonLabel": "BAN",
+  "@banButtonLabel": {},
+  "approvedAndCharged": "✅ Approved and charged: {amount} ",
+  "@approvedAndCharged": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "approvedFreeEvent": "✅ Approved (free event)",
+  "@approvedFreeEvent": {},
+  "insufficientUserBalance": "❌ Insufficient user balance",
+  "@insufficientUserBalance": {},
+  "errorInPayment": "❌ Payment error: {error}",
+  "@errorInPayment": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestNotPending": "⚠️ Request is no longer pending ({status})",
+  "@requestNotPending": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "requestNotFound": "⚠️ Request not found",
+  "@requestNotFound": {},
+  "errorApproving": "Error approving request",
+  "@errorApproving": {},
+  "adjustLabel": "Adjust {label}",
+  "@adjustLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "coinsLabel": "Coins",
+  "@coinsLabel": {},
+  "livesLabel": "Lives",
+  "@livesLabel": {},
+  "maxLivesNote": "Maximum: 3 lives",
+  "@maxLivesNote": {},
+  "affectPlayer": "Affect Player",
+  "@affectPlayer": {},
+  "powerAppliedTo": "⚡ {power} applied to {player}",
+  "@powerAppliedTo": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      },
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "suspendedStatus": "SUSPENDED",
+  "@suspendedStatus": {},
+  "requestLabel": "Request",
+  "@requestLabel": {},
+  "completedClues": "Completed clues: {count}",
+  "@completedClues": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateSuccessful": "Update successful",
+  "@updateSuccessful": {}
 }

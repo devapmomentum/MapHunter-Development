@@ -738,20 +738,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get syncingPodium => 'Sincronizando resultados del podio...';
 
   @override
-  String get betOutcomeLoadError =>
-      'No se pudo cargar el resultado de apuestas.';
+  String get betOutcomeLoadError => 'Error al cargar resultados';
 
   @override
-  String get calculatingBetOutcome => 'Calculando resultado de apuestas...';
+  String get calculatingBetOutcome => 'Calculando resultados...';
 
   @override
-  String get wonTheBet => 'Ganaste la apuesta';
+  String get wonTheBet => '¡HAS GANADO LA APUESTA!';
 
   @override
-  String get lostTheBet => 'Perdiste la apuesta';
+  String get lostTheBet => 'HAS PERDIDO LA APUESTA';
 
   @override
-  String get pool => 'Pote';
+  String get pool => 'Pote total';
 
   @override
   String get winnersLabel => 'Ganadores';
@@ -760,10 +759,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get payoutPerTicket => 'Pago por ticket';
 
   @override
-  String get runnerCommission => 'Comisión ganador';
+  String get runnerCommission => 'Comisión de corredor';
 
   @override
-  String get yourWinnings => 'Tu ganancia';
+  String get yourWinnings => 'Tus ganancias';
 
   @override
   String get champion => '¡Eres el Campeón!';
@@ -1771,7 +1770,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventCostLabel => 'Este evento cuesta';
 
   @override
-  String get yourBalanceLabel => '.\n\nTu saldo:';
+  String yourBalanceLabel(int amount) {
+    return 'Tu saldo: $amount';
+  }
 
   @override
   String get payAndEnter => 'PAGAR Y ENTRAR';
@@ -1896,10 +1897,79 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get liveActivityTitle => 'ACTIVIDAD EN VIVO';
+
+  @override
   String get waitingActivity => 'Esperando actividad...';
 
   @override
+  String get noActivePlayers => 'No hay jugadores activos';
+
+  @override
+  String get eventStatusActive => 'En Curso';
+
+  @override
+  String get eventStatusPending => 'Pendiente';
+
+  @override
+  String get eventStatusFinished => 'Finalizado';
+
+  @override
+  String get powerStore => 'TIENDA DE PODERES';
+
+  @override
+  String get maxLimitReached => 'MÁXIMO';
+
+  @override
+  String buyPowerConfirm(String name) {
+    return '¿Comprar $name?';
+  }
+
+  @override
+  String cloversPrice(int amount) {
+    return '$amount tréboles';
+  }
+
+  @override
+  String get premiumCurrencyDisclaimer => 'Los tréboles son moneda premium';
+
+  @override
+  String get insufficientCloversStoreMsg =>
+      'Tréboles insuficientes. Recarga en la tienda.';
+
+  @override
+  String get confirmPurchaseButton => 'CONFIRMAR COMPRA';
+
+  @override
+  String get noBalanceButton => 'SIN SALDO';
+
+  @override
+  String get transactionFailedError => 'La transacción no pudo completarse';
+
+  @override
+  String get rankingHeader => 'RANKING';
+
+  @override
+  String get betResultsHeader => 'Resultados';
+
+  @override
+  String youWonAmount(String amount) {
+    return 'Has ganado $amount';
+  }
+
+  @override
+  String get noWinningsMessage => 'No obtuviste premios en este evento.';
+
+  @override
   String get exitSpectatorTitle => '¿Salir del modo espectador?';
+
+  @override
+  String get bannedFromCompetitionMessage =>
+      'Has sido baneado de la competencia.';
+
+  @override
+  String get sessionResetByAdminMessage =>
+      'Tu sesión en el evento ha sido reiniciada por un administrador.';
 
   @override
   String get exitSpectatorDesc =>
@@ -2051,6 +2121,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventCancelled => 'Evento Cancelado';
+
+  @override
+  String get eventCanceledByAdminDesc =>
+      'La partida ha sido cancelada por un administrador.';
 
   @override
   String notEnoughPlayersDesc(String min, String count) {
@@ -2796,9 +2870,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorUsingPower => 'Error al usar el poder';
-
-  @override
-  String get noActivePlayers => 'No hay jugadores activos';
 
   @override
   String get congratulations => '¡FELICIDADES!';
@@ -5137,7 +5208,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adminSwipeDownToUpdate => 'Desliza hacia abajo para actualizar';
 
   @override
-  String get noEmailLabel => 'Sin Email';
+  String get noEmailLabel => 'Sin correo';
 
   @override
   String get adminUnknownEvent => 'Evento Desconocido';
@@ -5725,4 +5796,253 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adminDefaultMaxParticipants => 'Default: 100';
+
+  @override
+  String get youHaveBeenBlinded => '¡TE HAN CEGADO!';
+
+  @override
+  String get shieldActive => 'ESCUDO ACTIVO';
+
+  @override
+  String get lifeStolenFromYou => '¡TE HA ROBADO UNA VIDA!';
+
+  @override
+  String get sabotageSuccessful => '¡SABOTAJE EXITOSO!';
+
+  @override
+  String get noLivesToSteal => '¡No tiene vidas que robar!';
+
+  @override
+  String get shieldActiveSubtitle => 'El objetivo tenía un escudo activo';
+
+  @override
+  String get reverse => 'REVERSO';
+
+  @override
+  String get returnFrom => 'DEVOLUCIÓN DE:';
+
+  @override
+  String get aRival => 'UN RIVAL';
+
+  @override
+  String get youSufferYourPower => '¡SUFRES TU PODER!';
+
+  @override
+  String get reverseSuccessful => '¡REBOTE EXITOSO!';
+
+  @override
+  String returnedAttackTo(String power, String attacker) {
+    return 'Has devuelto $power a $attacker.';
+  }
+
+  @override
+  String get keepPlaying => '¡Sigue jugando!';
+
+  @override
+  String get cloversObtained => 'TRÉBOLES OBTENIDOS';
+
+  @override
+  String get invisibilityMode => 'MODO INVISIBLE';
+
+  @override
+  String get returnActive => '🔄 Devolución activa';
+
+  @override
+  String congratulationsWinner(String name) {
+    return '¡FELICIDADES $name!';
+  }
+
+  @override
+  String get allCloversCollected => 'Ha recolectado TODOS los tréboles';
+
+  @override
+  String get rankingTitle => 'Ranking';
+
+  @override
+  String get moreCluesCompleted => 'Más pistas completadas';
+
+  @override
+  String get loadingRanking => 'Cargando ranking...';
+
+  @override
+  String cluesCount(int count) {
+    return '$count Pistas';
+  }
+
+  @override
+  String get errorSavingAvatar => 'Error al guardar el avatar';
+
+  @override
+  String get validatePagoMovil => 'Validar Pago Móvil';
+
+  @override
+  String get amountLabel => 'Monto';
+
+  @override
+  String get recipientDataTitle => 'DATOS DEL DESTINATARIO';
+
+  @override
+  String get bankLabel => 'Banco';
+
+  @override
+  String get cedulaLabel => 'Cédula';
+
+  @override
+  String get phoneLabel => 'Teléfono';
+
+  @override
+  String get copyData => 'Copiar datos';
+
+  @override
+  String get dataCopiedLabel => 'Copiado';
+
+  @override
+  String get pagoMovilIssuer => 'PAGO MÓVIL EMISOR';
+
+  @override
+  String get addNew => 'Añadir nuevo';
+
+  @override
+  String get noPagoMovilRegistered => 'No tienes pago móvil registrado';
+
+  @override
+  String get aPlayer => 'un jugador';
+
+  @override
+  String get allRivals => 'todos los rivales';
+
+  @override
+  String get errorLoadingStore => 'Error cargando tienda';
+
+  @override
+  String get unbanFromCompetition => 'Desbanear de Competencia';
+
+  @override
+  String get banFromCompetition => 'Banear de Competencia';
+
+  @override
+  String get unbanConfirmation =>
+      '¿Permitir el acceso nuevamente a este usuario a esta competencia?';
+
+  @override
+  String get banConfirmation =>
+      '¿Estás seguro? El usuario será expulsado de esta competencia.';
+
+  @override
+  String get userUnbannedMsg => 'Usuario desbaneado de competencia';
+
+  @override
+  String get userBannedMsg => 'Usuario baneado de competencia';
+
+  @override
+  String get unbanButtonLabel => 'DESBANEAR';
+
+  @override
+  String get banButtonLabel => 'BANEAR';
+
+  @override
+  String approvedAndCharged(String amount) {
+    return '✅ Aprobado y cobrado: $amount ';
+  }
+
+  @override
+  String get approvedFreeEvent => '✅ Aprobado (evento gratuito)';
+
+  @override
+  String get insufficientUserBalance => '❌ Saldo insuficiente del usuario';
+
+  @override
+  String get tapToAddOne => 'Toca para añadir uno';
+
+  @override
+  String get last4DigitsReference => 'Últimos 4 dígitos de la referencia';
+
+  @override
+  String get enterLast4Digits => 'Ingresa los últimos 4 dígitos';
+
+  @override
+  String get mustEnter4Digits => 'Debes ingresar 4 dígitos';
+
+  @override
+  String get validateWithCedula => 'Validar con cédula';
+
+  @override
+  String get validatePayment => 'Validar Pago';
+
+  @override
+  String get paymentNotFound =>
+      'No se encontró un pago con esos datos. Verifica la referencia y el teléfono.';
+
+  @override
+  String get paymentFoundNotProcessed =>
+      'Pago encontrado pero aún no procesado. Intenta de nuevo en unos minutos.';
+
+  @override
+  String get paymentAlreadyProcessed =>
+      'Este pago ya fue procesado anteriormente. Usa otra referencia.';
+
+  @override
+  String get amountLessThenRequired =>
+      'El monto pagado es menor al requerido. La orden no fue completada.';
+
+  @override
+  String get noCedulaInProfile => 'No tienes cédula registrada en tu perfil.';
+
+  @override
+  String get selectAPagoMovil => 'Selecciona un pago móvil';
+
+  @override
+  String get validationError => 'Error al validar el pago';
+
+  @override
+  String errorInPayment(String error) {
+    return '❌ Error en el pago: $error';
+  }
+
+  @override
+  String requestNotPending(String status) {
+    return '⚠️ La solicitud ya no está pendiente ($status)';
+  }
+
+  @override
+  String get requestNotFound => '⚠️ Solicitud no encontrada';
+
+  @override
+  String get errorApproving => 'Error al aprobar';
+
+  @override
+  String adjustLabel(String label) {
+    return 'Ajustar $label';
+  }
+
+  @override
+  String get coinsLabel => 'Monedas';
+
+  @override
+  String get livesLabel => 'Vidas';
+
+  @override
+  String get maxLivesNote => 'Máximo: 3 vidas';
+
+  @override
+  String get affectPlayer => 'Afectar Jugador';
+
+  @override
+  String powerAppliedTo(String power, String player) {
+    return '⚡ $power aplicado a $player';
+  }
+
+  @override
+  String get suspendedStatus => 'SUSPENDIDO';
+
+  @override
+  String get requestLabel => 'Solicitud';
+
+  @override
+  String completedClues(int count) {
+    return 'Pistas completadas: $count';
+  }
+
+  @override
+  String get updateSuccessful => 'Actualización exitosa';
 }

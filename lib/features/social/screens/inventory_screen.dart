@@ -398,7 +398,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 }
               } catch (e) {
                 if (mounted) {
-                  _showSnackBar('${AppLocalizations.of(context)!.errorTitle} cargando tienda: $e', Colors.red);
+                  _showSnackBar('${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.errorLoadingStore}: $e', Colors.red);
                 }
               } finally {
                 if (mounted) setState(() => _isLoading = false);
@@ -462,7 +462,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         await _executePower(
           item,
           myGamePlayerId,
-          'todos los rivales',
+          AppLocalizations.of(context)!.allRivals,
           isOffensive: true,
           effectProvider: effectProvider,
           gameProvider: gameProvider,

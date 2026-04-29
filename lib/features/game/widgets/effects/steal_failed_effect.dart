@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class StealFailedEffect extends StatefulWidget {
   final String message;
   
   const StealFailedEffect({
     super.key,
-    this.message = '¡No tiene vidas que robar!',
+    this.message = '',
   });
 
   @override
@@ -102,7 +103,9 @@ class _StealFailedEffectState extends State<StealFailedEffect>
                               border: Border.all(color: Colors.redAccent, width: 2),
                             ),
                             child: Text(
-                              widget.message,
+                              widget.message.isEmpty 
+                                ? AppLocalizations.of(context)!.noLivesToSteal
+                                : widget.message,
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: Colors.white,

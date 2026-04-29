@@ -1,5 +1,5 @@
-// lib/features/game/widgets/effects/return_status_effect.dart
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ReturnStatusEffect extends StatelessWidget {
   const ReturnStatusEffect({super.key});
@@ -36,9 +36,9 @@ class ReturnStatusEffect extends StatelessWidget {
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(color: Colors.purpleAccent.withOpacity(0.5)),
                 ),
-                child: const Text(
-                  '🔄 Devolución activa',
-                  style: TextStyle(
+                child: Text(
+                  AppLocalizations.of(context)!.returnActive,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,

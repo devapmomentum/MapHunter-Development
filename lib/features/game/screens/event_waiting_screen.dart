@@ -178,7 +178,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
             callback: (payload) {
               if (payload.eventType == PostgresChangeEvent.delete) {
                 debugPrint("❌ Event DELETED via Realtime.");
-                _showCancelledDialog();
+                _showCancelledDialog(manuallyCanceled: true);
                 return;
               }
               debugPrint("🔔 Event update received: ${payload.newRecord}");
@@ -189,7 +189,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                 _triggerNavigation();
               } else if (newStatus == 'cancelled') {
                 debugPrint("❌ Event CANCELLED via Realtime.");
-                _showCancelledDialog();
+                _showCancelledDialog(manuallyCanceled: true);
               }
             },
           )
@@ -273,7 +273,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           .maybeSingle(); // maybeSingle so a missing row doesn't throw
       if (response == null) {
         debugPrint("❌ Polling detected event DELETED.");
-        if (mounted) _showCancelledDialog();
+        if (mounted) _showCancelledDialog(manuallyCanceled: true);
         return;
       }
       final status = response['status'] as String?;
@@ -295,7 +295,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         _triggerNavigation();
       } else if (status == 'cancelled' && mounted) {
         debugPrint("❌ Polling detected event CANCELLED.");
-        _showCancelledDialog();
+        _showCancelledDialog(manuallyCanceled: true);
       }
     } catch (e) {
       debugPrint("❌ Error polling event status: $e");
@@ -305,7 +305,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
   // ── Cancellation dialog ─────────────────────────────────────────────────────
   bool _cancelDialogShown = false;
 
-  void _showCancelledDialog() {
+  void _showCancelledDialog({bool manuallyCanceled = false}) {
     if (_cancelDialogShown || !mounted) return;
     _cancelDialogShown = true;
     // Stop all active timers
@@ -331,7 +331,10 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           ),
         ),
         content: Text(
-          AppLocalizations.of(context)!.notEnoughPlayersDesc(_minPlayersToStart.toString(), _playerCount.toString()),
+          manuallyCanceled
+              ? AppLocalizations.of(context)!.eventCanceledByAdminDesc
+              : AppLocalizations.of(context)!.notEnoughPlayersDesc(
+                  _minPlayersToStart.toString(), _playerCount.toString()),
           textAlign: TextAlign.center,
           style: const TextStyle(color: Colors.white70, height: 1.5),
         ),
@@ -431,7 +434,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     if (widget.event.status == 'cancelled') {
       _timer?.cancel();
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _showCancelledDialog();
+        if (mounted) _showCancelledDialog(manuallyCanceled: true);
       });
       return;
     }

@@ -816,9 +816,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text(
-                          'SALIR',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                        child: Text(
+                          AppLocalizations.of(context)!.exit.toUpperCase(),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -1667,8 +1667,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                             const Icon(Icons.leaderboard,
                                 color: AppTheme.accentGold, size: 18),
                             const SizedBox(width: 6),
-                            const Text(
-                              'RANKING',
+                            Text(
+                              AppLocalizations.of(context)!.rankingHeader,
                               style: TextStyle(
                                 color: AppTheme.accentGold,
                                 fontWeight: FontWeight.bold,
@@ -1897,7 +1897,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           child: Column(
             children: [
               Text(
-                won ? "¡FELICIDADES!" : "Resultados",
+                won
+                    ? AppLocalizations.of(context)!.wonTheBet
+                    : AppLocalizations.of(context)!.betResultsHeader,
                 style: TextStyle(
                   color: won ? AppTheme.dGoldMain : Colors.white,
                   fontWeight: FontWeight.bold,
@@ -1910,29 +1912,22 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
-                      "Has ganado ",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
                     Text(
-                      "$amount ",
+                      AppLocalizations.of(context)!.youWonAmount(amount.toString()),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    const SizedBox(width: 8),
                     const CoinImage(size: 24),
                   ],
                 )
               else
-                const Text(
-                  "No obtuviste premios en este evento.",
-                  style: TextStyle(color: Colors.white70),
+                Text(
+                  AppLocalizations.of(context)!.noWinningsMessage,
+                  style: const TextStyle(color: Colors.white70),
                 ),
             ],
           ),
@@ -1960,8 +1955,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
               const Icon(Icons.shopping_bag,
                   color: AppTheme.accentGold, size: 20),
               const SizedBox(width: 8),
-              const Text(
-                'TIENDA DE PODERES',
+              Text(
+                AppLocalizations.of(context)!.powerStore,
                 style: TextStyle(
                   color: AppTheme.accentGold,
                   fontWeight: FontWeight.bold,
@@ -2015,7 +2010,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                 if (powers.isEmpty) {
                   return Center(
                     child: Text(
-                      'No hay poderes disponibles',
+                      AppLocalizations.of(context)!.noPowersAvailable,
                       style: TextStyle(color: Colors.white.withOpacity(0.5)),
                     ),
                   );
@@ -2157,9 +2152,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: Colors.grey.shade600),
                         ),
-                        child: const Text(
-                          'MÁXIMO',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.maxLimitReached,
+                          style: const TextStyle(
                             color: Colors.white38,
                             fontWeight: FontWeight.bold,
                             fontSize: 11,
@@ -2181,7 +2176,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                             const CoinImage(size: 14),
                             const SizedBox(width: 4),
                             Text(
-                              '${power.cost}',
+                              AppLocalizations.of(context)!.cloversPrice(power.cost),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -2232,7 +2227,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                '¿Comprar ${power.name}?',
+                AppLocalizations.of(context)!.buyPowerConfirm(power.name),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -2247,7 +2242,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   const CoinImage(size: 18),
                   const SizedBox(width: 6),
                   Text(
-                    '${power.cost} tréboles',
+                    AppLocalizations.of(context)!.cloversPrice(power.cost),
                     style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 18,
@@ -2262,7 +2257,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Tu saldo: $currentClovers ',
+                    AppLocalizations.of(context)!.yourBalanceLabel(currentClovers),
                     style: TextStyle(
                       color: canAfford ? Colors.white54 : Colors.redAccent,
                       fontSize: 13,
@@ -2281,24 +2276,23 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: Colors.amber.withOpacity(0.3)),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.info_outline, color: Colors.amber, size: 14),
                     SizedBox(width: 6),
                     Text(
-                      'Los tréboles son moneda premium',
-                      style: TextStyle(color: Colors.amber, fontSize: 11),
+                      AppLocalizations.of(context)!.premiumCurrencyDisclaimer,
+                      style: const TextStyle(color: Colors.amber, fontSize: 11),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
               if (!canAfford)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(
-                    'Tréboles insuficientes. Recarga en la tienda.',
+                    AppLocalizations.of(context)!.insufficientCloversStoreMsg,
                     style: TextStyle(
                         color: Colors.redAccent.shade100, fontSize: 12),
                     textAlign: TextAlign.center,
@@ -2333,7 +2327,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
                       child: Text(
-                        canAfford ? AppLocalizations.of(context)!.confirmPurchase : AppLocalizations.of(context)!.noBalance,
+                        canAfford
+                            ? AppLocalizations.of(context)!.confirmPurchaseButton
+                            : AppLocalizations.of(context)!.noBalanceButton,
                         style: TextStyle(
                           color: canAfford ? Colors.black : Colors.white38,
                           fontWeight: FontWeight.bold,
@@ -2404,7 +2400,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           ),
         );
       } else if (mounted) {
-        throw 'La transacción no pudo completarse';
+        throw AppLocalizations.of(context)!.transactionFailedError;
       }
     } catch (e) {
       if (mounted) {

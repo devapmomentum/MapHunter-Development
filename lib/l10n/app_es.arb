@@ -920,23 +920,23 @@
   "@syncingPodium": {
     "description": ""
   },
-  "betOutcomeLoadError": "No se pudo cargar el resultado de apuestas.",
+  "betOutcomeLoadError": "Error al cargar resultados",
   "@betOutcomeLoadError": {
     "description": ""
   },
-  "calculatingBetOutcome": "Calculando resultado de apuestas...",
+  "calculatingBetOutcome": "Calculando resultados...",
   "@calculatingBetOutcome": {
     "description": ""
   },
-  "wonTheBet": "Ganaste la apuesta",
+  "wonTheBet": "¡HAS GANADO LA APUESTA!",
   "@wonTheBet": {
     "description": ""
   },
-  "lostTheBet": "Perdiste la apuesta",
+  "lostTheBet": "HAS PERDIDO LA APUESTA",
   "@lostTheBet": {
     "description": ""
   },
-  "pool": "Pote",
+  "pool": "Pote total",
   "@pool": {
     "description": ""
   },
@@ -948,11 +948,11 @@
   "@payoutPerTicket": {
     "description": ""
   },
-  "runnerCommission": "Comisión ganador",
+  "runnerCommission": "Comisión de corredor",
   "@runnerCommission": {
     "description": ""
   },
-  "yourWinnings": "Tu ganancia",
+  "yourWinnings": "Tus ganancias",
   "@yourWinnings": {
     "description": ""
   },
@@ -2242,9 +2242,13 @@
   "@eventCostLabel": {
     "description": ""
   },
-  "yourBalanceLabel": ".\n\nTu saldo:",
+  "yourBalanceLabel": "Tu saldo: {amount}",
   "@yourBalanceLabel": {
-    "description": ""
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
   },
   "payAndEnter": "PAGAR Y ENTRAR",
   "@payAndEnter": {
@@ -2413,12 +2417,104 @@
       }
     }
   },
+  "liveActivityTitle": "ACTIVIDAD EN VIVO",
+  "@liveActivityTitle": {
+    "description": ""
+  },
   "waitingActivity": "Esperando actividad...",
   "@waitingActivity": {
     "description": ""
   },
+  "noActivePlayers": "No hay jugadores activos",
+  "@noActivePlayers": {
+    "description": ""
+  },
+  "eventStatusActive": "En Curso",
+  "@eventStatusActive": {
+    "description": ""
+  },
+  "eventStatusPending": "Pendiente",
+  "@eventStatusPending": {
+    "description": ""
+  },
+  "eventStatusFinished": "Finalizado",
+  "@eventStatusFinished": {
+    "description": ""
+  },
+  "powerStore": "TIENDA DE PODERES",
+  "@powerStore": {
+    "description": ""
+  },
+  "maxLimitReached": "MÁXIMO",
+  "@maxLimitReached": {
+    "description": ""
+  },
+  "buyPowerConfirm": "¿Comprar {name}?",
+  "@buyPowerConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cloversPrice": "{amount} tréboles",
+  "@cloversPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumCurrencyDisclaimer": "Los tréboles son moneda premium",
+  "@premiumCurrencyDisclaimer": {
+    "description": ""
+  },
+  "insufficientCloversStoreMsg": "Tréboles insuficientes. Recarga en la tienda.",
+  "@insufficientCloversStoreMsg": {
+    "description": ""
+  },
+  "confirmPurchaseButton": "CONFIRMAR COMPRA",
+  "@confirmPurchaseButton": {
+    "description": ""
+  },
+  "noBalanceButton": "SIN SALDO",
+  "@noBalanceButton": {
+    "description": ""
+  },
+  "transactionFailedError": "La transacción no pudo completarse",
+  "@transactionFailedError": {
+    "description": ""
+  },
+  "rankingHeader": "RANKING",
+  "@rankingHeader": {
+    "description": ""
+  },
+  "betResultsHeader": "Resultados",
+  "@betResultsHeader": {
+    "description": ""
+  },
+  "youWonAmount": "Has ganado {amount}",
+  "@youWonAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noWinningsMessage": "No obtuviste premios en este evento.",
+  "@noWinningsMessage": {
+    "description": ""
+  },
   "exitSpectatorTitle": "¿Salir del modo espectador?",
   "@exitSpectatorTitle": {
+    "description": ""
+  },
+  "bannedFromCompetitionMessage": "Has sido baneado de la competencia.",
+  "@bannedFromCompetitionMessage": {
+    "description": ""
+  },
+  "sessionResetByAdminMessage": "Tu sesión en el evento ha sido reiniciada por un administrador.",
+  "@sessionResetByAdminMessage": {
     "description": ""
   },
   "exitSpectatorDesc": "Perderás la vista en tiempo real de la carrera.",
@@ -2618,6 +2714,10 @@
   },
   "eventCancelled": "Evento Cancelado",
   "@eventCancelled": {
+    "description": ""
+  },
+  "eventCanceledByAdminDesc": "La partida ha sido cancelada por un administrador.",
+  "@eventCanceledByAdminDesc": {
     "description": ""
   },
   "notEnoughPlayersDesc": "No se inscribieron suficientes jugadores antes de que finalizara el tiempo.\n\nSe necesitaban {min} jugadores y solo se inscribieron {count}.",
@@ -3596,10 +3696,6 @@
   "@errorUsingPower": {
     "description": ""
   },
-  "noActivePlayers": "No hay jugadores activos",
-  "@noActivePlayers": {
-    "description": ""
-  },
   "congratulations": "¡FELICIDADES!",
   "@congratulations": {
     "description": ""
@@ -4447,13 +4543,9 @@
     "description": ""
   },
   "attackBlocked": "¡ATAQUE BLOQUEADO!",
-  "@attackBlocked": {
-    "description": ""
-  },
+  "@attackBlocked": {},
   "shieldBroken": "¡ESCUDO ROTO!",
-  "@shieldBroken": {
-    "description": ""
-  },
+  "@shieldBroken": {},
   "attackWasBlocked": "¡TU ATAQUE FUE BLOQUEADO!",
   "@attackWasBlocked": {
     "description": ""
@@ -6184,7 +6276,7 @@
   "@adminNoRequestsWithFilter": {},
   "adminSwipeDownToUpdate": "Desliza hacia abajo para actualizar",
   "@adminSwipeDownToUpdate": {},
-  "noEmailLabel": "Sin Email",
+  "noEmailLabel": "Sin correo",
   "@noEmailLabel": {},
   "adminUnknownEvent": "Evento Desconocido",
   "@adminUnknownEvent": {},
@@ -6669,5 +6761,217 @@
   "adminSelectedLocation": "Ubicación seleccionada",
   "@adminSelectedLocation": {},
   "adminDefaultMaxParticipants": "Default: 100",
-  "@adminDefaultMaxParticipants": {}
+  "@adminDefaultMaxParticipants": {},
+  "youHaveBeenBlinded": "¡TE HAN CEGADO!",
+  "@youHaveBeenBlinded": {
+    "description": ""
+  },
+  "shieldActive": "ESCUDO ACTIVO",
+  "@shieldActive": {},
+  "lifeStolenFromYou": "¡TE HA ROBADO UNA VIDA!",
+  "@lifeStolenFromYou": {},
+  "sabotageSuccessful": "¡SABOTAJE EXITOSO!",
+  "@sabotageSuccessful": {},
+  "noLivesToSteal": "¡No tiene vidas que robar!",
+  "@noLivesToSteal": {},
+  "shieldActiveSubtitle": "El objetivo tenía un escudo activo",
+  "@shieldActiveSubtitle": {},
+  "reverse": "REVERSO",
+  "@reverse": {},
+  "returnFrom": "DEVOLUCIÓN DE:",
+  "@returnFrom": {},
+  "aRival": "UN RIVAL",
+  "@aRival": {},
+  "youSufferYourPower": "¡SUFRES TU PODER!",
+  "@youSufferYourPower": {},
+  "reverseSuccessful": "¡REBOTE EXITOSO!",
+  "@reverseSuccessful": {},
+  "returnedAttackTo": "Has devuelto {power} a {attacker}.",
+  "@returnedAttackTo": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      },
+      "attacker": {
+        "type": "String"
+      }
+    }
+  },
+  "keepPlaying": "¡Sigue jugando!",
+  "@keepPlaying": {},
+  "cloversObtained": "TRÉBOLES OBTENIDOS",
+  "@cloversObtained": {},
+  "invisibilityMode": "MODO INVISIBLE",
+  "@invisibilityMode": {},
+  "returnActive": "🔄 Devolución activa",
+  "@returnActive": {},
+  "congratulationsWinner": "¡FELICIDADES {name}!",
+  "@congratulationsWinner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allCloversCollected": "Ha recolectado TODOS los tréboles",
+  "@allCloversCollected": {},
+  "rankingTitle": "Ranking",
+  "@rankingTitle": {},
+  "moreCluesCompleted": "Más pistas completadas",
+  "@moreCluesCompleted": {},
+  "loadingRanking": "Cargando ranking...",
+  "@loadingRanking": {},
+  "cluesCount": "{count} Pistas",
+  "@cluesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSavingAvatar": "Error al guardar el avatar",
+  "@errorSavingAvatar": {},
+  "validatePagoMovil": "Validar Pago Móvil",
+  "@validatePagoMovil": {},
+  "amountLabel": "Monto",
+  "@amountLabel": {},
+  "recipientDataTitle": "DATOS DEL DESTINATARIO",
+  "@recipientDataTitle": {},
+  "bankLabel": "Banco",
+  "@bankLabel": {},
+  "cedulaLabel": "Cédula",
+  "@cedulaLabel": {},
+  "phoneLabel": "Teléfono",
+  "@phoneLabel": {},
+  "copyData": "Copiar datos",
+  "@copyData": {},
+  "dataCopiedLabel": "Copiado",
+  "@dataCopiedLabel": {},
+  "pagoMovilIssuer": "PAGO MÓVIL EMISOR",
+  "@pagoMovilIssuer": {},
+  "addNew": "Añadir nuevo",
+  "@addNew": {},
+  "noPagoMovilRegistered": "No tienes pago móvil registrado",
+  "@noPagoMovilRegistered": {},
+  "aPlayer": "un jugador",
+  "@aPlayer": {},
+  "allRivals": "todos los rivales",
+  "@allRivals": {},
+  "errorLoadingStore": "Error cargando tienda",
+  "@errorLoadingStore": {},
+  "unbanFromCompetition": "Desbanear de Competencia",
+  "@unbanFromCompetition": {},
+  "banFromCompetition": "Banear de Competencia",
+  "@banFromCompetition": {},
+  "unbanConfirmation": "¿Permitir el acceso nuevamente a este usuario a esta competencia?",
+  "@unbanConfirmation": {},
+  "banConfirmation": "¿Estás seguro? El usuario será expulsado de esta competencia.",
+  "@banConfirmation": {},
+  "userUnbannedMsg": "Usuario desbaneado de competencia",
+  "@userUnbannedMsg": {},
+  "userBannedMsg": "Usuario baneado de competencia",
+  "@userBannedMsg": {},
+  "unbanButtonLabel": "DESBANEAR",
+  "@unbanButtonLabel": {},
+  "banButtonLabel": "BANEAR",
+  "@banButtonLabel": {},
+  "approvedAndCharged": "✅ Aprobado y cobrado: {amount} ",
+  "@approvedAndCharged": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "approvedFreeEvent": "✅ Aprobado (evento gratuito)",
+  "@approvedFreeEvent": {},
+  "insufficientUserBalance": "❌ Saldo insuficiente del usuario",
+  "@insufficientUserBalance": {},
+  "tapToAddOne": "Toca para añadir uno",
+  "@tapToAddOne": {},
+  "last4DigitsReference": "Últimos 4 dígitos de la referencia",
+  "@last4DigitsReference": {},
+  "enterLast4Digits": "Ingresa los últimos 4 dígitos",
+  "@enterLast4Digits": {},
+  "mustEnter4Digits": "Debes ingresar 4 dígitos",
+  "@mustEnter4Digits": {},
+  "validateWithCedula": "Validar con cédula",
+  "@validateWithCedula": {},
+  "validatePayment": "Validar Pago",
+  "@validatePayment": {},
+  "paymentNotFound": "No se encontró un pago con esos datos. Verifica la referencia y el teléfono.",
+  "@paymentNotFound": {},
+  "paymentFoundNotProcessed": "Pago encontrado pero aún no procesado. Intenta de nuevo en unos minutos.",
+  "@paymentFoundNotProcessed": {},
+  "paymentAlreadyProcessed": "Este pago ya fue procesado anteriormente. Usa otra referencia.",
+  "@paymentAlreadyProcessed": {},
+  "amountLessThenRequired": "El monto pagado es menor al requerido. La orden no fue completada.",
+  "@amountLessThenRequired": {},
+  "noCedulaInProfile": "No tienes cédula registrada en tu perfil.",
+  "@noCedulaInProfile": {},
+  "selectAPagoMovil": "Selecciona un pago móvil",
+  "@selectAPagoMovil": {},
+  "validationError": "Error al validar el pago",
+  "@validationError": {},
+  "errorInPayment": "❌ Error en el pago: {error}",
+  "@errorInPayment": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestNotPending": "⚠️ La solicitud ya no está pendiente ({status})",
+  "@requestNotPending": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "requestNotFound": "⚠️ Solicitud no encontrada",
+  "@requestNotFound": {},
+  "errorApproving": "Error al aprobar",
+  "@errorApproving": {},
+  "adjustLabel": "Ajustar {label}",
+  "@adjustLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "coinsLabel": "Monedas",
+  "@coinsLabel": {},
+  "livesLabel": "Vidas",
+  "@livesLabel": {},
+  "maxLivesNote": "Máximo: 3 vidas",
+  "@maxLivesNote": {},
+  "affectPlayer": "Afectar Jugador",
+  "@affectPlayer": {},
+  "powerAppliedTo": "⚡ {power} aplicado a {player}",
+  "@powerAppliedTo": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      },
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "suspendedStatus": "SUSPENDIDO",
+  "@suspendedStatus": {},
+  "requestLabel": "Solicitud",
+  "@requestLabel": {},
+  "completedClues": "Pistas completadas: {count}",
+  "@completedClues": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateSuccessful": "Actualización exitosa",
+  "@updateSuccessful": {}
 }

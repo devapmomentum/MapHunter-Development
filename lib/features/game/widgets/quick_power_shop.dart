@@ -231,7 +231,7 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                 ),
                 // Items horizontal list
                 SizedBox(
-                  height: 80,
+                  height: 90,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     padding:

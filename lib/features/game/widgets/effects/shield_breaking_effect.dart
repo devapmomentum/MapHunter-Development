@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Efecto visual que muestra el escudo rompiéndose cuando protege de un ataque.
 /// Muestra un destello azul/cyan que se expande y fragmenta.
@@ -137,7 +138,7 @@ class _ShieldBreakingEffectState extends State<ShieldBreakingEffect>
                         const SizedBox(height: 16),
                         // Main title
                         Text(
-                          widget.title ?? '¡ATAQUE BLOQUEADO!',
+                          widget.title ?? AppLocalizations.of(context)!.attackBlocked,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: Colors.white,
@@ -167,7 +168,7 @@ class _ShieldBreakingEffectState extends State<ShieldBreakingEffect>
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 40),
                           child: Text(
-                            widget.subtitle ?? 'El objetivo tenía un escudo activo',
+                            widget.subtitle ?? AppLocalizations.of(context)!.shieldActiveSubtitle,
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               color: Colors.white,

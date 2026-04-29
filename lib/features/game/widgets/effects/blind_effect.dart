@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'effect_timer.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class BlindEffect extends StatelessWidget {
   final DateTime? expiresAt;
@@ -29,9 +30,10 @@ class BlindEffect extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.white10),
               ),
-              child: const Text(
-                "¡TE HAN CEGADO!",
-                style: TextStyle(
+              child: Text(
+                AppLocalizations.of(context)?.youHaveBeenBlinded ?? "¡TE HAN CEGADO!",
+                textAlign: TextAlign.center,
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 26,
                   fontWeight: FontWeight.w900,

@@ -279,7 +279,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
       setState(() => _isSaving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text('Error al guardar: $e'),
+            content: Text('${AppLocalizations.of(context)!.errorSavingAvatar}: $e'),
             backgroundColor: AppTheme.dangerRed),
       );
     }

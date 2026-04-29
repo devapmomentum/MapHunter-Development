@@ -1457,31 +1457,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'No se pudo cargar el resultado de apuestas.'**
+  /// **'Error al cargar resultados'**
   String get betOutcomeLoadError;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Calculando resultado de apuestas...'**
+  /// **'Calculando resultados...'**
   String get calculatingBetOutcome;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ganaste la apuesta'**
+  /// **'¡HAS GANADO LA APUESTA!'**
   String get wonTheBet;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Perdiste la apuesta'**
+  /// **'HAS PERDIDO LA APUESTA'**
   String get lostTheBet;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Pote'**
+  /// **'Pote total'**
   String get pool;
 
   ///
@@ -1499,13 +1499,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Comisión ganador'**
+  /// **'Comisión de corredor'**
   String get runnerCommission;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu ganancia'**
+  /// **'Tus ganancias'**
   String get yourWinnings;
 
   ///
@@ -3368,11 +3368,11 @@ abstract class AppLocalizations {
   /// **'Este evento cuesta'**
   String get eventCostLabel;
 
-  ///
+  /// No description provided for @yourBalanceLabel.
   ///
   /// In es, this message translates to:
-  /// **'.\n\nTu saldo:'**
-  String get yourBalanceLabel;
+  /// **'Tu saldo: {amount}'**
+  String yourBalanceLabel(int amount);
 
   ///
   ///
@@ -3593,14 +3593,134 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
+  /// **'ACTIVIDAD EN VIVO'**
+  String get liveActivityTitle;
+
+  ///
+  ///
+  /// In es, this message translates to:
   /// **'Esperando actividad...'**
   String get waitingActivity;
 
   ///
   ///
   /// In es, this message translates to:
+  /// **'No hay jugadores activos'**
+  String get noActivePlayers;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'En Curso'**
+  String get eventStatusActive;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get eventStatusPending;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'Finalizado'**
+  String get eventStatusFinished;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'TIENDA DE PODERES'**
+  String get powerStore;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'MÁXIMO'**
+  String get maxLimitReached;
+
+  /// No description provided for @buyPowerConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Comprar {name}?'**
+  String buyPowerConfirm(String name);
+
+  /// No description provided for @cloversPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'{amount} tréboles'**
+  String cloversPrice(int amount);
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'Los tréboles son moneda premium'**
+  String get premiumCurrencyDisclaimer;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'Tréboles insuficientes. Recarga en la tienda.'**
+  String get insufficientCloversStoreMsg;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'CONFIRMAR COMPRA'**
+  String get confirmPurchaseButton;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'SIN SALDO'**
+  String get noBalanceButton;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'La transacción no pudo completarse'**
+  String get transactionFailedError;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'RANKING'**
+  String get rankingHeader;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'Resultados'**
+  String get betResultsHeader;
+
+  /// No description provided for @youWonAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Has ganado {amount}'**
+  String youWonAmount(String amount);
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'No obtuviste premios en este evento.'**
+  String get noWinningsMessage;
+
+  ///
+  ///
+  /// In es, this message translates to:
   /// **'¿Salir del modo espectador?'**
   String get exitSpectatorTitle;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'Has sido baneado de la competencia.'**
+  String get bannedFromCompetitionMessage;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión en el evento ha sido reiniciada por un administrador.'**
+  String get sessionResetByAdminMessage;
 
   ///
   ///
@@ -3877,6 +3997,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Evento Cancelado'**
   String get eventCancelled;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'La partida ha sido cancelada por un administrador.'**
+  String get eventCanceledByAdminDesc;
 
   /// No description provided for @notEnoughPlayersDesc.
   ///
@@ -5237,12 +5363,6 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'No hay jugadores activos'**
-  String get noActivePlayers;
-
-  ///
-  ///
-  /// In es, this message translates to:
   /// **'¡FELICIDADES!'**
   String get congratulations;
 
@@ -6380,13 +6500,13 @@ abstract class AppLocalizations {
   /// **'Procesa las solicitudes de productos de los usuarios.'**
   String get processProductRequests;
 
-  ///
+  /// No description provided for @attackBlocked.
   ///
   /// In es, this message translates to:
   /// **'¡ATAQUE BLOQUEADO!'**
   String get attackBlocked;
 
-  ///
+  /// No description provided for @shieldBroken.
   ///
   /// In es, this message translates to:
   /// **'¡ESCUDO ROTO!'**
@@ -9509,7 +9629,7 @@ abstract class AppLocalizations {
   /// No description provided for @noEmailLabel.
   ///
   /// In es, this message translates to:
-  /// **'Sin Email'**
+  /// **'Sin correo'**
   String get noEmailLabel;
 
   /// No description provided for @adminUnknownEvent.
@@ -10603,6 +10723,456 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Default: 100'**
   String get adminDefaultMaxParticipants;
+
+  ///
+  ///
+  /// In es, this message translates to:
+  /// **'¡TE HAN CEGADO!'**
+  String get youHaveBeenBlinded;
+
+  /// No description provided for @shieldActive.
+  ///
+  /// In es, this message translates to:
+  /// **'ESCUDO ACTIVO'**
+  String get shieldActive;
+
+  /// No description provided for @lifeStolenFromYou.
+  ///
+  /// In es, this message translates to:
+  /// **'¡TE HA ROBADO UNA VIDA!'**
+  String get lifeStolenFromYou;
+
+  /// No description provided for @sabotageSuccessful.
+  ///
+  /// In es, this message translates to:
+  /// **'¡SABOTAJE EXITOSO!'**
+  String get sabotageSuccessful;
+
+  /// No description provided for @noLivesToSteal.
+  ///
+  /// In es, this message translates to:
+  /// **'¡No tiene vidas que robar!'**
+  String get noLivesToSteal;
+
+  /// No description provided for @shieldActiveSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El objetivo tenía un escudo activo'**
+  String get shieldActiveSubtitle;
+
+  /// No description provided for @reverse.
+  ///
+  /// In es, this message translates to:
+  /// **'REVERSO'**
+  String get reverse;
+
+  /// No description provided for @returnFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'DEVOLUCIÓN DE:'**
+  String get returnFrom;
+
+  /// No description provided for @aRival.
+  ///
+  /// In es, this message translates to:
+  /// **'UN RIVAL'**
+  String get aRival;
+
+  /// No description provided for @youSufferYourPower.
+  ///
+  /// In es, this message translates to:
+  /// **'¡SUFRES TU PODER!'**
+  String get youSufferYourPower;
+
+  /// No description provided for @reverseSuccessful.
+  ///
+  /// In es, this message translates to:
+  /// **'¡REBOTE EXITOSO!'**
+  String get reverseSuccessful;
+
+  /// No description provided for @returnedAttackTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Has devuelto {power} a {attacker}.'**
+  String returnedAttackTo(String power, String attacker);
+
+  /// No description provided for @keepPlaying.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Sigue jugando!'**
+  String get keepPlaying;
+
+  /// No description provided for @cloversObtained.
+  ///
+  /// In es, this message translates to:
+  /// **'TRÉBOLES OBTENIDOS'**
+  String get cloversObtained;
+
+  /// No description provided for @invisibilityMode.
+  ///
+  /// In es, this message translates to:
+  /// **'MODO INVISIBLE'**
+  String get invisibilityMode;
+
+  /// No description provided for @returnActive.
+  ///
+  /// In es, this message translates to:
+  /// **'🔄 Devolución activa'**
+  String get returnActive;
+
+  /// No description provided for @congratulationsWinner.
+  ///
+  /// In es, this message translates to:
+  /// **'¡FELICIDADES {name}!'**
+  String congratulationsWinner(String name);
+
+  /// No description provided for @allCloversCollected.
+  ///
+  /// In es, this message translates to:
+  /// **'Ha recolectado TODOS los tréboles'**
+  String get allCloversCollected;
+
+  /// No description provided for @rankingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ranking'**
+  String get rankingTitle;
+
+  /// No description provided for @moreCluesCompleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Más pistas completadas'**
+  String get moreCluesCompleted;
+
+  /// No description provided for @loadingRanking.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando ranking...'**
+  String get loadingRanking;
+
+  /// No description provided for @cluesCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} Pistas'**
+  String cluesCount(int count);
+
+  /// No description provided for @errorSavingAvatar.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar el avatar'**
+  String get errorSavingAvatar;
+
+  /// No description provided for @validatePagoMovil.
+  ///
+  /// In es, this message translates to:
+  /// **'Validar Pago Móvil'**
+  String get validatePagoMovil;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto'**
+  String get amountLabel;
+
+  /// No description provided for @recipientDataTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'DATOS DEL DESTINATARIO'**
+  String get recipientDataTitle;
+
+  /// No description provided for @bankLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco'**
+  String get bankLabel;
+
+  /// No description provided for @cedulaLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cédula'**
+  String get cedulaLabel;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono'**
+  String get phoneLabel;
+
+  /// No description provided for @copyData.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar datos'**
+  String get copyData;
+
+  /// No description provided for @dataCopiedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiado'**
+  String get dataCopiedLabel;
+
+  /// No description provided for @pagoMovilIssuer.
+  ///
+  /// In es, this message translates to:
+  /// **'PAGO MÓVIL EMISOR'**
+  String get pagoMovilIssuer;
+
+  /// No description provided for @addNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir nuevo'**
+  String get addNew;
+
+  /// No description provided for @noPagoMovilRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes pago móvil registrado'**
+  String get noPagoMovilRegistered;
+
+  /// No description provided for @aPlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'un jugador'**
+  String get aPlayer;
+
+  /// No description provided for @allRivals.
+  ///
+  /// In es, this message translates to:
+  /// **'todos los rivales'**
+  String get allRivals;
+
+  /// No description provided for @errorLoadingStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Error cargando tienda'**
+  String get errorLoadingStore;
+
+  /// No description provided for @unbanFromCompetition.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbanear de Competencia'**
+  String get unbanFromCompetition;
+
+  /// No description provided for @banFromCompetition.
+  ///
+  /// In es, this message translates to:
+  /// **'Banear de Competencia'**
+  String get banFromCompetition;
+
+  /// No description provided for @unbanConfirmation.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Permitir el acceso nuevamente a este usuario a esta competencia?'**
+  String get unbanConfirmation;
+
+  /// No description provided for @banConfirmation.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Estás seguro? El usuario será expulsado de esta competencia.'**
+  String get banConfirmation;
+
+  /// No description provided for @userUnbannedMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario desbaneado de competencia'**
+  String get userUnbannedMsg;
+
+  /// No description provided for @userBannedMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario baneado de competencia'**
+  String get userBannedMsg;
+
+  /// No description provided for @unbanButtonLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'DESBANEAR'**
+  String get unbanButtonLabel;
+
+  /// No description provided for @banButtonLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'BANEAR'**
+  String get banButtonLabel;
+
+  /// No description provided for @approvedAndCharged.
+  ///
+  /// In es, this message translates to:
+  /// **'✅ Aprobado y cobrado: {amount} '**
+  String approvedAndCharged(String amount);
+
+  /// No description provided for @approvedFreeEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'✅ Aprobado (evento gratuito)'**
+  String get approvedFreeEvent;
+
+  /// No description provided for @insufficientUserBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'❌ Saldo insuficiente del usuario'**
+  String get insufficientUserBalance;
+
+  /// No description provided for @tapToAddOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para añadir uno'**
+  String get tapToAddOne;
+
+  /// No description provided for @last4DigitsReference.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos 4 dígitos de la referencia'**
+  String get last4DigitsReference;
+
+  /// No description provided for @enterLast4Digits.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa los últimos 4 dígitos'**
+  String get enterLast4Digits;
+
+  /// No description provided for @mustEnter4Digits.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes ingresar 4 dígitos'**
+  String get mustEnter4Digits;
+
+  /// No description provided for @validateWithCedula.
+  ///
+  /// In es, this message translates to:
+  /// **'Validar con cédula'**
+  String get validateWithCedula;
+
+  /// No description provided for @validatePayment.
+  ///
+  /// In es, this message translates to:
+  /// **'Validar Pago'**
+  String get validatePayment;
+
+  /// No description provided for @paymentNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró un pago con esos datos. Verifica la referencia y el teléfono.'**
+  String get paymentNotFound;
+
+  /// No description provided for @paymentFoundNotProcessed.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago encontrado pero aún no procesado. Intenta de nuevo en unos minutos.'**
+  String get paymentFoundNotProcessed;
+
+  /// No description provided for @paymentAlreadyProcessed.
+  ///
+  /// In es, this message translates to:
+  /// **'Este pago ya fue procesado anteriormente. Usa otra referencia.'**
+  String get paymentAlreadyProcessed;
+
+  /// No description provided for @amountLessThenRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El monto pagado es menor al requerido. La orden no fue completada.'**
+  String get amountLessThenRequired;
+
+  /// No description provided for @noCedulaInProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes cédula registrada en tu perfil.'**
+  String get noCedulaInProfile;
+
+  /// No description provided for @selectAPagoMovil.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un pago móvil'**
+  String get selectAPagoMovil;
+
+  /// No description provided for @validationError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al validar el pago'**
+  String get validationError;
+
+  /// No description provided for @errorInPayment.
+  ///
+  /// In es, this message translates to:
+  /// **'❌ Error en el pago: {error}'**
+  String errorInPayment(String error);
+
+  /// No description provided for @requestNotPending.
+  ///
+  /// In es, this message translates to:
+  /// **'⚠️ La solicitud ya no está pendiente ({status})'**
+  String requestNotPending(String status);
+
+  /// No description provided for @requestNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'⚠️ Solicitud no encontrada'**
+  String get requestNotFound;
+
+  /// No description provided for @errorApproving.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al aprobar'**
+  String get errorApproving;
+
+  /// No description provided for @adjustLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustar {label}'**
+  String adjustLabel(String label);
+
+  /// No description provided for @coinsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Monedas'**
+  String get coinsLabel;
+
+  /// No description provided for @livesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Vidas'**
+  String get livesLabel;
+
+  /// No description provided for @maxLivesNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo: 3 vidas'**
+  String get maxLivesNote;
+
+  /// No description provided for @affectPlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'Afectar Jugador'**
+  String get affectPlayer;
+
+  /// No description provided for @powerAppliedTo.
+  ///
+  /// In es, this message translates to:
+  /// **'⚡ {power} aplicado a {player}'**
+  String powerAppliedTo(String power, String player);
+
+  /// No description provided for @suspendedStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'SUSPENDIDO'**
+  String get suspendedStatus;
+
+  /// No description provided for @requestLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitud'**
+  String get requestLabel;
+
+  /// No description provided for @completedClues.
+  ///
+  /// In es, this message translates to:
+  /// **'Pistas completadas: {count}'**
+  String completedClues(int count);
+
+  /// No description provided for @updateSuccessful.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualización exitosa'**
+  String get updateSuccessful;
 }
 
 class _AppLocalizationsDelegate
