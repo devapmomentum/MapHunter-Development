@@ -224,7 +224,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
         final profile = profilesMap[uid] ?? {};
         winners.add({
           'user_id': uid,
-          'name': profile['name'] ?? 'Jugador',
+          'name': profile['name'] ?? AppLocalizations.of(context)!.playerLabel,
           'avatar_id': profile['avatar_id'],
           'avatar_url': profile['avatar_url'] ?? '',
           'final_placement': (p['final_placement'] as num).toInt(),
@@ -1572,7 +1572,7 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
   /// Builds one full podium column from a Map (from _podiumWinners DB data)
   Widget _buildPodiumColumn(Map<String, dynamic> winner, int position,
       double barHeight, Color color) {
-    final String name = winner['name'] ?? 'Jugador';
+    final String name = winner['name'] ?? AppLocalizations.of(context)!.playerLabel;
     String? avatarId = winner['avatar_id']?.toString();
     final String avatarUrl = winner['avatar_url']?.toString() ?? '';
 

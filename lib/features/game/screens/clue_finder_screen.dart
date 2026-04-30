@@ -61,8 +61,15 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
       vsync: this,
     );
 
-    _startLocationUpdates();
-    _showClueScannerTutorial();
+    if (widget.clue is OnlineClue) {
+      setState(() {
+        _distanceToTarget = 0;
+        _hasReceivedFirstFix = true;
+      });
+    } else {
+      _startLocationUpdates();
+      _showClueScannerTutorial();
+    }
 
     // Listen for race completion so we navigate even from hot/cold screen
     WidgetsBinding.instance.addPostFrameCallback((_) {

@@ -95,9 +95,10 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
         border: Border.all(color: AppTheme.accentGold.withOpacity(0.3), width: 1.5),
       ),
       padding: const EdgeInsets.only(top: 12, left: 24, right: 24, bottom: 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
           // Drag handle
           Container(
             width: 40,
@@ -192,6 +193,7 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
           const SizedBox(height: 16),
         ],
       ),
+    ),
     );
   }
 

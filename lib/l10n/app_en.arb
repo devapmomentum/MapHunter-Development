@@ -380,7 +380,7 @@
   "@active": {
     "description": ""
   },
-  "pending": "PENDING",
+  "pending": "Pending",
   "@pending": {
     "description": ""
   },
@@ -720,7 +720,7 @@
   "@liveFeed": {
     "description": ""
   },
-  "sabotage": "Sabotages",
+  "sabotage": "SABOTAGE",
   "@sabotage": {
     "description": ""
   },
@@ -844,7 +844,7 @@
   "@clueAlreadyCompleted": {
     "description": ""
   },
-  "missionCompleted": "MISSION COMPLETED!",
+  "missionCompleted": "MISSION COMPLETED",
   "@missionCompleted": {
     "description": ""
   },
@@ -892,7 +892,7 @@
   "@loadingYourPosition": {
     "description": ""
   },
-  "didNotParticipate": "You did not participate in this competition.\nHere is the final podium:",
+  "didNotParticipate": "You did not participate in this event",
   "@didNotParticipate": {
     "description": ""
   },
@@ -904,12 +904,10 @@
   "@podiumSyncError": {
     "description": ""
   },
-  "cluesCompleted": "{count} Clues completed",
+  "cluesCompleted": "{count} clues completed",
   "@cluesCompleted": {
     "placeholders": {
-      "count": {
-        "type": "String"
-      }
+      "count": {}
     }
   },
   "backToStart": "BACK TO START",
@@ -920,23 +918,23 @@
   "@syncingPodium": {
     "description": ""
   },
-  "betOutcomeLoadError": "Error loading results",
+  "betOutcomeLoadError": "Error loading bet outcome",
   "@betOutcomeLoadError": {
     "description": ""
   },
-  "calculatingBetOutcome": "Calculating results...",
+  "calculatingBetOutcome": "Calculating bet outcome...",
   "@calculatingBetOutcome": {
     "description": ""
   },
-  "wonTheBet": "YOU WON THE BET!",
+  "wonTheBet": "¡YOU WON THE BET! 🎉",
   "@wonTheBet": {
     "description": ""
   },
-  "lostTheBet": "YOU LOST THE BET",
+  "lostTheBet": "LOST BET 🍀",
   "@lostTheBet": {
     "description": ""
   },
-  "pool": "Total pool",
+  "pool": "Pool",
   "@pool": {
     "description": ""
   },
@@ -944,15 +942,15 @@
   "@winnersLabel": {
     "description": ""
   },
-  "payoutPerTicket": "Payout per ticket",
+  "payoutPerTicket": "Payout/Ticket",
   "@payoutPerTicket": {
     "description": ""
   },
-  "runnerCommission": "Runner commission",
+  "runnerCommission": "Comm. Runner",
   "@runnerCommission": {
     "description": ""
   },
-  "yourWinnings": "Your winnings",
+  "yourWinnings": "Your Winnings",
   "@yourWinnings": {
     "description": ""
   },
@@ -968,15 +966,15 @@
   "@raceCompleted": {
     "description": ""
   },
-  "exitCompetitionTitle": "Exit competition?",
+  "exitCompetitionTitle": "Exit Competition",
   "@exitCompetitionTitle": {
     "description": ""
   },
-  "exitCompetitionDesc": "Your progress will not be lost.",
+  "exitCompetitionDesc": "Are you sure you want to exit? Your progress will be saved but you won't win prizes if the race ends while you are away.",
   "@exitCompetitionDesc": {
     "description": ""
   },
-  "challengeCompleted": "CHALLENGE COMPLETED!",
+  "challengeCompleted": "Challenge Completed!",
   "@challengeCompleted": {
     "description": ""
   },
@@ -1240,7 +1238,7 @@
   "@cancelAndBackToLogin": {
     "description": ""
   },
-  "requiredField": "This field is required",
+  "requiredField": "Required field",
   "@requiredField": {
     "description": ""
   },
@@ -1320,7 +1318,7 @@
   "@waitingAdmin": {
     "description": ""
   },
-  "maxPlayersLabel": "MAX",
+  "maxPlayersLabel": "Max. Players",
   "@maxPlayersLabel": {
     "description": ""
   },
@@ -1468,7 +1466,7 @@
   "@frozenBotAttack": {
     "description": ""
   },
-  "accountBlocked": "Account Blocked",
+  "accountBlocked": "ACCOUNT BLOCKED",
   "@accountBlocked": {
     "description": ""
   },
@@ -1476,20 +1474,18 @@
   "@accountBlockedDesc": {
     "description": ""
   },
-  "removeBanAdmin": "REMOVE BAN (ADMIN)",
+  "removeBanAdmin": "Remove Ban (Admin)",
   "@removeBanAdmin": {
     "description": ""
   },
-  "serverError": "Server Error",
+  "serverError": "Server error, please try again",
   "@serverError": {
     "description": ""
   },
-  "couldNotStartMinigame": "We could not start the mission. Code: {error}",
+  "couldNotStartMinigame": "Could not start minigame: {error}",
   "@couldNotStartMinigame": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {}
     }
   },
   "accessDenied": "⛔ Access Denied",
@@ -2290,7 +2286,7 @@
   "@afterPaymentLabel": {
     "description": ""
   },
-  "minigameNotImplemented": "Mission not implemented",
+  "minigameNotImplemented": "Minigame not implemented yet",
   "@minigameNotImplemented": {
     "description": ""
   },
@@ -2322,23 +2318,23 @@
   "@spectatorTutorialWhatIs": {
     "description": ""
   },
-  "spectatorTutorialWhatIsDesc": "Watch the race in real time without participating. You can see each player's progress, solved clues, and events that occur during the game.",
+  "spectatorTutorialWhatIsDesc": "You can watch the race in real-time, see who's winning and what's happening in the live activity feed.",
   "@spectatorTutorialWhatIsDesc": {
     "description": ""
   },
-  "spectatorTutorialPowers": "⚡ Powers and Sabotages",
+  "spectatorTutorialPowers": "⚡ Powers & Sabotage",
   "@spectatorTutorialPowers": {
     "description": ""
   },
-  "spectatorTutorialPowersDesc": "Buy powers in the Shop using clovers. Use your powers to sabotage players (freeze, blur, etc.) or send help (shields, invisibility). Tap a power from your inventory to use it.",
+  "spectatorTutorialPowersDesc": "Help your favorite player with shields or sabotage rivals with ice, blackouts or screen blurring. Buy powers in the store!",
   "@spectatorTutorialPowersDesc": {
     "description": ""
   },
-  "spectatorTutorialCurrency": "💰 Game Currency",
+  "spectatorTutorialCurrency": "🍀 Tréboles",
   "@spectatorTutorialCurrency": {
     "description": ""
   },
-  "spectatorTutorialCurrencyDesc": "Clovers are the game currency. You can recharge them from the Wallet. Use them to buy powers and bet.",
+  "spectatorTutorialCurrencyDesc": "The official currency of the red. Use it to buy powers and sabotage players. Earn them by winning bets or purchasing in the mall.",
   "@spectatorTutorialCurrencyDesc": {
     "description": ""
   },
@@ -2923,7 +2919,7 @@
   "@previousButton": {
     "description": ""
   },
-  "cancelButton": "Cancel",
+  "cancelButton": "CANCEL",
   "@cancelButton": {
     "description": ""
   },
@@ -3440,7 +3436,7 @@
   "@errorUpdating": {
     "description": ""
   },
-  "defenseInUse": "Defense in use",
+  "defenseInUse": "ANOTHER DEFENSE IN USE",
   "@defenseInUse": {
     "description": ""
   },
@@ -3539,9 +3535,7 @@
   "targetLabel": "Target: {name}",
   "@targetLabel": {
     "placeholders": {
-      "name": {
-        "type": "String"
-      }
+      "name": {}
     }
   },
   "operationCancelled": "Operation cancelled or pending.",
@@ -3648,12 +3642,10 @@
   "@eventFullTitle": {
     "description": ""
   },
-  "eventFullDesc": "The active player capacity ({max}) has been reached.",
+  "eventFullDesc": "The active players limit ({val}) has been reached.",
   "@eventFullDesc": {
     "placeholders": {
-      "max": {
-        "type": "int"
-      }
+      "val": {}
     }
   },
   "spectatorAlternative": "Don't worry, you can still live the experience from spectator mode.",
@@ -3664,7 +3656,7 @@
   "@spectatorModeCaps": {
     "description": ""
   },
-  "backToHomeCaps": "BACK TO START",
+  "backToHomeCaps": "BACK TO HOME",
   "@backToHomeCaps": {
     "description": ""
   },
@@ -3820,28 +3812,24 @@
   "@powerLifeStealDesc": {},
   "powerInvisibilityDesc": "Makes you invisible for 45s",
   "@powerInvisibilityDesc": {},
-  "trainingCompleted": "TRAINING COMPLETED!",
+  "trainingCompleted": "Training Completed",
   "@trainingCompleted": {
     "description": ""
   },
   "quickShopTitle": "QUICK SHOP",
   "@quickShopTitle": {},
-  "cloverCollectedMsg": "Golden Clover {current} of {total} collected!",
+  "cloverCollectedMsg": "You have collected clover {current} of {total}.",
   "@cloverCollectedMsg": {
     "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
+      "current": {},
+      "total": {}
     }
   },
   "nextLocation": "NEXT LOCATION",
   "@nextLocation": {
     "description": ""
   },
-  "masteredMinigameTraining": "You have mastered this mission in training mode.",
+  "masteredMinigameTraining": "You have mastered this minigame training.",
   "@masteredMinigameTraining": {
     "description": ""
   },
@@ -3880,7 +3868,7 @@
   "@max": {
     "description": ""
   },
-  "allMissionsCompleted": "You have completed all missions!",
+  "allMissionsCompleted": "You have completed all missions.",
   "@allMissionsCompleted": {
     "description": ""
   },
@@ -3984,7 +3972,7 @@
   "@stripeUnexpectedError": {
     "description": ""
   },
-  "missionUnlocked": "Next mission unlocked on the map!",
+  "missionUnlocked": "Mission unlocked",
   "@missionUnlocked": {
     "description": ""
   },
@@ -4063,7 +4051,7 @@
       }
     }
   },
-  "timeLabel": "Time",
+  "timeLabel": "TIME",
   "@timeLabel": {
     "description": ""
   },
@@ -4075,9 +4063,11 @@
       }
     }
   },
-  "progressLabel": "Progress",
+  "progressLabel": "Progress: {val}%",
   "@progressLabel": {
-    "description": ""
+    "placeholders": {
+      "val": {}
+    }
   },
   "outOfTime": "Out of time.",
   "@outOfTime": {
@@ -4458,7 +4448,7 @@
   "@calibratingSystems": {
     "description": ""
   },
-  "calculationErrorMinusLife": "CALCULATION ERROR! -1 Life",
+  "calculationErrorMinusLife": "Calculation error! -1 life",
   "@calculationErrorMinusLife": {
     "description": ""
   },
@@ -4542,15 +4532,15 @@
   "@noRedemptionsInStatus": {
     "description": ""
   },
-  "bronzeLevel": "BRONZE (Basic)",
+  "bronzeLevel": "Bronze",
   "@bronzeLevel": {
     "description": ""
   },
-  "silverLevel": "SILVER (Intermediate)",
+  "silverLevel": "Silver",
   "@silverLevel": {
     "description": ""
   },
-  "goldLevel": "GOLD (Premium)",
+  "goldLevel": "Gold",
   "@goldLevel": {
     "description": ""
   },
@@ -4646,7 +4636,7 @@
   "@merchandiseManagementTitle": {
     "description": ""
   },
-  "merchandiseManagementSubtitle": "Configure the products that users can redeem.",
+  "merchandiseManagementSubtitle": "Manage brand images and assets",
   "@merchandiseManagementSubtitle": {
     "description": ""
   },
@@ -4694,19 +4684,19 @@
   "@sponsorSavedSuccessfully": {
     "description": ""
   },
-  "recommendedFormats": "RECOMMENDED FORMATS",
+  "recommendedFormats": "Recommended Formats",
   "@recommendedFormats": {
     "description": ""
   },
-  "bannerGuideline": "Banner: 1200x260 px (ratio 4.6:1), PNG or WebP without aggressive compression.",
+  "bannerGuideline": "Banner: 1200x400px",
   "@bannerGuideline": {
     "description": ""
   },
-  "logoGuideline": "Logo: 512x512 px, PNG with transparent background for better readability.",
+  "logoGuideline": "Logo: 512x512px",
   "@logoGuideline": {
     "description": ""
   },
-  "minigameAssetGuideline": "Mission: PNG 64x64 px transparent (mandatory).",
+  "minigameAssetGuideline": "Minigame Asset: PNG transparent",
   "@minigameAssetGuideline": {
     "description": ""
   },
@@ -4718,11 +4708,11 @@
   "@imagesAndAssets": {
     "description": ""
   },
-  "brandNameLabel": "Brand/Sponsor Name",
+  "brandNameLabel": "Brand Name",
   "@brandNameLabel": {
     "description": ""
   },
-  "activeVisibleInGame": "Active (Visible in game)",
+  "activeVisibleInGame": "Active (visible in game)",
   "@activeVisibleInGame": {
     "description": ""
   },
@@ -5166,7 +5156,7 @@
   "@systemMissingOperator": {
     "description": ""
   },
-  "calculationErrorNoLives": "Calculation error. Out of lives.",
+  "calculationErrorNoLives": "No lives left to continue calculation",
   "@calculationErrorNoLives": {
     "description": ""
   },
@@ -5277,7 +5267,7 @@
   "@enterStore": {
     "description": ""
   },
-  "scanToEnterHint": "To enter, you must scan the QR code located in the physical store.",
+  "scanToEnterHint": "Scan to enter the event",
   "@scanToEnterHint": {
     "description": ""
   },
@@ -5529,7 +5519,7 @@
   "@adminEnterAsPlayer": {},
   "closeLabel": "Close",
   "@closeLabel": {},
-  "reloadLabel": "Recargar",
+  "reloadLabel": "Reload",
   "@reloadLabel": {},
   "retryLabel": "Reintentar",
   "@retryLabel": {},
@@ -6382,47 +6372,47 @@
   "@adminMinPlayersToStartLabel": {},
   "adminMerchRedemptionsTab": "Merchandise Exchanges",
   "@adminMerchRedemptionsTab": {},
-  "adminImageTooLarge": "Image too large",
+  "adminImageTooLarge": "Image too large (max 2MB)",
   "@adminImageTooLarge": {},
-  "adminImageSelectError": "Error when selecting image: {error}",
+  "adminImageSelectError": "Error selecting image: {error}",
   "@adminImageSelectError": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {}
     }
   },
   "adminSaveSponsorError": "Error saving sponsor: {error}",
   "@adminSaveSponsorError": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {}
     }
   },
   "adminNewSponsorTitle": "New Sponsor",
   "@adminNewSponsorTitle": {},
   "adminEditSponsorTitle": "Edit Sponsor",
   "@adminEditSponsorTitle": {},
-  "adminBrandNameHint": "Brand name",
+  "adminBrandNameHint": "Enter brand name",
   "@adminBrandNameHint": {},
-  "planLabel": "Plan",
-  "@planLabel": {},
+  "planLabel": "Plan: {plan}",
+  "@planLabel": {
+    "placeholders": {
+      "plan": {}
+    }
+  },
   "adminBrandLogoLabel": "Brand Logo",
   "@adminBrandLogoLabel": {},
-  "adminBrandLogoDesc": "It is shown in the list and details.",
+  "adminBrandLogoDesc": "Logo displayed in menus",
   "@adminBrandLogoDesc": {},
-  "adminAdBannerLabel": "Advertising Banner",
+  "adminAdBannerLabel": "Ad Banner",
   "@adminAdBannerLabel": {},
-  "adminAdBannerDesc": "Shown during the game.",
+  "adminAdBannerDesc": "Banner displayed in game",
   "@adminAdBannerDesc": {},
-  "adminCriticalRequirement": "Critical Requirement",
+  "adminCriticalRequirement": "CRITICAL REQUIREMENT",
   "@adminCriticalRequirement": {},
-  "adminMinigamePngRequirement": "It must be transparent PNG.",
+  "adminMinigamePngRequirement": "Minigame assets MUST be transparent PNGs",
   "@adminMinigamePngRequirement": {},
   "adminMinigameAssetLabel": "Minigame Asset",
   "@adminMinigameAssetLabel": {},
-  "adminMinigameAssetDesc": "Interactive element in the minigame.",
+  "adminMinigameAssetDesc": "Asset used in minigames",
   "@adminMinigameAssetDesc": {},
   "adminTapToUpload": "Tap to upload",
   "@adminTapToUpload": {},
@@ -6442,47 +6432,43 @@
   },
   "adminErrorDeletingSponsor": "Error removing sponsor",
   "@adminErrorDeletingSponsor": {},
-  "adminVerifyAndCredit": "Verify and Pay",
+  "adminVerifyAndCredit": "Verify and Credit",
   "@adminVerifyAndCredit": {},
-  "adminVerifyAndCreditDesc": "The payment will be verified on Stripe and the balance will be credited to the user.",
+  "adminVerifyAndCreditDesc": "Verify payment in Stripe and credit clovers",
   "@adminVerifyAndCreditDesc": {},
-  "adminVerifyStripeWarning": "Make sure the session ID is correct.",
+  "adminVerifyStripeWarning": "Warning: Verify carefully in Stripe dashboard",
   "@adminVerifyStripeWarning": {},
-  "adminVerifyingStripe": "Verifying on Stripe...",
+  "adminVerifyingStripe": "Verifying with Stripe...",
   "@adminVerifyingStripe": {},
-  "adminStripeSuccess": "Payment verified successfully",
+  "adminStripeSuccess": "Stripe payment verified",
   "@adminStripeSuccess": {},
   "adminStripeFailed": "Stripe verification failed",
   "@adminStripeFailed": {},
-  "adminStripeStatus": "Status: {status}",
+  "adminStripeStatus": "Stripe status: {status}",
   "@adminStripeStatus": {
     "placeholders": {
-      "status": {
-        "type": "String"
-      }
+      "status": {}
     }
   },
-  "adminCopied": "Copied: {text}",
+  "adminCopied": "Copied: {label}",
   "@adminCopied": {
     "placeholders": {
-      "text": {
-        "type": "String"
-      }
+      "label": {}
     }
   },
-  "adminLongPressCopy": "Press and hold to copy ID",
+  "adminLongPressCopy": "Long press to copy",
   "@adminLongPressCopy": {},
   "adminCloseLabel": "Close",
   "@adminCloseLabel": {},
   "adminStatusSuccessful": "Successful",
   "@adminStatusSuccessful": {},
-  "adminStatusPending": "Earring",
+  "adminStatusPending": "Pending",
   "@adminStatusPending": {},
   "adminStatusExpired": "Expired",
   "@adminStatusExpired": {},
-  "adminStatusError": "Mistake",
+  "adminStatusError": "Error",
   "@adminStatusError": {},
-  "adminStatusCancelled": "Canceled",
+  "adminStatusCancelled": "Cancelled",
   "@adminStatusCancelled": {},
   "unknownLabel": "Unknown",
   "@unknownLabel": {},
@@ -6490,19 +6476,19 @@
   "@adminTotalLabel": {},
   "adminSuccessfulLabel": "Successful",
   "@adminSuccessfulLabel": {},
-  "adminPendingLabel": "Earrings",
+  "adminPendingLabel": "Pending",
   "@adminPendingLabel": {},
   "adminExpiredLabel": "Expired",
   "@adminExpiredLabel": {},
   "adminErrorsLabel": "Errors",
   "@adminErrorsLabel": {},
-  "adminRevenueLabel": "Income",
+  "adminRevenueLabel": "Revenue",
   "@adminRevenueLabel": {},
   "adminStateLabel": "State",
   "@adminStateLabel": {},
-  "adminVerifyBeforeComplete": "Check before completing",
+  "adminVerifyBeforeComplete": "Verify payment before completing",
   "@adminVerifyBeforeComplete": {},
-  "adminCreditManually": "Pay Manually",
+  "adminCreditManually": "Credit Manually",
   "@adminCreditManually": {},
   "adminViewStripeInvoice": "View Stripe Invoice",
   "@adminViewStripeInvoice": {},
@@ -6977,5 +6963,259 @@
     }
   },
   "updateSuccessful": "Update successful",
-  "@updateSuccessful": {}
+  "@updateSuccessful": {},
+  "searchAddressHint": "Search address...",
+  "@searchAddressHint": {},
+  "selectLocationWithinCountryError": "Please select a location within the country",
+  "@selectLocationWithinCountryError": {},
+  "selectThisLocationButton": "SELECT THIS LOCATION",
+  "@selectThisLocationButton": {},
+  "liveBetsPotTitle": "LIVE BETS POT",
+  "@liveBetsPotTitle": {},
+  "bettorsLabel": "Bettors",
+  "@bettorsLabel": {},
+  "ticketsLabel": "Tickets",
+  "@ticketsLabel": {},
+  "noBetsYet": "No bets yet",
+  "@noBetsYet": {},
+  "betOnLabel": "Bet on",
+  "@betOnLabel": {},
+  "racerLabel": "Racer",
+  "@racerLabel": {},
+  "prizeLabel": "Prize",
+  "@prizeLabel": {},
+  "bettingCommissionLabel": "Betting Commission",
+  "@bettingCommissionLabel": {},
+  "bettingBreakdownTitle": "BETTING BREAKDOWN",
+  "@bettingBreakdownTitle": {},
+  "noBetsInEvent": "There were no bets in this event.",
+  "@noBetsInEvent": {},
+  "wonLabel": "WON",
+  "@wonLabel": {},
+  "lostLabel": "LOST",
+  "@lostLabel": {},
+  "distributionPendingDesc": "Distribution is pending until race finishes",
+  "@distributionPendingDesc": {},
+  "distributionInstructions": "Instructions for distribution",
+  "@distributionInstructions": {},
+  "loadingResultsError": "Error loading results: {error}",
+  "@loadingResultsError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "bettingPotTitle": "BETTING POT",
+  "@bettingPotTitle": {},
+  "competitionPotTitle": "COMPETITION POT",
+  "@competitionPotTitle": {},
+  "winnersPodiumTitle": "WINNERS PODIUM",
+  "@winnersPodiumTitle": {},
+  "positionLabel": "Position #{rank}",
+  "@positionLabel": {
+    "placeholders": {
+      "rank": {}
+    }
+  },
+  "betAmountLabelShort": "Bet",
+  "@betAmountLabelShort": {},
+  "noParticipantsOrRequests": "No participants or requests found.",
+  "@noParticipantsOrRequests": {},
+  "searchByNameOrEmailHint": "Search by name or email...",
+  "@searchByNameOrEmailHint": {},
+  "pendingRequestsTitle": "Pending Requests",
+  "@pendingRequestsTitle": {},
+  "approveAllButton": "APPROVE ALL",
+  "@approveAllButton": {},
+  "enrolledParticipantsRanking": "Enrolled Participants (Ranking)",
+  "@enrolledParticipantsRanking": {},
+  "noEnrolledYet": "No one enrolled yet.",
+  "@noEnrolledYet": {},
+  "noCluesConfigured": "No clues configured for this event.",
+  "@noCluesConfigured": {},
+  "viewQR": "View QR",
+  "@viewQR": {},
+  "clueTypeLabel": "Clue: {label}",
+  "@clueTypeLabel": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "viewEventQR": "View Event QR",
+  "@viewEventQR": {},
+  "saveAllQRsPDF": "Save All QRs (PDF)",
+  "@saveAllQRsPDF": {},
+  "prizesConfigTitle": "Prizes Configuration",
+  "@prizesConfigTitle": {},
+  "winnersCountLabel": "Winners Count:",
+  "@winnersCountLabel": {},
+  "storeAndPricesTitle": "Store & Prices",
+  "@storeAndPricesTitle": {},
+  "playerPricesLabel": "Player Prices",
+  "@playerPricesLabel": {},
+  "spectatorPricesLabel": "Spectator Prices",
+  "@spectatorPricesLabel": {},
+  "selectOnMapButton": "Select on Map",
+  "@selectOnMapButton": {},
+  "qrStationTitle": "QR Station (Tablets)",
+  "@qrStationTitle": {},
+  "stationCodeLabel": "Station Code",
+  "@stationCodeLabel": {},
+  "copyCodeButton": "Copy code",
+  "@copyCodeButton": {},
+  "codeCopiedMessage": "Code copied",
+  "@codeCopiedMessage": {},
+  "noStoresRegistered": "No stores registered",
+  "@noStoresRegistered": {},
+  "onlineEventLabel": "ONLINE EVENT",
+  "@onlineEventLabel": {},
+  "onSiteEventLabel": "ON-SITE EVENT",
+  "@onSiteEventLabel": {},
+  "automatedLabel": "AUTOMATED",
+  "@automatedLabel": {},
+  "titleLabel": "Title",
+  "@titleLabel": {},
+  "sponsorsLabel": "Sponsors",
+  "@sponsorsLabel": {},
+  "sponsorsActiveDesc": "Active sponsors enabled in this event",
+  "@sponsorsActiveDesc": {},
+  "noSponsorsDesc": "No sponsors in this event",
+  "@noSponsorsDesc": {},
+  "onlySpecificSponsors": "Only specific sponsors",
+  "@onlySpecificSponsors": {},
+  "selectSponsorsManualDesc": "Manually select sponsors",
+  "@selectSponsorsManualDesc": {},
+  "activateSponsorsFirstDesc": "Activate sponsors first",
+  "@activateSponsorsFirstDesc": {},
+  "noActiveSponsorsAvailable": "No active sponsors available",
+  "@noActiveSponsorsAvailable": {},
+  "pinLabel": "PIN (6 digits)",
+  "@pinLabel": {},
+  "mustBe6DigitsError": "Must be 6 digits",
+  "@mustBe6DigitsError": {},
+  "entryFeeLabel": "Entry Fee",
+  "@entryFeeLabel": {},
+  "zeroForFreeDesc": "0 for FREE",
+  "@zeroForFreeDesc": {},
+  "betPriceLabel": "Bet Price",
+  "@betPriceLabel": {},
+  "pricesOverrideDesc": "These prices override the default values of the powers in this event.",
+  "@pricesOverrideDesc": {},
+  "victoryClueLabel": "Victory / Final Clue",
+  "@victoryClueLabel": {},
+  "locationNameLabel": "Location Name",
+  "@locationNameLabel": {},
+  "storeQRLabel": "Store QR",
+  "@storeQRLabel": {},
+  "shareCodeWithOperatorsDesc": "Share this code with the tablet operators.",
+  "@shareCodeWithOperatorsDesc": {},
+  "generateCodeButton": "Generate Code",
+  "@generateCodeButton": {},
+  "regenerateCodeButton": "Regenerate Code",
+  "@regenerateCodeButton": {},
+  "saveChangesButton": "Save Changes",
+  "@saveChangesButton": {},
+  "eventNotEditableLabel": "Event Not Editable",
+  "@eventNotEditableLabel": {},
+  "activeStatus": "Active",
+  "@activeStatus": {},
+  "completedStatus": "Completed",
+  "@completedStatus": {},
+  "blockedStatus": "Blocked",
+  "@blockedStatus": {},
+  "mustBeInEventToBuy": "You must be in an event to buy items.",
+  "@mustBeInEventToBuy": {},
+  "notEnoughCoins": "Not enough coins.",
+  "@notEnoughCoins": {},
+  "outOfLives": "You're out of lives!",
+  "@outOfLives": {},
+  "buyLivesToContinue": "Buy lives in the shop to continue playing",
+  "@buyLivesToContinue": {},
+  "buyCoinsButton": "BUY COINS",
+  "@buyCoinsButton": {},
+  "buyLivesButton": "BUY LIVES",
+  "@buyLivesButton": {},
+  "exitButton": "EXIT",
+  "@exitButton": {},
+  "accountBlockedMsg": "Your account has been blocked for 5 minutes due to suspicious activity. You will not be able to participate in minigames during this time.",
+  "@accountBlockedMsg": {},
+  "protectYourself": "PROTECT YOURSELF",
+  "@protectYourself": {},
+  "noDefensePowers": "No defense powers",
+  "@noDefensePowers": {},
+  "noAttackPowers": "No attack powers",
+  "@noAttackPowers": {},
+  "whoDoYouChoose": "WHO DO YOU CHOOSE?",
+  "@whoDoYouChoose": {},
+  "multiplePlayersSamePos": "Multiple players in the same position",
+  "@multiplePlayersSamePos": {},
+  "leaderLabel": "LEADER",
+  "@leaderLabel": {},
+  "powerError": "Error using power",
+  "@powerError": {},
+  "eventFull": "EVENT FULL!",
+  "@eventFull": {},
+  "eventFullSpectatorDesc": "Don't worry, you can still experience it from spectator mode.",
+  "@eventFullSpectatorDesc": {},
+  "playerLabel": "Player",
+  "@playerLabel": {},
+  "calculatingBetOutcomeSmall": "Calculating bet...",
+  "@calculatingBetOutcomeSmall": {},
+  "bettorLabel": "Bettor",
+  "@bettorLabel": {},
+  "betLabel": "Bet",
+  "@betLabel": {},
+  "earningsLabel": "Earnings",
+  "@earningsLabel": {},
+  "you": "You",
+  "@you": {},
+  "visitShopToGetMore": "Visit the shop to get more items",
+  "@visitShopToGetMore": {},
+  "planTitle": "Plan",
+  "@planTitle": {},
+  "cluesTab": "Clues",
+  "@cluesTab": {},
+  "participantsTab": "Participants",
+  "@participantsTab": {},
+  "storesTab": "Stores",
+  "@storesTab": {},
+  "financialsTab": "Financials",
+  "@financialsTab": {},
+  "editEventLabel": "Edit Event",
+  "@editEventLabel": {},
+  "prizesConfigLabel": "Prizes Config",
+  "@prizesConfigLabel": {},
+  "prizesConfigDesc": "Configure prizes for the winners",
+  "@prizesConfigDesc": {},
+  "totalPrizePoolLabel": "Total Prize Pool",
+  "@totalPrizePoolLabel": {},
+  "platformFeeLabel": "Platform Fee",
+  "@platformFeeLabel": {},
+  "distributionLabel": "Distribution",
+  "@distributionLabel": {},
+  "distributionDesc": "How prizes are shared among winners",
+  "@distributionDesc": {},
+  "addStoreButton": "ADD STORE",
+  "@addStoreButton": {},
+  "addClueButton": "ADD CLUE",
+  "@addClueButton": {},
+  "eventUpdatedSuccess": "Event updated successfully",
+  "@eventUpdatedSuccess": {},
+  "eventUpdateError": "Error updating event",
+  "@eventUpdateError": {},
+  "confirmDeleteStoreTitle": "Delete Store?",
+  "@confirmDeleteStoreTitle": {},
+  "confirmDeleteStoreMessage": "Are you sure you want to delete this store?",
+  "@confirmDeleteStoreMessage": {},
+  "deleteButton": "DELETE",
+  "@deleteButton": {},
+  "storeDeletedSuccess": "Store deleted successfully",
+  "@storeDeletedSuccess": {},
+  "storeDeleteError": "Error deleting store",
+  "@storeDeleteError": {},
+  "allRequestsApprovedSuccess": "All requests approved successfully",
+  "@allRequestsApprovedSuccess": {},
+  "approveError": "Error approving request",
+  "@approveError": {},
+  "progressTitle": "PROGRESS",
+  "@progressTitle": {}
 }

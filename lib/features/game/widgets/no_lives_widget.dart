@@ -7,6 +7,7 @@ import '../../auth/providers/player_provider.dart';
 import '../../mall/screens/mall_screen.dart';
 import '../providers/game_provider.dart';
 import 'buy_coins_with_clovers_modal.dart';
+import '../../../l10n/app_localizations.dart';
 
 class NoLivesWidget extends StatefulWidget {
   const NoLivesWidget({super.key});
@@ -234,9 +235,9 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                         // Subtitle
                         Transform.translate(
                           offset: Offset(0, _slideAnim.value * 1.2),
-                          child: const Text(
-                            "¡Te has quedado sin vidas!",
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.outOfLives,
+                            style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 16,
                               fontWeight: FontWeight.w400,
@@ -250,7 +251,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                         Transform.translate(
                           offset: Offset(0, _slideAnim.value * 1.4),
                           child: Text(
-                            "Compra vidas en la tienda para seguir jugando",
+                            AppLocalizations.of(context)!.buyLivesToContinue,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.4),
@@ -324,16 +325,16 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                                   }
                                                 }
                                               },
-                                              child: const Padding(
-                                                padding: EdgeInsets.symmetric(vertical: 16),
+                                              child: Padding(
+                                                padding: const EdgeInsets.symmetric(vertical: 16),
                                                 child: Row(
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Icon(Icons.currency_exchange_rounded, color: Colors.black, size: 20),
                                                     SizedBox(width: 10),
                                                     Text(
-                                                      "COMPRAR MONEDAS",
-                                                      style: TextStyle(
+                                                      AppLocalizations.of(context)!.buyCoinsButton,
+                                                      style: const TextStyle(
                                                         color: Colors.black,
                                                         fontWeight: FontWeight.w900,
                                                         fontSize: 15,
@@ -389,16 +390,16 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                                   await pp.refreshProfile(eventId: gp.currentEventId);
                                                 }
                                               },
-                                            child: const Padding(
-                                              padding: EdgeInsets.symmetric(vertical: 16),
+                                            child: Padding(
+                                              padding: const EdgeInsets.symmetric(vertical: 16),
                                               child: Row(
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
-                                                  Icon(Icons.shopping_cart, color: Colors.black, size: 20),
-                                                  SizedBox(width: 10),
+                                                  const Icon(Icons.shopping_cart, color: Colors.black, size: 20),
+                                                  const SizedBox(width: 10),
                                                   Text(
-                                                    "COMPRAR VIDAS",
-                                                    style: TextStyle(
+                                                    AppLocalizations.of(context)!.buyLivesButton,
+                                                    style: const TextStyle(
                                                       color: Colors.black,
                                                       fontWeight: FontWeight.w900,
                                                       fontSize: 15,
@@ -456,7 +457,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                                   size: 18),
                                               const SizedBox(width: 8),
                                               Text(
-                                                "SALIR",
+                                                AppLocalizations.of(context)!.exitButton,
                                                 style: TextStyle(
                                                   color: Colors.white
                                                       .withOpacity(0.5),

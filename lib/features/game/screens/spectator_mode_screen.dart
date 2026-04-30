@@ -1005,12 +1005,12 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   const SizedBox(height: 20),
                   _buildTutorialSection(
                     AppLocalizations.of(context)!.spectatorTutorialWhatIs,
-                        AppLocalizations.of(context)!.spectatorTutorialWhatIsDesc,
+                    AppLocalizations.of(context)!.spectatorTutorialWhatIsDesc,
                   ),
                   const SizedBox(height: 16),
                   _buildTutorialSection(
                     AppLocalizations.of(context)!.spectatorTutorialPowers,
-                        AppLocalizations.of(context)!.spectatorTutorialPowersDesc,
+                    AppLocalizations.of(context)!.spectatorTutorialPowersDesc,
                   ),
                   const SizedBox(height: 16),
                   /* 🎰 Apuestas (OCULTO TEMPORALMENTE)
@@ -1468,7 +1468,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           );
         } else {
           final errorMsg =
-              playerProvider.lastPowerError ?? 'Error al usar el poder';
+              playerProvider.lastPowerError ?? AppLocalizations.of(context)!.powerError;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(errorMsg),
@@ -1708,8 +1708,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                                 ),
                                 child: Text(
                                   event.status == 'active'
-                                      ? 'En Curso'
-                                      : event.status == 'pending' ? 'Pendiente' : 'Finalizado',
+                                      ? AppLocalizations.of(context)!.inProgress
+                                      : event.status == 'pending' ? AppLocalizations.of(context)!.pending : AppLocalizations.of(context)!.finished,
                                   style: const TextStyle(
                                       color: Colors.white54, fontSize: 11),
                                 ),
@@ -1822,7 +1822,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   hasScrollBody: false,
                   child: Center(
                     child: Text(
-                      'No hay jugadores activos',
+                      AppLocalizations.of(context)!.noActivePlayers,
                       style: TextStyle(color: Colors.white.withOpacity(0.5)),
                     ),
                   ),

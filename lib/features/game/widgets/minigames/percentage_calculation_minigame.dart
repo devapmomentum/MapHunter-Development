@@ -360,7 +360,7 @@ class _PercentageCalculationMinigameState
           _buildInfoItem(
             icon: Icons.bolt_rounded,
             value: "$_score/$_targetScore",
-            label: AppLocalizations.of(context)!.progressLabel,
+            label: AppLocalizations.of(context)!.progressTitle,
             color: AppTheme.successGreen,
           ),
         ],

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../mall/models/power_item.dart';
 import '../providers/power_interfaces.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Bottom sheet for selecting a power to use on a target.
 /// 
@@ -121,7 +122,7 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          isTargetSelf ? 'PROTÉGETE' : 'SABOTEA',
+                          isTargetSelf ? AppLocalizations.of(context)!.protectYourself : AppLocalizations.of(context)!.sabotage,
                           style: TextStyle(
                             color: isTargetSelf ? AppTheme.successGreen : AppTheme.dangerRed,
                             fontWeight: FontWeight.bold,
@@ -130,7 +131,7 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Objetivo: $targetName',
+                          AppLocalizations.of(context)!.targetLabel(targetName),
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 12,
@@ -163,8 +164,8 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       isTargetSelf 
-                          ? 'Sin poderes defensivos'
-                          : 'Sin poderes de ataque',
+                          ? AppLocalizations.of(context)!.noDefensePowers
+                          : AppLocalizations.of(context)!.noAttackPowers,
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.5),
                         fontSize: 14,
@@ -172,7 +173,7 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Visita la tienda para conseguir más',
+                      AppLocalizations.of(context)!.visitShopToGetMore,
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.3),
                         fontSize: 12,
@@ -202,10 +203,10 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                       final isActive = effectProvider.isEffectActive(power.id);
                       if (isActive) {
                         isDisabled = true;
-                        disabledLabel = "Activo";
+                        disabledLabel = AppLocalizations.of(context)!.activeLabel;
                       } else if (!effectProvider.canActivateDefensePower(power.id)) {
                         isDisabled = true;
-                        disabledLabel = "Defensa en uso";
+                        disabledLabel = AppLocalizations.of(context)!.defenseInUse;
                       }
                     }
 

@@ -1498,8 +1498,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                             ),
 
                             Text(
-                              '¡EVENTO LLENO!',
-                              style: TextStyle(
+                              AppLocalizations.of(context)!.eventFull,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 24,
                                 fontWeight: FontWeight.w900,
@@ -1516,7 +1516,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                 children: [
                                   Text(
                                     result.message ??
-                                        'El cupo de jugadores activos (${scenario.maxPlayers}) ha sido alcanzado.',
+                                        AppLocalizations.of(context)!.eventFullDesc(scenario.maxPlayers.toString()),
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
                                       color: Colors.white,
@@ -1525,10 +1525,10 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                     ),
                                   ),
                                   const SizedBox(height: 16),
-                                  const Text(
-                                    'No te preocupes, aún puedes vivir la experiencia desde el modo espectador.',
+                                  Text(
+                                    AppLocalizations.of(context)!.eventFullSpectatorDesc,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       color: Colors.white70,
                                       fontSize: 14,
                                       height: 1.6,
@@ -1569,16 +1569,16 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                 BorderRadius.circular(16),
                                           ),
                                         ),
-                                        child: const Row(
+                                        child: Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
                                           children: [
-                                            Icon(Icons.visibility_rounded,
+                                            const Icon(Icons.visibility_rounded,
                                                 color: Colors.white),
-                                            SizedBox(width: 12),
+                                            const SizedBox(width: 12),
                                             Text(
-                                              'MODO ESPECTADOR',
-                                              style: TextStyle(
+                                              AppLocalizations.of(context)!.spectatorModeCaps,
+                                              style: const TextStyle(
                                                 color: Colors.white,
                                                 fontSize: 15,
                                                 fontWeight: FontWeight.w800,
@@ -1600,9 +1600,9 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 12, horizontal: 24),
                                     ),
-                                    child: const Text(
-                                      'VOLVER AL INICIO',
-                                      style: TextStyle(
+                                    child: Text(
+                                      AppLocalizations.of(context)!.backToHomeCaps,
+                                      style: const TextStyle(
                                         color: Colors.white38,
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold,

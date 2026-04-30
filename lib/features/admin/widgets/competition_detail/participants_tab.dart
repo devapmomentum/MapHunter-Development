@@ -6,6 +6,7 @@ import '../../../game/models/event.dart';
 import '../../../game/models/game_request.dart';
 import '../../../game/providers/game_request_provider.dart';
 import '../request_tile.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ParticipantsTab extends StatefulWidget {
   final GameEvent event;
@@ -72,7 +73,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
 
         if (pending.isEmpty && participants.isEmpty) {
           return Center(
-              child: Text("No hay participantes ni solicitudes.",
+              child: Text(AppLocalizations.of(context)!.noParticipantsOrRequests,
                   style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))));
         }
 
@@ -116,7 +117,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                 controller: _searchController,
                 style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
                 decoration: InputDecoration(
-                  hintText: 'Buscar por nombre o email...',
+                  hintText: AppLocalizations.of(context)!.searchByNameOrEmailHint,
                   hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
                   prefixIcon: Icon(Icons.search, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
                   suffixIcon: _searchQuery.isNotEmpty
@@ -146,7 +147,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    child: Text("Solicitudes Pendientes",
+                    child: Text(AppLocalizations.of(context)!.pendingRequestsTitle,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             color: AppTheme.lGoldAction,
@@ -158,9 +159,9 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                       onPressed: () => widget.onApproveAll(pending),
                       icon:
                           const Icon(Icons.done_all, color: Colors.green),
-                      label: const FittedBox(
-                        child: Text("ACEPTAR TODOS",
-                            style: TextStyle(
+                      label: FittedBox(
+                        child: Text(AppLocalizations.of(context)!.approveAllButton,
+                            style: const TextStyle(
                                 color: Colors.green,
                                 fontWeight: FontWeight.bold)),
                       ),
@@ -178,15 +179,15 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
               const SizedBox(height: 20),
             ],
 
-            const Text("Participantes Inscritos (Ranking)",
-                style: TextStyle(
+            Text(AppLocalizations.of(context)!.enrolledParticipantsRanking,
+                style: const TextStyle(
                     color: AppTheme.lGoldAction,
                     fontSize: 18,
                     fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
             if (participants.isEmpty)
               Text(
-                  "Nadie inscrito aún.",
+                  AppLocalizations.of(context)!.noEnrolledYet,
                   style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)))
             else
               ...participants.map((player) {

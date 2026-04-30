@@ -246,7 +246,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                         dropdownColor: Theme.of(context).cardTheme.color,
                         style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color),
                         decoration: inputDecoration.copyWith(
-                          labelText: AppLocalizations.of(context)!.planLabel,
+                          labelText: AppLocalizations.of(context)!.planTitle,
                           prefixIcon:
                               const Icon(Icons.star, color: AppTheme.lGoldAction),
                         ),

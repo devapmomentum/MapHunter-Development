@@ -521,7 +521,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                 _detailRow(AppLocalizations.of(context)!.emailLabel, profile?['email'] ?? '—',
                     textColor?.withOpacity(0.7) ?? Colors.grey),
                 _detailRow(
-                    AppLocalizations.of(context)!.planLabel,
+                    AppLocalizations.of(context)!.planTitle,
                     extraData?['plan_name'] ?? '—',
                     textColor?.withOpacity(0.7) ?? Colors.grey),
                 // Full Order ID — tappable to copy

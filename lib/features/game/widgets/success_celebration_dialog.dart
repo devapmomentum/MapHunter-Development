@@ -94,9 +94,10 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                           ),
                         ],
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
                           Text(
                             widget.isPractice
                                 ? AppLocalizations.of(context)!.trainingCompleted
@@ -205,7 +206,8 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                               ),
                             ),
                           ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     Positioned(

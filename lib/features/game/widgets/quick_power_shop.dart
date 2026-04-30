@@ -68,13 +68,13 @@ class _QuickPowerShopState extends State<QuickPowerShop>
       final eventId = gameProvider.currentEventId;
 
       if (eventId == null) {
-        _showSnack('Debes estar en un evento para comprar.');
+        _showSnack(AppLocalizations.of(context)!.mustBeInEventToBuy);
         return;
       }
 
       final coins = playerProvider.currentPlayer?.coins ?? 0;
       if (coins < item.cost) {
-        _showSnack('No tienes suficientes monedas.');
+        _showSnack(AppLocalizations.of(context)!.notEnoughCoins);
         return;
       }
 
@@ -104,7 +104,7 @@ class _QuickPowerShopState extends State<QuickPowerShop>
               .itemPurchasedMsg(item.icon, item.getLocalizedName(context)),
           isSuccess: true);
     } catch (e) {
-      if (mounted) _showSnack('Error: $e');
+      if (mounted) _showSnack('${AppLocalizations.of(context)!.errorTitle}: $e');
     } finally {
       if (mounted) {
         setState(() {
@@ -231,7 +231,7 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                 ),
                 // Items horizontal list
                 SizedBox(
-                  height: 90,
+                  height: 105,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     padding:
@@ -298,8 +298,8 @@ class _QuickShopItem extends StatelessWidget {
         opacity: opacity,
         duration: const Duration(milliseconds: 200),
         child: Container(
-          width: 72,
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          width: 76,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
           decoration: BoxDecoration(
             color: item.color.withOpacity(0.12),
             borderRadius: BorderRadius.circular(12),

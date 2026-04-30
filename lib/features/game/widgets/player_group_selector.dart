@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../models/race_view_data.dart';
 import '../models/progress_group.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Dialog for selecting a specific player from a group of overlapping players.
 /// 
@@ -82,13 +83,13 @@ class PlayerGroupSelector extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '¿A QUIÉN ELIGES?',
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.whoDoYouChoose,
+                            style: const TextStyle(
                               color: AppTheme.accentGold,
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -96,8 +97,8 @@ class PlayerGroupSelector extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Varios jugadores en la misma posición',
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.multiplePlayersSamePos,
+                            style: const TextStyle(
                               color: Colors.white54,
                               fontSize: 11,
                             ),
@@ -162,7 +163,7 @@ class _PlayerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final avatarUrl = racer.data.avatarUrl;
     final hasValidAvatar = avatarUrl != null && avatarUrl.startsWith('http');
-    final label = racer.data.label ?? 'Jugador';
+    final label = racer.data.label ?? AppLocalizations.of(context)!.playerLabel;
     
     return InkWell(
       onTap: onTap,
@@ -228,7 +229,7 @@ class _PlayerTile extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          racer.isMe ? 'Tú' : label,
+                          racer.isMe ? AppLocalizations.of(context)!.you : label,
                           style: TextStyle(
                             color: racer.isMe ? AppTheme.accentGold : Colors.white,
                             fontWeight: racer.isMe ? FontWeight.bold : FontWeight.normal,
@@ -245,9 +246,9 @@ class _PlayerTile extends StatelessWidget {
                             color: Colors.amber.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text(
-                            'LÍDER',
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.leaderLabel,
+                            style: const TextStyle(
                               color: Colors.amber,
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
@@ -258,7 +259,7 @@ class _PlayerTile extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    'Progreso: ${racer.data.progress.toInt()}',
+                    AppLocalizations.of(context)!.progressLabel(racer.data.progress.toInt().toString()),
                     style: TextStyle(
                       color: Colors.white.withOpacity(0.5),
                       fontSize: 11,

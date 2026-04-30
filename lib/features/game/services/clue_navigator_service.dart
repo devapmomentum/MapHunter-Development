@@ -11,6 +11,7 @@ import '../../mall/screens/mall_screen.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/providers/app_mode_provider.dart';
 import '../providers/game_provider.dart';
+import '../providers/event_provider.dart';
 
 /// Service for handling clue navigation based on clue type AND app mode.
 /// 
@@ -43,12 +44,36 @@ class ClueNavigatorService {
     debugPrint('[ClueNavigator] Clue Type: ${clue.runtimeType} (${clue.type})');
     debugPrint('[ClueNavigator] ====================================');
 
-    // === ONLINE MODE ===
-    // In online mode, ALL clues go directly to the puzzle/minigame.
-    // No GPS, no QR scanning required.
-    if (isOnlineMode) {
+    // === ONLINE CLUE OR ONLINE MODE ===
+    // If the clue itself is online, or the user is in online mode,
+    // we skip the physical search/QR validation and go straight to the puzzle.
+    if (isOnlineMode || clue is OnlineClue) {
       _navigateDirectlyToPuzzle(context, clue);
       return;
+    }
+
+    // === ONLINE EVENT TYPE SAFETY ===
+    // Special Case: If the event itself is marked as 'online' in EventProvider,
+    // we should also bypass physical validation even if the user is in presencial mode.
+    try {
+      final gameProvider = Provider.of<GameProvider>(context, listen: false);
+      final currentEventId = gameProvider.currentEventId;
+      if (currentEventId != null) {
+        // We use the event list from EventProvider which should be populated in HomeScreen
+        final eventProvider = Provider.of<EventProvider>(context, listen: false);
+        final event = eventProvider.events.firstWhere(
+          (e) => e.id == currentEventId,
+          orElse: () => throw Exception('Event not found'),
+        );
+        
+        if (event.type == 'online') {
+          debugPrint('[ClueNavigator] Detected ONLINE EVENT - bypassing validation for clue ${clue.id}');
+          _navigateDirectlyToPuzzle(context, clue);
+          return;
+        }
+      }
+    } catch (e) {
+      debugPrint('[ClueNavigator] Could not determine event type: $e');
     }
 
     // === PRESENCIAL MODE ===
@@ -62,8 +87,12 @@ class ClueNavigatorService {
     try {
       debugPrint('[ClueNavigator] Direct navigation to PuzzleScreen (ONLINE mode)');
       
-      // OnlineClue goes to PuzzleScreen
-      if (clue is OnlineClue) {
+      // If it's a minigame type, has a riddle, or is explicitly an OnlineClue,
+      // navigate directly to the PuzzleScreen.
+      final isMinigameType = clue.type == ClueType.minigame;
+      final hasRiddle = clue.riddleAnswer != null && clue.riddleAnswer!.isNotEmpty;
+
+      if (isMinigameType || hasRiddle || clue is OnlineClue) {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => PuzzleScreen(clue: clue)),
@@ -71,9 +100,8 @@ class ClueNavigatorService {
         return;
       }
       
-      // For PhysicalClue in online mode - this shouldn't happen often
-      // but handle gracefully by showing info
-      debugPrint('[ClueNavigator] WARNING: PhysicalClue in online mode');
+      // Fallback for PhysicalClue with NO playable content in online mode
+      debugPrint('[ClueNavigator] WARNING: PhysicalClue with no playable content in online mode');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context)!.physicalPresenceRequired),

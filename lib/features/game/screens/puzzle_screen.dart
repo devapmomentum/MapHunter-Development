@@ -268,9 +268,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content: const Text(
-              'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.',
-              style: TextStyle(color: Colors.white70),
+            content: Text(
+              AppLocalizations.of(context)!.accountBlockedMsg,
+              style: const TextStyle(color: Colors.white70),
             ),
             actions: [
               if (player?.role == 'admin')
@@ -2169,10 +2169,7 @@ Widget _buildMinigameScaffold(
                           Padding(
                             padding: EdgeInsets.symmetric(
                                 horizontal: 12,
-                                vertical:
-                                    MediaQuery.of(context).size.height < 700
-                                        ? 4
-                                        : 8),
+                                vertical: MediaQuery.of(context).size.height < 700 ? 2 : 8),
                             child: Row(
                               children: [
                                 if (player?.role == 'spectator')

@@ -319,7 +319,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get active => 'ACTIVO';
 
   @override
-  String get pending => 'PENDIENTE';
+  String get pending => 'Pendiente';
 
   @override
   String get completed => 'Completada';
@@ -513,13 +513,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get all => 'Todos';
 
   @override
-  String get inProgress => 'En curso';
+  String get inProgress => 'En Curso';
 
   @override
   String get upcoming => 'Próximos';
 
   @override
-  String get finished => 'Finalizados';
+  String get finished => 'Finalizado';
 
   @override
   String get noCompetitionsAvailable => 'No hay competencias disponibles';
@@ -580,7 +580,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get liveFeed => 'En Vivo';
 
   @override
-  String get sabotage => 'Sabotajes';
+  String get sabotage => 'SABOTEA';
 
   @override
   String get profile => 'Perfil';
@@ -677,7 +677,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get clueAlreadyCompleted => '¡Ya completaste este desafío!';
 
   @override
-  String get missionCompleted => '¡MISIÓN COMPLETADA!';
+  String get missionCompleted => 'MISIÓN CUMPLIDA';
 
   @override
   String get clueLoadError => 'Error al cargar pistas';
@@ -716,8 +716,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loadingYourPosition => 'Cargando tu posición...';
 
   @override
-  String get didNotParticipate =>
-      'No participaste en esta competencia.\nAquí tienes el podio final:';
+  String get didNotParticipate => 'No participaste en este evento';
 
   @override
   String get racePodium => 'PODIO DE LA CARRERA';
@@ -727,8 +726,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fallo en la sincronización del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.';
 
   @override
-  String cluesCompleted(String count) {
-    return '$count Pistas completadas';
+  String cluesCompleted(Object count) {
+    return '$count pistas completadas';
   }
 
   @override
@@ -738,31 +737,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get syncingPodium => 'Sincronizando resultados del podio...';
 
   @override
-  String get betOutcomeLoadError => 'Error al cargar resultados';
+  String get betOutcomeLoadError => 'Error al cargar resultado de apuesta';
 
   @override
-  String get calculatingBetOutcome => 'Calculando resultados...';
+  String get calculatingBetOutcome => 'Calculando resultado de apuesta...';
 
   @override
-  String get wonTheBet => '¡HAS GANADO LA APUESTA!';
+  String get wonTheBet => '¡GANASTE LA APUESTA! 🎉';
 
   @override
-  String get lostTheBet => 'HAS PERDIDO LA APUESTA';
+  String get lostTheBet => 'APUESTA PERDIDA 🍀';
 
   @override
-  String get pool => 'Pote total';
+  String get pool => 'Pozo';
 
   @override
   String get winnersLabel => 'Ganadores';
 
   @override
-  String get payoutPerTicket => 'Pago por ticket';
+  String get payoutPerTicket => 'Pago/Ticket';
 
   @override
-  String get runnerCommission => 'Comisión de corredor';
+  String get runnerCommission => 'Com. Runner';
 
   @override
-  String get yourWinnings => 'Tus ganancias';
+  String get yourWinnings => 'Tus Ganancias';
 
   @override
   String get champion => '¡Eres el Campeón!';
@@ -774,22 +773,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get raceCompleted => '¡Carrera Completada!';
 
   @override
-  String get exitCompetitionTitle => '¿Salir de la competencia?';
+  String get exitCompetitionTitle => 'Abandonar Competencia';
 
   @override
-  String get exitCompetitionDesc => 'No se perderá tu progreso.';
+  String get exitCompetitionDesc =>
+      '¿Estás seguro de que deseas abandonar? Tu progreso se guardará pero no podrás ganar premios si la carrera termina mientras estás fuera.';
 
   @override
-  String get challengeCompleted => '¡DESAFÍO COMPLETADO!';
+  String get challengeCompleted => '¡Reto Superado!';
 
   @override
   String get waitingForFinalResults => 'Esperando resultados finales...';
 
   @override
-  String get rankLabel => 'RANK';
+  String get rankLabel => 'PUESTO';
 
   @override
-  String get liveLeaderboard => 'TABLA DE POSICIONES EN VIVO';
+  String get liveLeaderboard => 'TABLA EN VIVO';
 
   @override
   String get live => 'EN VIVO';
@@ -989,7 +989,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancelAndBackToLogin => 'CANCELAR Y VOLVER AL LOGIN';
 
   @override
-  String get requiredField => 'Este campo es obligatorio';
+  String get requiredField => 'Campo requerido';
 
   @override
   String get verificationRequired => 'VERIFICACIÓN REQUERIDA';
@@ -1051,7 +1051,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get waitingAdmin => 'ESPERANDO AL ADMINISTRADOR';
 
   @override
-  String get maxPlayersLabel => 'MÁX';
+  String get maxPlayersLabel => 'Max. Jugadores';
 
   @override
   String get finishedCaps => 'FINALIZADA';
@@ -1172,21 +1172,21 @@ class AppLocalizationsEs extends AppLocalizations {
       '⚠️ ¡CONGELADO! No te protegiste a tiempo del ataque del bot.';
 
   @override
-  String get accountBlocked => 'Cuenta Bloqueada';
+  String get accountBlocked => 'CUENTA BLOQUEADA';
 
   @override
   String get accountBlockedDesc =>
       'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en misións durante este tiempo.';
 
   @override
-  String get removeBanAdmin => 'REMOVER BAN (ADMIN)';
+  String get removeBanAdmin => 'Quitar Ban (Admin)';
 
   @override
-  String get serverError => 'Error del Servidor';
+  String get serverError => 'Error de servidor, reintente';
 
   @override
-  String couldNotStartMinigame(String error) {
-    return 'No pudimos iniciar el misión. Código: $error';
+  String couldNotStartMinigame(Object error) {
+    return 'No se pudo iniciar el minijuego: $error';
   }
 
   @override
@@ -1805,7 +1805,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get afterPaymentLabel => 'Después del pago:';
 
   @override
-  String get minigameNotImplemented => 'Misión no implementado';
+  String get minigameNotImplemented => 'Minijuego no implementado aún';
 
   @override
   String get redirectingToPlayerMode => '⚠️ Redirigiendo al modo Jugador...';
@@ -1831,21 +1831,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spectatorTutorialWhatIsDesc =>
-      'Observa la carrera en tiempo real sin participar. Podrás ver el progreso de cada jugador, las pistas resueltas y los eventos que ocurren durante el juego.';
+      'Puedes ver la carrera en tiempo real, ver quién va ganando y qué está pasando en el feed de actividad en vivo.';
 
   @override
-  String get spectatorTutorialPowers => '⚡ Poderes y Sabotajes';
+  String get spectatorTutorialPowers => '⚡ Poderes y Sabotaje';
 
   @override
   String get spectatorTutorialPowersDesc =>
-      'Compra poderes en la Tienda usando tréboles. Usa tus poderes para sabotear jugadores (congelar, difuminar, etc.) o enviar ayuda (escudos, invisibilidad). Toca un poder de tu inventario para usarlo.';
+      'Ayuda a tu jugador favorito con escudos o sabotea a sus rivales con hielo, apagones o desenfoque. ¡Compra poderes en la tienda!';
 
   @override
-  String get spectatorTutorialCurrency => '💰 Moneda del Juego';
+  String get spectatorTutorialCurrency => '🍀 Tréboles';
 
   @override
   String get spectatorTutorialCurrencyDesc =>
-      'Los tréboles son la moneda del juego. Puedes recargarlos desde la Wallet. Úsalos para comprar poderes y apostar.';
+      'La moneda oficial de la red. Úsala para comprar poderes y sabotear jugadores. Consíguelos ganando apuestas o comprando en el mall.';
 
   @override
   String get activityTab => 'Actividad';
@@ -2273,7 +2273,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get previousButton => 'Anterior';
 
   @override
-  String get cancelButton => 'Cancelar';
+  String get cancelButton => 'CANCELAR';
 
   @override
   String get notEnoughCloves =>
@@ -2667,7 +2667,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorUpdating => 'Error actualizando';
 
   @override
-  String get defenseInUse => 'Defensa en uso';
+  String get defenseInUse => 'OTRA DEFENSA EN USO';
 
   @override
   String get globalStoreName => 'Tienda Global';
@@ -2740,7 +2740,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get launchedLabel => '¡LANZADO!';
 
   @override
-  String targetLabel(String name) {
+  String targetLabel(Object name) {
     return 'Objetivo: $name';
   }
 
@@ -2830,8 +2830,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventFullTitle => '¡EVENTO LLENO!';
 
   @override
-  String eventFullDesc(int max) {
-    return 'El cupo de jugadores activos ($max) ha sido alcanzado.';
+  String eventFullDesc(Object val) {
+    return 'El cupo de jugadores activos ($val) ha sido alcanzado.';
   }
 
   @override
@@ -2969,22 +2969,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get powerInvisibilityDesc => 'Te vuelve invisible por 45s';
 
   @override
-  String get trainingCompleted => '¡ENTRENAMIENTO COMPLETADO!';
+  String get trainingCompleted => 'Entrenamiento Completado';
 
   @override
   String get quickShopTitle => 'TIENDA RÁPIDA';
 
   @override
-  String cloverCollectedMsg(String current, String total) {
-    return '¡Trébol Dorado $current de $total recolectado!';
+  String cloverCollectedMsg(Object current, Object total) {
+    return 'Has recolectado el trébol $current de $total.';
   }
 
   @override
-  String get nextLocation => 'SIGUIENTE UBICACIÓN';
+  String get nextLocation => 'PRÓXIMA UBICACIÓN';
 
   @override
   String get masteredMinigameTraining =>
-      'Has dominado este misión en modo entrenamiento.';
+      'Has dominado el entrenamiento de este minijuego.';
 
   @override
   String get nextMissionUnlocked =>
@@ -3011,7 +3011,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get max => 'MÁX';
 
   @override
-  String get allMissionsCompleted => '¡Has completado todas las misiones!';
+  String get allMissionsCompleted => 'Has completado todas las misiones.';
 
   @override
   String get go => '¡YA!';
@@ -3091,7 +3091,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ocurrió un error inesperado durante el pago.';
 
   @override
-  String get missionUnlocked => '¡Siguiente misión desbloqueada en el mapa!';
+  String get missionUnlocked => 'Misión desbloqueada';
 
   @override
   String mineDetonated(String count) {
@@ -3209,7 +3209,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get failedTitle => '¡FALLASTE!';
 
   @override
-  String get howMuchIs => '¿CUÁNTO ES EL?';
+  String get howMuchIs => 'CUÁNTO ES';
 
   @override
   String get ofLabel => 'DE';
@@ -3437,7 +3437,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get calibratingSystems => 'SISTEMAS CALIBRANDO...';
 
   @override
-  String get calculationErrorMinusLife => '¡ERROR DE CÁLCULO! -1 Vida';
+  String get calculationErrorMinusLife => '¡Error de cálculo! -1 vida';
 
   @override
   String incorrectAttemptsLeft(int count) {
@@ -3472,7 +3472,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get saveLabel => 'GUARDAR';
 
   @override
-  String get cancelLabel => 'CANCELAR';
+  String get cancelLabel => 'Cancelar';
 
   @override
   String get approveLabel => 'APROBAR';
@@ -3497,16 +3497,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noRedemptionsInStatus => 'No hay solicitudes en este estado.';
 
   @override
-  String get bronzeLevel => 'BRONCE (Básico)';
+  String get bronzeLevel => 'Bronce';
 
   @override
-  String get silverLevel => 'PLATA (Intermedio)';
+  String get silverLevel => 'Plata';
 
   @override
-  String get goldLevel => 'ORO (Premium)';
+  String get goldLevel => 'Oro';
 
   @override
-  String get saveSponsor => 'GUARDAR PATROCINADOR';
+  String get saveSponsor => 'GUARDAR SPONSOR';
 
   @override
   String get redemptionRequests => 'Solicitudes de Canje';
@@ -3584,7 +3584,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get merchandiseManagementSubtitle =>
-      'Configura los productos que los usuarios pueden canjear.';
+      'Gestión de imágenes y recursos de marca';
 
   @override
   String get newProduct => 'Nuevo Producto';
@@ -3617,34 +3617,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockLabel => 'Stock Disponible';
 
   @override
-  String get sponsorSavedSuccessfully => 'Patrocinador guardado correctamente';
+  String get sponsorSavedSuccessfully => 'Sponsor guardado correctamente';
 
   @override
-  String get recommendedFormats => 'FORMATOS RECOMENDADOS';
+  String get recommendedFormats => 'Formatos Recomendados';
 
   @override
-  String get bannerGuideline =>
-      'Banner: 1200x260 px (ratio 4.6:1), PNG o WebP sin compresión agresiva.';
+  String get bannerGuideline => 'Banner: 1200x400px';
 
   @override
-  String get logoGuideline =>
-      'Logo: 512x512 px, PNG con fondo transparente para mejor legibilidad.';
+  String get logoGuideline => 'Logo: 512x512px';
 
   @override
-  String get minigameAssetGuideline =>
-      'Misión: PNG 64x64 px transparente (obligatorio).';
+  String get minigameAssetGuideline => 'Recurso Minijuego: PNG transparente';
 
   @override
   String get basicInformation => 'Información Básica';
 
   @override
-  String get imagesAndAssets => 'Imágenes y Assets';
+  String get imagesAndAssets => 'Imágenes y Recursos';
 
   @override
-  String get brandNameLabel => 'Nombre de la Marca/Patrocinador';
+  String get brandNameLabel => 'Nombre de Marca';
 
   @override
-  String get activeVisibleInGame => 'Activo (Visible en el juego)';
+  String get activeVisibleInGame => 'Activo (visible en juego)';
 
   @override
   String get inactiveLabel => 'Inactivo';
@@ -3699,7 +3696,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get droneCrashNoLives => '¡Te estrellaste! Sin vidas.';
 
   @override
-  String get youLost => 'Perdiste';
+  String get youLost => 'Has perdido';
 
   @override
   String get surviveLabel => 'SOBREVIVE';
@@ -3989,7 +3986,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get progressLabel => 'PROGRESO';
+  String progressLabel(Object val) {
+    return 'Progreso: $val%';
+  }
 
   @override
   String get objectiveLabel => 'OBJETIVO';
@@ -3998,7 +3997,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wrongOperatorNoLives => 'Operador incorrecto. Sin vidas.';
 
   @override
-  String get calculationErrorNoLives => 'Cálculo erróneo. Sin vidas.';
+  String get calculationErrorNoLives => 'Sin vidas para continuar el cálculo';
 
   @override
   String get gameOverReason => 'El juego ha terminado.';
@@ -4054,7 +4053,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get liveLabel => 'EN VIVO';
 
   @override
-  String get gameOverTitle => 'GAME OVER';
+  String get gameOverTitle => 'FIN DEL JUEGO';
 
   @override
   String outOfGlobalLivesWithReason(String reason) {
@@ -4075,8 +4074,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get enterStore => 'Entrar a Tienda';
 
   @override
-  String get scanToEnterHint =>
-      'Para entrar debes escanear el código QR ubicado en la tienda física.';
+  String get scanToEnterHint => 'Escanea para entrar al evento';
 
   @override
   String get devBypassQr => 'DEV: Entrar sin QR';
@@ -5342,53 +5340,56 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adminMerchRedemptionsTab => 'Canjes de Mercancía';
 
   @override
-  String get adminImageTooLarge => 'Imagen demasiado grande';
+  String get adminImageTooLarge => 'Imagen demasiado grande (máx 2MB)';
 
   @override
-  String adminImageSelectError(String error) {
+  String adminImageSelectError(Object error) {
     return 'Error al seleccionar imagen: $error';
   }
 
   @override
-  String adminSaveSponsorError(String error) {
-    return 'Error al guardar patrocinador: $error';
+  String adminSaveSponsorError(Object error) {
+    return 'Error al guardar sponsor: $error';
   }
 
   @override
-  String get adminNewSponsorTitle => 'Nuevo Patrocinador';
+  String get adminNewSponsorTitle => 'Nuevo Sponsor';
 
   @override
-  String get adminEditSponsorTitle => 'Editar Patrocinador';
+  String get adminEditSponsorTitle => 'Editar Sponsor';
 
   @override
-  String get adminBrandNameHint => 'Nombre de la marca';
+  String get adminBrandNameHint => 'Ingresa el nombre de la marca';
 
   @override
-  String get planLabel => 'Plan';
+  String planLabel(Object plan) {
+    return 'Plan: $plan';
+  }
 
   @override
   String get adminBrandLogoLabel => 'Logo de Marca';
 
   @override
-  String get adminBrandLogoDesc => 'Se muestra en la lista y detalles.';
+  String get adminBrandLogoDesc => 'Logo que aparece en menús';
 
   @override
   String get adminAdBannerLabel => 'Banner Publicitario';
 
   @override
-  String get adminAdBannerDesc => 'Se muestra durante el juego.';
+  String get adminAdBannerDesc => 'Banner que aparece en el juego';
 
   @override
-  String get adminCriticalRequirement => 'Requisito Crítico';
+  String get adminCriticalRequirement => 'REQUISITO CRÍTICO';
 
   @override
-  String get adminMinigamePngRequirement => 'Debe ser PNG transparente.';
+  String get adminMinigamePngRequirement =>
+      'Los recursos de minijuegos DEBEN ser PNG transparentes';
 
   @override
-  String get adminMinigameAssetLabel => 'Asset de Minijuego';
+  String get adminMinigameAssetLabel => 'Recurso de Minijuego';
 
   @override
-  String get adminMinigameAssetDesc => 'Elemento interactivo en el minijuego.';
+  String get adminMinigameAssetDesc => 'Recurso usado en minijuegos';
 
   @override
   String get adminTapToUpload => 'Toca para subir';
@@ -5397,7 +5398,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adminBannerPreviewTitle => 'Vista Previa del Banner';
 
   @override
-  String get adminUploadBannerToPreview => 'Sube un banner para ver la previa';
+  String get adminUploadBannerToPreview =>
+      'Sube un banner para ver la vista previa';
 
   @override
   String get adminErrorLoadingSponsors => 'Error al cargar patrocinadores';
@@ -5411,37 +5413,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adminErrorDeletingSponsor => 'Error al eliminar patrocinador';
 
   @override
-  String get adminVerifyAndCredit => 'Verificar y Abonar';
+  String get adminVerifyAndCredit => 'Verificar y Acreditar';
 
   @override
   String get adminVerifyAndCreditDesc =>
-      'Se verificará el pago en Stripe y se abonará el saldo al usuario.';
+      'Verifica el pago en Stripe y acredita los tréboles';
 
   @override
   String get adminVerifyStripeWarning =>
-      'Asegúrese de que el ID de sesión sea correcto.';
+      'Atención: Verifica cuidadosamente en el dashboard de Stripe';
 
   @override
-  String get adminVerifyingStripe => 'Verificando en Stripe...';
+  String get adminVerifyingStripe => 'Verificando con Stripe...';
 
   @override
-  String get adminStripeSuccess => 'Pago verificado con éxito';
+  String get adminStripeSuccess => 'Pago de Stripe verificado';
 
   @override
-  String get adminStripeFailed => 'Fallo en la verificación de Stripe';
+  String get adminStripeFailed => 'Verificación de Stripe fallida';
 
   @override
-  String adminStripeStatus(String status) {
-    return 'Estado: $status';
+  String adminStripeStatus(Object status) {
+    return 'Estado de Stripe: $status';
   }
 
   @override
-  String adminCopied(String text) {
-    return 'Copiado: $text';
+  String adminCopied(Object label) {
+    return 'Copiado: $label';
   }
 
   @override
-  String get adminLongPressCopy => 'Mantén presionado para copiar ID';
+  String get adminLongPressCopy => 'Mantén presionado para copiar';
 
   @override
   String get adminCloseLabel => 'Cerrar';
@@ -5486,13 +5488,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get adminStateLabel => 'Estado';
 
   @override
-  String get adminVerifyBeforeComplete => 'Verificar antes de completar';
+  String get adminVerifyBeforeComplete => 'Verifica el pago antes de completar';
 
   @override
-  String get adminCreditManually => 'Abonar Manualmente';
+  String get adminCreditManually => 'Acreditar Manualmente';
 
   @override
-  String get adminViewStripeInvoice => 'Ver Factura Stripe';
+  String get adminViewStripeInvoice => 'Ver Factura de Stripe';
 
   @override
   String get adminStatusAll => 'Todos';
@@ -6045,4 +6047,385 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updateSuccessful => 'Actualización exitosa';
+
+  @override
+  String get searchAddressHint => 'Buscar dirección...';
+
+  @override
+  String get selectLocationWithinCountryError =>
+      'Selecciona una ubicación dentro del país';
+
+  @override
+  String get selectThisLocationButton => 'SELECCIONAR ESTA UBICACIÓN';
+
+  @override
+  String get liveBetsPotTitle => 'POTE DE APUESTAS EN VIVO';
+
+  @override
+  String get bettorsLabel => 'Apostadores';
+
+  @override
+  String get ticketsLabel => 'Tickets';
+
+  @override
+  String get noBetsYet => 'Sin apuestas aún';
+
+  @override
+  String get betOnLabel => 'Apostó a';
+
+  @override
+  String get racerLabel => 'Corredor';
+
+  @override
+  String get prizeLabel => 'Premio';
+
+  @override
+  String get bettingCommissionLabel => 'Comisión de Apuestas';
+
+  @override
+  String get bettingBreakdownTitle => 'DESGLOSE DE APUESTAS';
+
+  @override
+  String get noBetsInEvent => 'No hubieron apuestas en este evento.';
+
+  @override
+  String get wonLabel => 'GANÓ';
+
+  @override
+  String get lostLabel => 'PERDIÓ';
+
+  @override
+  String get distributionPendingDesc =>
+      'La distribución está pendiente hasta que termine la carrera';
+
+  @override
+  String get distributionInstructions => 'Instrucciones para la distribución';
+
+  @override
+  String loadingResultsError(Object error) {
+    return 'Error al cargar resultados: $error';
+  }
+
+  @override
+  String get bettingPotTitle => 'POTE DE APUESTAS';
+
+  @override
+  String get competitionPotTitle => 'POTE DE COMPETENCIA';
+
+  @override
+  String get winnersPodiumTitle => 'PODIO DE GANADORES';
+
+  @override
+  String positionLabel(Object rank) {
+    return 'Posición #$rank';
+  }
+
+  @override
+  String get betAmountLabelShort => 'Apostado';
+
+  @override
+  String get noParticipantsOrRequests => 'No hay participantes ni solicitudes.';
+
+  @override
+  String get searchByNameOrEmailHint => 'Buscar por nombre o email...';
+
+  @override
+  String get pendingRequestsTitle => 'Solicitudes Pendientes';
+
+  @override
+  String get approveAllButton => 'ACEPTAR TODOS';
+
+  @override
+  String get enrolledParticipantsRanking => 'Participantes Inscritos (Ranking)';
+
+  @override
+  String get noEnrolledYet => 'Nadie inscrito aún.';
+
+  @override
+  String get noCluesConfigured =>
+      'No hay pistas configuradas para este evento.';
+
+  @override
+  String get viewQR => 'Ver QR';
+
+  @override
+  String clueTypeLabel(Object label) {
+    return 'Pista: $label';
+  }
+
+  @override
+  String get viewEventQR => 'Ver QR del Evento';
+
+  @override
+  String get saveAllQRsPDF => 'Guardar Todos los QRs (PDF)';
+
+  @override
+  String get prizesConfigTitle => 'Configuración de Premios';
+
+  @override
+  String get winnersCountLabel => 'Cantidad de Ganadores:';
+
+  @override
+  String get storeAndPricesTitle => 'Tienda y Precios';
+
+  @override
+  String get playerPricesLabel => 'Precios Jugadores';
+
+  @override
+  String get spectatorPricesLabel => 'Precios Espectadores';
+
+  @override
+  String get selectOnMapButton => 'Seleccionar en Mapa';
+
+  @override
+  String get qrStationTitle => 'Estación QR (Tablets)';
+
+  @override
+  String get stationCodeLabel => 'Código de Estación';
+
+  @override
+  String get copyCodeButton => 'Copiar código';
+
+  @override
+  String get codeCopiedMessage => 'Código copiado';
+
+  @override
+  String get noStoresRegistered => 'No hay tiendas registradas';
+
+  @override
+  String get onlineEventLabel => 'EVENTO ONLINE';
+
+  @override
+  String get onSiteEventLabel => 'EVENTO PRESENCIAL';
+
+  @override
+  String get automatedLabel => 'AUTOMATIZADO';
+
+  @override
+  String get titleLabel => 'Título';
+
+  @override
+  String get sponsorsLabel => 'Patrocinadores';
+
+  @override
+  String get sponsorsActiveDesc =>
+      'Sponsors activos habilitados en este evento';
+
+  @override
+  String get noSponsorsDesc => 'Sin patrocinadores en este evento';
+
+  @override
+  String get onlySpecificSponsors => 'Solo ciertos patrocinadores';
+
+  @override
+  String get selectSponsorsManualDesc => 'Selecciona manualmente los sponsors';
+
+  @override
+  String get activateSponsorsFirstDesc => 'Activa patrocinadores primero';
+
+  @override
+  String get noActiveSponsorsAvailable => 'No hay sponsors activos disponibles';
+
+  @override
+  String get pinLabel => 'PIN (6 dígitos)';
+
+  @override
+  String get mustBe6DigitsError => 'Debe tener 6 dígitos';
+
+  @override
+  String get entryFeeLabel => 'Precio Entrada';
+
+  @override
+  String get zeroForFreeDesc => '0 para GRATIS';
+
+  @override
+  String get betPriceLabel => 'Precio Apuesta';
+
+  @override
+  String get pricesOverrideDesc =>
+      'Estos precios sobrescriben los valores por defecto de los poderes en este evento.';
+
+  @override
+  String get victoryClueLabel => 'Pista de Victoria / Final';
+
+  @override
+  String get locationNameLabel => 'Nombre de Ubicación';
+
+  @override
+  String get storeQRLabel => 'QR de Tienda';
+
+  @override
+  String get shareCodeWithOperatorsDesc =>
+      'Comparte este código con los operadores de las tablets.';
+
+  @override
+  String get generateCodeButton => 'Generar Código';
+
+  @override
+  String get regenerateCodeButton => 'Regenerar Código';
+
+  @override
+  String get saveChangesButton => 'Guardar Cambios';
+
+  @override
+  String get eventNotEditableLabel => 'Evento No Editable';
+
+  @override
+  String get activeStatus => 'En Curso';
+
+  @override
+  String get completedStatus => 'Completado';
+
+  @override
+  String get blockedStatus => 'Bloqueado';
+
+  @override
+  String get mustBeInEventToBuy => 'Debes estar en un evento para comprar.';
+
+  @override
+  String get notEnoughCoins => 'No tienes suficientes monedas.';
+
+  @override
+  String get outOfLives => '¡Te has quedado sin vidas!';
+
+  @override
+  String get buyLivesToContinue =>
+      'Compra vidas en la tienda para seguir jugando';
+
+  @override
+  String get buyCoinsButton => 'COMPRAR MONEDAS';
+
+  @override
+  String get buyLivesButton => 'COMPRAR VIDAS';
+
+  @override
+  String get exitButton => 'SALIR';
+
+  @override
+  String get accountBlockedMsg =>
+      'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.';
+
+  @override
+  String get protectYourself => 'PROTÉGETE';
+
+  @override
+  String get noDefensePowers => 'Sin poderes defensivos';
+
+  @override
+  String get noAttackPowers => 'Sin poderes de ataque';
+
+  @override
+  String get whoDoYouChoose => '¿A QUIÉN ELIGES?';
+
+  @override
+  String get multiplePlayersSamePos => 'Varios jugadores en la misma posición';
+
+  @override
+  String get leaderLabel => 'LÍDER';
+
+  @override
+  String get powerError => 'Error al usar el poder';
+
+  @override
+  String get eventFull => '¡EVENTO LLENO!';
+
+  @override
+  String get eventFullSpectatorDesc =>
+      'No te preocupes, aún puedes vivir la experiencia desde el modo espectador.';
+
+  @override
+  String get playerLabel => 'Jugador';
+
+  @override
+  String get calculatingBetOutcomeSmall => 'Calculando apuesta...';
+
+  @override
+  String get bettorLabel => 'Apostador';
+
+  @override
+  String get betLabel => 'Apuesta';
+
+  @override
+  String get earningsLabel => 'Ganancias';
+
+  @override
+  String get you => 'Tú';
+
+  @override
+  String get visitShopToGetMore => 'Visita la tienda para obtener más';
+
+  @override
+  String get planTitle => 'Plan';
+
+  @override
+  String get cluesTab => 'Pistas';
+
+  @override
+  String get participantsTab => 'Participantes';
+
+  @override
+  String get storesTab => 'Tiendas';
+
+  @override
+  String get financialsTab => 'Finanzas';
+
+  @override
+  String get editEventLabel => 'Editar Evento';
+
+  @override
+  String get prizesConfigLabel => 'Config. Premios';
+
+  @override
+  String get prizesConfigDesc => 'Configura los premios para los ganadores';
+
+  @override
+  String get totalPrizePoolLabel => 'Pozo Total de Premios';
+
+  @override
+  String get platformFeeLabel => 'Comisión Plataforma';
+
+  @override
+  String get distributionLabel => 'Distribución';
+
+  @override
+  String get distributionDesc =>
+      'Cómo se reparten los premios entre los ganadores';
+
+  @override
+  String get addStoreButton => 'AGREGAR TIENDA';
+
+  @override
+  String get addClueButton => 'AGREGAR PISTA';
+
+  @override
+  String get eventUpdatedSuccess => 'Evento actualizado correctamente';
+
+  @override
+  String get eventUpdateError => 'Error al actualizar el evento';
+
+  @override
+  String get confirmDeleteStoreTitle => '¿Eliminar Tienda?';
+
+  @override
+  String get confirmDeleteStoreMessage =>
+      '¿Estás seguro de que deseas eliminar esta tienda?';
+
+  @override
+  String get deleteButton => 'ELIMINAR';
+
+  @override
+  String get storeDeletedSuccess => 'Tienda eliminada correctamente';
+
+  @override
+  String get storeDeleteError => 'Error al eliminar la tienda';
+
+  @override
+  String get allRequestsApprovedSuccess =>
+      'Todas las solicitudes aprobadas correctamente';
+
+  @override
+  String get approveError => 'Error al aprobar solicitud';
+
+  @override
+  String get progressTitle => 'PROGRESO';
 }

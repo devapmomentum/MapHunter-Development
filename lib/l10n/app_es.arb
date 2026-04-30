@@ -380,7 +380,7 @@
   "@active": {
     "description": ""
   },
-  "pending": "PENDIENTE",
+  "pending": "Pendiente",
   "@pending": {
     "description": ""
   },
@@ -632,7 +632,7 @@
   "@all": {
     "description": ""
   },
-  "inProgress": "En curso",
+  "inProgress": "En Curso",
   "@inProgress": {
     "description": ""
   },
@@ -640,7 +640,7 @@
   "@upcoming": {
     "description": ""
   },
-  "finished": "Finalizados",
+  "finished": "Finalizado",
   "@finished": {
     "description": ""
   },
@@ -720,7 +720,7 @@
   "@liveFeed": {
     "description": ""
   },
-  "sabotage": "Sabotajes",
+  "sabotage": "SABOTEA",
   "@sabotage": {
     "description": ""
   },
@@ -844,7 +844,7 @@
   "@clueAlreadyCompleted": {
     "description": ""
   },
-  "missionCompleted": "¡MISIÓN COMPLETADA!",
+  "missionCompleted": "MISIÓN CUMPLIDA",
   "@missionCompleted": {
     "description": ""
   },
@@ -892,7 +892,7 @@
   "@loadingYourPosition": {
     "description": ""
   },
-  "didNotParticipate": "No participaste en esta competencia.\nAquí tienes el podio final:",
+  "didNotParticipate": "No participaste en este evento",
   "@didNotParticipate": {
     "description": ""
   },
@@ -904,12 +904,10 @@
   "@podiumSyncError": {
     "description": ""
   },
-  "cluesCompleted": "{count} Pistas completadas",
+  "cluesCompleted": "{count} pistas completadas",
   "@cluesCompleted": {
     "placeholders": {
-      "count": {
-        "type": "String"
-      }
+      "count": {}
     }
   },
   "backToStart": "VOLVER AL INICIO",
@@ -920,23 +918,23 @@
   "@syncingPodium": {
     "description": ""
   },
-  "betOutcomeLoadError": "Error al cargar resultados",
+  "betOutcomeLoadError": "Error al cargar resultado de apuesta",
   "@betOutcomeLoadError": {
     "description": ""
   },
-  "calculatingBetOutcome": "Calculando resultados...",
+  "calculatingBetOutcome": "Calculando resultado de apuesta...",
   "@calculatingBetOutcome": {
     "description": ""
   },
-  "wonTheBet": "¡HAS GANADO LA APUESTA!",
+  "wonTheBet": "¡GANASTE LA APUESTA! 🎉",
   "@wonTheBet": {
     "description": ""
   },
-  "lostTheBet": "HAS PERDIDO LA APUESTA",
+  "lostTheBet": "APUESTA PERDIDA 🍀",
   "@lostTheBet": {
     "description": ""
   },
-  "pool": "Pote total",
+  "pool": "Pozo",
   "@pool": {
     "description": ""
   },
@@ -944,15 +942,15 @@
   "@winnersLabel": {
     "description": ""
   },
-  "payoutPerTicket": "Pago por ticket",
+  "payoutPerTicket": "Pago/Ticket",
   "@payoutPerTicket": {
     "description": ""
   },
-  "runnerCommission": "Comisión de corredor",
+  "runnerCommission": "Com. Runner",
   "@runnerCommission": {
     "description": ""
   },
-  "yourWinnings": "Tus ganancias",
+  "yourWinnings": "Tus Ganancias",
   "@yourWinnings": {
     "description": ""
   },
@@ -968,15 +966,15 @@
   "@raceCompleted": {
     "description": ""
   },
-  "exitCompetitionTitle": "¿Salir de la competencia?",
+  "exitCompetitionTitle": "Abandonar Competencia",
   "@exitCompetitionTitle": {
     "description": ""
   },
-  "exitCompetitionDesc": "No se perderá tu progreso.",
+  "exitCompetitionDesc": "¿Estás seguro de que deseas abandonar? Tu progreso se guardará pero no podrás ganar premios si la carrera termina mientras estás fuera.",
   "@exitCompetitionDesc": {
     "description": ""
   },
-  "challengeCompleted": "¡DESAFÍO COMPLETADO!",
+  "challengeCompleted": "¡Reto Superado!",
   "@challengeCompleted": {
     "description": ""
   },
@@ -984,11 +982,11 @@
   "@waitingForFinalResults": {
     "description": ""
   },
-  "rankLabel": "RANK",
+  "rankLabel": "PUESTO",
   "@rankLabel": {
     "description": ""
   },
-  "liveLeaderboard": "TABLA DE POSICIONES EN VIVO",
+  "liveLeaderboard": "TABLA EN VIVO",
   "@liveLeaderboard": {
     "description": ""
   },
@@ -1240,7 +1238,7 @@
   "@cancelAndBackToLogin": {
     "description": ""
   },
-  "requiredField": "Este campo es obligatorio",
+  "requiredField": "Campo requerido",
   "@requiredField": {
     "description": ""
   },
@@ -1320,7 +1318,7 @@
   "@waitingAdmin": {
     "description": ""
   },
-  "maxPlayersLabel": "MÁX",
+  "maxPlayersLabel": "Max. Jugadores",
   "@maxPlayersLabel": {
     "description": ""
   },
@@ -1468,7 +1466,7 @@
   "@frozenBotAttack": {
     "description": ""
   },
-  "accountBlocked": "Cuenta Bloqueada",
+  "accountBlocked": "CUENTA BLOQUEADA",
   "@accountBlocked": {
     "description": ""
   },
@@ -1476,20 +1474,18 @@
   "@accountBlockedDesc": {
     "description": ""
   },
-  "removeBanAdmin": "REMOVER BAN (ADMIN)",
+  "removeBanAdmin": "Quitar Ban (Admin)",
   "@removeBanAdmin": {
     "description": ""
   },
-  "serverError": "Error del Servidor",
+  "serverError": "Error de servidor, reintente",
   "@serverError": {
     "description": ""
   },
-  "couldNotStartMinigame": "No pudimos iniciar el misión. Código: {error}",
+  "couldNotStartMinigame": "No se pudo iniciar el minijuego: {error}",
   "@couldNotStartMinigame": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {}
     }
   },
   "accessDenied": "⛔ Acceso Denegado",
@@ -2290,7 +2286,7 @@
   "@afterPaymentLabel": {
     "description": ""
   },
-  "minigameNotImplemented": "Misión no implementado",
+  "minigameNotImplemented": "Minijuego no implementado aún",
   "@minigameNotImplemented": {
     "description": ""
   },
@@ -2322,23 +2318,23 @@
   "@spectatorTutorialWhatIs": {
     "description": ""
   },
-  "spectatorTutorialWhatIsDesc": "Observa la carrera en tiempo real sin participar. Podrás ver el progreso de cada jugador, las pistas resueltas y los eventos que ocurren durante el juego.",
+  "spectatorTutorialWhatIsDesc": "Puedes ver la carrera en tiempo real, ver quién va ganando y qué está pasando en el feed de actividad en vivo.",
   "@spectatorTutorialWhatIsDesc": {
     "description": ""
   },
-  "spectatorTutorialPowers": "⚡ Poderes y Sabotajes",
+  "spectatorTutorialPowers": "⚡ Poderes y Sabotaje",
   "@spectatorTutorialPowers": {
     "description": ""
   },
-  "spectatorTutorialPowersDesc": "Compra poderes en la Tienda usando tréboles. Usa tus poderes para sabotear jugadores (congelar, difuminar, etc.) o enviar ayuda (escudos, invisibilidad). Toca un poder de tu inventario para usarlo.",
+  "spectatorTutorialPowersDesc": "Ayuda a tu jugador favorito con escudos o sabotea a sus rivales con hielo, apagones o desenfoque. ¡Compra poderes en la tienda!",
   "@spectatorTutorialPowersDesc": {
     "description": ""
   },
-  "spectatorTutorialCurrency": "💰 Moneda del Juego",
+  "spectatorTutorialCurrency": "🍀 Tréboles",
   "@spectatorTutorialCurrency": {
     "description": ""
   },
-  "spectatorTutorialCurrencyDesc": "Los tréboles son la moneda del juego. Puedes recargarlos desde la Wallet. Úsalos para comprar poderes y apostar.",
+  "spectatorTutorialCurrencyDesc": "La moneda oficial de la red. Úsala para comprar poderes y sabotear jugadores. Consíguelos ganando apuestas o comprando en el mall.",
   "@spectatorTutorialCurrencyDesc": {
     "description": ""
   },
@@ -2915,7 +2911,7 @@
   "@previousButton": {
     "description": ""
   },
-  "cancelButton": "Cancelar",
+  "cancelButton": "CANCELAR",
   "@cancelButton": {
     "description": ""
   },
@@ -3432,7 +3428,7 @@
   "@errorUpdating": {
     "description": ""
   },
-  "defenseInUse": "Defensa en uso",
+  "defenseInUse": "OTRA DEFENSA EN USO",
   "@defenseInUse": {
     "description": ""
   },
@@ -3531,9 +3527,7 @@
   "targetLabel": "Objetivo: {name}",
   "@targetLabel": {
     "placeholders": {
-      "name": {
-        "type": "String"
-      }
+      "name": {}
     }
   },
   "operationCancelled": "Operación cancelada o pendiente.",
@@ -3640,12 +3634,10 @@
   "@eventFullTitle": {
     "description": ""
   },
-  "eventFullDesc": "El cupo de jugadores activos ({max}) ha sido alcanzado.",
+  "eventFullDesc": "El cupo de jugadores activos ({val}) ha sido alcanzado.",
   "@eventFullDesc": {
     "placeholders": {
-      "max": {
-        "type": "int"
-      }
+      "val": {}
     }
   },
   "spectatorAlternative": "No te preocupes, aún puedes vivir la experiencia desde el modo espectador.",
@@ -3812,28 +3804,24 @@
   "@powerLifeStealDesc": {},
   "powerInvisibilityDesc": "Te vuelve invisible por 45s",
   "@powerInvisibilityDesc": {},
-  "trainingCompleted": "¡ENTRENAMIENTO COMPLETADO!",
+  "trainingCompleted": "Entrenamiento Completado",
   "@trainingCompleted": {
     "description": ""
   },
   "quickShopTitle": "TIENDA RÁPIDA",
   "@quickShopTitle": {},
-  "cloverCollectedMsg": "¡Trébol Dorado {current} de {total} recolectado!",
+  "cloverCollectedMsg": "Has recolectado el trébol {current} de {total}.",
   "@cloverCollectedMsg": {
     "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
+      "current": {},
+      "total": {}
     }
   },
-  "nextLocation": "SIGUIENTE UBICACIÓN",
+  "nextLocation": "PRÓXIMA UBICACIÓN",
   "@nextLocation": {
     "description": ""
   },
-  "masteredMinigameTraining": "Has dominado este misión en modo entrenamiento.",
+  "masteredMinigameTraining": "Has dominado el entrenamiento de este minijuego.",
   "@masteredMinigameTraining": {
     "description": ""
   },
@@ -3872,7 +3860,7 @@
   "@max": {
     "description": ""
   },
-  "allMissionsCompleted": "¡Has completado todas las misiones!",
+  "allMissionsCompleted": "Has completado todas las misiones.",
   "@allMissionsCompleted": {
     "description": ""
   },
@@ -3976,7 +3964,7 @@
   "@stripeUnexpectedError": {
     "description": ""
   },
-  "missionUnlocked": "¡Siguiente misión desbloqueada en el mapa!",
+  "missionUnlocked": "Misión desbloqueada",
   "@missionUnlocked": {
     "description": ""
   },
@@ -4139,7 +4127,7 @@
   "@failedTitle": {
     "description": ""
   },
-  "howMuchIs": "¿CUÁNTO ES EL?",
+  "howMuchIs": "CUÁNTO ES",
   "@howMuchIs": {
     "description": ""
   },
@@ -4434,7 +4422,7 @@
   "@calibratingSystems": {
     "description": ""
   },
-  "calculationErrorMinusLife": "¡ERROR DE CÁLCULO! -1 Vida",
+  "calculationErrorMinusLife": "¡Error de cálculo! -1 vida",
   "@calculationErrorMinusLife": {
     "description": ""
   },
@@ -4486,7 +4474,7 @@
   "@saveLabel": {
     "description": ""
   },
-  "cancelLabel": "CANCELAR",
+  "cancelLabel": "Cancelar",
   "@cancelLabel": {
     "description": ""
   },
@@ -4518,19 +4506,19 @@
   "@noRedemptionsInStatus": {
     "description": ""
   },
-  "bronzeLevel": "BRONCE (Básico)",
+  "bronzeLevel": "Bronce",
   "@bronzeLevel": {
     "description": ""
   },
-  "silverLevel": "PLATA (Intermedio)",
+  "silverLevel": "Plata",
   "@silverLevel": {
     "description": ""
   },
-  "goldLevel": "ORO (Premium)",
+  "goldLevel": "Oro",
   "@goldLevel": {
     "description": ""
   },
-  "saveSponsor": "GUARDAR PATROCINADOR",
+  "saveSponsor": "GUARDAR SPONSOR",
   "@saveSponsor": {
     "description": ""
   },
@@ -4622,7 +4610,7 @@
   "@merchandiseManagementTitle": {
     "description": ""
   },
-  "merchandiseManagementSubtitle": "Configura los productos que los usuarios pueden canjear.",
+  "merchandiseManagementSubtitle": "Gestión de imágenes y recursos de marca",
   "@merchandiseManagementSubtitle": {
     "description": ""
   },
@@ -4666,23 +4654,23 @@
   "@stockLabel": {
     "description": ""
   },
-  "sponsorSavedSuccessfully": "Patrocinador guardado correctamente",
+  "sponsorSavedSuccessfully": "Sponsor guardado correctamente",
   "@sponsorSavedSuccessfully": {
     "description": ""
   },
-  "recommendedFormats": "FORMATOS RECOMENDADOS",
+  "recommendedFormats": "Formatos Recomendados",
   "@recommendedFormats": {
     "description": ""
   },
-  "bannerGuideline": "Banner: 1200x260 px (ratio 4.6:1), PNG o WebP sin compresión agresiva.",
+  "bannerGuideline": "Banner: 1200x400px",
   "@bannerGuideline": {
     "description": ""
   },
-  "logoGuideline": "Logo: 512x512 px, PNG con fondo transparente para mejor legibilidad.",
+  "logoGuideline": "Logo: 512x512px",
   "@logoGuideline": {
     "description": ""
   },
-  "minigameAssetGuideline": "Misión: PNG 64x64 px transparente (obligatorio).",
+  "minigameAssetGuideline": "Recurso Minijuego: PNG transparente",
   "@minigameAssetGuideline": {
     "description": ""
   },
@@ -4690,15 +4678,15 @@
   "@basicInformation": {
     "description": ""
   },
-  "imagesAndAssets": "Imágenes y Assets",
+  "imagesAndAssets": "Imágenes y Recursos",
   "@imagesAndAssets": {
     "description": ""
   },
-  "brandNameLabel": "Nombre de la Marca/Patrocinador",
+  "brandNameLabel": "Nombre de Marca",
   "@brandNameLabel": {
     "description": ""
   },
-  "activeVisibleInGame": "Activo (Visible en el juego)",
+  "activeVisibleInGame": "Activo (visible en juego)",
   "@activeVisibleInGame": {
     "description": ""
   },
@@ -4770,7 +4758,7 @@
   "@droneCrashNoLives": {
     "description": ""
   },
-  "youLost": "Perdiste",
+  "youLost": "Has perdido",
   "@youLost": {
     "description": ""
   },
@@ -5154,9 +5142,11 @@
       }
     }
   },
-  "progressLabel": "PROGRESO",
+  "progressLabel": "Progreso: {val}%",
   "@progressLabel": {
-    "description": ""
+    "placeholders": {
+      "val": {}
+    }
   },
   "objectiveLabel": "OBJETIVO",
   "@objectiveLabel": {
@@ -5166,7 +5156,7 @@
   "@wrongOperatorNoLives": {
     "description": ""
   },
-  "calculationErrorNoLives": "Cálculo erróneo. Sin vidas.",
+  "calculationErrorNoLives": "Sin vidas para continuar el cálculo",
   "@calculationErrorNoLives": {
     "description": ""
   },
@@ -5242,7 +5232,7 @@
   "@liveLabel": {
     "description": ""
   },
-  "gameOverTitle": "GAME OVER",
+  "gameOverTitle": "FIN DEL JUEGO",
   "@gameOverTitle": {
     "description": ""
   },
@@ -5277,7 +5267,7 @@
   "@enterStore": {
     "description": ""
   },
-  "scanToEnterHint": "Para entrar debes escanear el código QR ubicado en la tienda física.",
+  "scanToEnterHint": "Escanea para entrar al evento",
   "@scanToEnterHint": {
     "description": ""
   },
@@ -6378,53 +6368,53 @@
   "@adminMinPlayersToStartLabel": {},
   "adminMerchRedemptionsTab": "Canjes de Mercancía",
   "@adminMerchRedemptionsTab": {},
-  "adminImageTooLarge": "Imagen demasiado grande",
+  "adminImageTooLarge": "Imagen demasiado grande (máx 2MB)",
   "@adminImageTooLarge": {},
   "adminImageSelectError": "Error al seleccionar imagen: {error}",
   "@adminImageSelectError": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {}
     }
   },
-  "adminSaveSponsorError": "Error al guardar patrocinador: {error}",
+  "adminSaveSponsorError": "Error al guardar sponsor: {error}",
   "@adminSaveSponsorError": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {}
     }
   },
-  "adminNewSponsorTitle": "Nuevo Patrocinador",
+  "adminNewSponsorTitle": "Nuevo Sponsor",
   "@adminNewSponsorTitle": {},
-  "adminEditSponsorTitle": "Editar Patrocinador",
+  "adminEditSponsorTitle": "Editar Sponsor",
   "@adminEditSponsorTitle": {},
-  "adminBrandNameHint": "Nombre de la marca",
+  "adminBrandNameHint": "Ingresa el nombre de la marca",
   "@adminBrandNameHint": {},
-  "planLabel": "Plan",
-  "@planLabel": {},
+  "planLabel": "Plan: {plan}",
+  "@planLabel": {
+    "placeholders": {
+      "plan": {}
+    }
+  },
   "adminBrandLogoLabel": "Logo de Marca",
   "@adminBrandLogoLabel": {},
-  "adminBrandLogoDesc": "Se muestra en la lista y detalles.",
+  "adminBrandLogoDesc": "Logo que aparece en menús",
   "@adminBrandLogoDesc": {},
   "adminAdBannerLabel": "Banner Publicitario",
   "@adminAdBannerLabel": {},
-  "adminAdBannerDesc": "Se muestra durante el juego.",
+  "adminAdBannerDesc": "Banner que aparece en el juego",
   "@adminAdBannerDesc": {},
-  "adminCriticalRequirement": "Requisito Crítico",
+  "adminCriticalRequirement": "REQUISITO CRÍTICO",
   "@adminCriticalRequirement": {},
-  "adminMinigamePngRequirement": "Debe ser PNG transparente.",
+  "adminMinigamePngRequirement": "Los recursos de minijuegos DEBEN ser PNG transparentes",
   "@adminMinigamePngRequirement": {},
-  "adminMinigameAssetLabel": "Asset de Minijuego",
+  "adminMinigameAssetLabel": "Recurso de Minijuego",
   "@adminMinigameAssetLabel": {},
-  "adminMinigameAssetDesc": "Elemento interactivo en el minijuego.",
+  "adminMinigameAssetDesc": "Recurso usado en minijuegos",
   "@adminMinigameAssetDesc": {},
   "adminTapToUpload": "Toca para subir",
   "@adminTapToUpload": {},
   "adminBannerPreviewTitle": "Vista Previa del Banner",
   "@adminBannerPreviewTitle": {},
-  "adminUploadBannerToPreview": "Sube un banner para ver la previa",
+  "adminUploadBannerToPreview": "Sube un banner para ver la vista previa",
   "@adminUploadBannerToPreview": {},
   "adminErrorLoadingSponsors": "Error al cargar patrocinadores",
   "@adminErrorLoadingSponsors": {},
@@ -6438,35 +6428,31 @@
   },
   "adminErrorDeletingSponsor": "Error al eliminar patrocinador",
   "@adminErrorDeletingSponsor": {},
-  "adminVerifyAndCredit": "Verificar y Abonar",
+  "adminVerifyAndCredit": "Verificar y Acreditar",
   "@adminVerifyAndCredit": {},
-  "adminVerifyAndCreditDesc": "Se verificará el pago en Stripe y se abonará el saldo al usuario.",
+  "adminVerifyAndCreditDesc": "Verifica el pago en Stripe y acredita los tréboles",
   "@adminVerifyAndCreditDesc": {},
-  "adminVerifyStripeWarning": "Asegúrese de que el ID de sesión sea correcto.",
+  "adminVerifyStripeWarning": "Atención: Verifica cuidadosamente en el dashboard de Stripe",
   "@adminVerifyStripeWarning": {},
-  "adminVerifyingStripe": "Verificando en Stripe...",
+  "adminVerifyingStripe": "Verificando con Stripe...",
   "@adminVerifyingStripe": {},
-  "adminStripeSuccess": "Pago verificado con éxito",
+  "adminStripeSuccess": "Pago de Stripe verificado",
   "@adminStripeSuccess": {},
-  "adminStripeFailed": "Fallo en la verificación de Stripe",
+  "adminStripeFailed": "Verificación de Stripe fallida",
   "@adminStripeFailed": {},
-  "adminStripeStatus": "Estado: {status}",
+  "adminStripeStatus": "Estado de Stripe: {status}",
   "@adminStripeStatus": {
     "placeholders": {
-      "status": {
-        "type": "String"
-      }
+      "status": {}
     }
   },
-  "adminCopied": "Copiado: {text}",
+  "adminCopied": "Copiado: {label}",
   "@adminCopied": {
     "placeholders": {
-      "text": {
-        "type": "String"
-      }
+      "label": {}
     }
   },
-  "adminLongPressCopy": "Mantén presionado para copiar ID",
+  "adminLongPressCopy": "Mantén presionado para copiar",
   "@adminLongPressCopy": {},
   "adminCloseLabel": "Cerrar",
   "@adminCloseLabel": {},
@@ -6496,11 +6482,11 @@
   "@adminRevenueLabel": {},
   "adminStateLabel": "Estado",
   "@adminStateLabel": {},
-  "adminVerifyBeforeComplete": "Verificar antes de completar",
+  "adminVerifyBeforeComplete": "Verifica el pago antes de completar",
   "@adminVerifyBeforeComplete": {},
-  "adminCreditManually": "Abonar Manualmente",
+  "adminCreditManually": "Acreditar Manualmente",
   "@adminCreditManually": {},
-  "adminViewStripeInvoice": "Ver Factura Stripe",
+  "adminViewStripeInvoice": "Ver Factura de Stripe",
   "@adminViewStripeInvoice": {},
   "adminStatusAll": "Todos",
   "@adminStatusAll": {},
@@ -6973,5 +6959,259 @@
     }
   },
   "updateSuccessful": "Actualización exitosa",
-  "@updateSuccessful": {}
+  "@updateSuccessful": {},
+  "searchAddressHint": "Buscar dirección...",
+  "@searchAddressHint": {},
+  "selectLocationWithinCountryError": "Selecciona una ubicación dentro del país",
+  "@selectLocationWithinCountryError": {},
+  "selectThisLocationButton": "SELECCIONAR ESTA UBICACIÓN",
+  "@selectThisLocationButton": {},
+  "liveBetsPotTitle": "POTE DE APUESTAS EN VIVO",
+  "@liveBetsPotTitle": {},
+  "bettorsLabel": "Apostadores",
+  "@bettorsLabel": {},
+  "ticketsLabel": "Tickets",
+  "@ticketsLabel": {},
+  "noBetsYet": "Sin apuestas aún",
+  "@noBetsYet": {},
+  "betOnLabel": "Apostó a",
+  "@betOnLabel": {},
+  "racerLabel": "Corredor",
+  "@racerLabel": {},
+  "prizeLabel": "Premio",
+  "@prizeLabel": {},
+  "bettingCommissionLabel": "Comisión de Apuestas",
+  "@bettingCommissionLabel": {},
+  "bettingBreakdownTitle": "DESGLOSE DE APUESTAS",
+  "@bettingBreakdownTitle": {},
+  "noBetsInEvent": "No hubieron apuestas en este evento.",
+  "@noBetsInEvent": {},
+  "wonLabel": "GANÓ",
+  "@wonLabel": {},
+  "lostLabel": "PERDIÓ",
+  "@lostLabel": {},
+  "distributionPendingDesc": "La distribución está pendiente hasta que termine la carrera",
+  "@distributionPendingDesc": {},
+  "distributionInstructions": "Instrucciones para la distribución",
+  "@distributionInstructions": {},
+  "loadingResultsError": "Error al cargar resultados: {error}",
+  "@loadingResultsError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "bettingPotTitle": "POTE DE APUESTAS",
+  "@bettingPotTitle": {},
+  "competitionPotTitle": "POTE DE COMPETENCIA",
+  "@competitionPotTitle": {},
+  "winnersPodiumTitle": "PODIO DE GANADORES",
+  "@winnersPodiumTitle": {},
+  "positionLabel": "Posición #{rank}",
+  "@positionLabel": {
+    "placeholders": {
+      "rank": {}
+    }
+  },
+  "betAmountLabelShort": "Apostado",
+  "@betAmountLabelShort": {},
+  "noParticipantsOrRequests": "No hay participantes ni solicitudes.",
+  "@noParticipantsOrRequests": {},
+  "searchByNameOrEmailHint": "Buscar por nombre o email...",
+  "@searchByNameOrEmailHint": {},
+  "pendingRequestsTitle": "Solicitudes Pendientes",
+  "@pendingRequestsTitle": {},
+  "approveAllButton": "ACEPTAR TODOS",
+  "@approveAllButton": {},
+  "enrolledParticipantsRanking": "Participantes Inscritos (Ranking)",
+  "@enrolledParticipantsRanking": {},
+  "noEnrolledYet": "Nadie inscrito aún.",
+  "@noEnrolledYet": {},
+  "noCluesConfigured": "No hay pistas configuradas para este evento.",
+  "@noCluesConfigured": {},
+  "viewQR": "Ver QR",
+  "@viewQR": {},
+  "clueTypeLabel": "Pista: {label}",
+  "@clueTypeLabel": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "viewEventQR": "Ver QR del Evento",
+  "@viewEventQR": {},
+  "saveAllQRsPDF": "Guardar Todos los QRs (PDF)",
+  "@saveAllQRsPDF": {},
+  "prizesConfigTitle": "Configuración de Premios",
+  "@prizesConfigTitle": {},
+  "winnersCountLabel": "Cantidad de Ganadores:",
+  "@winnersCountLabel": {},
+  "storeAndPricesTitle": "Tienda y Precios",
+  "@storeAndPricesTitle": {},
+  "playerPricesLabel": "Precios Jugadores",
+  "@playerPricesLabel": {},
+  "spectatorPricesLabel": "Precios Espectadores",
+  "@spectatorPricesLabel": {},
+  "selectOnMapButton": "Seleccionar en Mapa",
+  "@selectOnMapButton": {},
+  "qrStationTitle": "Estación QR (Tablets)",
+  "@qrStationTitle": {},
+  "stationCodeLabel": "Código de Estación",
+  "@stationCodeLabel": {},
+  "copyCodeButton": "Copiar código",
+  "@copyCodeButton": {},
+  "codeCopiedMessage": "Código copiado",
+  "@codeCopiedMessage": {},
+  "noStoresRegistered": "No hay tiendas registradas",
+  "@noStoresRegistered": {},
+  "onlineEventLabel": "EVENTO ONLINE",
+  "@onlineEventLabel": {},
+  "onSiteEventLabel": "EVENTO PRESENCIAL",
+  "@onSiteEventLabel": {},
+  "automatedLabel": "AUTOMATIZADO",
+  "@automatedLabel": {},
+  "titleLabel": "Título",
+  "@titleLabel": {},
+  "sponsorsLabel": "Patrocinadores",
+  "@sponsorsLabel": {},
+  "sponsorsActiveDesc": "Sponsors activos habilitados en este evento",
+  "@sponsorsActiveDesc": {},
+  "noSponsorsDesc": "Sin patrocinadores en este evento",
+  "@noSponsorsDesc": {},
+  "onlySpecificSponsors": "Solo ciertos patrocinadores",
+  "@onlySpecificSponsors": {},
+  "selectSponsorsManualDesc": "Selecciona manualmente los sponsors",
+  "@selectSponsorsManualDesc": {},
+  "activateSponsorsFirstDesc": "Activa patrocinadores primero",
+  "@activateSponsorsFirstDesc": {},
+  "noActiveSponsorsAvailable": "No hay sponsors activos disponibles",
+  "@noActiveSponsorsAvailable": {},
+  "pinLabel": "PIN (6 dígitos)",
+  "@pinLabel": {},
+  "mustBe6DigitsError": "Debe tener 6 dígitos",
+  "@mustBe6DigitsError": {},
+  "entryFeeLabel": "Precio Entrada",
+  "@entryFeeLabel": {},
+  "zeroForFreeDesc": "0 para GRATIS",
+  "@zeroForFreeDesc": {},
+  "betPriceLabel": "Precio Apuesta",
+  "@betPriceLabel": {},
+  "pricesOverrideDesc": "Estos precios sobrescriben los valores por defecto de los poderes en este evento.",
+  "@pricesOverrideDesc": {},
+  "victoryClueLabel": "Pista de Victoria / Final",
+  "@victoryClueLabel": {},
+  "locationNameLabel": "Nombre de Ubicación",
+  "@locationNameLabel": {},
+  "storeQRLabel": "QR de Tienda",
+  "@storeQRLabel": {},
+  "shareCodeWithOperatorsDesc": "Comparte este código con los operadores de las tablets.",
+  "@shareCodeWithOperatorsDesc": {},
+  "generateCodeButton": "Generar Código",
+  "@generateCodeButton": {},
+  "regenerateCodeButton": "Regenerar Código",
+  "@regenerateCodeButton": {},
+  "saveChangesButton": "Guardar Cambios",
+  "@saveChangesButton": {},
+  "eventNotEditableLabel": "Evento No Editable",
+  "@eventNotEditableLabel": {},
+  "activeStatus": "En Curso",
+  "@activeStatus": {},
+  "completedStatus": "Completado",
+  "@completedStatus": {},
+  "blockedStatus": "Bloqueado",
+  "@blockedStatus": {},
+  "mustBeInEventToBuy": "Debes estar en un evento para comprar.",
+  "@mustBeInEventToBuy": {},
+  "notEnoughCoins": "No tienes suficientes monedas.",
+  "@notEnoughCoins": {},
+  "outOfLives": "¡Te has quedado sin vidas!",
+  "@outOfLives": {},
+  "buyLivesToContinue": "Compra vidas en la tienda para seguir jugando",
+  "@buyLivesToContinue": {},
+  "buyCoinsButton": "COMPRAR MONEDAS",
+  "@buyCoinsButton": {},
+  "buyLivesButton": "COMPRAR VIDAS",
+  "@buyLivesButton": {},
+  "exitButton": "SALIR",
+  "@exitButton": {},
+  "accountBlockedMsg": "Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.",
+  "@accountBlockedMsg": {},
+  "protectYourself": "PROTÉGETE",
+  "@protectYourself": {},
+  "noDefensePowers": "Sin poderes defensivos",
+  "@noDefensePowers": {},
+  "noAttackPowers": "Sin poderes de ataque",
+  "@noAttackPowers": {},
+  "whoDoYouChoose": "¿A QUIÉN ELIGES?",
+  "@whoDoYouChoose": {},
+  "multiplePlayersSamePos": "Varios jugadores en la misma posición",
+  "@multiplePlayersSamePos": {},
+  "leaderLabel": "LÍDER",
+  "@leaderLabel": {},
+  "powerError": "Error al usar el poder",
+  "@powerError": {},
+  "eventFull": "¡EVENTO LLENO!",
+  "@eventFull": {},
+  "eventFullSpectatorDesc": "No te preocupes, aún puedes vivir la experiencia desde el modo espectador.",
+  "@eventFullSpectatorDesc": {},
+  "playerLabel": "Jugador",
+  "@playerLabel": {},
+  "calculatingBetOutcomeSmall": "Calculando apuesta...",
+  "@calculatingBetOutcomeSmall": {},
+  "bettorLabel": "Apostador",
+  "@bettorLabel": {},
+  "betLabel": "Apuesta",
+  "@betLabel": {},
+  "earningsLabel": "Ganancias",
+  "@earningsLabel": {},
+  "you": "Tú",
+  "@you": {},
+  "visitShopToGetMore": "Visita la tienda para obtener más",
+  "@visitShopToGetMore": {},
+  "planTitle": "Plan",
+  "@planTitle": {},
+  "cluesTab": "Pistas",
+  "@cluesTab": {},
+  "participantsTab": "Participantes",
+  "@participantsTab": {},
+  "storesTab": "Tiendas",
+  "@storesTab": {},
+  "financialsTab": "Finanzas",
+  "@financialsTab": {},
+  "editEventLabel": "Editar Evento",
+  "@editEventLabel": {},
+  "prizesConfigLabel": "Config. Premios",
+  "@prizesConfigLabel": {},
+  "prizesConfigDesc": "Configura los premios para los ganadores",
+  "@prizesConfigDesc": {},
+  "totalPrizePoolLabel": "Pozo Total de Premios",
+  "@totalPrizePoolLabel": {},
+  "platformFeeLabel": "Comisión Plataforma",
+  "@platformFeeLabel": {},
+  "distributionLabel": "Distribución",
+  "@distributionLabel": {},
+  "distributionDesc": "Cómo se reparten los premios entre los ganadores",
+  "@distributionDesc": {},
+  "addStoreButton": "AGREGAR TIENDA",
+  "@addStoreButton": {},
+  "addClueButton": "AGREGAR PISTA",
+  "@addClueButton": {},
+  "eventUpdatedSuccess": "Evento actualizado correctamente",
+  "@eventUpdatedSuccess": {},
+  "eventUpdateError": "Error al actualizar el evento",
+  "@eventUpdateError": {},
+  "confirmDeleteStoreTitle": "¿Eliminar Tienda?",
+  "@confirmDeleteStoreTitle": {},
+  "confirmDeleteStoreMessage": "¿Estás seguro de que deseas eliminar esta tienda?",
+  "@confirmDeleteStoreMessage": {},
+  "deleteButton": "ELIMINAR",
+  "@deleteButton": {},
+  "storeDeletedSuccess": "Tienda eliminada correctamente",
+  "@storeDeletedSuccess": {},
+  "storeDeleteError": "Error al eliminar la tienda",
+  "@storeDeleteError": {},
+  "allRequestsApprovedSuccess": "Todas las solicitudes aprobadas correctamente",
+  "@allRequestsApprovedSuccess": {},
+  "approveError": "Error al aprobar solicitud",
+  "@approveError": {},
+  "progressTitle": "PROGRESO",
+  "@progressTitle": {}
 }

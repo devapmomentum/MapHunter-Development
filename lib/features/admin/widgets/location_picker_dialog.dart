@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:convert';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 
 class LocationPickerDialog extends StatefulWidget {
   final double? initialLatitude;
@@ -113,7 +114,7 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
                 controller: searchController,
                 style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color, fontWeight: FontWeight.bold),
                 decoration: InputDecoration(
-                  hintText: 'Buscar dirección...',
+                  hintText: AppLocalizations.of(context)!.searchAddressHint,
                   hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
                   border: InputBorder.none,
                   prefixIcon: const Icon(Icons.location_searching_rounded, color: AppTheme.lGoldAction, size: 20),
@@ -231,9 +232,9 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
                                 temp.longitude < -73.5 ||
                                 temp.longitude > -59.5) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
-                                      '⚠️ Por favor selecciona una ubicación dentro de Venezuela'),
+                                      AppLocalizations.of(context)!.selectLocationWithinCountryError),
                                   backgroundColor: Colors.red,
                                 ),
                               );
@@ -243,8 +244,8 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
                             Navigator.of(context).pop(picked);
                           },
                           icon: const Icon(Icons.check_circle_rounded, color: Colors.white),
-                          label: const Text('SELECCIONAR ESTA UBICACIÓN', 
-                            style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
+                          label: Text(AppLocalizations.of(context)!.selectThisLocationButton, 
+                            style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.lGoldAction,
                             foregroundColor: Colors.white,

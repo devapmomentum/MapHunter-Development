@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'PENDIENTE'**
+  /// **'Pendiente'**
   String get pending;
 
   ///
@@ -1031,7 +1031,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'En curso'**
+  /// **'En Curso'**
   String get inProgress;
 
   ///
@@ -1043,7 +1043,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Finalizados'**
+  /// **'Finalizado'**
   String get finished;
 
   ///
@@ -1163,7 +1163,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Sabotajes'**
+  /// **'SABOTEA'**
   String get sabotage;
 
   ///
@@ -1349,7 +1349,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡MISIÓN COMPLETADA!'**
+  /// **'MISIÓN CUMPLIDA'**
   String get missionCompleted;
 
   ///
@@ -1421,7 +1421,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'No participaste en esta competencia.\nAquí tienes el podio final:'**
+  /// **'No participaste en este evento'**
   String get didNotParticipate;
 
   ///
@@ -1439,8 +1439,8 @@ abstract class AppLocalizations {
   /// No description provided for @cluesCompleted.
   ///
   /// In es, this message translates to:
-  /// **'{count} Pistas completadas'**
-  String cluesCompleted(String count);
+  /// **'{count} pistas completadas'**
+  String cluesCompleted(Object count);
 
   ///
   ///
@@ -1457,31 +1457,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Error al cargar resultados'**
+  /// **'Error al cargar resultado de apuesta'**
   String get betOutcomeLoadError;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Calculando resultados...'**
+  /// **'Calculando resultado de apuesta...'**
   String get calculatingBetOutcome;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡HAS GANADO LA APUESTA!'**
+  /// **'¡GANASTE LA APUESTA! 🎉'**
   String get wonTheBet;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'HAS PERDIDO LA APUESTA'**
+  /// **'APUESTA PERDIDA 🍀'**
   String get lostTheBet;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Pote total'**
+  /// **'Pozo'**
   String get pool;
 
   ///
@@ -1493,19 +1493,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Pago por ticket'**
+  /// **'Pago/Ticket'**
   String get payoutPerTicket;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Comisión de corredor'**
+  /// **'Com. Runner'**
   String get runnerCommission;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tus ganancias'**
+  /// **'Tus Ganancias'**
   String get yourWinnings;
 
   ///
@@ -1529,19 +1529,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Salir de la competencia?'**
+  /// **'Abandonar Competencia'**
   String get exitCompetitionTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No se perderá tu progreso.'**
+  /// **'¿Estás seguro de que deseas abandonar? Tu progreso se guardará pero no podrás ganar premios si la carrera termina mientras estás fuera.'**
   String get exitCompetitionDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡DESAFÍO COMPLETADO!'**
+  /// **'¡Reto Superado!'**
   String get challengeCompleted;
 
   ///
@@ -1553,13 +1553,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'RANK'**
+  /// **'PUESTO'**
   String get rankLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'TABLA DE POSICIONES EN VIVO'**
+  /// **'TABLA EN VIVO'**
   String get liveLeaderboard;
 
   ///
@@ -1937,7 +1937,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Este campo es obligatorio'**
+  /// **'Campo requerido'**
   String get requiredField;
 
   ///
@@ -2057,7 +2057,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'MÁX'**
+  /// **'Max. Jugadores'**
   String get maxPlayersLabel;
 
   ///
@@ -2279,7 +2279,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cuenta Bloqueada'**
+  /// **'CUENTA BLOQUEADA'**
   String get accountBlocked;
 
   ///
@@ -2291,20 +2291,20 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'REMOVER BAN (ADMIN)'**
+  /// **'Quitar Ban (Admin)'**
   String get removeBanAdmin;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Error del Servidor'**
+  /// **'Error de servidor, reintente'**
   String get serverError;
 
   /// No description provided for @couldNotStartMinigame.
   ///
   /// In es, this message translates to:
-  /// **'No pudimos iniciar el misión. Código: {error}'**
-  String couldNotStartMinigame(String error);
+  /// **'No se pudo iniciar el minijuego: {error}'**
+  String couldNotStartMinigame(Object error);
 
   ///
   ///
@@ -3437,7 +3437,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Misión no implementado'**
+  /// **'Minijuego no implementado aún'**
   String get minigameNotImplemented;
 
   ///
@@ -3485,31 +3485,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Observa la carrera en tiempo real sin participar. Podrás ver el progreso de cada jugador, las pistas resueltas y los eventos que ocurren durante el juego.'**
+  /// **'Puedes ver la carrera en tiempo real, ver quién va ganando y qué está pasando en el feed de actividad en vivo.'**
   String get spectatorTutorialWhatIsDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⚡ Poderes y Sabotajes'**
+  /// **'⚡ Poderes y Sabotaje'**
   String get spectatorTutorialPowers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Compra poderes en la Tienda usando tréboles. Usa tus poderes para sabotear jugadores (congelar, difuminar, etc.) o enviar ayuda (escudos, invisibilidad). Toca un poder de tu inventario para usarlo.'**
+  /// **'Ayuda a tu jugador favorito con escudos o sabotea a sus rivales con hielo, apagones o desenfoque. ¡Compra poderes en la tienda!'**
   String get spectatorTutorialPowersDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'💰 Moneda del Juego'**
+  /// **'🍀 Tréboles'**
   String get spectatorTutorialCurrency;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los tréboles son la moneda del juego. Puedes recargarlos desde la Wallet. Úsalos para comprar poderes y apostar.'**
+  /// **'La moneda oficial de la red. Úsala para comprar poderes y sabotear jugadores. Consíguelos ganando apuestas o comprando en el mall.'**
   String get spectatorTutorialCurrencyDesc;
 
   ///
@@ -4271,7 +4271,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cancelar'**
+  /// **'CANCELAR'**
   String get cancelButton;
 
   ///
@@ -4997,7 +4997,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Defensa en uso'**
+  /// **'OTRA DEFENSA EN USO'**
   String get defenseInUse;
 
   ///
@@ -5124,7 +5124,7 @@ abstract class AppLocalizations {
   ///
   /// In es, this message translates to:
   /// **'Objetivo: {name}'**
-  String targetLabel(String name);
+  String targetLabel(Object name);
 
   ///
   ///
@@ -5285,8 +5285,8 @@ abstract class AppLocalizations {
   /// No description provided for @eventFullDesc.
   ///
   /// In es, this message translates to:
-  /// **'El cupo de jugadores activos ({max}) ha sido alcanzado.'**
-  String eventFullDesc(int max);
+  /// **'El cupo de jugadores activos ({val}) ha sido alcanzado.'**
+  String eventFullDesc(Object val);
 
   ///
   ///
@@ -5537,7 +5537,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ENTRENAMIENTO COMPLETADO!'**
+  /// **'Entrenamiento Completado'**
   String get trainingCompleted;
 
   /// No description provided for @quickShopTitle.
@@ -5549,19 +5549,19 @@ abstract class AppLocalizations {
   /// No description provided for @cloverCollectedMsg.
   ///
   /// In es, this message translates to:
-  /// **'¡Trébol Dorado {current} de {total} recolectado!'**
-  String cloverCollectedMsg(String current, String total);
+  /// **'Has recolectado el trébol {current} de {total}.'**
+  String cloverCollectedMsg(Object current, Object total);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'SIGUIENTE UBICACIÓN'**
+  /// **'PRÓXIMA UBICACIÓN'**
   String get nextLocation;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Has dominado este misión en modo entrenamiento.'**
+  /// **'Has dominado el entrenamiento de este minijuego.'**
   String get masteredMinigameTraining;
 
   ///
@@ -5609,7 +5609,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Has completado todas las misiones!'**
+  /// **'Has completado todas las misiones.'**
   String get allMissionsCompleted;
 
   ///
@@ -5735,7 +5735,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Siguiente misión desbloqueada en el mapa!'**
+  /// **'Misión desbloqueada'**
   String get missionUnlocked;
 
   /// No description provided for @mineDetonated.
@@ -5951,7 +5951,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿CUÁNTO ES EL?'**
+  /// **'CUÁNTO ES'**
   String get howMuchIs;
 
   ///
@@ -6365,7 +6365,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ERROR DE CÁLCULO! -1 Vida'**
+  /// **'¡Error de cálculo! -1 vida'**
   String get calculationErrorMinusLife;
 
   /// No description provided for @incorrectAttemptsLeft.
@@ -6419,7 +6419,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CANCELAR'**
+  /// **'Cancelar'**
   String get cancelLabel;
 
   ///
@@ -6467,25 +6467,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'BRONCE (Básico)'**
+  /// **'Bronce'**
   String get bronzeLevel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'PLATA (Intermedio)'**
+  /// **'Plata'**
   String get silverLevel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ORO (Premium)'**
+  /// **'Oro'**
   String get goldLevel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'GUARDAR PATROCINADOR'**
+  /// **'GUARDAR SPONSOR'**
   String get saveSponsor;
 
   ///
@@ -6623,7 +6623,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Configura los productos que los usuarios pueden canjear.'**
+  /// **'Gestión de imágenes y recursos de marca'**
   String get merchandiseManagementSubtitle;
 
   ///
@@ -6689,31 +6689,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Patrocinador guardado correctamente'**
+  /// **'Sponsor guardado correctamente'**
   String get sponsorSavedSuccessfully;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'FORMATOS RECOMENDADOS'**
+  /// **'Formatos Recomendados'**
   String get recommendedFormats;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Banner: 1200x260 px (ratio 4.6:1), PNG o WebP sin compresión agresiva.'**
+  /// **'Banner: 1200x400px'**
   String get bannerGuideline;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Logo: 512x512 px, PNG con fondo transparente para mejor legibilidad.'**
+  /// **'Logo: 512x512px'**
   String get logoGuideline;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Misión: PNG 64x64 px transparente (obligatorio).'**
+  /// **'Recurso Minijuego: PNG transparente'**
   String get minigameAssetGuideline;
 
   ///
@@ -6725,19 +6725,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Imágenes y Assets'**
+  /// **'Imágenes y Recursos'**
   String get imagesAndAssets;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Nombre de la Marca/Patrocinador'**
+  /// **'Nombre de Marca'**
   String get brandNameLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Activo (Visible en el juego)'**
+  /// **'Activo (visible en juego)'**
   String get activeVisibleInGame;
 
   ///
@@ -6845,7 +6845,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Perdiste'**
+  /// **'Has perdido'**
   String get youLost;
 
   ///
@@ -7388,11 +7388,11 @@ abstract class AppLocalizations {
   /// **'TIEMPO: {seconds}'**
   String timeLabelWithSeconds(String seconds);
 
-  ///
+  /// No description provided for @progressLabel.
   ///
   /// In es, this message translates to:
-  /// **'PROGRESO'**
-  String get progressLabel;
+  /// **'Progreso: {val}%'**
+  String progressLabel(Object val);
 
   ///
   ///
@@ -7409,7 +7409,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cálculo erróneo. Sin vidas.'**
+  /// **'Sin vidas para continuar el cálculo'**
   String get calculationErrorNoLives;
 
   ///
@@ -7517,7 +7517,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'GAME OVER'**
+  /// **'FIN DEL JUEGO'**
   String get gameOverTitle;
 
   /// No description provided for @outOfGlobalLivesWithReason.
@@ -7547,7 +7547,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Para entrar debes escanear el código QR ubicado en la tienda física.'**
+  /// **'Escanea para entrar al evento'**
   String get scanToEnterHint;
 
   ///
@@ -9881,44 +9881,44 @@ abstract class AppLocalizations {
   /// No description provided for @adminImageTooLarge.
   ///
   /// In es, this message translates to:
-  /// **'Imagen demasiado grande'**
+  /// **'Imagen demasiado grande (máx 2MB)'**
   String get adminImageTooLarge;
 
   /// No description provided for @adminImageSelectError.
   ///
   /// In es, this message translates to:
   /// **'Error al seleccionar imagen: {error}'**
-  String adminImageSelectError(String error);
+  String adminImageSelectError(Object error);
 
   /// No description provided for @adminSaveSponsorError.
   ///
   /// In es, this message translates to:
-  /// **'Error al guardar patrocinador: {error}'**
-  String adminSaveSponsorError(String error);
+  /// **'Error al guardar sponsor: {error}'**
+  String adminSaveSponsorError(Object error);
 
   /// No description provided for @adminNewSponsorTitle.
   ///
   /// In es, this message translates to:
-  /// **'Nuevo Patrocinador'**
+  /// **'Nuevo Sponsor'**
   String get adminNewSponsorTitle;
 
   /// No description provided for @adminEditSponsorTitle.
   ///
   /// In es, this message translates to:
-  /// **'Editar Patrocinador'**
+  /// **'Editar Sponsor'**
   String get adminEditSponsorTitle;
 
   /// No description provided for @adminBrandNameHint.
   ///
   /// In es, this message translates to:
-  /// **'Nombre de la marca'**
+  /// **'Ingresa el nombre de la marca'**
   String get adminBrandNameHint;
 
   /// No description provided for @planLabel.
   ///
   /// In es, this message translates to:
-  /// **'Plan'**
-  String get planLabel;
+  /// **'Plan: {plan}'**
+  String planLabel(Object plan);
 
   /// No description provided for @adminBrandLogoLabel.
   ///
@@ -9929,7 +9929,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminBrandLogoDesc.
   ///
   /// In es, this message translates to:
-  /// **'Se muestra en la lista y detalles.'**
+  /// **'Logo que aparece en menús'**
   String get adminBrandLogoDesc;
 
   /// No description provided for @adminAdBannerLabel.
@@ -9941,31 +9941,31 @@ abstract class AppLocalizations {
   /// No description provided for @adminAdBannerDesc.
   ///
   /// In es, this message translates to:
-  /// **'Se muestra durante el juego.'**
+  /// **'Banner que aparece en el juego'**
   String get adminAdBannerDesc;
 
   /// No description provided for @adminCriticalRequirement.
   ///
   /// In es, this message translates to:
-  /// **'Requisito Crítico'**
+  /// **'REQUISITO CRÍTICO'**
   String get adminCriticalRequirement;
 
   /// No description provided for @adminMinigamePngRequirement.
   ///
   /// In es, this message translates to:
-  /// **'Debe ser PNG transparente.'**
+  /// **'Los recursos de minijuegos DEBEN ser PNG transparentes'**
   String get adminMinigamePngRequirement;
 
   /// No description provided for @adminMinigameAssetLabel.
   ///
   /// In es, this message translates to:
-  /// **'Asset de Minijuego'**
+  /// **'Recurso de Minijuego'**
   String get adminMinigameAssetLabel;
 
   /// No description provided for @adminMinigameAssetDesc.
   ///
   /// In es, this message translates to:
-  /// **'Elemento interactivo en el minijuego.'**
+  /// **'Recurso usado en minijuegos'**
   String get adminMinigameAssetDesc;
 
   /// No description provided for @adminTapToUpload.
@@ -9983,7 +9983,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminUploadBannerToPreview.
   ///
   /// In es, this message translates to:
-  /// **'Sube un banner para ver la previa'**
+  /// **'Sube un banner para ver la vista previa'**
   String get adminUploadBannerToPreview;
 
   /// No description provided for @adminErrorLoadingSponsors.
@@ -10007,55 +10007,55 @@ abstract class AppLocalizations {
   /// No description provided for @adminVerifyAndCredit.
   ///
   /// In es, this message translates to:
-  /// **'Verificar y Abonar'**
+  /// **'Verificar y Acreditar'**
   String get adminVerifyAndCredit;
 
   /// No description provided for @adminVerifyAndCreditDesc.
   ///
   /// In es, this message translates to:
-  /// **'Se verificará el pago en Stripe y se abonará el saldo al usuario.'**
+  /// **'Verifica el pago en Stripe y acredita los tréboles'**
   String get adminVerifyAndCreditDesc;
 
   /// No description provided for @adminVerifyStripeWarning.
   ///
   /// In es, this message translates to:
-  /// **'Asegúrese de que el ID de sesión sea correcto.'**
+  /// **'Atención: Verifica cuidadosamente en el dashboard de Stripe'**
   String get adminVerifyStripeWarning;
 
   /// No description provided for @adminVerifyingStripe.
   ///
   /// In es, this message translates to:
-  /// **'Verificando en Stripe...'**
+  /// **'Verificando con Stripe...'**
   String get adminVerifyingStripe;
 
   /// No description provided for @adminStripeSuccess.
   ///
   /// In es, this message translates to:
-  /// **'Pago verificado con éxito'**
+  /// **'Pago de Stripe verificado'**
   String get adminStripeSuccess;
 
   /// No description provided for @adminStripeFailed.
   ///
   /// In es, this message translates to:
-  /// **'Fallo en la verificación de Stripe'**
+  /// **'Verificación de Stripe fallida'**
   String get adminStripeFailed;
 
   /// No description provided for @adminStripeStatus.
   ///
   /// In es, this message translates to:
-  /// **'Estado: {status}'**
-  String adminStripeStatus(String status);
+  /// **'Estado de Stripe: {status}'**
+  String adminStripeStatus(Object status);
 
   /// No description provided for @adminCopied.
   ///
   /// In es, this message translates to:
-  /// **'Copiado: {text}'**
-  String adminCopied(String text);
+  /// **'Copiado: {label}'**
+  String adminCopied(Object label);
 
   /// No description provided for @adminLongPressCopy.
   ///
   /// In es, this message translates to:
-  /// **'Mantén presionado para copiar ID'**
+  /// **'Mantén presionado para copiar'**
   String get adminLongPressCopy;
 
   /// No description provided for @adminCloseLabel.
@@ -10145,19 +10145,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminVerifyBeforeComplete.
   ///
   /// In es, this message translates to:
-  /// **'Verificar antes de completar'**
+  /// **'Verifica el pago antes de completar'**
   String get adminVerifyBeforeComplete;
 
   /// No description provided for @adminCreditManually.
   ///
   /// In es, this message translates to:
-  /// **'Abonar Manualmente'**
+  /// **'Acreditar Manualmente'**
   String get adminCreditManually;
 
   /// No description provided for @adminViewStripeInvoice.
   ///
   /// In es, this message translates to:
-  /// **'Ver Factura Stripe'**
+  /// **'Ver Factura de Stripe'**
   String get adminViewStripeInvoice;
 
   /// No description provided for @adminStatusAll.
@@ -11173,6 +11173,732 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Actualización exitosa'**
   String get updateSuccessful;
+
+  /// No description provided for @searchAddressHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar dirección...'**
+  String get searchAddressHint;
+
+  /// No description provided for @selectLocationWithinCountryError.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona una ubicación dentro del país'**
+  String get selectLocationWithinCountryError;
+
+  /// No description provided for @selectThisLocationButton.
+  ///
+  /// In es, this message translates to:
+  /// **'SELECCIONAR ESTA UBICACIÓN'**
+  String get selectThisLocationButton;
+
+  /// No description provided for @liveBetsPotTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'POTE DE APUESTAS EN VIVO'**
+  String get liveBetsPotTitle;
+
+  /// No description provided for @bettorsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Apostadores'**
+  String get bettorsLabel;
+
+  /// No description provided for @ticketsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tickets'**
+  String get ticketsLabel;
+
+  /// No description provided for @noBetsYet.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin apuestas aún'**
+  String get noBetsYet;
+
+  /// No description provided for @betOnLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Apostó a'**
+  String get betOnLabel;
+
+  /// No description provided for @racerLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Corredor'**
+  String get racerLabel;
+
+  /// No description provided for @prizeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Premio'**
+  String get prizeLabel;
+
+  /// No description provided for @bettingCommissionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Comisión de Apuestas'**
+  String get bettingCommissionLabel;
+
+  /// No description provided for @bettingBreakdownTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'DESGLOSE DE APUESTAS'**
+  String get bettingBreakdownTitle;
+
+  /// No description provided for @noBetsInEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'No hubieron apuestas en este evento.'**
+  String get noBetsInEvent;
+
+  /// No description provided for @wonLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'GANÓ'**
+  String get wonLabel;
+
+  /// No description provided for @lostLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'PERDIÓ'**
+  String get lostLabel;
+
+  /// No description provided for @distributionPendingDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'La distribución está pendiente hasta que termine la carrera'**
+  String get distributionPendingDesc;
+
+  /// No description provided for @distributionInstructions.
+  ///
+  /// In es, this message translates to:
+  /// **'Instrucciones para la distribución'**
+  String get distributionInstructions;
+
+  /// No description provided for @loadingResultsError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al cargar resultados: {error}'**
+  String loadingResultsError(Object error);
+
+  /// No description provided for @bettingPotTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'POTE DE APUESTAS'**
+  String get bettingPotTitle;
+
+  /// No description provided for @competitionPotTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'POTE DE COMPETENCIA'**
+  String get competitionPotTitle;
+
+  /// No description provided for @winnersPodiumTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PODIO DE GANADORES'**
+  String get winnersPodiumTitle;
+
+  /// No description provided for @positionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Posición #{rank}'**
+  String positionLabel(Object rank);
+
+  /// No description provided for @betAmountLabelShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Apostado'**
+  String get betAmountLabelShort;
+
+  /// No description provided for @noParticipantsOrRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay participantes ni solicitudes.'**
+  String get noParticipantsOrRequests;
+
+  /// No description provided for @searchByNameOrEmailHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o email...'**
+  String get searchByNameOrEmailHint;
+
+  /// No description provided for @pendingRequestsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitudes Pendientes'**
+  String get pendingRequestsTitle;
+
+  /// No description provided for @approveAllButton.
+  ///
+  /// In es, this message translates to:
+  /// **'ACEPTAR TODOS'**
+  String get approveAllButton;
+
+  /// No description provided for @enrolledParticipantsRanking.
+  ///
+  /// In es, this message translates to:
+  /// **'Participantes Inscritos (Ranking)'**
+  String get enrolledParticipantsRanking;
+
+  /// No description provided for @noEnrolledYet.
+  ///
+  /// In es, this message translates to:
+  /// **'Nadie inscrito aún.'**
+  String get noEnrolledYet;
+
+  /// No description provided for @noCluesConfigured.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay pistas configuradas para este evento.'**
+  String get noCluesConfigured;
+
+  /// No description provided for @viewQR.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver QR'**
+  String get viewQR;
+
+  /// No description provided for @clueTypeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista: {label}'**
+  String clueTypeLabel(Object label);
+
+  /// No description provided for @viewEventQR.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver QR del Evento'**
+  String get viewEventQR;
+
+  /// No description provided for @saveAllQRsPDF.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar Todos los QRs (PDF)'**
+  String get saveAllQRsPDF;
+
+  /// No description provided for @prizesConfigTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración de Premios'**
+  String get prizesConfigTitle;
+
+  /// No description provided for @winnersCountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad de Ganadores:'**
+  String get winnersCountLabel;
+
+  /// No description provided for @storeAndPricesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda y Precios'**
+  String get storeAndPricesTitle;
+
+  /// No description provided for @playerPricesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios Jugadores'**
+  String get playerPricesLabel;
+
+  /// No description provided for @spectatorPricesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios Espectadores'**
+  String get spectatorPricesLabel;
+
+  /// No description provided for @selectOnMapButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar en Mapa'**
+  String get selectOnMapButton;
+
+  /// No description provided for @qrStationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Estación QR (Tablets)'**
+  String get qrStationTitle;
+
+  /// No description provided for @stationCodeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Código de Estación'**
+  String get stationCodeLabel;
+
+  /// No description provided for @copyCodeButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar código'**
+  String get copyCodeButton;
+
+  /// No description provided for @codeCopiedMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Código copiado'**
+  String get codeCopiedMessage;
+
+  /// No description provided for @noStoresRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay tiendas registradas'**
+  String get noStoresRegistered;
+
+  /// No description provided for @onlineEventLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'EVENTO ONLINE'**
+  String get onlineEventLabel;
+
+  /// No description provided for @onSiteEventLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'EVENTO PRESENCIAL'**
+  String get onSiteEventLabel;
+
+  /// No description provided for @automatedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'AUTOMATIZADO'**
+  String get automatedLabel;
+
+  /// No description provided for @titleLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get titleLabel;
+
+  /// No description provided for @sponsorsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrocinadores'**
+  String get sponsorsLabel;
+
+  /// No description provided for @sponsorsActiveDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Sponsors activos habilitados en este evento'**
+  String get sponsorsActiveDesc;
+
+  /// No description provided for @noSponsorsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin patrocinadores en este evento'**
+  String get noSponsorsDesc;
+
+  /// No description provided for @onlySpecificSponsors.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo ciertos patrocinadores'**
+  String get onlySpecificSponsors;
+
+  /// No description provided for @selectSponsorsManualDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona manualmente los sponsors'**
+  String get selectSponsorsManualDesc;
+
+  /// No description provided for @activateSponsorsFirstDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa patrocinadores primero'**
+  String get activateSponsorsFirstDesc;
+
+  /// No description provided for @noActiveSponsorsAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay sponsors activos disponibles'**
+  String get noActiveSponsorsAvailable;
+
+  /// No description provided for @pinLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'PIN (6 dígitos)'**
+  String get pinLabel;
+
+  /// No description provided for @mustBe6DigitsError.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe tener 6 dígitos'**
+  String get mustBe6DigitsError;
+
+  /// No description provided for @entryFeeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio Entrada'**
+  String get entryFeeLabel;
+
+  /// No description provided for @zeroForFreeDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'0 para GRATIS'**
+  String get zeroForFreeDesc;
+
+  /// No description provided for @betPriceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio Apuesta'**
+  String get betPriceLabel;
+
+  /// No description provided for @pricesOverrideDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Estos precios sobrescriben los valores por defecto de los poderes en este evento.'**
+  String get pricesOverrideDesc;
+
+  /// No description provided for @victoryClueLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista de Victoria / Final'**
+  String get victoryClueLabel;
+
+  /// No description provided for @locationNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de Ubicación'**
+  String get locationNameLabel;
+
+  /// No description provided for @storeQRLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'QR de Tienda'**
+  String get storeQRLabel;
+
+  /// No description provided for @shareCodeWithOperatorsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparte este código con los operadores de las tablets.'**
+  String get shareCodeWithOperatorsDesc;
+
+  /// No description provided for @generateCodeButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar Código'**
+  String get generateCodeButton;
+
+  /// No description provided for @regenerateCodeButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Regenerar Código'**
+  String get regenerateCodeButton;
+
+  /// No description provided for @saveChangesButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar Cambios'**
+  String get saveChangesButton;
+
+  /// No description provided for @eventNotEditableLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento No Editable'**
+  String get eventNotEditableLabel;
+
+  /// No description provided for @activeStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'En Curso'**
+  String get activeStatus;
+
+  /// No description provided for @completedStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Completado'**
+  String get completedStatus;
+
+  /// No description provided for @blockedStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloqueado'**
+  String get blockedStatus;
+
+  /// No description provided for @mustBeInEventToBuy.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes estar en un evento para comprar.'**
+  String get mustBeInEventToBuy;
+
+  /// No description provided for @notEnoughCoins.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes suficientes monedas.'**
+  String get notEnoughCoins;
+
+  /// No description provided for @outOfLives.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Te has quedado sin vidas!'**
+  String get outOfLives;
+
+  /// No description provided for @buyLivesToContinue.
+  ///
+  /// In es, this message translates to:
+  /// **'Compra vidas en la tienda para seguir jugando'**
+  String get buyLivesToContinue;
+
+  /// No description provided for @buyCoinsButton.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPRAR MONEDAS'**
+  String get buyCoinsButton;
+
+  /// No description provided for @buyLivesButton.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPRAR VIDAS'**
+  String get buyLivesButton;
+
+  /// No description provided for @exitButton.
+  ///
+  /// In es, this message translates to:
+  /// **'SALIR'**
+  String get exitButton;
+
+  /// No description provided for @accountBlockedMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.'**
+  String get accountBlockedMsg;
+
+  /// No description provided for @protectYourself.
+  ///
+  /// In es, this message translates to:
+  /// **'PROTÉGETE'**
+  String get protectYourself;
+
+  /// No description provided for @noDefensePowers.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin poderes defensivos'**
+  String get noDefensePowers;
+
+  /// No description provided for @noAttackPowers.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin poderes de ataque'**
+  String get noAttackPowers;
+
+  /// No description provided for @whoDoYouChoose.
+  ///
+  /// In es, this message translates to:
+  /// **'¿A QUIÉN ELIGES?'**
+  String get whoDoYouChoose;
+
+  /// No description provided for @multiplePlayersSamePos.
+  ///
+  /// In es, this message translates to:
+  /// **'Varios jugadores en la misma posición'**
+  String get multiplePlayersSamePos;
+
+  /// No description provided for @leaderLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'LÍDER'**
+  String get leaderLabel;
+
+  /// No description provided for @powerError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al usar el poder'**
+  String get powerError;
+
+  /// No description provided for @eventFull.
+  ///
+  /// In es, this message translates to:
+  /// **'¡EVENTO LLENO!'**
+  String get eventFull;
+
+  /// No description provided for @eventFullSpectatorDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'No te preocupes, aún puedes vivir la experiencia desde el modo espectador.'**
+  String get eventFullSpectatorDesc;
+
+  /// No description provided for @playerLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugador'**
+  String get playerLabel;
+
+  /// No description provided for @calculatingBetOutcomeSmall.
+  ///
+  /// In es, this message translates to:
+  /// **'Calculando apuesta...'**
+  String get calculatingBetOutcomeSmall;
+
+  /// No description provided for @bettorLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Apostador'**
+  String get bettorLabel;
+
+  /// No description provided for @betLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuesta'**
+  String get betLabel;
+
+  /// No description provided for @earningsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganancias'**
+  String get earningsLabel;
+
+  /// No description provided for @you.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get you;
+
+  /// No description provided for @visitShopToGetMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Visita la tienda para obtener más'**
+  String get visitShopToGetMore;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan'**
+  String get planTitle;
+
+  /// No description provided for @cluesTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Pistas'**
+  String get cluesTab;
+
+  /// No description provided for @participantsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Participantes'**
+  String get participantsTab;
+
+  /// No description provided for @storesTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiendas'**
+  String get storesTab;
+
+  /// No description provided for @financialsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Finanzas'**
+  String get financialsTab;
+
+  /// No description provided for @editEventLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Evento'**
+  String get editEventLabel;
+
+  /// No description provided for @prizesConfigLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Config. Premios'**
+  String get prizesConfigLabel;
+
+  /// No description provided for @prizesConfigDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura los premios para los ganadores'**
+  String get prizesConfigDesc;
+
+  /// No description provided for @totalPrizePoolLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pozo Total de Premios'**
+  String get totalPrizePoolLabel;
+
+  /// No description provided for @platformFeeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Comisión Plataforma'**
+  String get platformFeeLabel;
+
+  /// No description provided for @distributionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Distribución'**
+  String get distributionLabel;
+
+  /// No description provided for @distributionDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se reparten los premios entre los ganadores'**
+  String get distributionDesc;
+
+  /// No description provided for @addStoreButton.
+  ///
+  /// In es, this message translates to:
+  /// **'AGREGAR TIENDA'**
+  String get addStoreButton;
+
+  /// No description provided for @addClueButton.
+  ///
+  /// In es, this message translates to:
+  /// **'AGREGAR PISTA'**
+  String get addClueButton;
+
+  /// No description provided for @eventUpdatedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento actualizado correctamente'**
+  String get eventUpdatedSuccess;
+
+  /// No description provided for @eventUpdateError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al actualizar el evento'**
+  String get eventUpdateError;
+
+  /// No description provided for @confirmDeleteStoreTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar Tienda?'**
+  String get confirmDeleteStoreTitle;
+
+  /// No description provided for @confirmDeleteStoreMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Estás seguro de que deseas eliminar esta tienda?'**
+  String get confirmDeleteStoreMessage;
+
+  /// No description provided for @deleteButton.
+  ///
+  /// In es, this message translates to:
+  /// **'ELIMINAR'**
+  String get deleteButton;
+
+  /// No description provided for @storeDeletedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda eliminada correctamente'**
+  String get storeDeletedSuccess;
+
+  /// No description provided for @storeDeleteError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al eliminar la tienda'**
+  String get storeDeleteError;
+
+  /// No description provided for @allRequestsApprovedSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las solicitudes aprobadas correctamente'**
+  String get allRequestsApprovedSuccess;
+
+  /// No description provided for @approveError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al aprobar solicitud'**
+  String get approveError;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PROGRESO'**
+  String get progressTitle;
 }
 
 class _AppLocalizationsDelegate
