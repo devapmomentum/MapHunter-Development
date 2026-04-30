@@ -7221,5 +7221,13 @@
   "progressTitle": "PROGRESS",
   "@progressTitle": {},
   "myself": "Myself",
-  "loadingRivalsError": "loading rivals"
+  "@myself": {},
+  "loadingRivalsError": "loading rivals",
+  "@loadingRivalsError": {},
+  "debugInfo": "Debug Info",
+  "@debugInfo": {},
+  "okButton": "OK",
+  "@okButton": {},
+  "gatewayLabel": "Gateway",
+  "@gatewayLabel": {}
 }

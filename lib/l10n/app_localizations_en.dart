@@ -6421,4 +6421,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadingRivalsError => 'loading rivals';
+
+  @override
+  String get debugInfo => 'Debug Info';
+
+  @override
+  String get okButton => 'OK';
+
+  @override
+  String get gatewayLabel => 'Gateway';
 }

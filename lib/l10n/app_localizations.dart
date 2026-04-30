@@ -11929,6 +11929,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'cargando rivales'**
   String get loadingRivalsError;
+
+  /// No description provided for @debugInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Información de Depuración'**
+  String get debugInfo;
+
+  /// No description provided for @okButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get okButton;
+
+  /// No description provided for @gatewayLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasarela'**
+  String get gatewayLabel;
 }
 
 class _AppLocalizationsDelegate

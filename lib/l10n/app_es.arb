@@ -7217,5 +7217,13 @@
   "progressTitle": "PROGRESO",
   "@progressTitle": {},
   "myself": "Mí mismo",
-  "loadingRivalsError": "cargando rivales"
+  "@myself": {},
+  "loadingRivalsError": "cargando rivales",
+  "@loadingRivalsError": {},
+  "debugInfo": "Información de Depuración",
+  "@debugInfo": {},
+  "okButton": "Aceptar",
+  "@okButton": {},
+  "gatewayLabel": "Pasarela",
+  "@gatewayLabel": {}
 }

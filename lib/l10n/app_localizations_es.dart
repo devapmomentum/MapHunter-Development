@@ -6444,4 +6444,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loadingRivalsError => 'cargando rivales';
+
+  @override
+  String get debugInfo => 'Información de Depuración';
+
+  @override
+  String get okButton => 'Aceptar';
+
+  @override
+  String get gatewayLabel => 'Pasarela';
 }
