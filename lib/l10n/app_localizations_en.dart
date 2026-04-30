@@ -391,6 +391,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'LOGOUT';
 
   @override
+  String get continueAsAdmin => 'CONTINUE AS ADMIN';
+
+  @override
   String get cancel => 'Cancel';
 
   @override
@@ -1417,6 +1420,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get underMaintenance => 'Under Maintenance';
+
+  @override
+  String get appMaintenanceDesc =>
+      'The application is temporarily under maintenance.\nPlease try again in a few minutes.';
 
   @override
   String get maintenanceMessage =>
@@ -6408,4 +6415,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressTitle => 'PROGRESS';
+
+  @override
+  String get myself => 'Myself';
+
+  @override
+  String get loadingRivalsError => 'loading rivals';
 }

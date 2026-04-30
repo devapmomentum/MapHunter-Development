@@ -471,9 +471,9 @@
     "description": ""
   },
   "logout": "CERRAR SESIÓN",
-  "@logout": {
-    "description": ""
-  },
+  "@logout": {},
+  "continueAsAdmin": "CONTINUAR COMO ADMIN",
+  "@continueAsAdmin": {},
   "cancel": "Cancelar",
   "@cancel": {
     "description": ""
@@ -1771,9 +1771,9 @@
     "description": ""
   },
   "underMaintenance": "En Mantenimiento",
-  "@underMaintenance": {
-    "description": ""
-  },
+  "@underMaintenance": {},
+  "appMaintenanceDesc": "La aplicación está en mantenimiento temporalmente.\nIntenta nuevamente en unos minutos.",
+  "@appMaintenanceDesc": {},
   "maintenanceMessage": "El sistema de recargas está temporalmente en mantenimiento.\n\nPronto estará disponible nuevamente. Disculpa las molestias.",
   "@maintenanceMessage": {
     "description": ""
@@ -7215,5 +7215,7 @@
   "approveError": "Error al aprobar solicitud",
   "@approveError": {},
   "progressTitle": "PROGRESO",
-  "@progressTitle": {}
+  "@progressTitle": {},
+  "myself": "Mí mismo",
+  "loadingRivalsError": "cargando rivales"
 }

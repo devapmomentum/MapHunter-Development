@@ -637,7 +637,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         debugPrint("Error cargando rivales: $e");
         showGameSnackBar(context,
             title: AppLocalizations.of(context)!.errorTitle,
-            message: '${AppLocalizations.of(context)!.errorTitle} cargando rivales: $e',
+            message: '${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.loadingRivalsError}: $e',
             isError: true);
       }
     } else {
@@ -649,7 +649,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
             isError: true);
         return;
       }
-      _executePower(item, myGamePlayerId, "Mí mismo",
+      _executePower(item, myGamePlayerId, AppLocalizations.of(context)!.myself,
           isOffensive: false,
           effectProvider: effectProvider,
           gameProvider: gameProvider);
@@ -881,7 +881,9 @@ class _AttackSuccessDialogState extends State<_AttackSuccessDialog>
                     child: Text(
                       widget.item == null
                           ? AppLocalizations.of(context)!.attackSent
-                          : '¡${widget.item!.id == "extra_life" || widget.item!.id == "shield" ? AppLocalizations.of(context)!.usedLabel : AppLocalizations.of(context)!.launchedLabel}!',
+                          : (widget.item!.id == "extra_life" || widget.item!.id == "shield" 
+                              ? AppLocalizations.of(context)!.usedLabel 
+                              : AppLocalizations.of(context)!.launchedLabel),
                       style: const TextStyle(
                         color: AppTheme.accentGold,
                         fontSize: 20,

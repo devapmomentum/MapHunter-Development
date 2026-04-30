@@ -91,7 +91,7 @@ Future<void> main() async {
     // Detectar idioma usando la variable global sincronizada
     final isEn = globalLanguageCode == 'en';
 
-    final String title = isEn ? 'UPS! SOMETHING FAILED' : 'UPS! ALGO FALLÓ';
+    final String title = isEn ? 'UPS! SOMETHING FAILED' : '¡UPS! ALGO FALLÓ';
     final String subtitle = isEn ? 'ANOMALY DETECTED' : 'ANOMALÍA DETECTADA';
     final String buttonText = isEn ? 'RETRY' : 'REINTENTAR';
 

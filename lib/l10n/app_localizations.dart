@@ -794,11 +794,17 @@ abstract class AppLocalizations {
   /// **'CAMBIAR MODO'**
   String get changeMode;
 
-  ///
+  /// No description provided for @logout.
   ///
   /// In es, this message translates to:
   /// **'CERRAR SESIÓN'**
   String get logout;
+
+  /// No description provided for @continueAsAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'CONTINUAR COMO ADMIN'**
+  String get continueAsAdmin;
 
   ///
   ///
@@ -2732,11 +2738,17 @@ abstract class AppLocalizations {
   /// **'TRÉBOLES:'**
   String get trebolesTitle;
 
-  ///
+  /// No description provided for @underMaintenance.
   ///
   /// In es, this message translates to:
   /// **'En Mantenimiento'**
   String get underMaintenance;
+
+  /// No description provided for @appMaintenanceDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'La aplicación está en mantenimiento temporalmente.\nIntenta nuevamente en unos minutos.'**
+  String get appMaintenanceDesc;
 
   ///
   ///
@@ -11905,6 +11917,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'PROGRESO'**
   String get progressTitle;
+
+  /// No description provided for @myself.
+  ///
+  /// In es, this message translates to:
+  /// **'Mí mismo'**
+  String get myself;
+
+  /// No description provided for @loadingRivalsError.
+  ///
+  /// In es, this message translates to:
+  /// **'cargando rivales'**
+  String get loadingRivalsError;
 }
 
 class _AppLocalizationsDelegate
