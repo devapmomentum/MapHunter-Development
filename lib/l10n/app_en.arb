@@ -392,6 +392,8 @@
   "@congelado": {
     "description": ""
   },
+  "frozenEffectTitle": "FROZEN!",
+  "@frozenEffectTitle": {},
   "frio": "COLD",
   "@frio": {
     "description": ""
@@ -1584,7 +1586,7 @@
   "@instrSlidingPuzzle": {
     "description": ""
   },
-  "instrTicTacToe": "Beat the Noughts and Crosses",
+  "instrTicTacToe": "Tic Tac Toe",
   "@instrTicTacToe": {
     "description": ""
   },
@@ -5100,11 +5102,11 @@
   "@levelLabelShort": {
     "description": ""
   },
-  "ticTacToeTitle": "BEAT THE AI (Tic Tac Toe)",
+  "ticTacToeTitle": "TIC TAC TOE",
   "@ticTacToeTitle": {
     "description": ""
   },
-  "aiWinReason": "The AI has defeated you!",
+  "aiWinReason": "Tic Tac Toe has defeated you!",
   "@aiWinReason": {
     "description": ""
   },

@@ -392,6 +392,8 @@
   "@congelado": {
     "description": ""
   },
+  "frozenEffectTitle": "¡CONGELADO!",
+  "@frozenEffectTitle": {},
   "frio": "FRÍO",
   "@frio": {
     "description": ""
@@ -1584,7 +1586,7 @@
   "@instrSlidingPuzzle": {
     "description": ""
   },
-  "instrTicTacToe": "Gana a la Vieja",
+  "instrTicTacToe": "Tic Tac Toe",
   "@instrTicTacToe": {
     "description": ""
   },
@@ -5074,7 +5076,7 @@
   "@levelLabelShort": {
     "description": ""
   },
-  "ticTacToeTitle": "GANA A LA VIEJA (Tic Tac Toe)",
+  "ticTacToeTitle": "TIC TAC TOE",
   "@ticTacToeTitle": {
     "description": ""
   },

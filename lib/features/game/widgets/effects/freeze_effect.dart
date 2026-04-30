@@ -174,7 +174,7 @@ class _FreezeEffectState extends State<FreezeEffect>
                         ],
                       ),
                       child: Text(
-                        '¡${AppLocalizations.of(context)?.congelado.toUpperCase() ?? 'CONGELADO'}!',
+                        AppLocalizations.of(context)?.frozenEffectTitle.toUpperCase() ?? 'FROZEN!',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           color: Colors.white,

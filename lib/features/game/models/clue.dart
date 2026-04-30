@@ -90,7 +90,7 @@ enum PuzzleType {
   String get label {
     switch (this) {
       case PuzzleType.ticTacToe:
-        return '❌⭕ La Vieja (Tic Tac Toe)';
+        return '❌⭕ Tic Tac Toe';
       case PuzzleType.hangman:
         return '🔤 El Ahorcado';
       case PuzzleType.slidingPuzzle:

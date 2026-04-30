@@ -328,6 +328,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get congelado => 'FROZEN';
 
   @override
+  String get frozenEffectTitle => 'FROZEN!';
+
+  @override
   String get frio => 'COLD';
 
   @override
@@ -1269,7 +1272,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get instrSlidingPuzzle => 'Sort the numbers (1 to 8)';
 
   @override
-  String get instrTicTacToe => 'Beat the Noughts and Crosses';
+  String get instrTicTacToe => 'Tic Tac Toe';
 
   @override
   String get instrHangman => 'Guess the word';
@@ -3926,10 +3929,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get levelLabelShort => 'LEVEL';
 
   @override
-  String get ticTacToeTitle => 'BEAT THE AI (Tic Tac Toe)';
+  String get ticTacToeTitle => 'TIC TAC TOE';
 
   @override
-  String get aiWinReason => 'The AI has defeated you!';
+  String get aiWinReason => 'Tic Tac Toe has defeated you!';
 
   @override
   String get capitalOfThisFlag => 'The capital of this flag:';

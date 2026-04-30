@@ -674,6 +674,12 @@ abstract class AppLocalizations {
   /// **'CONGELADO'**
   String get congelado;
 
+  /// No description provided for @frozenEffectTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¡CONGELADO!'**
+  String get frozenEffectTitle;
+
   ///
   ///
   /// In es, this message translates to:
@@ -2453,7 +2459,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Gana a la Vieja'**
+  /// **'Tic Tac Toe'**
   String get instrTicTacToe;
 
   ///
@@ -7295,7 +7301,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'GANA A LA VIEJA (Tic Tac Toe)'**
+  /// **'TIC TAC TOE'**
   String get ticTacToeTitle;
 
   ///
