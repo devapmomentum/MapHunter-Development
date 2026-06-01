@@ -1,6 +1,6 @@
-﻿{
+{
   "@@locale": "es",
-  "languageChanged": "Idioma cambiado a EspaÃ±ol",
+  "languageChanged": "Idioma cambiado a Español",
   "@languageChanged": {
     "description": ""
   },
@@ -12,15 +12,15 @@
   "@emailLabel": {
     "description": ""
   },
-  "passwordLabel": "CONTRASEÃ‘A",
+  "passwordLabel": "CONTRASEÑA",
   "@passwordLabel": {
     "description": ""
   },
-  "forgotPassword": "Â¿Â¿Olvidaste tu contraseÃ±a?",
+  "forgotPassword": "¿¿Olvidaste tu contraseña?",
   "@forgotPassword": {
     "description": ""
   },
-  "loginButton": "INICIAR SESIÃ“N",
+  "loginButton": "INICIAR SESIÓN",
   "@loginButton": {
     "description": ""
   },
@@ -32,23 +32,23 @@
   "@progress": {
     "description": ""
   },
-  "raceStart": "Â¡Â¡La carrera comienza! ðŸƒðŸ’¨",
+  "raceStart": "¡¡La carrera comienza! 🏃💨",
   "@raceStart": {
     "description": ""
   },
-  "raceFinish": "Â¡Â¡META ALCANZADA! ðŸŽ‰",
+  "raceFinish": "¡¡META ALCANZADA! 🎉",
   "@raceFinish": {
     "description": ""
   },
-  "raceLeader": "Â¡Vas LÃDER! ðŸ†",
+  "raceLeader": "¡Vas LÍDER! 🏆",
   "@raceLeader": {
     "description": ""
   },
-  "raceClose": "Â¡Te estÃ¡s acercando!",
+  "raceClose": "¡Te estás acercando!",
   "@raceClose": {
     "description": ""
   },
-  "raceProgress": "Pista {current} de {total}. Â¡Sigue asÃ­! ðŸš€",
+  "raceProgress": "Pista {current} de {total}. ¡Sigue así! 🚀",
   "@raceProgress": {
     "description": "Progreso en la carrera actual",
     "placeholders": {
@@ -64,11 +64,11 @@
   "@objective": {
     "description": ""
   },
-  "findLocation": "Encuentra la ubicaciÃ³n...",
+  "findLocation": "Encuentra la ubicación...",
   "@findLocation": {
     "description": ""
   },
-  "searchingGps": "Buscando seÃ±al GPS... Esto puede tardar unos segundos dependiendo de tu ubicaciÃ³n.",
+  "searchingGps": "Buscando señal GPS... Esto puede tardar unos segundos dependiendo de tu ubicación.",
   "@searchingGps": {
     "description": ""
   },
@@ -76,11 +76,11 @@
   "@scanNow": {
     "description": ""
   },
-  "loadingPhrases": "Calibrando brÃºjula...,Descifrando mapas antiguos...,Escondiendo tesoros...,Convocando a los espÃ­ritus...,Afilando espadas...",
+  "loadingPhrases": "Calibrando brújula...,Descifrando mapas antiguos...,Escondiendo tesoros...,Convocando a los espíritus...,Afilando espadas...",
   "@loadingPhrases": {
     "description": ""
   },
-  "treasureHunt": "BÃºsqueda del tesoro â˜˜ï¸",
+  "treasureHunt": "Búsqueda del tesoro ☘️",
   "@treasureHunt": {
     "description": ""
   },
@@ -88,23 +88,23 @@
   "@emailHint": {
     "description": ""
   },
-  "emailInvalid": "Email invÃ¡lido",
+  "emailInvalid": "Email inválido",
   "@emailInvalid": {
     "description": ""
   },
-  "passwordHint": "Ingresa tu contraseÃ±a",
+  "passwordHint": "Ingresa tu contraseña",
   "@passwordHint": {
     "description": ""
   },
-  "passwordTooShort": "MÃ­nimo 6 caracteres",
+  "passwordTooShort": "Mínimo 6 caracteres",
   "@passwordTooShort": {
     "description": ""
   },
-  "tutorialWelcomeTitle": "Â¡BIENVENIDO AGENTE!",
+  "tutorialWelcomeTitle": "¡BIENVENIDO AGENTE!",
   "@tutorialWelcomeTitle": {
     "description": ""
   },
-  "tutorialWelcomeDesc": "EstÃ¡s dentro del Protocolo Asthoria. Tu objetivo: recolectar los TrÃ©boles Dorados antes que tus rivales.",
+  "tutorialWelcomeDesc": "Estás dentro del Protocolo Asthoria. Tu objetivo: recolectar los Tréboles Dorados antes que tus rivales.",
   "@tutorialWelcomeDesc": {
     "description": ""
   },
@@ -112,7 +112,7 @@
   "@tutorialBaseTitle": {
     "description": ""
   },
-  "tutorialBaseDesc": "AquÃ­ verÃ¡s tu progreso, vidas y el acceso a todas las secciones del sistema: Pistas, Inventario y Ranking.",
+  "tutorialBaseDesc": "Aquí verás tu progreso, vidas y el acceso a todas las secciones del sistema: Pistas, Inventario y Ranking.",
   "@tutorialBaseDesc": {
     "description": ""
   },
@@ -120,7 +120,7 @@
   "@tutorialCluesTitle": {
     "description": ""
   },
-  "tutorialCluesDesc": "Cada punto el mapa es una pista. Algunas son online (hackeo directo) y otras fÃ­sicas (debes buscar el QR real).",
+  "tutorialCluesDesc": "Cada punto el mapa es una pista. Algunas son online (hackeo directo) y otras físicas (debes buscar el QR real).",
   "@tutorialCluesDesc": {
     "description": ""
   },
@@ -128,7 +128,7 @@
   "@tutorialRaceTitle": {
     "description": ""
   },
-  "tutorialRaceDesc": "Observa la pista superior: muestra en tiempo real tu posiciÃ³n respecto a los demÃ¡s jugadores. Â¡No te dejes alcanzar!",
+  "tutorialRaceDesc": "Observa la pista superior: muestra en tiempo real tu posición respecto a los demás jugadores. ¡No te dejes alcanzar!",
   "@tutorialRaceDesc": {
     "description": ""
   },
@@ -136,7 +136,7 @@
   "@tutorialShopTitle": {
     "description": ""
   },
-  "tutorialShopDesc": "Usa tus monedas para comprar ventajas tÃ¡cticas. Los Escudos bloquean ataques y los Sabotajes frenan a otros.",
+  "tutorialShopDesc": "Usa tus monedas para comprar ventajas tácticas. Los Escudos bloquean ataques y los Sabotajes frenan a otros.",
   "@tutorialShopDesc": {
     "description": ""
   },
@@ -144,7 +144,7 @@
   "@tutorialArsenalTitle": {
     "description": ""
   },
-  "tutorialArsenalDesc": "Desde aquÃ­ puedes activar tus poderes. Toca un Ã­tem para usarlo en el momento justo del juego.",
+  "tutorialArsenalDesc": "Desde aquí puedes activar tus poderes. Toca un ítem para usarlo en el momento justo del juego.",
   "@tutorialArsenalDesc": {
     "description": ""
   },
@@ -152,7 +152,7 @@
   "@tutorialHackTitle": {
     "description": ""
   },
-  "tutorialHackDesc": "Cada pista es una misiÃ³n diferente. ResuÃ©lvelo rÃ¡pido para obtener el TrÃ©bol Dorado de esta zona.",
+  "tutorialHackDesc": "Cada pista es una misión diferente. Resuélvelo rápido para obtener el Trébol Dorado de esta zona.",
   "@tutorialHackDesc": {
     "description": ""
   },
@@ -160,15 +160,15 @@
   "@tutorialDangerTitle": {
     "description": ""
   },
-  "tutorialDangerDesc": "Si fallas o el tiempo se acaba, perderÃ¡s una vida. Al llegar a 0 vidas, quedarÃ¡s fuera de la pista temporalmente.",
+  "tutorialDangerDesc": "Si fallas o el tiempo se acaba, perderás una vida. Al llegar a 0 vidas, quedarás fuera de la pista temporalmente.",
   "@tutorialDangerDesc": {
     "description": ""
   },
-  "tutorialRankingTitle": "TABLA DE LÃDERES",
+  "tutorialRankingTitle": "TABLA DE LÍDERES",
   "@tutorialRankingTitle": {
     "description": ""
   },
-  "tutorialRankingDesc": "AquÃ­ verÃ¡s quiÃ©n domina la ciudad. El XP acumulado determina tu nivel y prestigio como Agente.",
+  "tutorialRankingDesc": "Aquí verás quién domina la ciudad. El XP acumulado determina tu nivel y prestigio como Agente.",
   "@tutorialRankingDesc": {
     "description": ""
   },
@@ -176,7 +176,7 @@
   "@tutorialScenariosTitle": {
     "description": ""
   },
-  "tutorialScenariosDesc": "AquÃ­ aparecen todos los eventos disponibles. Selecciona uno para entrar a la carrera.",
+  "tutorialScenariosDesc": "Aquí aparecen todos los eventos disponibles. Selecciona uno para entrar a la carrera.",
   "@tutorialScenariosDesc": {
     "description": ""
   },
@@ -184,15 +184,15 @@
   "@tutorialEventStatusTitle": {
     "description": ""
   },
-  "tutorialEventStatusDesc": "Los eventos pueden estar ACTIVOS (puedes jugar ya), PENDIENTES (aÃºn no comienzan) o COMPLETADOS (ya finalizaron).",
+  "tutorialEventStatusDesc": "Los eventos pueden estar ACTIVOS (puedes jugar ya), PENDIENTES (aún no comienzan) o COMPLETADOS (ya finalizaron).",
   "@tutorialEventStatusDesc": {
     "description": ""
   },
-  "tutorialGeoTitle": "GEOLOCALIZACIÃ“N",
+  "tutorialGeoTitle": "GEOLOCALIZACIÓN",
   "@tutorialGeoTitle": {
     "description": ""
   },
-  "tutorialGeoDesc": "Algunos eventos requieren que estÃ©s cerca del lugar fÃ­sico para poder entrar. Si aparece 'Fuera de Rango', acÃ©rcate al punto de inicio.",
+  "tutorialGeoDesc": "Algunos eventos requieren que estés cerca del lugar físico para poder entrar. Si aparece 'Fuera de Rango', acércate al punto de inicio.",
   "@tutorialGeoDesc": {
     "description": ""
   },
@@ -200,15 +200,15 @@
   "@tutorialFrozenTitle": {
     "description": ""
   },
-  "tutorialFrozenDesc": "Si un evento aparece congelado (con icono de candado), significa que aÃºn no cumples los requisitos para entrar (puede ser por distancia, cupo lleno, o que aÃºn no inicia).",
+  "tutorialFrozenDesc": "Si un evento aparece congelado (con icono de candado), significa que aún no cumples los requisitos para entrar (puede ser por distancia, cupo lleno, o que aún no inicia).",
   "@tutorialFrozenDesc": {
     "description": ""
   },
-  "tutorialModeTitle": "SELECCIÃ“N DE MODO",
+  "tutorialModeTitle": "SELECCIÓN DE MODO",
   "@tutorialModeTitle": {
     "description": ""
   },
-  "tutorialModeDesc": "MapHunter tiene dos modos de juego: PRESENCIAL (debes estar en el lugar fÃ­sico) y ONLINE (juega desde cualquier parte).",
+  "tutorialModeDesc": "MapHunter tiene dos modos de juego: PRESENCIAL (debes estar en el lugar físico) y ONLINE (juega desde cualquier parte).",
   "@tutorialModeDesc": {
     "description": ""
   },
@@ -216,7 +216,7 @@
   "@tutorialPresentialTitle": {
     "description": ""
   },
-  "tutorialPresentialDesc": "Este modo requiere que estÃ©s fÃ­sicamente en los lugares de las pistas. Usa tu GPS para navegar y encontrar los cÃ³digos QR reales.",
+  "tutorialPresentialDesc": "Este modo requiere que estés físicamente en los lugares de las pistas. Usa tu GPS para navegar y encontrar los códigos QR reales.",
   "@tutorialPresentialDesc": {
     "description": ""
   },
@@ -228,11 +228,11 @@
   "@tutorialOnlineDesc": {
     "description": ""
   },
-  "tutorialHotColdTitle": "SISTEMA FRÃO/CALIENTE",
+  "tutorialHotColdTitle": "SISTEMA FRÍO/CALIENTE",
   "@tutorialHotColdTitle": {
     "description": ""
   },
-  "tutorialHotColdDesc": "En modo presencial, tu pantalla te dirÃ¡ quÃ© tan cerca estÃ¡s del cÃ³digo QR. Sigue las indicaciones de temperatura para encontrarlo.",
+  "tutorialHotColdDesc": "En modo presencial, tu pantalla te dirá qué tan cerca estás del código QR. Sigue las indicaciones de temperatura para encontrarlo.",
   "@tutorialHotColdDesc": {
     "description": ""
   },
@@ -240,7 +240,7 @@
   "@tutorialNavigationTitle": {
     "description": ""
   },
-  "tutorialNavigationDesc": "CONGELADO significa muy lejos (500m+), FRÃO (200m+), TIBIO (50m+), CALIENTE (10m+). Cuando veas 'Â¡AQUÃ ESTÃ!' significa que llegaste.",
+  "tutorialNavigationDesc": "CONGELADO significa muy lejos (500m+), FRÍO (200m+), TIBIO (50m+), CALIENTE (10m+). Cuando veas '¡AQUÍ ESTÁ!' significa que llegaste.",
   "@tutorialNavigationDesc": {
     "description": ""
   },
@@ -248,7 +248,7 @@
   "@tutorialInZoneTitle": {
     "description": ""
   },
-  "tutorialInZoneDesc": "Cuando estÃ©s a menos de 20 metros, aparecerÃ¡ el botÃ³n 'ESCANEAR AHORA'. Busca el cÃ³digo QR fÃ­sico y escanÃ©alo para desbloquear el evento.",
+  "tutorialInZoneDesc": "Cuando estés a menos de 20 metros, aparecerá el botón 'ESCANEAR AHORA'. Busca el código QR físico y escanéalo para desbloquear el evento.",
   "@tutorialInZoneDesc": {
     "description": ""
   },
@@ -256,7 +256,7 @@
   "@tutorialClueScannerTitle": {
     "description": ""
   },
-  "tutorialClueScannerDesc": "Ya estÃ¡s en el juego. Cada punto del mapa es una pista que debes completar. Navega hacia ella usando el sistema frÃ­o/caliente.",
+  "tutorialClueScannerDesc": "Ya estás en el juego. Cada punto del mapa es una pista que debes completar. Navega hacia ella usando el sistema frío/caliente.",
   "@tutorialClueScannerDesc": {
     "description": ""
   },
@@ -264,23 +264,23 @@
   "@tutorialLlegasteTitle": {
     "description": ""
   },
-  "tutorialLlegasteDesc": "Cuando estÃ©s cerca (menos de 35m), aparecerÃ¡ el botÃ³n 'ESCANEAR CÃ“DIGO'. Busca el QR fÃ­sico y escanÃ©alo para desbloquear el misiÃ³n.",
+  "tutorialLlegasteDesc": "Cuando estés cerca (menos de 35m), aparecerá el botón 'ESCANEAR CÓDIGO'. Busca el QR físico y escanéalo para desbloquear el misión.",
   "@tutorialLlegasteDesc": {
     "description": ""
   },
-  "tutorialChallengeTitle": "COMPLETA EL DESAFÃO",
+  "tutorialChallengeTitle": "COMPLETA EL DESAFÍO",
   "@tutorialChallengeTitle": {
     "description": ""
   },
-  "tutorialChallengeDesc": "DespuÃ©s de escanear, resolverÃ¡s una misiÃ³n. Â¡Si la completas, ganas el TrÃ©bol Dorado de esa pista! Â¡Cuidado con tus vidasÃ­!",
+  "tutorialChallengeDesc": "Después de escanear, resolverás una misión. ¡Si la completas, ganas el Trébol Dorado de esa pista! ¡Cuidado con tus vidasí!",
   "@tutorialChallengeDesc": {
     "description": ""
   },
-  "tutorialSpectatorTitle": "ESTÃS OBSERVANDO",
+  "tutorialSpectatorTitle": "ESTÁS OBSERVANDO",
   "@tutorialSpectatorTitle": {
     "description": ""
   },
-  "tutorialSpectatorDesc": "En el modo espectador puedes seguir la carrera de otros jugadores en tiempo real. Â¡Elige a tu favorito!",
+  "tutorialSpectatorDesc": "En el modo espectador puedes seguir la carrera de otros jugadores en tiempo real. ¡Elige a tu favorito!",
   "@tutorialSpectatorDesc": {
     "description": ""
   },
@@ -288,15 +288,15 @@
   "@tutorialBettingTitle": {
     "description": ""
   },
-  "tutorialBettingDesc": "Puedes apostar trÃ©boles a tu jugador favorito. Si Ã©l gana, tÃº tambiÃ©n ganas. Â¡Mira cÃ³mo sube el premio total!",
+  "tutorialBettingDesc": "Puedes apostar tréboles a tu jugador favorito. Si él gana, tú también ganas. ¡Mira cómo sube el premio total!",
   "@tutorialBettingDesc": {
     "description": ""
   },
-  "tutorialSabotageTitle": "SABOTAJE TÃCTICO",
+  "tutorialSabotageTitle": "SABOTAJE TÁCTICO",
   "@tutorialSabotageTitle": {
     "description": ""
   },
-  "tutorialSabotageDesc": "Desde la tienda de espectador puedes comprar poderes para frenar a los jugadores que no quieres que ganen. Â¡TÃº controlas el caos!",
+  "tutorialSabotageDesc": "Desde la tienda de espectador puedes comprar poderes para frenar a los jugadores que no quieres que ganen. ¡Tú controlas el caos!",
   "@tutorialSabotageDesc": {
     "description": ""
   },
@@ -304,23 +304,23 @@
   "@tutorialPodioTitle": {
     "description": ""
   },
-  "tutorialPodioDesc": "Sigue el ranking en tiempo real. Los tres primeros lugares recibirÃ¡n los mayores premios del evento.",
+  "tutorialPodioDesc": "Sigue el ranking en tiempo real. Los tres primeros lugares recibirán los mayores premios del evento.",
   "@tutorialPodioDesc": {
     "description": ""
   },
-  "minigameSuccess": "Â¡MisiÃ³n completada!",
+  "minigameSuccess": "¡Misión completada!",
   "@minigameSuccess": {
     "description": ""
   },
-  "minijuego": "MISIÃ“N",
+  "minijuego": "MISIÓN",
   "@minijuego": {
     "description": ""
   },
-  "minigameFailure": "Â¡FALLASTE!",
+  "minigameFailure": "¡FALLASTE!",
   "@minigameFailure": {
     "description": ""
   },
-  "minigameTimeUp": "Â¡Se acabÃ³ el tiempo!",
+  "minigameTimeUp": "¡Se acabó el tiempo!",
   "@minigameTimeUp": {
     "description": ""
   },
@@ -340,7 +340,7 @@
   "@shop": {
     "description": ""
   },
-  "back": "ATRÃS",
+  "back": "ATRÁS",
   "@back": {
     "description": ""
   },
@@ -348,7 +348,7 @@
   "@next": {
     "description": ""
   },
-  "readyToPlay": "Â¡LISTO PARA JUGAR!",
+  "readyToPlay": "¡LISTO PARA JUGAR!",
   "@readyToPlay": {
     "description": ""
   },
@@ -372,7 +372,7 @@
   "@rank": {
     "description": ""
   },
-  "racePosition": "POSICIÃ“N EN CARRERA",
+  "racePosition": "POSICIÓN EN CARRERA",
   "@racePosition": {
     "description": ""
   },
@@ -392,9 +392,9 @@
   "@congelado": {
     "description": ""
   },
-  "frozenEffectTitle": "Â¡CONGELADO!",
+  "frozenEffectTitle": "¡CONGELADO!",
   "@frozenEffectTitle": {},
-  "frio": "FRÃO",
+  "frio": "FRÍO",
   "@frio": {
     "description": ""
   },
@@ -406,7 +406,7 @@
   "@caliente": {
     "description": ""
   },
-  "aquiEsta": "Â¡AQUÃ ESTÃ!",
+  "aquiEsta": "¡AQUÍ ESTÁ!",
   "@aquiEsta": {
     "description": ""
   },
@@ -426,7 +426,7 @@
   "@escanearAhora": {
     "description": ""
   },
-  "escanearCodigo": "ESCANEAR CÃ“DIGO",
+  "escanearCodigo": "ESCANEAR CÓDIGO",
   "@escanearCodigo": {
     "description": ""
   },
@@ -462,7 +462,7 @@
   "@playerID": {
     "description": ""
   },
-  "whatDoYouWantToDo": "Â¿QuÃ© deseas hacer?",
+  "whatDoYouWantToDo": "¿Qué deseas hacer?",
   "@whatDoYouWantToDo": {
     "description": ""
   },
@@ -470,7 +470,7 @@
   "@changeMode": {
     "description": ""
   },
-  "logout": "CERRAR SESIÃ“N",
+  "logout": "CERRAR SESIÓN",
   "@logout": {},
   "continueAsAdmin": "CONTINUAR COMO ADMIN",
   "@continueAsAdmin": {},
@@ -486,7 +486,7 @@
   "@totalXP": {
     "description": ""
   },
-  "clovers": "TrÃ©boles",
+  "clovers": "Tréboles",
   "@clovers": {
     "description": ""
   },
@@ -494,15 +494,15 @@
   "@won": {
     "description": ""
   },
-  "visualization": "VISUALIZACIÃ“N",
+  "visualization": "VISUALIZACIÓN",
   "@visualization": {
     "description": ""
   },
-  "autoTheme": "Tema AutomÃ¡tico",
+  "autoTheme": "Tema Automático",
   "@autoTheme": {
     "description": ""
   },
-  "autoThemeDesc": "Cambia segÃºn la hora del dÃ­a",
+  "autoThemeDesc": "Cambia según la hora del día",
   "@autoThemeDesc": {
     "description": ""
   },
@@ -518,7 +518,7 @@
   "@disabled": {
     "description": ""
   },
-  "profileManagement": "GESTIÃ“N DE PERFIL",
+  "profileManagement": "GESTIÓN DE PERFIL",
   "@profileManagement": {
     "description": ""
   },
@@ -526,11 +526,11 @@
   "@changeAvatar": {
     "description": ""
   },
-  "editInfo": "Editar InformaciÃ³n",
+  "editInfo": "Editar Información",
   "@editInfo": {
     "description": ""
   },
-  "adminPanel": "Panel de AdministraciÃ³n",
+  "adminPanel": "Panel de Administración",
   "@adminPanel": {
     "description": ""
   },
@@ -542,7 +542,7 @@
   "@supportCenter": {
     "description": ""
   },
-  "supportCenterDesc": "Para dudas tÃ©cnicas o problemas con tu cuenta, contacta a nuestro equipo de soporte.",
+  "supportCenterDesc": "Para dudas técnicas o problemas con tu cuenta, contacta a nuestro equipo de soporte.",
   "@supportCenterDesc": {
     "description": ""
   },
@@ -554,11 +554,11 @@
   "@language": {
     "description": ""
   },
-  "dontHaveAccount": "Â¿No tienes cuenta? ",
+  "dontHaveAccount": "¿No tienes cuenta? ",
   "@dontHaveAccount": {
     "description": ""
   },
-  "register": "RegÃ­strate",
+  "register": "Regístrate",
   "@register": {
     "description": ""
   },
@@ -566,7 +566,7 @@
   "@selectYourMode": {
     "description": ""
   },
-  "howDoYouWantToParticipate": "Â¿CÃ³mo deseas participar hoy?",
+  "howDoYouWantToParticipate": "¿Cómo deseas participar hoy?",
   "@howDoYouWantToParticipate": {
     "description": ""
   },
@@ -574,7 +574,7 @@
   "@presentialMode": {
     "description": ""
   },
-  "presentialModeDesc": "Vive la aventura en el mundo real. Requiere GPS y escanear cÃ³digos QR en ubicaciones fÃ­sicas.",
+  "presentialModeDesc": "Vive la aventura en el mundo real. Requiere GPS y escanear códigos QR en ubicaciones físicas.",
   "@presentialModeDesc": {
     "description": ""
   },
@@ -582,7 +582,7 @@
   "@onlineMode": {
     "description": ""
   },
-  "onlineModeDesc": "Participa desde cualquier lugar. Acceso mediante cÃ³digo PIN y multijuegos digitales.",
+  "onlineModeDesc": "Participa desde cualquier lugar. Acceso mediante código PIN y multijuegos digitales.",
   "@onlineModeDesc": {
     "description": ""
   },
@@ -590,15 +590,15 @@
   "@localMode": {
     "description": ""
   },
-  "localModeDesc": "Juega en casa con amigos. PrÃ³ximamente.",
+  "localModeDesc": "Juega en casa con amigos. Próximamente.",
   "@localModeDesc": {
     "description": ""
   },
-  "comingSoon": "PrÃ³ximamente",
+  "comingSoon": "Próximamente",
   "@comingSoon": {
     "description": ""
   },
-  "featureComingSoon": "La secciÃ³n \"{name}\" estarÃ¡ disponible muy pronto. Â¡Mantente atento a las actualizaciones!",
+  "featureComingSoon": "La sección \"{name}\" estará disponible muy pronto. ¡Mantente atento a las actualizaciones!",
   "@featureComingSoon": {
     "placeholders": {
       "name": {
@@ -606,15 +606,15 @@
       }
     }
   },
-  "logoutConfirmTitle": "Â¿CERRAR SESIÃ“N?",
+  "logoutConfirmTitle": "¿CERRAR SESIÓN?",
   "@logoutConfirmTitle": {
     "description": ""
   },
-  "logoutConfirmDesc": "Â¿EstÃ¡s seguro de que deseas salir? TendrÃ¡s que iniciar sesiÃ³n de nuevo para jugar.",
+  "logoutConfirmDesc": "¿Estás seguro de que deseas salir? Tendrás que iniciar sesión de nuevo para jugar.",
   "@logoutConfirmDesc": {
     "description": ""
   },
-  "logoutOptionsDesc": "Puedes cambiar de modo de juego o cerrar tu sesiÃ³n.",
+  "logoutOptionsDesc": "Puedes cambiar de modo de juego o cerrar tu sesión.",
   "@logoutOptionsDesc": {
     "description": ""
   },
@@ -626,7 +626,7 @@
   "@chooseYourAdventure": {
     "description": ""
   },
-  "treasureHuntDesc": "Â¡EmbÃ¡rcate en una emocionante bÃºsqueda del tesoro resolviendo pistas intrigantes para descubrir el gran premio oculto!",
+  "treasureHuntDesc": "¡Embárcate en una emocionante búsqueda del tesoro resolviendo pistas intrigantes para descubrir el gran premio oculto!",
   "@treasureHuntDesc": {
     "description": ""
   },
@@ -638,7 +638,7 @@
   "@inProgress": {
     "description": ""
   },
-  "upcoming": "PrÃ³ximos",
+  "upcoming": "Próximos",
   "@upcoming": {
     "description": ""
   },
@@ -662,11 +662,11 @@
   "@wallet": {
     "description": ""
   },
-  "aboutUs": "ConÃ³cenos",
+  "aboutUs": "Conócenos",
   "@aboutUs": {
     "description": ""
   },
-  "terms": "TÃ©rminos",
+  "terms": "Términos",
   "@terms": {
     "description": ""
   },
@@ -674,11 +674,11 @@
   "@support": {
     "description": ""
   },
-  "knowUsTitle": "ConÃ³cenos",
+  "knowUsTitle": "Conócenos",
   "@knowUsTitle": {
     "description": ""
   },
-  "knowUsDesc": "MapHunter es una experiencia de bÃºsqueda del tesoro con realidad aumentada. Â¡Explora, resuelve pistas y compite por premios increÃ­bles!",
+  "knowUsDesc": "MapHunter es una experiencia de búsqueda del tesoro con realidad aumentada. ¡Explora, resuelve pistas y compite por premios increíbles!",
   "@knowUsDesc": {
     "description": ""
   },
@@ -686,7 +686,7 @@
   "@totalXPLabel": {
     "description": ""
   },
-  "cloversLabel": "TrÃ©boles",
+  "cloversLabel": "Tréboles",
   "@cloversLabel": {
     "description": ""
   },
@@ -738,7 +738,7 @@
   "@exitEvent": {
     "description": ""
   },
-  "exitEventDesc": "Â¿EstÃ¡s seguro de que deseas salir del evento actual? Tu progreso se guardarÃ¡, pero dejarÃ¡s la carrera momentÃ¡neamente.",
+  "exitEventDesc": "¿Estás seguro de que deseas salir del evento actual? Tu progreso se guardará, pero dejarás la carrera momentáneamente.",
   "@exitEventDesc": {
     "description": ""
   },
@@ -750,15 +750,15 @@
   "@helpCenter": {
     "description": ""
   },
-  "needHelp": "Â¿Necesitas ayuda con el protocolo Asthoria?",
+  "needHelp": "¿Necesitas ayuda con el protocolo Asthoria?",
   "@needHelp": {
     "description": ""
   },
-  "contactSupport": "Contactar Soporte TÃ©cnico",
+  "contactSupport": "Contactar Soporte Técnico",
   "@contactSupport": {
     "description": ""
   },
-  "termsAndConditions": "tÃ©rminos y condiciones de uso.",
+  "termsAndConditions": "términos y condiciones de uso.",
   "@termsAndConditions": {
     "description": ""
   },
@@ -778,19 +778,19 @@
   "@emailChangeTitle": {
     "description": ""
   },
-  "emailChangeDesc": "Al cambiar tu correo, se enviarÃ¡ un email de verificaciÃ³n. No podrÃ¡s participar en eventos hasta que lo verifiques.\\n\\nÂ¿Deseas continuar?",
+  "emailChangeDesc": "Al cambiar tu correo, se enviará un email de verificación. No podrás participar en eventos hasta que lo verifiques.\\n\\n¿Deseas continuar?",
   "@emailChangeDesc": {
     "description": ""
   },
-  "yesChange": "SÃ, CAMBIAR",
+  "yesChange": "SÍ, CAMBIAR",
   "@yesChange": {
     "description": ""
   },
-  "emailVerificationSent": "Se enviÃ³ un email de verificaciÃ³n a tu nuevo correo. VerifÃ­calo para continuar jugando.",
+  "emailVerificationSent": "Se envió un email de verificación a tu nuevo correo. Verifícalo para continuar jugando.",
   "@emailVerificationSent": {
     "description": ""
   },
-  "enterPassword": "Debes ingresar tu contraseÃ±a",
+  "enterPassword": "Debes ingresar tu contraseña",
   "@enterPassword": {
     "description": ""
   },
@@ -802,7 +802,7 @@
   "@temporaryStamps": {
     "description": ""
   },
-  "collectStampsHint": "Inicia una visiÃ³n para recolectar sellos",
+  "collectStampsHint": "Inicia una visión para recolectar sellos",
   "@collectStampsHint": {
     "description": ""
   },
@@ -822,7 +822,7 @@
   "@bannedWordsError": {
     "description": ""
   },
-  "invalidEmailFormat": "Formato de email invÃ¡lido",
+  "invalidEmailFormat": "Formato de email inválido",
   "@invalidEmailFormat": {
     "description": ""
   },
@@ -834,7 +834,7 @@
   "@errorTitle": {
     "description": ""
   },
-  "errorDesc": "Hemos detectado una anomalÃ­a en el sistema. Estamos trabajando para restaurar la conexiÃ³n.",
+  "errorDesc": "Hemos detectado una anomalía en el sistema. Estamos trabajando para restaurar la conexión.",
   "@errorDesc": {
     "description": ""
   },
@@ -842,11 +842,11 @@
   "@completedClue": {
     "description": ""
   },
-  "clueAlreadyCompleted": "Â¡Ya completaste este desafÃ­o!",
+  "clueAlreadyCompleted": "¡Ya completaste este desafío!",
   "@clueAlreadyCompleted": {
     "description": ""
   },
-  "missionCompleted": "MISIÃ“N CUMPLIDA",
+  "missionCompleted": "MISIÓN CUMPLIDA",
   "@missionCompleted": {
     "description": ""
   },
@@ -866,7 +866,7 @@
   "@unlock": {
     "description": ""
   },
-  "scanQrToUnlockDesc": "Para acceder a esta misiÃ³n, debes encontrar el cÃ³digo QR en la ubicaciÃ³n real.",
+  "scanQrToUnlockDesc": "Para acceder a esta misión, debes encontrar el código QR en la ubicación real.",
   "@scanQrToUnlockDesc": {
     "description": ""
   },
@@ -874,23 +874,23 @@
   "@scanQr": {
     "description": ""
   },
-  "incorrectQrCode": "CÃ³digo QR incorrecto para esta misiÃ³n.",
+  "incorrectQrCode": "Código QR incorrecto para esta misión.",
   "@incorrectQrCode": {
     "description": ""
   },
-  "competitionFinished": "Â¡COMPETENCIA FINALIZADA!",
+  "competitionFinished": "¡COMPETENCIA FINALIZADA!",
   "@competitionFinished": {
     "description": ""
   },
-  "podiumSyncWait": "La sincronizaciÃ³n del podio puede tardar unos momentos. Sal y vuelve a entrar al evento para ver los resultados actualizados.",
+  "podiumSyncWait": "La sincronización del podio puede tardar unos momentos. Sal y vuelve a entrar al evento para ver los resultados actualizados.",
   "@podiumSyncWait": {
     "description": ""
   },
-  "yourPosition": "TU POSICIÃ“N",
+  "yourPosition": "TU POSICIÓN",
   "@yourPosition": {
     "description": ""
   },
-  "loadingYourPosition": "Cargando tu posiciÃ³n...",
+  "loadingYourPosition": "Cargando tu posición...",
   "@loadingYourPosition": {
     "description": ""
   },
@@ -902,7 +902,7 @@
   "@racePodium": {
     "description": ""
   },
-  "podiumSyncError": "Fallo en la sincronizaciÃ³n del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.",
+  "podiumSyncError": "Fallo en la sincronización del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.",
   "@podiumSyncError": {
     "description": ""
   },
@@ -928,11 +928,11 @@
   "@calculatingBetOutcome": {
     "description": ""
   },
-  "wonTheBet": "Â¡GANASTE LA APUESTA! ðŸŽ‰",
+  "wonTheBet": "¡GANASTE LA APUESTA! 🎉",
   "@wonTheBet": {
     "description": ""
   },
-  "lostTheBet": "APUESTA PERDIDA ðŸ€",
+  "lostTheBet": "APUESTA PERDIDA 🍀",
   "@lostTheBet": {
     "description": ""
   },
@@ -956,15 +956,15 @@
   "@yourWinnings": {
     "description": ""
   },
-  "champion": "Â¡Eres el CampeÃ³n!",
+  "champion": "¡Eres el Campeón!",
   "@champion": {
     "description": ""
   },
-  "podiumDeserved": "Â¡Podio Merecido!",
+  "podiumDeserved": "¡Podio Merecido!",
   "@podiumDeserved": {
     "description": ""
   },
-  "raceCompleted": "Â¡Carrera Completada!",
+  "raceCompleted": "¡Carrera Completada!",
   "@raceCompleted": {
     "description": ""
   },
@@ -972,11 +972,11 @@
   "@exitCompetitionTitle": {
     "description": ""
   },
-  "exitCompetitionDesc": "Â¿EstÃ¡s seguro de que deseas abandonar? Tu progreso se guardarÃ¡ pero no podrÃ¡s ganar premios si la carrera termina mientras estÃ¡s fuera.",
+  "exitCompetitionDesc": "¿Estás seguro de que deseas abandonar? Tu progreso se guardará pero no podrás ganar premios si la carrera termina mientras estás fuera.",
   "@exitCompetitionDesc": {
     "description": ""
   },
-  "challengeCompleted": "Â¡Reto Superado!",
+  "challengeCompleted": "¡Reto Superado!",
   "@challengeCompleted": {
     "description": ""
   },
@@ -1012,7 +1012,7 @@
   "@locked": {
     "description": ""
   },
-  "resetEmailSent": "TransmisiÃ³n enviada. Revisa tu correo.",
+  "resetEmailSent": "Transmisión enviada. Revisa tu correo.",
   "@resetEmailSent": {
     "description": ""
   },
@@ -1020,7 +1020,7 @@
   "@yourIdentity": {
     "description": ""
   },
-  "identityTutorialDesc": "Ingresa tu cÃ©dula y telÃ©fono correctamente. Estos datos son vitales para validar tu identidad en el gremio.",
+  "identityTutorialDesc": "Ingresa tu cédula y teléfono correctamente. Estos datos son vitales para validar tu identidad en el gremio.",
   "@identityTutorialDesc": {
     "description": ""
   },
@@ -1028,27 +1028,27 @@
   "@accessData": {
     "description": ""
   },
-  "accessDataTutorialDesc": "Tu correo y contraseÃ±a serÃ¡n tus credenciales Ãºnicas para entrar al mundo de MapHunter. Â¡No las compartasÃ­!",
+  "accessDataTutorialDesc": "Tu correo y contraseña serán tus credenciales únicas para entrar al mundo de MapHunter. ¡No las compartasí!",
   "@accessDataTutorialDesc": {
     "description": ""
   },
-  "guildTerms": "TÃ‰RMINOS DEL GREMIO",
+  "guildTerms": "TÉRMINOS DEL GREMIO",
   "@guildTerms": {
     "description": ""
   },
-  "guildTermsTutorialDesc": "Lee con atenciÃ³n y acepta las reglas del juego para poder registrarte y comenzar tu aventura.",
+  "guildTermsTutorialDesc": "Lee con atención y acepta las reglas del juego para poder registrarte y comenzar tu aventura.",
   "@guildTermsTutorialDesc": {
     "description": ""
   },
-  "acceptTermsWarning": "Debes aceptar los tÃ©rminos y condiciones para continuar.",
+  "acceptTermsWarning": "Debes aceptar los términos y condiciones para continuar.",
   "@acceptTermsWarning": {
     "description": ""
   },
-  "registrationSuccess": "Â¡Registro exitoso!",
+  "registrationSuccess": "¡Registro exitoso!",
   "@registrationSuccess": {
     "description": ""
   },
-  "checkEmailToActivate": "Por favor, revisa tu correo para activar tu cuenta antes de iniciar sesiÃ³n.",
+  "checkEmailToActivate": "Por favor, revisa tu correo para activar tu cuenta antes de iniciar sesión.",
   "@checkEmailToActivate": {
     "description": ""
   },
@@ -1056,7 +1056,7 @@
   "@existingData": {
     "description": ""
   },
-  "existingDataDesc": "Ya existe una cuenta registrada con este correo o telÃ©fono. Por favor, intenta iniciar sesiÃ³n o recupera tu contraseÃ±a.",
+  "existingDataDesc": "Ya existe una cuenta registrada con este correo o teléfono. Por favor, intenta iniciar sesión o recupera tu contraseña.",
   "@existingDataDesc": {
     "description": ""
   },
@@ -1064,19 +1064,19 @@
   "@createAccount": {
     "description": ""
   },
-  "joinAdventure": "Ãšnete a la aventura â˜˜ï¸",
+  "joinAdventure": "Únete a la aventura ☘️",
   "@joinAdventure": {
     "description": ""
   },
-  "idPassportLabel": "CÃ‰DULA / PASAPORTE",
+  "idPassportLabel": "CÉDULA / PASAPORTE",
   "@idPassportLabel": {
     "description": ""
   },
-  "idHint": "Ingresa tu identificaciÃ³n",
+  "idHint": "Ingresa tu identificación",
   "@idHint": {
     "description": ""
   },
-  "idTooShort": "MÃ­nimo 5 caracteres",
+  "idTooShort": "Mínimo 5 caracteres",
   "@idTooShort": {
     "description": ""
   },
@@ -1096,15 +1096,15 @@
   "@nameBannedWords": {
     "description": ""
   },
-  "confirmPasswordLabel": "CONFIRMAR CONTRASEÃ‘A",
+  "confirmPasswordLabel": "CONFIRMAR CONTRASEÑA",
   "@confirmPasswordLabel": {
     "description": ""
   },
-  "confirmPasswordHint": "Confirma tu contraseÃ±a",
+  "confirmPasswordHint": "Confirma tu contraseña",
   "@confirmPasswordHint": {
     "description": ""
   },
-  "passwordsDoNotMatch": "Las contraseÃ±as no coinciden",
+  "passwordsDoNotMatch": "Las contraseñas no coinciden",
   "@passwordsDoNotMatch": {
     "description": ""
   },
@@ -1116,7 +1116,7 @@
   "@explorerName": {
     "description": ""
   },
-  "explorerDesc": "Experto en mapas y brÃºjulas legendarias.",
+  "explorerDesc": "Experto en mapas y brújulas legendarias.",
   "@explorerDesc": {
     "description": ""
   },
@@ -1124,7 +1124,7 @@
   "@hackerName": {
     "description": ""
   },
-  "hackerDesc": "Capaz de descifrar cualquier cÃ³digo de red.",
+  "hackerDesc": "Capaz de descifrar cualquier código de red.",
   "@hackerDesc": {
     "description": ""
   },
@@ -1140,7 +1140,7 @@
   "@specialistName": {
     "description": ""
   },
-  "specialistDesc": "Usa visiÃ³n VR para ver lo invisible.",
+  "specialistDesc": "Usa visión VR para ver lo invisible.",
   "@specialistDesc": {
     "description": ""
   },
@@ -1164,7 +1164,7 @@
   "@warriorFemaleName": {
     "description": ""
   },
-  "warriorFemaleDesc": "Silenciosa como una sombra elÃ©ctrica.",
+  "warriorFemaleDesc": "Silenciosa como una sombra eléctrica.",
   "@warriorFemaleDesc": {
     "description": ""
   },
@@ -1172,7 +1172,7 @@
   "@specialistFemaleName": {
     "description": ""
   },
-  "specialistFemaleDesc": "TecnologÃ­a de punta a su servicio.",
+  "specialistFemaleDesc": "Tecnología de punta a su servicio.",
   "@specialistFemaleDesc": {
     "description": ""
   },
@@ -1184,19 +1184,19 @@
   "@confirmIdentity": {
     "description": ""
   },
-  "storyLine1": "AÃ±o 2084. El mundo digital y el fÃ­sico se han fusionado.",
+  "storyLine1": "Año 2084. El mundo digital y el físico se han fusionado.",
   "@storyLine1": {
     "description": ""
   },
-  "storyLine2": "Bajo las calles neÃ³n de la ciudad, se ocultan secretos de una era olvidada.",
+  "storyLine2": "Bajo las calles neón de la ciudad, se ocultan secretos de una era olvidada.",
   "@storyLine2": {
     "description": ""
   },
-  "storyLine3": "TÃº, un Cazador de Ã©lite, has sido convocado para recuperar las Reliquias de Red.",
+  "storyLine3": "Tú, un Cazador de élite, has sido convocado para recuperar las Reliquias de Red.",
   "@storyLine3": {
     "description": ""
   },
-  "storyLine4": "El administrador ha aprobado tu incursiÃ³n. EstÃ¡s dentro.",
+  "storyLine4": "El administrador ha aprobado tu incursión. Estás dentro.",
   "@storyLine4": {
     "description": ""
   },
@@ -1204,7 +1204,7 @@
   "@storyLine5": {
     "description": ""
   },
-  "storyLine6": "Â¡Tu bÃºsqueda comienza ahora!",
+  "storyLine6": "¡Tu búsqueda comienza ahora!",
   "@storyLine6": {
     "description": ""
   },
@@ -1212,11 +1212,11 @@
   "@incomingMailContinue": {
     "description": ""
   },
-  "startMission": "INICIAR MISIÃ“N",
+  "startMission": "INICIAR MISIÓN",
   "@startMission": {
     "description": ""
   },
-  "passwordUpdatedSuccess": "Â¡ContraseÃ±a actualizada con Ã©xito!",
+  "passwordUpdatedSuccess": "¡Contraseña actualizada con éxito!",
   "@passwordUpdatedSuccess": {
     "description": ""
   },
@@ -1228,11 +1228,11 @@
   "@enterNewSecurityKey": {
     "description": ""
   },
-  "newPasswordLabel": "NUEVA CONTRASEÃ‘A",
+  "newPasswordLabel": "NUEVA CONTRASEÑA",
   "@newPasswordLabel": {
     "description": ""
   },
-  "updatePasswordButton": "ACTUALIZAR CONTRASEÃ‘A",
+  "updatePasswordButton": "ACTUALIZAR CONTRASEÑA",
   "@updatePasswordButton": {
     "description": ""
   },
@@ -1244,11 +1244,11 @@
   "@requiredField": {
     "description": ""
   },
-  "verificationRequired": "VERIFICACIÃ“N REQUERIDA",
+  "verificationRequired": "VERIFICACIÓN REQUERIDA",
   "@verificationRequired": {
     "description": ""
   },
-  "verificationEmailDesc": "Debes verificar tu correo electrÃ³nico antes de participar en eventos. Revisa tu bandeja de entrada.",
+  "verificationEmailDesc": "Debes verificar tu correo electrónico antes de participar en eventos. Revisa tu bandeja de entrada.",
   "@verificationEmailDesc": {
     "description": ""
   },
@@ -1256,15 +1256,15 @@
   "@editEmail": {
     "description": ""
   },
-  "iVerified": "YA VERIFIQUÃ‰",
+  "iVerified": "YA VERIFIQUÉ",
   "@iVerified": {
     "description": ""
   },
-  "emailVerifiedSuccess": "Â¡Email verificado! Ya puedes participar.",
+  "emailVerifiedSuccess": "¡Email verificado! Ya puedes participar.",
   "@emailVerifiedSuccess": {
     "description": ""
   },
-  "emailNotVerified": "Tu email aÃºn no estÃ¡ verificado. Revisa tu bandeja.",
+  "emailNotVerified": "Tu email aún no está verificado. Revisa tu bandeja.",
   "@emailNotVerified": {
     "description": ""
   },
@@ -1280,7 +1280,7 @@
   "@spectatorMode": {
     "description": ""
   },
-  "warning": "Â¡ADVERTENCIA!",
+  "warning": "¡ADVERTENCIA!",
   "@warning": {
     "description": ""
   },
@@ -1304,7 +1304,7 @@
   "@registerWithFee": {
     "description": ""
   },
-  "loot": "BOTÃN",
+  "loot": "BOTÍN",
   "@loot": {
     "description": ""
   },
@@ -1328,15 +1328,15 @@
   "@finishedCaps": {
     "description": ""
   },
-  "phoneNumberLabel": "NÃšMERO DE TELÃ‰FONO",
+  "phoneNumberLabel": "NÚMERO DE TELÉFONO",
   "@phoneNumberLabel": {
     "description": ""
   },
-  "selectCountry": "SELECCIONA TU PAÃS",
+  "selectCountry": "SELECCIONA TU PAÍS",
   "@selectCountry": {
     "description": ""
   },
-  "searchCountry": "Buscar paÃ­s o cÃ³digo...",
+  "searchCountry": "Buscar país o código...",
   "@searchCountry": {
     "description": ""
   },
@@ -1352,7 +1352,7 @@
   "@createAccountCaps": {
     "description": ""
   },
-  "treasureHuntEmoji": "BÃºsqueda del tesoro â˜˜ï¸",
+  "treasureHuntEmoji": "Búsqueda del tesoro ☘️",
   "@treasureHuntEmoji": {
     "description": ""
   },
@@ -1360,23 +1360,23 @@
   "@trainingMode": {
     "description": ""
   },
-  "playPractice": "JUGAR PRÃCTICA",
+  "playPractice": "JUGAR PRÁCTICA",
   "@playPractice": {
     "description": ""
   },
-  "missionTraining": "MISIÃ“N: ENTRENAMIENTO",
+  "missionTraining": "MISIÓN: ENTRENAMIENTO",
   "@missionTraining": {
     "description": ""
   },
-  "practiceArena": "Arena de PrÃ¡ctica",
+  "practiceArena": "Arena de Práctica",
   "@practiceArena": {
     "description": ""
   },
-  "currentStation": "ESTACIÃ“N ACTUAL",
+  "currentStation": "ESTACIÓN ACTUAL",
   "@currentStation": {
     "description": ""
   },
-  "scanningStation": "ESCANEANDO ESTACIÃ“N...",
+  "scanningStation": "ESCANEANDO ESTACIÓN...",
   "@scanningStation": {
     "description": ""
   },
@@ -1384,7 +1384,7 @@
   "@yourEquipment": {
     "description": ""
   },
-  "selectTacticalModule": "Selecciona un mÃ³dulo tÃ¡ctico para activarlo.",
+  "selectTacticalModule": "Selecciona un módulo táctico para activarlo.",
   "@selectTacticalModule": {
     "description": ""
   },
@@ -1392,7 +1392,7 @@
   "@digitalShield": {
     "description": ""
   },
-  "blockNextSabotage": "Bloquea el prÃ³ximo sabotaje de un oponente.",
+  "blockNextSabotage": "Bloquea el próximo sabotaje de un oponente.",
   "@blockNextSabotage": {
     "description": ""
   },
@@ -1400,11 +1400,11 @@
   "@use": {
     "description": ""
   },
-  "emptyInventory": "Inventario vacÃ­o",
+  "emptyInventory": "Inventario vacío",
   "@emptyInventory": {
     "description": ""
   },
-  "defenseModuleActivated": "Â¡MÃ³dulo de Defensa Activado!",
+  "defenseModuleActivated": "¡Módulo de Defensa Activado!",
   "@defenseModuleActivated": {
     "description": ""
   },
@@ -1416,7 +1416,7 @@
   "@continue_": {
     "description": ""
   },
-  "playMinigame": "JUGAR MISIÃ“N",
+  "playMinigame": "JUGAR MISIÓN",
   "@playMinigame": {
     "description": ""
   },
@@ -1432,39 +1432,39 @@
   "@finishAndPlay": {
     "description": ""
   },
-  "welcomeRecruit": "Â¡Bienvenido, Recluta! Esta es una simulaciÃ³n de un evento real. Tu objetivo es encontrar estaciones y ganar XP.",
+  "welcomeRecruit": "¡Bienvenido, Recluta! Esta es una simulación de un evento real. Tu objetivo es encontrar estaciones y ganar XP.",
   "@welcomeRecruit": {
     "description": ""
   },
-  "readRiddle": "Primero, lee el acertijo en la pestaÃ±a de 'Pistas'. Te dirÃ¡ dÃ³nde estÃ¡ el nodo de red oculto.",
+  "readRiddle": "Primero, lee el acertijo en la pestaña de 'Pistas'. Te dirá dónde está el nodo de red oculto.",
   "@readRiddle": {
     "description": ""
   },
-  "reachedStation": "Â¡Has llegado a la estaciÃ³n! Simula el escaneo del cÃ³digo QR para desbloquear el misiÃ³n.",
+  "reachedStation": "¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el misión.",
   "@reachedStation": {
     "description": ""
   },
-  "overcomeChallenge": "Supera este desafÃ­o para avanzar. Los bots estÃ¡n jugando al mismo tiempo, Â¡no te demores!",
+  "overcomeChallenge": "Supera este desafío para avanzar. Los bots están jugando al mismo tiempo, ¡no te demores!",
   "@overcomeChallenge": {
     "description": ""
   },
-  "excellentXP": "Â¡Excelente! Has ganado XP. Mira cÃ³mo has subido en el Ranking contra los otros bots.",
+  "excellentXP": "¡Excelente! Has ganado XP. Mira cómo has subido en el Ranking contra los otros bots.",
   "@excellentXP": {
     "description": ""
   },
-  "realGamePowers": "En el juego real, otros pueden atacarte. Te he dado un 'Escudo' en tu inventario. ProtÃ©gete.",
+  "realGamePowers": "En el juego real, otros pueden atacarte. Te he dado un 'Escudo' en tu inventario. Protégete.",
   "@realGamePowers": {
     "description": ""
   },
-  "readyForRealArena": "EstÃ¡s listo para la arena real. Completa tu entrenamiento y domina la red.",
+  "readyForRealArena": "Estás listo para la arena real. Completa tu entrenamiento y domina la red.",
   "@readyForRealArena": {
     "description": ""
   },
-  "sabotageBlocked": "ðŸ›¡ï¸ Â¡SABOTAJE BLOQUEADO! Tu escudo te protegiÃ³ del ataque.",
+  "sabotageBlocked": "🛡️ ¡SABOTAJE BLOQUEADO! Tu escudo te protegió del ataque.",
   "@sabotageBlocked": {
     "description": ""
   },
-  "frozenBotAttack": "âš ï¸ Â¡CONGELADO! No te protegiste a tiempo del ataque del bot.",
+  "frozenBotAttack": "⚠️ ¡CONGELADO! No te protegiste a tiempo del ataque del bot.",
   "@frozenBotAttack": {
     "description": ""
   },
@@ -1472,7 +1472,7 @@
   "@accountBlocked": {
     "description": ""
   },
-  "accountBlockedDesc": "Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrÃ¡s participar en misiÃ³ns durante este tiempo.",
+  "accountBlockedDesc": "Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en misións durante este tiempo.",
   "@accountBlockedDesc": {
     "description": ""
   },
@@ -1490,7 +1490,7 @@
       "error": {}
     }
   },
-  "accessDenied": "â›” Acceso Denegado",
+  "accessDenied": "⛔ Acceso Denegado",
   "@accessDenied": {
     "description": ""
   },
@@ -1502,19 +1502,19 @@
   "@changeClue": {
     "description": ""
   },
-  "surrenderTitle": "Â¿RENDIRSE?",
+  "surrenderTitle": "¿RENDIRSE?",
   "@surrenderTitle": {
     "description": ""
   },
-  "surrenderDesc": "Â¡LÃ¡stima! Si te rindes, NO podrÃ¡s desbloquear la siguiente pista porque no resolviste este desafÃ­o.",
+  "surrenderDesc": "¡Lástima! Si te rindes, NO podrás desbloquear la siguiente pista porque no resolviste este desafío.",
   "@surrenderDesc": {
     "description": ""
   },
-  "missionCanceled": "MISIÃ“N CANCELADA",
+  "missionCanceled": "MISIÓN CANCELADA",
   "@missionCanceled": {
     "description": ""
   },
-  "lostLifeDesc": "Has perdido una vida (-1 â¤ï¸). ReintÃ©ntalo cuando estÃ©s listo.",
+  "lostLifeDesc": "Has perdido una vida (-1 ❤️). Reinténtalo cuando estés listo.",
   "@lostLifeDesc": {
     "description": ""
   },
@@ -1526,7 +1526,7 @@
   "@connectionError": {
     "description": ""
   },
-  "couldNotValidateResult": "No se pudo validar el resultado. Debes reintentar el misiÃ³n.",
+  "couldNotValidateResult": "No se pudo validar el resultado. Debes reintentar el misión.",
   "@couldNotValidateResult": {
     "description": ""
   },
@@ -1534,7 +1534,7 @@
   "@suspiciousActivity": {
     "description": ""
   },
-  "suspiciousActivityDesc": "Se ha detectado algo sospechoso, que no lo vuelva a intentar o serÃ¡ baneado permanentemente.",
+  "suspiciousActivityDesc": "Se ha detectado algo sospechoso, que no lo vuelva a intentar o será baneado permanentemente.",
   "@suspiciousActivityDesc": {
     "description": ""
   },
@@ -1554,7 +1554,7 @@
   "@sessionExpired": {
     "description": ""
   },
-  "sessionExpiredDesc": "Tu sesion expiro. Debes reintentar el misiÃ³n.",
+  "sessionExpiredDesc": "Tu sesion expiro. Debes reintentar el misión.",
   "@sessionExpiredDesc": {
     "description": ""
   },
@@ -1562,7 +1562,7 @@
   "@unstableConnection": {
     "description": ""
   },
-  "unstableConnectionDesc": "Tu conexion cambio durante el misiÃ³n. Asegurate de tener una conexion estable e intentalo de nuevo.",
+  "unstableConnectionDesc": "Tu conexion cambio durante el misión. Asegurate de tener una conexion estable e intentalo de nuevo.",
   "@unstableConnectionDesc": {
     "description": ""
   },
@@ -1570,7 +1570,7 @@
   "@validationFailed": {
     "description": ""
   },
-  "decipherCode": "Descifra el cÃ³digo",
+  "decipherCode": "Descifra el código",
   "@decipherCode": {
     "description": ""
   },
@@ -1578,11 +1578,11 @@
   "@guessImage": {
     "description": ""
   },
-  "solveChallenge": "Â¡Resuelve el desafÃ­o!",
+  "solveChallenge": "¡Resuelve el desafío!",
   "@solveChallenge": {
     "description": ""
   },
-  "instrSlidingPuzzle": "Ordena los nÃºmeros (1 al 8)",
+  "instrSlidingPuzzle": "Ordena los números (1 al 8)",
   "@instrSlidingPuzzle": {
     "description": ""
   },
@@ -1594,7 +1594,7 @@
   "@instrHangman": {
     "description": ""
   },
-  "instrTetris": "Completa las lÃ­neas",
+  "instrTetris": "Completa las líneas",
   "@instrTetris": {
     "description": ""
   },
@@ -1622,11 +1622,11 @@
   "@instrMemorySequence": {
     "description": ""
   },
-  "instrDrinkMixer": "Iguala el cÃ³ctel",
+  "instrDrinkMixer": "Iguala el cóctel",
   "@instrDrinkMixer": {
     "description": ""
   },
-  "instrFastNumber": "Captura el nÃºmero",
+  "instrFastNumber": "Captura el número",
   "@instrFastNumber": {
     "description": ""
   },
@@ -1634,15 +1634,15 @@
   "@instrBagShuffle": {
     "description": ""
   },
-  "instrEmojiMovie": "Adivina la pelÃ­cula",
+  "instrEmojiMovie": "Adivina la película",
   "@instrEmojiMovie": {
     "description": ""
   },
-  "instrVirusTap": "Â¡Aplasta los virus!",
+  "instrVirusTap": "¡Aplasta los virus!",
   "@instrVirusTap": {
     "description": ""
   },
-  "instrDroneDodge": "Esquiva obstÃ¡culos",
+  "instrDroneDodge": "Esquiva obstáculos",
   "@instrDroneDodge": {
     "description": ""
   },
@@ -1650,11 +1650,11 @@
   "@instrHolographicPanels": {
     "description": ""
   },
-  "instrMissingOperator": "Completa la ecuaciÃ³n",
+  "instrMissingOperator": "Completa la ecuación",
   "@instrMissingOperator": {
     "description": ""
   },
-  "instrPrimeNetwork": "Solo nÃºmeros primos",
+  "instrPrimeNetwork": "Solo números primos",
   "@instrPrimeNetwork": {
     "description": ""
   },
@@ -1678,19 +1678,19 @@
   "@deleteAccountConfirmTitle": {
     "description": ""
   },
-  "deleteAccountWarning": "Esta acciÃ³n ELIMINARÃ permanentemente:",
+  "deleteAccountWarning": "Esta acción ELIMINARÁ permanentemente:",
   "@deleteAccountWarning": {
     "description": ""
   },
-  "deleteAccountItems": "â€¢ Todo tu progreso\nâ€¢ Tus Ã­tems y monedas\nâ€¢ Tu historial de eventos\nâ€¢ Todos tus datos",
+  "deleteAccountItems": "• Todo tu progreso\n• Tus ítems y monedas\n• Tu historial de eventos\n• Todos tus datos",
   "@deleteAccountItems": {
     "description": ""
   },
-  "enterPasswordToDelete": "Ingresa tu contraseÃ±a:",
+  "enterPasswordToDelete": "Ingresa tu contraseña:",
   "@enterPasswordToDelete": {
     "description": ""
   },
-  "passwordHintDelete": "ContraseÃ±a",
+  "passwordHintDelete": "Contraseña",
   "@passwordHintDelete": {
     "description": ""
   },
@@ -1698,19 +1698,19 @@
   "@accountDeletedSuccess": {
     "description": ""
   },
-  "wrongPassword": "ContraseÃ±a incorrecta",
+  "wrongPassword": "Contraseña incorrecta",
   "@wrongPassword": {
     "description": ""
   },
-  "spectatorWarningTitle": "Â¡ADVERTENCIA!",
+  "spectatorWarningTitle": "¡ADVERTENCIA!",
   "@spectatorWarningTitle": {
     "description": ""
   },
-  "spectatorWarningDesc": "En el modo espectador no puedes ganar premios ni completar pistas. Solo serÃ¡s testigo de la carrera. Â¿Deseas continuar?",
+  "spectatorWarningDesc": "En el modo espectador no puedes ganar premios ni completar pistas. Solo serás testigo de la carrera. ¿Deseas continuar?",
   "@spectatorWarningDesc": {
     "description": ""
   },
-  "howToParticipate": "Â¿CÃ³mo deseas participar en esta aventura?",
+  "howToParticipate": "¿Cómo deseas participar en esta aventura?",
   "@howToParticipate": {
     "description": ""
   },
@@ -1738,11 +1738,11 @@
   "@cancelOrder": {
     "description": ""
   },
-  "cancelOrderConfirm": "Â¿EstÃ¡s seguro de que quieres cancelar esta orden pendiente?",
+  "cancelOrderConfirm": "¿Estás seguro de que quieres cancelar esta orden pendiente?",
   "@cancelOrderConfirm": {
     "description": ""
   },
-  "yesCancel": "SÃ­, Cancelar",
+  "yesCancel": "Sí, Cancelar",
   "@yesCancel": {
     "description": ""
   },
@@ -1750,7 +1750,7 @@
   "@orderCancelled": {
     "description": ""
   },
-  "withdrawalCancelled": "Retiro cancelado y trÃ©boles devueltos",
+  "withdrawalCancelled": "Retiro cancelado y tréboles devueltos",
   "@withdrawalCancelled": {
     "description": ""
   },
@@ -1762,27 +1762,27 @@
   "@rechargeMaintenance": {
     "description": ""
   },
-  "rechargeMaintenanceDesc": "El sistema de recargas estÃ¡ temporalmente en mantenimiento. IntÃ©ntalo de nuevo mÃ¡s tarde.",
+  "rechargeMaintenanceDesc": "El sistema de recargas está temporalmente en mantenimiento. Inténtalo de nuevo más tarde.",
   "@rechargeMaintenanceDesc": {
     "description": ""
   },
-  "trebolesTitle": "TRÃ‰BOLES:",
+  "trebolesTitle": "TRÉBOLES:",
   "@trebolesTitle": {
     "description": ""
   },
   "underMaintenance": "En Mantenimiento",
   "@underMaintenance": {},
-  "appMaintenanceDesc": "La aplicaciÃ³n estÃ¡ en mantenimiento temporalmente.\nIntenta nuevamente en unos minutos.",
+  "appMaintenanceDesc": "La aplicación está en mantenimiento temporalmente.\nIntenta nuevamente en unos minutos.",
   "@appMaintenanceDesc": {},
-  "maintenanceMessage": "El sistema de recargas estÃ¡ temporalmente en mantenimiento.\n\nPronto estarÃ¡ disponible nuevamente. Disculpa las molestias.",
+  "maintenanceMessage": "El sistema de recargas está temporalmente en mantenimiento.\n\nPronto estará disponible nuevamente. Disculpa las molestias.",
   "@maintenanceMessage": {
     "description": ""
   },
-  "buyClovers": "Comprar TrÃ©boles",
+  "buyClovers": "Comprar Tréboles",
   "@buyClovers": {
     "description": ""
   },
-  "selectPlan": "Selecciona un plan de trÃ©boles:",
+  "selectPlan": "Selecciona un plan de tréboles:",
   "@selectPlan": {
     "description": ""
   },
@@ -1794,7 +1794,7 @@
   "@payWithCard": {
     "description": ""
   },
-  "savedCardUsed": "Se usarÃ¡ tu tarjeta guardada",
+  "savedCardUsed": "Se usará tu tarjeta guardada",
   "@savedCardUsed": {
     "description": ""
   },
@@ -1810,15 +1810,15 @@
   "@saveCard": {
     "description": ""
   },
-  "saveCardSub": "Tu prÃ³xima recarga serÃ¡ mÃ¡s rÃ¡pida",
+  "saveCardSub": "Tu próxima recarga será más rápida",
   "@saveCardSub": {
     "description": ""
   },
-  "withdrawClovers": "Retirar TrÃ©boles",
+  "withdrawClovers": "Retirar Tréboles",
   "@withdrawClovers": {
     "description": ""
   },
-  "selectWithdrawAmount": "Selecciona cuÃ¡ntos trÃ©boles quieres retirar:",
+  "selectWithdrawAmount": "Selecciona cuántos tréboles quieres retirar:",
   "@selectWithdrawAmount": {
     "description": ""
   },
@@ -1834,7 +1834,7 @@
   "@completeData": {
     "description": ""
   },
-  "paymentProfileUpdateDesc": "Para realizar operaciones de pago mÃ³vil, necesitamos completar tu perfil con datos vÃ¡lidos.",
+  "paymentProfileUpdateDesc": "Para realizar operaciones de pago móvil, necesitamos completar tu perfil con datos válidos.",
   "@paymentProfileUpdateDesc": {
     "description": ""
   },
@@ -1842,7 +1842,7 @@
   "@typeLabel": {
     "description": ""
   },
-  "idRifNumbers": "CÃ©dula / RIF (NÃºmeros)",
+  "idRifNumbers": "Cédula / RIF (Números)",
   "@idRifNumbers": {
     "description": ""
   },
@@ -1850,7 +1850,7 @@
   "@required": {
     "description": ""
   },
-  "invalid": "InvÃ¡lido",
+  "invalid": "Inválido",
   "@invalid": {
     "description": ""
   },
@@ -1862,15 +1862,15 @@
   "@paymentProfileUpdated": {
     "description": ""
   },
-  "addPagoMovil": "AÃ‘ADIR PAGO MÃ“VIL",
+  "addPagoMovil": "AÑADIR PAGO MÓVIL",
   "@addPagoMovil": {
     "description": ""
   },
-  "addPaypal": "AÃ‘ADIR PAYPAL",
+  "addPaypal": "AÑADIR PAYPAL",
   "@addPaypal": {
     "description": ""
   },
-  "pagoMovil": "PAGO MÃ“VIL",
+  "pagoMovil": "PAGO MÓVIL",
   "@pagoMovil": {
     "description": ""
   },
@@ -1878,7 +1878,7 @@
   "@paypal": {
     "description": ""
   },
-  "linkedDataDesc": "Se vincularÃ¡n estos datos para tus retiros:",
+  "linkedDataDesc": "Se vincularán estos datos para tus retiros:",
   "@linkedDataDesc": {
     "description": ""
   },
@@ -1890,7 +1890,7 @@
   "@issuingBank": {
     "description": ""
   },
-  "enterPaypalEmail": "Ingresa el correo electrÃ³nico de tu cuenta PayPal:",
+  "enterPaypalEmail": "Ingresa el correo electrónico de tu cuenta PayPal:",
   "@enterPaypalEmail": {
     "description": ""
   },
@@ -1902,11 +1902,11 @@
   "@paypalEmailRequired": {
     "description": ""
   },
-  "paypalEmailInvalid": "Email invÃ¡lido",
+  "paypalEmailInvalid": "Email inválido",
   "@paypalEmailInvalid": {
     "description": ""
   },
-  "paypalEmailWarning": "AsegÃºrate de que sea tu correo principal de PayPal para evitar retrasos.",
+  "paypalEmailWarning": "Asegúrate de que sea tu correo principal de PayPal para evitar retrasos.",
   "@paypalEmailWarning": {
     "description": ""
   },
@@ -1914,11 +1914,11 @@
   "@selectBankError": {
     "description": ""
   },
-  "paymentMethodAdded": "MÃ©todo de pago agregado correctamente",
+  "paymentMethodAdded": "Método de pago agregado correctamente",
   "@paymentMethodAdded": {
     "description": ""
   },
-  "editPagoMovil": "EDITAR PAGO MÃ“VIL",
+  "editPagoMovil": "EDITAR PAGO MÓVIL",
   "@editPagoMovil": {
     "description": ""
   },
@@ -1934,19 +1934,19 @@
   "@update": {
     "description": ""
   },
-  "pagoMovilUpdated": "Pago MÃ³vil actualizado",
+  "pagoMovilUpdated": "Pago Móvil actualizado",
   "@pagoMovilUpdated": {
     "description": ""
   },
-  "selectWithdrawalMethod": "Selecciona MÃ©todo de Retiro",
+  "selectWithdrawalMethod": "Selecciona Método de Retiro",
   "@selectWithdrawalMethod": {
     "description": ""
   },
-  "noWithdrawalMethods": "No hay mÃ©todos de retiro disponibles",
+  "noWithdrawalMethods": "No hay métodos de retiro disponibles",
   "@noWithdrawalMethods": {
     "description": ""
   },
-  "addMethod": "Agregar MÃ©todo",
+  "addMethod": "Agregar Método",
   "@addMethod": {
     "description": ""
   },
@@ -1962,7 +1962,7 @@
   "@linkedStripeAccount": {
     "description": ""
   },
-  "linkedStripeSubtitle": "Transferencia automÃ¡tica directa",
+  "linkedStripeSubtitle": "Transferencia automática directa",
   "@linkedStripeSubtitle": {
     "description": ""
   },
@@ -1974,19 +1974,19 @@
   "@emailNotConfigured": {
     "description": ""
   },
-  "phoneNotConfigured": "TelÃ©fono no configurado",
+  "phoneNotConfigured": "Teléfono no configurado",
   "@phoneNotConfigured": {
     "description": ""
   },
-  "pagoMovilBank": "Pago MÃ³vil - Banco",
+  "pagoMovilBank": "Pago Móvil - Banco",
   "@pagoMovilBank": {
     "description": ""
   },
-  "addStripeTitle": "CONFIGURACIÃ“N STRIPE",
+  "addStripeTitle": "CONFIGURACIÓN STRIPE",
   "@addStripeTitle": {
     "description": ""
   },
-  "addPaypalTitle": "CONFIGURACIÃ“N PAYPAL",
+  "addPaypalTitle": "CONFIGURACIÓN PAYPAL",
   "@addPaypalTitle": {
     "description": ""
   },
@@ -2002,15 +2002,15 @@
   "@securityWithdrawalWarning": {
     "description": ""
   },
-  "incompleteProfileError": "Perfil incompleto (DNI y TelÃ©fono requeridos para Pago MÃ³vil)",
+  "incompleteProfileError": "Perfil incompleto (DNI y Teléfono requeridos para Pago Móvil)",
   "@incompleteProfileError": {
     "description": ""
   },
-  "withdrawalMethodAdded": "MÃ©todo de retiro agregado",
+  "withdrawalMethodAdded": "Método de retiro agregado",
   "@withdrawalMethodAdded": {
     "description": ""
   },
-  "deleteMethodError": "Error eliminando mÃ©todo",
+  "deleteMethodError": "Error eliminando método",
   "@deleteMethodError": {
     "description": ""
   },
@@ -2018,15 +2018,15 @@
   "@buyCoins": {
     "description": ""
   },
-  "buyCoinsSubtitle": "Usa tus trÃ©boles para obtener monedas",
+  "buyCoinsSubtitle": "Usa tus tréboles para obtener monedas",
   "@buyCoinsSubtitle": {
     "description": ""
   },
-  "notEnoughClovers": "No tienes trÃ©boles suficientes para este plan.",
+  "notEnoughClovers": "No tienes tréboles suficientes para este plan.",
   "@notEnoughClovers": {
     "description": ""
   },
-  "obtainedCoins": "Â¡Has obtenido {amount} monedasÃ­!",
+  "obtainedCoins": "¡Has obtenido {amount} monedasí!",
   "@obtainedCoins": {
     "placeholders": {
       "amount": {
@@ -2034,7 +2034,7 @@
       }
     }
   },
-  "transactionError": "Error en la transacciÃ³n: {error}",
+  "transactionError": "Error en la transacción: {error}",
   "@transactionError": {
     "placeholders": {
       "error": {
@@ -2046,7 +2046,7 @@
   "@confirmPurchase": {
     "description": ""
   },
-  "exchangeConfirm": "Â¿Deseas canjear {clovers} trÃ©boles por {coins} monedas?",
+  "exchangeConfirm": "¿Deseas canjear {clovers} tréboles por {coins} monedas?",
   "@exchangeConfirm": {
     "placeholders": {
       "clovers": {
@@ -2065,23 +2065,23 @@
   "@placeBets": {
     "description": ""
   },
-  "insufficientCloversForBet": "Saldo insuficiente de trÃ©boles para esta apuesta.",
+  "insufficientCloversForBet": "Saldo insuficiente de tréboles para esta apuesta.",
   "@insufficientCloversForBet": {
     "description": ""
   },
-  "betsPlacedSuccess": "Â¡Apuestas realizadas con Ã©xito!",
+  "betsPlacedSuccess": "¡Apuestas realizadas con éxito!",
   "@betsPlacedSuccess": {
     "description": ""
   },
-  "betFailed": "FallÃ³ la apuesta",
+  "betFailed": "Falló la apuesta",
   "@betFailed": {
     "description": ""
   },
-  "insufficientClovers": "No tienes suficientes trÃ©boles para esta cantidad",
+  "insufficientClovers": "No tienes suficientes tréboles para esta cantidad",
   "@insufficientClovers": {
     "description": ""
   },
-  "invalidBetAmount": "Monto de apuesta invÃ¡lido",
+  "invalidBetAmount": "Monto de apuesta inválido",
   "@invalidBetAmount": {
     "description": ""
   },
@@ -2109,11 +2109,11 @@
       }
     }
   },
-  "updateRequiredTitle": "Â¡ActualizaciÃ³n Requerida!",
+  "updateRequiredTitle": "¡Actualización Requerida!",
   "@updateRequiredTitle": {
     "description": ""
   },
-  "updateRequiredDesc": "Tu versiÃ³n actual ({current}) ya no es compatible. Descarga la versiÃ³n {min} o superior para seguir jugando.",
+  "updateRequiredDesc": "Tu versión actual ({current}) ya no es compatible. Descarga la versión {min} o superior para seguir jugando.",
   "@updateRequiredDesc": {
     "placeholders": {
       "current": {
@@ -2124,7 +2124,7 @@
       }
     }
   },
-  "downloadNewVersion": "DESCARGAR NUEVA VERSIÃ“N",
+  "downloadNewVersion": "DESCARGAR NUEVA VERSIÓN",
   "@downloadNewVersion": {
     "description": ""
   },
@@ -2132,15 +2132,15 @@
   "@contactAdminForLink": {
     "description": ""
   },
-  "noLivesTitle": "Â¡SIN VIDAS!",
+  "noLivesTitle": "¡SIN VIDAS!",
   "@noLivesTitle": {
     "description": ""
   },
-  "noLivesMessage": "Â¡Te han robado tu Ãºltima vida!\nNecesitas comprar mÃ¡s vidas para continuar.",
+  "noLivesMessage": "¡Te han robado tu última vida!\nNecesitas comprar más vidas para continuar.",
   "@noLivesMessage": {
     "description": ""
   },
-  "lifeStealBanner": "Â¡{name} te ha quitado una vida!",
+  "lifeStealBanner": "¡{name} te ha quitado una vida!",
   "@lifeStealBanner": {
     "placeholders": {
       "name": {
@@ -2148,11 +2148,11 @@
       }
     }
   },
-  "giftReceivedBanner": "ðŸŽ Â¡Has recibido un regalo!",
+  "giftReceivedBanner": "🎁 ¡Has recibido un regalo!",
   "@giftReceivedBanner": {
     "description": ""
   },
-  "blurAttemptBanner": "ðŸŒ«ï¸ Â¡{name} intentÃ³ nublarte!",
+  "blurAttemptBanner": "🌫️ ¡{name} intentó nublarte!",
   "@blurAttemptBanner": {
     "placeholders": {
       "name": {
@@ -2160,7 +2160,7 @@
       }
     }
   },
-  "blurSuccessBanner": "ðŸŒ«ï¸ Â¡{name} te nublÃ³ la vista!",
+  "blurSuccessBanner": "🌫️ ¡{name} te nubló la vista!",
   "@blurSuccessBanner": {
     "placeholders": {
       "name": {
@@ -2176,7 +2176,7 @@
   "@accountSuspended": {
     "description": ""
   },
-  "verificationEmailResent": "Correo de verificaciÃ³n reenviado",
+  "verificationEmailResent": "Correo de verificación reenviado",
   "@verificationEmailResent": {
     "description": ""
   },
@@ -2184,7 +2184,7 @@
   "@recoverAccess": {
     "description": ""
   },
-  "recoverAccessDesc": "Si perdiste el acceso a tu cuenta, ingresa tu correo para recibir un enlace de recuperaciÃ³n.",
+  "recoverAccessDesc": "Si perdiste el acceso a tu cuenta, ingresa tu correo para recibir un enlace de recuperación.",
   "@recoverAccessDesc": {
     "description": ""
   },
@@ -2192,15 +2192,15 @@
   "@guildEmail": {
     "description": ""
   },
-  "locationRequired": "Se requieren permisos de ubicaciÃ³n para participar",
+  "locationRequired": "Se requieren permisos de ubicación para participar",
   "@locationRequired": {
     "description": ""
   },
-  "locationRequiredDesc": "Para identificar pistas y participar en eventos, necesitamos acceso a tu ubicaciÃ³n.",
+  "locationRequiredDesc": "Para identificar pistas y participar en eventos, necesitamos acceso a tu ubicación.",
   "@locationRequiredDesc": {
     "description": ""
   },
-  "activateLocation": "ACTIVAR UBICACIÃ“N",
+  "activateLocation": "ACTIVAR UBICACIÓN",
   "@activateLocation": {
     "description": ""
   },
@@ -2220,7 +2220,7 @@
   "@reload": {
     "description": ""
   },
-  "missionAvailable": "MISIÃ“N DISPONIBLE",
+  "missionAvailable": "MISIÓN DISPONIBLE",
   "@missionAvailable": {
     "description": ""
   },
@@ -2228,11 +2228,11 @@
   "@sendLink": {
     "description": ""
   },
-  "userNotIdentifiedError": "Usuario no identificado. Inicia sesiÃ³n de nuevo.",
+  "userNotIdentifiedError": "Usuario no identificado. Inicia sesión de nuevo.",
   "@userNotIdentifiedError": {
     "description": ""
   },
-  "paidEventTitle": "ðŸ’° Evento de Pago",
+  "paidEventTitle": "💰 Evento de Pago",
   "@paidEventTitle": {
     "description": ""
   },
@@ -2272,7 +2272,7 @@
   "@goToProfile": {
     "description": ""
   },
-  "alreadyVerified": "YA VERIFIQUÃ‰",
+  "alreadyVerified": "YA VERIFIQUÉ",
   "@alreadyVerified": {
     "description": ""
   },
@@ -2280,19 +2280,19 @@
   "@backToScenarios": {
     "description": ""
   },
-  "confirmEnrollment": "Confirmar InscripciÃ³n",
+  "confirmEnrollment": "Confirmar Inscripción",
   "@confirmEnrollment": {
     "description": ""
   },
-  "afterPaymentLabel": "DespuÃ©s del pago:",
+  "afterPaymentLabel": "Después del pago:",
   "@afterPaymentLabel": {
     "description": ""
   },
-  "minigameNotImplemented": "Minijuego no implementado aÃºn",
+  "minigameNotImplemented": "Minijuego no implementado aún",
   "@minigameNotImplemented": {
     "description": ""
   },
-  "redirectingToPlayerMode": "âš ï¸ Redirigiendo al modo Jugador...",
+  "redirectingToPlayerMode": "⚠️ Redirigiendo al modo Jugador...",
   "@redirectingToPlayerMode": {
     "description": ""
   },
@@ -2304,7 +2304,7 @@
   "@eventNotFound": {
     "description": ""
   },
-  "gameFinished": "Â¡JUEGO FINALIZADO!",
+  "gameFinished": "¡JUEGO FINALIZADO!",
   "@gameFinished": {
     "description": ""
   },
@@ -2316,27 +2316,27 @@
   "@spectatorTutorialTitle": {
     "description": ""
   },
-  "spectatorTutorialWhatIs": "ðŸ‘ï¸ Â¿QuÃ© es el Modo Espectador?",
+  "spectatorTutorialWhatIs": "👁️ ¿Qué es el Modo Espectador?",
   "@spectatorTutorialWhatIs": {
     "description": ""
   },
-  "spectatorTutorialWhatIsDesc": "Puedes ver la carrera en tiempo real, ver quiÃ©n va ganando y quÃ© estÃ¡ pasando en el feed de actividad en vivo.",
+  "spectatorTutorialWhatIsDesc": "Puedes ver la carrera en tiempo real, ver quién va ganando y qué está pasando en el feed de actividad en vivo.",
   "@spectatorTutorialWhatIsDesc": {
     "description": ""
   },
-  "spectatorTutorialPowers": "âš¡ Poderes y Sabotaje",
+  "spectatorTutorialPowers": "⚡ Poderes y Sabotaje",
   "@spectatorTutorialPowers": {
     "description": ""
   },
-  "spectatorTutorialPowersDesc": "Ayuda a tu jugador favorito con escudos o sabotea a sus rivales con hielo, apagones o desenfoque. Â¡Compra poderes en la tienda!",
+  "spectatorTutorialPowersDesc": "Ayuda a tu jugador favorito con escudos o sabotea a sus rivales con hielo, apagones o desenfoque. ¡Compra poderes en la tienda!",
   "@spectatorTutorialPowersDesc": {
     "description": ""
   },
-  "spectatorTutorialCurrency": "ðŸ€ TrÃ©boles",
+  "spectatorTutorialCurrency": "🍀 Tréboles",
   "@spectatorTutorialCurrency": {
     "description": ""
   },
-  "spectatorTutorialCurrencyDesc": "La moneda oficial de la red. Ãšsala para comprar poderes y sabotear jugadores. ConsÃ­guelos ganando apuestas o comprando en el mall.",
+  "spectatorTutorialCurrencyDesc": "La moneda oficial de la red. Úsala para comprar poderes y sabotear jugadores. Consíguelos ganando apuestas o comprando en el mall.",
   "@spectatorTutorialCurrencyDesc": {
     "description": ""
   },
@@ -2372,7 +2372,7 @@
       }
     }
   },
-  "chooseVictimToSabotage": "Elige una vÃ­ctima para {power}",
+  "chooseVictimToSabotage": "Elige una víctima para {power}",
   "@chooseVictimToSabotage": {
     "placeholders": {
       "power": {
@@ -2384,7 +2384,7 @@
   "@noPlayersAvailable": {
     "description": ""
   },
-  "giftSentTo": "ðŸŽ Â¡Regalo enviado a {name}!",
+  "giftSentTo": "🎁 ¡Regalo enviado a {name}!",
   "@giftSentTo": {
     "placeholders": {
       "name": {
@@ -2392,11 +2392,11 @@
       }
     }
   },
-  "attackBlockedByShield": "ðŸ›¡ï¸ Â¡Ataque bloqueado por escudo!",
+  "attackBlockedByShield": "🛡️ ¡Ataque bloqueado por escudo!",
   "@attackBlockedByShield": {
     "description": ""
   },
-  "sabotagedPlayerWith": "Â¡Has saboteado a {name} con {power}!",
+  "sabotagedPlayerWith": "¡Has saboteado a {name} con {power}!",
   "@sabotagedPlayerWith": {
     "placeholders": {
       "name": {
@@ -2407,7 +2407,7 @@
       }
     }
   },
-  "attackReflected": "Â¡El ataque a {name} fue reflejado!",
+  "attackReflected": "¡El ataque a {name} fue reflejado!",
   "@attackReflected": {
     "placeholders": {
       "name": {
@@ -2443,11 +2443,11 @@
   "@powerStore": {
     "description": ""
   },
-  "maxLimitReached": "MÃXIMO",
+  "maxLimitReached": "MÁXIMO",
   "@maxLimitReached": {
     "description": ""
   },
-  "buyPowerConfirm": "Â¿Comprar {name}?",
+  "buyPowerConfirm": "¿Comprar {name}?",
   "@buyPowerConfirm": {
     "placeholders": {
       "name": {
@@ -2455,7 +2455,7 @@
       }
     }
   },
-  "cloversPrice": "{amount} trÃ©boles",
+  "cloversPrice": "{amount} tréboles",
   "@cloversPrice": {
     "placeholders": {
       "amount": {
@@ -2463,11 +2463,11 @@
       }
     }
   },
-  "premiumCurrencyDisclaimer": "Los trÃ©boles son moneda premium",
+  "premiumCurrencyDisclaimer": "Los tréboles son moneda premium",
   "@premiumCurrencyDisclaimer": {
     "description": ""
   },
-  "insufficientCloversStoreMsg": "TrÃ©boles insuficientes. Recarga en la tienda.",
+  "insufficientCloversStoreMsg": "Tréboles insuficientes. Recarga en la tienda.",
   "@insufficientCloversStoreMsg": {
     "description": ""
   },
@@ -2479,7 +2479,7 @@
   "@noBalanceButton": {
     "description": ""
   },
-  "transactionFailedError": "La transacciÃ³n no pudo completarse",
+  "transactionFailedError": "La transacción no pudo completarse",
   "@transactionFailedError": {
     "description": ""
   },
@@ -2503,7 +2503,7 @@
   "@noWinningsMessage": {
     "description": ""
   },
-  "exitSpectatorTitle": "Â¿Salir del modo espectador?",
+  "exitSpectatorTitle": "¿Salir del modo espectador?",
   "@exitSpectatorTitle": {
     "description": ""
   },
@@ -2511,15 +2511,15 @@
   "@bannedFromCompetitionMessage": {
     "description": ""
   },
-  "sessionResetByAdminMessage": "Tu sesiÃ³n en el evento ha sido reiniciada por un administrador.",
+  "sessionResetByAdminMessage": "Tu sesión en el evento ha sido reiniciada por un administrador.",
   "@sessionResetByAdminMessage": {
     "description": ""
   },
-  "exitSpectatorDesc": "PerderÃ¡s la vista en tiempo real de la carrera.",
+  "exitSpectatorDesc": "Perderás la vista en tiempo real de la carrera.",
   "@exitSpectatorDesc": {
     "description": ""
   },
-  "exitSpectatorDescBet": "Si tienes apuestas activas, seguirÃ¡n vigentes. PodrÃ¡s volver a entrar en cualquier momento.",
+  "exitSpectatorDescBet": "Si tienes apuestas activas, seguirán vigentes. Podrás volver a entrar en cualquier momento.",
   "@exitSpectatorDescBet": {
     "description": ""
   },
@@ -2539,11 +2539,11 @@
   "@betAmountLabel": {
     "description": ""
   },
-  "fakeGpsDetectedTitle": "UbicaciÃ³n Falsa Detectada",
+  "fakeGpsDetectedTitle": "Ubicación Falsa Detectada",
   "@fakeGpsDetectedTitle": {
     "description": ""
   },
-  "fakeGpsDetectedDesc": "Para jugar limpio, debes desactivar las aplicaciones de ubicaciÃ³n falsa (Fake GPS).\n\nEl juego se detendrÃ¡ hasta que uses tu ubicaciÃ³n real.",
+  "fakeGpsDetectedDesc": "Para jugar limpio, debes desactivar las aplicaciones de ubicación falsa (Fake GPS).\n\nEl juego se detendrá hasta que uses tu ubicación real.",
   "@fakeGpsDetectedDesc": {
     "description": ""
   },
@@ -2551,11 +2551,11 @@
   "@exitGame": {
     "description": ""
   },
-  "scannedCodeNotMatch": "El cÃ³digo escaneado no coincide.",
+  "scannedCodeNotMatch": "El código escaneado no coincide.",
   "@scannedCodeNotMatch": {
     "description": ""
   },
-  "codeNotMatch": "El cÃ³digo no coincide.",
+  "codeNotMatch": "El código no coincide.",
   "@codeNotMatch": {
     "description": ""
   },
@@ -2563,7 +2563,7 @@
   "@tempFrozen": {
     "description": ""
   },
-  "tempCold": "FRÃO",
+  "tempCold": "FRÍO",
   "@tempCold": {
     "description": ""
   },
@@ -2575,19 +2575,19 @@
   "@tempHot": {
     "description": ""
   },
-  "tempFound": "Â¡AQUÃ ESTÃ!",
+  "tempFound": "¡AQUÍ ESTÁ!",
   "@tempFound": {
     "description": ""
   },
-  "enterSixDigits": "Ingresa los 6 dÃ­gitos",
+  "enterSixDigits": "Ingresa los 6 dígitos",
   "@enterSixDigits": {
     "description": ""
   },
-  "codeFoundTitle": "Â¡CÃ“DIGO ENCONTRADO!",
+  "codeFoundTitle": "¡CÓDIGO ENCONTRADO!",
   "@codeFoundTitle": {
     "description": ""
   },
-  "codeFoundDesc": "Has descifrado el cÃ³digo de seguridad. Â¡MisiÃ³n cumplida!",
+  "codeFoundDesc": "Has descifrado el código de seguridad. ¡Misión cumplida!",
   "@codeFoundDesc": {
     "description": ""
   },
@@ -2611,11 +2611,11 @@
   "@requestButton": {
     "description": ""
   },
-  "stopSearchTitle": "Â¿DETENER BÃšSQUEDA?",
+  "stopSearchTitle": "¿DETENER BÚSQUEDA?",
   "@stopSearchTitle": {
     "description": ""
   },
-  "stopSearchDesc": "Si sales ahora, podrÃ­as perder el progreso de tu bÃºsqueda actual.",
+  "stopSearchDesc": "Si sales ahora, podrías perder el progreso de tu búsqueda actual.",
   "@stopSearchDesc": {
     "description": ""
   },
@@ -2635,11 +2635,11 @@
   "@restoreRealGps": {
     "description": ""
   },
-  "gpsIssuesPrompt": "Â¿PROBLEMAS CON EL GPS? ESTOY AQUÃ",
+  "gpsIssuesPrompt": "¿PROBLEMAS CON EL GPS? ESTOY AQUÍ",
   "@gpsIssuesPrompt": {
     "description": ""
   },
-  "youAreInZone": "Â¡ESTÃS EN LA ZONA!",
+  "youAreInZone": "¡ESTÁS EN LA ZONA!",
   "@youAreInZone": {
     "description": ""
   },
@@ -2655,7 +2655,7 @@
   "@countdownFinished": {
     "description": ""
   },
-  "getReady": "PREPÃRATE",
+  "getReady": "PREPÁRATE",
   "@getReady": {
     "description": ""
   },
@@ -2667,7 +2667,7 @@
   "@adventureStartsSoon": {
     "description": ""
   },
-  "waitingPlayersDesc": "Iniciamos cuando lleguen {min} jugadores\no cuando la sala estÃ© llena.",
+  "waitingPlayersDesc": "Iniciamos cuando lleguen {min} jugadores\no cuando la sala esté llena.",
   "@waitingPlayersDesc": {
     "placeholders": {
       "min": {
@@ -2675,11 +2675,11 @@
       }
     }
   },
-  "waitingAdminDesc": "El contador ha terminado.\nEsperando seÃ±al del administrador para iniciar el evento...",
+  "waitingAdminDesc": "El contador ha terminado.\nEsperando señal del administrador para iniciar el evento...",
   "@waitingAdminDesc": {
     "description": ""
   },
-  "treasureAwaitsDesc": "El tesoro aguarda por el mÃ¡s valiente.\nMantÃ©nte alerta.",
+  "treasureAwaitsDesc": "El tesoro aguarda por el más valiente.\nManténte alerta.",
   "@treasureAwaitsDesc": {
     "description": ""
   },
@@ -2691,7 +2691,7 @@
   "@startingSoon": {
     "description": ""
   },
-  "minPlayersToStartLabel": "jugadores mÃ­nimos para comenzar",
+  "minPlayersToStartLabel": "jugadores mínimos para comenzar",
   "@minPlayersToStartLabel": {
     "description": ""
   },
@@ -2733,7 +2733,7 @@
   "@backToRooms": {
     "description": ""
   },
-  "daysLabel": "DÃAS",
+  "daysLabel": "DÍAS",
   "@daysLabel": {
     "description": ""
   },
@@ -2769,7 +2769,7 @@
   "@secondsShort": {
     "description": ""
   },
-  "requestSentMsg": "Â¡Solicitud enviada! Espera la aprobaciÃ³n del administrador.",
+  "requestSentMsg": "¡Solicitud enviada! Espera la aprobación del administrador.",
   "@requestSentMsg": {
     "description": ""
   },
@@ -2777,11 +2777,11 @@
   "@alreadyRequestedMsg": {
     "description": ""
   },
-  "alreadyParticipantMsg": "Â¡Ya eres participante de este evento! Puedes empezar a jugar.",
+  "alreadyParticipantMsg": "¡Ya eres participante de este evento! Puedes empezar a jugar.",
   "@alreadyParticipantMsg": {
     "description": ""
   },
-  "eventFullMsg": "Â¡Evento lleno! El lÃ­mite es de {max} participantes. Puedes entrar como espectador.",
+  "eventFullMsg": "¡Evento lleno! El límite es de {max} participantes. Puedes entrar como espectador.",
   "@eventFullMsg": {
     "placeholders": {
       "max": {
@@ -2813,7 +2813,7 @@
   "@enterGame": {
     "description": ""
   },
-  "newRadioMessage": "Â¡NUEVO MENSAJE DE RADIO!",
+  "newRadioMessage": "¡NUEVO MENSAJE DE RADIO!",
   "@newRadioMessage": {
     "description": ""
   },
@@ -2849,7 +2849,7 @@
   "@viewStatus": {
     "description": ""
   },
-  "requestApproved": "Â¡SOLICITUD APROBADA!",
+  "requestApproved": "¡SOLICITUD APROBADA!",
   "@requestApproved": {
     "description": ""
   },
@@ -2857,7 +2857,7 @@
   "@enteringEvent": {
     "description": ""
   },
-  "welcomePlayer": "Â¡Bienvenido {name}!",
+  "welcomePlayer": "¡Bienvenido {name}!",
   "@welcomePlayer": {
     "placeholders": {
       "name": {
@@ -2869,19 +2869,19 @@
   "@competitionStartsIn": {
     "description": ""
   },
-  "competitionInProgress": "Â¡COMPETENCIA EN CURSO!",
+  "competitionInProgress": "¡COMPETENCIA EN CURSO!",
   "@competitionInProgress": {
     "description": ""
   },
-  "runForClues": "Â¡Corre a buscar las pistasÃ­!",
+  "runForClues": "¡Corre a buscar las pistasí!",
   "@runForClues": {
     "description": ""
   },
-  "wouldYouLikeToParticipate": "Â¿Te gustarÃ­a participar?",
+  "wouldYouLikeToParticipate": "¿Te gustaría participar?",
   "@wouldYouLikeToParticipate": {
     "description": ""
   },
-  "sendRequestToAdmin": "EnvÃ­a tu solicitud para que el administrador la revise.",
+  "sendRequestToAdmin": "Envía tu solicitud para que el administrador la revise.",
   "@sendRequestToAdmin": {
     "description": ""
   },
@@ -2893,7 +2893,7 @@
   "@viewRequestStatus": {
     "description": ""
   },
-  "playerAlreadyFinished": "â›” Este jugador ya terminÃ³ la carrera.",
+  "playerAlreadyFinished": "⛔ Este jugador ya terminó la carrera.",
   "@playerAlreadyFinished": {
     "description": ""
   },
@@ -2901,11 +2901,11 @@
   "@couldNotLaunchPower": {
     "description": ""
   },
-  "raceFinishedNoPowers": "Â¡Carrera terminada! No puedes usar poderes.",
+  "raceFinishedNoPowers": "¡Carrera terminada! No puedes usar poderes.",
   "@raceFinishedNoPowers": {
     "description": ""
   },
-  "targetFinishedRace": "El objetivo ya terminÃ³ la carrera.",
+  "targetFinishedRace": "El objetivo ya terminó la carrera.",
   "@targetFinishedRace": {
     "description": ""
   },
@@ -2917,11 +2917,11 @@
   "@cancelButton": {
     "description": ""
   },
-  "notEnoughCloves": "No tienes trÃ©boles suficientes. Recarga en la tienda.",
+  "notEnoughCloves": "No tienes tréboles suficientes. Recarga en la tienda.",
   "@notEnoughCloves": {
     "description": ""
   },
-  "invalidQrCode": "CÃ³digo QR no vÃ¡lido",
+  "invalidQrCode": "Código QR no válido",
   "@invalidQrCode": {
     "description": ""
   },
@@ -2929,11 +2929,11 @@
   "@gameInitError": {
     "description": ""
   },
-  "emailVerifiedMsg": "Email verificado correctamente. Â¡Bienvenido!",
+  "emailVerifiedMsg": "Email verificado correctamente. ¡Bienvenido!",
   "@emailVerifiedMsg": {
     "description": ""
   },
-  "emailNotVerifiedMsg": "AÃºn no has verificado tu email.",
+  "emailNotVerifiedMsg": "Aún no has verificado tu email.",
   "@emailNotVerifiedMsg": {
     "description": ""
   },
@@ -2941,51 +2941,51 @@
   "@continueButton": {
     "description": ""
   },
-  "locationSearch": "BÃºsqueda por UbicaciÃ³n",
+  "locationSearch": "Búsqueda por Ubicación",
   "@locationSearch": {
     "description": ""
   },
-  "physicalPresenceRequired": "Esta pista requiere presencia fÃ­sica.",
+  "physicalPresenceRequired": "Esta pista requiere presencia física.",
   "@physicalPresenceRequired": {
     "description": ""
   },
-  "clueCompletedMsg": "Â¡Pista completada correctamente!",
+  "clueCompletedMsg": "¡Pista completada correctamente!",
   "@clueCompletedMsg": {
     "description": ""
   },
-  "turboModeActivated": "Â¡MODO TURBO ACTIVADO! ðŸŠðŸ’¨",
+  "turboModeActivated": "¡MODO TURBO ACTIVADO! 🍊💨",
   "@turboModeActivated": {
     "description": ""
   },
-  "notPrimeAlarm": "Â¡ALARMA! No es Primo. -1 Vida",
+  "notPrimeAlarm": "¡ALARMA! No es Primo. -1 Vida",
   "@notPrimeAlarm": {
     "description": ""
   },
-  "calculationError": "Â¡ERROR DE CÃLCULO! -1 Vida",
+  "calculationError": "¡ERROR DE CÁLCULO! -1 Vida",
   "@calculationError": {
     "description": ""
   },
-  "incorrectAlarm": "Â¡INCORRECTO! -1 Vida",
+  "incorrectAlarm": "¡INCORRECTO! -1 Vida",
   "@incorrectAlarm": {
     "description": ""
   },
-  "noFlagsLeft": "No quedan banderas ðŸš©",
+  "noFlagsLeft": "No quedan banderas 🚩",
   "@noFlagsLeft": {
     "description": ""
   },
-  "errorMinusLife": "Â¡ERROR! -1 Vida",
+  "errorMinusLife": "¡ERROR! -1 Vida",
   "@errorMinusLife": {
     "description": ""
   },
-  "failedKeepSearching": "Â¡Fallaste! Sigue buscando.",
+  "failedKeepSearching": "¡Fallaste! Sigue buscando.",
   "@failedKeepSearching": {
     "description": ""
   },
-  "speedIncreased": "Â¡VELOCIDAD AUMENTADA!",
+  "speedIncreased": "¡VELOCIDAD AUMENTADA!",
   "@speedIncreased": {
     "description": ""
   },
-  "crashMinusLife": "Â¡CRASH! -1 Vida. Tiempo reiniciado.",
+  "crashMinusLife": "¡CRASH! -1 Vida. Tiempo reiniciado.",
   "@crashMinusLife": {
     "description": ""
   },
@@ -2993,7 +2993,7 @@
   "@modesTitle": {
     "description": ""
   },
-  "howToPlayToday": "Â¿CÃ³mo deseas jugar hoy?",
+  "howToPlayToday": "¿Cómo deseas jugar hoy?",
   "@howToPlayToday": {
     "description": ""
   },
@@ -3001,7 +3001,7 @@
   "@presencialMode": {
     "description": ""
   },
-  "presencialDesc": "Aventura real con GPS y cÃ³digos QR.",
+  "presencialDesc": "Aventura real con GPS y códigos QR.",
   "@presencialDesc": {
     "description": ""
   },
@@ -3009,11 +3009,11 @@
   "@onlineDesc": {
     "description": ""
   },
-  "verificationRequiredTitle": "VERIFICACIÃ“N REQUERIDA",
+  "verificationRequiredTitle": "VERIFICACIÓN REQUERIDA",
   "@verificationRequiredTitle": {
     "description": ""
   },
-  "verificationRequiredDesc": "Debes verificar tu correo electrÃ³nico antes de acceder a las diferentes secciones.\n\nRevisa tu bandeja de entrada o dirÃ­gete a tu perfil para actualizar o reenviar el enlace de verificaciÃ³n.",
+  "verificationRequiredDesc": "Debes verificar tu correo electrónico antes de acceder a las diferentes secciones.\n\nRevisa tu bandeja de entrada o dirígete a tu perfil para actualizar o reenviar el enlace de verificación.",
   "@verificationRequiredDesc": {
     "description": ""
   },
@@ -3029,35 +3029,35 @@
   "@clueNotFoundError": {
     "description": ""
   },
-  "locationDisabled": "Los servicios de ubicaciÃ³n estÃ¡n desactivados.",
+  "locationDisabled": "Los servicios de ubicación están desactivados.",
   "@locationDisabled": {
     "description": ""
   },
-  "locationDenied": "Permiso de ubicaciÃ³n denegado.",
+  "locationDenied": "Permiso de ubicación denegado.",
   "@locationDenied": {
     "description": ""
   },
-  "locationPermanentlyDenied": "Los permisos de ubicaciÃ³n estÃ¡n denegados permanentemente.",
+  "locationPermanentlyDenied": "Los permisos de ubicación están denegados permanentemente.",
   "@locationPermanentlyDenied": {
     "description": ""
   },
-  "locationFound": "Â¡UbicaciÃ³n Encontrada!",
+  "locationFound": "¡Ubicación Encontrada!",
   "@locationFound": {
     "description": ""
   },
-  "coldLabel": "â„ï¸ FRÃO",
+  "coldLabel": "❄️ FRÍO",
   "@coldLabel": {
     "description": ""
   },
-  "lukewarmLabel": "ðŸŒ¡ï¸ TIBIO",
+  "lukewarmLabel": "🌡️ TIBIO",
   "@lukewarmLabel": {
     "description": ""
   },
-  "hotLabel": "ðŸ”¥ CALIENTE",
+  "hotLabel": "🔥 CALIENTE",
   "@hotLabel": {
     "description": ""
   },
-  "veryNearLabel": "ðŸŽ¯ Â¡MUY CERCA!",
+  "veryNearLabel": "🎯 ¡MUY CERCA!",
   "@veryNearLabel": {
     "description": ""
   },
@@ -3065,7 +3065,7 @@
   "@metersLabel": {
     "description": ""
   },
-  "approachLocationHint": "AcÃ©rcate a la ubicaciÃ³n indicada para desbloquear.",
+  "approachLocationHint": "Acércate a la ubicación indicada para desbloquear.",
   "@approachLocationHint": {
     "description": ""
   },
@@ -3073,15 +3073,15 @@
   "@scanQrTitle": {
     "description": ""
   },
-  "findClueQrHint": "Busca el cÃ³digo QR de la pista",
+  "findClueQrHint": "Busca el código QR de la pista",
   "@findClueQrHint": {
     "description": ""
   },
-  "pointCameraQrHint": "Apunta la cÃ¡mara al cÃ³digo QR",
+  "pointCameraQrHint": "Apunta la cámara al código QR",
   "@pointCameraQrHint": {
     "description": ""
   },
-  "automaticScanHint": "El escaneo es automÃ¡tico",
+  "automaticScanHint": "El escaneo es automático",
   "@automaticScanHint": {
     "description": ""
   },
@@ -3089,7 +3089,7 @@
   "@processingLabel": {
     "description": ""
   },
-  "minigameLoadError": "Error: No se pudo cargar el misiÃ³n. {error}",
+  "minigameLoadError": "Error: No se pudo cargar el misión. {error}",
   "@minigameLoadError": {
     "placeholders": {
       "error": {
@@ -3101,7 +3101,7 @@
   "@cooldownActiveTitle": {
     "description": ""
   },
-  "waitCooldownDesc": "Espera {seconds} s para volver a entrar al misiÃ³n.",
+  "waitCooldownDesc": "Espera {seconds} s para volver a entrar al misión.",
   "@waitCooldownDesc": {
     "placeholders": {
       "seconds": {
@@ -3121,7 +3121,7 @@
   "@storySubtitle": {
     "description": ""
   },
-  "storyDescription": "AÃ±o 2412. Te despiertas en una ciudad de neÃ³n y metal frÃ­o. No recuerdas cÃ³mo llegaste aquÃ­, pero tu armadura de caballero desentona con las pantallas hologrÃ¡ficas que te rodean.\n\nUn anciano que se hace llamar \"El Arquitecto\" te contacta por un visor: un experimento de alquimia prohibida te lanzÃ³ al futuro.\n\nPara volver a tu hogar en el Reino de Asthoria, debes localizar 9 Fallas Temporales (cÃ³digos QR) y extraer su energÃ­a a travÃ©s de simulaciones de datos.",
+  "storyDescription": "Año 2412. Te despiertas en una ciudad de neón y metal frío. No recuerdas cómo llegaste aquí, pero tu armadura de caballero desentona con las pantallas holográficas que te rodean.\n\nUn anciano que se hace llamar \"El Arquitecto\" te contacta por un visor: un experimento de alquimia prohibida te lanzó al futuro.\n\nPara volver a tu hogar en el Reino de Asthoria, debes localizar 9 Fallas Temporales (códigos QR) y extraer su energía a través de simulaciones de datos.",
   "@storyDescription": {
     "description": ""
   },
@@ -3137,7 +3137,7 @@
   "@noBalance": {
     "description": ""
   },
-  "limitReachedMsg": "LÃ­mite alcanzado: mÃ¡ximo {count} {name} por evento.",
+  "limitReachedMsg": "Límite alcanzado: máximo {count} {name} por evento.",
   "@limitReachedMsg": {
     "placeholders": {
       "count": {
@@ -3148,7 +3148,7 @@
       }
     }
   },
-  "purchaseSuccessMsg": "Â¡{name} comprado con {price} trÃ©boles!",
+  "purchaseSuccessMsg": "¡{name} comprado con {price} tréboles!",
   "@purchaseSuccessMsg": {
     "placeholders": {
       "name": {
@@ -3183,7 +3183,7 @@
   "@paymentCompleted": {
     "description": ""
   },
-  "stripeNotAvailable": "Los pagos no estÃ¡n disponibles en esta plataforma.",
+  "stripeNotAvailable": "Los pagos no están disponibles en esta plataforma.",
   "@stripeNotAvailable": {
     "description": ""
   },
@@ -3195,7 +3195,7 @@
   "@unknownError": {
     "description": ""
   },
-  "invalidServerResponse": "Respuesta invÃ¡lida del servidor",
+  "invalidServerResponse": "Respuesta inválida del servidor",
   "@invalidServerResponse": {
     "description": ""
   },
@@ -3215,7 +3215,7 @@
   "@paymentCompletedSuccess": {
     "description": ""
   },
-  "paymentVerified": "Â¡Pago verificado! Actualizando saldo...",
+  "paymentVerified": "¡Pago verificado! Actualizando saldo...",
   "@paymentVerified": {
     "description": ""
   },
@@ -3223,7 +3223,7 @@
   "@expiresShort": {
     "description": ""
   },
-  "noMovementsYet": "No tienes movimientos aÃºn.",
+  "noMovementsYet": "No tienes movimientos aún.",
   "@noMovementsYet": {
     "description": ""
   },
@@ -3259,7 +3259,7 @@
   "@openPaymentGateway": {
     "description": ""
   },
-  "iAlreadyCompletedPayment": "Ya completÃ© mi pago",
+  "iAlreadyCompletedPayment": "Ya completé mi pago",
   "@iAlreadyCompletedPayment": {
     "description": ""
   },
@@ -3267,7 +3267,7 @@
   "@initializingPaymentEngine": {
     "description": ""
   },
-  "welcomeTitle": "Â¡Bienvenido!",
+  "welcomeTitle": "¡Bienvenido!",
   "@welcomeTitle": {
     "description": ""
   },
@@ -3279,11 +3279,11 @@
   "@insufficientCoins": {
     "description": ""
   },
-  "purchaseSuccess": "Â¡Compra Exitosa!",
+  "purchaseSuccess": "¡Compra Exitosa!",
   "@purchaseSuccess": {
     "description": ""
   },
-  "purchasesSuccess": "Â¡Compras ExitosasÃ­!",
+  "purchasesSuccess": "¡Compras Exitosasí!",
   "@purchasesSuccess": {
     "description": ""
   },
@@ -3302,7 +3302,7 @@
   "@shopErrorEvent": {
     "description": ""
   },
-  "somePurchasesFailed": "Algunas compras fallaron o alcanzaste un lÃ­mite.",
+  "somePurchasesFailed": "Algunas compras fallaron o alcanzaste un límite.",
   "@somePurchasesFailed": {
     "description": ""
   },
@@ -3310,7 +3310,7 @@
   "@betVictoryCommission": {
     "description": ""
   },
-  "attackCommission": "COMISIÃ“N POR ATAQUE",
+  "attackCommission": "COMISIÓN POR ATAQUE",
   "@attackCommission": {
     "description": ""
   },
@@ -3330,11 +3330,11 @@
   "@eventEntry": {
     "description": ""
   },
-  "cloverPayment": "PAGO CON TRÃ‰BOLES",
+  "cloverPayment": "PAGO CON TRÉBOLES",
   "@cloverPayment": {
     "description": ""
   },
-  "cloverPurchase": "COMPRA DE TRÃ‰BOLES",
+  "cloverPurchase": "COMPRA DE TRÉBOLES",
   "@cloverPurchase": {
     "description": ""
   },
@@ -3346,7 +3346,7 @@
   "@balanceRecharge": {
     "description": ""
   },
-  "genericTransaction": "TRANSACCIÃ“N",
+  "genericTransaction": "TRANSACCIÓN",
   "@genericTransaction": {
     "description": ""
   },
@@ -3354,15 +3354,15 @@
   "@securePayment": {
     "description": ""
   },
-  "webviewWebNotice": "La pasarela de pagos se abre en una pestaÃ±a nueva por seguridad del navegador.",
+  "webviewWebNotice": "La pasarela de pagos se abre en una pestaña nueva por seguridad del navegador.",
   "@webviewWebNotice": {
     "description": ""
   },
-  "webviewLaunchErrorManual": "No se pudo abrir automÃ¡ticamente la pasarela. Usa el botÃ³n para reintentar.",
+  "webviewLaunchErrorManual": "No se pudo abrir automáticamente la pasarela. Usa el botón para reintentar.",
   "@webviewLaunchErrorManual": {
     "description": ""
   },
-  "webviewLaunchErrorTabs": "No se pudo abrir la pasarela en una nueva pestaÃ±a. Usa el botÃ³n para reintentar.",
+  "webviewLaunchErrorTabs": "No se pudo abrir la pasarela en una nueva pestaña. Usa el botón para reintentar.",
   "@webviewLaunchErrorTabs": {
     "description": ""
   },
@@ -3394,7 +3394,7 @@
   "@devBypassTitle": {
     "description": ""
   },
-  "devBypassDesc": "Â¿Saltar la validaciÃ³n QR? Este bypass solo estÃ¡ disponible para administradores.",
+  "devBypassDesc": "¿Saltar la validación QR? Este bypass solo está disponible para administradores.",
   "@devBypassDesc": {
     "description": ""
   },
@@ -3410,15 +3410,15 @@
   "@cancelOrderTitle": {
     "description": ""
   },
-  "yesCancelLabel": "SÃ, CANCELAR",
+  "yesCancelLabel": "SÍ, CANCELAR",
   "@yesCancelLabel": {
     "description": ""
   },
-  "upsSomethingFailed": "Â¡UPS! ALGO FALLÃ“",
+  "upsSomethingFailed": "¡UPS! ALGO FALLÓ",
   "@upsSomethingFailed": {
     "description": ""
   },
-  "anomalyDetected": "ANOMALÃA DETECTADA",
+  "anomalyDetected": "ANOMALÍA DETECTADA",
   "@anomalyDetected": {
     "description": ""
   },
@@ -3438,7 +3438,7 @@
   "@globalStoreName": {
     "description": ""
   },
-  "globalStoreDesc": "CatÃ¡logo de poderes disponibles para el evento online.",
+  "globalStoreDesc": "Catálogo de poderes disponibles para el evento online.",
   "@globalStoreDesc": {
     "description": ""
   },
@@ -3454,7 +3454,7 @@
   "@noGamePlayerIdTitle": {
     "description": ""
   },
-  "noGamePlayerIdMessage": "AÃºn no entras al evento activo",
+  "noGamePlayerIdMessage": "Aún no entras al evento activo",
   "@noGamePlayerIdMessage": {
     "description": ""
   },
@@ -3466,7 +3466,7 @@
       }
     }
   },
-  "noVictimsTitle": "Sin VÃ­ctimas",
+  "noVictimsTitle": "Sin Víctimas",
   "@noVictimsTitle": {
     "description": ""
   },
@@ -3474,7 +3474,7 @@
   "@noVictimsMessage": {
     "description": ""
   },
-  "selectYourVictim": "SELECCIONA TU VÃCTIMA",
+  "selectYourVictim": "SELECCIONA TU VÍCTIMA",
   "@selectYourVictim": {
     "description": ""
   },
@@ -3482,7 +3482,7 @@
   "@rivalNoGamePlayerId": {
     "description": ""
   },
-  "attackSentTo": "Â¡Ataque enviado correctamente a {name}!",
+  "attackSentTo": "¡Ataque enviado correctamente a {name}!",
   "@attackSentTo": {
     "placeholders": {
       "name": {
@@ -3490,7 +3490,7 @@
       }
     }
   },
-  "powerActivated": "Â¡{name} activado correctamente!",
+  "powerActivated": "¡{name} activado correctamente!",
   "@powerActivated": {
     "placeholders": {
       "name": {
@@ -3498,15 +3498,15 @@
       }
     }
   },
-  "cannotUsePowerFinished": "âš ï¸ No puedes usar poderes porque ya terminaste la carrera.",
+  "cannotUsePowerFinished": "⚠️ No puedes usar poderes porque ya terminaste la carrera.",
   "@cannotUsePowerFinished": {
     "description": ""
   },
-  "targetFinished": "âš ï¸ El objetivo ya terminÃ³ la carrera.",
+  "targetFinished": "⚠️ El objetivo ya terminó la carrera.",
   "@targetFinished": {
     "description": ""
   },
-  "errorUsingItem": "Error: No se pudo usar el objeto (Â¿Sin municiÃ³n o error de conexiÃ³n?)",
+  "errorUsingItem": "Error: No se pudo usar el objeto (¿Sin munición o error de conexión?)",
   "@errorUsingItem": {
     "description": ""
   },
@@ -3514,15 +3514,15 @@
   "@visitStoreToBuy": {
     "description": ""
   },
-  "attackSent": "Â¡ATAQUE ENVIADO!",
+  "attackSent": "¡ATAQUE ENVIADO!",
   "@attackSent": {
     "description": ""
   },
-  "usedLabel": "Â¡USADO!",
+  "usedLabel": "¡USADO!",
   "@usedLabel": {
     "description": ""
   },
-  "launchedLabel": "Â¡LANZADO!",
+  "launchedLabel": "¡LANZADO!",
   "@launchedLabel": {
     "description": ""
   },
@@ -3532,7 +3532,7 @@
       "name": {}
     }
   },
-  "operationCancelled": "OperaciÃ³n cancelada o pendiente.",
+  "operationCancelled": "Operación cancelada o pendiente.",
   "@operationCancelled": {
     "description": ""
   },
@@ -3560,7 +3560,7 @@
   "@errorCancelling": {
     "description": ""
   },
-  "paymentMethodNotAvailable": "MÃ©todo no disponible por el momento",
+  "paymentMethodNotAvailable": "Método no disponible por el momento",
   "@paymentMethodNotAvailable": {
     "description": ""
   },
@@ -3568,11 +3568,11 @@
   "@noWithdrawalPlans": {
     "description": ""
   },
-  "exchangeMaintenanceTitle": "El sistema de cambio estÃ¡ en mantenimiento temporal.",
+  "exchangeMaintenanceTitle": "El sistema de cambio está en mantenimiento temporal.",
   "@exchangeMaintenanceTitle": {
     "description": ""
   },
-  "exchangeMaintenanceDesc": "Los retiros no estÃ¡n disponibles en este momento.",
+  "exchangeMaintenanceDesc": "Los retiros no están disponibles en este momento.",
   "@exchangeMaintenanceDesc": {
     "description": ""
   },
@@ -3588,7 +3588,7 @@
   "@withdrawalInProcess": {
     "description": ""
   },
-  "withdrawalSuccess": "Â¡Retiro procesado exitosamente!",
+  "withdrawalSuccess": "¡Retiro procesado exitosamente!",
   "@withdrawalSuccess": {
     "description": ""
   },
@@ -3604,11 +3604,11 @@
   "@receiveStripePayments": {
     "description": ""
   },
-  "missingStripeData": "Faltan datos para habilitar tus cobros automÃ¡ticamente.",
+  "missingStripeData": "Faltan datos para habilitar tus cobros automáticamente.",
   "@missingStripeData": {
     "description": ""
   },
-  "linkStripeAccount": "Vincula tu cuenta para retirar tus premios de forma instantÃ¡nea.",
+  "linkStripeAccount": "Vincula tu cuenta para retirar tus premios de forma instantánea.",
   "@linkStripeAccount": {
     "description": ""
   },
@@ -3620,11 +3620,11 @@
   "@linkNow": {
     "description": ""
   },
-  "automatedStripeNote": "Tu cuenta estÃ¡ vinculada. El dinero se enviarÃ¡ automÃ¡ticamente a tu balance de Stripe.",
+  "automatedStripeNote": "Tu cuenta está vinculada. El dinero se enviará automáticamente a tu balance de Stripe.",
   "@automatedStripeNote": {
     "description": ""
   },
-  "fakeGpsTitle": "â›” UbicaciÃ³n Falsa",
+  "fakeGpsTitle": "⛔ Ubicación Falsa",
   "@fakeGpsTitle": {
     "description": ""
   },
@@ -3632,7 +3632,7 @@
   "@errorJoiningEvent": {
     "description": ""
   },
-  "eventFullTitle": "Â¡EVENTO LLENO!",
+  "eventFullTitle": "¡EVENTO LLENO!",
   "@eventFullTitle": {
     "description": ""
   },
@@ -3642,7 +3642,7 @@
       "val": {}
     }
   },
-  "spectatorAlternative": "No te preocupes, aÃºn puedes vivir la experiencia desde el modo espectador.",
+  "spectatorAlternative": "No te preocupes, aún puedes vivir la experiencia desde el modo espectador.",
   "@spectatorAlternative": {
     "description": ""
   },
@@ -3654,7 +3654,7 @@
   "@backToHomeCaps": {
     "description": ""
   },
-  "suspendedObserve": "ðŸš« SUSPENDIDO - OBSERVAR",
+  "suspendedObserve": "🚫 SUSPENDIDO - OBSERVAR",
   "@suspendedObserve": {
     "description": ""
   },
@@ -3682,7 +3682,7 @@
   "@exitApp": {
     "description": ""
   },
-  "comingSoonCaps": "PRÃ“XIMAMENTE",
+  "comingSoonCaps": "PRÓXIMAMENTE",
   "@comingSoonCaps": {
     "description": ""
   },
@@ -3690,7 +3690,7 @@
   "@errorUsingPower": {
     "description": ""
   },
-  "congratulations": "Â¡FELICIDADES!",
+  "congratulations": "¡FELICIDADES!",
   "@congratulations": {
     "description": ""
   },
@@ -3718,11 +3718,11 @@
   "@noPowersAvailable": {
     "description": ""
   },
-  "maxed": "MÃXIMO",
+  "maxed": "MÁXIMO",
   "@maxed": {
     "description": ""
   },
-  "buyPowerQuestion": "Â¿Comprar {name}?",
+  "buyPowerQuestion": "¿Comprar {name}?",
   "@buyPowerQuestion": {
     "placeholders": {
       "name": {
@@ -3730,7 +3730,7 @@
       }
     }
   },
-  "priceWithClovers": "{amount} trÃ©boles",
+  "priceWithClovers": "{amount} tréboles",
   "@priceWithClovers": {
     "placeholders": {
       "amount": {
@@ -3746,15 +3746,15 @@
       }
     }
   },
-  "cloversPremiumWarning": "Los trÃ©boles son moneda premium",
+  "cloversPremiumWarning": "Los tréboles son moneda premium",
   "@cloversPremiumWarning": {
     "description": ""
   },
-  "insufficientCloversStore": "TrÃ©boles insuficientes. Recarga en la tienda.",
+  "insufficientCloversStore": "Tréboles insuficientes. Recarga en la tienda.",
   "@insufficientCloversStore": {
     "description": ""
   },
-  "transactionFailed": "La transacciÃ³n no pudo completarse",
+  "transactionFailed": "La transacción no pudo completarse",
   "@transactionFailed": {
     "description": ""
   },
@@ -3810,16 +3810,16 @@
   "@trainingCompleted": {
     "description": ""
   },
-  "quickShopTitle": "TIENDA RÃPIDA",
+  "quickShopTitle": "TIENDA RÁPIDA",
   "@quickShopTitle": {},
-  "cloverCollectedMsg": "Has recolectado el trÃ©bol {current} de {total}.",
+  "cloverCollectedMsg": "Has recolectado el trébol {current} de {total}.",
   "@cloverCollectedMsg": {
     "placeholders": {
       "current": {},
       "total": {}
     }
   },
-  "nextLocation": "PRÃ“XIMA UBICACIÃ“N",
+  "nextLocation": "PRÓXIMA UBICACIÓN",
   "@nextLocation": {
     "description": ""
   },
@@ -3827,7 +3827,7 @@
   "@masteredMinigameTraining": {
     "description": ""
   },
-  "nextMissionUnlocked": "Â¡Siguiente misiÃ³n desbloqueada en el mapa!",
+  "nextMissionUnlocked": "¡Siguiente misión desbloqueada en el mapa!",
   "@nextMissionUnlocked": {
     "description": ""
   },
@@ -3839,7 +3839,7 @@
   "@errorLabel": {
     "description": ""
   },
-  "quickShop": "TIENDA RÃPIDA",
+  "quickShop": "TIENDA RÁPIDA",
   "@quickShop": {
     "description": ""
   },
@@ -3858,7 +3858,7 @@
       }
     }
   },
-  "max": "MÃX",
+  "max": "MÁX",
   "@max": {
     "description": ""
   },
@@ -3866,35 +3866,35 @@
   "@allMissionsCompleted": {
     "description": ""
   },
-  "go": "Â¡YA!",
+  "go": "¡YA!",
   "@go": {
     "description": ""
   },
-  "letsPlay": "Â¡A JUGAR!",
+  "letsPlay": "¡A JUGAR!",
   "@letsPlay": {
     "description": ""
   },
-  "errorNetwork": "Revisa tu conexiÃ³n a internet, la aventura no puede comenzar sin conexiÃ³n.",
+  "errorNetwork": "Revisa tu conexión a internet, la aventura no puede comenzar sin conexión.",
   "@errorNetwork": {
     "description": ""
   },
-  "errorEmailRegistered": "Este correo ya estÃ¡ registrado. Intenta iniciar sesiÃ³n.",
+  "errorEmailRegistered": "Este correo ya está registrado. Intenta iniciar sesión.",
   "@errorEmailRegistered": {
     "description": ""
   },
-  "errorInvalidCredentials": "Credenciales incorrectas. Verifica tu email y contraseÃ±a.",
+  "errorInvalidCredentials": "Credenciales incorrectas. Verifica tu email y contraseña.",
   "@errorInvalidCredentials": {
     "description": ""
   },
-  "errorUserNotFound": "No existe una cuenta con este correo electrÃ³nico.",
+  "errorUserNotFound": "No existe una cuenta con este correo electrónico.",
   "@errorUserNotFound": {
     "description": ""
   },
-  "errorPasswordTooShort": "La contraseÃ±a es muy corta.",
+  "errorPasswordTooShort": "La contraseña es muy corta.",
   "@errorPasswordTooShort": {
     "description": ""
   },
-  "errorPasswordSameAsOld": "La nueva contraseÃ±a debe ser diferente a la anterior.",
+  "errorPasswordSameAsOld": "La nueva contraseña debe ser diferente a la anterior.",
   "@errorPasswordSameAsOld": {
     "description": ""
   },
@@ -3902,7 +3902,7 @@
   "@errorAccountSuspended": {
     "description": ""
   },
-  "errorUnexpected": "OcurriÃ³ un error inesperado ({message})",
+  "errorUnexpected": "Ocurrió un error inesperado ({message})",
   "@errorUnexpected": {
     "placeholders": {
       "message": {
@@ -3910,7 +3910,7 @@
       }
     }
   },
-  "stripePaymentFailed": "El pago fallÃ³: {message}",
+  "stripePaymentFailed": "El pago falló: {message}",
   "@stripePaymentFailed": {
     "placeholders": {
       "message": {
@@ -3918,7 +3918,7 @@
       }
     }
   },
-  "stripeViewMore": "VER MÃS",
+  "stripeViewMore": "VER MÁS",
   "@stripeViewMore": {
     "description": ""
   },
@@ -3926,7 +3926,7 @@
   "@stripeRejectionDetail": {
     "description": ""
   },
-  "stripeErrorCode": "CÃ³digo de Error: {code}",
+  "stripeErrorCode": "Código de Error: {code}",
   "@stripeErrorCode": {
     "placeholders": {
       "code": {
@@ -3934,7 +3934,7 @@
       }
     }
   },
-  "stripeDeclineReason": "RazÃ³n del Rechazo: {reason}",
+  "stripeDeclineReason": "Razón del Rechazo: {reason}",
   "@stripeDeclineReason": {
     "placeholders": {
       "reason": {
@@ -3962,15 +3962,15 @@
   "@stripeProcessError": {
     "description": ""
   },
-  "stripeUnexpectedError": "OcurriÃ³ un error inesperado durante el pago.",
+  "stripeUnexpectedError": "Ocurrió un error inesperado durante el pago.",
   "@stripeUnexpectedError": {
     "description": ""
   },
-  "missionUnlocked": "MisiÃ³n desbloqueada",
+  "missionUnlocked": "Misión desbloqueada",
   "@missionUnlocked": {
     "description": ""
   },
-  "mineDetonated": "Â¡Mina detonada! Escudos restantes: {count}",
+  "mineDetonated": "¡Mina detonada! Escudos restantes: {count}",
   "@mineDetonated": {
     "placeholders": {
       "count": {
@@ -3978,27 +3978,27 @@
       }
     }
   },
-  "genericErrorMinusLife": "Â¡ERROR! -1 Vida",
+  "genericErrorMinusLife": "¡ERROR! -1 Vida",
   "@genericErrorMinusLife": {
     "description": ""
   },
-  "incorrectMinusLife": "Â¡INCORRECTO! -1 Vida",
+  "incorrectMinusLife": "¡INCORRECTO! -1 Vida",
   "@incorrectMinusLife": {
     "description": ""
   },
-  "targetAlreadyFinished": "El objetivo ya terminÃ³ la carrera.",
+  "targetAlreadyFinished": "El objetivo ya terminó la carrera.",
   "@targetAlreadyFinished": {
     "description": ""
   },
-  "noMoreFlags": "No quedan banderas ðŸš©",
+  "noMoreFlags": "No quedan banderas 🚩",
   "@noMoreFlags": {
     "description": ""
   },
-  "timeUp": "Â¡Tiempo agotado!",
+  "timeUp": "¡Tiempo agotado!",
   "@timeUp": {
     "description": ""
   },
-  "boomNoShields": "Â¡BOOM! Te quedaste sin escudos.",
+  "boomNoShields": "¡BOOM! Te quedaste sin escudos.",
   "@boomNoShields": {
     "description": ""
   },
@@ -4006,7 +4006,7 @@
   "@outOfGlobalLives": {
     "description": ""
   },
-  "explosionTitle": "Â¡EXPLOSIÃ“N!",
+  "explosionTitle": "¡EXPLOSIÓN!",
   "@explosionTitle": {
     "description": ""
   },
@@ -4018,7 +4018,7 @@
       }
     }
   },
-  "livesObtained": "Â¡VIDAS OBTENIDAS!",
+  "livesObtained": "¡VIDAS OBTENIDAS!",
   "@livesObtained": {
     "description": ""
   },
@@ -4026,11 +4026,11 @@
   "@canContinuePlaying": {
     "description": ""
   },
-  "tapToOpenLongPressToFlag": "Toca para abrir. MantÃ©n para marcar ðŸš©",
+  "tapToOpenLongPressToFlag": "Toca para abrir. Mantén para marcar 🚩",
   "@tapToOpenLongPressToFlag": {
     "description": ""
   },
-  "tapOnlyPrimeNumbers": "TOCA SOLO LOS NÃšMEROS PRIMOS",
+  "tapOnlyPrimeNumbers": "TOCA SOLO LOS NÚMEROS PRIMOS",
   "@tapOnlyPrimeNumbers": {
     "description": ""
   },
@@ -4045,7 +4045,7 @@
       }
     }
   },
-  "outOfTime": "Se acabÃ³ el tiempo.",
+  "outOfTime": "Se acabó el tiempo.",
   "@outOfTime": {
     "description": ""
   },
@@ -4057,7 +4057,7 @@
   "@lostLifeReason": {
     "description": ""
   },
-  "liveRace": "ðŸ CARRERA EN VIVO",
+  "liveRace": "🏁 CARRERA EN VIVO",
   "@liveRace": {
     "description": ""
   },
@@ -4065,7 +4065,7 @@
   "@surrender": {
     "description": ""
   },
-  "tapAvatarHint": "ðŸ‘† Toca un avatar para usar poderes",
+  "tapAvatarHint": "👆 Toca un avatar para usar poderes",
   "@tapAvatarHint": {
     "description": ""
   },
@@ -4085,7 +4085,7 @@
   "@powerLaunchError": {
     "description": ""
   },
-  "youLabel": "TÃš",
+  "youLabel": "TÚ",
   "@youLabel": {
     "description": ""
   },
@@ -4097,23 +4097,23 @@
   "@rival": {
     "description": ""
   },
-  "waitingRoomNoPowers": "â›” Ya terminaste la carrera. No puedes usar poderes en la sala de espera.",
+  "waitingRoomNoPowers": "⛔ Ya terminaste la carrera. No puedes usar poderes en la sala de espera.",
   "@waitingRoomNoPowers": {
     "description": ""
   },
-  "hitWall": "Â¡Chocaste con la pared!",
+  "hitWall": "¡Chocaste con la pared!",
   "@hitWall": {
     "description": ""
   },
-  "hitSelf": "Â¡Te mordiste la cola!",
+  "hitSelf": "¡Te mordiste la cola!",
   "@hitSelf": {
     "description": ""
   },
-  "hitRock": "Â¡Chocaste con una roca!",
+  "hitRock": "¡Chocaste con una roca!",
   "@hitRock": {
     "description": ""
   },
-  "crashAttemptsLeft": "Â¡Choque! Intentos restantes: {count}. Reiniciando...",
+  "crashAttemptsLeft": "¡Choque! Intentos restantes: {count}. Reiniciando...",
   "@crashAttemptsLeft": {
     "placeholders": {
       "count": {
@@ -4121,15 +4121,15 @@
       }
     }
   },
-  "outOfAttempts": "Â¡Agotaste tus intentos!",
+  "outOfAttempts": "¡Agotaste tus intentos!",
   "@outOfAttempts": {
     "description": ""
   },
-  "failedTitle": "Â¡FALLASTE!",
+  "failedTitle": "¡FALLASTE!",
   "@failedTitle": {
     "description": ""
   },
-  "howMuchIs": "CUÃNTO ES",
+  "howMuchIs": "CUÁNTO ES",
   "@howMuchIs": {
     "description": ""
   },
@@ -4149,11 +4149,11 @@
   "@timeHeader": {
     "description": ""
   },
-  "wrongCalculationNoLives": "CÃ¡lculo errÃ³neo. Sin vidas.",
+  "wrongCalculationNoLives": "Cálculo erróneo. Sin vidas.",
   "@wrongCalculationNoLives": {
     "description": ""
   },
-  "versionLabel": "VersiÃ³n {number}",
+  "versionLabel": "Versión {number}",
   "@versionLabel": {
     "placeholders": {
       "number": {
@@ -4161,23 +4161,23 @@
       }
     }
   },
-  "updatesTitle": "Â¿QuÃ© hay de nuevo?",
+  "updatesTitle": "¿Qué hay de nuevo?",
   "@updatesTitle": {
     "description": ""
   },
-  "anomaliesDetected": "DetecciÃ³n de nuevas anomalÃ­as corregidas y optimizaciones de red completadas:",
+  "anomaliesDetected": "Detección de nuevas anomalías corregidas y optimizaciones de red completadas:",
   "@anomaliesDetected": {
     "description": ""
   },
-  "performanceImprovements": "Mejoras de rendimiento y correcciÃ³n de errores generales.",
+  "performanceImprovements": "Mejoras de rendimiento y corrección de errores generales.",
   "@performanceImprovements": {
     "description": ""
   },
-  "cloverObtained": "TRÃ‰BOL OBTENIDO",
+  "cloverObtained": "TRÉBOL OBTENIDO",
   "@cloverObtained": {
     "description": ""
   },
-  "goldenClover": "TrÃ©bol Dorado {number}",
+  "goldenClover": "Trébol Dorado {number}",
   "@goldenClover": {
     "placeholders": {
       "number": {
@@ -4201,35 +4201,35 @@
   "@incorrectAnswer": {
     "description": ""
   },
-  "guessTheMovie": "ADIVINA LA PELÃCULA",
+  "guessTheMovie": "ADIVINA LA PELÍCULA",
   "@guessTheMovie": {
     "description": ""
   },
-  "failTryAgain": "Â¡Fallaste! Sigue buscando.",
+  "failTryAgain": "¡Fallaste! Sigue buscando.",
   "@failTryAgain": {
     "description": ""
   },
-  "avoidBombs": "Â¡Evita las bombasÃ­!",
+  "avoidBombs": "¡Evita las bombasí!",
   "@avoidBombs": {
     "description": ""
   },
-  "drawTitle": "Â¡EMPATE!",
+  "drawTitle": "¡EMPATE!",
   "@drawTitle": {
     "description": ""
   },
-  "drawMessage": "Nadie gana esta ronda.\nÂ¡IntÃ©ntalo de nuevo!",
+  "drawMessage": "Nadie gana esta ronda.\n¡Inténtalo de nuevo!",
   "@drawMessage": {
     "description": ""
   },
-  "fakeGpsDetected": "UbicaciÃ³n Falsa Detectada",
+  "fakeGpsDetected": "Ubicación Falsa Detectada",
   "@fakeGpsDetected": {
     "description": ""
   },
-  "verifyCode": "VERIFICAR CÃ“DIGO",
+  "verifyCode": "VERIFICAR CÓDIGO",
   "@verifyCode": {
     "description": ""
   },
-  "giftReceived": "Â¡{name} te ha regalado un {power}!",
+  "giftReceived": "¡{name} te ha regalado un {power}!",
   "@giftReceived": {
     "placeholders": {
       "name": {
@@ -4240,15 +4240,15 @@
       }
     }
   },
-  "invalidSession": "SesiÃ³n no vÃ¡lida.",
+  "invalidSession": "Sesión no válida.",
   "@invalidSession": {
     "description": ""
   },
-  "suspendedMessage": "EstÃ¡s suspendido de esta competencia. Solo puedes observar.",
+  "suspendedMessage": "Estás suspendido de esta competencia. Solo puedes observar.",
   "@suspendedMessage": {
     "description": ""
   },
-  "entryFeeMessage": "Este evento requiere una inscripciÃ³n de {fee} trÃ©boles",
+  "entryFeeMessage": "Este evento requiere una inscripción de {fee} tréboles",
   "@entryFeeMessage": {
     "placeholders": {
       "fee": {
@@ -4256,59 +4256,59 @@
       }
     }
   },
-  "serveCocktail": "SERVIR CÃ“CTEL",
+  "serveCocktail": "SERVIR CÓCTEL",
   "@serveCocktail": {
     "description": ""
   },
-  "criticalError": "ERROR CRÃTICO",
+  "criticalError": "ERROR CRÍTICO",
   "@criticalError": {
     "description": ""
   },
-  "syncFailure": "FALLO DE SINCRONÃA",
+  "syncFailure": "FALLO DE SINCRONÍA",
   "@syncFailure": {
     "description": ""
   },
-  "captureTheNumber": "CAPTURA EL NÃšMERO",
+  "captureTheNumber": "CAPTURA EL NÚMERO",
   "@captureTheNumber": {
     "description": ""
   },
-  "avoidTheBombs": "Â¡Evita las bombasÃ­!",
+  "avoidTheBombs": "¡Evita las bombasí!",
   "@avoidTheBombs": {
     "description": ""
   },
-  "loadingChallenge": "Cargando desafÃ­o...",
+  "loadingChallenge": "Cargando desafío...",
   "@loadingChallenge": {
     "description": ""
   },
-  "whatIsTheCapital": "Â¿CUÃL ES LA CAPITAL DE ESTA BANDERA?",
+  "whatIsTheCapital": "¿CUÁL ES LA CAPITAL DE ESTA BANDERA?",
   "@whatIsTheCapital": {
     "description": ""
   },
-  "activeShieldMsg": "Escudo Activo: BloquearÃ¡ el prÃ³ximo ataque",
+  "activeShieldMsg": "Escudo Activo: Bloqueará el próximo ataque",
   "@activeShieldMsg": {
     "description": ""
   },
-  "mustLoginToSpectate": "Debes iniciar sesiÃ³n para observar.",
+  "mustLoginToSpectate": "Debes iniciar sesión para observar.",
   "@mustLoginToSpectate": {
     "description": ""
   },
-  "droneCrash": "Â¡Dron estrellado!",
+  "droneCrash": "¡Dron estrellado!",
   "@droneCrash": {
     "description": ""
   },
-  "whichResultIsGreater": "Â¿CuÃ¡l resultado es MAYOR?",
+  "whichResultIsGreater": "¿Cuál resultado es MAYOR?",
   "@whichResultIsGreater": {
     "description": ""
   },
-  "wrongChoiceNoLives": "ElecciÃ³n incorrecta. Sin vidas.",
+  "wrongChoiceNoLives": "Elección incorrecta. Sin vidas.",
   "@wrongChoiceNoLives": {
     "description": ""
   },
-  "changeModeOrExit": "Puedes cambiar de modo de juego o salir de la aplicaciÃ³n.",
+  "changeModeOrExit": "Puedes cambiar de modo de juego o salir de la aplicación.",
   "@changeModeOrExit": {
     "description": ""
   },
-  "storyTitle1": "TrÃ©bol Dorado 1",
+  "storyTitle1": "Trébol Dorado 1",
   "@storyTitle1": {
     "description": ""
   },
@@ -4316,31 +4316,31 @@
   "@storySubtitle1": {
     "description": ""
   },
-  "storyTitle2": "TrÃ©bol Dorado 2",
+  "storyTitle2": "Trébol Dorado 2",
   "@storyTitle2": {
     "description": ""
   },
-  "storySubtitle2": "El CÃ³digo de Acceso",
+  "storySubtitle2": "El Código de Acceso",
   "@storySubtitle2": {
     "description": ""
   },
-  "storyTitle3": "TrÃ©bol Dorado 3",
+  "storyTitle3": "Trébol Dorado 3",
   "@storyTitle3": {
     "description": ""
   },
-  "storySubtitle3": "Archivos HistÃ³ricos",
+  "storySubtitle3": "Archivos Históricos",
   "@storySubtitle3": {
     "description": ""
   },
-  "storyTitle4": "TrÃ©bol Dorado 4",
+  "storyTitle4": "Trébol Dorado 4",
   "@storyTitle4": {
     "description": ""
   },
-  "storySubtitle4": "La SeÃ±al Oculta",
+  "storySubtitle4": "La Señal Oculta",
   "@storySubtitle4": {
     "description": ""
   },
-  "storyTitle5": "TrÃ©bol Dorado 5",
+  "storyTitle5": "Trébol Dorado 5",
   "@storyTitle5": {
     "description": ""
   },
@@ -4348,7 +4348,7 @@
   "@storySubtitle5": {
     "description": ""
   },
-  "storyTitle6": "TrÃ©bol Dorado 6",
+  "storyTitle6": "Trébol Dorado 6",
   "@storyTitle6": {
     "description": ""
   },
@@ -4356,7 +4356,7 @@
   "@storySubtitle6": {
     "description": ""
   },
-  "storyTitle7": "TrÃ©bol Dorado 7",
+  "storyTitle7": "Trébol Dorado 7",
   "@storyTitle7": {
     "description": ""
   },
@@ -4364,7 +4364,7 @@
   "@storySubtitle7": {
     "description": ""
   },
-  "storyTitle8": "TrÃ©bol Dorado 8",
+  "storyTitle8": "Trébol Dorado 8",
   "@storyTitle8": {
     "description": ""
   },
@@ -4372,51 +4372,51 @@
   "@storySubtitle8": {
     "description": ""
   },
-  "storyTitle9": "TrÃ©bol Dorado 9",
+  "storyTitle9": "Trébol Dorado 9",
   "@storyTitle9": {
     "description": ""
   },
-  "storySubtitle9": "SoberanÃ­a Global",
+  "storySubtitle9": "Soberanía Global",
   "@storySubtitle9": {
     "description": ""
   },
-  "storyDesc1": "El mapa de tu reino estÃ¡ corrupto en la base de datos del futuro. DeberÃ¡s reconstruirlo pieza por pieza para calibrar tu brÃºjula temporal.",
+  "storyDesc1": "El mapa de tu reino está corrupto en la base de datos del futuro. Deberás reconstruirlo pieza por pieza para calibrar tu brújula temporal.",
   "@storyDesc1": {
     "description": ""
   },
-  "storyDesc2": "La terminal de seguridad no reconoce tu lenguaje antiguo. DeberÃ¡s descifrar las palabras clave antes de que el sistema te bloquee permanentemente.",
+  "storyDesc2": "La terminal de seguridad no reconoce tu lenguaje antiguo. Deberás descifrar las palabras clave antes de que el sistema te bloquee permanentemente.",
   "@storyDesc2": {
     "description": ""
   },
-  "storyDesc3": "Para confirmar tu procedencia, el ordenador central te pondrÃ¡ a prueba sobre los sÃ­mbolos de los reinos que dejaron de existir hace siglos.",
+  "storyDesc3": "Para confirmar tu procedencia, el ordenador central te pondrá a prueba sobre los símbolos de los reinos que dejaron de existir hace siglos.",
   "@storyDesc3": {
     "description": ""
   },
-  "storyDesc4": "El camino hacia la zona de carga estÃ¡ plagado de peligros ocultos. DeberÃ¡s avanzar con extrema precauciÃ³n para no activar las defensas automÃ¡ticas.",
+  "storyDesc4": "El camino hacia la zona de carga está plagado de peligros ocultos. Deberás avanzar con extrema precaución para no activar las defensas automáticas.",
   "@storyDesc4": {
     "description": ""
   },
-  "storyDesc5": "Los circuitos de la ciudad estÃ¡n al lÃ­mite. DeberÃ¡s navegar por el flujo de informaciÃ³n sin tocar las paredes de datos o el sistema colapsarÃ¡.",
+  "storyDesc5": "Los circuitos de la ciudad están al límite. Deberás navegar por el flujo de información sin tocar las paredes de datos o el sistema colapsará.",
   "@storyDesc5": {
     "description": ""
   },
-  "storyDesc6": "Una imagen de tu castillo estÃ¡ fragmentada por el tiempo. DeberÃ¡s restaurarla completamente para anclar tu mente al pasado.",
+  "storyDesc6": "Una imagen de tu castillo está fragmentada por el tiempo. Deberás restaurarla completamente para anclar tu mente al pasado.",
   "@storyDesc6": {
     "description": ""
   },
-  "storyDesc7": "El futuro estÃ¡ intentando engaÃ±arte con una copia falsa de tu realidad. DeberÃ¡s encontrar las anomalÃ­as en la matriz para romper el encantamiento.",
+  "storyDesc7": "El futuro está intentando engañarte con una copia falsa de tu realidad. Deberás encontrar las anomalías en la matriz para romper el encantamiento.",
   "@storyDesc7": {
     "description": ""
   },
-  "storyDesc8": "Un Ãºltimo ajuste de sistemas antes de la gran apertura del portal. Cada segundo cuenta.",
+  "storyDesc8": "Un último ajuste de sistemas antes de la gran apertura del portal. Cada segundo cuenta.",
   "@storyDesc8": {
     "description": ""
   },
-  "storyDesc9": "La realidad se estÃ¡ desmoronando mientras el portal se abre. DeberÃ¡s estabilizar la brecha cuÃ¡ntica con precisiÃ³n perfecta para permitir tu regreso a Asthoria.",
+  "storyDesc9": "La realidad se está desmoronando mientras el portal se abre. Deberás estabilizar la brecha cuántica con precisión perfecta para permitir tu regreso a Asthoria.",
   "@storyDesc9": {
     "description": ""
   },
-  "establishConnection": "ESTABLECER CONEXIÃ“N",
+  "establishConnection": "ESTABLECER CONEXIÓN",
   "@establishConnection": {
     "description": ""
   },
@@ -4424,7 +4424,7 @@
   "@calibratingSystems": {
     "description": ""
   },
-  "calculationErrorMinusLife": "Â¡Error de cÃ¡lculo! -1 vida",
+  "calculationErrorMinusLife": "¡Error de cálculo! -1 vida",
   "@calculationErrorMinusLife": {
     "description": ""
   },
@@ -4436,7 +4436,7 @@
       }
     }
   },
-  "merchandiseError": "Error de MercancÃ­a: {message}",
+  "merchandiseError": "Error de Mercancía: {message}",
   "@merchandiseError": {
     "placeholders": {
       "message": {
@@ -4452,11 +4452,11 @@
       }
     }
   },
-  "moduleUnderDevelopment": "MÃ³dulo en desarrollo",
+  "moduleUnderDevelopment": "Módulo en desarrollo",
   "@moduleUnderDevelopment": {
     "description": ""
   },
-  "noProductsConfigured": "No hay productos configurados aÃºn.",
+  "noProductsConfigured": "No hay productos configurados aún.",
   "@noProductsConfigured": {
     "description": ""
   },
@@ -4464,7 +4464,7 @@
   "@deleteProduct": {
     "description": ""
   },
-  "deleteProductConfirm": "Â¿EstÃ¡s seguro de que deseas eliminar '{name}'?",
+  "deleteProductConfirm": "¿Estás seguro de que deseas eliminar '{name}'?",
   "@deleteProductConfirm": {
     "placeholders": {
       "name": {
@@ -4496,11 +4496,11 @@
   "@markAsDelivered": {
     "description": ""
   },
-  "whatCountryIsThisFlag": "Â¿DE QUÃ‰ PAÃS ES ESTA BANDERA?",
+  "whatCountryIsThisFlag": "¿DE QUÉ PAÍS ES ESTA BANDERA?",
   "@whatCountryIsThisFlag": {
     "description": ""
   },
-  "eventLocationNotDefined": "El evento no tiene ubicaciÃ³n definida.",
+  "eventLocationNotDefined": "El evento no tiene ubicación definida.",
   "@eventLocationNotDefined": {
     "description": ""
   },
@@ -4532,35 +4532,35 @@
   "@processProductRequests": {
     "description": ""
   },
-  "attackBlocked": "Â¡ATAQUE BLOQUEADO!",
+  "attackBlocked": "¡ATAQUE BLOQUEADO!",
   "@attackBlocked": {},
-  "shieldBroken": "Â¡ESCUDO ROTO!",
+  "shieldBroken": "¡ESCUDO ROTO!",
   "@shieldBroken": {},
-  "attackWasBlocked": "Â¡TU ATAQUE FUE BLOQUEADO!",
+  "attackWasBlocked": "¡TU ATAQUE FUE BLOQUEADO!",
   "@attackWasBlocked": {
     "description": ""
   },
-  "exitEventTitle": "Â¿Salir del Evento?",
+  "exitEventTitle": "¿Salir del Evento?",
   "@exitEventTitle": {
     "description": ""
   },
-  "connectionLostDuringMinigame": "Â¡Perdiste conexiÃ³n durante el misiÃ³n!\nHas perdido una vida.",
+  "connectionLostDuringMinigame": "¡Perdiste conexión durante el misión!\nHas perdido una vida.",
   "@connectionLostDuringMinigame": {
     "description": ""
   },
-  "shieldBrokenToast": "ðŸ›¡ï¸ðŸ’” Â¡ESCUDO ROTO!",
+  "shieldBrokenToast": "🛡️💔 ¡ESCUDO ROTO!",
   "@shieldBrokenToast": {
     "description": ""
   },
-  "attackBlockedToast": "ðŸ›¡ï¸ Â¡ATAQUE BLOQUEADO!",
+  "attackBlockedToast": "🛡️ ¡ATAQUE BLOQUEADO!",
   "@attackBlockedToast": {
     "description": ""
   },
-  "attackBlockedByEnemyToast": "â›” Â¡TU ATAQUE FUE BLOQUEADO!",
+  "attackBlockedByEnemyToast": "⛔ ¡TU ATAQUE FUE BLOQUEADO!",
   "@attackBlockedByEnemyToast": {
     "description": ""
   },
-  "targetHadShield": "El objetivo tenÃ­a un escudo activo",
+  "targetHadShield": "El objetivo tenía un escudo activo",
   "@targetHadShield": {
     "description": ""
   },
@@ -4572,23 +4572,23 @@
       }
     }
   },
-  "stillNoLives": "AÃºn no tienes vidas.\nNecesitas comprar mÃ¡s vidas para continuar.",
+  "stillNoLives": "Aún no tienes vidas.\nNecesitas comprar más vidas para continuar.",
   "@stillNoLives": {
     "description": ""
   },
-  "noLivesTitleLabel": "Â¡SIN VIDAS!",
+  "noLivesTitleLabel": "¡SIN VIDAS!",
   "@noLivesTitleLabel": {
     "description": ""
   },
-  "exitEventMessage": "Si sales ahora, podrÃ­as perder tu progreso o tu posiciÃ³n en el ranking.",
+  "exitEventMessage": "Si sales ahora, podrías perder tu progreso o tu posición en el ranking.",
   "@exitEventMessage": {
     "description": ""
   },
-  "connectionLostGeneral": "Perdiste conexiÃ³n a internet.\nPor favor, reconÃ©ctate e inicia sesiÃ³n.",
+  "connectionLostGeneral": "Perdiste conexión a internet.\nPor favor, reconéctate e inicia sesión.",
   "@connectionLostGeneral": {
     "description": ""
   },
-  "lowSignalLabel": "SEÃ‘AL BAJA",
+  "lowSignalLabel": "SEÑAL BAJA",
   "@lowSignalLabel": {
     "description": ""
   },
@@ -4596,11 +4596,11 @@
   "@reconnectingLabel": {
     "description": ""
   },
-  "reconnectionFailedLabel": "RECONEXIÃ“N FALLIDA",
+  "reconnectionFailedLabel": "RECONEXIÓN FALLIDA",
   "@reconnectionFailedLabel": {
     "description": ""
   },
-  "willBeDisconnected": "SerÃ¡s desconectado si no se recupera la conexiÃ³n",
+  "willBeDisconnected": "Serás desconectado si no se recupera la conexión",
   "@willBeDisconnected": {
     "description": ""
   },
@@ -4608,11 +4608,11 @@
   "@exitLabel": {
     "description": ""
   },
-  "merchandiseManagementTitle": "GestiÃ³n de MercancÃ­a",
+  "merchandiseManagementTitle": "Gestión de Mercancía",
   "@merchandiseManagementTitle": {
     "description": ""
   },
-  "merchandiseManagementSubtitle": "GestiÃ³n de imÃ¡genes y recursos de marca",
+  "merchandiseManagementSubtitle": "Gestión de imágenes y recursos de marca",
   "@merchandiseManagementSubtitle": {
     "description": ""
   },
@@ -4632,11 +4632,11 @@
   "@nameLabel": {
     "description": ""
   },
-  "subtitleLabel": "SubtÃ­tulo (Opcional)",
+  "subtitleLabel": "Subtítulo (Opcional)",
   "@subtitleLabel": {
     "description": ""
   },
-  "categoryLabel": "CategorÃ­a",
+  "categoryLabel": "Categoría",
   "@categoryLabel": {
     "description": ""
   },
@@ -4648,7 +4648,7 @@
   "@imageUrlLabel": {
     "description": ""
   },
-  "descriptionLabel": "DescripciÃ³n",
+  "descriptionLabel": "Descripción",
   "@descriptionLabel": {
     "description": ""
   },
@@ -4676,11 +4676,11 @@
   "@minigameAssetGuideline": {
     "description": ""
   },
-  "basicInformation": "InformaciÃ³n BÃ¡sica",
+  "basicInformation": "Información Básica",
   "@basicInformation": {
     "description": ""
   },
-  "imagesAndAssets": "ImÃ¡genes y Recursos",
+  "imagesAndAssets": "Imágenes y Recursos",
   "@imagesAndAssets": {
     "description": ""
   },
@@ -4720,7 +4720,7 @@
   "@activeLabel": {
     "description": ""
   },
-  "auditTitle": "AuditorÃ­a",
+  "auditTitle": "Auditoría",
   "@auditTitle": {
     "description": ""
   },
@@ -4728,7 +4728,7 @@
   "@errorLoadingLogs": {
     "description": ""
   },
-  "actionLabel": "AcciÃ³n",
+  "actionLabel": "Acción",
   "@actionLabel": {
     "description": ""
   },
@@ -4748,15 +4748,15 @@
   "@noLogsFound": {
     "description": ""
   },
-  "registrationApproved": "âœ… InscripciÃ³n aprobada",
+  "registrationApproved": "✅ Inscripción aprobada",
   "@registrationApproved": {
     "description": ""
   },
-  "registrationRejected": "ðŸš« InscripciÃ³n rechazada",
+  "registrationRejected": "🚫 Inscripción rechazada",
   "@registrationRejected": {
     "description": ""
   },
-  "droneCrashNoLives": "Â¡Te estrellaste! Sin vidas.",
+  "droneCrashNoLives": "¡Te estrellaste! Sin vidas.",
   "@droneCrashNoLives": {
     "description": ""
   },
@@ -4776,7 +4776,7 @@
   "@goalLabel": {
     "description": ""
   },
-  "trueFalseChallenge": "DESAFÃO VERDADERO O FALSO",
+  "trueFalseChallenge": "DESAFÍO VERDADERO O FALSO",
   "@trueFalseChallenge": {
     "description": ""
   },
@@ -4788,15 +4788,15 @@
   "@realityLabel": {
     "description": ""
   },
-  "timeOut": "Se acabÃ³ el tiempo.",
+  "timeOut": "Se acabó el tiempo.",
   "@timeOut": {
     "description": ""
   },
-  "statementTrue": "Â¡Correcto! Es verdad.",
+  "statementTrue": "¡Correcto! Es verdad.",
   "@statementTrue": {
     "description": ""
   },
-  "statementFalse": "Â¡Correcto! Es falso.",
+  "statementFalse": "¡Correcto! Es falso.",
   "@statementFalse": {
     "description": ""
   },
@@ -4812,7 +4812,7 @@
   "@deleteClueTitle": {
     "description": ""
   },
-  "deleteClueConfirm": "Â¿EstÃ¡s seguro de que quieres eliminar esta pista? Esta acciÃ³n no se puede deshacer.",
+  "deleteClueConfirm": "¿Estás seguro de que quieres eliminar esta pista? Esta acción no se puede deshacer.",
   "@deleteClueConfirm": {
     "description": ""
   },
@@ -4820,7 +4820,7 @@
   "@clueDeleted": {
     "description": ""
   },
-  "titleRequired": "El tÃ­tulo es requerido",
+  "titleRequired": "El título es requerido",
   "@titleRequired": {
     "description": ""
   },
@@ -4832,19 +4832,19 @@
   "@clueAdded": {
     "description": ""
   },
-  "configTitle": "CONFIGURACIÃ“N",
+  "configTitle": "CONFIGURACIÓN",
   "@configTitle": {
     "description": ""
   },
-  "minigameType": "Tipo de MisiÃ³n",
+  "minigameType": "Tipo de Misión",
   "@minigameType": {
     "description": ""
   },
-  "clueTitle": "TÃ­tulo de la Pista",
+  "clueTitle": "Título de la Pista",
   "@clueTitle": {
     "description": ""
   },
-  "playerInstruction": "InstrucciÃ³n para el Jugador",
+  "playerInstruction": "Instrucción para el Jugador",
   "@playerInstruction": {
     "description": ""
   },
@@ -4856,7 +4856,7 @@
   "@xpReward": {
     "description": ""
   },
-  "locationOptional": "UBICACIÃ“N (OPCIONAL)",
+  "locationOptional": "UBICACIÓN (OPCIONAL)",
   "@locationOptional": {
     "description": ""
   },
@@ -4876,7 +4876,7 @@
   "@createClue": {
     "description": ""
   },
-  "editClue": "Editar Pista / MisiÃ³n",
+  "editClue": "Editar Pista / Misión",
   "@editClue": {
     "description": ""
   },
@@ -4908,7 +4908,7 @@
   "@orderEventsTitle": {
     "description": ""
   },
-  "orderEventsInstructions": "Selecciona dos tarjetas para intercambiar su posiciÃ³n.\nEl mÃ¡s antiguo debe ir arriba.",
+  "orderEventsInstructions": "Selecciona dos tarjetas para intercambiar su posición.\nEl más antiguo debe ir arriba.",
   "@orderEventsInstructions": {
     "description": ""
   },
@@ -4936,7 +4936,7 @@
       }
     }
   },
-  "youWereHanged": "Â¡Te han ahorcado!",
+  "youWereHanged": "¡Te han ahorcado!",
   "@youWereHanged": {
     "description": ""
   },
@@ -4944,7 +4944,7 @@
   "@systemBlockedTitle": {
     "description": ""
   },
-  "outOfLivesMessage": "Te has quedado sin vidas. No puedes continuar en este misiÃ³n.",
+  "outOfLivesMessage": "Te has quedado sin vidas. No puedes continuar en este misión.",
   "@outOfLivesMessage": {
     "description": ""
   },
@@ -4972,7 +4972,7 @@
   "@nextLabel": {
     "description": ""
   },
-  "tetrisControlsInstructions": "Desliza para mover â€¢ Toca para rotar",
+  "tetrisControlsInstructions": "Desliza para mover • Toca para rotar",
   "@tetrisControlsInstructions": {
     "description": ""
   },
@@ -4980,11 +4980,11 @@
   "@stateLabel": {
     "description": ""
   },
-  "watchTheNumber": "Â¡ATENTO AL NÃšMERO!",
+  "watchTheNumber": "¡ATENTO AL NÚMERO!",
   "@watchTheNumber": {
     "description": ""
   },
-  "enterTheNumber": "INGRESA EL NÃšMERO",
+  "enterTheNumber": "INGRESA EL NÚMERO",
   "@enterTheNumber": {
     "description": ""
   },
@@ -4996,7 +4996,7 @@
   "@fastCaptureLabel": {
     "description": ""
   },
-  "wrongCodeLabel": "CÃ“DIGO INCORRECTO",
+  "wrongCodeLabel": "CÓDIGO INCORRECTO",
   "@wrongCodeLabel": {
     "description": ""
   },
@@ -5008,7 +5008,7 @@
   "@surrenderReason": {
     "description": ""
   },
-  "bombExplodedReason": "Â¡ExplotÃ³ una bomba! ðŸ’¥",
+  "bombExplodedReason": "¡Explotó una bomba! 💥",
   "@bombExplodedReason": {
     "description": ""
   },
@@ -5024,11 +5024,11 @@
   "@falseLabel": {
     "description": ""
   },
-  "restartLevelTitle": "Â¿REINICIAR NIVEL?",
+  "restartLevelTitle": "¿REINICIAR NIVEL?",
   "@restartLevelTitle": {
     "description": ""
   },
-  "restartLevelCostMessage": "Reiniciar el nivel te costarÃ¡ 1 VIDA.\nÂ¿Deseas continuar?",
+  "restartLevelCostMessage": "Reiniciar el nivel te costará 1 VIDA.\n¿Deseas continuar?",
   "@restartLevelCostMessage": {
     "description": ""
   },
@@ -5040,7 +5040,7 @@
   "@systemRestartedTitle": {
     "description": ""
   },
-  "lifeDeductedMessage": "Se ha descontado -1 â¤ï¸ de tu cuenta",
+  "lifeDeductedMessage": "Se ha descontado -1 ❤️ de tu cuenta",
   "@lifeDeductedMessage": {
     "description": ""
   },
@@ -5064,7 +5064,7 @@
   "@yourTurnLabel": {
     "description": ""
   },
-  "goodJobLabel": "Â¡BIEN!",
+  "goodJobLabel": "¡BIEN!",
   "@goodJobLabel": {
     "description": ""
   },
@@ -5080,7 +5080,7 @@
   "@ticTacToeTitle": {
     "description": ""
   },
-  "aiWinReason": "Â¡La vieja te ha ganado!",
+  "aiWinReason": "¡La vieja te ha ganado!",
   "@aiWinReason": {
     "description": ""
   },
@@ -5092,7 +5092,7 @@
   "@isLabel": {
     "description": ""
   },
-  "matchCocktailTitle": "IGUALA EL CÃ“CTEL",
+  "matchCocktailTitle": "IGUALA EL CÓCTEL",
   "@matchCocktailTitle": {
     "description": ""
   },
@@ -5112,11 +5112,11 @@
   "@colorErrorTitle": {
     "description": ""
   },
-  "theMovieFor": "La pelÃ­cula para",
+  "theMovieFor": "La película para",
   "@theMovieFor": {
     "description": ""
   },
-  "anomalyMode": "MODO ANOMALÃA",
+  "anomalyMode": "MODO ANOMALÍA",
   "@anomalyMode": {
     "description": ""
   },
@@ -5158,7 +5158,7 @@
   "@wrongOperatorNoLives": {
     "description": ""
   },
-  "calculationErrorNoLives": "Sin vidas para continuar el cÃ¡lculo",
+  "calculationErrorNoLives": "Sin vidas para continuar el cálculo",
   "@calculationErrorNoLives": {
     "description": ""
   },
@@ -5170,11 +5170,11 @@
   "@bagShuffleTitle": {
     "description": ""
   },
-  "memorizePosition": "MEMORIZA LA POSICIÃ“N",
+  "memorizePosition": "MEMORIZA LA POSICIÓN",
   "@memorizePosition": {
     "description": ""
   },
-  "hereTheyGo": "Â¡AQUÃ VAN!",
+  "hereTheyGo": "¡AQUÍ VAN!",
   "@hereTheyGo": {
     "description": ""
   },
@@ -5190,7 +5190,7 @@
   "@shuffling": {
     "description": ""
   },
-  "incorrectSelection": "SelecciÃ³n incorrecta",
+  "incorrectSelection": "Selección incorrecta",
   "@incorrectSelection": {
     "description": ""
   },
@@ -5218,7 +5218,7 @@
   "@abandonReason": {
     "description": ""
   },
-  "powerActivatedLabel": "Â¡PODER ACTIVADO!",
+  "powerActivatedLabel": "¡PODER ACTIVADO!",
   "@powerActivatedLabel": {
     "description": ""
   },
@@ -5281,11 +5281,11 @@
   "@scanQrButton": {
     "description": ""
   },
-  "incorrectQrCodeTitle": "CÃ“DIGO INCORRECTO",
+  "incorrectQrCodeTitle": "CÓDIGO INCORRECTO",
   "@incorrectQrCodeTitle": {
     "description": ""
   },
-  "incorrectQrDetail": "El cÃ³digo QR escaneado no pertenece a esta tienda. Intenta de nuevo.",
+  "incorrectQrDetail": "El código QR escaneado no pertenece a esta tienda. Intenta de nuevo.",
   "@incorrectQrDetail": {
     "description": ""
   },
@@ -5317,7 +5317,7 @@
   "@noStoresAvailableTitle": {
     "description": ""
   },
-  "noStoresAvailableDetail": "AÃºn no se han registrado tiendas para este evento",
+  "noStoresAvailableDetail": "Aún no se han registrado tiendas para este evento",
   "@noStoresAvailableDetail": {
     "description": ""
   },
@@ -5325,7 +5325,7 @@
   "@merchandiseStoreTitle": {
     "description": ""
   },
-  "merchandiseCategories": "CATEGORÃAS",
+  "merchandiseCategories": "CATEGORÍAS",
   "@merchandiseCategories": {
     "description": ""
   },
@@ -5337,11 +5337,11 @@
   "@premiumStoreTitle": {
     "description": ""
   },
-  "redeemCloversHint": "Canjea tus TrÃ©boles",
+  "redeemCloversHint": "Canjea tus Tréboles",
   "@redeemCloversHint": {
     "description": ""
   },
-  "noProductsInCategory": "No hay productos en esta categorÃ­a.",
+  "noProductsInCategory": "No hay productos en esta categoría.",
   "@noProductsInCategory": {
     "description": ""
   },
@@ -5373,7 +5373,7 @@
   "@confirmRedemptionTitle": {
     "description": ""
   },
-  "confirmRedemptionDetail": "Â¿Deseas canjear '{item}'?",
+  "confirmRedemptionDetail": "¿Deseas canjear '{item}'?",
   "@confirmRedemptionDetail": {
     "placeholders": {
       "item": {
@@ -5385,11 +5385,11 @@
   "@costLabel": {
     "description": ""
   },
-  "yesRedeemButton": "SÃ, CANJEAR",
+  "yesRedeemButton": "SÍ, CANJEAR",
   "@yesRedeemButton": {
     "description": ""
   },
-  "redemptionSentMessage": "â³ Solicitud enviada. Un administrador revisarÃ¡ tu canje pronto.",
+  "redemptionSentMessage": "⏳ Solicitud enviada. Un administrador revisará tu canje pronto.",
   "@redemptionSentMessage": {
     "description": ""
   },
@@ -5405,15 +5405,15 @@
   "@tf_q2_c": {
     "description": ""
   },
-  "tf_q3": "El agua hierve a 90Â°C a nivel del mar.",
+  "tf_q3": "El agua hierve a 90°C a nivel del mar.",
   "@tf_q3": {
     "description": ""
   },
-  "tf_q3_c": "Hierve a 100Â°C.",
+  "tf_q3_c": "Hierve a 100°C.",
   "@tf_q3_c": {
     "description": ""
   },
-  "tf_q4": "Los delfines son mamÃ­feros.",
+  "tf_q4": "Los delfines son mamíferos.",
   "@tf_q4": {
     "description": ""
   },
@@ -5421,15 +5421,15 @@
   "@tf_q5": {
     "description": ""
   },
-  "tf_q6": "El sonido viaja mÃ¡s rÃ¡pido que la luz.",
+  "tf_q6": "El sonido viaja más rápido que la luz.",
   "@tf_q6": {
     "description": ""
   },
-  "tf_q6_c": "La luz es 1 millÃ³n de veces mÃ¡s rÃ¡pida.",
+  "tf_q6_c": "La luz es 1 millón de veces más rápida.",
   "@tf_q6_c": {
     "description": ""
   },
-  "tf_q7": "Los pingÃ¼inos pueden volar.",
+  "tf_q7": "Los pingüinos pueden volar.",
   "@tf_q7": {
     "description": ""
   },
@@ -5437,27 +5437,27 @@
   "@tf_q7_c": {
     "description": ""
   },
-  "tf_q8": "El elemento quÃ­mico del oro es Au.",
+  "tf_q8": "El elemento químico del oro es Au.",
   "@tf_q8": {
     "description": ""
   },
-  "tf_q9": "JÃºpiter es el planeta mÃ¡s grande del Sistema Solar.",
+  "tf_q9": "Júpiter es el planeta más grande del Sistema Solar.",
   "@tf_q9": {
     "description": ""
   },
-  "tf_q10": "Las nubes estÃ¡n hechas de algodÃ³n.",
+  "tf_q10": "Las nubes están hechas de algodón.",
   "@tf_q10": {
     "description": ""
   },
-  "tf_q10_c": "EstÃ¡n hechas de vapor y gotas de agua.",
+  "tf_q10_c": "Están hechas de vapor y gotas de agua.",
   "@tf_q10_c": {
     "description": ""
   },
-  "tf_q11": "El diamante es el material natural mÃ¡s duro.",
+  "tf_q11": "El diamante es el material natural más duro.",
   "@tf_q11": {
     "description": ""
   },
-  "tf_q12": "La ballena azul es el animal mÃ¡s grande del mundo.",
+  "tf_q12": "La ballena azul es el animal más grande del mundo.",
   "@tf_q12": {
     "description": ""
   },
@@ -5469,31 +5469,31 @@
   "@tf_q13_c": {
     "description": ""
   },
-  "tf_q14": "La atmÃ³sfera tiene mÃ¡s oxÃ­geno que nitrÃ³geno.",
+  "tf_q14": "La atmósfera tiene más oxígeno que nitrógeno.",
   "@tf_q14": {
     "description": ""
   },
-  "tf_q14_c": "Tiene un 78% de nitrÃ³geno.",
+  "tf_q14_c": "Tiene un 78% de nitrógeno.",
   "@tf_q14_c": {
     "description": ""
   },
-  "tf_q15": "Venus es el planeta mÃ¡s caliente del Sistema Solar.",
+  "tf_q15": "Venus es el planeta más caliente del Sistema Solar.",
   "@tf_q15": {
     "description": ""
   },
-  "selectPaymentMethod": "Selecciona el MÃ©todo de Pago",
+  "selectPaymentMethod": "Selecciona el Método de Pago",
   "@selectPaymentMethod": {
     "description": ""
   },
-  "creditDebitCard": "Tarjeta de CrÃ©dito / DÃ©bito",
+  "creditDebitCard": "Tarjeta de Crédito / Débito",
   "@creditDebitCard": {},
   "internationalTransfer": "Transferencia internacional",
   "@internationalTransfer": {},
-  "cardDescription": "Visa, Mastercard, Amex â€” pago en USD",
+  "cardDescription": "Visa, Mastercard, Amex — pago en USD",
   "@cardDescription": {
     "description": ""
   },
-  "noPaymentMethods": "No hay mÃ©todos de pago disponibles por ahora",
+  "noPaymentMethods": "No hay métodos de pago disponibles por ahora",
   "@noPaymentMethods": {
     "description": ""
   },
@@ -5531,7 +5531,7 @@
   "@adminTableLabel": {},
   "adminPriceLabel": "Precio (USD)",
   "@adminPriceLabel": {},
-  "adminCloversQuantityLabel": "Cantidad de TrÃ©boles",
+  "adminCloversQuantityLabel": "Cantidad de Tréboles",
   "@adminCloversQuantityLabel": {},
   "adminActivePlan": "Plan Activo",
   "@adminActivePlan": {},
@@ -5539,11 +5539,11 @@
   "@adminVisibleToUsers": {},
   "adminHiddenFromUsers": "Oculto para los usuarios",
   "@adminHiddenFromUsers": {},
-  "adminInvalidPrice": "Precio invÃ¡lido",
+  "adminInvalidPrice": "Precio inválido",
   "@adminInvalidPrice": {},
-  "adminInvalidQuantity": "Cantidad invÃ¡lida",
+  "adminInvalidQuantity": "Cantidad inválida",
   "@adminInvalidQuantity": {},
-  "adminPlansManagementTitle": "GestiÃ³n de Planes de TrÃ©boles",
+  "adminPlansManagementTitle": "Gestión de Planes de Tréboles",
   "@adminPlansManagementTitle": {},
   "adminCloverPlansTitle": "Planes Disponibles",
   "@adminCloverPlansTitle": {},
@@ -5559,7 +5559,7 @@
   "@adminManageCompetitionsTitle": {},
   "adminStatusInProgress": "En Progreso",
   "@adminStatusInProgress": {},
-  "adminStatusUpcoming": "PrÃ³ximos",
+  "adminStatusUpcoming": "Próximos",
   "@adminStatusUpcoming": {},
   "adminStatusFinished": "Finalizados",
   "@adminStatusFinished": {},
@@ -5571,17 +5571,17 @@
   "@adminFilterOnline": {},
   "adminFilterOnSite": "Presencial",
   "@adminFilterOnSite": {},
-  "adminSearchHint": "Buscar por tÃ­tulo...",
+  "adminSearchHint": "Buscar por título...",
   "@adminSearchHint": {},
   "adminNoCompetitionsFound": "No se encontraron competencias",
   "@adminNoCompetitionsFound": {},
-  "adminNoLocation": "UbicaciÃ³n no especificada",
+  "adminNoLocation": "Ubicación no especificada",
   "@adminNoLocation": {},
   "adminViewDetailsAndRequests": "VER DETALLES Y SOLICITUDES",
   "@adminViewDetailsAndRequests": {},
-  "adminLogoutConfirmTitle": "Cerrar SesiÃ³n",
+  "adminLogoutConfirmTitle": "Cerrar Sesión",
   "@adminLogoutConfirmTitle": {},
-  "adminLogoutConfirmDesc": "Â¿EstÃ¡s seguro de que deseas salir del panel de administraciÃ³n?",
+  "adminLogoutConfirmDesc": "¿Estás seguro de que deseas salir del panel de administración?",
   "@adminLogoutConfirmDesc": {},
   "adminRoleAdmin": "ADMINISTRADOR",
   "@adminRoleAdmin": {},
@@ -5589,13 +5589,13 @@
   "@adminRoleStaff": {},
   "adminPlayerModeTooltip": "Ir a Modo Jugador",
   "@adminPlayerModeTooltip": {},
-  "adminLogoutTooltip": "Cerrar SesiÃ³n",
+  "adminLogoutTooltip": "Cerrar Sesión",
   "@adminLogoutTooltip": {},
   "adminStatActiveUsers": "Usuarios Activos",
   "@adminStatActiveUsers": {},
   "adminStatCreatedEvents": "Eventos Creados",
   "@adminStatCreatedEvents": {},
-  "adminStatTreasury": "TesorerÃ­a",
+  "adminStatTreasury": "Tesorería",
   "@adminStatTreasury": {},
   "adminStatTreasuryDesc": "Fondos acumulados en la plataforma.",
   "@adminStatTreasuryDesc": {},
@@ -5607,15 +5607,15 @@
   "@adminStatPendingRequests": {},
   "adminMinigameMemoryTitle": "Secuencia de Memoria",
   "@adminMinigameMemoryTitle": {},
-  "adminMinigameMemorySubtitle": "DesafÃ­o de repeticiÃ³n de patrones",
+  "adminMinigameMemorySubtitle": "Desafío de repetición de patrones",
   "@adminMinigameMemorySubtitle": {},
-  "adminMinigameCocktailTitle": "Mezclador de CÃ³cteles",
+  "adminMinigameCocktailTitle": "Mezclador de Cócteles",
   "@adminMinigameCocktailTitle": {},
   "adminMinigameCocktailSubtitle": "Juego de mezcla de colores",
   "@adminMinigameCocktailSubtitle": {},
-  "adminMinigamesTitle": "GestiÃ³n de Minijuegos",
+  "adminMinigamesTitle": "Gestión de Minijuegos",
   "@adminMinigamesTitle": {},
-  "adminMinigamesSubtitle": "Configura los parÃ¡metros de los juegos incluidos en las competencias.",
+  "adminMinigamesSubtitle": "Configura los parámetros de los juegos incluidos en las competencias.",
   "@adminMinigamesSubtitle": {},
   "adminCreateEventTitle": "Crear Evento",
   "@adminCreateEventTitle": {},
@@ -5627,15 +5627,15 @@
   "@adminEventOnSite": {},
   "adminEventOnline": "Online",
   "@adminEventOnline": {},
-  "adminBasicInfo": "InformaciÃ³n BÃ¡sica",
+  "adminBasicInfo": "Información Básica",
   "@adminBasicInfo": {},
-  "adminEventTitleLabel": "TÃ­tulo del Evento",
+  "adminEventTitleLabel": "Título del Evento",
   "@adminEventTitleLabel": {},
   "adminEventTitleHint": "Ej. Gran Carrera Asthoria",
   "@adminEventTitleHint": {},
-  "adminDescriptionLabel": "DescripciÃ³n",
+  "adminDescriptionLabel": "Descripción",
   "@adminDescriptionLabel": {},
-  "adminDescriptionHint": "Explica de quÃ© trata el evento...",
+  "adminDescriptionHint": "Explica de qué trata el evento...",
   "@adminDescriptionHint": {},
   "adminSponsorsLabel": "Patrocinadores",
   "@adminSponsorsLabel": {},
@@ -5643,11 +5643,11 @@
   "@adminSponsorsSubtitleEnabled": {},
   "adminSponsorsSubtitleDisabled": "Sin patrocinadores",
   "@adminSponsorsSubtitleDisabled": {},
-  "adminSelectiveSponsorsLabel": "SelecciÃ³n Manual de Sponsors",
+  "adminSelectiveSponsorsLabel": "Selección Manual de Sponsors",
   "@adminSelectiveSponsorsLabel": {},
   "adminSelectiveSponsorsSubtitleEnabled": "Sponsors seleccionados manualmente",
   "@adminSelectiveSponsorsSubtitleEnabled": {},
-  "adminSelectiveSponsorsSubtitleDisabled": "Se usarÃ¡n todos los sponsors activos",
+  "adminSelectiveSponsorsSubtitleDisabled": "Se usarán todos los sponsors activos",
   "@adminSelectiveSponsorsSubtitleDisabled": {},
   "adminNoActiveSponsors": "No hay patrocinadores activos",
   "@adminNoActiveSponsors": {},
@@ -5657,27 +5657,27 @@
   "@adminImageSelected": {},
   "adminSelectCoverImage": "Seleccionar imagen de portada",
   "@adminSelectCoverImage": {},
-  "adminGameConfig": "ConfiguraciÃ³n del Juego",
+  "adminGameConfig": "Configuración del Juego",
   "@adminGameConfig": {},
-  "adminMaxParticipants": "MÃ¡ximo de Participantes",
+  "adminMaxParticipants": "Máximo de Participantes",
   "@adminMaxParticipants": {},
   "adminRequiredField": "Campo requerido",
   "@adminRequiredField": {},
-  "adminInvalidVal": "Valor invÃ¡lido",
+  "adminInvalidVal": "Valor inválido",
   "@adminInvalidVal": {},
   "adminBetPrice": "Precio de Apuesta",
   "@adminBetPrice": {},
   "adminEntryFee": "Precio de Entrada",
   "@adminEntryFee": {},
-  "adminFreeEntry": "Deja vacÃ­o para GRATIS",
+  "adminFreeEntry": "Deja vacío para GRATIS",
   "@adminFreeEntry": {},
-  "adminCreateEventSuccess": "Evento creado con Ã©xito",
+  "adminCreateEventSuccess": "Evento creado con éxito",
   "@adminCreateEventSuccess": {},
   "adminClueType": "Tipo de Pista",
   "@adminClueType": {},
   "adminMinigameType": "Tipo de Minijuego",
   "@adminMinigameType": {},
-  "adminEventTitle": "TÃ­tulo del Evento",
+  "adminEventTitle": "Título del Evento",
   "@adminEventTitle": {},
   "adminSummaryTab": "Resumen",
   "@adminSummaryTab": {},
@@ -5685,7 +5685,7 @@
   "@adminSettingsTab": {},
   "adminLocationsTab": "Ubicaciones",
   "@adminLocationsTab": {},
-  "adminBasicInfoTab": "Info BÃ¡sica",
+  "adminBasicInfoTab": "Info Básica",
   "@adminBasicInfoTab": {},
   "adminWinnersCount": "Cantidad de Ganadores",
   "@adminWinnersCount": {},
@@ -5721,7 +5721,7 @@
       }
     }
   },
-  "adminMinVal": "MÃ­nimo: {n}",
+  "adminMinVal": "Mínimo: {n}",
   "@adminMinVal": {
     "placeholders": {
       "n": {
@@ -5729,7 +5729,7 @@
       }
     }
   },
-  "adminMaxVal": "MÃ¡ximo: {n}",
+  "adminMaxVal": "Máximo: {n}",
   "@adminMaxVal": {
     "placeholders": {
       "n": {
@@ -5767,7 +5767,7 @@
       }
     }
   },
-  "adminPrizesConfig": "ConfiguraciÃ³n de Premios",
+  "adminPrizesConfig": "Configuración de Premios",
   "@adminPrizesConfig": {},
   "adminAccessPin": "PIN de Acceso",
   "@adminAccessPin": {},
@@ -5781,35 +5781,35 @@
   "@adminClueGenerator": {},
   "adminGenerate": "GENERAR",
   "@adminGenerate": {},
-  "adminChallengeType": "Tipo de DesafÃ­o",
+  "adminChallengeType": "Tipo de Desafío",
   "@adminChallengeType": {},
-  "adminClueTitle": "TÃ­tulo de la Pista",
+  "adminClueTitle": "Título de la Pista",
   "@adminClueTitle": {},
   "adminHangmanClue": "Pista de Ahorcado",
   "@adminHangmanClue": {},
-  "adminClueInstruction": "InstrucciÃ³n de la Pista",
+  "adminClueInstruction": "Instrucción de la Pista",
   "@adminClueInstruction": {},
   "adminXpReward": "Recompensa XP",
   "@adminXpReward": {},
-  "adminGeolocation": "GeolocalizaciÃ³n",
+  "adminGeolocation": "Geolocalización",
   "@adminGeolocation": {},
-  "adminLocationHintLabel": "Referencia de UbicaciÃ³n",
+  "adminLocationHintLabel": "Referencia de Ubicación",
   "@adminLocationHintLabel": {},
   "adminLatitude": "Latitud",
   "@adminLatitude": {},
   "adminLongitude": "Longitud",
   "@adminLongitude": {},
-  "adminUseEventLocation": "Usar UbicaciÃ³n del Evento",
+  "adminUseEventLocation": "Usar Ubicación del Evento",
   "@adminUseEventLocation": {},
-  "adminMyLocation": "Mi UbicaciÃ³n",
+  "adminMyLocation": "Mi Ubicación",
   "@adminMyLocation": {},
   "adminAlliedStores": "Tiendas Aliadas",
   "@adminAlliedStores": {},
-  "adminNoStoresAdded": "No hay tiendas aÃ±adidas",
+  "adminNoStoresAdded": "No hay tiendas añadidas",
   "@adminNoStoresAdded": {},
   "adminViewStoreQR": "Ver QR de Tienda",
   "@adminViewStoreQR": {},
-  "adminAddStore": "AÃ±adir Tienda",
+  "adminAddStore": "Añadir Tienda",
   "@adminAddStore": {},
   "adminPlayerStorePrices": "Precios de Tienda Jugador",
   "@adminPlayerStorePrices": {},
@@ -5821,13 +5821,13 @@
   "@adminSpectatorPricesSubtitle": {},
   "adminPublishButton": "PUBLICAR COMPETENCIA",
   "@adminPublishButton": {},
-  "adminSystemTitle": "SISTEMA DE ADMINISTRACIÃ“N",
+  "adminSystemTitle": "SISTEMA DE ADMINISTRACIÓN",
   "@adminSystemTitle": {},
-  "adminSystemSubtitle": "Panel de control y gestiÃ³n global",
+  "adminSystemSubtitle": "Panel de control y gestión global",
   "@adminSystemSubtitle": {},
   "adminWelcomeTitle": "Bienvenido al Panel de Control",
   "@adminWelcomeTitle": {},
-  "adminWelcomeSubtitle": "Gestiona eventos, usuarios y la economÃ­a de la plataforma",
+  "adminWelcomeSubtitle": "Gestiona eventos, usuarios y la economía de la plataforma",
   "@adminWelcomeSubtitle": {},
   "adminDashboard": "Dashboard",
   "@adminDashboard": {},
@@ -5837,7 +5837,7 @@
   "@adminOnlineMode": {},
   "adminUsers": "Usuarios",
   "@adminUsers": {},
-  "adminCloverPlans": "Planes de TrÃ©boles",
+  "adminCloverPlans": "Planes de Tréboles",
   "@adminCloverPlans": {},
   "adminWithdrawalPlans": "Retiros",
   "@adminWithdrawalPlans": {},
@@ -5845,17 +5845,17 @@
   "@adminGameRequests": {},
   "adminOutflow": "Egresos",
   "@adminOutflow": {},
-  "adminStripeOrders": "Ã“rdenes Stripe",
+  "adminStripeOrders": "Órdenes Stripe",
   "@adminStripeOrders": {},
-  "adminMerchandise": "MercancÃ­a",
+  "adminMerchandise": "Mercancía",
   "@adminMerchandise": {},
-  "adminMetrics": "MÃ©tricas",
+  "adminMetrics": "Métricas",
   "@adminMetrics": {},
   "adminMinigames": "Minijuegos",
   "@adminMinigames": {},
   "adminSponsors": "Sponsors",
   "@adminSponsors": {},
-  "adminAuditLogs": "AuditorÃ­a",
+  "adminAuditLogs": "Auditoría",
   "@adminAuditLogs": {},
   "adminSettings": "Ajustes",
   "@adminSettings": {},
@@ -5894,7 +5894,7 @@
       }
     }
   },
-  "adminDefaultPrice": "Precio base: {price} â˜˜ï¸",
+  "adminDefaultPrice": "Precio base: {price} ☘️",
   "@adminDefaultPrice": {
     "placeholders": {
       "price": {
@@ -5928,13 +5928,13 @@
       }
     }
   },
-  "adminEditBlockedNotPending": "No se puede editar un evento que ya no estÃ¡ pendiente",
+  "adminEditBlockedNotPending": "No se puede editar un evento que ya no está pendiente",
   "@adminEditBlockedNotPending": {},
   "adminCompetitionUpdated": "Competencia actualizada",
   "@adminCompetitionUpdated": {},
-  "adminAcceptAllRequestsConfirm": "Â¿Aprobar todas?",
+  "adminAcceptAllRequestsConfirm": "¿Aprobar todas?",
   "@adminAcceptAllRequestsConfirm": {},
-  "adminAcceptAllRequestsDesc": "Se aprobarÃ¡n todas las solicitudes de registro pendientes.",
+  "adminAcceptAllRequestsDesc": "Se aprobarán todas las solicitudes de registro pendientes.",
   "@adminAcceptAllRequestsDesc": {
     "description": "Confirmation message to approve all requests"
   },
@@ -5969,7 +5969,7 @@
   },
   "adminPrizeDistributionDesc": "Distribuir el pozo acumulado entre los ganadores.",
   "@adminPrizeDistributionDesc": {},
-  "adminActionIrreversibleWarning": "Esta acciÃ³n es irreversible.",
+  "adminActionIrreversibleWarning": "Esta acción es irreversible.",
   "@adminActionIrreversibleWarning": {},
   "adminDistributePrizesButton": "Distribuir Premios",
   "@adminDistributePrizesButton": {},
@@ -5983,15 +5983,15 @@
       }
     }
   },
-  "adminFlowAnalysis": "AnÃ¡lisis de Flujo",
+  "adminFlowAnalysis": "Análisis de Flujo",
   "@adminFlowAnalysis": {},
   "adminStartEventButton": "Iniciar Evento",
   "@adminStartEventButton": {},
-  "adminStartEventNowConfirm": "Â¿Iniciar ahora?",
+  "adminStartEventNowConfirm": "¿Iniciar ahora?",
   "@adminStartEventNowConfirm": {},
-  "adminStartEventDesc": "El evento comenzarÃ¡ inmediatamente para todos los participantes.",
+  "adminStartEventDesc": "El evento comenzará inmediatamente para todos los participantes.",
   "@adminStartEventDesc": {},
-  "adminStartEventSuccess": "Evento iniciado con Ã©xito",
+  "adminStartEventSuccess": "Evento iniciado con éxito",
   "@adminStartEventSuccess": {},
   "adminResetCompetitionTitle": "Reiniciar Competencia",
   "@adminResetCompetitionTitle": {},
@@ -6005,7 +6005,7 @@
   "@adminTabStores": {},
   "adminTabFinancials": "Finanzas",
   "@adminTabFinancials": {},
-  "adminResetCompetitionDesc": "Se borrarÃ¡ todo el progreso y se devolverÃ¡ a estado pendiente.",
+  "adminResetCompetitionDesc": "Se borrará todo el progreso y se devolverá a estado pendiente.",
   "@adminResetCompetitionDesc": {},
   "adminResetSuccess": "Competencia reiniciada",
   "@adminResetSuccess": {},
@@ -6027,7 +6027,7 @@
   "@adminStoreUpdated": {},
   "adminConfirmDeleteStoreTitle": "Eliminar Tienda",
   "@adminConfirmDeleteStoreTitle": {},
-  "adminConfirmDeleteStoreDesc": "Â¿EstÃ¡s seguro de eliminar la tienda {name}?",
+  "adminConfirmDeleteStoreDesc": "¿Estás seguro de eliminar la tienda {name}?",
   "@adminConfirmDeleteStoreDesc": {
     "placeholders": {
       "name": {
@@ -6039,7 +6039,7 @@
   "@adminStoreDeleted": {},
   "adminDeleteEventConfirmTitle": "Eliminar Evento",
   "@adminDeleteEventConfirmTitle": {},
-  "adminDeleteEventConfirmDesc": "Â¿Seguro que desea eliminar el evento {name}?",
+  "adminDeleteEventConfirmDesc": "¿Seguro que desea eliminar el evento {name}?",
   "@adminDeleteEventConfirmDesc": {
     "placeholders": {
       "name": {
@@ -6076,7 +6076,7 @@
   },
   "adminClearFilter": "Limpiar Filtro",
   "@adminClearFilter": {},
-  "adminHourlyDistributionReal": "DistribuciÃ³n Real",
+  "adminHourlyDistributionReal": "Distribución Real",
   "@adminHourlyDistributionReal": {},
   "adminHourlyDistributionAvg": "Promedio Diario",
   "@adminHourlyDistributionAvg": {},
@@ -6088,7 +6088,7 @@
   "@adminParticipantsLabel": {},
   "averageLabel": "Promedio",
   "@averageLabel": {},
-  "adminEventMetricsTitle": "MÃ©tricas de Eventos",
+  "adminEventMetricsTitle": "Métricas de Eventos",
   "@adminEventMetricsTitle": {},
   "adminTotalEvents": "Total de Eventos",
   "@adminTotalEvents": {},
@@ -6100,15 +6100,15 @@
   "@adminNoEventsForFilter": {},
   "adminExchangeRateTitle": "Tasa de Cambio",
   "@adminExchangeRateTitle": {},
-  "adminGatewayFeeTitle": "ComisiÃ³n de Pasarela",
+  "adminGatewayFeeTitle": "Comisión de Pasarela",
   "@adminGatewayFeeTitle": {},
   "adminRechargeButtonTitle": "Recargas de Saldo",
   "@adminRechargeButtonTitle": {},
-  "adminMerchandiseStoreTitle": "Tienda de MercancÃ­a",
+  "adminMerchandiseStoreTitle": "Tienda de Mercancía",
   "@adminMerchandiseStoreTitle": {},
-  "adminPaymentMethodsTitle": "MÃ©todos de Pago",
+  "adminPaymentMethodsTitle": "Métodos de Pago",
   "@adminPaymentMethodsTitle": {},
-  "adminPagoMovilTitle": "Datos de Pago MÃ³vil",
+  "adminPagoMovilTitle": "Datos de Pago Móvil",
   "@adminPagoMovilTitle": {},
   "adminVersionControlTitle": "Control de Versiones",
   "@adminVersionControlTitle": {},
@@ -6116,15 +6116,15 @@
   "@adminPowerBasePricesTitle": {},
   "adminMinigameTimingTitle": "Tiempos de Minijuegos",
   "@adminMinigameTimingTitle": {},
-  "adminPaymentMethodsUpdated": "MÃ©todos de pago actualizados",
+  "adminPaymentMethodsUpdated": "Métodos de pago actualizados",
   "@adminPaymentMethodsUpdated": {},
-  "adminPaymentMethodsUpdateError": "Error al actualizar mÃ©todos de pago",
+  "adminPaymentMethodsUpdateError": "Error al actualizar métodos de pago",
   "@adminPaymentMethodsUpdateError": {},
-  "adminInvalidFormat": "Formato invÃ¡lido",
+  "adminInvalidFormat": "Formato inválido",
   "@adminInvalidFormat": {},
-  "adminVersionConfigUpdated": "ConfiguraciÃ³n de versiÃ³n actualizada",
+  "adminVersionConfigUpdated": "Configuración de versión actualizada",
   "@adminVersionConfigUpdated": {},
-  "adminVersionConfigUpdateError": "Error al actualizar configuraciÃ³n de versiÃ³n",
+  "adminVersionConfigUpdateError": "Error al actualizar configuración de versión",
   "@adminVersionConfigUpdateError": {},
   "adminRechargeEnabled": "Recargas habilitadas",
   "@adminRechargeEnabled": {},
@@ -6138,29 +6138,29 @@
   "@adminStoreDisabled": {},
   "adminStoreUpdateError": "Error al actualizar tienda",
   "@adminStoreUpdateError": {},
-  "adminMinigameTimeInvalid": "Tiempos de minijuego invÃ¡lidos",
+  "adminMinigameTimeInvalid": "Tiempos de minijuego inválidos",
   "@adminMinigameTimeInvalid": {},
-  "adminConfigSavedSuccess": "ConfiguraciÃ³n guardada",
+  "adminConfigSavedSuccess": "Configuración guardada",
   "@adminConfigSavedSuccess": {},
-  "adminConfigSavedError": "Error al guardar configuraciÃ³n",
+  "adminConfigSavedError": "Error al guardar configuración",
   "@adminConfigSavedError": {},
-  "adminGlobalConfigTitle": "ConfiguraciÃ³n Global",
+  "adminGlobalConfigTitle": "Configuración Global",
   "@adminGlobalConfigTitle": {},
-  "adminGlobalConfigSubtitle": "Ajustes del sistema y parÃ¡metros generales",
+  "adminGlobalConfigSubtitle": "Ajustes del sistema y parámetros generales",
   "@adminGlobalConfigSubtitle": {},
   "adminExpandAll": "Expandir todo",
   "@adminExpandAll": {},
   "adminCollapseAll": "Contraer todo",
   "@adminCollapseAll": {},
-  "adminSearchSectionHint": "Buscar secciÃ³n...",
+  "adminSearchSectionHint": "Buscar sección...",
   "@adminSearchSectionHint": {},
-  "adminSaveConfig": "Guardar ConfiguraciÃ³n",
+  "adminSaveConfig": "Guardar Configuración",
   "@adminSaveConfig": {},
   "adminExchangeRateDesc": "Tasa de cambio oficial para conversiones Bs/USD.",
   "@adminExchangeRateDesc": {},
-  "adminEnterValidValue": "Ingrese un valor vÃ¡lido",
+  "adminEnterValidValue": "Ingrese un valor válido",
   "@adminEnterValidValue": {},
-  "adminGatewayFeeDesc": "Porcentaje de comisiÃ³n cobrado por la pasarela de pagos.",
+  "adminGatewayFeeDesc": "Porcentaje de comisión cobrado por la pasarela de pagos.",
   "@adminGatewayFeeDesc": {},
   "adminGatewayFeeWarning": "Este valor afecta directamente el costo final para el usuario.",
   "@adminGatewayFeeWarning": {},
@@ -6172,31 +6172,31 @@
   "@adminStoreVisible": {},
   "adminStoreHidden": "Tienda Oculta",
   "@adminStoreHidden": {},
-  "adminStoreVisibilityControl": "Controla si los usuarios ven la pestaÃ±a de tienda.",
+  "adminStoreVisibilityControl": "Controla si los usuarios ven la pestaña de tienda.",
   "@adminStoreVisibilityControl": {},
-  "adminEnableDisableMethods": "Habilitar/Deshabilitar MÃ©todos",
+  "adminEnableDisableMethods": "Habilitar/Deshabilitar Métodos",
   "@adminEnableDisableMethods": {},
   "adminPurchaseFlow": "Flujo de Compra (Ingreso)",
   "@adminPurchaseFlow": {},
   "adminWithdrawalFlow": "Flujo de Retiro (Egreso)",
   "@adminWithdrawalFlow": {},
-  "adminPagoMovilDataDesc": "Datos para que los usuarios realicen el pago mÃ³vil.",
+  "adminPagoMovilDataDesc": "Datos para que los usuarios realicen el pago móvil.",
   "@adminPagoMovilDataDesc": {},
-  "adminBankCodeLabel": "CÃ³digo del Banco",
+  "adminBankCodeLabel": "Código del Banco",
   "@adminBankCodeLabel": {},
-  "adminIdCardLabel": "CÃ©dula/RIF",
+  "adminIdCardLabel": "Cédula/RIF",
   "@adminIdCardLabel": {},
-  "adminPhoneLabel": "TelÃ©fono",
+  "adminPhoneLabel": "Teléfono",
   "@adminPhoneLabel": {},
-  "adminVersionInfoDesc": "Control de la versiÃ³n mÃ­nima requerida para jugar.",
+  "adminVersionInfoDesc": "Control de la versión mínima requerida para jugar.",
   "@adminVersionInfoDesc": {},
-  "adminPublishedVersion": "VersiÃ³n Publicada",
+  "adminPublishedVersion": "Versión Publicada",
   "@adminPublishedVersion": {},
-  "adminPublishedVersionDesc": "Ãšltima versiÃ³n disponible en tiendas.",
+  "adminPublishedVersionDesc": "Última versión disponible en tiendas.",
   "@adminPublishedVersionDesc": {},
-  "adminMinVersionRequired": "VersiÃ³n MÃ­nima",
+  "adminMinVersionRequired": "Versión Mínima",
   "@adminMinVersionRequired": {},
-  "adminMinVersionDesc": "Los usuarios por debajo de esta versiÃ³n serÃ¡n bloqueados.",
+  "adminMinVersionDesc": "Los usuarios por debajo de esta versión serán bloqueados.",
   "@adminMinVersionDesc": {},
   "adminApkUrlLabel": "URL de Descarga APK",
   "@adminApkUrlLabel": {},
@@ -6214,31 +6214,31 @@
   "@adminMaintenanceModeActive": {},
   "adminMaintenanceModeInactive": "Inactivo",
   "@adminMaintenanceModeInactive": {},
-  "adminSaveVersion": "Guardar VersiÃ³n",
+  "adminSaveVersion": "Guardar Versión",
   "@adminSaveVersion": {},
-  "adminPowerPricesDesc": "Costo base en crÃ©ditos para cada poder.",
+  "adminPowerPricesDesc": "Costo base en créditos para cada poder.",
   "@adminPowerPricesDesc": {},
   "adminSecondsHint": "segundos",
   "@adminSecondsHint": {},
-  "adminMinigameTimingDesc": "Tiempo mÃ­nimo de espera para completar minijuegos por dificultad.",
+  "adminMinigameTimingDesc": "Tiempo mínimo de espera para completar minijuegos por dificultad.",
   "@adminMinigameTimingDesc": {},
-  "adminEnableMinTimings": "Habilitar ValidaciÃ³n de Tiempo",
+  "adminEnableMinTimings": "Habilitar Validación de Tiempo",
   "@adminEnableMinTimings": {},
   "adminValidationActive": "Activada",
   "@adminValidationActive": {},
   "adminValidationInactive": "Desactivada",
   "@adminValidationInactive": {},
-  "adminEasy": "FÃ¡cil",
+  "adminEasy": "Fácil",
   "@adminEasy": {},
   "adminMedium": "Medio",
   "@adminMedium": {},
-  "adminHard": "DifÃ­cil",
+  "adminHard": "Difícil",
   "@adminHard": {},
   "adminApproveRegistrationTitle": "Aprobar Registro",
   "@adminApproveRegistrationTitle": {},
   "adminRejectRegistrationTitle": "Rechazar Registro",
   "@adminRejectRegistrationTitle": {},
-  "adminApproveRegistrationConfirm": "Â¿Desea aprobar el registro de {user}?",
+  "adminApproveRegistrationConfirm": "¿Desea aprobar el registro de {user}?",
   "@adminApproveRegistrationConfirm": {
     "placeholders": {
       "user": {
@@ -6246,7 +6246,7 @@
       }
     }
   },
-  "adminRejectRegistrationConfirm": "Â¿Desea rechazar el registro de {user}?",
+  "adminRejectRegistrationConfirm": "¿Desea rechazar el registro de {user}?",
   "@adminRejectRegistrationConfirm": {
     "placeholders": {
       "user": {
@@ -6294,7 +6294,7 @@
   "@adminStatusRejectedLower": {},
   "adminStatusCancelledLower": "cancelado",
   "@adminStatusCancelledLower": {},
-  "adminConfigSaved": "ConfiguraciÃ³n guardada",
+  "adminConfigSaved": "Configuración guardada",
   "@adminConfigSaved": {},
   "adminErrorSaving": "Error al guardar",
   "@adminErrorSaving": {},
@@ -6306,27 +6306,27 @@
       }
     }
   },
-  "adminGenerationFailed": "Fallo en la generaciÃ³n",
+  "adminGenerationFailed": "Fallo en la generación",
   "@adminGenerationFailed": {},
   "adminNetworkError": "Error de red",
   "@adminNetworkError": {},
-  "adminOnlineAutomationTitle": "AutomatizaciÃ³n Online",
+  "adminOnlineAutomationTitle": "Automatización Online",
   "@adminOnlineAutomationTitle": {},
-  "adminOnlineAutomationSubtitle": "ProgramaciÃ³n de eventos automÃ¡ticos",
+  "adminOnlineAutomationSubtitle": "Programación de eventos automáticos",
   "@adminOnlineAutomationSubtitle": {},
   "adminGenerateNow": "Generar Ahora",
   "@adminGenerateNow": {},
-  "adminAutomationActive": "AutomatizaciÃ³n Activa",
+  "adminAutomationActive": "Automatización Activa",
   "@adminAutomationActive": {},
-  "adminAutomationDisabled": "AutomatizaciÃ³n Desactivada",
+  "adminAutomationDisabled": "Automatización Desactivada",
   "@adminAutomationDisabled": {},
-  "adminAutomationDesc": "Si estÃ¡ activa, el sistema generarÃ¡ eventos automÃ¡ticamente.",
+  "adminAutomationDesc": "Si está activa, el sistema generará eventos automáticamente.",
   "@adminAutomationDesc": {},
-  "adminCreationModeTitle": "Modo de CreaciÃ³n",
+  "adminCreationModeTitle": "Modo de Creación",
   "@adminCreationModeTitle": {},
-  "adminCreationModeDesc": "CÃ³mo se deben crear los nuevos eventos.",
+  "adminCreationModeDesc": "Cómo se deben crear los nuevos eventos.",
   "@adminCreationModeDesc": {},
-  "adminAutomaticLabel": "AutomÃ¡tico",
+  "adminAutomaticLabel": "Automático",
   "@adminAutomaticLabel": {},
   "adminScheduledLabel": "Programado",
   "@adminScheduledLabel": {},
@@ -6336,7 +6336,7 @@
   "@adminNoSchedulesConfigured": {},
   "adminSelectVenezuelaTime": "Seleccionar hora (Vzla)",
   "@adminSelectVenezuelaTime": {},
-  "adminNextEventLabel": "PrÃ³ximo evento: {time}",
+  "adminNextEventLabel": "Próximo evento: {time}",
   "@adminNextEventLabel": {
     "placeholders": {
       "time": {
@@ -6344,7 +6344,7 @@
       }
     }
   },
-  "adminGenerationParamsTitle": "ParÃ¡metros de GeneraciÃ³n",
+  "adminGenerationParamsTitle": "Parámetros de Generación",
   "@adminGenerationParamsTitle": {},
   "adminIntervalMinutesLabel": "Intervalo (min)",
   "@adminIntervalMinutesLabel": {},
@@ -6368,9 +6368,9 @@
   "@adminWaitBeforeStartLabel": {},
   "adminMinPlayersToStartLabel": "Min para Iniciar",
   "@adminMinPlayersToStartLabel": {},
-  "adminMerchRedemptionsTab": "Canjes de MercancÃ­a",
+  "adminMerchRedemptionsTab": "Canjes de Mercancía",
   "@adminMerchRedemptionsTab": {},
-  "adminImageTooLarge": "Imagen demasiado grande (mÃ¡x 2MB)",
+  "adminImageTooLarge": "Imagen demasiado grande (máx 2MB)",
   "@adminImageTooLarge": {},
   "adminImageSelectError": "Error al seleccionar imagen: {error}",
   "@adminImageSelectError": {
@@ -6398,13 +6398,13 @@
   },
   "adminBrandLogoLabel": "Logo de Marca",
   "@adminBrandLogoLabel": {},
-  "adminBrandLogoDesc": "Logo que aparece en menÃºs",
+  "adminBrandLogoDesc": "Logo que aparece en menús",
   "@adminBrandLogoDesc": {},
   "adminAdBannerLabel": "Banner Publicitario",
   "@adminAdBannerLabel": {},
   "adminAdBannerDesc": "Banner que aparece en el juego",
   "@adminAdBannerDesc": {},
-  "adminCriticalRequirement": "REQUISITO CRÃTICO",
+  "adminCriticalRequirement": "REQUISITO CRÍTICO",
   "@adminCriticalRequirement": {},
   "adminMinigamePngRequirement": "Los recursos de minijuegos DEBEN ser PNG transparentes",
   "@adminMinigamePngRequirement": {},
@@ -6420,7 +6420,7 @@
   "@adminUploadBannerToPreview": {},
   "adminErrorLoadingSponsors": "Error al cargar patrocinadores",
   "@adminErrorLoadingSponsors": {},
-  "adminDeleteSponsorConfirm": "Â¿Desea eliminar a {name}?",
+  "adminDeleteSponsorConfirm": "¿Desea eliminar a {name}?",
   "@adminDeleteSponsorConfirm": {
     "placeholders": {
       "name": {
@@ -6432,15 +6432,15 @@
   "@adminErrorDeletingSponsor": {},
   "adminVerifyAndCredit": "Verificar y Acreditar",
   "@adminVerifyAndCredit": {},
-  "adminVerifyAndCreditDesc": "Verifica el pago en Stripe y acredita los trÃ©boles",
+  "adminVerifyAndCreditDesc": "Verifica el pago en Stripe y acredita los tréboles",
   "@adminVerifyAndCreditDesc": {},
-  "adminVerifyStripeWarning": "AtenciÃ³n: Verifica cuidadosamente en el dashboard de Stripe",
+  "adminVerifyStripeWarning": "Atención: Verifica cuidadosamente en el dashboard de Stripe",
   "@adminVerifyStripeWarning": {},
   "adminVerifyingStripe": "Verificando con Stripe...",
   "@adminVerifyingStripe": {},
   "adminStripeSuccess": "Pago de Stripe verificado",
   "@adminStripeSuccess": {},
-  "adminStripeFailed": "VerificaciÃ³n de Stripe fallida",
+  "adminStripeFailed": "Verificación de Stripe fallida",
   "@adminStripeFailed": {},
   "adminStripeStatus": "Estado de Stripe: {status}",
   "@adminStripeStatus": {
@@ -6454,7 +6454,7 @@
       "label": {}
     }
   },
-  "adminLongPressCopy": "MantÃ©n presionado para copiar",
+  "adminLongPressCopy": "Mantén presionado para copiar",
   "@adminLongPressCopy": {},
   "adminCloseLabel": "Cerrar",
   "@adminCloseLabel": {},
@@ -6492,9 +6492,9 @@
   "@adminViewStripeInvoice": {},
   "adminStatusAll": "Todos",
   "@adminStatusAll": {},
-  "adminStripeOrdersTitle": "Ã“rdenes de Stripe",
+  "adminStripeOrdersTitle": "Órdenes de Stripe",
   "@adminStripeOrdersTitle": {},
-  "adminUserManagementTitle": "GestiÃ³n de Usuarios",
+  "adminUserManagementTitle": "Gestión de Usuarios",
   "@adminUserManagementTitle": {},
   "adminSearchUserHint": "Buscar por nombre o correo...",
   "@adminSearchUserHint": {},
@@ -6528,7 +6528,7 @@
   "@adminTooltipDeleteUser": {},
   "adminDeleteUserTitle": "Eliminar Usuario",
   "@adminDeleteUserTitle": {},
-  "adminDeleteUserConfirm": "Â¿EstÃ¡ seguro de eliminar a {name}?",
+  "adminDeleteUserConfirm": "¿Está seguro de eliminar a {name}?",
   "@adminDeleteUserConfirm": {
     "placeholders": {
       "name": {
@@ -6562,13 +6562,13 @@
   "@adminSegmentUpdated": {},
   "adminSegmentCreated": "Segmento creado",
   "@adminSegmentCreated": {},
-  "adminMixerPerfect": "Â¡Perfecto! Has dominado la mezcla.",
+  "adminMixerPerfect": "¡Perfecto! Has dominado la mezcla.",
   "@adminMixerPerfect": {},
-  "adminNeonMixologyTitle": "ConfiguraciÃ³n: Neon Mixology",
+  "adminNeonMixologyTitle": "Configuración: Neon Mixology",
   "@adminNeonMixologyTitle": {},
   "adminMinigameSettings": "Ajustes del Minijuego",
   "@adminMinigameSettings": {},
-  "adminTimeLimitLabel": "LÃ­mite de tiempo: {seconds}s",
+  "adminTimeLimitLabel": "Límite de tiempo: {seconds}s",
   "@adminTimeLimitLabel": {
     "placeholders": {
       "seconds": {
@@ -6578,9 +6578,9 @@
   },
   "adminTestMixerButton": "Probar Mezclador",
   "@adminTestMixerButton": {},
-  "adminMixerDescription": "En este minijuego, los jugadores deben mezclar colores bÃ¡sicos para igualar el cÃ³ctel objetivo.",
+  "adminMixerDescription": "En este minijuego, los jugadores deben mezclar colores básicos para igualar el cóctel objetivo.",
   "@adminMixerDescription": {},
-  "adminSequenceConfigTitle": "ConfiguraciÃ³n: Secuencia",
+  "adminSequenceConfigTitle": "Configuración: Secuencia",
   "@adminSequenceConfigTitle": {},
   "adminSequenceLengthLabel": "Longitud de secuencia: {length}",
   "@adminSequenceLengthLabel": {
@@ -6592,11 +6592,11 @@
   },
   "adminTestMiniguardButton": "Probar Miniguard",
   "@adminTestMiniguardButton": {},
-  "adminMinigameSuccess": "Â¡Minijuego completado!",
+  "adminMinigameSuccess": "¡Minijuego completado!",
   "@adminMinigameSuccess": {},
   "adminBanUserTitle": "Banear Usuario",
   "@adminBanUserTitle": {},
-  "adminBanUserConfirm": "Â¿EstÃ¡s seguro que deseas {action} a {name}?",
+  "adminBanUserConfirm": "¿Estás seguro que deseas {action} a {name}?",
   "@adminBanUserConfirm": {
     "placeholders": {
       "action": {
@@ -6625,7 +6625,7 @@
   "@adminBanUserActionBan": {},
   "adminChangeRoleTitle": "Cambiar Rol",
   "@adminChangeRoleTitle": {},
-  "adminChangeRoleConfirm": "Â¿Cambiar rol de {name} a {role}?",
+  "adminChangeRoleConfirm": "¿Cambiar rol de {name} a {role}?",
   "@adminChangeRoleConfirm": {
     "placeholders": {
       "name": {
@@ -6644,7 +6644,7 @@
       }
     }
   },
-  "adminEnterValidRate": "Ingresa una tasa vÃ¡lida",
+  "adminEnterValidRate": "Ingresa una tasa válida",
   "@adminEnterValidRate": {},
   "adminRateUpdated": "Tasa actualizada",
   "@adminRateUpdated": {},
@@ -6656,11 +6656,11 @@
   "@adminCloversCost": {},
   "adminAmountToReceive": "Monto a recibir",
   "@adminAmountToReceive": {},
-  "adminReceptionSimulation": "SimulaciÃ³n de recepciÃ³n",
+  "adminReceptionSimulation": "Simulación de recepción",
   "@adminReceptionSimulation": {},
-  "adminInvalidCloversCost": "Costo invÃ¡lido",
+  "adminInvalidCloversCost": "Costo inválido",
   "@adminInvalidCloversCost": {},
-  "adminInvalidUsdAmount": "Monto USD invÃ¡lido",
+  "adminInvalidUsdAmount": "Monto USD inválido",
   "@adminInvalidUsdAmount": {},
   "adminWithdrawalPlansTitle": "Planes de Retiro",
   "@adminWithdrawalPlansTitle": {},
@@ -6716,7 +6716,7 @@
   "@adminAllRequestsTab": {},
   "adminNoRequests": "Sin solicitudes",
   "@adminNoRequests": {},
-  "adminMethodLabel": "MÃ©todo",
+  "adminMethodLabel": "Método",
   "@adminMethodLabel": {},
   "adminDateLabel": "Fecha",
   "@adminDateLabel": {},
@@ -6746,33 +6746,33 @@
   "@adminProcessedManuallyNote": {},
   "adminRejectedByAdminReason": "Rechazado por el admin",
   "@adminRejectedByAdminReason": {},
-  "adminSelectedLocation": "UbicaciÃ³n seleccionada",
+  "adminSelectedLocation": "Ubicación seleccionada",
   "@adminSelectedLocation": {},
   "adminDefaultMaxParticipants": "Default: 100",
   "@adminDefaultMaxParticipants": {},
-  "youHaveBeenBlinded": "Â¡TE HAN CEGADO!",
+  "youHaveBeenBlinded": "¡TE HAN CEGADO!",
   "@youHaveBeenBlinded": {
     "description": ""
   },
   "shieldActive": "ESCUDO ACTIVO",
   "@shieldActive": {},
-  "lifeStolenFromYou": "Â¡TE HA ROBADO UNA VIDA!",
+  "lifeStolenFromYou": "¡TE HA ROBADO UNA VIDA!",
   "@lifeStolenFromYou": {},
-  "sabotageSuccessful": "Â¡SABOTAJE EXITOSO!",
+  "sabotageSuccessful": "¡SABOTAJE EXITOSO!",
   "@sabotageSuccessful": {},
-  "noLivesToSteal": "Â¡No tiene vidas que robar!",
+  "noLivesToSteal": "¡No tiene vidas que robar!",
   "@noLivesToSteal": {},
-  "shieldActiveSubtitle": "El objetivo tenÃ­a un escudo activo",
+  "shieldActiveSubtitle": "El objetivo tenía un escudo activo",
   "@shieldActiveSubtitle": {},
   "reverse": "REVERSO",
   "@reverse": {},
-  "returnFrom": "DEVOLUCIÃ“N DE:",
+  "returnFrom": "DEVOLUCIÓN DE:",
   "@returnFrom": {},
   "aRival": "UN RIVAL",
   "@aRival": {},
-  "youSufferYourPower": "Â¡SUFRES TU PODER!",
+  "youSufferYourPower": "¡SUFRES TU PODER!",
   "@youSufferYourPower": {},
-  "reverseSuccessful": "Â¡REBOTE EXITOSO!",
+  "reverseSuccessful": "¡REBOTE EXITOSO!",
   "@reverseSuccessful": {},
   "returnedAttackTo": "Has devuelto {power} a {attacker}.",
   "@returnedAttackTo": {
@@ -6785,15 +6785,15 @@
       }
     }
   },
-  "keepPlaying": "Â¡Sigue jugando!",
+  "keepPlaying": "¡Sigue jugando!",
   "@keepPlaying": {},
-  "cloversObtained": "TRÃ‰BOLES OBTENIDOS",
+  "cloversObtained": "TRÉBOLES OBTENIDOS",
   "@cloversObtained": {},
   "invisibilityMode": "MODO INVISIBLE",
   "@invisibilityMode": {},
-  "returnActive": "ðŸ”„ DevoluciÃ³n activa",
+  "returnActive": "🔄 Devolución activa",
   "@returnActive": {},
-  "congratulationsWinner": "Â¡FELICIDADES {name}!",
+  "congratulationsWinner": "¡FELICIDADES {name}!",
   "@congratulationsWinner": {
     "placeholders": {
       "name": {
@@ -6801,11 +6801,11 @@
       }
     }
   },
-  "allCloversCollected": "Ha recolectado TODOS los trÃ©boles",
+  "allCloversCollected": "Ha recolectado TODOS los tréboles",
   "@allCloversCollected": {},
   "rankingTitle": "Ranking",
   "@rankingTitle": {},
-  "moreCluesCompleted": "MÃ¡s pistas completadas",
+  "moreCluesCompleted": "Más pistas completadas",
   "@moreCluesCompleted": {},
   "loadingRanking": "Cargando ranking...",
   "@loadingRanking": {},
@@ -6819,7 +6819,7 @@
   },
   "errorSavingAvatar": "Error al guardar el avatar",
   "@errorSavingAvatar": {},
-  "validatePagoMovil": "Validar Pago MÃ³vil",
+  "validatePagoMovil": "Validar Pago Móvil",
   "@validatePagoMovil": {},
   "amountLabel": "Monto",
   "@amountLabel": {},
@@ -6827,19 +6827,19 @@
   "@recipientDataTitle": {},
   "bankLabel": "Banco",
   "@bankLabel": {},
-  "cedulaLabel": "CÃ©dula",
+  "cedulaLabel": "Cédula",
   "@cedulaLabel": {},
-  "phoneLabel": "TelÃ©fono",
+  "phoneLabel": "Teléfono",
   "@phoneLabel": {},
   "copyData": "Copiar datos",
   "@copyData": {},
   "dataCopiedLabel": "Copiado",
   "@dataCopiedLabel": {},
-  "pagoMovilIssuer": "PAGO MÃ“VIL EMISOR",
+  "pagoMovilIssuer": "PAGO MÓVIL EMISOR",
   "@pagoMovilIssuer": {},
-  "addNew": "AÃ±adir nuevo",
+  "addNew": "Añadir nuevo",
   "@addNew": {},
-  "noPagoMovilRegistered": "No tienes pago mÃ³vil registrado",
+  "noPagoMovilRegistered": "No tienes pago móvil registrado",
   "@noPagoMovilRegistered": {},
   "aPlayer": "un jugador",
   "@aPlayer": {},
@@ -6851,9 +6851,9 @@
   "@unbanFromCompetition": {},
   "banFromCompetition": "Banear de Competencia",
   "@banFromCompetition": {},
-  "unbanConfirmation": "Â¿Permitir el acceso nuevamente a este usuario a esta competencia?",
+  "unbanConfirmation": "¿Permitir el acceso nuevamente a este usuario a esta competencia?",
   "@unbanConfirmation": {},
-  "banConfirmation": "Â¿EstÃ¡s seguro? El usuario serÃ¡ expulsado de esta competencia.",
+  "banConfirmation": "¿Estás seguro? El usuario será expulsado de esta competencia.",
   "@banConfirmation": {},
   "userUnbannedMsg": "Usuario desbaneado de competencia",
   "@userUnbannedMsg": {},
@@ -6863,7 +6863,7 @@
   "@unbanButtonLabel": {},
   "banButtonLabel": "BANEAR",
   "@banButtonLabel": {},
-  "approvedAndCharged": "âœ… Aprobado y cobrado: {amount} ",
+  "approvedAndCharged": "✅ Aprobado y cobrado: {amount} ",
   "@approvedAndCharged": {
     "placeholders": {
       "amount": {
@@ -6871,37 +6871,37 @@
       }
     }
   },
-  "approvedFreeEvent": "âœ… Aprobado (evento gratuito)",
+  "approvedFreeEvent": "✅ Aprobado (evento gratuito)",
   "@approvedFreeEvent": {},
-  "insufficientUserBalance": "âŒ Saldo insuficiente del usuario",
+  "insufficientUserBalance": "❌ Saldo insuficiente del usuario",
   "@insufficientUserBalance": {},
-  "tapToAddOne": "Toca para aÃ±adir uno",
+  "tapToAddOne": "Toca para añadir uno",
   "@tapToAddOne": {},
-  "last4DigitsReference": "Ãšltimos 4 dÃ­gitos de la referencia",
+  "last4DigitsReference": "Últimos 4 dígitos de la referencia",
   "@last4DigitsReference": {},
-  "enterLast4Digits": "Ingresa los Ãºltimos 4 dÃ­gitos",
+  "enterLast4Digits": "Ingresa los últimos 4 dígitos",
   "@enterLast4Digits": {},
-  "mustEnter4Digits": "Debes ingresar 4 dÃ­gitos",
+  "mustEnter4Digits": "Debes ingresar 4 dígitos",
   "@mustEnter4Digits": {},
-  "validateWithCedula": "Validar con cÃ©dula",
+  "validateWithCedula": "Validar con cédula",
   "@validateWithCedula": {},
   "validatePayment": "Validar Pago",
   "@validatePayment": {},
-  "paymentNotFound": "No se encontrÃ³ un pago con esos datos. Verifica la referencia y el telÃ©fono.",
+  "paymentNotFound": "No se encontró un pago con esos datos. Verifica la referencia y el teléfono.",
   "@paymentNotFound": {},
-  "paymentFoundNotProcessed": "Pago encontrado pero aÃºn no procesado. Intenta de nuevo en unos minutos.",
+  "paymentFoundNotProcessed": "Pago encontrado pero aún no procesado. Intenta de nuevo en unos minutos.",
   "@paymentFoundNotProcessed": {},
   "paymentAlreadyProcessed": "Este pago ya fue procesado anteriormente. Usa otra referencia.",
   "@paymentAlreadyProcessed": {},
   "amountLessThenRequired": "El monto pagado es menor al requerido. La orden no fue completada.",
   "@amountLessThenRequired": {},
-  "noCedulaInProfile": "No tienes cÃ©dula registrada en tu perfil.",
+  "noCedulaInProfile": "No tienes cédula registrada en tu perfil.",
   "@noCedulaInProfile": {},
-  "selectAPagoMovil": "Selecciona un pago mÃ³vil",
+  "selectAPagoMovil": "Selecciona un pago móvil",
   "@selectAPagoMovil": {},
   "validationError": "Error al validar el pago",
   "@validationError": {},
-  "errorInPayment": "âŒ Error en el pago: {error}",
+  "errorInPayment": "❌ Error en el pago: {error}",
   "@errorInPayment": {
     "placeholders": {
       "error": {
@@ -6909,7 +6909,7 @@
       }
     }
   },
-  "requestNotPending": "âš ï¸ La solicitud ya no estÃ¡ pendiente ({status})",
+  "requestNotPending": "⚠️ La solicitud ya no está pendiente ({status})",
   "@requestNotPending": {
     "placeholders": {
       "status": {
@@ -6917,7 +6917,7 @@
       }
     }
   },
-  "requestNotFound": "âš ï¸ Solicitud no encontrada",
+  "requestNotFound": "⚠️ Solicitud no encontrada",
   "@requestNotFound": {},
   "errorApproving": "Error al aprobar",
   "@errorApproving": {},
@@ -6933,11 +6933,11 @@
   "@coinsLabel": {},
   "livesLabel": "Vidas",
   "@livesLabel": {},
-  "maxLivesNote": "MÃ¡ximo: 3 vidas",
+  "maxLivesNote": "Máximo: 3 vidas",
   "@maxLivesNote": {},
   "affectPlayer": "Afectar Jugador",
   "@affectPlayer": {},
-  "powerAppliedTo": "âš¡ {power} aplicado a {player}",
+  "powerAppliedTo": "⚡ {power} aplicado a {player}",
   "@powerAppliedTo": {
     "placeholders": {
       "power": {
@@ -6960,13 +6960,13 @@
       }
     }
   },
-  "updateSuccessful": "ActualizaciÃ³n exitosa",
+  "updateSuccessful": "Actualización exitosa",
   "@updateSuccessful": {},
-  "searchAddressHint": "Buscar direcciÃ³n...",
+  "searchAddressHint": "Buscar dirección...",
   "@searchAddressHint": {},
-  "selectLocationWithinCountryError": "Selecciona una ubicaciÃ³n dentro del paÃ­s",
+  "selectLocationWithinCountryError": "Selecciona una ubicación dentro del país",
   "@selectLocationWithinCountryError": {},
-  "selectThisLocationButton": "SELECCIONAR ESTA UBICACIÃ“N",
+  "selectThisLocationButton": "SELECCIONAR ESTA UBICACIÓN",
   "@selectThisLocationButton": {},
   "liveBetsPotTitle": "POTE DE APUESTAS EN VIVO",
   "@liveBetsPotTitle": {},
@@ -6974,27 +6974,27 @@
   "@bettorsLabel": {},
   "ticketsLabel": "Tickets",
   "@ticketsLabel": {},
-  "noBetsYet": "Sin apuestas aÃºn",
+  "noBetsYet": "Sin apuestas aún",
   "@noBetsYet": {},
-  "betOnLabel": "ApostÃ³ a",
+  "betOnLabel": "Apostó a",
   "@betOnLabel": {},
   "racerLabel": "Corredor",
   "@racerLabel": {},
   "prizeLabel": "Premio",
   "@prizeLabel": {},
-  "bettingCommissionLabel": "ComisiÃ³n de Apuestas",
+  "bettingCommissionLabel": "Comisión de Apuestas",
   "@bettingCommissionLabel": {},
   "bettingBreakdownTitle": "DESGLOSE DE APUESTAS",
   "@bettingBreakdownTitle": {},
   "noBetsInEvent": "No hubieron apuestas en este evento.",
   "@noBetsInEvent": {},
-  "wonLabel": "GANÃ“",
+  "wonLabel": "GANÓ",
   "@wonLabel": {},
-  "lostLabel": "PERDIÃ“",
+  "lostLabel": "PERDIÓ",
   "@lostLabel": {},
-  "distributionPendingDesc": "La distribuciÃ³n estÃ¡ pendiente hasta que termine la carrera",
+  "distributionPendingDesc": "La distribución está pendiente hasta que termine la carrera",
   "@distributionPendingDesc": {},
-  "distributionInstructions": "Instrucciones para la distribuciÃ³n",
+  "distributionInstructions": "Instrucciones para la distribución",
   "@distributionInstructions": {},
   "loadingResultsError": "Error al cargar resultados: {error}",
   "@loadingResultsError": {
@@ -7008,7 +7008,7 @@
   "@competitionPotTitle": {},
   "winnersPodiumTitle": "PODIO DE GANADORES",
   "@winnersPodiumTitle": {},
-  "positionLabel": "PosiciÃ³n #{rank}",
+  "positionLabel": "Posición #{rank}",
   "@positionLabel": {
     "placeholders": {
       "rank": {}
@@ -7026,7 +7026,7 @@
   "@approveAllButton": {},
   "enrolledParticipantsRanking": "Participantes Inscritos (Ranking)",
   "@enrolledParticipantsRanking": {},
-  "noEnrolledYet": "Nadie inscrito aÃºn.",
+  "noEnrolledYet": "Nadie inscrito aún.",
   "@noEnrolledYet": {},
   "noCluesConfigured": "No hay pistas configuradas para este evento.",
   "@noCluesConfigured": {},
@@ -7042,7 +7042,7 @@
   "@viewEventQR": {},
   "saveAllQRsPDF": "Guardar Todos los QRs (PDF)",
   "@saveAllQRsPDF": {},
-  "prizesConfigTitle": "ConfiguraciÃ³n de Premios",
+  "prizesConfigTitle": "Configuración de Premios",
   "@prizesConfigTitle": {},
   "winnersCountLabel": "Cantidad de Ganadores:",
   "@winnersCountLabel": {},
@@ -7054,13 +7054,13 @@
   "@spectatorPricesLabel": {},
   "selectOnMapButton": "Seleccionar en Mapa",
   "@selectOnMapButton": {},
-  "qrStationTitle": "EstaciÃ³n QR (Tablets)",
+  "qrStationTitle": "Estación QR (Tablets)",
   "@qrStationTitle": {},
-  "stationCodeLabel": "CÃ³digo de EstaciÃ³n",
+  "stationCodeLabel": "Código de Estación",
   "@stationCodeLabel": {},
-  "copyCodeButton": "Copiar cÃ³digo",
+  "copyCodeButton": "Copiar código",
   "@copyCodeButton": {},
-  "codeCopiedMessage": "CÃ³digo copiado",
+  "codeCopiedMessage": "Código copiado",
   "@codeCopiedMessage": {},
   "noStoresRegistered": "No hay tiendas registradas",
   "@noStoresRegistered": {},
@@ -7070,7 +7070,7 @@
   "@onSiteEventLabel": {},
   "automatedLabel": "AUTOMATIZADO",
   "@automatedLabel": {},
-  "titleLabel": "TÃ­tulo",
+  "titleLabel": "Título",
   "@titleLabel": {},
   "sponsorsLabel": "Patrocinadores",
   "@sponsorsLabel": {},
@@ -7086,9 +7086,9 @@
   "@activateSponsorsFirstDesc": {},
   "noActiveSponsorsAvailable": "No hay sponsors activos disponibles",
   "@noActiveSponsorsAvailable": {},
-  "pinLabel": "PIN (6 dÃ­gitos)",
+  "pinLabel": "PIN (6 dígitos)",
   "@pinLabel": {},
-  "mustBe6DigitsError": "Debe tener 6 dÃ­gitos",
+  "mustBe6DigitsError": "Debe tener 6 dígitos",
   "@mustBe6DigitsError": {},
   "entryFeeLabel": "Precio Entrada",
   "@entryFeeLabel": {},
@@ -7100,15 +7100,15 @@
   "@pricesOverrideDesc": {},
   "victoryClueLabel": "Pista de Victoria / Final",
   "@victoryClueLabel": {},
-  "locationNameLabel": "Nombre de UbicaciÃ³n",
+  "locationNameLabel": "Nombre de Ubicación",
   "@locationNameLabel": {},
   "storeQRLabel": "QR de Tienda",
   "@storeQRLabel": {},
-  "shareCodeWithOperatorsDesc": "Comparte este cÃ³digo con los operadores de las tablets.",
+  "shareCodeWithOperatorsDesc": "Comparte este código con los operadores de las tablets.",
   "@shareCodeWithOperatorsDesc": {},
-  "generateCodeButton": "Generar CÃ³digo",
+  "generateCodeButton": "Generar Código",
   "@generateCodeButton": {},
-  "regenerateCodeButton": "Regenerar CÃ³digo",
+  "regenerateCodeButton": "Regenerar Código",
   "@regenerateCodeButton": {},
   "saveChangesButton": "Guardar Cambios",
   "@saveChangesButton": {},
@@ -7124,7 +7124,7 @@
   "@mustBeInEventToBuy": {},
   "notEnoughCoins": "No tienes suficientes monedas.",
   "@notEnoughCoins": {},
-  "outOfLives": "Â¡Te has quedado sin vidas!",
+  "outOfLives": "¡Te has quedado sin vidas!",
   "@outOfLives": {},
   "buyLivesToContinue": "Compra vidas en la tienda para seguir jugando",
   "@buyLivesToContinue": {},
@@ -7134,25 +7134,25 @@
   "@buyLivesButton": {},
   "exitButton": "SALIR",
   "@exitButton": {},
-  "accountBlockedMsg": "Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrÃ¡s participar en minijuegos durante este tiempo.",
+  "accountBlockedMsg": "Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.",
   "@accountBlockedMsg": {},
-  "protectYourself": "PROTÃ‰GETE",
+  "protectYourself": "PROTÉGETE",
   "@protectYourself": {},
   "noDefensePowers": "Sin poderes defensivos",
   "@noDefensePowers": {},
   "noAttackPowers": "Sin poderes de ataque",
   "@noAttackPowers": {},
-  "whoDoYouChoose": "Â¿A QUIÃ‰N ELIGES?",
+  "whoDoYouChoose": "¿A QUIÉN ELIGES?",
   "@whoDoYouChoose": {},
-  "multiplePlayersSamePos": "Varios jugadores en la misma posiciÃ³n",
+  "multiplePlayersSamePos": "Varios jugadores en la misma posición",
   "@multiplePlayersSamePos": {},
-  "leaderLabel": "LÃDER",
+  "leaderLabel": "LÍDER",
   "@leaderLabel": {},
   "powerError": "Error al usar el poder",
   "@powerError": {},
-  "eventFull": "Â¡EVENTO LLENO!",
+  "eventFull": "¡EVENTO LLENO!",
   "@eventFull": {},
-  "eventFullSpectatorDesc": "No te preocupes, aÃºn puedes vivir la experiencia desde el modo espectador.",
+  "eventFullSpectatorDesc": "No te preocupes, aún puedes vivir la experiencia desde el modo espectador.",
   "@eventFullSpectatorDesc": {},
   "playerLabel": "Jugador",
   "@playerLabel": {},
@@ -7164,9 +7164,9 @@
   "@betLabel": {},
   "earningsLabel": "Ganancias",
   "@earningsLabel": {},
-  "you": "TÃº",
+  "you": "Tú",
   "@you": {},
-  "visitShopToGetMore": "Visita la tienda para obtener mÃ¡s",
+  "visitShopToGetMore": "Visita la tienda para obtener más",
   "@visitShopToGetMore": {},
   "planTitle": "Plan",
   "@planTitle": {},
@@ -7186,11 +7186,11 @@
   "@prizesConfigDesc": {},
   "totalPrizePoolLabel": "Pozo Total de Premios",
   "@totalPrizePoolLabel": {},
-  "platformFeeLabel": "ComisiÃ³n Plataforma",
+  "platformFeeLabel": "Comisión Plataforma",
   "@platformFeeLabel": {},
-  "distributionLabel": "DistribuciÃ³n",
+  "distributionLabel": "Distribución",
   "@distributionLabel": {},
-  "distributionDesc": "CÃ³mo se reparten los premios entre los ganadores",
+  "distributionDesc": "Cómo se reparten los premios entre los ganadores",
   "@distributionDesc": {},
   "addStoreButton": "AGREGAR TIENDA",
   "@addStoreButton": {},
@@ -7200,9 +7200,9 @@
   "@eventUpdatedSuccess": {},
   "eventUpdateError": "Error al actualizar el evento",
   "@eventUpdateError": {},
-  "confirmDeleteStoreTitle": "Â¿Eliminar Tienda?",
+  "confirmDeleteStoreTitle": "¿Eliminar Tienda?",
   "@confirmDeleteStoreTitle": {},
-  "confirmDeleteStoreMessage": "Â¿EstÃ¡s seguro de que deseas eliminar esta tienda?",
+  "confirmDeleteStoreMessage": "¿Estás seguro de que deseas eliminar esta tienda?",
   "@confirmDeleteStoreMessage": {},
   "deleteButton": "ELIMINAR",
   "@deleteButton": {},
@@ -7216,52 +7216,52 @@
   "@approveError": {},
   "progressTitle": "PROGRESO",
   "@progressTitle": {},
-  "myself": "MÃ­ mismo",
+  "myself": "Mí mismo",
   "@myself": {},
   "loadingRivalsError": "cargando rivales",
   "@loadingRivalsError": {},
-  "debugInfo": "InformaciÃ³n de DepuraciÃ³n",
+  "debugInfo": "Información de Depuración",
   "@debugInfo": {},
   "okButton": "Aceptar",
   "@okButton": {},
   "gatewayLabel": "Pasarela",
   "@gatewayLabel": {},
-  "cloversUnit": "trÃ©boles",
+  "cloversUnit": "tréboles",
   "@cloversUnit": {},
   "bsUnit": "Bs",
   "@bsUnit": {},
   "bankPrefix": "Banco",
   "@bankPrefix": {},
-  "emptyPaymentResponseError": "Respuesta vacÃ­a del servicio de pagos",
+  "emptyPaymentResponseError": "Respuesta vacía del servicio de pagos",
   "@emptyPaymentResponseError": {},
   "paymentServiceNotConfigured": "Servicio de pagos no configurado",
   "@paymentServiceNotConfigured": {},
-  "spanish": "EspaÃ±ol",
+  "spanish": "Español",
   "@spanish": {},
-  "english": "InglÃ©s",
+  "english": "Inglés",
   "@english": {},
-  "criticalErrorLabel": "Error crÃ­tico",
+  "criticalErrorLabel": "Error crítico",
   "@criticalErrorLabel": {},
-  "adminEntryFeeRequired": "Los eventos de pago requieren una cuota mayor a 0 trÃ©boles",
+  "adminEntryFeeRequired": "Los eventos de pago requieren una cuota mayor a 0 tréboles",
   "@adminEntryFeeRequired": {},
-  "adminEntryFeeMax": "La cuota mÃ¡xima es 1.000 trÃ©boles",
+  "adminEntryFeeMax": "La cuota máxima es 1.000 tréboles",
   "@adminEntryFeeMax": {},
   "adminAtLeastOneClue": "Debes agregar al menos un minijuego/pista",
   "@adminAtLeastOneClue": {},
   "adminMissingFields": "Faltan campos por completar",
   "@adminMissingFields": {},
-  "adminRegistrationFailed": "No se pudo registrar al administrador para realizar esta acciÃ³n: {error}",
+  "adminRegistrationFailed": "No se pudo registrar al administrador para realizar esta acción: {error}",
   "@adminRegistrationFailed": {
     "placeholders": {
       "error": { "type": "String" }
     }
   },
-  "adminTargetPlayerNotFound": "Jugador objetivo no encontrado o no estÃ¡ inscrito en este evento",
+  "adminTargetPlayerNotFound": "Jugador objetivo no encontrado o no está inscrito en este evento",
   "@adminTargetPlayerNotFound": {},
 
   "safeResetTitle": "Reinicio Seguro",
   "@safeResetTitle": {},
-  "safeResetWillBeDeleted": "SE ELIMINARÃ:",
+  "safeResetWillBeDeleted": "SE ELIMINARÁ:",
   "@safeResetWillBeDeleted": {},
   "safeResetPlayerRegistrations": "Inscripciones de jugadores",
   "@safeResetPlayerRegistrations": {},
@@ -7273,11 +7273,11 @@
   "@safeResetBetsAwards": {},
   "safeResetJoinRequests": "Solicitudes de ingreso",
   "@safeResetJoinRequests": {},
-  "safeResetWillBePreserved": "SE PRESERVARÃ:",
+  "safeResetWillBePreserved": "SE PRESERVARÁ:",
   "@safeResetWillBePreserved": {},
   "safeResetAllClues": "Todas las pistas y sus ubicaciones",
   "@safeResetAllClues": {},
-  "safeResetEventConfig": "ConfiguraciÃ³n del evento",
+  "safeResetEventConfig": "Configuración del evento",
   "@safeResetEventConfig": {},
   "safeResetMallStores": "Tiendas del centro comercial",
   "@safeResetMallStores": {},
@@ -7292,7 +7292,7 @@
 
   "resetCompletedTitle": "Reinicio Completado",
   "@resetCompletedTitle": {},
-  "resetCluesIntact": "{count} pistas intactas e Ã­ntegras",
+  "resetCluesIntact": "{count} pistas intactas e íntegras",
   "@resetCluesIntact": {
     "placeholders": {
       "count": {"type": "int"}
@@ -7329,13 +7329,13 @@
   "@storeNameLabel": {},
   "storeEnterName": "Por favor ingresa un nombre",
   "@storeEnterName": {},
-  "storeDescriptionOptional": "DescripciÃ³n (Opcional)",
+  "storeDescriptionOptional": "Descripción (Opcional)",
   "@storeDescriptionOptional": {},
   "storeDefaultPrices": "PRECIOS POR DEFECTO",
   "@storeDefaultPrices": {},
   "storeAvailableProducts": "PRODUCTOS DISPONIBLES",
   "@storeAvailableProducts": {},
-  "storeCostClovers": "Costo (TrÃ©boles)",
+  "storeCostClovers": "Costo (Tréboles)",
   "@storeCostClovers": {},
   "storeCostCoins": "Costo (Monedas)",
   "@storeCostCoins": {},
@@ -7349,15 +7349,15 @@
     }
   },
 
-  "locationSelectThisLocation": "SELECCIONAR ESTA UBICACIÃ“N",
+  "locationSelectThisLocation": "SELECCIONAR ESTA UBICACIÓN",
   "@locationSelectThisLocation": {},
-  "locationSelectedAddress": "UbicaciÃ³n: {address}",
+  "locationSelectedAddress": "Ubicación: {address}",
   "@locationSelectedAddress": {
     "placeholders": {
       "address": {"type": "String"}
     }
   },
-  "locationSelectLocation": "SELECCIONAR UBICACIÃ“N",
+  "locationSelectLocation": "SELECCIONAR UBICACIÓN",
   "@locationSelectLocation": {},
 
   "participantLabel": "Participante",
@@ -7365,16 +7365,16 @@
 
   "defaultOnlineStoreName": "Tienda Online Oficial",
   "@defaultOnlineStoreName": {},
-  "defaultOnlineStoreDescription": "Tienda oficial para este evento online. Â¡Adquiere poderes aquÃ­!",
+  "defaultOnlineStoreDescription": "Tienda oficial para este evento online. ¡Adquiere poderes aquí!",
   "@defaultOnlineStoreDescription": {},
   "defaultOnlineClueText": "Pista Online",
   "@defaultOnlineClueText": {},
 
-  "validatorEnterValidValue": "Ingrese un valor válido (0 o más)",
+  "validatorEnterValidValue": "Ingrese un valor v�lido (0 o m�s)",
   "@validatorEnterValidValue": {},
   "validatorPercentageMax": "El porcentaje no puede ser mayor a 100",
   "@validatorPercentageMax": {},
-  "pinMustBeSixDigits": "6 dígitos",
+  "pinMustBeSixDigits": "6 d�gitos",
   "@pinMustBeSixDigits": {},
 
   "qrOf": "QR DE: {label}",
@@ -7389,9 +7389,9 @@
   "@adminWordToGuessLabel": {},
   "adminNoSpacesHelper": "Sin espacios",
   "@adminNoSpacesHelper": {},
-  "shieldActiveTooltip": "Escudo Activo: Bloqueará el próximo ataque",
+  "shieldActiveTooltip": "Escudo Activo: Bloquear� el pr�ximo ataque",
   "@shieldActiveTooltip": {},
-  "emojiMoviePlaceholderOption": "Película {number}",
+  "emojiMoviePlaceholderOption": "Pel�cula {number}",
   "@emojiMoviePlaceholderOption": {
     "placeholders": {
       "number": { "type": "int" }
