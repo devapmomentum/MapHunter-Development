@@ -680,13 +680,13 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
           const Divider(height: 32),
           _buildPriceSection(
             'player_prices',
-            '🎮 Precios Tienda (Jugadores)',
+            '🎮 ${AppLocalizations.of(context)!.adminPlayerStorePrices}',
             AppTheme.lGoldAction,
           ),
           Divider(color: Theme.of(context).dividerColor.withOpacity(0.2), height: 32),
           _buildPriceSection(
             'spectator_prices',
-            '👁 Precios Tienda (Espectadores)',
+            '👁 ${AppLocalizations.of(context)!.adminSpectatorPrices}',
             AppTheme.lGoldAction.withOpacity(0.8),
           ),
         ],
@@ -721,7 +721,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                 Text(power.icon, style: const TextStyle(fontSize: 18)),
                 const SizedBox(width: 8),
                 Expanded(
-                    child: Text(power.name,
+                    child: Text(power.getLocalizedName(context),
                         style: TextStyle(
                             color: Theme.of(context)
                                 .textTheme

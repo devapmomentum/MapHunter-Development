@@ -332,7 +332,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                         Icon(Icons.payments_outlined, color: AppTheme.accentGold, size: 20),
                         const SizedBox(width: 8),
                         Text(
-                          '${AppLocalizations.of(context)!.amountLabel}: ${widget.amountVes!.toStringAsFixed(2)} Bs',
+                          '${AppLocalizations.of(context)!.amountLabel}: ${widget.amountVes!.toStringAsFixed(2)} ${AppLocalizations.of(context)!.bsUnit}',
                           style: TextStyle(
                             color: AppTheme.accentGold,
                             fontSize: 16,
@@ -373,7 +373,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                           _buildRecipientRow(
                             Icons.account_balance_rounded,
                             AppLocalizations.of(context)!.bankLabel,
-                            _bankNames[_recipientBanco] ?? 'Banco $_recipientBanco',
+                            _bankNames[_recipientBanco] ?? '${AppLocalizations.of(context)!.bankPrefix} $_recipientBanco',
                           ),
                         if (_recipientCedula.isNotEmpty) ...[
                           const SizedBox(height: 8),
@@ -399,7 +399,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                               final montoStr = widget.amountVes != null
                                   ? widget.amountVes!.toStringAsFixed(2)
                                   : '---';
-                              final copyText = '$_recipientBanco\nV$_recipientCedula\n$_recipientTelefono\n$montoStr Bs';
+                              final copyText = '$_recipientBanco\nV$_recipientCedula\n$_recipientTelefono\n$montoStr ${AppLocalizations.of(context)!.bsUnit}';
                               Clipboard.setData(ClipboardData(text: copyText));
                               setState(() => _dataCopied = true);
                               Future.delayed(const Duration(seconds: 2), () {
@@ -746,7 +746,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
             final isSelected = _selectedMethodId == methodId;
             final bankCode = method['bank_code'] ?? '???';
             final phone = method['phone_number'] ?? '???';
-            final bankName = _bankNames[bankCode] ?? 'Banco $bankCode';
+            final bankName = _bankNames[bankCode] ?? '${AppLocalizations.of(context)!.bankPrefix} $bankCode';
 
             return Padding(
               padding: const EdgeInsets.only(bottom: 8),

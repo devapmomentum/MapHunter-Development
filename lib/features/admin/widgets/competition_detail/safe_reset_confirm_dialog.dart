@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 
 /// A two-step confirmation dialog that prevents accidental resets.
 /// The admin must type "REINICIAR" to unlock the confirm button.
@@ -15,8 +16,13 @@ class SafeResetConfirmDialog extends StatefulWidget {
 class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
   final _controller = TextEditingController();
   bool _canConfirm = false;
+  late String _confirmWord;
 
-  static const _confirmWord = 'REINICIAR';
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _confirmWord = AppLocalizations.of(context)!.safeResetConfirmWord;
+  }
 
   @override
   void dispose() {
@@ -26,6 +32,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
       backgroundColor: Theme.of(context).cardTheme.color,
       surfaceTintColor: Colors.transparent,
@@ -35,7 +42,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
           const Icon(Icons.warning_amber_rounded, color: Colors.orange, size: 28),
           const SizedBox(width: 8),
           Expanded(
-            child: Text("Reinicio Seguro",
+            child: Text(l10n.safeResetTitle,
                 style: TextStyle(
                     color: Theme.of(context).textTheme.displayLarge?.color,
                     fontSize: 18,
@@ -66,17 +73,17 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("SE ELIMINARÁ:",
+                  Text(l10n.safeResetWillBeDeleted,
                       style: TextStyle(
                           color: Colors.red.shade700,
                           fontWeight: FontWeight.w900,
                           fontSize: 13)),
                   const SizedBox(height: 6),
-                  _buildListItem("Inscripciones de jugadores", isRed: true),
-                  _buildListItem("Progreso de pistas de todos los usuarios", isRed: true),
-                  _buildListItem("Poderes, transacciones y combates", isRed: true),
-                  _buildListItem("Apuestas y distribuciones de premios", isRed: true),
-                  _buildListItem("Solicitudes de ingreso", isRed: true),
+                  _buildListItem(l10n.safeResetPlayerRegistrations, isRed: true),
+                  _buildListItem(l10n.safeResetClueProgressAll, isRed: true),
+                  _buildListItem(l10n.safeResetPowersTxCombat, isRed: true),
+                  _buildListItem(l10n.safeResetBetsAwards, isRed: true),
+                  _buildListItem(l10n.safeResetJoinRequests, isRed: true),
                 ],
               ),
             ),
@@ -93,15 +100,15 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("SE PRESERVARÁ:",
+                  Text(l10n.safeResetWillBePreserved,
                       style: TextStyle(
                           color: Colors.green.shade700,
                           fontWeight: FontWeight.w900,
                           fontSize: 13)),
                   const SizedBox(height: 6),
-                  _buildListItem("Todas las pistas y sus ubicaciones", isRed: false),
-                  _buildListItem("Configuración del evento", isRed: false),
-                  _buildListItem("Tiendas del centro comercial", isRed: false),
+                  _buildListItem(l10n.safeResetAllClues, isRed: false),
+                  _buildListItem(l10n.safeResetEventConfig, isRed: false),
+                  _buildListItem(l10n.safeResetMallStores, isRed: false),
                 ],
               ),
             ),
@@ -109,7 +116,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
 
             // Confirmation input
             Text(
-              'Escribe REINICIAR para confirmar:',
+              l10n.safeResetTypeToConfirm,
               style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6), fontSize: 13),
             ),
             const SizedBox(height: 10),
@@ -168,7 +175,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text("Cancelar",
+          child: Text(l10n.cancel,
               style: TextStyle(
                   color: Theme.of(context)
                       .textTheme
@@ -191,7 +198,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
           ),
           onPressed: _canConfirm ? () => Navigator.pop(context, true) : null,
           child: Text(
-            _canConfirm ? "REINICIAR EVENTO" : "Escribe REINICIAR...",
+            _canConfirm ? l10n.safeResetButton : l10n.safeResetTypePlaceholder,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
         ),

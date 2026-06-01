@@ -711,12 +711,12 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
 
   List<Widget> _buildBackgroundElements() {
     if (widget.scenario.type == 'online') return [];
-    final status = _temperatureStatus;
+    final double dist = _forceProximity ? 5.0 : _distanceToTarget;
     IconData icon;
     Color color = _temperatureColor.withOpacity(0.12);
-    if (status == "CONGELADO" || status == "FRÍO")
+    if (dist > 50)
       icon = Icons.ac_unit;
-    else if (status == "CALIENTE" || status == "TIBIO")
+    else if (dist > 10)
       icon = Icons.local_fire_department;
     else
       return [];
@@ -744,10 +744,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
         currentDistance <= 25 || widget.scenario.type == 'online';
     final bool isDarkMode = true /* always dark UI */;
 
-    final bool shouldForceDark = isDarkMode ||
-        _temperatureStatus == "CONGELADO" ||
-        _temperatureStatus == "FRÍO" ||
-        _temperatureStatus == "¡AQUÍ ESTÁ!";
+    final bool shouldForceDark = isDarkMode;
 
     final Color effectiveTextColor =
         shouldForceDark ? Colors.white : const Color(0xFF1A1A1D);
@@ -1134,7 +1131,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                         DevelopmentBypassButton(
                                           onBypass: () => _handleScannedCode(
                                               "DEV_SKIP_CODE"),
-                                          label: 'DEV: Saltar Código',
+                                          label: 'DEV: Skip Code',
                                         ),
                                       ],
                                     )
@@ -1145,7 +1142,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                         DevelopmentBypassButton(
                                           onBypass: () => _handleScannedCode(
                                               "DEV_SKIP_CODE"),
-                                          label: 'DEV: Saltar Código',
+                                          label: 'DEV: Skip Code',
                                         ),
                                       ],
                                     ),

@@ -28,11 +28,11 @@ enum UserRole {
   String get displayName {
     switch (this) {
       case UserRole.player:
-        return 'Jugador';
+        return 'Player';
       case UserRole.spectator:
-        return 'Espectador';
+        return 'Spectator';
       case UserRole.guest:
-        return 'Invitado';
+        return 'Guest';
     }
   }
 }

@@ -595,7 +595,7 @@ class PowerEffectProvider extends ChangeNotifier
       debugPrint(
           '[COMBAT] 🎁 GIFT RECEIVED! Power: $giftPowerSlug from $attackerId');
 
-      String gifterName = 'Un espectador';
+      String gifterName = 'A spectator';
       if (attackerId != null) {
         final name = await _repository.getGifterName(gamePlayerId: attackerId);
         if (name != null && name.isNotEmpty) {
@@ -641,23 +641,22 @@ class PowerEffectProvider extends ChangeNotifier
   /// Resolves a gifter's display name from their game_player_id.
   /// For spectators this may not resolve via leaderboard, so we fall back gracefully.
   String _resolveGifterName(String? gamePlayerId) {
-    if (gamePlayerId == null || gamePlayerId.isEmpty) return 'Un espectador';
+    if (gamePlayerId == null || gamePlayerId.isEmpty) return 'A spectator';
     // The name resolution will be done by SabotageOverlay's leaderboard lookup
     // or by the relatedPlayerName field. We return the ID for now.
     return gamePlayerId;
   }
 
-  /// Maps a power slug to a user-friendly name in Spanish.
   String _getPowerDisplayName(String? slug) {
     switch (slug) {
       case 'shield':
-        return 'Escudo';
+        return 'Shield';
       case 'return':
-        return 'Reflejo';
+        return 'Reflect';
       case 'invisibility':
-        return 'Invisibilidad';
+        return 'Invisibility';
       default:
-        return slug ?? 'poder';
+        return slug ?? 'power';
     }
   }
 

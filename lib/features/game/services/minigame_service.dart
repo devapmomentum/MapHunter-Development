@@ -139,7 +139,7 @@ class MinigameService {
       if (data['success'] == true) {
         return MinigameSubmitResult(
           success: true,
-          userMessage: 'Validacion exitosa',
+          userMessage: 'Validation successful',
           payload: data,
         );
       }

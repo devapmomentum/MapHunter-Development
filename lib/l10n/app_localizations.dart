@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Idioma cambiado a Español'**
+  /// **'Idioma cambiado a EspaÃ±ol'**
   String get languageChanged;
 
   ///
@@ -119,19 +119,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CONTRASEÑA'**
+  /// **'CONTRASEÃ‘A'**
   String get passwordLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿¿Olvidaste tu contraseña?'**
+  /// **'Â¿Â¿Olvidaste tu contraseÃ±a?'**
   String get forgotPassword;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'INICIAR SESIÓN'**
+  /// **'INICIAR SESIÃ“N'**
   String get loginButton;
 
   ///
@@ -149,31 +149,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡¡La carrera comienza! 🏃💨'**
+  /// **'Â¡Â¡La carrera comienza! ðŸƒðŸ’¨'**
   String get raceStart;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡¡META ALCANZADA! 🎉'**
+  /// **'Â¡Â¡META ALCANZADA! ðŸŽ‰'**
   String get raceFinish;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Vas LÍDER! 🏆'**
+  /// **'Â¡Vas LÃDER! ðŸ†'**
   String get raceLeader;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Te estás acercando!'**
+  /// **'Â¡Te estÃ¡s acercando!'**
   String get raceClose;
 
   /// Progreso en la carrera actual
   ///
   /// In es, this message translates to:
-  /// **'Pista {current} de {total}. ¡Sigue así! 🚀'**
+  /// **'Pista {current} de {total}. Â¡Sigue asÃ­! ðŸš€'**
   String raceProgress(String current, String total);
 
   ///
@@ -185,13 +185,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Encuentra la ubicación...'**
+  /// **'Encuentra la ubicaciÃ³n...'**
   String get findLocation;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Buscando señal GPS... Esto puede tardar unos segundos dependiendo de tu ubicación.'**
+  /// **'Buscando seÃ±al GPS... Esto puede tardar unos segundos dependiendo de tu ubicaciÃ³n.'**
   String get searchingGps;
 
   ///
@@ -203,13 +203,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Calibrando brújula...,Descifrando mapas antiguos...,Escondiendo tesoros...,Convocando a los espíritus...,Afilando espadas...'**
+  /// **'Calibrando brÃºjula...,Descifrando mapas antiguos...,Escondiendo tesoros...,Convocando a los espÃ­ritus...,Afilando espadas...'**
   String get loadingPhrases;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Búsqueda del tesoro ☘️'**
+  /// **'BÃºsqueda del tesoro â˜˜ï¸'**
   String get treasureHunt;
 
   ///
@@ -221,31 +221,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Email inválido'**
+  /// **'Email invÃ¡lido'**
   String get emailInvalid;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ingresa tu contraseña'**
+  /// **'Ingresa tu contraseÃ±a'**
   String get passwordHint;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Mínimo 6 caracteres'**
+  /// **'MÃ­nimo 6 caracteres'**
   String get passwordTooShort;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡BIENVENIDO AGENTE!'**
+  /// **'Â¡BIENVENIDO AGENTE!'**
   String get tutorialWelcomeTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Estás dentro del Protocolo Asthoria. Tu objetivo: recolectar los Tréboles Dorados antes que tus rivales.'**
+  /// **'EstÃ¡s dentro del Protocolo Asthoria. Tu objetivo: recolectar los TrÃ©boles Dorados antes que tus rivales.'**
   String get tutorialWelcomeDesc;
 
   ///
@@ -257,7 +257,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aquí verás tu progreso, vidas y el acceso a todas las secciones del sistema: Pistas, Inventario y Ranking.'**
+  /// **'AquÃ­ verÃ¡s tu progreso, vidas y el acceso a todas las secciones del sistema: Pistas, Inventario y Ranking.'**
   String get tutorialBaseDesc;
 
   ///
@@ -269,7 +269,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cada punto el mapa es una pista. Algunas son online (hackeo directo) y otras físicas (debes buscar el QR real).'**
+  /// **'Cada punto el mapa es una pista. Algunas son online (hackeo directo) y otras fÃ­sicas (debes buscar el QR real).'**
   String get tutorialCluesDesc;
 
   ///
@@ -281,7 +281,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Observa la pista superior: muestra en tiempo real tu posición respecto a los demás jugadores. ¡No te dejes alcanzar!'**
+  /// **'Observa la pista superior: muestra en tiempo real tu posiciÃ³n respecto a los demÃ¡s jugadores. Â¡No te dejes alcanzar!'**
   String get tutorialRaceDesc;
 
   ///
@@ -293,7 +293,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Usa tus monedas para comprar ventajas tácticas. Los Escudos bloquean ataques y los Sabotajes frenan a otros.'**
+  /// **'Usa tus monedas para comprar ventajas tÃ¡cticas. Los Escudos bloquean ataques y los Sabotajes frenan a otros.'**
   String get tutorialShopDesc;
 
   ///
@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Desde aquí puedes activar tus poderes. Toca un ítem para usarlo en el momento justo del juego.'**
+  /// **'Desde aquÃ­ puedes activar tus poderes. Toca un Ã­tem para usarlo en el momento justo del juego.'**
   String get tutorialArsenalDesc;
 
   ///
@@ -317,7 +317,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cada pista es una misión diferente. Resuélvelo rápido para obtener el Trébol Dorado de esta zona.'**
+  /// **'Cada pista es una misiÃ³n diferente. ResuÃ©lvelo rÃ¡pido para obtener el TrÃ©bol Dorado de esta zona.'**
   String get tutorialHackDesc;
 
   ///
@@ -329,19 +329,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Si fallas o el tiempo se acaba, perderás una vida. Al llegar a 0 vidas, quedarás fuera de la pista temporalmente.'**
+  /// **'Si fallas o el tiempo se acaba, perderÃ¡s una vida. Al llegar a 0 vidas, quedarÃ¡s fuera de la pista temporalmente.'**
   String get tutorialDangerDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'TABLA DE LÍDERES'**
+  /// **'TABLA DE LÃDERES'**
   String get tutorialRankingTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aquí verás quién domina la ciudad. El XP acumulado determina tu nivel y prestigio como Agente.'**
+  /// **'AquÃ­ verÃ¡s quiÃ©n domina la ciudad. El XP acumulado determina tu nivel y prestigio como Agente.'**
   String get tutorialRankingDesc;
 
   ///
@@ -353,7 +353,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aquí aparecen todos los eventos disponibles. Selecciona uno para entrar a la carrera.'**
+  /// **'AquÃ­ aparecen todos los eventos disponibles. Selecciona uno para entrar a la carrera.'**
   String get tutorialScenariosDesc;
 
   ///
@@ -365,19 +365,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los eventos pueden estar ACTIVOS (puedes jugar ya), PENDIENTES (aún no comienzan) o COMPLETADOS (ya finalizaron).'**
+  /// **'Los eventos pueden estar ACTIVOS (puedes jugar ya), PENDIENTES (aÃºn no comienzan) o COMPLETADOS (ya finalizaron).'**
   String get tutorialEventStatusDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'GEOLOCALIZACIÓN'**
+  /// **'GEOLOCALIZACIÃ“N'**
   String get tutorialGeoTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Algunos eventos requieren que estés cerca del lugar físico para poder entrar. Si aparece \'Fuera de Rango\', acércate al punto de inicio.'**
+  /// **'Algunos eventos requieren que estÃ©s cerca del lugar fÃ­sico para poder entrar. Si aparece \'Fuera de Rango\', acÃ©rcate al punto de inicio.'**
   String get tutorialGeoDesc;
 
   ///
@@ -389,19 +389,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Si un evento aparece congelado (con icono de candado), significa que aún no cumples los requisitos para entrar (puede ser por distancia, cupo lleno, o que aún no inicia).'**
+  /// **'Si un evento aparece congelado (con icono de candado), significa que aÃºn no cumples los requisitos para entrar (puede ser por distancia, cupo lleno, o que aÃºn no inicia).'**
   String get tutorialFrozenDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'SELECCIÓN DE MODO'**
+  /// **'SELECCIÃ“N DE MODO'**
   String get tutorialModeTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'MapHunter tiene dos modos de juego: PRESENCIAL (debes estar en el lugar físico) y ONLINE (juega desde cualquier parte).'**
+  /// **'MapHunter tiene dos modos de juego: PRESENCIAL (debes estar en el lugar fÃ­sico) y ONLINE (juega desde cualquier parte).'**
   String get tutorialModeDesc;
 
   ///
@@ -413,7 +413,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Este modo requiere que estés físicamente en los lugares de las pistas. Usa tu GPS para navegar y encontrar los códigos QR reales.'**
+  /// **'Este modo requiere que estÃ©s fÃ­sicamente en los lugares de las pistas. Usa tu GPS para navegar y encontrar los cÃ³digos QR reales.'**
   String get tutorialPresentialDesc;
 
   ///
@@ -431,13 +431,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'SISTEMA FRÍO/CALIENTE'**
+  /// **'SISTEMA FRÃO/CALIENTE'**
   String get tutorialHotColdTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'En modo presencial, tu pantalla te dirá qué tan cerca estás del código QR. Sigue las indicaciones de temperatura para encontrarlo.'**
+  /// **'En modo presencial, tu pantalla te dirÃ¡ quÃ© tan cerca estÃ¡s del cÃ³digo QR. Sigue las indicaciones de temperatura para encontrarlo.'**
   String get tutorialHotColdDesc;
 
   ///
@@ -449,7 +449,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CONGELADO significa muy lejos (500m+), FRÍO (200m+), TIBIO (50m+), CALIENTE (10m+). Cuando veas \'¡AQUÍ ESTÁ!\' significa que llegaste.'**
+  /// **'CONGELADO significa muy lejos (500m+), FRÃO (200m+), TIBIO (50m+), CALIENTE (10m+). Cuando veas \'Â¡AQUÃ ESTÃ!\' significa que llegaste.'**
   String get tutorialNavigationDesc;
 
   ///
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cuando estés a menos de 20 metros, aparecerá el botón \'ESCANEAR AHORA\'. Busca el código QR físico y escanéalo para desbloquear el evento.'**
+  /// **'Cuando estÃ©s a menos de 20 metros, aparecerÃ¡ el botÃ³n \'ESCANEAR AHORA\'. Busca el cÃ³digo QR fÃ­sico y escanÃ©alo para desbloquear el evento.'**
   String get tutorialInZoneDesc;
 
   ///
@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ya estás en el juego. Cada punto del mapa es una pista que debes completar. Navega hacia ella usando el sistema frío/caliente.'**
+  /// **'Ya estÃ¡s en el juego. Cada punto del mapa es una pista que debes completar. Navega hacia ella usando el sistema frÃ­o/caliente.'**
   String get tutorialClueScannerDesc;
 
   ///
@@ -485,31 +485,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cuando estés cerca (menos de 35m), aparecerá el botón \'ESCANEAR CÓDIGO\'. Busca el QR físico y escanéalo para desbloquear el misión.'**
+  /// **'Cuando estÃ©s cerca (menos de 35m), aparecerÃ¡ el botÃ³n \'ESCANEAR CÃ“DIGO\'. Busca el QR fÃ­sico y escanÃ©alo para desbloquear el misiÃ³n.'**
   String get tutorialLlegasteDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'COMPLETA EL DESAFÍO'**
+  /// **'COMPLETA EL DESAFÃO'**
   String get tutorialChallengeTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Después de escanear, resolverás una misión. ¡Si la completas, ganas el Trébol Dorado de esa pista! ¡Cuidado con tus vidasí!'**
+  /// **'DespuÃ©s de escanear, resolverÃ¡s una misiÃ³n. Â¡Si la completas, ganas el TrÃ©bol Dorado de esa pista! Â¡Cuidado con tus vidasÃ­!'**
   String get tutorialChallengeDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ESTÁS OBSERVANDO'**
+  /// **'ESTÃS OBSERVANDO'**
   String get tutorialSpectatorTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'En el modo espectador puedes seguir la carrera de otros jugadores en tiempo real. ¡Elige a tu favorito!'**
+  /// **'En el modo espectador puedes seguir la carrera de otros jugadores en tiempo real. Â¡Elige a tu favorito!'**
   String get tutorialSpectatorDesc;
 
   ///
@@ -521,19 +521,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Puedes apostar tréboles a tu jugador favorito. Si él gana, tú también ganas. ¡Mira cómo sube el premio total!'**
+  /// **'Puedes apostar trÃ©boles a tu jugador favorito. Si Ã©l gana, tÃº tambiÃ©n ganas. Â¡Mira cÃ³mo sube el premio total!'**
   String get tutorialBettingDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'SABOTAJE TÁCTICO'**
+  /// **'SABOTAJE TÃCTICO'**
   String get tutorialSabotageTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Desde la tienda de espectador puedes comprar poderes para frenar a los jugadores que no quieres que ganen. ¡Tú controlas el caos!'**
+  /// **'Desde la tienda de espectador puedes comprar poderes para frenar a los jugadores que no quieres que ganen. Â¡TÃº controlas el caos!'**
   String get tutorialSabotageDesc;
 
   ///
@@ -545,31 +545,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Sigue el ranking en tiempo real. Los tres primeros lugares recibirán los mayores premios del evento.'**
+  /// **'Sigue el ranking en tiempo real. Los tres primeros lugares recibirÃ¡n los mayores premios del evento.'**
   String get tutorialPodioDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Misión completada!'**
+  /// **'Â¡MisiÃ³n completada!'**
   String get minigameSuccess;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'MISIÓN'**
+  /// **'MISIÃ“N'**
   String get minijuego;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡FALLASTE!'**
+  /// **'Â¡FALLASTE!'**
   String get minigameFailure;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Se acabó el tiempo!'**
+  /// **'Â¡Se acabÃ³ el tiempo!'**
   String get minigameTimeUp;
 
   ///
@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'ATRÁS'**
+  /// **'ATRÃS'**
   String get back;
 
   ///
@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡LISTO PARA JUGAR!'**
+  /// **'Â¡LISTO PARA JUGAR!'**
   String get readyToPlay;
 
   ///
@@ -647,7 +647,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'POSICIÓN EN CARRERA'**
+  /// **'POSICIÃ“N EN CARRERA'**
   String get racePosition;
 
   ///
@@ -677,13 +677,13 @@ abstract class AppLocalizations {
   /// No description provided for @frozenEffectTitle.
   ///
   /// In es, this message translates to:
-  /// **'¡CONGELADO!'**
+  /// **'Â¡CONGELADO!'**
   String get frozenEffectTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'FRÍO'**
+  /// **'FRÃO'**
   String get frio;
 
   ///
@@ -701,7 +701,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡AQUÍ ESTÁ!'**
+  /// **'Â¡AQUÃ ESTÃ!'**
   String get aquiEsta;
 
   ///
@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'ESCANEAR CÓDIGO'**
+  /// **'ESCANEAR CÃ“DIGO'**
   String get escanearCodigo;
 
   ///
@@ -785,7 +785,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Qué deseas hacer?'**
+  /// **'Â¿QuÃ© deseas hacer?'**
   String get whatDoYouWantToDo;
 
   ///
@@ -797,7 +797,7 @@ abstract class AppLocalizations {
   /// No description provided for @logout.
   ///
   /// In es, this message translates to:
-  /// **'CERRAR SESIÓN'**
+  /// **'CERRAR SESIÃ“N'**
   String get logout;
 
   /// No description provided for @continueAsAdmin.
@@ -827,7 +827,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tréboles'**
+  /// **'TrÃ©boles'**
   String get clovers;
 
   ///
@@ -839,19 +839,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'VISUALIZACIÓN'**
+  /// **'VISUALIZACIÃ“N'**
   String get visualization;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tema Automático'**
+  /// **'Tema AutomÃ¡tico'**
   String get autoTheme;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cambia según la hora del día'**
+  /// **'Cambia segÃºn la hora del dÃ­a'**
   String get autoThemeDesc;
 
   ///
@@ -875,7 +875,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'GESTIÓN DE PERFIL'**
+  /// **'GESTIÃ“N DE PERFIL'**
   String get profileManagement;
 
   ///
@@ -887,13 +887,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Editar Información'**
+  /// **'Editar InformaciÃ³n'**
   String get editInfo;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Panel de Administración'**
+  /// **'Panel de AdministraciÃ³n'**
   String get adminPanel;
 
   ///
@@ -911,7 +911,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Para dudas técnicas o problemas con tu cuenta, contacta a nuestro equipo de soporte.'**
+  /// **'Para dudas tÃ©cnicas o problemas con tu cuenta, contacta a nuestro equipo de soporte.'**
   String get supportCenterDesc;
 
   ///
@@ -929,13 +929,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿No tienes cuenta? '**
+  /// **'Â¿No tienes cuenta? '**
   String get dontHaveAccount;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Regístrate'**
+  /// **'RegÃ­strate'**
   String get register;
 
   ///
@@ -947,7 +947,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Cómo deseas participar hoy?'**
+  /// **'Â¿CÃ³mo deseas participar hoy?'**
   String get howDoYouWantToParticipate;
 
   ///
@@ -959,7 +959,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Vive la aventura en el mundo real. Requiere GPS y escanear códigos QR en ubicaciones físicas.'**
+  /// **'Vive la aventura en el mundo real. Requiere GPS y escanear cÃ³digos QR en ubicaciones fÃ­sicas.'**
   String get presentialModeDesc;
 
   ///
@@ -971,7 +971,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Participa desde cualquier lugar. Acceso mediante código PIN y multijuegos digitales.'**
+  /// **'Participa desde cualquier lugar. Acceso mediante cÃ³digo PIN y multijuegos digitales.'**
   String get onlineModeDesc;
 
   ///
@@ -983,37 +983,37 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Juega en casa con amigos. Próximamente.'**
+  /// **'Juega en casa con amigos. PrÃ³ximamente.'**
   String get localModeDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Próximamente'**
+  /// **'PrÃ³ximamente'**
   String get comingSoon;
 
   /// No description provided for @featureComingSoon.
   ///
   /// In es, this message translates to:
-  /// **'La sección \"{name}\" estará disponible muy pronto. ¡Mantente atento a las actualizaciones!'**
+  /// **'La secciÃ³n \"{name}\" estarÃ¡ disponible muy pronto. Â¡Mantente atento a las actualizaciones!'**
   String featureComingSoon(String name);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿CERRAR SESIÓN?'**
+  /// **'Â¿CERRAR SESIÃ“N?'**
   String get logoutConfirmTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que deseas salir? Tendrás que iniciar sesión de nuevo para jugar.'**
+  /// **'Â¿EstÃ¡s seguro de que deseas salir? TendrÃ¡s que iniciar sesiÃ³n de nuevo para jugar.'**
   String get logoutConfirmDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Puedes cambiar de modo de juego o cerrar tu sesión.'**
+  /// **'Puedes cambiar de modo de juego o cerrar tu sesiÃ³n.'**
   String get logoutOptionsDesc;
 
   ///
@@ -1031,7 +1031,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Embárcate en una emocionante búsqueda del tesoro resolviendo pistas intrigantes para descubrir el gran premio oculto!'**
+  /// **'Â¡EmbÃ¡rcate en una emocionante bÃºsqueda del tesoro resolviendo pistas intrigantes para descubrir el gran premio oculto!'**
   String get treasureHuntDesc;
 
   ///
@@ -1049,7 +1049,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Próximos'**
+  /// **'PrÃ³ximos'**
   String get upcoming;
 
   ///
@@ -1085,13 +1085,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Conócenos'**
+  /// **'ConÃ³cenos'**
   String get aboutUs;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Términos'**
+  /// **'TÃ©rminos'**
   String get terms;
 
   ///
@@ -1103,13 +1103,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Conócenos'**
+  /// **'ConÃ³cenos'**
   String get knowUsTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'MapHunter es una experiencia de búsqueda del tesoro con realidad aumentada. ¡Explora, resuelve pistas y compite por premios increíbles!'**
+  /// **'MapHunter es una experiencia de bÃºsqueda del tesoro con realidad aumentada. Â¡Explora, resuelve pistas y compite por premios increÃ­bles!'**
   String get knowUsDesc;
 
   ///
@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tréboles'**
+  /// **'TrÃ©boles'**
   String get cloversLabel;
 
   ///
@@ -1199,7 +1199,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que deseas salir del evento actual? Tu progreso se guardará, pero dejarás la carrera momentáneamente.'**
+  /// **'Â¿EstÃ¡s seguro de que deseas salir del evento actual? Tu progreso se guardarÃ¡, pero dejarÃ¡s la carrera momentÃ¡neamente.'**
   String get exitEventDesc;
 
   ///
@@ -1217,19 +1217,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Necesitas ayuda con el protocolo Asthoria?'**
+  /// **'Â¿Necesitas ayuda con el protocolo Asthoria?'**
   String get needHelp;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Contactar Soporte Técnico'**
+  /// **'Contactar Soporte TÃ©cnico'**
   String get contactSupport;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'términos y condiciones de uso.'**
+  /// **'tÃ©rminos y condiciones de uso.'**
   String get termsAndConditions;
 
   ///
@@ -1259,25 +1259,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Al cambiar tu correo, se enviará un email de verificación. No podrás participar en eventos hasta que lo verifiques.\\n\\n¿Deseas continuar?'**
+  /// **'Al cambiar tu correo, se enviarÃ¡ un email de verificaciÃ³n. No podrÃ¡s participar en eventos hasta que lo verifiques.\\n\\nÂ¿Deseas continuar?'**
   String get emailChangeDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'SÍ, CAMBIAR'**
+  /// **'SÃ, CAMBIAR'**
   String get yesChange;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se envió un email de verificación a tu nuevo correo. Verifícalo para continuar jugando.'**
+  /// **'Se enviÃ³ un email de verificaciÃ³n a tu nuevo correo. VerifÃ­calo para continuar jugando.'**
   String get emailVerificationSent;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Debes ingresar tu contraseña'**
+  /// **'Debes ingresar tu contraseÃ±a'**
   String get enterPassword;
 
   ///
@@ -1295,7 +1295,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Inicia una visión para recolectar sellos'**
+  /// **'Inicia una visiÃ³n para recolectar sellos'**
   String get collectStampsHint;
 
   ///
@@ -1325,7 +1325,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Formato de email inválido'**
+  /// **'Formato de email invÃ¡lido'**
   String get invalidEmailFormat;
 
   ///
@@ -1343,7 +1343,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Hemos detectado una anomalía en el sistema. Estamos trabajando para restaurar la conexión.'**
+  /// **'Hemos detectado una anomalÃ­a en el sistema. Estamos trabajando para restaurar la conexiÃ³n.'**
   String get errorDesc;
 
   ///
@@ -1355,13 +1355,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Ya completaste este desafío!'**
+  /// **'Â¡Ya completaste este desafÃ­o!'**
   String get clueAlreadyCompleted;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'MISIÓN CUMPLIDA'**
+  /// **'MISIÃ“N CUMPLIDA'**
   String get missionCompleted;
 
   ///
@@ -1391,7 +1391,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Para acceder a esta misión, debes encontrar el código QR en la ubicación real.'**
+  /// **'Para acceder a esta misiÃ³n, debes encontrar el cÃ³digo QR en la ubicaciÃ³n real.'**
   String get scanQrToUnlockDesc;
 
   ///
@@ -1403,31 +1403,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Código QR incorrecto para esta misión.'**
+  /// **'CÃ³digo QR incorrecto para esta misiÃ³n.'**
   String get incorrectQrCode;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡COMPETENCIA FINALIZADA!'**
+  /// **'Â¡COMPETENCIA FINALIZADA!'**
   String get competitionFinished;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La sincronización del podio puede tardar unos momentos. Sal y vuelve a entrar al evento para ver los resultados actualizados.'**
+  /// **'La sincronizaciÃ³n del podio puede tardar unos momentos. Sal y vuelve a entrar al evento para ver los resultados actualizados.'**
   String get podiumSyncWait;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'TU POSICIÓN'**
+  /// **'TU POSICIÃ“N'**
   String get yourPosition;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cargando tu posición...'**
+  /// **'Cargando tu posiciÃ³n...'**
   String get loadingYourPosition;
 
   ///
@@ -1445,7 +1445,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Fallo en la sincronización del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.'**
+  /// **'Fallo en la sincronizaciÃ³n del podio. Sal y vuelve a entrar a la competencia para ver las posiciones respectivas.'**
   String get podiumSyncError;
 
   /// No description provided for @cluesCompleted.
@@ -1481,13 +1481,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡GANASTE LA APUESTA! 🎉'**
+  /// **'Â¡GANASTE LA APUESTA! ðŸŽ‰'**
   String get wonTheBet;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'APUESTA PERDIDA 🍀'**
+  /// **'APUESTA PERDIDA ðŸ€'**
   String get lostTheBet;
 
   ///
@@ -1523,19 +1523,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Eres el Campeón!'**
+  /// **'Â¡Eres el CampeÃ³n!'**
   String get champion;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Podio Merecido!'**
+  /// **'Â¡Podio Merecido!'**
   String get podiumDeserved;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Carrera Completada!'**
+  /// **'Â¡Carrera Completada!'**
   String get raceCompleted;
 
   ///
@@ -1547,13 +1547,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que deseas abandonar? Tu progreso se guardará pero no podrás ganar premios si la carrera termina mientras estás fuera.'**
+  /// **'Â¿EstÃ¡s seguro de que deseas abandonar? Tu progreso se guardarÃ¡ pero no podrÃ¡s ganar premios si la carrera termina mientras estÃ¡s fuera.'**
   String get exitCompetitionDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Reto Superado!'**
+  /// **'Â¡Reto Superado!'**
   String get challengeCompleted;
 
   ///
@@ -1607,7 +1607,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Transmisión enviada. Revisa tu correo.'**
+  /// **'TransmisiÃ³n enviada. Revisa tu correo.'**
   String get resetEmailSent;
 
   ///
@@ -1619,7 +1619,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ingresa tu cédula y teléfono correctamente. Estos datos son vitales para validar tu identidad en el gremio.'**
+  /// **'Ingresa tu cÃ©dula y telÃ©fono correctamente. Estos datos son vitales para validar tu identidad en el gremio.'**
   String get identityTutorialDesc;
 
   ///
@@ -1631,37 +1631,37 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu correo y contraseña serán tus credenciales únicas para entrar al mundo de MapHunter. ¡No las compartasí!'**
+  /// **'Tu correo y contraseÃ±a serÃ¡n tus credenciales Ãºnicas para entrar al mundo de MapHunter. Â¡No las compartasÃ­!'**
   String get accessDataTutorialDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'TÉRMINOS DEL GREMIO'**
+  /// **'TÃ‰RMINOS DEL GREMIO'**
   String get guildTerms;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Lee con atención y acepta las reglas del juego para poder registrarte y comenzar tu aventura.'**
+  /// **'Lee con atenciÃ³n y acepta las reglas del juego para poder registrarte y comenzar tu aventura.'**
   String get guildTermsTutorialDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Debes aceptar los términos y condiciones para continuar.'**
+  /// **'Debes aceptar los tÃ©rminos y condiciones para continuar.'**
   String get acceptTermsWarning;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Registro exitoso!'**
+  /// **'Â¡Registro exitoso!'**
   String get registrationSuccess;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Por favor, revisa tu correo para activar tu cuenta antes de iniciar sesión.'**
+  /// **'Por favor, revisa tu correo para activar tu cuenta antes de iniciar sesiÃ³n.'**
   String get checkEmailToActivate;
 
   ///
@@ -1673,7 +1673,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ya existe una cuenta registrada con este correo o teléfono. Por favor, intenta iniciar sesión o recupera tu contraseña.'**
+  /// **'Ya existe una cuenta registrada con este correo o telÃ©fono. Por favor, intenta iniciar sesiÃ³n o recupera tu contraseÃ±a.'**
   String get existingDataDesc;
 
   ///
@@ -1685,25 +1685,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Únete a la aventura ☘️'**
+  /// **'Ãšnete a la aventura â˜˜ï¸'**
   String get joinAdventure;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'CÉDULA / PASAPORTE'**
+  /// **'CÃ‰DULA / PASAPORTE'**
   String get idPassportLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ingresa tu identificación'**
+  /// **'Ingresa tu identificaciÃ³n'**
   String get idHint;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Mínimo 5 caracteres'**
+  /// **'MÃ­nimo 5 caracteres'**
   String get idTooShort;
 
   ///
@@ -1733,19 +1733,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CONFIRMAR CONTRASEÑA'**
+  /// **'CONFIRMAR CONTRASEÃ‘A'**
   String get confirmPasswordLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Confirma tu contraseña'**
+  /// **'Confirma tu contraseÃ±a'**
   String get confirmPasswordHint;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Las contraseñas no coinciden'**
+  /// **'Las contraseÃ±as no coinciden'**
   String get passwordsDoNotMatch;
 
   ///
@@ -1763,7 +1763,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Experto en mapas y brújulas legendarias.'**
+  /// **'Experto en mapas y brÃºjulas legendarias.'**
   String get explorerDesc;
 
   ///
@@ -1775,7 +1775,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Capaz de descifrar cualquier código de red.'**
+  /// **'Capaz de descifrar cualquier cÃ³digo de red.'**
   String get hackerDesc;
 
   ///
@@ -1799,7 +1799,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Usa visión VR para ver lo invisible.'**
+  /// **'Usa visiÃ³n VR para ver lo invisible.'**
   String get specialistDesc;
 
   ///
@@ -1835,7 +1835,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Silenciosa como una sombra eléctrica.'**
+  /// **'Silenciosa como una sombra elÃ©ctrica.'**
   String get warriorFemaleDesc;
 
   ///
@@ -1847,7 +1847,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tecnología de punta a su servicio.'**
+  /// **'TecnologÃ­a de punta a su servicio.'**
   String get specialistFemaleDesc;
 
   ///
@@ -1865,25 +1865,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Año 2084. El mundo digital y el físico se han fusionado.'**
+  /// **'AÃ±o 2084. El mundo digital y el fÃ­sico se han fusionado.'**
   String get storyLine1;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Bajo las calles neón de la ciudad, se ocultan secretos de una era olvidada.'**
+  /// **'Bajo las calles neÃ³n de la ciudad, se ocultan secretos de una era olvidada.'**
   String get storyLine2;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tú, un Cazador de élite, has sido convocado para recuperar las Reliquias de Red.'**
+  /// **'TÃº, un Cazador de Ã©lite, has sido convocado para recuperar las Reliquias de Red.'**
   String get storyLine3;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El administrador ha aprobado tu incursión. Estás dentro.'**
+  /// **'El administrador ha aprobado tu incursiÃ³n. EstÃ¡s dentro.'**
   String get storyLine4;
 
   ///
@@ -1895,7 +1895,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Tu búsqueda comienza ahora!'**
+  /// **'Â¡Tu bÃºsqueda comienza ahora!'**
   String get storyLine6;
 
   ///
@@ -1907,13 +1907,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'INICIAR MISIÓN'**
+  /// **'INICIAR MISIÃ“N'**
   String get startMission;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Contraseña actualizada con éxito!'**
+  /// **'Â¡ContraseÃ±a actualizada con Ã©xito!'**
   String get passwordUpdatedSuccess;
 
   ///
@@ -1931,13 +1931,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'NUEVA CONTRASEÑA'**
+  /// **'NUEVA CONTRASEÃ‘A'**
   String get newPasswordLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ACTUALIZAR CONTRASEÑA'**
+  /// **'ACTUALIZAR CONTRASEÃ‘A'**
   String get updatePasswordButton;
 
   ///
@@ -1955,13 +1955,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'VERIFICACIÓN REQUERIDA'**
+  /// **'VERIFICACIÃ“N REQUERIDA'**
   String get verificationRequired;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Debes verificar tu correo electrónico antes de participar en eventos. Revisa tu bandeja de entrada.'**
+  /// **'Debes verificar tu correo electrÃ³nico antes de participar en eventos. Revisa tu bandeja de entrada.'**
   String get verificationEmailDesc;
 
   ///
@@ -1973,19 +1973,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'YA VERIFIQUÉ'**
+  /// **'YA VERIFIQUÃ‰'**
   String get iVerified;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Email verificado! Ya puedes participar.'**
+  /// **'Â¡Email verificado! Ya puedes participar.'**
   String get emailVerifiedSuccess;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu email aún no está verificado. Revisa tu bandeja.'**
+  /// **'Tu email aÃºn no estÃ¡ verificado. Revisa tu bandeja.'**
   String get emailNotVerified;
 
   ///
@@ -2009,7 +2009,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ADVERTENCIA!'**
+  /// **'Â¡ADVERTENCIA!'**
   String get warning;
 
   ///
@@ -2045,7 +2045,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'BOTÍN'**
+  /// **'BOTÃN'**
   String get loot;
 
   ///
@@ -2081,19 +2081,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'NÚMERO DE TELÉFONO'**
+  /// **'NÃšMERO DE TELÃ‰FONO'**
   String get phoneNumberLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'SELECCIONA TU PAÍS'**
+  /// **'SELECCIONA TU PAÃS'**
   String get selectCountry;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Buscar país o código...'**
+  /// **'Buscar paÃ­s o cÃ³digo...'**
   String get searchCountry;
 
   ///
@@ -2117,7 +2117,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Búsqueda del tesoro ☘️'**
+  /// **'BÃºsqueda del tesoro â˜˜ï¸'**
   String get treasureHuntEmoji;
 
   ///
@@ -2129,31 +2129,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'JUGAR PRÁCTICA'**
+  /// **'JUGAR PRÃCTICA'**
   String get playPractice;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'MISIÓN: ENTRENAMIENTO'**
+  /// **'MISIÃ“N: ENTRENAMIENTO'**
   String get missionTraining;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Arena de Práctica'**
+  /// **'Arena de PrÃ¡ctica'**
   String get practiceArena;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ESTACIÓN ACTUAL'**
+  /// **'ESTACIÃ“N ACTUAL'**
   String get currentStation;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ESCANEANDO ESTACIÓN...'**
+  /// **'ESCANEANDO ESTACIÃ“N...'**
   String get scanningStation;
 
   ///
@@ -2165,7 +2165,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Selecciona un módulo táctico para activarlo.'**
+  /// **'Selecciona un mÃ³dulo tÃ¡ctico para activarlo.'**
   String get selectTacticalModule;
 
   ///
@@ -2177,7 +2177,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Bloquea el próximo sabotaje de un oponente.'**
+  /// **'Bloquea el prÃ³ximo sabotaje de un oponente.'**
   String get blockNextSabotage;
 
   ///
@@ -2189,13 +2189,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Inventario vacío'**
+  /// **'Inventario vacÃ­o'**
   String get emptyInventory;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Módulo de Defensa Activado!'**
+  /// **'Â¡MÃ³dulo de Defensa Activado!'**
   String get defenseModuleActivated;
 
   ///
@@ -2213,7 +2213,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'JUGAR MISIÓN'**
+  /// **'JUGAR MISIÃ“N'**
   String get playMinigame;
 
   ///
@@ -2237,55 +2237,55 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Bienvenido, Recluta! Esta es una simulación de un evento real. Tu objetivo es encontrar estaciones y ganar XP.'**
+  /// **'Â¡Bienvenido, Recluta! Esta es una simulaciÃ³n de un evento real. Tu objetivo es encontrar estaciones y ganar XP.'**
   String get welcomeRecruit;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Primero, lee el acertijo en la pestaña de \'Pistas\'. Te dirá dónde está el nodo de red oculto.'**
+  /// **'Primero, lee el acertijo en la pestaÃ±a de \'Pistas\'. Te dirÃ¡ dÃ³nde estÃ¡ el nodo de red oculto.'**
   String get readRiddle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el misión.'**
+  /// **'Â¡Has llegado a la estaciÃ³n! Simula el escaneo del cÃ³digo QR para desbloquear el misiÃ³n.'**
   String get reachedStation;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Supera este desafío para avanzar. Los bots están jugando al mismo tiempo, ¡no te demores!'**
+  /// **'Supera este desafÃ­o para avanzar. Los bots estÃ¡n jugando al mismo tiempo, Â¡no te demores!'**
   String get overcomeChallenge;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Excelente! Has ganado XP. Mira cómo has subido en el Ranking contra los otros bots.'**
+  /// **'Â¡Excelente! Has ganado XP. Mira cÃ³mo has subido en el Ranking contra los otros bots.'**
   String get excellentXP;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'En el juego real, otros pueden atacarte. Te he dado un \'Escudo\' en tu inventario. Protégete.'**
+  /// **'En el juego real, otros pueden atacarte. Te he dado un \'Escudo\' en tu inventario. ProtÃ©gete.'**
   String get realGamePowers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Estás listo para la arena real. Completa tu entrenamiento y domina la red.'**
+  /// **'EstÃ¡s listo para la arena real. Completa tu entrenamiento y domina la red.'**
   String get readyForRealArena;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🛡️ ¡SABOTAJE BLOQUEADO! Tu escudo te protegió del ataque.'**
+  /// **'ðŸ›¡ï¸ Â¡SABOTAJE BLOQUEADO! Tu escudo te protegiÃ³ del ataque.'**
   String get sabotageBlocked;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⚠️ ¡CONGELADO! No te protegiste a tiempo del ataque del bot.'**
+  /// **'âš ï¸ Â¡CONGELADO! No te protegiste a tiempo del ataque del bot.'**
   String get frozenBotAttack;
 
   ///
@@ -2297,7 +2297,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en misións durante este tiempo.'**
+  /// **'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrÃ¡s participar en misiÃ³ns durante este tiempo.'**
   String get accountBlockedDesc;
 
   ///
@@ -2321,7 +2321,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'⛔ Acceso Denegado'**
+  /// **'â›” Acceso Denegado'**
   String get accessDenied;
 
   ///
@@ -2339,25 +2339,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿RENDIRSE?'**
+  /// **'Â¿RENDIRSE?'**
   String get surrenderTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Lástima! Si te rindes, NO podrás desbloquear la siguiente pista porque no resolviste este desafío.'**
+  /// **'Â¡LÃ¡stima! Si te rindes, NO podrÃ¡s desbloquear la siguiente pista porque no resolviste este desafÃ­o.'**
   String get surrenderDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'MISIÓN CANCELADA'**
+  /// **'MISIÃ“N CANCELADA'**
   String get missionCanceled;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Has perdido una vida (-1 ❤️). Reinténtalo cuando estés listo.'**
+  /// **'Has perdido una vida (-1 â¤ï¸). ReintÃ©ntalo cuando estÃ©s listo.'**
   String get lostLifeDesc;
 
   ///
@@ -2375,7 +2375,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'No se pudo validar el resultado. Debes reintentar el misión.'**
+  /// **'No se pudo validar el resultado. Debes reintentar el misiÃ³n.'**
   String get couldNotValidateResult;
 
   ///
@@ -2387,7 +2387,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se ha detectado algo sospechoso, que no lo vuelva a intentar o será baneado permanentemente.'**
+  /// **'Se ha detectado algo sospechoso, que no lo vuelva a intentar o serÃ¡ baneado permanentemente.'**
   String get suspiciousActivityDesc;
 
   ///
@@ -2417,7 +2417,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu sesion expiro. Debes reintentar el misión.'**
+  /// **'Tu sesion expiro. Debes reintentar el misiÃ³n.'**
   String get sessionExpiredDesc;
 
   ///
@@ -2429,7 +2429,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu conexion cambio durante el misión. Asegurate de tener una conexion estable e intentalo de nuevo.'**
+  /// **'Tu conexion cambio durante el misiÃ³n. Asegurate de tener una conexion estable e intentalo de nuevo.'**
   String get unstableConnectionDesc;
 
   ///
@@ -2441,7 +2441,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Descifra el código'**
+  /// **'Descifra el cÃ³digo'**
   String get decipherCode;
 
   ///
@@ -2453,13 +2453,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Resuelve el desafío!'**
+  /// **'Â¡Resuelve el desafÃ­o!'**
   String get solveChallenge;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ordena los números (1 al 8)'**
+  /// **'Ordena los nÃºmeros (1 al 8)'**
   String get instrSlidingPuzzle;
 
   ///
@@ -2477,7 +2477,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Completa las líneas'**
+  /// **'Completa las lÃ­neas'**
   String get instrTetris;
 
   ///
@@ -2519,13 +2519,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Iguala el cóctel'**
+  /// **'Iguala el cÃ³ctel'**
   String get instrDrinkMixer;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Captura el número'**
+  /// **'Captura el nÃºmero'**
   String get instrFastNumber;
 
   ///
@@ -2537,19 +2537,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Adivina la película'**
+  /// **'Adivina la pelÃ­cula'**
   String get instrEmojiMovie;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Aplasta los virus!'**
+  /// **'Â¡Aplasta los virus!'**
   String get instrVirusTap;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Esquiva obstáculos'**
+  /// **'Esquiva obstÃ¡culos'**
   String get instrDroneDodge;
 
   ///
@@ -2561,13 +2561,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Completa la ecuación'**
+  /// **'Completa la ecuaciÃ³n'**
   String get instrMissingOperator;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Solo números primos'**
+  /// **'Solo nÃºmeros primos'**
   String get instrPrimeNetwork;
 
   ///
@@ -2603,25 +2603,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Esta acción ELIMINARÁ permanentemente:'**
+  /// **'Esta acciÃ³n ELIMINARÃ permanentemente:'**
   String get deleteAccountWarning;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'• Todo tu progreso\n• Tus ítems y monedas\n• Tu historial de eventos\n• Todos tus datos'**
+  /// **'â€¢ Todo tu progreso\nâ€¢ Tus Ã­tems y monedas\nâ€¢ Tu historial de eventos\nâ€¢ Todos tus datos'**
   String get deleteAccountItems;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ingresa tu contraseña:'**
+  /// **'Ingresa tu contraseÃ±a:'**
   String get enterPasswordToDelete;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Contraseña'**
+  /// **'ContraseÃ±a'**
   String get passwordHintDelete;
 
   ///
@@ -2633,25 +2633,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Contraseña incorrecta'**
+  /// **'ContraseÃ±a incorrecta'**
   String get wrongPassword;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ADVERTENCIA!'**
+  /// **'Â¡ADVERTENCIA!'**
   String get spectatorWarningTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'En el modo espectador no puedes ganar premios ni completar pistas. Solo serás testigo de la carrera. ¿Deseas continuar?'**
+  /// **'En el modo espectador no puedes ganar premios ni completar pistas. Solo serÃ¡s testigo de la carrera. Â¿Deseas continuar?'**
   String get spectatorWarningDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Cómo deseas participar en esta aventura?'**
+  /// **'Â¿CÃ³mo deseas participar en esta aventura?'**
   String get howToParticipate;
 
   ///
@@ -2693,13 +2693,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que quieres cancelar esta orden pendiente?'**
+  /// **'Â¿EstÃ¡s seguro de que quieres cancelar esta orden pendiente?'**
   String get cancelOrderConfirm;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Sí, Cancelar'**
+  /// **'SÃ­, Cancelar'**
   String get yesCancel;
 
   ///
@@ -2711,7 +2711,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Retiro cancelado y tréboles devueltos'**
+  /// **'Retiro cancelado y trÃ©boles devueltos'**
   String get withdrawalCancelled;
 
   ///
@@ -2729,13 +2729,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'El sistema de recargas está temporalmente en mantenimiento. Inténtalo de nuevo más tarde.'**
+  /// **'El sistema de recargas estÃ¡ temporalmente en mantenimiento. IntÃ©ntalo de nuevo mÃ¡s tarde.'**
   String get rechargeMaintenanceDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'TRÉBOLES:'**
+  /// **'TRÃ‰BOLES:'**
   String get trebolesTitle;
 
   /// No description provided for @underMaintenance.
@@ -2747,25 +2747,25 @@ abstract class AppLocalizations {
   /// No description provided for @appMaintenanceDesc.
   ///
   /// In es, this message translates to:
-  /// **'La aplicación está en mantenimiento temporalmente.\nIntenta nuevamente en unos minutos.'**
+  /// **'La aplicaciÃ³n estÃ¡ en mantenimiento temporalmente.\nIntenta nuevamente en unos minutos.'**
   String get appMaintenanceDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El sistema de recargas está temporalmente en mantenimiento.\n\nPronto estará disponible nuevamente. Disculpa las molestias.'**
+  /// **'El sistema de recargas estÃ¡ temporalmente en mantenimiento.\n\nPronto estarÃ¡ disponible nuevamente. Disculpa las molestias.'**
   String get maintenanceMessage;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Comprar Tréboles'**
+  /// **'Comprar TrÃ©boles'**
   String get buyClovers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Selecciona un plan de tréboles:'**
+  /// **'Selecciona un plan de trÃ©boles:'**
   String get selectPlan;
 
   ///
@@ -2783,7 +2783,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se usará tu tarjeta guardada'**
+  /// **'Se usarÃ¡ tu tarjeta guardada'**
   String get savedCardUsed;
 
   ///
@@ -2807,19 +2807,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu próxima recarga será más rápida'**
+  /// **'Tu prÃ³xima recarga serÃ¡ mÃ¡s rÃ¡pida'**
   String get saveCardSub;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Retirar Tréboles'**
+  /// **'Retirar TrÃ©boles'**
   String get withdrawClovers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Selecciona cuántos tréboles quieres retirar:'**
+  /// **'Selecciona cuÃ¡ntos trÃ©boles quieres retirar:'**
   String get selectWithdrawAmount;
 
   ///
@@ -2843,7 +2843,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Para realizar operaciones de pago móvil, necesitamos completar tu perfil con datos válidos.'**
+  /// **'Para realizar operaciones de pago mÃ³vil, necesitamos completar tu perfil con datos vÃ¡lidos.'**
   String get paymentProfileUpdateDesc;
 
   ///
@@ -2855,7 +2855,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cédula / RIF (Números)'**
+  /// **'CÃ©dula / RIF (NÃºmeros)'**
   String get idRifNumbers;
 
   ///
@@ -2867,7 +2867,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Inválido'**
+  /// **'InvÃ¡lido'**
   String get invalid;
 
   ///
@@ -2885,19 +2885,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'AÑADIR PAGO MÓVIL'**
+  /// **'AÃ‘ADIR PAGO MÃ“VIL'**
   String get addPagoMovil;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'AÑADIR PAYPAL'**
+  /// **'AÃ‘ADIR PAYPAL'**
   String get addPaypal;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'PAGO MÓVIL'**
+  /// **'PAGO MÃ“VIL'**
   String get pagoMovil;
 
   ///
@@ -2909,7 +2909,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se vincularán estos datos para tus retiros:'**
+  /// **'Se vincularÃ¡n estos datos para tus retiros:'**
   String get linkedDataDesc;
 
   ///
@@ -2927,7 +2927,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ingresa el correo electrónico de tu cuenta PayPal:'**
+  /// **'Ingresa el correo electrÃ³nico de tu cuenta PayPal:'**
   String get enterPaypalEmail;
 
   ///
@@ -2945,13 +2945,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Email inválido'**
+  /// **'Email invÃ¡lido'**
   String get paypalEmailInvalid;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Asegúrate de que sea tu correo principal de PayPal para evitar retrasos.'**
+  /// **'AsegÃºrate de que sea tu correo principal de PayPal para evitar retrasos.'**
   String get paypalEmailWarning;
 
   ///
@@ -2963,13 +2963,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Método de pago agregado correctamente'**
+  /// **'MÃ©todo de pago agregado correctamente'**
   String get paymentMethodAdded;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'EDITAR PAGO MÓVIL'**
+  /// **'EDITAR PAGO MÃ“VIL'**
   String get editPagoMovil;
 
   ///
@@ -2993,25 +2993,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Pago Móvil actualizado'**
+  /// **'Pago MÃ³vil actualizado'**
   String get pagoMovilUpdated;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Selecciona Método de Retiro'**
+  /// **'Selecciona MÃ©todo de Retiro'**
   String get selectWithdrawalMethod;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No hay métodos de retiro disponibles'**
+  /// **'No hay mÃ©todos de retiro disponibles'**
   String get noWithdrawalMethods;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Agregar Método'**
+  /// **'Agregar MÃ©todo'**
   String get addMethod;
 
   ///
@@ -3035,7 +3035,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Transferencia automática directa'**
+  /// **'Transferencia automÃ¡tica directa'**
   String get linkedStripeSubtitle;
 
   ///
@@ -3053,25 +3053,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Teléfono no configurado'**
+  /// **'TelÃ©fono no configurado'**
   String get phoneNotConfigured;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Pago Móvil - Banco'**
+  /// **'Pago MÃ³vil - Banco'**
   String get pagoMovilBank;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'CONFIGURACIÓN STRIPE'**
+  /// **'CONFIGURACIÃ“N STRIPE'**
   String get addStripeTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'CONFIGURACIÓN PAYPAL'**
+  /// **'CONFIGURACIÃ“N PAYPAL'**
   String get addPaypalTitle;
 
   /// No description provided for @emailLabelWithPlatform.
@@ -3089,19 +3089,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Perfil incompleto (DNI y Teléfono requeridos para Pago Móvil)'**
+  /// **'Perfil incompleto (DNI y TelÃ©fono requeridos para Pago MÃ³vil)'**
   String get incompleteProfileError;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Método de retiro agregado'**
+  /// **'MÃ©todo de retiro agregado'**
   String get withdrawalMethodAdded;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Error eliminando método'**
+  /// **'Error eliminando mÃ©todo'**
   String get deleteMethodError;
 
   ///
@@ -3113,25 +3113,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Usa tus tréboles para obtener monedas'**
+  /// **'Usa tus trÃ©boles para obtener monedas'**
   String get buyCoinsSubtitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No tienes tréboles suficientes para este plan.'**
+  /// **'No tienes trÃ©boles suficientes para este plan.'**
   String get notEnoughClovers;
 
   /// No description provided for @obtainedCoins.
   ///
   /// In es, this message translates to:
-  /// **'¡Has obtenido {amount} monedasí!'**
+  /// **'Â¡Has obtenido {amount} monedasÃ­!'**
   String obtainedCoins(String amount);
 
   /// No description provided for @transactionError.
   ///
   /// In es, this message translates to:
-  /// **'Error en la transacción: {error}'**
+  /// **'Error en la transacciÃ³n: {error}'**
   String transactionError(String error);
 
   ///
@@ -3143,7 +3143,7 @@ abstract class AppLocalizations {
   /// No description provided for @exchangeConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Deseas canjear {clovers} tréboles por {coins} monedas?'**
+  /// **'Â¿Deseas canjear {clovers} trÃ©boles por {coins} monedas?'**
   String exchangeConfirm(String clovers, String coins);
 
   ///
@@ -3161,31 +3161,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Saldo insuficiente de tréboles para esta apuesta.'**
+  /// **'Saldo insuficiente de trÃ©boles para esta apuesta.'**
   String get insufficientCloversForBet;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Apuestas realizadas con éxito!'**
+  /// **'Â¡Apuestas realizadas con Ã©xito!'**
   String get betsPlacedSuccess;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Falló la apuesta'**
+  /// **'FallÃ³ la apuesta'**
   String get betFailed;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No tienes suficientes tréboles para esta cantidad'**
+  /// **'No tienes suficientes trÃ©boles para esta cantidad'**
   String get insufficientClovers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Monto de apuesta inválido'**
+  /// **'Monto de apuesta invÃ¡lido'**
   String get invalidBetAmount;
 
   ///
@@ -3221,19 +3221,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Actualización Requerida!'**
+  /// **'Â¡ActualizaciÃ³n Requerida!'**
   String get updateRequiredTitle;
 
   /// No description provided for @updateRequiredDesc.
   ///
   /// In es, this message translates to:
-  /// **'Tu versión actual ({current}) ya no es compatible. Descarga la versión {min} o superior para seguir jugando.'**
+  /// **'Tu versiÃ³n actual ({current}) ya no es compatible. Descarga la versiÃ³n {min} o superior para seguir jugando.'**
   String updateRequiredDesc(String current, String min);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'DESCARGAR NUEVA VERSIÓN'**
+  /// **'DESCARGAR NUEVA VERSIÃ“N'**
   String get downloadNewVersion;
 
   ///
@@ -3245,37 +3245,37 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡SIN VIDAS!'**
+  /// **'Â¡SIN VIDAS!'**
   String get noLivesTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Te han robado tu última vida!\nNecesitas comprar más vidas para continuar.'**
+  /// **'Â¡Te han robado tu Ãºltima vida!\nNecesitas comprar mÃ¡s vidas para continuar.'**
   String get noLivesMessage;
 
   /// No description provided for @lifeStealBanner.
   ///
   /// In es, this message translates to:
-  /// **'¡{name} te ha quitado una vida!'**
+  /// **'Â¡{name} te ha quitado una vida!'**
   String lifeStealBanner(String name);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🎁 ¡Has recibido un regalo!'**
+  /// **'ðŸŽ Â¡Has recibido un regalo!'**
   String get giftReceivedBanner;
 
   /// No description provided for @blurAttemptBanner.
   ///
   /// In es, this message translates to:
-  /// **'🌫️ ¡{name} intentó nublarte!'**
+  /// **'ðŸŒ«ï¸ Â¡{name} intentÃ³ nublarte!'**
   String blurAttemptBanner(String name);
 
   /// No description provided for @blurSuccessBanner.
   ///
   /// In es, this message translates to:
-  /// **'🌫️ ¡{name} te nubló la vista!'**
+  /// **'ðŸŒ«ï¸ Â¡{name} te nublÃ³ la vista!'**
   String blurSuccessBanner(String name);
 
   ///
@@ -3293,7 +3293,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Correo de verificación reenviado'**
+  /// **'Correo de verificaciÃ³n reenviado'**
   String get verificationEmailResent;
 
   ///
@@ -3305,7 +3305,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Si perdiste el acceso a tu cuenta, ingresa tu correo para recibir un enlace de recuperación.'**
+  /// **'Si perdiste el acceso a tu cuenta, ingresa tu correo para recibir un enlace de recuperaciÃ³n.'**
   String get recoverAccessDesc;
 
   ///
@@ -3317,19 +3317,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se requieren permisos de ubicación para participar'**
+  /// **'Se requieren permisos de ubicaciÃ³n para participar'**
   String get locationRequired;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Para identificar pistas y participar en eventos, necesitamos acceso a tu ubicación.'**
+  /// **'Para identificar pistas y participar en eventos, necesitamos acceso a tu ubicaciÃ³n.'**
   String get locationRequiredDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ACTIVAR UBICACIÓN'**
+  /// **'ACTIVAR UBICACIÃ“N'**
   String get activateLocation;
 
   ///
@@ -3359,7 +3359,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'MISIÓN DISPONIBLE'**
+  /// **'MISIÃ“N DISPONIBLE'**
   String get missionAvailable;
 
   ///
@@ -3371,13 +3371,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Usuario no identificado. Inicia sesión de nuevo.'**
+  /// **'Usuario no identificado. Inicia sesiÃ³n de nuevo.'**
   String get userNotIdentifiedError;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'💰 Evento de Pago'**
+  /// **'ðŸ’° Evento de Pago'**
   String get paidEventTitle;
 
   ///
@@ -3431,7 +3431,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'YA VERIFIQUÉ'**
+  /// **'YA VERIFIQUÃ‰'**
   String get alreadyVerified;
 
   ///
@@ -3443,25 +3443,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Confirmar Inscripción'**
+  /// **'Confirmar InscripciÃ³n'**
   String get confirmEnrollment;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Después del pago:'**
+  /// **'DespuÃ©s del pago:'**
   String get afterPaymentLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Minijuego no implementado aún'**
+  /// **'Minijuego no implementado aÃºn'**
   String get minigameNotImplemented;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⚠️ Redirigiendo al modo Jugador...'**
+  /// **'âš ï¸ Redirigiendo al modo Jugador...'**
   String get redirectingToPlayerMode;
 
   ///
@@ -3479,7 +3479,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡JUEGO FINALIZADO!'**
+  /// **'Â¡JUEGO FINALIZADO!'**
   String get gameFinished;
 
   ///
@@ -3497,37 +3497,37 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'👁️ ¿Qué es el Modo Espectador?'**
+  /// **'ðŸ‘ï¸ Â¿QuÃ© es el Modo Espectador?'**
   String get spectatorTutorialWhatIs;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Puedes ver la carrera en tiempo real, ver quién va ganando y qué está pasando en el feed de actividad en vivo.'**
+  /// **'Puedes ver la carrera en tiempo real, ver quiÃ©n va ganando y quÃ© estÃ¡ pasando en el feed de actividad en vivo.'**
   String get spectatorTutorialWhatIsDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⚡ Poderes y Sabotaje'**
+  /// **'âš¡ Poderes y Sabotaje'**
   String get spectatorTutorialPowers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ayuda a tu jugador favorito con escudos o sabotea a sus rivales con hielo, apagones o desenfoque. ¡Compra poderes en la tienda!'**
+  /// **'Ayuda a tu jugador favorito con escudos o sabotea a sus rivales con hielo, apagones o desenfoque. Â¡Compra poderes en la tienda!'**
   String get spectatorTutorialPowersDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🍀 Tréboles'**
+  /// **'ðŸ€ TrÃ©boles'**
   String get spectatorTutorialCurrency;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La moneda oficial de la red. Úsala para comprar poderes y sabotear jugadores. Consíguelos ganando apuestas o comprando en el mall.'**
+  /// **'La moneda oficial de la red. Ãšsala para comprar poderes y sabotear jugadores. ConsÃ­guelos ganando apuestas o comprando en el mall.'**
   String get spectatorTutorialCurrencyDesc;
 
   ///
@@ -3575,7 +3575,7 @@ abstract class AppLocalizations {
   /// No description provided for @chooseVictimToSabotage.
   ///
   /// In es, this message translates to:
-  /// **'Elige una víctima para {power}'**
+  /// **'Elige una vÃ­ctima para {power}'**
   String chooseVictimToSabotage(String power);
 
   ///
@@ -3587,25 +3587,25 @@ abstract class AppLocalizations {
   /// No description provided for @giftSentTo.
   ///
   /// In es, this message translates to:
-  /// **'🎁 ¡Regalo enviado a {name}!'**
+  /// **'ðŸŽ Â¡Regalo enviado a {name}!'**
   String giftSentTo(String name);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🛡️ ¡Ataque bloqueado por escudo!'**
+  /// **'ðŸ›¡ï¸ Â¡Ataque bloqueado por escudo!'**
   String get attackBlockedByShield;
 
   /// No description provided for @sabotagedPlayerWith.
   ///
   /// In es, this message translates to:
-  /// **'¡Has saboteado a {name} con {power}!'**
+  /// **'Â¡Has saboteado a {name} con {power}!'**
   String sabotagedPlayerWith(String name, String power);
 
   /// No description provided for @attackReflected.
   ///
   /// In es, this message translates to:
-  /// **'¡El ataque a {name} fue reflejado!'**
+  /// **'Â¡El ataque a {name} fue reflejado!'**
   String attackReflected(String name);
 
   ///
@@ -3653,31 +3653,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'MÁXIMO'**
+  /// **'MÃXIMO'**
   String get maxLimitReached;
 
   /// No description provided for @buyPowerConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Comprar {name}?'**
+  /// **'Â¿Comprar {name}?'**
   String buyPowerConfirm(String name);
 
   /// No description provided for @cloversPrice.
   ///
   /// In es, this message translates to:
-  /// **'{amount} tréboles'**
+  /// **'{amount} trÃ©boles'**
   String cloversPrice(int amount);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los tréboles son moneda premium'**
+  /// **'Los trÃ©boles son moneda premium'**
   String get premiumCurrencyDisclaimer;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tréboles insuficientes. Recarga en la tienda.'**
+  /// **'TrÃ©boles insuficientes. Recarga en la tienda.'**
   String get insufficientCloversStoreMsg;
 
   ///
@@ -3695,7 +3695,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'La transacción no pudo completarse'**
+  /// **'La transacciÃ³n no pudo completarse'**
   String get transactionFailedError;
 
   ///
@@ -3725,7 +3725,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Salir del modo espectador?'**
+  /// **'Â¿Salir del modo espectador?'**
   String get exitSpectatorTitle;
 
   ///
@@ -3737,19 +3737,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu sesión en el evento ha sido reiniciada por un administrador.'**
+  /// **'Tu sesiÃ³n en el evento ha sido reiniciada por un administrador.'**
   String get sessionResetByAdminMessage;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Perderás la vista en tiempo real de la carrera.'**
+  /// **'PerderÃ¡s la vista en tiempo real de la carrera.'**
   String get exitSpectatorDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Si tienes apuestas activas, seguirán vigentes. Podrás volver a entrar en cualquier momento.'**
+  /// **'Si tienes apuestas activas, seguirÃ¡n vigentes. PodrÃ¡s volver a entrar en cualquier momento.'**
   String get exitSpectatorDescBet;
 
   ///
@@ -3779,13 +3779,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ubicación Falsa Detectada'**
+  /// **'UbicaciÃ³n Falsa Detectada'**
   String get fakeGpsDetectedTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Para jugar limpio, debes desactivar las aplicaciones de ubicación falsa (Fake GPS).\n\nEl juego se detendrá hasta que uses tu ubicación real.'**
+  /// **'Para jugar limpio, debes desactivar las aplicaciones de ubicaciÃ³n falsa (Fake GPS).\n\nEl juego se detendrÃ¡ hasta que uses tu ubicaciÃ³n real.'**
   String get fakeGpsDetectedDesc;
 
   ///
@@ -3797,13 +3797,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'El código escaneado no coincide.'**
+  /// **'El cÃ³digo escaneado no coincide.'**
   String get scannedCodeNotMatch;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El código no coincide.'**
+  /// **'El cÃ³digo no coincide.'**
   String get codeNotMatch;
 
   ///
@@ -3815,7 +3815,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'FRÍO'**
+  /// **'FRÃO'**
   String get tempCold;
 
   ///
@@ -3833,25 +3833,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡AQUÍ ESTÁ!'**
+  /// **'Â¡AQUÃ ESTÃ!'**
   String get tempFound;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ingresa los 6 dígitos'**
+  /// **'Ingresa los 6 dÃ­gitos'**
   String get enterSixDigits;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡CÓDIGO ENCONTRADO!'**
+  /// **'Â¡CÃ“DIGO ENCONTRADO!'**
   String get codeFoundTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Has descifrado el código de seguridad. ¡Misión cumplida!'**
+  /// **'Has descifrado el cÃ³digo de seguridad. Â¡MisiÃ³n cumplida!'**
   String get codeFoundDesc;
 
   ///
@@ -3887,13 +3887,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿DETENER BÚSQUEDA?'**
+  /// **'Â¿DETENER BÃšSQUEDA?'**
   String get stopSearchTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Si sales ahora, podrías perder el progreso de tu búsqueda actual.'**
+  /// **'Si sales ahora, podrÃ­as perder el progreso de tu bÃºsqueda actual.'**
   String get stopSearchDesc;
 
   ///
@@ -3917,13 +3917,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿PROBLEMAS CON EL GPS? ESTOY AQUÍ'**
+  /// **'Â¿PROBLEMAS CON EL GPS? ESTOY AQUÃ'**
   String get gpsIssuesPrompt;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ESTÁS EN LA ZONA!'**
+  /// **'Â¡ESTÃS EN LA ZONA!'**
   String get youAreInZone;
 
   ///
@@ -3947,7 +3947,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'PREPÁRATE'**
+  /// **'PREPÃRATE'**
   String get getReady;
 
   ///
@@ -3965,19 +3965,19 @@ abstract class AppLocalizations {
   /// No description provided for @waitingPlayersDesc.
   ///
   /// In es, this message translates to:
-  /// **'Iniciamos cuando lleguen {min} jugadores\no cuando la sala esté llena.'**
+  /// **'Iniciamos cuando lleguen {min} jugadores\no cuando la sala estÃ© llena.'**
   String waitingPlayersDesc(String min);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El contador ha terminado.\nEsperando señal del administrador para iniciar el evento...'**
+  /// **'El contador ha terminado.\nEsperando seÃ±al del administrador para iniciar el evento...'**
   String get waitingAdminDesc;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El tesoro aguarda por el más valiente.\nManténte alerta.'**
+  /// **'El tesoro aguarda por el mÃ¡s valiente.\nMantÃ©nte alerta.'**
   String get treasureAwaitsDesc;
 
   ///
@@ -3995,7 +3995,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'jugadores mínimos para comenzar'**
+  /// **'jugadores mÃ­nimos para comenzar'**
   String get minPlayersToStartLabel;
 
   ///
@@ -4037,7 +4037,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'DÍAS'**
+  /// **'DÃAS'**
   String get daysLabel;
 
   ///
@@ -4091,7 +4091,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Solicitud enviada! Espera la aprobación del administrador.'**
+  /// **'Â¡Solicitud enviada! Espera la aprobaciÃ³n del administrador.'**
   String get requestSentMsg;
 
   ///
@@ -4103,13 +4103,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Ya eres participante de este evento! Puedes empezar a jugar.'**
+  /// **'Â¡Ya eres participante de este evento! Puedes empezar a jugar.'**
   String get alreadyParticipantMsg;
 
   /// No description provided for @eventFullMsg.
   ///
   /// In es, this message translates to:
-  /// **'¡Evento lleno! El límite es de {max} participantes. Puedes entrar como espectador.'**
+  /// **'Â¡Evento lleno! El lÃ­mite es de {max} participantes. Puedes entrar como espectador.'**
   String eventFullMsg(String max);
 
   ///
@@ -4145,7 +4145,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡NUEVO MENSAJE DE RADIO!'**
+  /// **'Â¡NUEVO MENSAJE DE RADIO!'**
   String get newRadioMessage;
 
   ///
@@ -4199,7 +4199,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡SOLICITUD APROBADA!'**
+  /// **'Â¡SOLICITUD APROBADA!'**
   String get requestApproved;
 
   ///
@@ -4211,7 +4211,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomePlayer.
   ///
   /// In es, this message translates to:
-  /// **'¡Bienvenido {name}!'**
+  /// **'Â¡Bienvenido {name}!'**
   String welcomePlayer(String name);
 
   ///
@@ -4223,25 +4223,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡COMPETENCIA EN CURSO!'**
+  /// **'Â¡COMPETENCIA EN CURSO!'**
   String get competitionInProgress;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Corre a buscar las pistasí!'**
+  /// **'Â¡Corre a buscar las pistasÃ­!'**
   String get runForClues;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Te gustaría participar?'**
+  /// **'Â¿Te gustarÃ­a participar?'**
   String get wouldYouLikeToParticipate;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Envía tu solicitud para que el administrador la revise.'**
+  /// **'EnvÃ­a tu solicitud para que el administrador la revise.'**
   String get sendRequestToAdmin;
 
   ///
@@ -4259,7 +4259,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'⛔ Este jugador ya terminó la carrera.'**
+  /// **'â›” Este jugador ya terminÃ³ la carrera.'**
   String get playerAlreadyFinished;
 
   ///
@@ -4271,13 +4271,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Carrera terminada! No puedes usar poderes.'**
+  /// **'Â¡Carrera terminada! No puedes usar poderes.'**
   String get raceFinishedNoPowers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El objetivo ya terminó la carrera.'**
+  /// **'El objetivo ya terminÃ³ la carrera.'**
   String get targetFinishedRace;
 
   ///
@@ -4295,13 +4295,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'No tienes tréboles suficientes. Recarga en la tienda.'**
+  /// **'No tienes trÃ©boles suficientes. Recarga en la tienda.'**
   String get notEnoughCloves;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Código QR no válido'**
+  /// **'CÃ³digo QR no vÃ¡lido'**
   String get invalidQrCode;
 
   ///
@@ -4313,13 +4313,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Email verificado correctamente. ¡Bienvenido!'**
+  /// **'Email verificado correctamente. Â¡Bienvenido!'**
   String get emailVerifiedMsg;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aún no has verificado tu email.'**
+  /// **'AÃºn no has verificado tu email.'**
   String get emailNotVerifiedMsg;
 
   ///
@@ -4331,73 +4331,73 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Búsqueda por Ubicación'**
+  /// **'BÃºsqueda por UbicaciÃ³n'**
   String get locationSearch;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Esta pista requiere presencia física.'**
+  /// **'Esta pista requiere presencia fÃ­sica.'**
   String get physicalPresenceRequired;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Pista completada correctamente!'**
+  /// **'Â¡Pista completada correctamente!'**
   String get clueCompletedMsg;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡MODO TURBO ACTIVADO! 🍊💨'**
+  /// **'Â¡MODO TURBO ACTIVADO! ðŸŠðŸ’¨'**
   String get turboModeActivated;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ALARMA! No es Primo. -1 Vida'**
+  /// **'Â¡ALARMA! No es Primo. -1 Vida'**
   String get notPrimeAlarm;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ERROR DE CÁLCULO! -1 Vida'**
+  /// **'Â¡ERROR DE CÃLCULO! -1 Vida'**
   String get calculationError;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡INCORRECTO! -1 Vida'**
+  /// **'Â¡INCORRECTO! -1 Vida'**
   String get incorrectAlarm;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No quedan banderas 🚩'**
+  /// **'No quedan banderas ðŸš©'**
   String get noFlagsLeft;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ERROR! -1 Vida'**
+  /// **'Â¡ERROR! -1 Vida'**
   String get errorMinusLife;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Fallaste! Sigue buscando.'**
+  /// **'Â¡Fallaste! Sigue buscando.'**
   String get failedKeepSearching;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡VELOCIDAD AUMENTADA!'**
+  /// **'Â¡VELOCIDAD AUMENTADA!'**
   String get speedIncreased;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡CRASH! -1 Vida. Tiempo reiniciado.'**
+  /// **'Â¡CRASH! -1 Vida. Tiempo reiniciado.'**
   String get crashMinusLife;
 
   ///
@@ -4409,7 +4409,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Cómo deseas jugar hoy?'**
+  /// **'Â¿CÃ³mo deseas jugar hoy?'**
   String get howToPlayToday;
 
   ///
@@ -4421,7 +4421,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aventura real con GPS y códigos QR.'**
+  /// **'Aventura real con GPS y cÃ³digos QR.'**
   String get presencialDesc;
 
   ///
@@ -4433,13 +4433,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'VERIFICACIÓN REQUERIDA'**
+  /// **'VERIFICACIÃ“N REQUERIDA'**
   String get verificationRequiredTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Debes verificar tu correo electrónico antes de acceder a las diferentes secciones.\n\nRevisa tu bandeja de entrada o dirígete a tu perfil para actualizar o reenviar el enlace de verificación.'**
+  /// **'Debes verificar tu correo electrÃ³nico antes de acceder a las diferentes secciones.\n\nRevisa tu bandeja de entrada o dirÃ­gete a tu perfil para actualizar o reenviar el enlace de verificaciÃ³n.'**
   String get verificationRequiredDesc;
 
   ///
@@ -4463,49 +4463,49 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los servicios de ubicación están desactivados.'**
+  /// **'Los servicios de ubicaciÃ³n estÃ¡n desactivados.'**
   String get locationDisabled;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Permiso de ubicación denegado.'**
+  /// **'Permiso de ubicaciÃ³n denegado.'**
   String get locationDenied;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los permisos de ubicación están denegados permanentemente.'**
+  /// **'Los permisos de ubicaciÃ³n estÃ¡n denegados permanentemente.'**
   String get locationPermanentlyDenied;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Ubicación Encontrada!'**
+  /// **'Â¡UbicaciÃ³n Encontrada!'**
   String get locationFound;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'❄️ FRÍO'**
+  /// **'â„ï¸ FRÃO'**
   String get coldLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🌡️ TIBIO'**
+  /// **'ðŸŒ¡ï¸ TIBIO'**
   String get lukewarmLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🔥 CALIENTE'**
+  /// **'ðŸ”¥ CALIENTE'**
   String get hotLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🎯 ¡MUY CERCA!'**
+  /// **'ðŸŽ¯ Â¡MUY CERCA!'**
   String get veryNearLabel;
 
   ///
@@ -4517,7 +4517,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Acércate a la ubicación indicada para desbloquear.'**
+  /// **'AcÃ©rcate a la ubicaciÃ³n indicada para desbloquear.'**
   String get approachLocationHint;
 
   ///
@@ -4529,19 +4529,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Busca el código QR de la pista'**
+  /// **'Busca el cÃ³digo QR de la pista'**
   String get findClueQrHint;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Apunta la cámara al código QR'**
+  /// **'Apunta la cÃ¡mara al cÃ³digo QR'**
   String get pointCameraQrHint;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El escaneo es automático'**
+  /// **'El escaneo es automÃ¡tico'**
   String get automaticScanHint;
 
   ///
@@ -4553,7 +4553,7 @@ abstract class AppLocalizations {
   /// No description provided for @minigameLoadError.
   ///
   /// In es, this message translates to:
-  /// **'Error: No se pudo cargar el misión. {error}'**
+  /// **'Error: No se pudo cargar el misiÃ³n. {error}'**
   String minigameLoadError(String error);
 
   ///
@@ -4565,7 +4565,7 @@ abstract class AppLocalizations {
   /// No description provided for @waitCooldownDesc.
   ///
   /// In es, this message translates to:
-  /// **'Espera {seconds} s para volver a entrar al misión.'**
+  /// **'Espera {seconds} s para volver a entrar al misiÃ³n.'**
   String waitCooldownDesc(String seconds);
 
   ///
@@ -4589,7 +4589,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Año 2412. Te despiertas en una ciudad de neón y metal frío. No recuerdas cómo llegaste aquí, pero tu armadura de caballero desentona con las pantallas holográficas que te rodean.\n\nUn anciano que se hace llamar \"El Arquitecto\" te contacta por un visor: un experimento de alquimia prohibida te lanzó al futuro.\n\nPara volver a tu hogar en el Reino de Asthoria, debes localizar 9 Fallas Temporales (códigos QR) y extraer su energía a través de simulaciones de datos.'**
+  /// **'AÃ±o 2412. Te despiertas en una ciudad de neÃ³n y metal frÃ­o. No recuerdas cÃ³mo llegaste aquÃ­, pero tu armadura de caballero desentona con las pantallas hologrÃ¡ficas que te rodean.\n\nUn anciano que se hace llamar \"El Arquitecto\" te contacta por un visor: un experimento de alquimia prohibida te lanzÃ³ al futuro.\n\nPara volver a tu hogar en el Reino de Asthoria, debes localizar 9 Fallas Temporales (cÃ³digos QR) y extraer su energÃ­a a travÃ©s de simulaciones de datos.'**
   String get storyDescription;
 
   ///
@@ -4613,13 +4613,13 @@ abstract class AppLocalizations {
   /// No description provided for @limitReachedMsg.
   ///
   /// In es, this message translates to:
-  /// **'Límite alcanzado: máximo {count} {name} por evento.'**
+  /// **'LÃ­mite alcanzado: mÃ¡ximo {count} {name} por evento.'**
   String limitReachedMsg(String count, String name);
 
   /// No description provided for @purchaseSuccessMsg.
   ///
   /// In es, this message translates to:
-  /// **'¡{name} comprado con {price} tréboles!'**
+  /// **'Â¡{name} comprado con {price} trÃ©boles!'**
   String purchaseSuccessMsg(String name, String price);
 
   ///
@@ -4661,7 +4661,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los pagos no están disponibles en esta plataforma.'**
+  /// **'Los pagos no estÃ¡n disponibles en esta plataforma.'**
   String get stripeNotAvailable;
 
   ///
@@ -4679,7 +4679,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Respuesta inválida del servidor'**
+  /// **'Respuesta invÃ¡lida del servidor'**
   String get invalidServerResponse;
 
   ///
@@ -4709,7 +4709,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Pago verificado! Actualizando saldo...'**
+  /// **'Â¡Pago verificado! Actualizando saldo...'**
   String get paymentVerified;
 
   ///
@@ -4721,7 +4721,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'No tienes movimientos aún.'**
+  /// **'No tienes movimientos aÃºn.'**
   String get noMovementsYet;
 
   ///
@@ -4769,7 +4769,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ya completé mi pago'**
+  /// **'Ya completÃ© mi pago'**
   String get iAlreadyCompletedPayment;
 
   ///
@@ -4781,7 +4781,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Bienvenido!'**
+  /// **'Â¡Bienvenido!'**
   String get welcomeTitle;
 
   ///
@@ -4799,13 +4799,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Compra Exitosa!'**
+  /// **'Â¡Compra Exitosa!'**
   String get purchaseSuccess;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Compras Exitosasí!'**
+  /// **'Â¡Compras ExitosasÃ­!'**
   String get purchasesSuccess;
 
   /// No description provided for @obtainedItem.
@@ -4823,7 +4823,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Algunas compras fallaron o alcanzaste un límite.'**
+  /// **'Algunas compras fallaron o alcanzaste un lÃ­mite.'**
   String get somePurchasesFailed;
 
   ///
@@ -4835,7 +4835,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'COMISIÓN POR ATAQUE'**
+  /// **'COMISIÃ“N POR ATAQUE'**
   String get attackCommission;
 
   ///
@@ -4865,13 +4865,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'PAGO CON TRÉBOLES'**
+  /// **'PAGO CON TRÃ‰BOLES'**
   String get cloverPayment;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'COMPRA DE TRÉBOLES'**
+  /// **'COMPRA DE TRÃ‰BOLES'**
   String get cloverPurchase;
 
   ///
@@ -4889,7 +4889,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'TRANSACCIÓN'**
+  /// **'TRANSACCIÃ“N'**
   String get genericTransaction;
 
   ///
@@ -4901,19 +4901,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'La pasarela de pagos se abre en una pestaña nueva por seguridad del navegador.'**
+  /// **'La pasarela de pagos se abre en una pestaÃ±a nueva por seguridad del navegador.'**
   String get webviewWebNotice;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No se pudo abrir automáticamente la pasarela. Usa el botón para reintentar.'**
+  /// **'No se pudo abrir automÃ¡ticamente la pasarela. Usa el botÃ³n para reintentar.'**
   String get webviewLaunchErrorManual;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No se pudo abrir la pasarela en una nueva pestaña. Usa el botón para reintentar.'**
+  /// **'No se pudo abrir la pasarela en una nueva pestaÃ±a. Usa el botÃ³n para reintentar.'**
   String get webviewLaunchErrorTabs;
 
   ///
@@ -4961,7 +4961,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Saltar la validación QR? Este bypass solo está disponible para administradores.'**
+  /// **'Â¿Saltar la validaciÃ³n QR? Este bypass solo estÃ¡ disponible para administradores.'**
   String get devBypassDesc;
 
   ///
@@ -4985,19 +4985,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'SÍ, CANCELAR'**
+  /// **'SÃ, CANCELAR'**
   String get yesCancelLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡UPS! ALGO FALLÓ'**
+  /// **'Â¡UPS! ALGO FALLÃ“'**
   String get upsSomethingFailed;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ANOMALÍA DETECTADA'**
+  /// **'ANOMALÃA DETECTADA'**
   String get anomalyDetected;
 
   ///
@@ -5027,7 +5027,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Catálogo de poderes disponibles para el evento online.'**
+  /// **'CatÃ¡logo de poderes disponibles para el evento online.'**
   String get globalStoreDesc;
 
   ///
@@ -5051,7 +5051,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aún no entras al evento activo'**
+  /// **'AÃºn no entras al evento activo'**
   String get noGamePlayerIdMessage;
 
   /// No description provided for @errorSendingBlur.
@@ -5063,7 +5063,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Sin Víctimas'**
+  /// **'Sin VÃ­ctimas'**
   String get noVictimsTitle;
 
   ///
@@ -5075,7 +5075,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'SELECCIONA TU VÍCTIMA'**
+  /// **'SELECCIONA TU VÃCTIMA'**
   String get selectYourVictim;
 
   ///
@@ -5087,31 +5087,31 @@ abstract class AppLocalizations {
   /// No description provided for @attackSentTo.
   ///
   /// In es, this message translates to:
-  /// **'¡Ataque enviado correctamente a {name}!'**
+  /// **'Â¡Ataque enviado correctamente a {name}!'**
   String attackSentTo(String name);
 
   /// No description provided for @powerActivated.
   ///
   /// In es, this message translates to:
-  /// **'¡{name} activado correctamente!'**
+  /// **'Â¡{name} activado correctamente!'**
   String powerActivated(String name);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⚠️ No puedes usar poderes porque ya terminaste la carrera.'**
+  /// **'âš ï¸ No puedes usar poderes porque ya terminaste la carrera.'**
   String get cannotUsePowerFinished;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⚠️ El objetivo ya terminó la carrera.'**
+  /// **'âš ï¸ El objetivo ya terminÃ³ la carrera.'**
   String get targetFinished;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Error: No se pudo usar el objeto (¿Sin munición o error de conexión?)'**
+  /// **'Error: No se pudo usar el objeto (Â¿Sin municiÃ³n o error de conexiÃ³n?)'**
   String get errorUsingItem;
 
   ///
@@ -5123,19 +5123,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ATAQUE ENVIADO!'**
+  /// **'Â¡ATAQUE ENVIADO!'**
   String get attackSent;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡USADO!'**
+  /// **'Â¡USADO!'**
   String get usedLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡LANZADO!'**
+  /// **'Â¡LANZADO!'**
   String get launchedLabel;
 
   /// No description provided for @targetLabel.
@@ -5147,7 +5147,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Operación cancelada o pendiente.'**
+  /// **'OperaciÃ³n cancelada o pendiente.'**
   String get operationCancelled;
 
   ///
@@ -5189,7 +5189,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Método no disponible por el momento'**
+  /// **'MÃ©todo no disponible por el momento'**
   String get paymentMethodNotAvailable;
 
   ///
@@ -5201,13 +5201,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'El sistema de cambio está en mantenimiento temporal.'**
+  /// **'El sistema de cambio estÃ¡ en mantenimiento temporal.'**
   String get exchangeMaintenanceTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los retiros no están disponibles en este momento.'**
+  /// **'Los retiros no estÃ¡n disponibles en este momento.'**
   String get exchangeMaintenanceDesc;
 
   ///
@@ -5231,7 +5231,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Retiro procesado exitosamente!'**
+  /// **'Â¡Retiro procesado exitosamente!'**
   String get withdrawalSuccess;
 
   ///
@@ -5255,13 +5255,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Faltan datos para habilitar tus cobros automáticamente.'**
+  /// **'Faltan datos para habilitar tus cobros automÃ¡ticamente.'**
   String get missingStripeData;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Vincula tu cuenta para retirar tus premios de forma instantánea.'**
+  /// **'Vincula tu cuenta para retirar tus premios de forma instantÃ¡nea.'**
   String get linkStripeAccount;
 
   ///
@@ -5279,13 +5279,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tu cuenta está vinculada. El dinero se enviará automáticamente a tu balance de Stripe.'**
+  /// **'Tu cuenta estÃ¡ vinculada. El dinero se enviarÃ¡ automÃ¡ticamente a tu balance de Stripe.'**
   String get automatedStripeNote;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⛔ Ubicación Falsa'**
+  /// **'â›” UbicaciÃ³n Falsa'**
   String get fakeGpsTitle;
 
   ///
@@ -5297,7 +5297,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡EVENTO LLENO!'**
+  /// **'Â¡EVENTO LLENO!'**
   String get eventFullTitle;
 
   /// No description provided for @eventFullDesc.
@@ -5309,7 +5309,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'No te preocupes, aún puedes vivir la experiencia desde el modo espectador.'**
+  /// **'No te preocupes, aÃºn puedes vivir la experiencia desde el modo espectador.'**
   String get spectatorAlternative;
 
   ///
@@ -5327,7 +5327,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'🚫 SUSPENDIDO - OBSERVAR'**
+  /// **'ðŸš« SUSPENDIDO - OBSERVAR'**
   String get suspendedObserve;
 
   ///
@@ -5369,7 +5369,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'PRÓXIMAMENTE'**
+  /// **'PRÃ“XIMAMENTE'**
   String get comingSoonCaps;
 
   ///
@@ -5381,7 +5381,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡FELICIDADES!'**
+  /// **'Â¡FELICIDADES!'**
   String get congratulations;
 
   ///
@@ -5417,19 +5417,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'MÁXIMO'**
+  /// **'MÃXIMO'**
   String get maxed;
 
   /// No description provided for @buyPowerQuestion.
   ///
   /// In es, this message translates to:
-  /// **'¿Comprar {name}?'**
+  /// **'Â¿Comprar {name}?'**
   String buyPowerQuestion(String name);
 
   /// No description provided for @priceWithClovers.
   ///
   /// In es, this message translates to:
-  /// **'{amount} tréboles'**
+  /// **'{amount} trÃ©boles'**
   String priceWithClovers(String amount);
 
   /// No description provided for @yourBalance.
@@ -5441,19 +5441,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los tréboles son moneda premium'**
+  /// **'Los trÃ©boles son moneda premium'**
   String get cloversPremiumWarning;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tréboles insuficientes. Recarga en la tienda.'**
+  /// **'TrÃ©boles insuficientes. Recarga en la tienda.'**
   String get insufficientCloversStore;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La transacción no pudo completarse'**
+  /// **'La transacciÃ³n no pudo completarse'**
   String get transactionFailed;
 
   ///
@@ -5561,19 +5561,19 @@ abstract class AppLocalizations {
   /// No description provided for @quickShopTitle.
   ///
   /// In es, this message translates to:
-  /// **'TIENDA RÁPIDA'**
+  /// **'TIENDA RÃPIDA'**
   String get quickShopTitle;
 
   /// No description provided for @cloverCollectedMsg.
   ///
   /// In es, this message translates to:
-  /// **'Has recolectado el trébol {current} de {total}.'**
+  /// **'Has recolectado el trÃ©bol {current} de {total}.'**
   String cloverCollectedMsg(Object current, Object total);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'PRÓXIMA UBICACIÓN'**
+  /// **'PRÃ“XIMA UBICACIÃ“N'**
   String get nextLocation;
 
   ///
@@ -5585,7 +5585,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Siguiente misión desbloqueada en el mapa!'**
+  /// **'Â¡Siguiente misiÃ³n desbloqueada en el mapa!'**
   String get nextMissionUnlocked;
 
   ///
@@ -5603,7 +5603,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'TIENDA RÁPIDA'**
+  /// **'TIENDA RÃPIDA'**
   String get quickShop;
 
   ///
@@ -5621,7 +5621,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'MÁX'**
+  /// **'MÃX'**
   String get max;
 
   ///
@@ -5633,49 +5633,49 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡YA!'**
+  /// **'Â¡YA!'**
   String get go;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡A JUGAR!'**
+  /// **'Â¡A JUGAR!'**
   String get letsPlay;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Revisa tu conexión a internet, la aventura no puede comenzar sin conexión.'**
+  /// **'Revisa tu conexiÃ³n a internet, la aventura no puede comenzar sin conexiÃ³n.'**
   String get errorNetwork;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Este correo ya está registrado. Intenta iniciar sesión.'**
+  /// **'Este correo ya estÃ¡ registrado. Intenta iniciar sesiÃ³n.'**
   String get errorEmailRegistered;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Credenciales incorrectas. Verifica tu email y contraseña.'**
+  /// **'Credenciales incorrectas. Verifica tu email y contraseÃ±a.'**
   String get errorInvalidCredentials;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No existe una cuenta con este correo electrónico.'**
+  /// **'No existe una cuenta con este correo electrÃ³nico.'**
   String get errorUserNotFound;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La contraseña es muy corta.'**
+  /// **'La contraseÃ±a es muy corta.'**
   String get errorPasswordTooShort;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La nueva contraseña debe ser diferente a la anterior.'**
+  /// **'La nueva contraseÃ±a debe ser diferente a la anterior.'**
   String get errorPasswordSameAsOld;
 
   ///
@@ -5687,19 +5687,19 @@ abstract class AppLocalizations {
   /// No description provided for @errorUnexpected.
   ///
   /// In es, this message translates to:
-  /// **'Ocurrió un error inesperado ({message})'**
+  /// **'OcurriÃ³ un error inesperado ({message})'**
   String errorUnexpected(String message);
 
   /// No description provided for @stripePaymentFailed.
   ///
   /// In es, this message translates to:
-  /// **'El pago falló: {message}'**
+  /// **'El pago fallÃ³: {message}'**
   String stripePaymentFailed(String message);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'VER MÁS'**
+  /// **'VER MÃS'**
   String get stripeViewMore;
 
   ///
@@ -5711,13 +5711,13 @@ abstract class AppLocalizations {
   /// No description provided for @stripeErrorCode.
   ///
   /// In es, this message translates to:
-  /// **'Código de Error: {code}'**
+  /// **'CÃ³digo de Error: {code}'**
   String stripeErrorCode(String code);
 
   /// No description provided for @stripeDeclineReason.
   ///
   /// In es, this message translates to:
-  /// **'Razón del Rechazo: {reason}'**
+  /// **'RazÃ³n del Rechazo: {reason}'**
   String stripeDeclineReason(String reason);
 
   /// No description provided for @stripeStripeMessage.
@@ -5747,55 +5747,55 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ocurrió un error inesperado durante el pago.'**
+  /// **'OcurriÃ³ un error inesperado durante el pago.'**
   String get stripeUnexpectedError;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Misión desbloqueada'**
+  /// **'MisiÃ³n desbloqueada'**
   String get missionUnlocked;
 
   /// No description provided for @mineDetonated.
   ///
   /// In es, this message translates to:
-  /// **'¡Mina detonada! Escudos restantes: {count}'**
+  /// **'Â¡Mina detonada! Escudos restantes: {count}'**
   String mineDetonated(String count);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ERROR! -1 Vida'**
+  /// **'Â¡ERROR! -1 Vida'**
   String get genericErrorMinusLife;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡INCORRECTO! -1 Vida'**
+  /// **'Â¡INCORRECTO! -1 Vida'**
   String get incorrectMinusLife;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El objetivo ya terminó la carrera.'**
+  /// **'El objetivo ya terminÃ³ la carrera.'**
   String get targetAlreadyFinished;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No quedan banderas 🚩'**
+  /// **'No quedan banderas ðŸš©'**
   String get noMoreFlags;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Tiempo agotado!'**
+  /// **'Â¡Tiempo agotado!'**
   String get timeUp;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡BOOM! Te quedaste sin escudos.'**
+  /// **'Â¡BOOM! Te quedaste sin escudos.'**
   String get boomNoShields;
 
   ///
@@ -5807,7 +5807,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡EXPLOSIÓN!'**
+  /// **'Â¡EXPLOSIÃ“N!'**
   String get explosionTitle;
 
   /// No description provided for @lostALifeMsg.
@@ -5819,7 +5819,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡VIDAS OBTENIDAS!'**
+  /// **'Â¡VIDAS OBTENIDAS!'**
   String get livesObtained;
 
   ///
@@ -5831,13 +5831,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Toca para abrir. Mantén para marcar 🚩'**
+  /// **'Toca para abrir. MantÃ©n para marcar ðŸš©'**
   String get tapToOpenLongPressToFlag;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'TOCA SOLO LOS NÚMEROS PRIMOS'**
+  /// **'TOCA SOLO LOS NÃšMEROS PRIMOS'**
   String get tapOnlyPrimeNumbers;
 
   /// No description provided for @figuresLabel.
@@ -5849,7 +5849,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se acabó el tiempo.'**
+  /// **'Se acabÃ³ el tiempo.'**
   String get outOfTime;
 
   ///
@@ -5867,7 +5867,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'🏁 CARRERA EN VIVO'**
+  /// **'ðŸ CARRERA EN VIVO'**
   String get liveRace;
 
   ///
@@ -5879,7 +5879,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'👆 Toca un avatar para usar poderes'**
+  /// **'ðŸ‘† Toca un avatar para usar poderes'**
   String get tapAvatarHint;
 
   ///
@@ -5909,7 +5909,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'TÚ'**
+  /// **'TÃš'**
   String get youLabel;
 
   ///
@@ -5927,49 +5927,49 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'⛔ Ya terminaste la carrera. No puedes usar poderes en la sala de espera.'**
+  /// **'â›” Ya terminaste la carrera. No puedes usar poderes en la sala de espera.'**
   String get waitingRoomNoPowers;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Chocaste con la pared!'**
+  /// **'Â¡Chocaste con la pared!'**
   String get hitWall;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Te mordiste la cola!'**
+  /// **'Â¡Te mordiste la cola!'**
   String get hitSelf;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Chocaste con una roca!'**
+  /// **'Â¡Chocaste con una roca!'**
   String get hitRock;
 
   /// No description provided for @crashAttemptsLeft.
   ///
   /// In es, this message translates to:
-  /// **'¡Choque! Intentos restantes: {count}. Reiniciando...'**
+  /// **'Â¡Choque! Intentos restantes: {count}. Reiniciando...'**
   String crashAttemptsLeft(String count);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Agotaste tus intentos!'**
+  /// **'Â¡Agotaste tus intentos!'**
   String get outOfAttempts;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡FALLASTE!'**
+  /// **'Â¡FALLASTE!'**
   String get failedTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'CUÁNTO ES'**
+  /// **'CUÃNTO ES'**
   String get howMuchIs;
 
   ///
@@ -5999,43 +5999,43 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cálculo erróneo. Sin vidas.'**
+  /// **'CÃ¡lculo errÃ³neo. Sin vidas.'**
   String get wrongCalculationNoLives;
 
   /// No description provided for @versionLabel.
   ///
   /// In es, this message translates to:
-  /// **'Versión {number}'**
+  /// **'VersiÃ³n {number}'**
   String versionLabel(String number);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Qué hay de nuevo?'**
+  /// **'Â¿QuÃ© hay de nuevo?'**
   String get updatesTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Detección de nuevas anomalías corregidas y optimizaciones de red completadas:'**
+  /// **'DetecciÃ³n de nuevas anomalÃ­as corregidas y optimizaciones de red completadas:'**
   String get anomaliesDetected;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Mejoras de rendimiento y corrección de errores generales.'**
+  /// **'Mejoras de rendimiento y correcciÃ³n de errores generales.'**
   String get performanceImprovements;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'TRÉBOL OBTENIDO'**
+  /// **'TRÃ‰BOL OBTENIDO'**
   String get cloverObtained;
 
   /// No description provided for @goldenClover.
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado {number}'**
+  /// **'TrÃ©bol Dorado {number}'**
   String goldenClover(String number);
 
   ///
@@ -6065,151 +6065,151 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'ADIVINA LA PELÍCULA'**
+  /// **'ADIVINA LA PELÃCULA'**
   String get guessTheMovie;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Fallaste! Sigue buscando.'**
+  /// **'Â¡Fallaste! Sigue buscando.'**
   String get failTryAgain;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Evita las bombasí!'**
+  /// **'Â¡Evita las bombasÃ­!'**
   String get avoidBombs;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡EMPATE!'**
+  /// **'Â¡EMPATE!'**
   String get drawTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Nadie gana esta ronda.\n¡Inténtalo de nuevo!'**
+  /// **'Nadie gana esta ronda.\nÂ¡IntÃ©ntalo de nuevo!'**
   String get drawMessage;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Ubicación Falsa Detectada'**
+  /// **'UbicaciÃ³n Falsa Detectada'**
   String get fakeGpsDetected;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'VERIFICAR CÓDIGO'**
+  /// **'VERIFICAR CÃ“DIGO'**
   String get verifyCode;
 
   /// No description provided for @giftReceived.
   ///
   /// In es, this message translates to:
-  /// **'¡{name} te ha regalado un {power}!'**
+  /// **'Â¡{name} te ha regalado un {power}!'**
   String giftReceived(String name, String power);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Sesión no válida.'**
+  /// **'SesiÃ³n no vÃ¡lida.'**
   String get invalidSession;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Estás suspendido de esta competencia. Solo puedes observar.'**
+  /// **'EstÃ¡s suspendido de esta competencia. Solo puedes observar.'**
   String get suspendedMessage;
 
   /// No description provided for @entryFeeMessage.
   ///
   /// In es, this message translates to:
-  /// **'Este evento requiere una inscripción de {fee} tréboles'**
+  /// **'Este evento requiere una inscripciÃ³n de {fee} trÃ©boles'**
   String entryFeeMessage(String fee);
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'SERVIR CÓCTEL'**
+  /// **'SERVIR CÃ“CTEL'**
   String get serveCocktail;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ERROR CRÍTICO'**
+  /// **'ERROR CRÃTICO'**
   String get criticalError;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'FALLO DE SINCRONÍA'**
+  /// **'FALLO DE SINCRONÃA'**
   String get syncFailure;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'CAPTURA EL NÚMERO'**
+  /// **'CAPTURA EL NÃšMERO'**
   String get captureTheNumber;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Evita las bombasí!'**
+  /// **'Â¡Evita las bombasÃ­!'**
   String get avoidTheBombs;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Cargando desafío...'**
+  /// **'Cargando desafÃ­o...'**
   String get loadingChallenge;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿CUÁL ES LA CAPITAL DE ESTA BANDERA?'**
+  /// **'Â¿CUÃL ES LA CAPITAL DE ESTA BANDERA?'**
   String get whatIsTheCapital;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Escudo Activo: Bloqueará el próximo ataque'**
+  /// **'Escudo Activo: BloquearÃ¡ el prÃ³ximo ataque'**
   String get activeShieldMsg;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Debes iniciar sesión para observar.'**
+  /// **'Debes iniciar sesiÃ³n para observar.'**
   String get mustLoginToSpectate;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Dron estrellado!'**
+  /// **'Â¡Dron estrellado!'**
   String get droneCrash;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Cuál resultado es MAYOR?'**
+  /// **'Â¿CuÃ¡l resultado es MAYOR?'**
   String get whichResultIsGreater;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Elección incorrecta. Sin vidas.'**
+  /// **'ElecciÃ³n incorrecta. Sin vidas.'**
   String get wrongChoiceNoLives;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Puedes cambiar de modo de juego o salir de la aplicación.'**
+  /// **'Puedes cambiar de modo de juego o salir de la aplicaciÃ³n.'**
   String get changeModeOrExit;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 1'**
+  /// **'TrÃ©bol Dorado 1'**
   String get storyTitle1;
 
   ///
@@ -6221,43 +6221,43 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 2'**
+  /// **'TrÃ©bol Dorado 2'**
   String get storyTitle2;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El Código de Acceso'**
+  /// **'El CÃ³digo de Acceso'**
   String get storySubtitle2;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 3'**
+  /// **'TrÃ©bol Dorado 3'**
   String get storyTitle3;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Archivos Históricos'**
+  /// **'Archivos HistÃ³ricos'**
   String get storySubtitle3;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 4'**
+  /// **'TrÃ©bol Dorado 4'**
   String get storyTitle4;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La Señal Oculta'**
+  /// **'La SeÃ±al Oculta'**
   String get storySubtitle4;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 5'**
+  /// **'TrÃ©bol Dorado 5'**
   String get storyTitle5;
 
   ///
@@ -6269,7 +6269,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 6'**
+  /// **'TrÃ©bol Dorado 6'**
   String get storyTitle6;
 
   ///
@@ -6281,7 +6281,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 7'**
+  /// **'TrÃ©bol Dorado 7'**
   String get storyTitle7;
 
   ///
@@ -6293,7 +6293,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 8'**
+  /// **'TrÃ©bol Dorado 8'**
   String get storyTitle8;
 
   ///
@@ -6305,73 +6305,73 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Trébol Dorado 9'**
+  /// **'TrÃ©bol Dorado 9'**
   String get storyTitle9;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Soberanía Global'**
+  /// **'SoberanÃ­a Global'**
   String get storySubtitle9;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El mapa de tu reino está corrupto en la base de datos del futuro. Deberás reconstruirlo pieza por pieza para calibrar tu brújula temporal.'**
+  /// **'El mapa de tu reino estÃ¡ corrupto en la base de datos del futuro. DeberÃ¡s reconstruirlo pieza por pieza para calibrar tu brÃºjula temporal.'**
   String get storyDesc1;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La terminal de seguridad no reconoce tu lenguaje antiguo. Deberás descifrar las palabras clave antes de que el sistema te bloquee permanentemente.'**
+  /// **'La terminal de seguridad no reconoce tu lenguaje antiguo. DeberÃ¡s descifrar las palabras clave antes de que el sistema te bloquee permanentemente.'**
   String get storyDesc2;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Para confirmar tu procedencia, el ordenador central te pondrá a prueba sobre los símbolos de los reinos que dejaron de existir hace siglos.'**
+  /// **'Para confirmar tu procedencia, el ordenador central te pondrÃ¡ a prueba sobre los sÃ­mbolos de los reinos que dejaron de existir hace siglos.'**
   String get storyDesc3;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El camino hacia la zona de carga está plagado de peligros ocultos. Deberás avanzar con extrema precaución para no activar las defensas automáticas.'**
+  /// **'El camino hacia la zona de carga estÃ¡ plagado de peligros ocultos. DeberÃ¡s avanzar con extrema precauciÃ³n para no activar las defensas automÃ¡ticas.'**
   String get storyDesc4;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los circuitos de la ciudad están al límite. Deberás navegar por el flujo de información sin tocar las paredes de datos o el sistema colapsará.'**
+  /// **'Los circuitos de la ciudad estÃ¡n al lÃ­mite. DeberÃ¡s navegar por el flujo de informaciÃ³n sin tocar las paredes de datos o el sistema colapsarÃ¡.'**
   String get storyDesc5;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Una imagen de tu castillo está fragmentada por el tiempo. Deberás restaurarla completamente para anclar tu mente al pasado.'**
+  /// **'Una imagen de tu castillo estÃ¡ fragmentada por el tiempo. DeberÃ¡s restaurarla completamente para anclar tu mente al pasado.'**
   String get storyDesc6;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El futuro está intentando engañarte con una copia falsa de tu realidad. Deberás encontrar las anomalías en la matriz para romper el encantamiento.'**
+  /// **'El futuro estÃ¡ intentando engaÃ±arte con una copia falsa de tu realidad. DeberÃ¡s encontrar las anomalÃ­as en la matriz para romper el encantamiento.'**
   String get storyDesc7;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Un último ajuste de sistemas antes de la gran apertura del portal. Cada segundo cuenta.'**
+  /// **'Un Ãºltimo ajuste de sistemas antes de la gran apertura del portal. Cada segundo cuenta.'**
   String get storyDesc8;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La realidad se está desmoronando mientras el portal se abre. Deberás estabilizar la brecha cuántica con precisión perfecta para permitir tu regreso a Asthoria.'**
+  /// **'La realidad se estÃ¡ desmoronando mientras el portal se abre. DeberÃ¡s estabilizar la brecha cuÃ¡ntica con precisiÃ³n perfecta para permitir tu regreso a Asthoria.'**
   String get storyDesc9;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'ESTABLECER CONEXIÓN'**
+  /// **'ESTABLECER CONEXIÃ“N'**
   String get establishConnection;
 
   ///
@@ -6383,7 +6383,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Error de cálculo! -1 vida'**
+  /// **'Â¡Error de cÃ¡lculo! -1 vida'**
   String get calculationErrorMinusLife;
 
   /// No description provided for @incorrectAttemptsLeft.
@@ -6395,7 +6395,7 @@ abstract class AppLocalizations {
   /// No description provided for @merchandiseError.
   ///
   /// In es, this message translates to:
-  /// **'Error de Mercancía: {message}'**
+  /// **'Error de MercancÃ­a: {message}'**
   String merchandiseError(String message);
 
   /// No description provided for @errorGeneral.
@@ -6407,13 +6407,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Módulo en desarrollo'**
+  /// **'MÃ³dulo en desarrollo'**
   String get moduleUnderDevelopment;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No hay productos configurados aún.'**
+  /// **'No hay productos configurados aÃºn.'**
   String get noProductsConfigured;
 
   ///
@@ -6425,7 +6425,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteProductConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que deseas eliminar \'{name}\'?'**
+  /// **'Â¿EstÃ¡s seguro de que deseas eliminar \'{name}\'?'**
   String deleteProductConfirm(String name);
 
   ///
@@ -6467,13 +6467,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿DE QUÉ PAÍS ES ESTA BANDERA?'**
+  /// **'Â¿DE QUÃ‰ PAÃS ES ESTA BANDERA?'**
   String get whatCountryIsThisFlag;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El evento no tiene ubicación definida.'**
+  /// **'El evento no tiene ubicaciÃ³n definida.'**
   String get eventLocationNotDefined;
 
   ///
@@ -6521,55 +6521,55 @@ abstract class AppLocalizations {
   /// No description provided for @attackBlocked.
   ///
   /// In es, this message translates to:
-  /// **'¡ATAQUE BLOQUEADO!'**
+  /// **'Â¡ATAQUE BLOQUEADO!'**
   String get attackBlocked;
 
   /// No description provided for @shieldBroken.
   ///
   /// In es, this message translates to:
-  /// **'¡ESCUDO ROTO!'**
+  /// **'Â¡ESCUDO ROTO!'**
   String get shieldBroken;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡TU ATAQUE FUE BLOQUEADO!'**
+  /// **'Â¡TU ATAQUE FUE BLOQUEADO!'**
   String get attackWasBlocked;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Salir del Evento?'**
+  /// **'Â¿Salir del Evento?'**
   String get exitEventTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Perdiste conexión durante el misión!\nHas perdido una vida.'**
+  /// **'Â¡Perdiste conexiÃ³n durante el misiÃ³n!\nHas perdido una vida.'**
   String get connectionLostDuringMinigame;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🛡️💔 ¡ESCUDO ROTO!'**
+  /// **'ðŸ›¡ï¸ðŸ’” Â¡ESCUDO ROTO!'**
   String get shieldBrokenToast;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🛡️ ¡ATAQUE BLOQUEADO!'**
+  /// **'ðŸ›¡ï¸ Â¡ATAQUE BLOQUEADO!'**
   String get attackBlockedToast;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⛔ ¡TU ATAQUE FUE BLOQUEADO!'**
+  /// **'â›” Â¡TU ATAQUE FUE BLOQUEADO!'**
   String get attackBlockedByEnemyToast;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El objetivo tenía un escudo activo'**
+  /// **'El objetivo tenÃ­a un escudo activo'**
   String get targetHadShield;
 
   /// No description provided for @youHaveLivesNow.
@@ -6581,31 +6581,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aún no tienes vidas.\nNecesitas comprar más vidas para continuar.'**
+  /// **'AÃºn no tienes vidas.\nNecesitas comprar mÃ¡s vidas para continuar.'**
   String get stillNoLives;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡SIN VIDAS!'**
+  /// **'Â¡SIN VIDAS!'**
   String get noLivesTitleLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Si sales ahora, podrías perder tu progreso o tu posición en el ranking.'**
+  /// **'Si sales ahora, podrÃ­as perder tu progreso o tu posiciÃ³n en el ranking.'**
   String get exitEventMessage;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Perdiste conexión a internet.\nPor favor, reconéctate e inicia sesión.'**
+  /// **'Perdiste conexiÃ³n a internet.\nPor favor, reconÃ©ctate e inicia sesiÃ³n.'**
   String get connectionLostGeneral;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'SEÑAL BAJA'**
+  /// **'SEÃ‘AL BAJA'**
   String get lowSignalLabel;
 
   ///
@@ -6617,13 +6617,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'RECONEXIÓN FALLIDA'**
+  /// **'RECONEXIÃ“N FALLIDA'**
   String get reconnectionFailedLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Serás desconectado si no se recupera la conexión'**
+  /// **'SerÃ¡s desconectado si no se recupera la conexiÃ³n'**
   String get willBeDisconnected;
 
   ///
@@ -6635,13 +6635,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Gestión de Mercancía'**
+  /// **'GestiÃ³n de MercancÃ­a'**
   String get merchandiseManagementTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Gestión de imágenes y recursos de marca'**
+  /// **'GestiÃ³n de imÃ¡genes y recursos de marca'**
   String get merchandiseManagementSubtitle;
 
   ///
@@ -6671,13 +6671,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Subtítulo (Opcional)'**
+  /// **'SubtÃ­tulo (Opcional)'**
   String get subtitleLabel;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Categoría'**
+  /// **'CategorÃ­a'**
   String get categoryLabel;
 
   ///
@@ -6695,7 +6695,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Descripción'**
+  /// **'DescripciÃ³n'**
   String get descriptionLabel;
 
   ///
@@ -6737,13 +6737,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Información Básica'**
+  /// **'InformaciÃ³n BÃ¡sica'**
   String get basicInformation;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Imágenes y Recursos'**
+  /// **'ImÃ¡genes y Recursos'**
   String get imagesAndAssets;
 
   ///
@@ -6803,7 +6803,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Auditoría'**
+  /// **'AuditorÃ­a'**
   String get auditTitle;
 
   ///
@@ -6815,7 +6815,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Acción'**
+  /// **'AcciÃ³n'**
   String get actionLabel;
 
   ///
@@ -6845,19 +6845,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'✅ Inscripción aprobada'**
+  /// **'âœ… InscripciÃ³n aprobada'**
   String get registrationApproved;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'🚫 Inscripción rechazada'**
+  /// **'ðŸš« InscripciÃ³n rechazada'**
   String get registrationRejected;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Te estrellaste! Sin vidas.'**
+  /// **'Â¡Te estrellaste! Sin vidas.'**
   String get droneCrashNoLives;
 
   ///
@@ -6887,7 +6887,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'DESAFÍO VERDADERO O FALSO'**
+  /// **'DESAFÃO VERDADERO O FALSO'**
   String get trueFalseChallenge;
 
   ///
@@ -6905,19 +6905,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se acabó el tiempo.'**
+  /// **'Se acabÃ³ el tiempo.'**
   String get timeOut;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Correcto! Es verdad.'**
+  /// **'Â¡Correcto! Es verdad.'**
   String get statementTrue;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Correcto! Es falso.'**
+  /// **'Â¡Correcto! Es falso.'**
   String get statementFalse;
 
   ///
@@ -6941,7 +6941,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que quieres eliminar esta pista? Esta acción no se puede deshacer.'**
+  /// **'Â¿EstÃ¡s seguro de que quieres eliminar esta pista? Esta acciÃ³n no se puede deshacer.'**
   String get deleteClueConfirm;
 
   ///
@@ -6953,7 +6953,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'El título es requerido'**
+  /// **'El tÃ­tulo es requerido'**
   String get titleRequired;
 
   ///
@@ -6971,25 +6971,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CONFIGURACIÓN'**
+  /// **'CONFIGURACIÃ“N'**
   String get configTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tipo de Misión'**
+  /// **'Tipo de MisiÃ³n'**
   String get minigameType;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Título de la Pista'**
+  /// **'TÃ­tulo de la Pista'**
   String get clueTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Instrucción para el Jugador'**
+  /// **'InstrucciÃ³n para el Jugador'**
   String get playerInstruction;
 
   ///
@@ -7007,7 +7007,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'UBICACIÓN (OPCIONAL)'**
+  /// **'UBICACIÃ“N (OPCIONAL)'**
   String get locationOptional;
 
   ///
@@ -7037,7 +7037,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Editar Pista / Misión'**
+  /// **'Editar Pista / MisiÃ³n'**
   String get editClue;
 
   ///
@@ -7073,7 +7073,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Selecciona dos tarjetas para intercambiar su posición.\nEl más antiguo debe ir arriba.'**
+  /// **'Selecciona dos tarjetas para intercambiar su posiciÃ³n.\nEl mÃ¡s antiguo debe ir arriba.'**
   String get orderEventsInstructions;
 
   ///
@@ -7109,7 +7109,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Te han ahorcado!'**
+  /// **'Â¡Te han ahorcado!'**
   String get youWereHanged;
 
   ///
@@ -7121,7 +7121,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Te has quedado sin vidas. No puedes continuar en este misión.'**
+  /// **'Te has quedado sin vidas. No puedes continuar en este misiÃ³n.'**
   String get outOfLivesMessage;
 
   /// No description provided for @failedWithLivesLost.
@@ -7157,7 +7157,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Desliza para mover • Toca para rotar'**
+  /// **'Desliza para mover â€¢ Toca para rotar'**
   String get tetrisControlsInstructions;
 
   ///
@@ -7169,13 +7169,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡ATENTO AL NÚMERO!'**
+  /// **'Â¡ATENTO AL NÃšMERO!'**
   String get watchTheNumber;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'INGRESA EL NÚMERO'**
+  /// **'INGRESA EL NÃšMERO'**
   String get enterTheNumber;
 
   ///
@@ -7193,7 +7193,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CÓDIGO INCORRECTO'**
+  /// **'CÃ“DIGO INCORRECTO'**
   String get wrongCodeLabel;
 
   ///
@@ -7211,7 +7211,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡Explotó una bomba! 💥'**
+  /// **'Â¡ExplotÃ³ una bomba! ðŸ’¥'**
   String get bombExplodedReason;
 
   ///
@@ -7235,13 +7235,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¿REINICIAR NIVEL?'**
+  /// **'Â¿REINICIAR NIVEL?'**
   String get restartLevelTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Reiniciar el nivel te costará 1 VIDA.\n¿Deseas continuar?'**
+  /// **'Reiniciar el nivel te costarÃ¡ 1 VIDA.\nÂ¿Deseas continuar?'**
   String get restartLevelCostMessage;
 
   ///
@@ -7259,7 +7259,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Se ha descontado -1 ❤️ de tu cuenta'**
+  /// **'Se ha descontado -1 â¤ï¸ de tu cuenta'**
   String get lifeDeductedMessage;
 
   ///
@@ -7295,7 +7295,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡BIEN!'**
+  /// **'Â¡BIEN!'**
   String get goodJobLabel;
 
   ///
@@ -7319,7 +7319,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡La vieja te ha ganado!'**
+  /// **'Â¡La vieja te ha ganado!'**
   String get aiWinReason;
 
   ///
@@ -7337,7 +7337,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'IGUALA EL CÓCTEL'**
+  /// **'IGUALA EL CÃ“CTEL'**
   String get matchCocktailTitle;
 
   ///
@@ -7367,13 +7367,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'La película para'**
+  /// **'La pelÃ­cula para'**
   String get theMovieFor;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'MODO ANOMALÍA'**
+  /// **'MODO ANOMALÃA'**
   String get anomalyMode;
 
   ///
@@ -7427,7 +7427,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Sin vidas para continuar el cálculo'**
+  /// **'Sin vidas para continuar el cÃ¡lculo'**
   String get calculationErrorNoLives;
 
   ///
@@ -7445,13 +7445,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'MEMORIZA LA POSICIÓN'**
+  /// **'MEMORIZA LA POSICIÃ“N'**
   String get memorizePosition;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡AQUÍ VAN!'**
+  /// **'Â¡AQUÃ VAN!'**
   String get hereTheyGo;
 
   ///
@@ -7475,7 +7475,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Selección incorrecta'**
+  /// **'SelecciÃ³n incorrecta'**
   String get incorrectSelection;
 
   ///
@@ -7517,7 +7517,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡PODER ACTIVADO!'**
+  /// **'Â¡PODER ACTIVADO!'**
   String get powerActivatedLabel;
 
   /// No description provided for @appliedToLabel.
@@ -7583,13 +7583,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CÓDIGO INCORRECTO'**
+  /// **'CÃ“DIGO INCORRECTO'**
   String get incorrectQrCodeTitle;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El código QR escaneado no pertenece a esta tienda. Intenta de nuevo.'**
+  /// **'El cÃ³digo QR escaneado no pertenece a esta tienda. Intenta de nuevo.'**
   String get incorrectQrDetail;
 
   ///
@@ -7637,7 +7637,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Aún no se han registrado tiendas para este evento'**
+  /// **'AÃºn no se han registrado tiendas para este evento'**
   String get noStoresAvailableDetail;
 
   ///
@@ -7649,7 +7649,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'CATEGORÍAS'**
+  /// **'CATEGORÃAS'**
   String get merchandiseCategories;
 
   ///
@@ -7667,13 +7667,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Canjea tus Tréboles'**
+  /// **'Canjea tus TrÃ©boles'**
   String get redeemCloversHint;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No hay productos en esta categoría.'**
+  /// **'No hay productos en esta categorÃ­a.'**
   String get noProductsInCategory;
 
   ///
@@ -7715,7 +7715,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmRedemptionDetail.
   ///
   /// In es, this message translates to:
-  /// **'¿Deseas canjear \'{item}\'?'**
+  /// **'Â¿Deseas canjear \'{item}\'?'**
   String confirmRedemptionDetail(String item);
 
   ///
@@ -7727,13 +7727,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'SÍ, CANJEAR'**
+  /// **'SÃ, CANJEAR'**
   String get yesRedeemButton;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'⏳ Solicitud enviada. Un administrador revisará tu canje pronto.'**
+  /// **'â³ Solicitud enviada. Un administrador revisarÃ¡ tu canje pronto.'**
   String get redemptionSentMessage;
 
   ///
@@ -7757,19 +7757,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'El agua hierve a 90°C a nivel del mar.'**
+  /// **'El agua hierve a 90Â°C a nivel del mar.'**
   String get tf_q3;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Hierve a 100°C.'**
+  /// **'Hierve a 100Â°C.'**
   String get tf_q3_c;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los delfines son mamíferos.'**
+  /// **'Los delfines son mamÃ­feros.'**
   String get tf_q4;
 
   ///
@@ -7781,19 +7781,19 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'El sonido viaja más rápido que la luz.'**
+  /// **'El sonido viaja mÃ¡s rÃ¡pido que la luz.'**
   String get tf_q6;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La luz es 1 millón de veces más rápida.'**
+  /// **'La luz es 1 millÃ³n de veces mÃ¡s rÃ¡pida.'**
   String get tf_q6_c;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Los pingüinos pueden volar.'**
+  /// **'Los pingÃ¼inos pueden volar.'**
   String get tf_q7;
 
   ///
@@ -7805,37 +7805,37 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'El elemento químico del oro es Au.'**
+  /// **'El elemento quÃ­mico del oro es Au.'**
   String get tf_q8;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Júpiter es el planeta más grande del Sistema Solar.'**
+  /// **'JÃºpiter es el planeta mÃ¡s grande del Sistema Solar.'**
   String get tf_q9;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Las nubes están hechas de algodón.'**
+  /// **'Las nubes estÃ¡n hechas de algodÃ³n.'**
   String get tf_q10;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Están hechas de vapor y gotas de agua.'**
+  /// **'EstÃ¡n hechas de vapor y gotas de agua.'**
   String get tf_q10_c;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'El diamante es el material natural más duro.'**
+  /// **'El diamante es el material natural mÃ¡s duro.'**
   String get tf_q11;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'La ballena azul es el animal más grande del mundo.'**
+  /// **'La ballena azul es el animal mÃ¡s grande del mundo.'**
   String get tf_q12;
 
   ///
@@ -7853,31 +7853,31 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'La atmósfera tiene más oxígeno que nitrógeno.'**
+  /// **'La atmÃ³sfera tiene mÃ¡s oxÃ­geno que nitrÃ³geno.'**
   String get tf_q14;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Tiene un 78% de nitrógeno.'**
+  /// **'Tiene un 78% de nitrÃ³geno.'**
   String get tf_q14_c;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Venus es el planeta más caliente del Sistema Solar.'**
+  /// **'Venus es el planeta mÃ¡s caliente del Sistema Solar.'**
   String get tf_q15;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'Selecciona el Método de Pago'**
+  /// **'Selecciona el MÃ©todo de Pago'**
   String get selectPaymentMethod;
 
   /// No description provided for @creditDebitCard.
   ///
   /// In es, this message translates to:
-  /// **'Tarjeta de Crédito / Débito'**
+  /// **'Tarjeta de CrÃ©dito / DÃ©bito'**
   String get creditDebitCard;
 
   /// No description provided for @internationalTransfer.
@@ -7889,13 +7889,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'Visa, Mastercard, Amex — pago en USD'**
+  /// **'Visa, Mastercard, Amex â€” pago en USD'**
   String get cardDescription;
 
   ///
   ///
   /// In es, this message translates to:
-  /// **'No hay métodos de pago disponibles por ahora'**
+  /// **'No hay mÃ©todos de pago disponibles por ahora'**
   String get noPaymentMethods;
 
   ///
@@ -7991,7 +7991,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminCloversQuantityLabel.
   ///
   /// In es, this message translates to:
-  /// **'Cantidad de Tréboles'**
+  /// **'Cantidad de TrÃ©boles'**
   String get adminCloversQuantityLabel;
 
   /// No description provided for @adminActivePlan.
@@ -8015,19 +8015,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminInvalidPrice.
   ///
   /// In es, this message translates to:
-  /// **'Precio inválido'**
+  /// **'Precio invÃ¡lido'**
   String get adminInvalidPrice;
 
   /// No description provided for @adminInvalidQuantity.
   ///
   /// In es, this message translates to:
-  /// **'Cantidad inválida'**
+  /// **'Cantidad invÃ¡lida'**
   String get adminInvalidQuantity;
 
   /// No description provided for @adminPlansManagementTitle.
   ///
   /// In es, this message translates to:
-  /// **'Gestión de Planes de Tréboles'**
+  /// **'GestiÃ³n de Planes de TrÃ©boles'**
   String get adminPlansManagementTitle;
 
   /// No description provided for @adminCloverPlansTitle.
@@ -8075,7 +8075,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminStatusUpcoming.
   ///
   /// In es, this message translates to:
-  /// **'Próximos'**
+  /// **'PrÃ³ximos'**
   String get adminStatusUpcoming;
 
   /// No description provided for @adminStatusFinished.
@@ -8111,7 +8111,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSearchHint.
   ///
   /// In es, this message translates to:
-  /// **'Buscar por título...'**
+  /// **'Buscar por tÃ­tulo...'**
   String get adminSearchHint;
 
   /// No description provided for @adminNoCompetitionsFound.
@@ -8123,7 +8123,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminNoLocation.
   ///
   /// In es, this message translates to:
-  /// **'Ubicación no especificada'**
+  /// **'UbicaciÃ³n no especificada'**
   String get adminNoLocation;
 
   /// No description provided for @adminViewDetailsAndRequests.
@@ -8135,13 +8135,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminLogoutConfirmTitle.
   ///
   /// In es, this message translates to:
-  /// **'Cerrar Sesión'**
+  /// **'Cerrar SesiÃ³n'**
   String get adminLogoutConfirmTitle;
 
   /// No description provided for @adminLogoutConfirmDesc.
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que deseas salir del panel de administración?'**
+  /// **'Â¿EstÃ¡s seguro de que deseas salir del panel de administraciÃ³n?'**
   String get adminLogoutConfirmDesc;
 
   /// No description provided for @adminRoleAdmin.
@@ -8165,7 +8165,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminLogoutTooltip.
   ///
   /// In es, this message translates to:
-  /// **'Cerrar Sesión'**
+  /// **'Cerrar SesiÃ³n'**
   String get adminLogoutTooltip;
 
   /// No description provided for @adminStatActiveUsers.
@@ -8183,7 +8183,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminStatTreasury.
   ///
   /// In es, this message translates to:
-  /// **'Tesorería'**
+  /// **'TesorerÃ­a'**
   String get adminStatTreasury;
 
   /// No description provided for @adminStatTreasuryDesc.
@@ -8219,13 +8219,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminMinigameMemorySubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Desafío de repetición de patrones'**
+  /// **'DesafÃ­o de repeticiÃ³n de patrones'**
   String get adminMinigameMemorySubtitle;
 
   /// No description provided for @adminMinigameCocktailTitle.
   ///
   /// In es, this message translates to:
-  /// **'Mezclador de Cócteles'**
+  /// **'Mezclador de CÃ³cteles'**
   String get adminMinigameCocktailTitle;
 
   /// No description provided for @adminMinigameCocktailSubtitle.
@@ -8237,13 +8237,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminMinigamesTitle.
   ///
   /// In es, this message translates to:
-  /// **'Gestión de Minijuegos'**
+  /// **'GestiÃ³n de Minijuegos'**
   String get adminMinigamesTitle;
 
   /// No description provided for @adminMinigamesSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Configura los parámetros de los juegos incluidos en las competencias.'**
+  /// **'Configura los parÃ¡metros de los juegos incluidos en las competencias.'**
   String get adminMinigamesSubtitle;
 
   /// No description provided for @adminCreateEventTitle.
@@ -8279,13 +8279,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminBasicInfo.
   ///
   /// In es, this message translates to:
-  /// **'Información Básica'**
+  /// **'InformaciÃ³n BÃ¡sica'**
   String get adminBasicInfo;
 
   /// No description provided for @adminEventTitleLabel.
   ///
   /// In es, this message translates to:
-  /// **'Título del Evento'**
+  /// **'TÃ­tulo del Evento'**
   String get adminEventTitleLabel;
 
   /// No description provided for @adminEventTitleHint.
@@ -8297,13 +8297,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminDescriptionLabel.
   ///
   /// In es, this message translates to:
-  /// **'Descripción'**
+  /// **'DescripciÃ³n'**
   String get adminDescriptionLabel;
 
   /// No description provided for @adminDescriptionHint.
   ///
   /// In es, this message translates to:
-  /// **'Explica de qué trata el evento...'**
+  /// **'Explica de quÃ© trata el evento...'**
   String get adminDescriptionHint;
 
   /// No description provided for @adminSponsorsLabel.
@@ -8327,7 +8327,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSelectiveSponsorsLabel.
   ///
   /// In es, this message translates to:
-  /// **'Selección Manual de Sponsors'**
+  /// **'SelecciÃ³n Manual de Sponsors'**
   String get adminSelectiveSponsorsLabel;
 
   /// No description provided for @adminSelectiveSponsorsSubtitleEnabled.
@@ -8339,7 +8339,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSelectiveSponsorsSubtitleDisabled.
   ///
   /// In es, this message translates to:
-  /// **'Se usarán todos los sponsors activos'**
+  /// **'Se usarÃ¡n todos los sponsors activos'**
   String get adminSelectiveSponsorsSubtitleDisabled;
 
   /// No description provided for @adminNoActiveSponsors.
@@ -8369,13 +8369,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminGameConfig.
   ///
   /// In es, this message translates to:
-  /// **'Configuración del Juego'**
+  /// **'ConfiguraciÃ³n del Juego'**
   String get adminGameConfig;
 
   /// No description provided for @adminMaxParticipants.
   ///
   /// In es, this message translates to:
-  /// **'Máximo de Participantes'**
+  /// **'MÃ¡ximo de Participantes'**
   String get adminMaxParticipants;
 
   /// No description provided for @adminRequiredField.
@@ -8387,7 +8387,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminInvalidVal.
   ///
   /// In es, this message translates to:
-  /// **'Valor inválido'**
+  /// **'Valor invÃ¡lido'**
   String get adminInvalidVal;
 
   /// No description provided for @adminBetPrice.
@@ -8405,13 +8405,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminFreeEntry.
   ///
   /// In es, this message translates to:
-  /// **'Deja vacío para GRATIS'**
+  /// **'Deja vacÃ­o para GRATIS'**
   String get adminFreeEntry;
 
   /// No description provided for @adminCreateEventSuccess.
   ///
   /// In es, this message translates to:
-  /// **'Evento creado con éxito'**
+  /// **'Evento creado con Ã©xito'**
   String get adminCreateEventSuccess;
 
   /// No description provided for @adminClueType.
@@ -8429,7 +8429,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminEventTitle.
   ///
   /// In es, this message translates to:
-  /// **'Título del Evento'**
+  /// **'TÃ­tulo del Evento'**
   String get adminEventTitle;
 
   /// No description provided for @adminSummaryTab.
@@ -8453,7 +8453,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminBasicInfoTab.
   ///
   /// In es, this message translates to:
-  /// **'Info Básica'**
+  /// **'Info BÃ¡sica'**
   String get adminBasicInfoTab;
 
   /// No description provided for @adminWinnersCount.
@@ -8489,13 +8489,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminMinVal.
   ///
   /// In es, this message translates to:
-  /// **'Mínimo: {n}'**
+  /// **'MÃ­nimo: {n}'**
   String adminMinVal(int n);
 
   /// No description provided for @adminMaxVal.
   ///
   /// In es, this message translates to:
-  /// **'Máximo: {n}'**
+  /// **'MÃ¡ximo: {n}'**
   String adminMaxVal(int n);
 
   /// No description provided for @adminCreateEventError.
@@ -8519,7 +8519,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminPrizesConfig.
   ///
   /// In es, this message translates to:
-  /// **'Configuración de Premios'**
+  /// **'ConfiguraciÃ³n de Premios'**
   String get adminPrizesConfig;
 
   /// No description provided for @adminAccessPin.
@@ -8561,13 +8561,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminChallengeType.
   ///
   /// In es, this message translates to:
-  /// **'Tipo de Desafío'**
+  /// **'Tipo de DesafÃ­o'**
   String get adminChallengeType;
 
   /// No description provided for @adminClueTitle.
   ///
   /// In es, this message translates to:
-  /// **'Título de la Pista'**
+  /// **'TÃ­tulo de la Pista'**
   String get adminClueTitle;
 
   /// No description provided for @adminHangmanClue.
@@ -8579,7 +8579,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminClueInstruction.
   ///
   /// In es, this message translates to:
-  /// **'Instrucción de la Pista'**
+  /// **'InstrucciÃ³n de la Pista'**
   String get adminClueInstruction;
 
   /// No description provided for @adminXpReward.
@@ -8591,13 +8591,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminGeolocation.
   ///
   /// In es, this message translates to:
-  /// **'Geolocalización'**
+  /// **'GeolocalizaciÃ³n'**
   String get adminGeolocation;
 
   /// No description provided for @adminLocationHintLabel.
   ///
   /// In es, this message translates to:
-  /// **'Referencia de Ubicación'**
+  /// **'Referencia de UbicaciÃ³n'**
   String get adminLocationHintLabel;
 
   /// No description provided for @adminLatitude.
@@ -8615,13 +8615,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminUseEventLocation.
   ///
   /// In es, this message translates to:
-  /// **'Usar Ubicación del Evento'**
+  /// **'Usar UbicaciÃ³n del Evento'**
   String get adminUseEventLocation;
 
   /// No description provided for @adminMyLocation.
   ///
   /// In es, this message translates to:
-  /// **'Mi Ubicación'**
+  /// **'Mi UbicaciÃ³n'**
   String get adminMyLocation;
 
   /// No description provided for @adminAlliedStores.
@@ -8633,7 +8633,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminNoStoresAdded.
   ///
   /// In es, this message translates to:
-  /// **'No hay tiendas añadidas'**
+  /// **'No hay tiendas aÃ±adidas'**
   String get adminNoStoresAdded;
 
   /// No description provided for @adminViewStoreQR.
@@ -8645,7 +8645,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminAddStore.
   ///
   /// In es, this message translates to:
-  /// **'Añadir Tienda'**
+  /// **'AÃ±adir Tienda'**
   String get adminAddStore;
 
   /// No description provided for @adminPlayerStorePrices.
@@ -8681,13 +8681,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminSystemTitle.
   ///
   /// In es, this message translates to:
-  /// **'SISTEMA DE ADMINISTRACIÓN'**
+  /// **'SISTEMA DE ADMINISTRACIÃ“N'**
   String get adminSystemTitle;
 
   /// No description provided for @adminSystemSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Panel de control y gestión global'**
+  /// **'Panel de control y gestiÃ³n global'**
   String get adminSystemSubtitle;
 
   /// No description provided for @adminWelcomeTitle.
@@ -8699,7 +8699,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminWelcomeSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Gestiona eventos, usuarios y la economía de la plataforma'**
+  /// **'Gestiona eventos, usuarios y la economÃ­a de la plataforma'**
   String get adminWelcomeSubtitle;
 
   /// No description provided for @adminDashboard.
@@ -8729,7 +8729,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminCloverPlans.
   ///
   /// In es, this message translates to:
-  /// **'Planes de Tréboles'**
+  /// **'Planes de TrÃ©boles'**
   String get adminCloverPlans;
 
   /// No description provided for @adminWithdrawalPlans.
@@ -8753,19 +8753,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminStripeOrders.
   ///
   /// In es, this message translates to:
-  /// **'Órdenes Stripe'**
+  /// **'Ã“rdenes Stripe'**
   String get adminStripeOrders;
 
   /// No description provided for @adminMerchandise.
   ///
   /// In es, this message translates to:
-  /// **'Mercancía'**
+  /// **'MercancÃ­a'**
   String get adminMerchandise;
 
   /// No description provided for @adminMetrics.
   ///
   /// In es, this message translates to:
-  /// **'Métricas'**
+  /// **'MÃ©tricas'**
   String get adminMetrics;
 
   /// No description provided for @adminMinigames.
@@ -8783,7 +8783,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminAuditLogs.
   ///
   /// In es, this message translates to:
-  /// **'Auditoría'**
+  /// **'AuditorÃ­a'**
   String get adminAuditLogs;
 
   /// No description provided for @adminSettings.
@@ -8819,7 +8819,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminDefaultPrice.
   ///
   /// In es, this message translates to:
-  /// **'Precio base: {price} ☘️'**
+  /// **'Precio base: {price} â˜˜ï¸'**
   String adminDefaultPrice(int price);
 
   /// No description provided for @adminUnsupportedFormat.
@@ -8849,7 +8849,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminEditBlockedNotPending.
   ///
   /// In es, this message translates to:
-  /// **'No se puede editar un evento que ya no está pendiente'**
+  /// **'No se puede editar un evento que ya no estÃ¡ pendiente'**
   String get adminEditBlockedNotPending;
 
   /// No description provided for @adminCompetitionUpdated.
@@ -8861,13 +8861,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminAcceptAllRequestsConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Aprobar todas?'**
+  /// **'Â¿Aprobar todas?'**
   String get adminAcceptAllRequestsConfirm;
 
   /// Confirmation message to approve all requests
   ///
   /// In es, this message translates to:
-  /// **'Se aprobarán todas las solicitudes de registro pendientes.'**
+  /// **'Se aprobarÃ¡n todas las solicitudes de registro pendientes.'**
   String get adminAcceptAllRequestsDesc;
 
   /// No description provided for @adminAcceptAllButton.
@@ -8903,7 +8903,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminActionIrreversibleWarning.
   ///
   /// In es, this message translates to:
-  /// **'Esta acción es irreversible.'**
+  /// **'Esta acciÃ³n es irreversible.'**
   String get adminActionIrreversibleWarning;
 
   /// No description provided for @adminDistributePrizesButton.
@@ -8927,7 +8927,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminFlowAnalysis.
   ///
   /// In es, this message translates to:
-  /// **'Análisis de Flujo'**
+  /// **'AnÃ¡lisis de Flujo'**
   String get adminFlowAnalysis;
 
   /// No description provided for @adminStartEventButton.
@@ -8939,19 +8939,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminStartEventNowConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Iniciar ahora?'**
+  /// **'Â¿Iniciar ahora?'**
   String get adminStartEventNowConfirm;
 
   /// No description provided for @adminStartEventDesc.
   ///
   /// In es, this message translates to:
-  /// **'El evento comenzará inmediatamente para todos los participantes.'**
+  /// **'El evento comenzarÃ¡ inmediatamente para todos los participantes.'**
   String get adminStartEventDesc;
 
   /// No description provided for @adminStartEventSuccess.
   ///
   /// In es, this message translates to:
-  /// **'Evento iniciado con éxito'**
+  /// **'Evento iniciado con Ã©xito'**
   String get adminStartEventSuccess;
 
   /// No description provided for @adminResetCompetitionTitle.
@@ -8993,7 +8993,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminResetCompetitionDesc.
   ///
   /// In es, this message translates to:
-  /// **'Se borrará todo el progreso y se devolverá a estado pendiente.'**
+  /// **'Se borrarÃ¡ todo el progreso y se devolverÃ¡ a estado pendiente.'**
   String get adminResetCompetitionDesc;
 
   /// No description provided for @adminResetSuccess.
@@ -9041,7 +9041,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminConfirmDeleteStoreDesc.
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de eliminar la tienda {name}?'**
+  /// **'Â¿EstÃ¡s seguro de eliminar la tienda {name}?'**
   String adminConfirmDeleteStoreDesc(String name);
 
   /// No description provided for @adminStoreDeleted.
@@ -9059,7 +9059,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminDeleteEventConfirmDesc.
   ///
   /// In es, this message translates to:
-  /// **'¿Seguro que desea eliminar el evento {name}?'**
+  /// **'Â¿Seguro que desea eliminar el evento {name}?'**
   String adminDeleteEventConfirmDesc(String name);
 
   /// No description provided for @adminDeleteEventSuccess.
@@ -9107,7 +9107,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminHourlyDistributionReal.
   ///
   /// In es, this message translates to:
-  /// **'Distribución Real'**
+  /// **'DistribuciÃ³n Real'**
   String get adminHourlyDistributionReal;
 
   /// No description provided for @adminHourlyDistributionAvg.
@@ -9143,7 +9143,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminEventMetricsTitle.
   ///
   /// In es, this message translates to:
-  /// **'Métricas de Eventos'**
+  /// **'MÃ©tricas de Eventos'**
   String get adminEventMetricsTitle;
 
   /// No description provided for @adminTotalEvents.
@@ -9179,7 +9179,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminGatewayFeeTitle.
   ///
   /// In es, this message translates to:
-  /// **'Comisión de Pasarela'**
+  /// **'ComisiÃ³n de Pasarela'**
   String get adminGatewayFeeTitle;
 
   /// No description provided for @adminRechargeButtonTitle.
@@ -9191,19 +9191,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminMerchandiseStoreTitle.
   ///
   /// In es, this message translates to:
-  /// **'Tienda de Mercancía'**
+  /// **'Tienda de MercancÃ­a'**
   String get adminMerchandiseStoreTitle;
 
   /// No description provided for @adminPaymentMethodsTitle.
   ///
   /// In es, this message translates to:
-  /// **'Métodos de Pago'**
+  /// **'MÃ©todos de Pago'**
   String get adminPaymentMethodsTitle;
 
   /// No description provided for @adminPagoMovilTitle.
   ///
   /// In es, this message translates to:
-  /// **'Datos de Pago Móvil'**
+  /// **'Datos de Pago MÃ³vil'**
   String get adminPagoMovilTitle;
 
   /// No description provided for @adminVersionControlTitle.
@@ -9227,31 +9227,31 @@ abstract class AppLocalizations {
   /// No description provided for @adminPaymentMethodsUpdated.
   ///
   /// In es, this message translates to:
-  /// **'Métodos de pago actualizados'**
+  /// **'MÃ©todos de pago actualizados'**
   String get adminPaymentMethodsUpdated;
 
   /// No description provided for @adminPaymentMethodsUpdateError.
   ///
   /// In es, this message translates to:
-  /// **'Error al actualizar métodos de pago'**
+  /// **'Error al actualizar mÃ©todos de pago'**
   String get adminPaymentMethodsUpdateError;
 
   /// No description provided for @adminInvalidFormat.
   ///
   /// In es, this message translates to:
-  /// **'Formato inválido'**
+  /// **'Formato invÃ¡lido'**
   String get adminInvalidFormat;
 
   /// No description provided for @adminVersionConfigUpdated.
   ///
   /// In es, this message translates to:
-  /// **'Configuración de versión actualizada'**
+  /// **'ConfiguraciÃ³n de versiÃ³n actualizada'**
   String get adminVersionConfigUpdated;
 
   /// No description provided for @adminVersionConfigUpdateError.
   ///
   /// In es, this message translates to:
-  /// **'Error al actualizar configuración de versión'**
+  /// **'Error al actualizar configuraciÃ³n de versiÃ³n'**
   String get adminVersionConfigUpdateError;
 
   /// No description provided for @adminRechargeEnabled.
@@ -9293,31 +9293,31 @@ abstract class AppLocalizations {
   /// No description provided for @adminMinigameTimeInvalid.
   ///
   /// In es, this message translates to:
-  /// **'Tiempos de minijuego inválidos'**
+  /// **'Tiempos de minijuego invÃ¡lidos'**
   String get adminMinigameTimeInvalid;
 
   /// No description provided for @adminConfigSavedSuccess.
   ///
   /// In es, this message translates to:
-  /// **'Configuración guardada'**
+  /// **'ConfiguraciÃ³n guardada'**
   String get adminConfigSavedSuccess;
 
   /// No description provided for @adminConfigSavedError.
   ///
   /// In es, this message translates to:
-  /// **'Error al guardar configuración'**
+  /// **'Error al guardar configuraciÃ³n'**
   String get adminConfigSavedError;
 
   /// No description provided for @adminGlobalConfigTitle.
   ///
   /// In es, this message translates to:
-  /// **'Configuración Global'**
+  /// **'ConfiguraciÃ³n Global'**
   String get adminGlobalConfigTitle;
 
   /// No description provided for @adminGlobalConfigSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Ajustes del sistema y parámetros generales'**
+  /// **'Ajustes del sistema y parÃ¡metros generales'**
   String get adminGlobalConfigSubtitle;
 
   /// No description provided for @adminExpandAll.
@@ -9335,13 +9335,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminSearchSectionHint.
   ///
   /// In es, this message translates to:
-  /// **'Buscar sección...'**
+  /// **'Buscar secciÃ³n...'**
   String get adminSearchSectionHint;
 
   /// No description provided for @adminSaveConfig.
   ///
   /// In es, this message translates to:
-  /// **'Guardar Configuración'**
+  /// **'Guardar ConfiguraciÃ³n'**
   String get adminSaveConfig;
 
   /// No description provided for @adminExchangeRateDesc.
@@ -9353,13 +9353,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminEnterValidValue.
   ///
   /// In es, this message translates to:
-  /// **'Ingrese un valor válido'**
+  /// **'Ingrese un valor vÃ¡lido'**
   String get adminEnterValidValue;
 
   /// No description provided for @adminGatewayFeeDesc.
   ///
   /// In es, this message translates to:
-  /// **'Porcentaje de comisión cobrado por la pasarela de pagos.'**
+  /// **'Porcentaje de comisiÃ³n cobrado por la pasarela de pagos.'**
   String get adminGatewayFeeDesc;
 
   /// No description provided for @adminGatewayFeeWarning.
@@ -9395,13 +9395,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminStoreVisibilityControl.
   ///
   /// In es, this message translates to:
-  /// **'Controla si los usuarios ven la pestaña de tienda.'**
+  /// **'Controla si los usuarios ven la pestaÃ±a de tienda.'**
   String get adminStoreVisibilityControl;
 
   /// No description provided for @adminEnableDisableMethods.
   ///
   /// In es, this message translates to:
-  /// **'Habilitar/Deshabilitar Métodos'**
+  /// **'Habilitar/Deshabilitar MÃ©todos'**
   String get adminEnableDisableMethods;
 
   /// No description provided for @adminPurchaseFlow.
@@ -9419,55 +9419,55 @@ abstract class AppLocalizations {
   /// No description provided for @adminPagoMovilDataDesc.
   ///
   /// In es, this message translates to:
-  /// **'Datos para que los usuarios realicen el pago móvil.'**
+  /// **'Datos para que los usuarios realicen el pago mÃ³vil.'**
   String get adminPagoMovilDataDesc;
 
   /// No description provided for @adminBankCodeLabel.
   ///
   /// In es, this message translates to:
-  /// **'Código del Banco'**
+  /// **'CÃ³digo del Banco'**
   String get adminBankCodeLabel;
 
   /// No description provided for @adminIdCardLabel.
   ///
   /// In es, this message translates to:
-  /// **'Cédula/RIF'**
+  /// **'CÃ©dula/RIF'**
   String get adminIdCardLabel;
 
   /// No description provided for @adminPhoneLabel.
   ///
   /// In es, this message translates to:
-  /// **'Teléfono'**
+  /// **'TelÃ©fono'**
   String get adminPhoneLabel;
 
   /// No description provided for @adminVersionInfoDesc.
   ///
   /// In es, this message translates to:
-  /// **'Control de la versión mínima requerida para jugar.'**
+  /// **'Control de la versiÃ³n mÃ­nima requerida para jugar.'**
   String get adminVersionInfoDesc;
 
   /// No description provided for @adminPublishedVersion.
   ///
   /// In es, this message translates to:
-  /// **'Versión Publicada'**
+  /// **'VersiÃ³n Publicada'**
   String get adminPublishedVersion;
 
   /// No description provided for @adminPublishedVersionDesc.
   ///
   /// In es, this message translates to:
-  /// **'Última versión disponible en tiendas.'**
+  /// **'Ãšltima versiÃ³n disponible en tiendas.'**
   String get adminPublishedVersionDesc;
 
   /// No description provided for @adminMinVersionRequired.
   ///
   /// In es, this message translates to:
-  /// **'Versión Mínima'**
+  /// **'VersiÃ³n MÃ­nima'**
   String get adminMinVersionRequired;
 
   /// No description provided for @adminMinVersionDesc.
   ///
   /// In es, this message translates to:
-  /// **'Los usuarios por debajo de esta versión serán bloqueados.'**
+  /// **'Los usuarios por debajo de esta versiÃ³n serÃ¡n bloqueados.'**
   String get adminMinVersionDesc;
 
   /// No description provided for @adminApkUrlLabel.
@@ -9521,13 +9521,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminSaveVersion.
   ///
   /// In es, this message translates to:
-  /// **'Guardar Versión'**
+  /// **'Guardar VersiÃ³n'**
   String get adminSaveVersion;
 
   /// No description provided for @adminPowerPricesDesc.
   ///
   /// In es, this message translates to:
-  /// **'Costo base en créditos para cada poder.'**
+  /// **'Costo base en crÃ©ditos para cada poder.'**
   String get adminPowerPricesDesc;
 
   /// No description provided for @adminSecondsHint.
@@ -9539,13 +9539,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminMinigameTimingDesc.
   ///
   /// In es, this message translates to:
-  /// **'Tiempo mínimo de espera para completar minijuegos por dificultad.'**
+  /// **'Tiempo mÃ­nimo de espera para completar minijuegos por dificultad.'**
   String get adminMinigameTimingDesc;
 
   /// No description provided for @adminEnableMinTimings.
   ///
   /// In es, this message translates to:
-  /// **'Habilitar Validación de Tiempo'**
+  /// **'Habilitar ValidaciÃ³n de Tiempo'**
   String get adminEnableMinTimings;
 
   /// No description provided for @adminValidationActive.
@@ -9563,7 +9563,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminEasy.
   ///
   /// In es, this message translates to:
-  /// **'Fácil'**
+  /// **'FÃ¡cil'**
   String get adminEasy;
 
   /// No description provided for @adminMedium.
@@ -9575,7 +9575,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminHard.
   ///
   /// In es, this message translates to:
-  /// **'Difícil'**
+  /// **'DifÃ­cil'**
   String get adminHard;
 
   /// No description provided for @adminApproveRegistrationTitle.
@@ -9593,13 +9593,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminApproveRegistrationConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Desea aprobar el registro de {user}?'**
+  /// **'Â¿Desea aprobar el registro de {user}?'**
   String adminApproveRegistrationConfirm(String user);
 
   /// No description provided for @adminRejectRegistrationConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Desea rechazar el registro de {user}?'**
+  /// **'Â¿Desea rechazar el registro de {user}?'**
   String adminRejectRegistrationConfirm(String user);
 
   /// No description provided for @adminFilterChipPending.
@@ -9707,7 +9707,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminConfigSaved.
   ///
   /// In es, this message translates to:
-  /// **'Configuración guardada'**
+  /// **'ConfiguraciÃ³n guardada'**
   String get adminConfigSaved;
 
   /// No description provided for @adminErrorSaving.
@@ -9725,7 +9725,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminGenerationFailed.
   ///
   /// In es, this message translates to:
-  /// **'Fallo en la generación'**
+  /// **'Fallo en la generaciÃ³n'**
   String get adminGenerationFailed;
 
   /// No description provided for @adminNetworkError.
@@ -9737,13 +9737,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminOnlineAutomationTitle.
   ///
   /// In es, this message translates to:
-  /// **'Automatización Online'**
+  /// **'AutomatizaciÃ³n Online'**
   String get adminOnlineAutomationTitle;
 
   /// No description provided for @adminOnlineAutomationSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Programación de eventos automáticos'**
+  /// **'ProgramaciÃ³n de eventos automÃ¡ticos'**
   String get adminOnlineAutomationSubtitle;
 
   /// No description provided for @adminGenerateNow.
@@ -9755,37 +9755,37 @@ abstract class AppLocalizations {
   /// No description provided for @adminAutomationActive.
   ///
   /// In es, this message translates to:
-  /// **'Automatización Activa'**
+  /// **'AutomatizaciÃ³n Activa'**
   String get adminAutomationActive;
 
   /// No description provided for @adminAutomationDisabled.
   ///
   /// In es, this message translates to:
-  /// **'Automatización Desactivada'**
+  /// **'AutomatizaciÃ³n Desactivada'**
   String get adminAutomationDisabled;
 
   /// No description provided for @adminAutomationDesc.
   ///
   /// In es, this message translates to:
-  /// **'Si está activa, el sistema generará eventos automáticamente.'**
+  /// **'Si estÃ¡ activa, el sistema generarÃ¡ eventos automÃ¡ticamente.'**
   String get adminAutomationDesc;
 
   /// No description provided for @adminCreationModeTitle.
   ///
   /// In es, this message translates to:
-  /// **'Modo de Creación'**
+  /// **'Modo de CreaciÃ³n'**
   String get adminCreationModeTitle;
 
   /// No description provided for @adminCreationModeDesc.
   ///
   /// In es, this message translates to:
-  /// **'Cómo se deben crear los nuevos eventos.'**
+  /// **'CÃ³mo se deben crear los nuevos eventos.'**
   String get adminCreationModeDesc;
 
   /// No description provided for @adminAutomaticLabel.
   ///
   /// In es, this message translates to:
-  /// **'Automático'**
+  /// **'AutomÃ¡tico'**
   String get adminAutomaticLabel;
 
   /// No description provided for @adminScheduledLabel.
@@ -9815,13 +9815,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminNextEventLabel.
   ///
   /// In es, this message translates to:
-  /// **'Próximo evento: {time}'**
+  /// **'PrÃ³ximo evento: {time}'**
   String adminNextEventLabel(String time);
 
   /// No description provided for @adminGenerationParamsTitle.
   ///
   /// In es, this message translates to:
-  /// **'Parámetros de Generación'**
+  /// **'ParÃ¡metros de GeneraciÃ³n'**
   String get adminGenerationParamsTitle;
 
   /// No description provided for @adminIntervalMinutesLabel.
@@ -9893,13 +9893,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminMerchRedemptionsTab.
   ///
   /// In es, this message translates to:
-  /// **'Canjes de Mercancía'**
+  /// **'Canjes de MercancÃ­a'**
   String get adminMerchRedemptionsTab;
 
   /// No description provided for @adminImageTooLarge.
   ///
   /// In es, this message translates to:
-  /// **'Imagen demasiado grande (máx 2MB)'**
+  /// **'Imagen demasiado grande (mÃ¡x 2MB)'**
   String get adminImageTooLarge;
 
   /// No description provided for @adminImageSelectError.
@@ -9947,7 +9947,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminBrandLogoDesc.
   ///
   /// In es, this message translates to:
-  /// **'Logo que aparece en menús'**
+  /// **'Logo que aparece en menÃºs'**
   String get adminBrandLogoDesc;
 
   /// No description provided for @adminAdBannerLabel.
@@ -9965,7 +9965,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminCriticalRequirement.
   ///
   /// In es, this message translates to:
-  /// **'REQUISITO CRÍTICO'**
+  /// **'REQUISITO CRÃTICO'**
   String get adminCriticalRequirement;
 
   /// No description provided for @adminMinigamePngRequirement.
@@ -10013,7 +10013,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminDeleteSponsorConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Desea eliminar a {name}?'**
+  /// **'Â¿Desea eliminar a {name}?'**
   String adminDeleteSponsorConfirm(String name);
 
   /// No description provided for @adminErrorDeletingSponsor.
@@ -10031,13 +10031,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminVerifyAndCreditDesc.
   ///
   /// In es, this message translates to:
-  /// **'Verifica el pago en Stripe y acredita los tréboles'**
+  /// **'Verifica el pago en Stripe y acredita los trÃ©boles'**
   String get adminVerifyAndCreditDesc;
 
   /// No description provided for @adminVerifyStripeWarning.
   ///
   /// In es, this message translates to:
-  /// **'Atención: Verifica cuidadosamente en el dashboard de Stripe'**
+  /// **'AtenciÃ³n: Verifica cuidadosamente en el dashboard de Stripe'**
   String get adminVerifyStripeWarning;
 
   /// No description provided for @adminVerifyingStripe.
@@ -10055,7 +10055,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminStripeFailed.
   ///
   /// In es, this message translates to:
-  /// **'Verificación de Stripe fallida'**
+  /// **'VerificaciÃ³n de Stripe fallida'**
   String get adminStripeFailed;
 
   /// No description provided for @adminStripeStatus.
@@ -10073,7 +10073,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminLongPressCopy.
   ///
   /// In es, this message translates to:
-  /// **'Mantén presionado para copiar'**
+  /// **'MantÃ©n presionado para copiar'**
   String get adminLongPressCopy;
 
   /// No description provided for @adminCloseLabel.
@@ -10187,13 +10187,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminStripeOrdersTitle.
   ///
   /// In es, this message translates to:
-  /// **'Órdenes de Stripe'**
+  /// **'Ã“rdenes de Stripe'**
   String get adminStripeOrdersTitle;
 
   /// No description provided for @adminUserManagementTitle.
   ///
   /// In es, this message translates to:
-  /// **'Gestión de Usuarios'**
+  /// **'GestiÃ³n de Usuarios'**
   String get adminUserManagementTitle;
 
   /// No description provided for @adminSearchUserHint.
@@ -10295,7 +10295,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminDeleteUserConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Está seguro de eliminar a {name}?'**
+  /// **'Â¿EstÃ¡ seguro de eliminar a {name}?'**
   String adminDeleteUserConfirm(String name);
 
   /// No description provided for @adminDeleteUserSuccess.
@@ -10379,13 +10379,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminMixerPerfect.
   ///
   /// In es, this message translates to:
-  /// **'¡Perfecto! Has dominado la mezcla.'**
+  /// **'Â¡Perfecto! Has dominado la mezcla.'**
   String get adminMixerPerfect;
 
   /// No description provided for @adminNeonMixologyTitle.
   ///
   /// In es, this message translates to:
-  /// **'Configuración: Neon Mixology'**
+  /// **'ConfiguraciÃ³n: Neon Mixology'**
   String get adminNeonMixologyTitle;
 
   /// No description provided for @adminMinigameSettings.
@@ -10397,7 +10397,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminTimeLimitLabel.
   ///
   /// In es, this message translates to:
-  /// **'Límite de tiempo: {seconds}s'**
+  /// **'LÃ­mite de tiempo: {seconds}s'**
   String adminTimeLimitLabel(int seconds);
 
   /// No description provided for @adminTestMixerButton.
@@ -10409,13 +10409,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminMixerDescription.
   ///
   /// In es, this message translates to:
-  /// **'En este minijuego, los jugadores deben mezclar colores básicos para igualar el cóctel objetivo.'**
+  /// **'En este minijuego, los jugadores deben mezclar colores bÃ¡sicos para igualar el cÃ³ctel objetivo.'**
   String get adminMixerDescription;
 
   /// No description provided for @adminSequenceConfigTitle.
   ///
   /// In es, this message translates to:
-  /// **'Configuración: Secuencia'**
+  /// **'ConfiguraciÃ³n: Secuencia'**
   String get adminSequenceConfigTitle;
 
   /// No description provided for @adminSequenceLengthLabel.
@@ -10433,7 +10433,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminMinigameSuccess.
   ///
   /// In es, this message translates to:
-  /// **'¡Minijuego completado!'**
+  /// **'Â¡Minijuego completado!'**
   String get adminMinigameSuccess;
 
   /// No description provided for @adminBanUserTitle.
@@ -10445,7 +10445,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminBanUserConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro que deseas {action} a {name}?'**
+  /// **'Â¿EstÃ¡s seguro que deseas {action} a {name}?'**
   String adminBanUserConfirm(String action, String name);
 
   /// No description provided for @adminBanUserSuccess.
@@ -10487,7 +10487,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminChangeRoleConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Cambiar rol de {name} a {role}?'**
+  /// **'Â¿Cambiar rol de {name} a {role}?'**
   String adminChangeRoleConfirm(String name, String role);
 
   /// No description provided for @adminChangeRoleSuccess.
@@ -10499,7 +10499,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminEnterValidRate.
   ///
   /// In es, this message translates to:
-  /// **'Ingresa una tasa válida'**
+  /// **'Ingresa una tasa vÃ¡lida'**
   String get adminEnterValidRate;
 
   /// No description provided for @adminRateUpdated.
@@ -10535,19 +10535,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminReceptionSimulation.
   ///
   /// In es, this message translates to:
-  /// **'Simulación de recepción'**
+  /// **'SimulaciÃ³n de recepciÃ³n'**
   String get adminReceptionSimulation;
 
   /// No description provided for @adminInvalidCloversCost.
   ///
   /// In es, this message translates to:
-  /// **'Costo inválido'**
+  /// **'Costo invÃ¡lido'**
   String get adminInvalidCloversCost;
 
   /// No description provided for @adminInvalidUsdAmount.
   ///
   /// In es, this message translates to:
-  /// **'Monto USD inválido'**
+  /// **'Monto USD invÃ¡lido'**
   String get adminInvalidUsdAmount;
 
   /// No description provided for @adminWithdrawalPlansTitle.
@@ -10679,7 +10679,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminMethodLabel.
   ///
   /// In es, this message translates to:
-  /// **'Método'**
+  /// **'MÃ©todo'**
   String get adminMethodLabel;
 
   /// No description provided for @adminDateLabel.
@@ -10733,7 +10733,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSelectedLocation.
   ///
   /// In es, this message translates to:
-  /// **'Ubicación seleccionada'**
+  /// **'UbicaciÃ³n seleccionada'**
   String get adminSelectedLocation;
 
   /// No description provided for @adminDefaultMaxParticipants.
@@ -10745,7 +10745,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In es, this message translates to:
-  /// **'¡TE HAN CEGADO!'**
+  /// **'Â¡TE HAN CEGADO!'**
   String get youHaveBeenBlinded;
 
   /// No description provided for @shieldActive.
@@ -10757,25 +10757,25 @@ abstract class AppLocalizations {
   /// No description provided for @lifeStolenFromYou.
   ///
   /// In es, this message translates to:
-  /// **'¡TE HA ROBADO UNA VIDA!'**
+  /// **'Â¡TE HA ROBADO UNA VIDA!'**
   String get lifeStolenFromYou;
 
   /// No description provided for @sabotageSuccessful.
   ///
   /// In es, this message translates to:
-  /// **'¡SABOTAJE EXITOSO!'**
+  /// **'Â¡SABOTAJE EXITOSO!'**
   String get sabotageSuccessful;
 
   /// No description provided for @noLivesToSteal.
   ///
   /// In es, this message translates to:
-  /// **'¡No tiene vidas que robar!'**
+  /// **'Â¡No tiene vidas que robar!'**
   String get noLivesToSteal;
 
   /// No description provided for @shieldActiveSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'El objetivo tenía un escudo activo'**
+  /// **'El objetivo tenÃ­a un escudo activo'**
   String get shieldActiveSubtitle;
 
   /// No description provided for @reverse.
@@ -10787,7 +10787,7 @@ abstract class AppLocalizations {
   /// No description provided for @returnFrom.
   ///
   /// In es, this message translates to:
-  /// **'DEVOLUCIÓN DE:'**
+  /// **'DEVOLUCIÃ“N DE:'**
   String get returnFrom;
 
   /// No description provided for @aRival.
@@ -10799,13 +10799,13 @@ abstract class AppLocalizations {
   /// No description provided for @youSufferYourPower.
   ///
   /// In es, this message translates to:
-  /// **'¡SUFRES TU PODER!'**
+  /// **'Â¡SUFRES TU PODER!'**
   String get youSufferYourPower;
 
   /// No description provided for @reverseSuccessful.
   ///
   /// In es, this message translates to:
-  /// **'¡REBOTE EXITOSO!'**
+  /// **'Â¡REBOTE EXITOSO!'**
   String get reverseSuccessful;
 
   /// No description provided for @returnedAttackTo.
@@ -10817,13 +10817,13 @@ abstract class AppLocalizations {
   /// No description provided for @keepPlaying.
   ///
   /// In es, this message translates to:
-  /// **'¡Sigue jugando!'**
+  /// **'Â¡Sigue jugando!'**
   String get keepPlaying;
 
   /// No description provided for @cloversObtained.
   ///
   /// In es, this message translates to:
-  /// **'TRÉBOLES OBTENIDOS'**
+  /// **'TRÃ‰BOLES OBTENIDOS'**
   String get cloversObtained;
 
   /// No description provided for @invisibilityMode.
@@ -10835,19 +10835,19 @@ abstract class AppLocalizations {
   /// No description provided for @returnActive.
   ///
   /// In es, this message translates to:
-  /// **'🔄 Devolución activa'**
+  /// **'ðŸ”„ DevoluciÃ³n activa'**
   String get returnActive;
 
   /// No description provided for @congratulationsWinner.
   ///
   /// In es, this message translates to:
-  /// **'¡FELICIDADES {name}!'**
+  /// **'Â¡FELICIDADES {name}!'**
   String congratulationsWinner(String name);
 
   /// No description provided for @allCloversCollected.
   ///
   /// In es, this message translates to:
-  /// **'Ha recolectado TODOS los tréboles'**
+  /// **'Ha recolectado TODOS los trÃ©boles'**
   String get allCloversCollected;
 
   /// No description provided for @rankingTitle.
@@ -10859,7 +10859,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreCluesCompleted.
   ///
   /// In es, this message translates to:
-  /// **'Más pistas completadas'**
+  /// **'MÃ¡s pistas completadas'**
   String get moreCluesCompleted;
 
   /// No description provided for @loadingRanking.
@@ -10883,7 +10883,7 @@ abstract class AppLocalizations {
   /// No description provided for @validatePagoMovil.
   ///
   /// In es, this message translates to:
-  /// **'Validar Pago Móvil'**
+  /// **'Validar Pago MÃ³vil'**
   String get validatePagoMovil;
 
   /// No description provided for @amountLabel.
@@ -10907,13 +10907,13 @@ abstract class AppLocalizations {
   /// No description provided for @cedulaLabel.
   ///
   /// In es, this message translates to:
-  /// **'Cédula'**
+  /// **'CÃ©dula'**
   String get cedulaLabel;
 
   /// No description provided for @phoneLabel.
   ///
   /// In es, this message translates to:
-  /// **'Teléfono'**
+  /// **'TelÃ©fono'**
   String get phoneLabel;
 
   /// No description provided for @copyData.
@@ -10931,19 +10931,19 @@ abstract class AppLocalizations {
   /// No description provided for @pagoMovilIssuer.
   ///
   /// In es, this message translates to:
-  /// **'PAGO MÓVIL EMISOR'**
+  /// **'PAGO MÃ“VIL EMISOR'**
   String get pagoMovilIssuer;
 
   /// No description provided for @addNew.
   ///
   /// In es, this message translates to:
-  /// **'Añadir nuevo'**
+  /// **'AÃ±adir nuevo'**
   String get addNew;
 
   /// No description provided for @noPagoMovilRegistered.
   ///
   /// In es, this message translates to:
-  /// **'No tienes pago móvil registrado'**
+  /// **'No tienes pago mÃ³vil registrado'**
   String get noPagoMovilRegistered;
 
   /// No description provided for @aPlayer.
@@ -10979,13 +10979,13 @@ abstract class AppLocalizations {
   /// No description provided for @unbanConfirmation.
   ///
   /// In es, this message translates to:
-  /// **'¿Permitir el acceso nuevamente a este usuario a esta competencia?'**
+  /// **'Â¿Permitir el acceso nuevamente a este usuario a esta competencia?'**
   String get unbanConfirmation;
 
   /// No description provided for @banConfirmation.
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro? El usuario será expulsado de esta competencia.'**
+  /// **'Â¿EstÃ¡s seguro? El usuario serÃ¡ expulsado de esta competencia.'**
   String get banConfirmation;
 
   /// No description provided for @userUnbannedMsg.
@@ -11015,49 +11015,49 @@ abstract class AppLocalizations {
   /// No description provided for @approvedAndCharged.
   ///
   /// In es, this message translates to:
-  /// **'✅ Aprobado y cobrado: {amount} '**
+  /// **'âœ… Aprobado y cobrado: {amount} '**
   String approvedAndCharged(String amount);
 
   /// No description provided for @approvedFreeEvent.
   ///
   /// In es, this message translates to:
-  /// **'✅ Aprobado (evento gratuito)'**
+  /// **'âœ… Aprobado (evento gratuito)'**
   String get approvedFreeEvent;
 
   /// No description provided for @insufficientUserBalance.
   ///
   /// In es, this message translates to:
-  /// **'❌ Saldo insuficiente del usuario'**
+  /// **'âŒ Saldo insuficiente del usuario'**
   String get insufficientUserBalance;
 
   /// No description provided for @tapToAddOne.
   ///
   /// In es, this message translates to:
-  /// **'Toca para añadir uno'**
+  /// **'Toca para aÃ±adir uno'**
   String get tapToAddOne;
 
   /// No description provided for @last4DigitsReference.
   ///
   /// In es, this message translates to:
-  /// **'Últimos 4 dígitos de la referencia'**
+  /// **'Ãšltimos 4 dÃ­gitos de la referencia'**
   String get last4DigitsReference;
 
   /// No description provided for @enterLast4Digits.
   ///
   /// In es, this message translates to:
-  /// **'Ingresa los últimos 4 dígitos'**
+  /// **'Ingresa los Ãºltimos 4 dÃ­gitos'**
   String get enterLast4Digits;
 
   /// No description provided for @mustEnter4Digits.
   ///
   /// In es, this message translates to:
-  /// **'Debes ingresar 4 dígitos'**
+  /// **'Debes ingresar 4 dÃ­gitos'**
   String get mustEnter4Digits;
 
   /// No description provided for @validateWithCedula.
   ///
   /// In es, this message translates to:
-  /// **'Validar con cédula'**
+  /// **'Validar con cÃ©dula'**
   String get validateWithCedula;
 
   /// No description provided for @validatePayment.
@@ -11069,13 +11069,13 @@ abstract class AppLocalizations {
   /// No description provided for @paymentNotFound.
   ///
   /// In es, this message translates to:
-  /// **'No se encontró un pago con esos datos. Verifica la referencia y el teléfono.'**
+  /// **'No se encontrÃ³ un pago con esos datos. Verifica la referencia y el telÃ©fono.'**
   String get paymentNotFound;
 
   /// No description provided for @paymentFoundNotProcessed.
   ///
   /// In es, this message translates to:
-  /// **'Pago encontrado pero aún no procesado. Intenta de nuevo en unos minutos.'**
+  /// **'Pago encontrado pero aÃºn no procesado. Intenta de nuevo en unos minutos.'**
   String get paymentFoundNotProcessed;
 
   /// No description provided for @paymentAlreadyProcessed.
@@ -11093,13 +11093,13 @@ abstract class AppLocalizations {
   /// No description provided for @noCedulaInProfile.
   ///
   /// In es, this message translates to:
-  /// **'No tienes cédula registrada en tu perfil.'**
+  /// **'No tienes cÃ©dula registrada en tu perfil.'**
   String get noCedulaInProfile;
 
   /// No description provided for @selectAPagoMovil.
   ///
   /// In es, this message translates to:
-  /// **'Selecciona un pago móvil'**
+  /// **'Selecciona un pago mÃ³vil'**
   String get selectAPagoMovil;
 
   /// No description provided for @validationError.
@@ -11111,19 +11111,19 @@ abstract class AppLocalizations {
   /// No description provided for @errorInPayment.
   ///
   /// In es, this message translates to:
-  /// **'❌ Error en el pago: {error}'**
+  /// **'âŒ Error en el pago: {error}'**
   String errorInPayment(String error);
 
   /// No description provided for @requestNotPending.
   ///
   /// In es, this message translates to:
-  /// **'⚠️ La solicitud ya no está pendiente ({status})'**
+  /// **'âš ï¸ La solicitud ya no estÃ¡ pendiente ({status})'**
   String requestNotPending(String status);
 
   /// No description provided for @requestNotFound.
   ///
   /// In es, this message translates to:
-  /// **'⚠️ Solicitud no encontrada'**
+  /// **'âš ï¸ Solicitud no encontrada'**
   String get requestNotFound;
 
   /// No description provided for @errorApproving.
@@ -11153,7 +11153,7 @@ abstract class AppLocalizations {
   /// No description provided for @maxLivesNote.
   ///
   /// In es, this message translates to:
-  /// **'Máximo: 3 vidas'**
+  /// **'MÃ¡ximo: 3 vidas'**
   String get maxLivesNote;
 
   /// No description provided for @affectPlayer.
@@ -11165,7 +11165,7 @@ abstract class AppLocalizations {
   /// No description provided for @powerAppliedTo.
   ///
   /// In es, this message translates to:
-  /// **'⚡ {power} aplicado a {player}'**
+  /// **'âš¡ {power} aplicado a {player}'**
   String powerAppliedTo(String power, String player);
 
   /// No description provided for @suspendedStatus.
@@ -11189,25 +11189,25 @@ abstract class AppLocalizations {
   /// No description provided for @updateSuccessful.
   ///
   /// In es, this message translates to:
-  /// **'Actualización exitosa'**
+  /// **'ActualizaciÃ³n exitosa'**
   String get updateSuccessful;
 
   /// No description provided for @searchAddressHint.
   ///
   /// In es, this message translates to:
-  /// **'Buscar dirección...'**
+  /// **'Buscar direcciÃ³n...'**
   String get searchAddressHint;
 
   /// No description provided for @selectLocationWithinCountryError.
   ///
   /// In es, this message translates to:
-  /// **'Selecciona una ubicación dentro del país'**
+  /// **'Selecciona una ubicaciÃ³n dentro del paÃ­s'**
   String get selectLocationWithinCountryError;
 
   /// No description provided for @selectThisLocationButton.
   ///
   /// In es, this message translates to:
-  /// **'SELECCIONAR ESTA UBICACIÓN'**
+  /// **'SELECCIONAR ESTA UBICACIÃ“N'**
   String get selectThisLocationButton;
 
   /// No description provided for @liveBetsPotTitle.
@@ -11231,13 +11231,13 @@ abstract class AppLocalizations {
   /// No description provided for @noBetsYet.
   ///
   /// In es, this message translates to:
-  /// **'Sin apuestas aún'**
+  /// **'Sin apuestas aÃºn'**
   String get noBetsYet;
 
   /// No description provided for @betOnLabel.
   ///
   /// In es, this message translates to:
-  /// **'Apostó a'**
+  /// **'ApostÃ³ a'**
   String get betOnLabel;
 
   /// No description provided for @racerLabel.
@@ -11255,7 +11255,7 @@ abstract class AppLocalizations {
   /// No description provided for @bettingCommissionLabel.
   ///
   /// In es, this message translates to:
-  /// **'Comisión de Apuestas'**
+  /// **'ComisiÃ³n de Apuestas'**
   String get bettingCommissionLabel;
 
   /// No description provided for @bettingBreakdownTitle.
@@ -11273,25 +11273,25 @@ abstract class AppLocalizations {
   /// No description provided for @wonLabel.
   ///
   /// In es, this message translates to:
-  /// **'GANÓ'**
+  /// **'GANÃ“'**
   String get wonLabel;
 
   /// No description provided for @lostLabel.
   ///
   /// In es, this message translates to:
-  /// **'PERDIÓ'**
+  /// **'PERDIÃ“'**
   String get lostLabel;
 
   /// No description provided for @distributionPendingDesc.
   ///
   /// In es, this message translates to:
-  /// **'La distribución está pendiente hasta que termine la carrera'**
+  /// **'La distribuciÃ³n estÃ¡ pendiente hasta que termine la carrera'**
   String get distributionPendingDesc;
 
   /// No description provided for @distributionInstructions.
   ///
   /// In es, this message translates to:
-  /// **'Instrucciones para la distribución'**
+  /// **'Instrucciones para la distribuciÃ³n'**
   String get distributionInstructions;
 
   /// No description provided for @loadingResultsError.
@@ -11321,7 +11321,7 @@ abstract class AppLocalizations {
   /// No description provided for @positionLabel.
   ///
   /// In es, this message translates to:
-  /// **'Posición #{rank}'**
+  /// **'PosiciÃ³n #{rank}'**
   String positionLabel(Object rank);
 
   /// No description provided for @betAmountLabelShort.
@@ -11363,7 +11363,7 @@ abstract class AppLocalizations {
   /// No description provided for @noEnrolledYet.
   ///
   /// In es, this message translates to:
-  /// **'Nadie inscrito aún.'**
+  /// **'Nadie inscrito aÃºn.'**
   String get noEnrolledYet;
 
   /// No description provided for @noCluesConfigured.
@@ -11399,7 +11399,7 @@ abstract class AppLocalizations {
   /// No description provided for @prizesConfigTitle.
   ///
   /// In es, this message translates to:
-  /// **'Configuración de Premios'**
+  /// **'ConfiguraciÃ³n de Premios'**
   String get prizesConfigTitle;
 
   /// No description provided for @winnersCountLabel.
@@ -11435,25 +11435,25 @@ abstract class AppLocalizations {
   /// No description provided for @qrStationTitle.
   ///
   /// In es, this message translates to:
-  /// **'Estación QR (Tablets)'**
+  /// **'EstaciÃ³n QR (Tablets)'**
   String get qrStationTitle;
 
   /// No description provided for @stationCodeLabel.
   ///
   /// In es, this message translates to:
-  /// **'Código de Estación'**
+  /// **'CÃ³digo de EstaciÃ³n'**
   String get stationCodeLabel;
 
   /// No description provided for @copyCodeButton.
   ///
   /// In es, this message translates to:
-  /// **'Copiar código'**
+  /// **'Copiar cÃ³digo'**
   String get copyCodeButton;
 
   /// No description provided for @codeCopiedMessage.
   ///
   /// In es, this message translates to:
-  /// **'Código copiado'**
+  /// **'CÃ³digo copiado'**
   String get codeCopiedMessage;
 
   /// No description provided for @noStoresRegistered.
@@ -11483,7 +11483,7 @@ abstract class AppLocalizations {
   /// No description provided for @titleLabel.
   ///
   /// In es, this message translates to:
-  /// **'Título'**
+  /// **'TÃ­tulo'**
   String get titleLabel;
 
   /// No description provided for @sponsorsLabel.
@@ -11531,13 +11531,13 @@ abstract class AppLocalizations {
   /// No description provided for @pinLabel.
   ///
   /// In es, this message translates to:
-  /// **'PIN (6 dígitos)'**
+  /// **'PIN (6 dÃ­gitos)'**
   String get pinLabel;
 
   /// No description provided for @mustBe6DigitsError.
   ///
   /// In es, this message translates to:
-  /// **'Debe tener 6 dígitos'**
+  /// **'Debe tener 6 dÃ­gitos'**
   String get mustBe6DigitsError;
 
   /// No description provided for @entryFeeLabel.
@@ -11573,7 +11573,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationNameLabel.
   ///
   /// In es, this message translates to:
-  /// **'Nombre de Ubicación'**
+  /// **'Nombre de UbicaciÃ³n'**
   String get locationNameLabel;
 
   /// No description provided for @storeQRLabel.
@@ -11585,19 +11585,19 @@ abstract class AppLocalizations {
   /// No description provided for @shareCodeWithOperatorsDesc.
   ///
   /// In es, this message translates to:
-  /// **'Comparte este código con los operadores de las tablets.'**
+  /// **'Comparte este cÃ³digo con los operadores de las tablets.'**
   String get shareCodeWithOperatorsDesc;
 
   /// No description provided for @generateCodeButton.
   ///
   /// In es, this message translates to:
-  /// **'Generar Código'**
+  /// **'Generar CÃ³digo'**
   String get generateCodeButton;
 
   /// No description provided for @regenerateCodeButton.
   ///
   /// In es, this message translates to:
-  /// **'Regenerar Código'**
+  /// **'Regenerar CÃ³digo'**
   String get regenerateCodeButton;
 
   /// No description provided for @saveChangesButton.
@@ -11645,7 +11645,7 @@ abstract class AppLocalizations {
   /// No description provided for @outOfLives.
   ///
   /// In es, this message translates to:
-  /// **'¡Te has quedado sin vidas!'**
+  /// **'Â¡Te has quedado sin vidas!'**
   String get outOfLives;
 
   /// No description provided for @buyLivesToContinue.
@@ -11675,13 +11675,13 @@ abstract class AppLocalizations {
   /// No description provided for @accountBlockedMsg.
   ///
   /// In es, this message translates to:
-  /// **'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.'**
+  /// **'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrÃ¡s participar en minijuegos durante este tiempo.'**
   String get accountBlockedMsg;
 
   /// No description provided for @protectYourself.
   ///
   /// In es, this message translates to:
-  /// **'PROTÉGETE'**
+  /// **'PROTÃ‰GETE'**
   String get protectYourself;
 
   /// No description provided for @noDefensePowers.
@@ -11699,19 +11699,19 @@ abstract class AppLocalizations {
   /// No description provided for @whoDoYouChoose.
   ///
   /// In es, this message translates to:
-  /// **'¿A QUIÉN ELIGES?'**
+  /// **'Â¿A QUIÃ‰N ELIGES?'**
   String get whoDoYouChoose;
 
   /// No description provided for @multiplePlayersSamePos.
   ///
   /// In es, this message translates to:
-  /// **'Varios jugadores en la misma posición'**
+  /// **'Varios jugadores en la misma posiciÃ³n'**
   String get multiplePlayersSamePos;
 
   /// No description provided for @leaderLabel.
   ///
   /// In es, this message translates to:
-  /// **'LÍDER'**
+  /// **'LÃDER'**
   String get leaderLabel;
 
   /// No description provided for @powerError.
@@ -11723,13 +11723,13 @@ abstract class AppLocalizations {
   /// No description provided for @eventFull.
   ///
   /// In es, this message translates to:
-  /// **'¡EVENTO LLENO!'**
+  /// **'Â¡EVENTO LLENO!'**
   String get eventFull;
 
   /// No description provided for @eventFullSpectatorDesc.
   ///
   /// In es, this message translates to:
-  /// **'No te preocupes, aún puedes vivir la experiencia desde el modo espectador.'**
+  /// **'No te preocupes, aÃºn puedes vivir la experiencia desde el modo espectador.'**
   String get eventFullSpectatorDesc;
 
   /// No description provided for @playerLabel.
@@ -11765,13 +11765,13 @@ abstract class AppLocalizations {
   /// No description provided for @you.
   ///
   /// In es, this message translates to:
-  /// **'Tú'**
+  /// **'TÃº'**
   String get you;
 
   /// No description provided for @visitShopToGetMore.
   ///
   /// In es, this message translates to:
-  /// **'Visita la tienda para obtener más'**
+  /// **'Visita la tienda para obtener mÃ¡s'**
   String get visitShopToGetMore;
 
   /// No description provided for @planTitle.
@@ -11831,19 +11831,19 @@ abstract class AppLocalizations {
   /// No description provided for @platformFeeLabel.
   ///
   /// In es, this message translates to:
-  /// **'Comisión Plataforma'**
+  /// **'ComisiÃ³n Plataforma'**
   String get platformFeeLabel;
 
   /// No description provided for @distributionLabel.
   ///
   /// In es, this message translates to:
-  /// **'Distribución'**
+  /// **'DistribuciÃ³n'**
   String get distributionLabel;
 
   /// No description provided for @distributionDesc.
   ///
   /// In es, this message translates to:
-  /// **'Cómo se reparten los premios entre los ganadores'**
+  /// **'CÃ³mo se reparten los premios entre los ganadores'**
   String get distributionDesc;
 
   /// No description provided for @addStoreButton.
@@ -11873,13 +11873,13 @@ abstract class AppLocalizations {
   /// No description provided for @confirmDeleteStoreTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿Eliminar Tienda?'**
+  /// **'Â¿Eliminar Tienda?'**
   String get confirmDeleteStoreTitle;
 
   /// No description provided for @confirmDeleteStoreMessage.
   ///
   /// In es, this message translates to:
-  /// **'¿Estás seguro de que deseas eliminar esta tienda?'**
+  /// **'Â¿EstÃ¡s seguro de que deseas eliminar esta tienda?'**
   String get confirmDeleteStoreMessage;
 
   /// No description provided for @deleteButton.
@@ -11921,7 +11921,7 @@ abstract class AppLocalizations {
   /// No description provided for @myself.
   ///
   /// In es, this message translates to:
-  /// **'Mí mismo'**
+  /// **'MÃ­ mismo'**
   String get myself;
 
   /// No description provided for @loadingRivalsError.
@@ -11933,7 +11933,7 @@ abstract class AppLocalizations {
   /// No description provided for @debugInfo.
   ///
   /// In es, this message translates to:
-  /// **'Información de Depuración'**
+  /// **'InformaciÃ³n de DepuraciÃ³n'**
   String get debugInfo;
 
   /// No description provided for @okButton.
@@ -11947,6 +11947,420 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pasarela'**
   String get gatewayLabel;
+
+  /// No description provided for @cloversUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'trÃ©boles'**
+  String get cloversUnit;
+
+  /// No description provided for @bsUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'Bs'**
+  String get bsUnit;
+
+  /// No description provided for @bankPrefix.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco'**
+  String get bankPrefix;
+
+  /// No description provided for @emptyPaymentResponseError.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuesta vacÃ­a del servicio de pagos'**
+  String get emptyPaymentResponseError;
+
+  /// No description provided for @paymentServiceNotConfigured.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio de pagos no configurado'**
+  String get paymentServiceNotConfigured;
+
+  /// No description provided for @spanish.
+  ///
+  /// In es, this message translates to:
+  /// **'EspaÃ±ol'**
+  String get spanish;
+
+  /// No description provided for @english.
+  ///
+  /// In es, this message translates to:
+  /// **'InglÃ©s'**
+  String get english;
+
+  /// No description provided for @criticalErrorLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Error crÃ­tico'**
+  String get criticalErrorLabel;
+
+  /// No description provided for @adminEntryFeeRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Los eventos de pago requieren una cuota mayor a 0 trÃ©boles'**
+  String get adminEntryFeeRequired;
+
+  /// No description provided for @adminEntryFeeMax.
+  ///
+  /// In es, this message translates to:
+  /// **'La cuota mÃ¡xima es 1.000 trÃ©boles'**
+  String get adminEntryFeeMax;
+
+  /// No description provided for @adminAtLeastOneClue.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes agregar al menos un minijuego/pista'**
+  String get adminAtLeastOneClue;
+
+  /// No description provided for @adminMissingFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan campos por completar'**
+  String get adminMissingFields;
+
+  /// No description provided for @adminRegistrationFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo registrar al administrador para realizar esta acciÃ³n: {error}'**
+  String adminRegistrationFailed(String error);
+
+  /// No description provided for @adminTargetPlayerNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugador objetivo no encontrado o no estÃ¡ inscrito en este evento'**
+  String get adminTargetPlayerNotFound;
+
+  /// No description provided for @safeResetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reinicio Seguro'**
+  String get safeResetTitle;
+
+  /// No description provided for @safeResetWillBeDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'SE ELIMINARÃ:'**
+  String get safeResetWillBeDeleted;
+
+  /// No description provided for @safeResetPlayerRegistrations.
+  ///
+  /// In es, this message translates to:
+  /// **'Inscripciones de jugadores'**
+  String get safeResetPlayerRegistrations;
+
+  /// No description provided for @safeResetClueProgressAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso de pistas de todos los usuarios'**
+  String get safeResetClueProgressAll;
+
+  /// No description provided for @safeResetPowersTxCombat.
+  ///
+  /// In es, this message translates to:
+  /// **'Poderes, transacciones y combates'**
+  String get safeResetPowersTxCombat;
+
+  /// No description provided for @safeResetBetsAwards.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuestas y distribuciones de premios'**
+  String get safeResetBetsAwards;
+
+  /// No description provided for @safeResetJoinRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitudes de ingreso'**
+  String get safeResetJoinRequests;
+
+  /// No description provided for @safeResetWillBePreserved.
+  ///
+  /// In es, this message translates to:
+  /// **'SE PRESERVARÃ:'**
+  String get safeResetWillBePreserved;
+
+  /// No description provided for @safeResetAllClues.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las pistas y sus ubicaciones'**
+  String get safeResetAllClues;
+
+  /// No description provided for @safeResetEventConfig.
+  ///
+  /// In es, this message translates to:
+  /// **'ConfiguraciÃ³n del evento'**
+  String get safeResetEventConfig;
+
+  /// No description provided for @safeResetMallStores.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiendas del centro comercial'**
+  String get safeResetMallStores;
+
+  /// No description provided for @safeResetTypeToConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe REINICIAR para confirmar:'**
+  String get safeResetTypeToConfirm;
+
+  /// No description provided for @safeResetConfirmWord.
+  ///
+  /// In es, this message translates to:
+  /// **'REINICIAR'**
+  String get safeResetConfirmWord;
+
+  /// No description provided for @safeResetButton.
+  ///
+  /// In es, this message translates to:
+  /// **'REINICIAR EVENTO'**
+  String get safeResetButton;
+
+  /// No description provided for @safeResetTypePlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe REINICIAR...'**
+  String get safeResetTypePlaceholder;
+
+  /// No description provided for @resetCompletedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reinicio Completado'**
+  String get resetCompletedTitle;
+
+  /// No description provided for @resetCluesIntact.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} pistas intactas e Ã­ntegras'**
+  String resetCluesIntact(int count);
+
+  /// No description provided for @resetCleanupDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'DETALLES DE LIMPIEZA:'**
+  String get resetCleanupDetails;
+
+  /// No description provided for @resetPlayersRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugadores expulsados'**
+  String get resetPlayersRemoved;
+
+  /// No description provided for @resetRequestsCleaned.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitudes limpiadas'**
+  String get resetRequestsCleaned;
+
+  /// No description provided for @resetClueProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso de pistas'**
+  String get resetClueProgress;
+
+  /// No description provided for @resetPowersCleaned.
+  ///
+  /// In es, this message translates to:
+  /// **'Poderes limpiados'**
+  String get resetPowersCleaned;
+
+  /// No description provided for @resetTransactions.
+  ///
+  /// In es, this message translates to:
+  /// **'Transacciones'**
+  String get resetTransactions;
+
+  /// No description provided for @resetCombatLogs.
+  ///
+  /// In es, this message translates to:
+  /// **'Logs de combate'**
+  String get resetCombatLogs;
+
+  /// No description provided for @resetBets.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuestas'**
+  String get resetBets;
+
+  /// No description provided for @resetPrizes.
+  ///
+  /// In es, this message translates to:
+  /// **'Premios'**
+  String get resetPrizes;
+
+  /// No description provided for @storeGlobalPrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios Globales'**
+  String get storeGlobalPrices;
+
+  /// No description provided for @storeNewStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva Tienda'**
+  String get storeNewStore;
+
+  /// No description provided for @storeEditStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar Tienda'**
+  String get storeEditStore;
+
+  /// No description provided for @storeImageLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen de la Tienda'**
+  String get storeImageLabel;
+
+  /// No description provided for @storeNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la Tienda'**
+  String get storeNameLabel;
+
+  /// No description provided for @storeEnterName.
+  ///
+  /// In es, this message translates to:
+  /// **'Por favor ingresa un nombre'**
+  String get storeEnterName;
+
+  /// No description provided for @storeDescriptionOptional.
+  ///
+  /// In es, this message translates to:
+  /// **'DescripciÃ³n (Opcional)'**
+  String get storeDescriptionOptional;
+
+  /// No description provided for @storeDefaultPrices.
+  ///
+  /// In es, this message translates to:
+  /// **'PRECIOS POR DEFECTO'**
+  String get storeDefaultPrices;
+
+  /// No description provided for @storeAvailableProducts.
+  ///
+  /// In es, this message translates to:
+  /// **'PRODUCTOS DISPONIBLES'**
+  String get storeAvailableProducts;
+
+  /// No description provided for @storeCostClovers.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo (TrÃ©boles)'**
+  String get storeCostClovers;
+
+  /// No description provided for @storeCostCoins.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo (Monedas)'**
+  String get storeCostCoins;
+
+  /// No description provided for @storeSaveChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'GUARDAR CAMBIOS'**
+  String get storeSaveChanges;
+
+  /// No description provided for @storeCurrentPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio actual: {current} (Base: {base})'**
+  String storeCurrentPrice(Object current, Object base);
+
+  /// No description provided for @locationSelectThisLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'SELECCIONAR ESTA UBICACIÃ“N'**
+  String get locationSelectThisLocation;
+
+  /// No description provided for @locationSelectedAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'UbicaciÃ³n: {address}'**
+  String locationSelectedAddress(String address);
+
+  /// No description provided for @locationSelectLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'SELECCIONAR UBICACIÃ“N'**
+  String get locationSelectLocation;
+
+  /// No description provided for @participantLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Participante'**
+  String get participantLabel;
+
+  /// No description provided for @defaultOnlineStoreName.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda Online Oficial'**
+  String get defaultOnlineStoreName;
+
+  /// No description provided for @defaultOnlineStoreDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda oficial para este evento online. Â¡Adquiere poderes aquÃ­!'**
+  String get defaultOnlineStoreDescription;
+
+  /// No description provided for @defaultOnlineClueText.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista Online'**
+  String get defaultOnlineClueText;
+
+  /// No description provided for @validatorEnterValidValue.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese un valor válido (0 o más)'**
+  String get validatorEnterValidValue;
+
+  /// No description provided for @validatorPercentageMax.
+  ///
+  /// In es, this message translates to:
+  /// **'El porcentaje no puede ser mayor a 100'**
+  String get validatorPercentageMax;
+
+  /// No description provided for @pinMustBeSixDigits.
+  ///
+  /// In es, this message translates to:
+  /// **'6 dígitos'**
+  String get pinMustBeSixDigits;
+
+  /// No description provided for @qrOf.
+  ///
+  /// In es, this message translates to:
+  /// **'QR DE: {label}'**
+  String qrOf(String label);
+
+  /// No description provided for @qrClueLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'QR Pista'**
+  String get qrClueLabel;
+
+  /// No description provided for @adminWordToGuessLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Palabra a Adivinar'**
+  String get adminWordToGuessLabel;
+
+  /// No description provided for @adminNoSpacesHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin espacios'**
+  String get adminNoSpacesHelper;
+
+  /// No description provided for @shieldActiveTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Escudo Activo: Bloqueará el próximo ataque'**
+  String get shieldActiveTooltip;
+
+  /// No description provided for @emojiMoviePlaceholderOption.
+  ///
+  /// In es, this message translates to:
+  /// **'Película {number}'**
+  String emojiMoviePlaceholderOption(int number);
 }
 
 class _AppLocalizationsDelegate

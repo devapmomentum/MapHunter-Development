@@ -118,7 +118,7 @@ class StripeService {
 
       final data = response.data as Map<String, dynamic>;
       if (data['success'] != true) {
-        throw Exception('Error: ${data['error'] ?? 'Respuesta inválida del servidor'}');
+        throw Exception('Error: ${data['error'] ?? 'Invalid server response'}');
       }
 
       final paymentData = data['data'] as Map<String, dynamic>;
@@ -135,7 +135,7 @@ class StripeService {
 
       if (kIsWeb) {
         if (checkoutUrl.isEmpty) {
-          throw Exception('No se recibió URL de Checkout para Web');
+          throw Exception('No Checkout URL received for Web');
         }
         debugPrint('[StripeService] Redirigiendo a Stripe Checkout: $checkoutUrl');
         

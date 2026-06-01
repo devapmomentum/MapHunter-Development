@@ -33,10 +33,10 @@ class TermsServiceImpl implements TermsService {
           name: 'Terminos_y_Condiciones_Maphunter.pdf',
         );
       } else {
-        throw Exception('No se pudo encontrar o descargar el archivo de términos.');
+        throw Exception('Could not find or download the terms file.');
       }
     } catch (e) {
-      throw Exception('Error al abrir términos nativos: $e');
+      throw Exception('Error opening native terms: $e');
     }
   }
 }

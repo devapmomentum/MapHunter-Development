@@ -19,13 +19,15 @@ class MerchandiseStoreScreen extends StatefulWidget {
 }
 
 class _MerchandiseStoreScreenState extends State<MerchandiseStoreScreen> {
-  String _selectedCategory = 'All'; // Will be localized later but kept as state key
+  String _selectedCategory = '';
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<MerchandiseProvider>().loadItems();
+      final locale = Localizations.localeOf(context).languageCode;
+      setState(() => _selectedCategory = locale == 'en' ? 'All' : 'Todos');
+      context.read<MerchandiseProvider>().loadItems(locale: locale);
     });
   }
 

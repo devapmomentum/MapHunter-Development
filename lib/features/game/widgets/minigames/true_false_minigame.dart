@@ -95,9 +95,8 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
     ];
 
     // Intentar cargar datos de la base de datos
-    if (gameProvider.minigameTFStatements.isEmpty) {
-      await gameProvider.loadMinigameData();
-    }
+    final locale = Localizations.localeOf(context).languageCode;
+    await gameProvider.loadMinigameData(locale: locale);
 
     if (mounted) {
       setState(() {

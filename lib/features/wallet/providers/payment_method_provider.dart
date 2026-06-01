@@ -34,7 +34,7 @@ class PaymentMethodProvider extends ChangeNotifier implements IResettable {
       _methods = await _repository.getPaymentMethods(userId);
       _error = null;
     } catch (e) {
-      _error = 'Error cargando métodos: $e';
+      _error = 'Error loading payment methods: $e';
       _methods = [];
       debugPrint('PaymentMethodProvider: $e');
     } finally {
@@ -64,7 +64,7 @@ class PaymentMethodProvider extends ChangeNotifier implements IResettable {
       await loadMethods(data.userId);
       return true;
     } catch (e) {
-      _error = 'Error actualizando: $e';
+      _error = 'Error updating: $e';
       notifyListeners();
       return false;
     }
@@ -79,7 +79,7 @@ class PaymentMethodProvider extends ChangeNotifier implements IResettable {
       notifyListeners();
       return true;
     } catch (e) {
-      _error = 'Error eliminando método: $e';
+      _error = 'Error deleting payment method: $e';
       notifyListeners();
       return false;
     }

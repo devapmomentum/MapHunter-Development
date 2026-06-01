@@ -21,8 +21,8 @@ class _DrinkMixerConfigScreenState extends State<DrinkMixerConfigScreen> {
           clue: OnlineClue(
             id: 'test-mixer',
             title: 'Neon Mixology Test',
-            description: 'Mezcla los colores neón para igualar el cóctel objetivo.',
-            hint: 'Prueba mezclando rojo y azul para obtener morado.',
+            description: 'Mix the neon colors to match the target cocktail.',
+            hint: 'Try mixing red and blue to get purple.',
             type: ClueType.minigame,
             puzzleType: PuzzleType.drinkMixer,
           ),

@@ -91,20 +91,20 @@ class ProfileRegistrationProvider extends ChangeNotifier {
   /// Valida que el número tenga al menos `minDigits` dígitos.
   String? validatePhone(String? value, {int minDigits = 7}) {
     if (value == null || value.isEmpty) {
-      return 'Ingresa tu número de teléfono';
+      return 'Enter your phone number';
     }
     final digits = sanitizeNumber(value);
     if (digits.isEmpty) {
-      return 'El número debe contener dígitos';
+      return 'The number must contain digits';
     }
     if (digits.startsWith('0')) {
-      return 'No incluyas el cero inicial';
+      return 'Do not include the leading zero';
     }
     if (digits.length < minDigits) {
-      return 'Mínimo $minDigits dígitos';
+      return 'Minimum $minDigits digits';
     }
     if (digits.length > _selectedCountryCode.maxLength) {
-      return 'Máximo ${_selectedCountryCode.maxLength} dígitos';
+      return 'Maximum ${_selectedCountryCode.maxLength} digits';
     }
     return null;
   }
@@ -116,7 +116,7 @@ class ProfileRegistrationProvider extends ChangeNotifier {
   Future<bool> updatePhoneInProfile(String userId) async {
     final phone = formattedPhone;
     if (phone == null) {
-      _error = 'Número de teléfono inválido';
+      _error = 'Invalid phone number';
       notifyListeners();
       return false;
     }
@@ -136,16 +136,15 @@ class ProfileRegistrationProvider extends ChangeNotifier {
     } on PostgrestException catch (e) {
       _isLoading = false;
       if (e.code == '23505') {
-        // UNIQUE violation — el teléfono ya está registrado
-        _error = 'Este número ya está registrado';
+        _error = 'This number is already registered';
       } else {
-        _error = 'Error al guardar el teléfono: ${e.message}';
+        _error = 'Error saving phone: ${e.message}';
       }
       notifyListeners();
       return false;
     } catch (e) {
       _isLoading = false;
-      _error = 'Error inesperado: $e';
+      _error = 'Unexpected error: $e';
       notifyListeners();
       return false;
     }

@@ -6430,4 +6430,226 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gatewayLabel => 'Gateway';
+
+  @override
+  String get cloversUnit => 'clovers';
+
+  @override
+  String get bsUnit => 'Bs';
+
+  @override
+  String get bankPrefix => 'Bank';
+
+  @override
+  String get emptyPaymentResponseError => 'Empty response from payment service';
+
+  @override
+  String get paymentServiceNotConfigured => 'Payment service not configured';
+
+  @override
+  String get spanish => 'Spanish';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get criticalErrorLabel => 'Critical Error';
+
+  @override
+  String get adminEntryFeeRequired =>
+      'Paid events require an entry fee greater than 0 clovers';
+
+  @override
+  String get adminEntryFeeMax => 'Maximum entry fee is 1,000 clovers';
+
+  @override
+  String get adminAtLeastOneClue => 'You must add at least one minigame/clue';
+
+  @override
+  String get adminMissingFields => 'Some required fields are missing';
+
+  @override
+  String adminRegistrationFailed(String error) {
+    return 'Could not register admin to perform this action: $error';
+  }
+
+  @override
+  String get adminTargetPlayerNotFound =>
+      'Target player not found or not enrolled in this event';
+
+  @override
+  String get safeResetTitle => 'Safe Reset';
+
+  @override
+  String get safeResetWillBeDeleted => 'WILL BE DELETED:';
+
+  @override
+  String get safeResetPlayerRegistrations => 'Player registrations';
+
+  @override
+  String get safeResetClueProgressAll => 'Clue progress for all users';
+
+  @override
+  String get safeResetPowersTxCombat => 'Powers, transactions and combat';
+
+  @override
+  String get safeResetBetsAwards => 'Bets and prize distributions';
+
+  @override
+  String get safeResetJoinRequests => 'Join requests';
+
+  @override
+  String get safeResetWillBePreserved => 'WILL BE PRESERVED:';
+
+  @override
+  String get safeResetAllClues => 'All clues and their locations';
+
+  @override
+  String get safeResetEventConfig => 'Event configuration';
+
+  @override
+  String get safeResetMallStores => 'Mall stores';
+
+  @override
+  String get safeResetTypeToConfirm => 'Type RESET to confirm:';
+
+  @override
+  String get safeResetConfirmWord => 'RESET';
+
+  @override
+  String get safeResetButton => 'RESET EVENT';
+
+  @override
+  String get safeResetTypePlaceholder => 'Type RESET...';
+
+  @override
+  String get resetCompletedTitle => 'Reset Completed';
+
+  @override
+  String resetCluesIntact(int count) {
+    return '$count clues intact and verified';
+  }
+
+  @override
+  String get resetCleanupDetails => 'CLEANUP DETAILS:';
+
+  @override
+  String get resetPlayersRemoved => 'Players removed';
+
+  @override
+  String get resetRequestsCleaned => 'Requests cleaned';
+
+  @override
+  String get resetClueProgress => 'Clue progress';
+
+  @override
+  String get resetPowersCleaned => 'Powers cleaned';
+
+  @override
+  String get resetTransactions => 'Transactions';
+
+  @override
+  String get resetCombatLogs => 'Combat logs';
+
+  @override
+  String get resetBets => 'Bets';
+
+  @override
+  String get resetPrizes => 'Prizes';
+
+  @override
+  String get storeGlobalPrices => 'Global Prices';
+
+  @override
+  String get storeNewStore => 'New Store';
+
+  @override
+  String get storeEditStore => 'Edit Store';
+
+  @override
+  String get storeImageLabel => 'Store Image';
+
+  @override
+  String get storeNameLabel => 'Store Name';
+
+  @override
+  String get storeEnterName => 'Please enter a name';
+
+  @override
+  String get storeDescriptionOptional => 'Description (Optional)';
+
+  @override
+  String get storeDefaultPrices => 'DEFAULT PRICES';
+
+  @override
+  String get storeAvailableProducts => 'AVAILABLE PRODUCTS';
+
+  @override
+  String get storeCostClovers => 'Cost (Clovers)';
+
+  @override
+  String get storeCostCoins => 'Cost (Coins)';
+
+  @override
+  String get storeSaveChanges => 'SAVE CHANGES';
+
+  @override
+  String storeCurrentPrice(Object current, Object base) {
+    return 'Current: $current (Base: $base)';
+  }
+
+  @override
+  String get locationSelectThisLocation => 'SELECT THIS LOCATION';
+
+  @override
+  String locationSelectedAddress(String address) {
+    return 'Location: $address';
+  }
+
+  @override
+  String get locationSelectLocation => 'SELECT LOCATION';
+
+  @override
+  String get participantLabel => 'Participant';
+
+  @override
+  String get defaultOnlineStoreName => 'Official Online Store';
+
+  @override
+  String get defaultOnlineStoreDescription =>
+      'Official store for this online event. Get your powers here!';
+
+  @override
+  String get defaultOnlineClueText => 'Online Clue';
+
+  @override
+  String get validatorEnterValidValue => 'Enter a valid value (0 or more)';
+
+  @override
+  String get validatorPercentageMax => 'Percentage cannot exceed 100';
+
+  @override
+  String get pinMustBeSixDigits => '6 digits';
+
+  @override
+  String qrOf(String label) {
+    return 'QR OF: $label';
+  }
+
+  @override
+  String get qrClueLabel => 'Clue QR';
+
+  @override
+  String get adminWordToGuessLabel => 'Word to Guess';
+
+  @override
+  String get adminNoSpacesHelper => 'No spaces';
+
+  @override
+  String get shieldActiveTooltip => 'Active Shield: Will block the next attack';
+
+  @override
+  String emojiMoviePlaceholderOption(int number) {
+    return 'Movie $number';
+  }
 }

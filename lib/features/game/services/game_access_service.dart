@@ -166,7 +166,7 @@ class GameAccessService {
           // Si el usuario es espectador pero quiere entrar como JUGADOR (role == player),
           // permitimos que continúe hacia la validación de cupo (upgrade).
           if (role == UserRole.spectator) {
-             return GameAccessResult.spectator(message: 'Continuando como espectador');
+             return GameAccessResult.spectator(message: 'Continuing as spectator');
           }
           // Intencional: Fallthrough para permitir upgrade
           shouldCheckJoin = true; 
@@ -186,7 +186,7 @@ class GameAccessService {
         if (realCount >= scenario.maxPlayers) {
           // Si ya era espectador, vuelve a espectador. Si es nuevo, va a espectador.
           return GameAccessResult.spectator(
-            message: 'El máximo de jugadores (${scenario.maxPlayers}) ya fue alcanzado. Entrando como espectador.'
+            message: 'Maximum players (${scenario.maxPlayers}) reached. Entering as spectator.'
           );
         }
 
@@ -205,7 +205,7 @@ class GameAccessService {
       }
 
     } catch (e) {
-       return GameAccessResult(AccessResultType.sessionInvalid, message: 'Error verificando estado: $e');
+       return GameAccessResult(AccessResultType.sessionInvalid, message: 'Error checking status: $e');
     }
 
     // 4. Payment Check (if event requires entry fee AND user is not a participant)
@@ -269,7 +269,7 @@ class GameAccessService {
     debugPrint('[GameAccessService] Spectator access granted for user $userId');
 
     return GameAccessResult.spectator(
-      message: 'Modo Espectador - Solo lectura',
+      message: 'Spectator Mode - Read-only',
     );
   }
 

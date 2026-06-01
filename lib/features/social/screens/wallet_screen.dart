@@ -1588,7 +1588,7 @@ class _WalletScreenState extends State<WalletScreen> {
       debugPrint('[WalletScreen] RAW RESPONSE: $responseData');
 
       if (responseData == null) {
-        throw Exception('Respuesta vacía del servicio de pagos');
+        throw Exception('Empty response from payment service');
       }
 
       if (responseData['success'] == false) {
@@ -1605,7 +1605,7 @@ class _WalletScreenState extends State<WalletScreen> {
           : double.tryParse(dataObj['amount_ves']?.toString() ?? '');
 
       if (dbOrderId == null || dbOrderId.isEmpty) {
-        throw Exception('Datos de validación no recibidos');
+        throw Exception('Validation data not received');
       }
 
       if (!mounted) return;

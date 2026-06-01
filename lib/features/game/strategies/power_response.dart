@@ -49,17 +49,17 @@ class PowerUseResponse {
       // 1. Check for explicit error
       if (response['success'] == false) {
         final error = response['error'];
-         if (error == 'unauthorized') return PowerUseResponse.error('No tienes permiso para usar este poder');
-         if (error == 'target_invisible') return PowerUseResponse.error('¡El objetivo es invisible!');
-         if (error == 'shield_already_active') return PowerUseResponse.error('¡El escudo ya está activo!');
-         if (error == 'target_already_protected') return PowerUseResponse.error('¡El objetivo ya está protegido!');
+         if (error == 'unauthorized') return PowerUseResponse.error("You don't have permission to use this power");
+         if (error == 'target_invisible') return PowerUseResponse.error('The target is invisible!');
+         if (error == 'shield_already_active') return PowerUseResponse.error('The shield is already active!');
+         if (error == 'target_already_protected') return PowerUseResponse.error('The target is already protected!');
          if (error == 'target_inventory_full') {
            final slug = response['power_slug']?.toString() ?? '';
            final maxQty = response['max_qty']?.toString() ?? '3';
            final powerName = _powerSlugToName(slug);
-           return PowerUseResponse.error('¡El jugador ya tiene el máximo ($maxQty) de $powerName en su inventario!');
+           return PowerUseResponse.error('The player already has the maximum ($maxQty) of $powerName in their inventory!');
          }
-         return PowerUseResponse.error(error?.toString() ?? 'Error desconocido');
+         return PowerUseResponse.error(error?.toString() ?? 'Unknown error');
       }
       
       // 2. Check for blocked
@@ -69,7 +69,7 @@ class PowerUseResponse {
 
       // 3. Check for returned
       if (response['returned'] == true) {
-        return PowerUseResponse.reflected(response['returned_by_name'] ?? 'Un rival');
+        return PowerUseResponse.reflected(response['returned_by_name'] ?? 'A rival');
       }
 
       // 3.1 Check for gifted
@@ -91,22 +91,22 @@ class PowerUseResponse {
     }
 
     // 5. Handle scalars (bool, string, int) or default success
-    if (response is bool && response == false) return PowerUseResponse.error('Falló la ejecución del poder');
+    if (response is bool && response == false) return PowerUseResponse.error('Power execution failed');
     
     return PowerUseResponse.success();
   }
 }
 
-  /// Maps a power slug to a user-friendly Spanish name.
+  /// Maps a power slug to a user-friendly name.
   String _powerSlugToName(String slug) {
     switch (slug) {
-      case 'shield': return 'Escudo';
-      case 'return': return 'Retorno';
-      case 'invisibility': return 'Invisibilidad';
-      case 'freeze': return 'Congelamiento';
-      case 'black_screen': return 'Pantalla Negra';
-      case 'life_steal': return 'Robo de Vida';
-      case 'blur_screen': return 'Pantalla Borrosa';
+      case 'shield': return 'Shield';
+      case 'return': return 'Return';
+      case 'invisibility': return 'Invisibility';
+      case 'freeze': return 'Freeze';
+      case 'black_screen': return 'Black Screen';
+      case 'life_steal': return 'Life Steal';
+      case 'blur_screen': return 'Blur Screen';
       default: return slug;
     }
   }

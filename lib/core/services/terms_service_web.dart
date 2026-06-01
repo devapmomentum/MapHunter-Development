@@ -33,7 +33,7 @@ class TermsServiceImpl implements TermsService {
         // Abrir bajo el dominio de la app (blob:https://...)
         html.window.open(url, '_blank');
       } else {
-        throw Exception('No se pudo encontrar o descargar el archivo de términos.');
+        throw Exception('Could not find or download the terms file.');
       }
     } catch (e) {
       throw Exception('Error en TermsServiceWeb: $e');

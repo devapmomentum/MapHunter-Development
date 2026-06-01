@@ -129,17 +129,18 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
     await provider.submitEvent(
       eventProvider: eventProvider,
       storeProvider: storeProvider,
+      l10n: AppLocalizations.of(context)!,
       onSuccess: (msg) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('✅ ${AppLocalizations.of(context)!.adminCreateEventSuccess}')),
+          SnackBar(content: Text('✅ $msg')),
         );
         widget.onEventCreated?.call();
       },
       onError: (msg) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('❌ ${AppLocalizations.of(context)!.adminCreateEventError(msg)}'), backgroundColor: Colors.red),
+          SnackBar(content: Text('❌ $msg'), backgroundColor: Colors.red),
         );
       },
     );
@@ -150,7 +151,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
       context: context,
       builder: (context) => QRDisplayDialog(
         data: data,
-        title: "QR DE: $label",
+        title: AppLocalizations.of(context)!.qrOf(label),
         label: label,
       ),
     );
@@ -320,7 +321,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   .displayLarge
                                   ?.color),
                           validator: (v) =>
-                              v!.isEmpty ? 'Campo requerido' : null,
+                              v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
                           onChanged: (v) => provider.setTitle(v),
                         ),
                         const SizedBox(height: 20),
@@ -338,7 +339,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   ?.color),
                           maxLines: 4,
                           validator: (v) =>
-                              v!.isEmpty ? 'Campo requerido' : null,
+                              v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
                           onChanged: (v) => provider.setDescription(v),
                         ),
                         const SizedBox(height: 20),
@@ -579,7 +580,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         // --- Image Picker ---
                         InkWell(
                           onTap: () async {
-                            final error = await provider.pickImage();
+                            final error = await provider.pickImage(AppLocalizations.of(context)!);
                             if (error != null && context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
@@ -1016,7 +1017,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                         return null; // No validation in UI if hidden, although logic skips it too
                                       if (v == null || v.isEmpty)
                                         return AppLocalizations.of(context)!.adminRequiredField;
-                                      if (v.length != 6) return '6 dígitos';
+                                      if (v.length != 6) return AppLocalizations.of(context)!.pinMustBeSixDigits;
                                       return null;
                                     },
                                     onChanged: (v) => provider.setPin(v),
@@ -1355,7 +1356,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                         ['id'];
                                                     _showQRDialog(
                                                         "CLUE:${provider.eventId}:$clueId",
-                                                        "QR Pista");
+                                                        AppLocalizations.of(context)!.qrClueLabel);
                                                   },
                                                 ),
                                               ),
@@ -1406,9 +1407,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                 ['riddle_answer'],
                                             decoration:
                                                 inputDecoration.copyWith(
-                                                    labelText:
-                                                        'Palabra a Adivinar',
-                                                    helperText: 'Sin espacios'),
+                                                    labelText: AppLocalizations.of(context)!.adminWordToGuessLabel,
+                                                    helperText: AppLocalizations.of(context)!.adminNoSpacesHelper),
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .textTheme

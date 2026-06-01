@@ -5,6 +5,14 @@ import '../../../shared/models/player.dart';
 import '../models/admin_stats.dart';
 import '../models/audit_log.dart';
 
+enum AdminErrorCode { adminRegistrationFailed, targetPlayerNotFound }
+
+class AdminServiceException implements Exception {
+  final AdminErrorCode code;
+  final String details;
+  const AdminServiceException(this.code, [this.details = '']);
+}
+
 /// Servicio de administración que encapsula la lógica de gestión de usuarios.
 ///
 /// Implementa DIP al recibir [SupabaseClient] por constructor en lugar
@@ -218,7 +226,7 @@ class AdminService {
           final uid = res['user_id'] as String;
           mappedResults.add({
             'place': res['rank'] ?? 0,
-            'user': namesMap[uid] ?? 'Usuario Desconocido',
+            'user': namesMap[uid] ?? 'Unknown User',
             'amount': res['amount'] ?? 0,
           });
         }
@@ -227,7 +235,7 @@ class AdminService {
       return {
         'success': success,
         'message': data['message'] ??
-            (success ? 'Distribución completada' : 'Error desconocido'),
+            (success ? 'Distribution completed' : 'Unknown error'),
         'pot': data['distributable_pot'] ?? 0.0,
         'results': mappedResults,
         'winners_count': data['winners_count'] ?? 0,
@@ -236,7 +244,7 @@ class AdminService {
       debugPrint('AdminService: Error distributing prizes via RPC: $e');
       return {
         'success': false,
-        'message': 'Error de conexión o RPC: $e',
+        'message': 'Connection or RPC error: $e',
         'pot': 0.0,
         'results': [],
       };
@@ -895,10 +903,11 @@ class AdminService {
               .maybeSingle();
 
           if (adminGp == null)
-            throw 'Error al registrar al administrador en el evento';
+            throw AdminServiceException(AdminErrorCode.adminRegistrationFailed);
         } catch (e) {
           debugPrint('AdminService: Failed to insert admin as spectator: $e');
-          throw 'No se pudo registrar al administrador para realizar esta acción: $e';
+          if (e is AdminServiceException) rethrow;
+          throw AdminServiceException(AdminErrorCode.adminRegistrationFailed, '$e');
         }
       }
       final String adminGpId = adminGp['id'];
@@ -912,7 +921,7 @@ class AdminService {
           .maybeSingle();
 
       if (targetGp == null) {
-        throw 'Jugador objetivo no encontrado o no está inscrito en este evento.';
+        throw AdminServiceException(AdminErrorCode.targetPlayerNotFound);
       }
 
       final String targetGpId = targetGp['id'];

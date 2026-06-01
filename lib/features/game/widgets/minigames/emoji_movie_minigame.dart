@@ -79,9 +79,8 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
 
   Future<void> _loadDataAndStart() async {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
-    if (gameProvider.minigameEmojiMovies.isEmpty) {
-      await gameProvider.loadMinigameData();
-    }
+    final locale = Localizations.localeOf(context).languageCode;
+    await gameProvider.loadMinigameData(locale: locale);
     if (mounted) {
       _initializeGameData();
     }
@@ -188,7 +187,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
     }
 
     while (optionsSet.length < 4) {
-      optionsSet.add("Película ${optionsSet.length + 1}");
+      optionsSet.add(AppLocalizations.of(context)!.emojiMoviePlaceholderOption(optionsSet.length + 1));
     }
 
     _options = optionsSet.toList();

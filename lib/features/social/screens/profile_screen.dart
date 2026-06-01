@@ -747,7 +747,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             builder: (context, langProvider, child) {
               return _buildSettingRow(
                 title: AppLocalizations.of(context)!.language,
-                subtitle: langProvider.isSpanish ? "Español" : "English",
+                subtitle: langProvider.isSpanish ? AppLocalizations.of(context)!.spanish : AppLocalizations.of(context)!.english,
                 icon: Icons.language_rounded,
                 iconWidget: const Icon(Icons.language_rounded,
                     color: AppTheme.primaryPurple, size: 20),

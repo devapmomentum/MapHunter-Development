@@ -70,28 +70,54 @@ class _ChronologicalOrderMinigameState
   Timer? _gameTimer;
 
   // Rich Fallback Repository
-  final List<HistoricalEvent> _fallbackEvents = [
-    HistoricalEvent("Invención de la Rueda", -3500, "Mesopotamia"),
-    HistoricalEvent("Pirámides de Giza", -2560, "Egipto"),
-    HistoricalEvent("Caída de Constantinopla", 1453, "Fin del Imperio Bizantino"),
-    HistoricalEvent("Descubrimiento de América", 1492, "Cristóbal Colón"),
-    HistoricalEvent("Invención de la Imprenta", 1440, "Johannes Gutenberg"),
-    HistoricalEvent("Revolución Francesa", 1789, "París"),
-    HistoricalEvent("Primer Vuelo Wright", 1903, "Kitty Hawk"),
-    HistoricalEvent("Llegada a la Luna", 1969, "Apolo 11"),
-    HistoricalEvent("Primer iPhone", 2007, "Apple"),
-    HistoricalEvent("Caída Muro de Berlín", 1989, "Alemania"),
-    HistoricalEvent("Hundimiento del Titanic", 1912, "Atlántico Norte"),
-    HistoricalEvent("Fin 2da Guerra Mundial", 1945, "Rendición de Japón"),
-    HistoricalEvent("Transplante Corazón", 1967, "Christian Barnard"),
-    HistoricalEvent("Windows 95", 1995, "Microsoft"),
-    HistoricalEvent("Ataques 11 de Septiembre", 2001, "Torres Gemelas"),
-    HistoricalEvent("Guerra Civil EE.UU.", 1861, "Conflicto Norte-Sur"),
-    HistoricalEvent("Publicación Evolución", 1859, "Charles Darwin"),
-    HistoricalEvent("Invención Teléfono", 1876, "Graham Bell"),
-    HistoricalEvent("Bombilla Eléctrica", 1879, "Thomas Edison"),
-    HistoricalEvent("Sputnik 1", 1957, "Era Espacial"),
-  ];
+  List<HistoricalEvent> _getFallbackEvents(String locale) {
+    if (locale == 'en') {
+      return [
+        HistoricalEvent("Invention of the Wheel", -3500, "Mesopotamia"),
+        HistoricalEvent("Pyramids of Giza", -2560, "Egypt"),
+        HistoricalEvent("Fall of Constantinople", 1453, "End of Byzantine Empire"),
+        HistoricalEvent("Discovery of America", 1492, "Christopher Columbus"),
+        HistoricalEvent("Invention of the Printing Press", 1440, "Johannes Gutenberg"),
+        HistoricalEvent("French Revolution", 1789, "Paris"),
+        HistoricalEvent("Wright Brothers First Flight", 1903, "Kitty Hawk"),
+        HistoricalEvent("Moon Landing", 1969, "Apollo 11"),
+        HistoricalEvent("First iPhone", 2007, "Apple"),
+        HistoricalEvent("Fall of the Berlin Wall", 1989, "Germany"),
+        HistoricalEvent("Sinking of the Titanic", 1912, "North Atlantic"),
+        HistoricalEvent("End of World War II", 1945, "Japan's Surrender"),
+        HistoricalEvent("First Heart Transplant", 1967, "Christiaan Barnard"),
+        HistoricalEvent("Windows 95", 1995, "Microsoft"),
+        HistoricalEvent("September 11 Attacks", 2001, "Twin Towers"),
+        HistoricalEvent("U.S. Civil War", 1861, "North-South Conflict"),
+        HistoricalEvent("Publication of Evolution", 1859, "Charles Darwin"),
+        HistoricalEvent("Invention of the Telephone", 1876, "Alexander Graham Bell"),
+        HistoricalEvent("Electric Light Bulb", 1879, "Thomas Edison"),
+        HistoricalEvent("Sputnik 1", 1957, "Space Age"),
+      ];
+    }
+    return [
+      HistoricalEvent("Invención de la Rueda", -3500, "Mesopotamia"),
+      HistoricalEvent("Pirámides de Giza", -2560, "Egipto"),
+      HistoricalEvent("Caída de Constantinopla", 1453, "Fin del Imperio Bizantino"),
+      HistoricalEvent("Descubrimiento de América", 1492, "Cristóbal Colón"),
+      HistoricalEvent("Invención de la Imprenta", 1440, "Johannes Gutenberg"),
+      HistoricalEvent("Revolución Francesa", 1789, "París"),
+      HistoricalEvent("Primer Vuelo Wright", 1903, "Kitty Hawk"),
+      HistoricalEvent("Llegada a la Luna", 1969, "Apolo 11"),
+      HistoricalEvent("Primer iPhone", 2007, "Apple"),
+      HistoricalEvent("Caída Muro de Berlín", 1989, "Alemania"),
+      HistoricalEvent("Hundimiento del Titanic", 1912, "Atlántico Norte"),
+      HistoricalEvent("Fin 2da Guerra Mundial", 1945, "Rendición de Japón"),
+      HistoricalEvent("Transplante Corazón", 1967, "Christian Barnard"),
+      HistoricalEvent("Windows 95", 1995, "Microsoft"),
+      HistoricalEvent("Ataques 11 de Septiembre", 2001, "Torres Gemelas"),
+      HistoricalEvent("Guerra Civil EE.UU.", 1861, "Conflicto Norte-Sur"),
+      HistoricalEvent("Publicación Evolución", 1859, "Charles Darwin"),
+      HistoricalEvent("Invención Teléfono", 1876, "Graham Bell"),
+      HistoricalEvent("Bombilla Eléctrica", 1879, "Thomas Edison"),
+      HistoricalEvent("Sputnik 1", 1957, "Era Espacial"),
+    ];
+  }
 
   @override
   void initState() {
@@ -102,10 +128,8 @@ class _ChronologicalOrderMinigameState
   Future<void> _loadDataAndStart() async {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     
-    // Fetch data if not loaded
-    if (gameProvider.minigameChronologicalEvents.isEmpty) {
-      await gameProvider.loadMinigameData();
-    }
+    final locale = Localizations.localeOf(context).languageCode;
+    await gameProvider.loadMinigameData(locale: locale);
     
     if (mounted) {
       _startGame();
@@ -152,7 +176,7 @@ class _ChronologicalOrderMinigameState
           .map((m) => HistoricalEvent.fromMap(m))
           .toList();
     } else {
-      source = List.from(_fallbackEvents);
+      source = _getFallbackEvents(Localizations.localeOf(context).languageCode);
     }
 
     source.shuffle();

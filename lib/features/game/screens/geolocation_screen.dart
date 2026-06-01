@@ -382,7 +382,7 @@ class _GeolocationScreenState extends State<GeolocationScreen>
                         Navigator.pop(context);
                       },
                       icon: const Icon(Icons.developer_mode, size: 18),
-                      label: const Text('DEV: Saltar Geolocalización',
+                      label: const Text('DEV: Skip Geolocation',
                           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                     ),
                   );

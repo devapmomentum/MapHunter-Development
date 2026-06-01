@@ -435,8 +435,18 @@ class _RequestTileState extends State<RequestTile> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final msg = switch (e) {
+          AdminServiceException(:final code, :final details) => switch (code) {
+              AdminErrorCode.adminRegistrationFailed =>
+                l10n.adminRegistrationFailed(details),
+              AdminErrorCode.targetPlayerNotFound =>
+                l10n.adminTargetPlayerNotFound,
+            },
+          _ => 'Error: $e',
+        };
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text(msg), backgroundColor: Colors.red),
         );
       }
     } finally {

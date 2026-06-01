@@ -66,10 +66,8 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
   Future<void> _loadDataAndStart() async {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
 
-    // Si no hay datos, cargarlos
-    if (gameProvider.minigameCapitals.isEmpty) {
-      await gameProvider.loadMinigameData();
-    }
+    final locale = Localizations.localeOf(context).languageCode;
+    await gameProvider.loadMinigameData(locale: locale);
 
     if (mounted) {
       setState(() {
@@ -83,32 +81,60 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
           _startGame();
         } else {
           // Fallback logic if Supabase is empty or fails
-          _capitals = {
-            "España": "Madrid",
-            "Francia": "París",
-            "Italia": "Roma",
-            "Alemania": "Berlín",
-            "Reino Unido": "Londres",
-            "Portugal": "Lisboa",
-            "EEUU": "Washington D.C.",
-            "Canadá": "Ottawa",
-            "México": "Ciudad de México",
-            "Brasil": "Brasilia",
-            "Argentina": "Buenos Aires",
-            "Chile": "Santiago",
-            "Colombia": "Bogotá",
-            "Venezuela": "Caracas",
-            "Perú": "Lima",
-            "Japón": "Tokio",
-            "China": "Pekín",
-            "Corea del Sur": "Seúl",
-            "Australia": "Camberra",
-            "Rusia": "Moscú",
-            "Egipto": "El Cairo",
-            "Sudáfrica": "Pretoria",
-            "India": "Nueva Delhi",
-            "Turquía": "Ankara",
-          };
+          final locale = Localizations.localeOf(context).languageCode;
+          _capitals = locale == 'en'
+              ? {
+                  "Spain": "Madrid",
+                  "France": "Paris",
+                  "Italy": "Rome",
+                  "Germany": "Berlin",
+                  "United Kingdom": "London",
+                  "Portugal": "Lisbon",
+                  "USA": "Washington D.C.",
+                  "Canada": "Ottawa",
+                  "Mexico": "Mexico City",
+                  "Brazil": "Brasília",
+                  "Argentina": "Buenos Aires",
+                  "Chile": "Santiago",
+                  "Colombia": "Bogotá",
+                  "Venezuela": "Caracas",
+                  "Peru": "Lima",
+                  "Japan": "Tokyo",
+                  "China": "Beijing",
+                  "South Korea": "Seoul",
+                  "Australia": "Canberra",
+                  "Russia": "Moscow",
+                  "Egypt": "Cairo",
+                  "South Africa": "Pretoria",
+                  "India": "New Delhi",
+                  "Turkey": "Ankara",
+                }
+              : {
+                  "España": "Madrid",
+                  "Francia": "París",
+                  "Italia": "Roma",
+                  "Alemania": "Berlín",
+                  "Reino Unido": "Londres",
+                  "Portugal": "Lisboa",
+                  "EEUU": "Washington D.C.",
+                  "Canadá": "Ottawa",
+                  "México": "Ciudad de México",
+                  "Brasil": "Brasilia",
+                  "Argentina": "Buenos Aires",
+                  "Chile": "Santiago",
+                  "Colombia": "Bogotá",
+                  "Venezuela": "Caracas",
+                  "Perú": "Lima",
+                  "Japón": "Tokio",
+                  "China": "Pekín",
+                  "Corea del Sur": "Seúl",
+                  "Australia": "Camberra",
+                  "Rusia": "Moscú",
+                  "Egipto": "El Cairo",
+                  "Sudáfrica": "Pretoria",
+                  "India": "Nueva Delhi",
+                  "Turquía": "Ankara",
+                };
           _startGame();
         }
       });

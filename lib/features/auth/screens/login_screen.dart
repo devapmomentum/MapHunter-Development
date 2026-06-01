@@ -249,7 +249,7 @@ class _LoginScreenState extends State<LoginScreen>
       final statusResult = await gameProvider
           .checkUserEventStatus(player.userId)
           .timeout(const Duration(seconds: 10), onTimeout: () {
-        throw TimeoutException('La verificación de estado tardó demasiado');
+        throw TimeoutException('Status verification timed out');
       });
       debugPrint('LoginScreen: User status is ${statusResult.status}');
 

@@ -18,7 +18,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
   List<GameEvent> _events = [];
   List<GameEvent> _filteredEvents = [];
   int _totalPlayers = 0;
-  String _timeFilter = 'Hoy';
+  String _timeFilter = 'today';
   Map<int, int> _hourlyFlow = {};
   int _peakHour = -1;
   int? _selectedHour;
@@ -43,11 +43,11 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       _events = allEvents.where((e) {
         final vzlaDate = e.date.toUtc().subtract(const Duration(hours: 4));
 
-        if (_timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday) {
+        if (_timeFilter == 'today') {
           return vzlaDate.year == nowVzla.year &&
               vzlaDate.month == nowVzla.month &&
               vzlaDate.day == nowVzla.day;
-        } else if (_timeFilter == 'Semana' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterWeek) {
+        } else if (_timeFilter == 'week') {
           return nowVzla.difference(vzlaDate).inDays <= 7;
         }
         return true;
@@ -66,7 +66,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
 
       _hourlyFlow = {};
       hourSum.forEach((hour, sum) {
-        if (_timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday) {
+        if (_timeFilter == 'today') {
           _hourlyFlow[hour] = sum;
         } else {
           _hourlyFlow[hour] = (sum / (hourCount[hour] ?? 1)).round();
@@ -363,9 +363,9 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           dropdownColor: cardColor,
           style: TextStyle(color: textColor, fontSize: 13),
           items: [
-            DropdownMenuItem(value: 'Hoy', child: Text(AppLocalizations.of(context)!.adminTimeFilterToday, style: TextStyle(color: textColor))),
-            DropdownMenuItem(value: 'Semana', child: Text(AppLocalizations.of(context)!.adminTimeFilterWeek, style: TextStyle(color: textColor))),
-            DropdownMenuItem(value: 'Todo', child: Text(AppLocalizations.of(context)!.adminTimeFilterAll, style: TextStyle(color: textColor))),
+            DropdownMenuItem(value: 'today', child: Text(AppLocalizations.of(context)!.adminTimeFilterToday, style: TextStyle(color: textColor))),
+            DropdownMenuItem(value: 'week', child: Text(AppLocalizations.of(context)!.adminTimeFilterWeek, style: TextStyle(color: textColor))),
+            DropdownMenuItem(value: 'all', child: Text(AppLocalizations.of(context)!.adminTimeFilterAll, style: TextStyle(color: textColor))),
           ],
           onChanged: (val) {
             if (val != null) {

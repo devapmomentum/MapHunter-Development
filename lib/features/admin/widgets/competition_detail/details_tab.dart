@@ -208,7 +208,7 @@ class _DetailsTabState extends State<DetailsTab> {
                       : Theme.of(context).textTheme.displayLarge?.color,
                   fontWeight: FontWeight.bold),
               decoration: _buildInputDecoration(AppLocalizations.of(context)!.titleLabel),
-              validator: (v) => v!.isEmpty ? 'Requerido' : null,
+              validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
               onSaved: (v) => widget.onTitleSaved(v!),
             ),
             const SizedBox(height: 16),
@@ -221,7 +221,7 @@ class _DetailsTabState extends State<DetailsTab> {
                       ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                       : Theme.of(context).textTheme.bodyMedium?.color),
               decoration: _buildInputDecoration(AppLocalizations.of(context)!.descriptionLabel),
-              validator: (v) => v!.isEmpty ? 'Requerido' : null,
+              validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
               onSaved: (v) => widget.onDescriptionSaved(v!),
             ),
             const SizedBox(height: 16),
@@ -765,7 +765,7 @@ class _DetailsTabState extends State<DetailsTab> {
                              ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                              : Theme.of(context).textTheme.bodyMedium?.color),
                     decoration: _buildInputDecoration(AppLocalizations.of(context)!.locationNameLabel),
-                    validator: (v) => v!.isEmpty ? 'Requerido' : null,
+                    validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
                     onSaved: (v) => widget.onLocationNameSaved(v!),
                   ),
                 ),

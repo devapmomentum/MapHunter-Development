@@ -56,7 +56,7 @@ Future<void> main() async {
           child: Padding(
             padding: const EdgeInsets.all(20.0),
             child: Text(
-              "Error al inicializar la app:\n$e",
+              "Error initializing the app:\n$e",
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.red, fontSize: 18),
             ),

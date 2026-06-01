@@ -78,7 +78,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
             );
           } else {
              ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('❌ Error: ${result['error']}'), backgroundColor: AppTheme.dangerRed),
+              SnackBar(content: Text('❌ ${AppLocalizations.of(context)!.errorLabel}: ${result['error']}'), backgroundColor: AppTheme.dangerRed),
             );
           }
         }
@@ -93,7 +93,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('❌ Error crítico: $e'), backgroundColor: AppTheme.dangerRed),
+          SnackBar(content: Text('❌ ${AppLocalizations.of(context)!.criticalErrorLabel}: $e'), backgroundColor: AppTheme.dangerRed),
         );
       }
     } finally {

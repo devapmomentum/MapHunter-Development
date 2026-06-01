@@ -32,7 +32,7 @@ class GameService {
     }
     
     if (session == null || session.accessToken.isEmpty) {
-      throw const AuthException('Sesión expirada. Por favor, inicia sesión de nuevo.');
+      throw const AuthException('Session expired. Please sign in again.');
     }
     
     return {
@@ -695,19 +695,24 @@ class GameService {
   }
 
   /// Obtiene los datos del minijuego verdadero/falso desde Supabase.
-  Future<List<Map<String, dynamic>>> fetchMinigameTrueFalse() async {
+  Future<List<Map<String, dynamic>>> fetchMinigameTrueFalse(String locale) async {
     try {
       final List<dynamic> response = await _supabase
           .from('minigame_true_false')
-          .select('statement, is_true, correction');
+          .select('statement, statement_en, is_true, correction, correction_en');
 
-      return response
-          .map((e) => {
-                'statement': e['statement'].toString(),
-                'isTrue': e['is_true'] as bool,
-                'correction': e['correction']?.toString() ?? '',
-              })
-          .toList();
+      return response.map((e) {
+        final useEn = locale == 'en' &&
+            e['statement_en'] != null &&
+            (e['statement_en'] as String).isNotEmpty;
+        return {
+          'statement': useEn ? e['statement_en'] : e['statement'],
+          'isTrue': e['is_true'] as bool,
+          'correction': useEn
+              ? (e['correction_en']?.toString() ?? '')
+              : (e['correction']?.toString() ?? ''),
+        };
+      }).toList();
     } catch (e) {
       debugPrint('GameService: Error fetching minigame true/false: $e');
       return [];
@@ -715,19 +720,24 @@ class GameService {
   }
 
   /// Obtiene los datos del minijuego de orden cronológico desde Supabase.
-  Future<List<Map<String, dynamic>>> fetchMinigameChronologicalOrder() async {
+  Future<List<Map<String, dynamic>>> fetchMinigameChronologicalOrder(String locale) async {
     try {
       final List<dynamic> response = await _supabase
           .from('minigame_chronological_order')
-          .select('event_name, year, description');
+          .select('event_name, event_name_en, year, description, description_en');
 
-      return response
-          .map((e) => {
-                'eventName': e['event_name'].toString(),
-                'year': e['year'] as int,
-                'description': e['description']?.toString() ?? '',
-              })
-          .toList();
+      return response.map((e) {
+        final useEn = locale == 'en' &&
+            e['event_name_en'] != null &&
+            (e['event_name_en'] as String).isNotEmpty;
+        return {
+          'eventName': useEn ? e['event_name_en'] : e['event_name'],
+          'year': e['year'] as int,
+          'description': useEn
+              ? (e['description_en']?.toString() ?? '')
+              : (e['description']?.toString() ?? ''),
+        };
+      }).toList();
     } catch (e) {
       debugPrint('GameService: Error fetching minigame chronological order: $e');
       return [];
@@ -735,18 +745,22 @@ class GameService {
   }
 
   /// Obtiene los datos del minijuego de adivina la película desde Supabase.
-  Future<List<Map<String, dynamic>>> fetchMinigameEmojiMovies() async {
+  Future<List<Map<String, dynamic>>> fetchMinigameEmojiMovies(String locale) async {
     try {
       final List<dynamic> response = await _supabase
           .from('minigame_emoji_movies')
-          .select('emojis, valid_answers');
+          .select('emojis, valid_answers, valid_answers_en');
 
-      return response
-          .map((e) => {
-                'emojis': e['emojis'].toString(),
-                'validAnswers': List<String>.from(e['valid_answers'] as List),
-              })
-          .toList();
+      return response.map((e) {
+        final enAnswers = e['valid_answers_en'] as List?;
+        final useEn = locale == 'en' && enAnswers != null && enAnswers.isNotEmpty;
+        return {
+          'emojis': e['emojis'].toString(),
+          'validAnswers': useEn
+              ? List<String>.from(enAnswers!)
+              : List<String>.from(e['valid_answers'] as List),
+        };
+      }).toList();
     } catch (e) {
       debugPrint('GameService: Error fetching minigame emoji movies: $e');
       return [];

@@ -16,7 +16,7 @@ class SpectatorHelper {
       // 1. Check/Decrement Ammo
       final paid = await _decrementPowerBySlug(supabase, powerSlug, casterId);
       if (!paid) {
-        return PowerUseResponse.error('No tienes munición para este sabotaje');
+        return PowerUseResponse.error('No ammo for this sabotage');
       }
 
       // 2. Insert effect directly
@@ -41,11 +41,11 @@ class SpectatorHelper {
         });
         return PowerUseResponse.success();
       } else {
-        return PowerUseResponse.error('Poder no encontrado');
+        return PowerUseResponse.error('Power not found');
       }
     } catch (e) {
       debugPrint('SpectatorHelper error: $e');
-      return PowerUseResponse.error('Error ejecutando sabotaje');
+      return PowerUseResponse.error('Error executing sabotage');
     }
   }
 

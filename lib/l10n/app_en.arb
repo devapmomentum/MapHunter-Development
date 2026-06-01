@@ -7229,5 +7229,176 @@
   "okButton": "OK",
   "@okButton": {},
   "gatewayLabel": "Gateway",
-  "@gatewayLabel": {}
+  "@gatewayLabel": {},
+  "cloversUnit": "clovers",
+  "@cloversUnit": {},
+  "bsUnit": "Bs",
+  "@bsUnit": {},
+  "bankPrefix": "Bank",
+  "@bankPrefix": {},
+  "emptyPaymentResponseError": "Empty response from payment service",
+  "@emptyPaymentResponseError": {},
+  "paymentServiceNotConfigured": "Payment service not configured",
+  "@paymentServiceNotConfigured": {},
+  "spanish": "Spanish",
+  "@spanish": {},
+  "english": "English",
+  "@english": {},
+  "criticalErrorLabel": "Critical Error",
+  "@criticalErrorLabel": {},
+  "adminEntryFeeRequired": "Paid events require an entry fee greater than 0 clovers",
+  "@adminEntryFeeRequired": {},
+  "adminEntryFeeMax": "Maximum entry fee is 1,000 clovers",
+  "@adminEntryFeeMax": {},
+  "adminAtLeastOneClue": "You must add at least one minigame/clue",
+  "@adminAtLeastOneClue": {},
+  "adminMissingFields": "Some required fields are missing",
+  "@adminMissingFields": {},
+  "adminRegistrationFailed": "Could not register admin to perform this action: {error}",
+  "@adminRegistrationFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "adminTargetPlayerNotFound": "Target player not found or not enrolled in this event",
+  "@adminTargetPlayerNotFound": {},
+
+  "safeResetTitle": "Safe Reset",
+  "@safeResetTitle": {},
+  "safeResetWillBeDeleted": "WILL BE DELETED:",
+  "@safeResetWillBeDeleted": {},
+  "safeResetPlayerRegistrations": "Player registrations",
+  "@safeResetPlayerRegistrations": {},
+  "safeResetClueProgressAll": "Clue progress for all users",
+  "@safeResetClueProgressAll": {},
+  "safeResetPowersTxCombat": "Powers, transactions and combat",
+  "@safeResetPowersTxCombat": {},
+  "safeResetBetsAwards": "Bets and prize distributions",
+  "@safeResetBetsAwards": {},
+  "safeResetJoinRequests": "Join requests",
+  "@safeResetJoinRequests": {},
+  "safeResetWillBePreserved": "WILL BE PRESERVED:",
+  "@safeResetWillBePreserved": {},
+  "safeResetAllClues": "All clues and their locations",
+  "@safeResetAllClues": {},
+  "safeResetEventConfig": "Event configuration",
+  "@safeResetEventConfig": {},
+  "safeResetMallStores": "Mall stores",
+  "@safeResetMallStores": {},
+  "safeResetTypeToConfirm": "Type RESET to confirm:",
+  "@safeResetTypeToConfirm": {},
+  "safeResetConfirmWord": "RESET",
+  "@safeResetConfirmWord": {},
+  "safeResetButton": "RESET EVENT",
+  "@safeResetButton": {},
+  "safeResetTypePlaceholder": "Type RESET...",
+  "@safeResetTypePlaceholder": {},
+
+  "resetCompletedTitle": "Reset Completed",
+  "@resetCompletedTitle": {},
+  "resetCluesIntact": "{count} clues intact and verified",
+  "@resetCluesIntact": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "resetCleanupDetails": "CLEANUP DETAILS:",
+  "@resetCleanupDetails": {},
+  "resetPlayersRemoved": "Players removed",
+  "@resetPlayersRemoved": {},
+  "resetRequestsCleaned": "Requests cleaned",
+  "@resetRequestsCleaned": {},
+  "resetClueProgress": "Clue progress",
+  "@resetClueProgress": {},
+  "resetPowersCleaned": "Powers cleaned",
+  "@resetPowersCleaned": {},
+  "resetTransactions": "Transactions",
+  "@resetTransactions": {},
+  "resetCombatLogs": "Combat logs",
+  "@resetCombatLogs": {},
+  "resetBets": "Bets",
+  "@resetBets": {},
+  "resetPrizes": "Prizes",
+  "@resetPrizes": {},
+
+  "storeGlobalPrices": "Global Prices",
+  "@storeGlobalPrices": {},
+  "storeNewStore": "New Store",
+  "@storeNewStore": {},
+  "storeEditStore": "Edit Store",
+  "@storeEditStore": {},
+  "storeImageLabel": "Store Image",
+  "@storeImageLabel": {},
+  "storeNameLabel": "Store Name",
+  "@storeNameLabel": {},
+  "storeEnterName": "Please enter a name",
+  "@storeEnterName": {},
+  "storeDescriptionOptional": "Description (Optional)",
+  "@storeDescriptionOptional": {},
+  "storeDefaultPrices": "DEFAULT PRICES",
+  "@storeDefaultPrices": {},
+  "storeAvailableProducts": "AVAILABLE PRODUCTS",
+  "@storeAvailableProducts": {},
+  "storeCostClovers": "Cost (Clovers)",
+  "@storeCostClovers": {},
+  "storeCostCoins": "Cost (Coins)",
+  "@storeCostCoins": {},
+  "storeSaveChanges": "SAVE CHANGES",
+  "@storeSaveChanges": {},
+  "storeCurrentPrice": "Current: {current} (Base: {base})",
+  "@storeCurrentPrice": {
+    "placeholders": {
+      "current": {},
+      "base": {}
+    }
+  },
+
+  "locationSelectThisLocation": "SELECT THIS LOCATION",
+  "@locationSelectThisLocation": {},
+  "locationSelectedAddress": "Location: {address}",
+  "@locationSelectedAddress": {
+    "placeholders": {
+      "address": {"type": "String"}
+    }
+  },
+  "locationSelectLocation": "SELECT LOCATION",
+  "@locationSelectLocation": {},
+
+  "participantLabel": "Participant",
+  "@participantLabel": {},
+
+  "defaultOnlineStoreName": "Official Online Store",
+  "@defaultOnlineStoreName": {},
+  "defaultOnlineStoreDescription": "Official store for this online event. Get your powers here!",
+  "@defaultOnlineStoreDescription": {},
+  "defaultOnlineClueText": "Online Clue",
+  "@defaultOnlineClueText": {},
+
+  "validatorEnterValidValue": "Enter a valid value (0 or more)",
+  "@validatorEnterValidValue": {},
+  "validatorPercentageMax": "Percentage cannot exceed 100",
+  "@validatorPercentageMax": {},
+  "pinMustBeSixDigits": "6 digits",
+  "@pinMustBeSixDigits": {},
+
+  "qrOf": "QR OF: {label}",
+  "@qrOf": {
+    "placeholders": {
+      "label": {"type": "String"}
+    }
+  },
+  "qrClueLabel": "Clue QR",
+  "@qrClueLabel": {},
+  "adminWordToGuessLabel": "Word to Guess",
+  "@adminWordToGuessLabel": {},
+  "adminNoSpacesHelper": "No spaces",
+  "@adminNoSpacesHelper": {},
+  "shieldActiveTooltip": "Active Shield: Will block the next attack",
+  "@shieldActiveTooltip": {},
+  "emojiMoviePlaceholderOption": "Movie {number}",
+  "@emojiMoviePlaceholderOption": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  }
 }

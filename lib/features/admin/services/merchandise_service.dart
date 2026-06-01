@@ -9,15 +9,35 @@ class MerchandiseService {
 
   // --- MERCHANDISE ITEMS ---
 
-  Future<List<MerchandiseItem>> getItems({bool includeUnavailable = false}) async {
-    var query = _supabase.from('merchandise_items').select();
-    
+  Future<List<MerchandiseItem>> getItems({
+    bool includeUnavailable = false,
+    String locale = 'es',
+  }) async {
+    var query = _supabase.from('merchandise_items').select(
+      'id, name, name_en, subtitle, subtitle_en, category, category_en, '
+      'price_clovers, image_url, description, description_en, stock, is_available, created_at',
+    );
+
     if (!includeUnavailable) {
       query = query.eq('is_available', true);
     }
-    
+
     final data = await query.order('created_at', ascending: false);
-    return (data as List).map((e) => MerchandiseItem.fromJson(e)).toList();
+    final useEn = locale == 'en';
+    return (data as List).map((e) {
+      String? resolveNullable(String key) {
+        final en = e['${key}_en'] as String?;
+        return useEn && en != null && en.isNotEmpty ? en : e[key] as String?;
+      }
+
+      return MerchandiseItem.fromJson({
+        ...Map<String, dynamic>.from(e as Map),
+        'name': resolveNullable('name') ?? '',
+        'subtitle': resolveNullable('subtitle'),
+        'category': resolveNullable('category') ?? '',
+        'description': resolveNullable('description'),
+      });
+    }).toList();
   }
 
   Future<void> createItem(MerchandiseItem item) async {

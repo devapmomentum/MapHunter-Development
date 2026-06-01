@@ -838,10 +838,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             suffixStyle: const TextStyle(color: AppTheme.lGoldAction, fontSize: 18),
           ),
           validator: (value) {
-            if (value == null || value.isEmpty) return 'Requerido';
+            final l10n = AppLocalizations.of(context)!;
+            if (value == null || value.isEmpty) return l10n.adminRequiredField;
             final parsed = double.tryParse(value);
-            if (parsed == null || parsed < 0) return 'Ingrese un valor válido (0 o más)';
-            if (parsed > 100) return 'El porcentaje no puede ser mayor a 100';
+            if (parsed == null || parsed < 0) return l10n.validatorEnterValidValue;
+            if (parsed > 100) return l10n.validatorPercentageMax;
             return null;
           },
         ),

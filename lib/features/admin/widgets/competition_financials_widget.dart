@@ -326,7 +326,7 @@ class _CompetitionFinancialsWidgetState
               children: [
                 Icon(Icons.flag, color: textColor?.withOpacity(0.3), size: 14),
                 const SizedBox(width: 6),
-                Text('Apostó a:', style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
+                Text(AppLocalizations.of(context)!.betOnLabel, style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
               ],
             ),
             const SizedBox(height: 8),
@@ -353,7 +353,7 @@ class _CompetitionFinancialsWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              hasEnrichedData ? racerName : 'Participante',
+                              hasEnrichedData ? racerName : AppLocalizations.of(context)!.participantLabel,
                               style: TextStyle(color: textColor, fontSize: 13, fontWeight: FontWeight.w500),
                             ),
                             if (createdAt != null)
@@ -585,7 +585,7 @@ class _CompetitionFinancialsWidgetState
                     padding: const EdgeInsets.all(24.0),
                     child: Center(
                       child: Text(
-                        "No hubieron apuestas en este evento.",
+                        AppLocalizations.of(context)!.noBetsInEvent,
                         style: TextStyle(color: textColor?.withOpacity(0.35), fontStyle: FontStyle.italic),
                       ),
                     ),
@@ -596,7 +596,7 @@ class _CompetitionFinancialsWidgetState
                     final int totalWon = (b['total_won'] as num?)?.toInt() ?? 0;
                     final bool isWinner = totalWon > 0;
                     final List<dynamic> individualBets = b['individual_bets'] as List<dynamic>? ?? [];
-                    final String bettorName = b['name'] as String? ?? 'Apostador';
+                    final String bettorName = b['name'] as String? ?? AppLocalizations.of(context)!.bettorLabel;
                     final String initial = bettorName.isNotEmpty ? bettorName[0].toUpperCase() : '?';
                     
                     return Card(
