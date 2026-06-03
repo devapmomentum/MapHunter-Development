@@ -3,7 +3,6 @@ import 'dart:io' show Platform;
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_jailbreak_detection/flutter_jailbreak_detection.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CustomSecurityException implements Exception {
@@ -28,16 +27,6 @@ class SecurityGuard {
         return; // Omitir chequeos nativos en Windows/Mac locales
       }
 
-      final isJailbroken = await FlutterJailbreakDetection.jailbroken;
-      final isDeveloperMode = await FlutterJailbreakDetection.developerMode;
-
-      if (isJailbroken) { 
-        debugPrint('⚠️ SECURITY EVENT: Device tampering detected (Root/Jailbreak)');
-        throw CustomSecurityException('Dispositivo no seguro para operar.', '0xERR-DEVICE-TAMPER');
-      }
-      if (isDeveloperMode) {
-        debugPrint('⚠️ Warning: Developer mode active.');
-      }
     } on PlatformException catch (e) {
       if (e.code == 'UNAVAILABLE') return; // Plugin no soportado temporalmente
       throw CustomSecurityException('Protección de memoria inyectada.', '0xERR-MEM-INJECT');

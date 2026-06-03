@@ -47,11 +47,7 @@ subprojects {
                 
                 // Fallback if no package found in manifest
                 if (android.namespace == null) {
-                    val projectName = project.name
-                    android.namespace = when (projectName) {
-                        "flutter_jailbreak_detection" -> "appmire.be.flutterjailbreakdetection"
-                        else -> "com.example.${projectName.replace("-", "_")}"
-                    }
+                    android.namespace = "com.example.${project.name.replace("-", "_")}"
                 }
             }
 

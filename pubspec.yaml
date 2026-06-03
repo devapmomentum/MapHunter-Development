@@ -2,7 +2,7 @@ name: map_hunter
 description: Real Life RPG - MapHunter con elementos de juego de rol
 
 publish_to: "none"
-version: 1.0.6+2
+version: 1.0.6+5
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -51,7 +51,6 @@ dependencies:
   onesignal_flutter: ^5.3.3
   flutter_secure_storage: ^10.0.0
   flutter_stripe: ^11.0.0
-  flutter_jailbreak_detection: ^1.10.0
 
 dev_dependencies:
   flutter_test:
