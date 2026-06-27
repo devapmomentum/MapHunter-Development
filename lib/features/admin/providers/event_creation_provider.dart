@@ -610,7 +610,7 @@ class EventCreationProvider extends ChangeNotifier {
         maxParticipants: _maxParticipants,
         pin: _pin,
         eventType: _eventType,
-        imageFileName: _selectedImage!.name,
+        imageFileName: _selectedImage?.name ?? '', // Imagen opcional
         entryFee: _entryFee ?? 0, // Validated to be non-null above
         configuredWinners: _configuredWinners,
         spectatorConfig: _spectatorPrices,

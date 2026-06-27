@@ -37,6 +37,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       false; // True when countdown finished but admin hasn't started event
   bool _isNavigating =
       false; // Guard: evita doble-navegación entre Realtime y Polling
+  bool _startingPrivate = false; // Creador iniciando su competencia privada
   int _participantCount = 0;
   int _maxParticipants = 0;
   late AnimationController _controller;
@@ -257,6 +258,101 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) widget.onTimerFinished();
       });
+    }
+  }
+
+  /// ¿El usuario actual es el creador de esta competencia privada?
+  bool get _isPrivateOwner {
+    if (!widget.event.isPrivate) return false;
+    final uid = Supabase.instance.client.auth.currentUser?.id;
+    return uid != null && uid == widget.event.createdByAdminId;
+  }
+
+  /// Diálogo de confirmación antes de iniciar (acción irreversible para
+  /// el estado de la sala: el evento pasa a 'active' para todos).
+  Future<bool> _confirmStart() async {
+    final int others = (_participantCount - 1).clamp(0, 9999);
+    final String body = others <= 0
+        ? 'Vas a iniciar la competencia tú solo. Aún no se ha unido nadie más.\n\n¿Deseas comenzar de todas formas?'
+        : 'Se unirán $others ${others == 1 ? 'jugador' : 'jugadores'} además de ti.\n\nUna vez iniciada, el juego comenzará para todos. ¿Seguro que quieres iniciar?';
+
+    final result = await showDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF15131A),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.4)),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.flag_rounded, color: AppTheme.lGoldAction),
+            const SizedBox(width: 10),
+            const Expanded(
+              child: Text(
+                '¿Iniciar competencia?',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          body,
+          style: const TextStyle(color: Colors.white70, height: 1.4),
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancelar',
+                style: TextStyle(color: Colors.white60)),
+          ),
+          ElevatedButton.icon(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            icon: const Icon(Icons.play_arrow_rounded, size: 20),
+            label: const Text('Sí, iniciar'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.lGoldAction,
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
+
+  /// Inicio EXCLUSIVO del creador para una competencia privada.
+  /// No exige mínimo de jugadores: puede iniciar aunque esté solo.
+  Future<void> _startPrivateCompetition() async {
+    if (_startingPrivate || _isNavigating) return;
+
+    final confirmed = await _confirmStart();
+    if (!confirmed || !mounted) return;
+
+    setState(() => _startingPrivate = true);
+    try {
+      await context.read<EventProvider>().startEvent(widget.event.id);
+      // El evento pasó a 'active': navegar al juego (Realtime/Polling también
+      // lo detectará para el resto de participantes).
+      if (mounted) _triggerNavigation();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _startingPrivate = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('No se pudo iniciar: '
+              '${e.toString().replaceFirst('Exception: ', '')}'),
+          backgroundColor: AppTheme.dangerRed,
+        ),
+      );
     }
   }
 
@@ -491,21 +587,37 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     final bool isWaitingPlayers = _waitingForAdmin && isAutomatedOnline;
     final bool isWaitingAdmin = _waitingForAdmin && !isAutomatedOnline;
 
+    // Competencia privada: el creador inicia manualmente; el resto espera a él.
+    final bool isPrivate = widget.event.isPrivate;
+    final bool isOwner = _isPrivateOwner;
+
     final String headerText = _waitingForAdmin
-        ? (isAutomatedOnline ? 'SALA DE ESPERA' : 'CUENTA REGRESIVA FINALIZADA')
+        ? (isPrivate
+            ? 'SALA DE ESPERA'
+            : (isAutomatedOnline
+                ? 'SALA DE ESPERA'
+                : 'CUENTA REGRESIVA FINALIZADA'))
         : 'PREPÁRATE';
     final String titleText = _waitingForAdmin
-        ? (isAutomatedOnline
-            ? 'ESPERANDO JUGADORES...'
-            : 'ESPERANDO AL ADMINISTRADOR')
+        ? (isPrivate
+            ? (isOwner ? '¡TODO LISTO!' : 'ESPERANDO AL CREADOR')
+            : (isAutomatedOnline
+                ? 'ESPERANDO JUGADORES...'
+                : 'ESPERANDO AL ADMINISTRADOR'))
         : 'LA AVENTURA COMIENZA PRONTO';
     final String subtitleText = _waitingForAdmin
-        ? (isAutomatedOnline
-            ? 'Iniciamos cuando lleguen $_minPlayersToStart jugadores\no cuando la sala esté llena.'
-            : 'El contador ha terminado.\nEsperando señal del administrador para iniciar el evento...')
+        ? (isPrivate
+            ? (isOwner
+                ? 'Pulsa INICIAR cuando quieras.\nPuedes empezar aunque estés solo.'
+                : 'El creador iniciará la competencia\nen cualquier momento.')
+            : (isAutomatedOnline
+                ? 'Iniciamos cuando lleguen $_minPlayersToStart jugadores\no cuando la sala esté llena.'
+                : 'El contador ha terminado.\nEsperando señal del administrador para iniciar el evento...'))
         : 'El tesoro aguarda por el más valiente.\nManténte alerta.';
     final IconData iconData = _waitingForAdmin
-        ? (isAutomatedOnline ? Icons.people : Icons.admin_panel_settings)
+        ? (isPrivate
+            ? (isOwner ? Icons.flag_rounded : Icons.groups_rounded)
+            : (isAutomatedOnline ? Icons.people : Icons.admin_panel_settings))
         : Icons.hourglass_empty;
 
     // LOGIN CLARO STYLE COLORS
@@ -897,6 +1009,44 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      // INICIO EXCLUSIVO DEL CREADOR (Competencia privada).
+                      // Sin mínimo de jugadores: puede iniciar aunque esté solo.
+                      if (_isPrivateOwner)
+                        Container(
+                          margin: const EdgeInsets.symmetric(
+                              horizontal: 32, vertical: 8),
+                          width: double.infinity,
+                          child: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppTheme.lGoldAction,
+                              foregroundColor: Colors.black,
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              elevation: 0,
+                            ),
+                            onPressed:
+                                _startingPrivate ? null : _startPrivateCompetition,
+                            icon: _startingPrivate
+                                ? const SizedBox(
+                                    height: 18,
+                                    width: 18,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2, color: Colors.black))
+                                : const Icon(Icons.play_arrow_rounded),
+                            label: Text(
+                              _startingPrivate
+                                  ? 'INICIANDO...'
+                                  : 'INICIAR COMPETENCIA',
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                  letterSpacing: 1.0),
+                            ),
+                          ),
+                        ),
                       // DEV BYPASS: Only visible for admin role
                       Consumer<PlayerProvider>(
                         builder: (context, playerProv, _) {

@@ -82,4 +82,86 @@ Para proteger la privacidad, el hash se calcula con un salt secreto.
 
 ---
 
+## 🏗️ Compilar y Ejecutar (DEV vs PROD)
+
+El **nombre visible** de la app se inyecta en tiempo de compilación según el archivo de
+entorno que pases con `--dart-define-from-file`:
+
+| Entorno | Archivo | Nombre en el dispositivo |
+|---------|---------|--------------------------|
+| Desarrollo | `env/dev.json` | **MapHunter Dev** |
+| Producción | `env/prod.json` | **MapHunter** |
+
+> Si no pasas el flag, el nombre por defecto es `MapHunter` (fallback de seguridad en `build.gradle.kts`).
+
+En VS Code también están los perfiles **"Juego QR (DEV)"** y **"Juego QR (PROD)"**
+en el menú *Run & Debug* (configurados en `.vscode/launch.json`).
+
+### 0. Ver dispositivos disponibles
+```bash
+flutter devices
+```
+Cada dispositivo tiene un `id` que se usa con `-d` (ej: `-d linux`, `-d HAYD99ROBUCIPZMR`).
+
+---
+
+### 🐧 Debug en Linux (escritorio)
+
+Útil para iterar rápido la UI/lógica. ⚠️ La cámara/escaneo QR (`mobile_scanner`)
+puede no funcionar en escritorio; usa el teléfono para probar QR real.
+
+```bash
+# DEV (nombre "MapHunter Dev")
+flutter run -d linux --dart-define-from-file=env/dev.json
+
+# PROD (nombre "MapHunter")
+flutter run -d linux --dart-define-from-file=env/prod.json
+```
+
+---
+
+### 📱 Debug en teléfono Android (cable USB)
+
+**Requisitos previos:** activar *Opciones de desarrollador* y *Depuración por USB* en el
+teléfono, conectar el cable y aceptar la huella RSA. Verifica con `flutter devices`
+(debe aparecer el móvil) o `adb devices`.
+
+```bash
+# DEV — hot reload en el teléfono conectado
+flutter run -d HAYD99ROBUCIPZMR --dart-define-from-file=env/dev.json
+
+# PROD
+flutter run -d HAYD99ROBUCIPZMR --dart-define-from-file=env/prod.json
+```
+> Reemplaza `HAYD99ROBUCIPZMR` por el `id` que muestre `flutter devices`.
+> Si solo hay un dispositivo móvil conectado puedes omitir `-d`.
+
+Durante `flutter run`: pulsa **`r`** para *hot reload*, **`R`** para *hot restart*, **`q`** para salir.
+
+---
+
+### 📦 Generar APK instalable (build)
+
+```bash
+# APK de DEV (debug) → se instala como "MapHunter Dev"
+flutter build apk --debug --dart-define-from-file=env/dev.json
+
+# APK de PROD (release firmado) → se instala como "MapHunter"
+flutter build apk --release --dart-define-from-file=env/prod.json
+```
+El APK queda en `build/app/outputs/flutter-apk/`.
+
+Instalar el APK en el teléfono conectado por USB:
+```bash
+flutter install -d HAYD99ROBUCIPZMR
+# o directamente con adb:
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
+```
+
+> ⚠️ **DEV y PROD comparten el mismo `applicationId`** (`com.morna.maphunter`), así que
+> **no pueden coexistir** en el mismo teléfono: instalar uno reemplaza al otro.
+> ⚠️ **No subas a Play Store un APK compilado con `env/dev.json`** (usa secretos de desarrollo).
+
+---
+
 **¡Que comience la aventura! 🏆🎮**

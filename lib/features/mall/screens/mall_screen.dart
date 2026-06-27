@@ -43,8 +43,8 @@ class _MallScreenState extends State<MallScreen> {
   }
 
   void _onStoreTap(BuildContext context, MallStore store) async {
-    final isOnline = Provider.of<AppModeProvider>(context, listen: false).isOnlineMode;
-    
+    final isOnline = Provider.of<AppModeProvider>(context, listen: false).isStoreOnline;
+
     // BYPASS ONLINE: Entrar directo sin escanear QR
     if (isOnline) {
        Navigator.push(
@@ -390,7 +390,7 @@ class _MallScreenState extends State<MallScreen> {
             children: [
                 AppBar(
                   title: Text(
-                    Provider.of<AppModeProvider>(context).isOnlineMode ? "Tienda Online" : "Tiendas Aliadas",
+                    Provider.of<AppModeProvider>(context).isStoreOnline ? "Tienda Online" : "Tiendas Aliadas",
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                   ),
                   backgroundColor: Colors.transparent,
@@ -523,7 +523,7 @@ class _MallScreenState extends State<MallScreen> {
                                                   border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1),
                                                 ),
                                                 child: Icon(
-                                                  !Provider.of<AppModeProvider>(context).isOnlineMode
+                                                  !Provider.of<AppModeProvider>(context).isStoreOnline
                                                     ? Icons.qr_code_scanner
                                                     : Icons.storefront,
                                                   color: AppTheme.accentGold,

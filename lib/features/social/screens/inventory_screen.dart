@@ -355,7 +355,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           onPressed: () async {
             final isOnline =
                 Provider.of<AppModeProvider>(context, listen: false)
-                    .isOnlineMode;
+                    .isStoreOnline;
 
             if (isOnline) {
               final gameProvider =
@@ -408,7 +408,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   MaterialPageRoute(builder: (_) => const MallScreen()));
             }
           },
-          label: Text(Provider.of<AppModeProvider>(context).isOnlineMode
+          label: Text(Provider.of<AppModeProvider>(context).isStoreOnline
               ? 'Mall'
               : 'Ir al Mall'),
           icon: const Icon(Icons.store),

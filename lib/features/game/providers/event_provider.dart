@@ -16,6 +16,89 @@ class EventProvider with ChangeNotifier {
 
   List<GameEvent> get events => _events;
 
+  /// Devuelve el evento ya cargado en memoria por su id, o null.
+  GameEvent? getEventById(String? id) {
+    if (id == null) return null;
+    for (final e in _events) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
+  /// Busca y agrega (si no existe) una competencia PRIVADA por su PIN de acceso.
+  /// Devuelve el evento listo para unirse, o null si el PIN no es válido.
+  Future<GameEvent?> joinPrivateByPin(String pin) async {
+    final event = await _eventService.fetchEventByPin(pin);
+    if (event == null) return null;
+    final index = _events.indexWhere((e) => e.id == event.id);
+    if (index >= 0) {
+      _events[index] = event;
+    } else {
+      _events.add(event);
+    }
+    notifyListeners();
+    return event;
+  }
+
+  /// Inscribe al usuario autenticado como participante ACTIVO de una
+  /// competencia privada, SIN aprobación de administrador (modo self-service).
+  /// Devuelve true si quedó inscrito (o ya lo estaba).
+  ///
+  /// Lanza [Exception] con un mensaje legible si el backend rechaza la unión
+  /// (p. ej. competencia llena o finalizada).
+  Future<bool> joinPrivateEvent(String eventId) async {
+    final res = await Supabase.instance.client
+        .rpc('join_private_event', params: {'p_event_id': eventId});
+
+    final map = (res is Map) ? res : <String, dynamic>{};
+    if (map['success'] == true) return true;
+
+    final error = map['error']?.toString() ?? 'UNKNOWN';
+    switch (error) {
+      case 'EVENT_FULL':
+        throw Exception('La competencia ya alcanzó su cupo máximo.');
+      case 'EVENT_COMPLETED':
+        throw Exception('Esta competencia ya finalizó.');
+      case 'EVENT_NOT_FOUND':
+        throw Exception('No se encontró la competencia.');
+      case 'AUTH_REQUIRED':
+        throw Exception('Debes iniciar sesión para unirte.');
+      default:
+        throw Exception('No se pudo unir a la competencia.');
+    }
+  }
+
+  /// Lista las competencias PRIVADAS a las que el usuario está unido.
+  /// Las finalizadas se devuelven solo durante 1 hora (para ver al ganador).
+  /// Cada elemento es el mapa crudo que retorna el RPC `get_my_private_competitions`.
+  Future<List<Map<String, dynamic>>> getMyPrivateCompetitions() async {
+    final res = await Supabase.instance.client
+        .rpc('get_my_private_competitions');
+    if (res is List) {
+      return res
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList();
+    }
+    return const [];
+  }
+
+  /// Garantiza que un evento esté cargado en memoria (para que HomeScreen pueda
+  /// resolverlo). Devuelve el evento, o null si ya no existe.
+  Future<GameEvent?> ensureEventLoaded(String eventId) async {
+    final cached = getEventById(eventId);
+    final fetched = await _eventService.fetchEventById(eventId);
+    if (fetched == null) return cached;
+    final index = _events.indexWhere((e) => e.id == eventId);
+    if (index >= 0) {
+      _events[index] = fetched;
+    } else {
+      _events.add(fetched);
+    }
+    notifyListeners();
+    return fetched;
+  }
+
   // Crear evento
   Future<String?> createEvent(GameEvent event, XFile? imageFile) async {
     try {

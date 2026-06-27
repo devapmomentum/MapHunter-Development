@@ -139,9 +139,22 @@ class EventDomainService {
     int betTicketPrice = 100, // NEW
     bool sponsorsEnabled = false,
     bool sponsorsSelective = false,
+    // --- MODO COMPETENCIA PRIVADA ---
+    bool isPrivate = false,
+    int? selectedCluesCount,
+    List<String> allowedMinigames = const [
+      'slidingPuzzle',
+      'ticTacToe',
+      'emojiMovie'
+    ],
+    String? storeMode,
   }) {
     final isOnline = eventType == 'online';
-    final finalPin = isOnline ? generatePin(isOnline: true) : pin;
+    // Las competencias privadas SIEMPRE usan un PIN alfanumérico (más robusto y
+    // único entre privados), independientemente del modo on_site/online.
+    final finalPin = (isPrivate || isOnline)
+        ? generatePin(isOnline: true)
+        : pin;
 
     // Validate entry fee if paid
     if (entryType == EntryType.paid) {
@@ -171,6 +184,10 @@ class EventDomainService {
       betTicketPrice: betTicketPrice, // NEW
       sponsorsEnabled: sponsorsEnabled,
       sponsorsSelective: sponsorsSelective,
+      isPrivate: isPrivate,
+      selectedCluesCount: selectedCluesCount,
+      allowedMinigames: allowedMinigames,
+      storeMode: storeMode,
     );
   }
 

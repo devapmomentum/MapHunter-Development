@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -12,6 +13,25 @@ val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(keystorePropertiesFile.inputStream())
+}
+
+// Lee las variables inyectadas por Flutter mediante --dart-define / --dart-define-from-file.
+// Flutter las entrega a Gradle en la propiedad "dart-defines" como una lista separada por
+// comas de pares "CLAVE=VALOR" codificados en Base64.
+val dartEnvironmentVariables = mutableMapOf(
+    "APP_NAME" to "MapHunter"
+)
+if (project.hasProperty("dart-defines")) {
+    (project.property("dart-defines") as String)
+        .split(",")
+        .filter { it.isNotBlank() }
+        .forEach { encoded ->
+            val decoded = String(Base64.getDecoder().decode(encoded), Charsets.UTF_8)
+            val pair = decoded.split("=", limit = 2)
+            if (pair.size == 2) {
+                dartEnvironmentVariables[pair[0]] = pair[1]
+            }
+        }
 }
 
 android {
@@ -45,6 +65,9 @@ android {
         targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // Nombre visible de la app, inyectado dinámicamente desde env/*.json.
+        manifestPlaceholders["appName"] = dartEnvironmentVariables["APP_NAME"] ?: "MapHunter"
     }
 
     packaging {

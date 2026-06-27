@@ -29,6 +29,7 @@ import '../providers/game_request_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import 'code_finder_screen.dart';
 import 'game_request_screen.dart';
+import 'local_competition_hub_screen.dart';
 import '../../auth/screens/avatar_selection_screen.dart';
 import 'event_waiting_screen.dart';
 import '../models/event.dart';
@@ -2338,10 +2339,16 @@ class _ScenariosScreenState extends State<ScenariosScreen>
           const SizedBox(height: 16),*/
           _buildModeCard(
             title: "MODO LOCAL",
-            description: "Juega en casa con amigos. Próximamente.",
+            description:
+                "Crea o únete a una competencia privada con tus amigos.",
             icon: Icons.home_outlined,
             color: const Color(0xFF9D4EDD),
-            onTap: () => _showComingSoonDialog("Modo Local"),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const LocalCompetitionHubScreen(),
+              ),
+            ),
           ),
         ],
       ),

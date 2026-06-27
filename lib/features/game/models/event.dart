@@ -29,6 +29,18 @@ class GameEvent {
   final Map<String, int> storePrices; // NEW: Custom prices for this event
   final bool isAutomated; // TRUE = created by automation, auto-starts without admin
 
+  // --- MODO COMPETENCIA PRIVADA ---
+  final bool isPrivate; // TRUE = torneo cerrado, oculto de feeds globales
+  final int? selectedCluesCount; // Pistas elegidas por el creador
+  final List<String>
+      allowedMinigames; // PuzzleType.dbValue habilitados (resto con candado)
+
+  /// Modo de tienda para competencias privadas: 'online' | 'presencial'.
+  /// - 'online'     => se entra a la tienda directo (sin QR), como evento online.
+  /// - 'presencial' => se entra a la tienda escaneando el QR de tienda físico.
+  /// NULL para eventos públicos (siguen el modo del selector de modo).
+  final String? storeMode;
+
   GameEvent({
     required this.id,
     required this.title,
@@ -56,7 +68,19 @@ class GameEvent {
     this.sponsorsSelective = false,
     this.storePrices = const {}, // NEW
     this.isAutomated = false,
+    this.isPrivate = false,
+    this.selectedCluesCount,
+    this.allowedMinigames = const ['slidingPuzzle', 'ticTacToe', 'emojiMovie'],
+    this.storeMode,
   });
+
+  /// Indica si un minijuego (por su PuzzleType.dbValue) está permitido en este
+  /// evento. Para eventos públicos/no privados todos están permitidos.
+  bool isMinigameAllowed(String puzzleDbValue) {
+    if (!isPrivate) return true;
+    if (allowedMinigames.isEmpty) return true;
+    return allowedMinigames.contains(puzzleDbValue);
+  }
 
   LatLng get location => LatLng(latitude, longitude);
 
@@ -103,7 +127,18 @@ class GameEvent {
           ) ??
           {}, // NEW
       isAutomated: (json['is_automated'] as bool?) ?? false,
+      isPrivate: (json['is_private'] as bool?) ?? false,
+      selectedCluesCount: (json['selected_clues_count'] as num?)?.toInt(),
+      allowedMinigames: _parseAllowedMinigames(json['allowed_minigames']),
+      storeMode: json['store_mode'] as String?,
     );
+  }
+
+  static List<String> _parseAllowedMinigames(dynamic raw) {
+    if (raw is List) {
+      return raw.map((e) => e.toString()).toList();
+    }
+    return const ['slidingPuzzle', 'ticTacToe', 'emojiMovie'];
   }
 
   Map<String, dynamic> toJson() {
@@ -133,6 +168,10 @@ class GameEvent {
       'sponsors_selective': sponsorsSelective,
       'store_prices': storePrices, // NEW
       'is_automated': isAutomated,
+      'is_private': isPrivate,
+      'selected_clues_count': selectedCluesCount,
+      'allowed_minigames': allowedMinigames,
+      'store_mode': storeMode,
     };
   }
 
@@ -163,6 +202,10 @@ class GameEvent {
     Map<String, int>? storePrices,
     bool? isAutomated,
     bool? sponsorsSelective,
+    bool? isPrivate,
+    int? selectedCluesCount,
+    List<String>? allowedMinigames,
+    String? storeMode,
   }) {
     return GameEvent(
       id: id ?? this.id,
@@ -191,6 +234,10 @@ class GameEvent {
       sponsorsSelective: sponsorsSelective ?? this.sponsorsSelective,
       storePrices: storePrices ?? this.storePrices,
       isAutomated: isAutomated ?? this.isAutomated,
+      isPrivate: isPrivate ?? this.isPrivate,
+      selectedCluesCount: selectedCluesCount ?? this.selectedCluesCount,
+      allowedMinigames: allowedMinigames ?? this.allowedMinigames,
+      storeMode: storeMode ?? this.storeMode,
     );
   }
 }

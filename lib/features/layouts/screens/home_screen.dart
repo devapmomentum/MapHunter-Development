@@ -19,6 +19,7 @@ import '../../social/screens/profile_screen.dart';
 import '../../../shared/widgets/sabotage_overlay.dart';
 import '../../game/providers/power_interfaces.dart';
 import '../../game/screens/spectator_mode_screen.dart'; // ADDED
+import 'package:map_hunter/core/providers/app_mode_provider.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/cyber_tutorial_overlay.dart';
 import '../../../shared/widgets/master_tutorial_content.dart';
@@ -50,6 +51,10 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Guard: evita doble-navegación al podio desde múltiples fuentes
   /// (Realtime, polling, EventProvider rebuild).
   bool _isNavigatingToPodium = false;
+
+  /// Guard: aplica una sola vez el modo (juego/tienda) de una competencia
+  /// privada cuando el evento ya está cargado.
+  bool _privateModeApplied = false;
 
   /// Polling de reconciliación: red de seguridad si Realtime falla o
   /// la pestaña del navegador estuvo inactiva (Web lifecycle).
@@ -406,6 +411,27 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     final event = _cachedEvent;
+
+    // ── COMPETENCIA PRIVADA: aplicar modo de juego y de tienda ──
+    // Al entrar por "MODO LOCAL" no se pasa por el selector de modo, así que el
+    // AppModeProvider quedaría sin configurar. Lo derivamos del propio evento:
+    //  - type 'online'  => juego online (pistas directas) + tienda online.
+    //  - type 'on_site' => juego presencial (pistas con QR). La tienda sigue
+    //    `store_mode` ('online' = directa, 'presencial' = requiere QR).
+    if (event != null && event.isPrivate && !_privateModeApplied) {
+      _privateModeApplied = true;
+      final bool gameOnline = event.type == 'online';
+      final bool storeOnline =
+          event.type == 'online' || event.storeMode == 'online';
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        Provider.of<AppModeProvider>(context, listen: false)
+            .configureForPrivateCompetition(
+          gameOnline: gameOnline,
+          storeOnline: storeOnline,
+        );
+      });
+    }
 
     // ── COMPLETED → Podio: Si EventProvider entrega status=completed, navegar ──
     // Esto cubre el caso donde GameProvider.isRaceCompleted aún no se actualizó

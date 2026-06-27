@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
+import '../providers/event_provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../models/clue.dart';
@@ -225,6 +226,54 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     if (widget.clue.id.startsWith('demo_') || widget.isPractice) {
       if (mounted) setState(() => _sessionReady = true);
+      return;
+    }
+
+    // --- BLOQUEO DE MINIJUEGO NO PERMITIDO (Competencia Privada) ---
+    // Defensa en UI: si el evento activo es privado y este minijuego no está en
+    // su allowed_minigames, no se inicia la sesión bajo ninguna circunstancia.
+    // (La BD también lo impide vía trigger en `clues`.)
+    final activeEventId = context.read<GameProvider>().currentEventId;
+    final activeEvent =
+        context.read<EventProvider>().getEventById(activeEventId);
+    if (activeEvent != null &&
+        !activeEvent.isMinigameAllowed(widget.clue.puzzleType.dbValue)) {
+      setState(() {
+        _isActive = false;
+        _sessionReady = false;
+      });
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: const Color(0xFF1A1A1D),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
+          ),
+          title: const Row(
+            children: [
+              Icon(Icons.lock, color: AppTheme.dangerRed),
+              SizedBox(width: 8),
+              Text('Minijuego bloqueado',
+                  style: TextStyle(
+                      color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
+            ],
+          ),
+          content: const Text(
+            'Este minijuego no está habilitado en esta competencia privada.',
+            style: TextStyle(color: Colors.white70),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                if (mounted) Navigator.of(context).pop();
+              },
+              child: const Text('Entendido'),
+            ),
+          ],
+        ),
+      );
       return;
     }
 

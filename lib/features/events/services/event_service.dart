@@ -68,6 +68,11 @@ class EventService {
                 event.betTicketPrice, // NEW: Persist betting price
             'sponsors_enabled': event.sponsorsEnabled,
             'sponsors_selective': event.sponsorsSelective,
+            // --- MODO COMPETENCIA PRIVADA ---
+            'is_private': event.isPrivate,
+            'selected_clues_count': event.selectedCluesCount,
+            'allowed_minigames': event.allowedMinigames,
+            'store_mode': event.storeMode,
           })
           .select()
           .single();
@@ -266,13 +271,21 @@ class EventService {
   }
 
   // Obtener eventos
-  Future<List<GameEvent>> fetchEvents({String? type}) async {
+  // NOTA: por defecto se EXCLUYEN las competencias privadas para que nunca
+  // aparezcan en los feeds globales (online/presencial). Solo se acceden por
+  // PIN/QR vía [fetchEventByPin].
+  Future<List<GameEvent>> fetchEvents(
+      {String? type, bool includePrivate = false}) async {
     try {
       // 1. Fetch events with optional filter
       var query = _supabase.from('events').select();
 
       if (type != null) {
         query = query.eq('type', type);
+      }
+
+      if (!includePrivate) {
+        query = query.eq('is_private', false);
       }
 
       // Default sort (Requested): Newest by Creation Date first
@@ -307,6 +320,78 @@ class EventService {
     } catch (e) {
       debugPrint('Error obteniendo eventos: $e');
       rethrow;
+    }
+  }
+
+  /// Busca una competencia PRIVADA por su PIN de acceso (alfanumérico).
+  /// Usado por el flujo "Unirse por código/QR". Devuelve null si no existe.
+  /// El PIN es único entre eventos privados (índice parcial en BD).
+  Future<GameEvent?> fetchEventByPin(String pin) async {
+    try {
+      final normalized = pin.trim().toUpperCase();
+      if (normalized.isEmpty) return null;
+
+      final data = await _supabase
+          .from('events')
+          .select()
+          .eq('is_private', true)
+          .eq('pin', normalized)
+          .maybeSingle();
+
+      if (data == null) return null;
+
+      final map = Map<String, dynamic>.from(data);
+
+      // Enriquecer con conteo de participantes
+      try {
+        final countRes = await _supabase
+            .from('game_players')
+            .select('id')
+            .eq('event_id', map['id'])
+            .neq('status', 'spectator')
+            .count(CountOption.exact);
+        map['current_participants'] = countRes.count ?? 0;
+      } catch (_) {
+        map['current_participants'] = 0;
+      }
+
+      return _mapJsonToEvent(map);
+    } catch (e) {
+      debugPrint('Error buscando evento por PIN: $e');
+      return null;
+    }
+  }
+
+  /// Carga un evento por su id (con conteo de participantes). Devuelve null si
+  /// no existe o ya fue eliminado. Usado para reentrar a una competencia desde
+  /// el listado "Mis competencias".
+  Future<GameEvent?> fetchEventById(String eventId) async {
+    try {
+      final data = await _supabase
+          .from('events')
+          .select()
+          .eq('id', eventId)
+          .maybeSingle();
+
+      if (data == null) return null;
+      final map = Map<String, dynamic>.from(data);
+
+      try {
+        final countRes = await _supabase
+            .from('game_players')
+            .select('id')
+            .eq('event_id', map['id'])
+            .neq('status', 'spectator')
+            .count(CountOption.exact);
+        map['current_participants'] = countRes.count ?? 0;
+      } catch (_) {
+        map['current_participants'] = 0;
+      }
+
+      return _mapJsonToEvent(map);
+    } catch (e) {
+      debugPrint('Error buscando evento por id: $e');
+      return null;
     }
   }
 
@@ -347,6 +432,14 @@ class EventService {
               data['store_prices'].map((k, v) => MapEntry(k, v as int)))
           : {},
       isAutomated: (data['is_automated'] as bool?) ?? false,
+      isPrivate: (data['is_private'] as bool?) ?? false,
+      selectedCluesCount: (data['selected_clues_count'] as num?)?.toInt(),
+      allowedMinigames: data['allowed_minigames'] is List
+          ? (data['allowed_minigames'] as List)
+              .map((e) => e.toString())
+              .toList()
+          : const ['slidingPuzzle', 'ticTacToe', 'emojiMovie'],
+      storeMode: data['store_mode'] as String?,
     );
   }
 

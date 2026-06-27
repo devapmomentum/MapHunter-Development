@@ -13,6 +13,7 @@ import 'game_request_screen.dart'; // Mantener import por si se usa en futuro
 import '../../../core/providers/app_mode_provider.dart'; // IMPORT AGREGADO
 import '../../game/providers/power_effect_provider.dart';
 import 'training_center_screen.dart';
+import 'local_competition_hub_screen.dart';
 
 class GameModeSelectorScreen extends StatefulWidget {
   const GameModeSelectorScreen({super.key});
@@ -219,15 +220,21 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
 
                             const SizedBox(height: 16),*/
 
-                            // MODO LOCAL
+                            // MODO LOCAL / COMPETENCIA PRIVADA
                             _buildModeCard(
                               title: "MODO LOCAL",
                               description:
-                                  "Juega en casa con amigos. Un modo diseñado para disfrutar sin desplazamientos.",
+                                  "Únete a una competencia privada con tu PIN o escaneando el QR del organizador.",
                               icon: Icons.home_outlined,
                               color: const Color(0xFF9D4EDD), // Morado Cyber
                               onTap: () {
-                                _showComingSoonDialog("Modo Local");
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const LocalCompetitionHubScreen(),
+                                  ),
+                                );
                               },
                             ),
                           ],

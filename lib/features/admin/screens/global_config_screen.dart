@@ -6,6 +6,7 @@ import '../../../core/models/payment_methods_config.dart';
 import 'package:provider/provider.dart';
 import '../../../core/providers/payment_methods_config_provider.dart';
 import '../../mall/models/power_item.dart';
+import '../../game/models/clue.dart' show PuzzleType;
 
 /// Data class for each collapsible config section.
 class _ConfigSection {
@@ -41,6 +42,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
   final _minigameEasyController = TextEditingController();
   final _minigameMediumController = TextEditingController();
   final _minigameHardController = TextEditingController();
+
+  // Competencias privadas: pool de minijuegos disponibles para los usuarios
+  // que crean su evento, y máximo de pistas permitido.
+  final _maxCluesController = TextEditingController();
+  final Set<String> _privateAllowedMinigames = {};
 
   Map<String, int> _powerDefaultCosts = {};
 
@@ -87,6 +93,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       _ConfigSection(id: 'version', title: 'Control de Versiones', icon: Icons.system_update_alt),
       _ConfigSection(id: 'powers', title: 'Precios Base de Poderes', icon: Icons.bolt),
       _ConfigSection(id: 'minigame', title: 'Tiempos de Minijuegos', icon: Icons.timer),
+      _ConfigSection(id: 'private_minigames', title: 'Minijuegos de Competencias Privadas', icon: Icons.videogame_asset),
     ];
 
     _loadConfig();
@@ -101,6 +108,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
     _minigameEasyController.dispose();
     _minigameMediumController.dispose();
     _minigameHardController.dispose();
+    _maxCluesController.dispose();
     _pmBancoController.dispose();
     _pmCedulaController.dispose();
     _pmTelefonoController.dispose();
@@ -127,6 +135,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         _configService.getPagoMovilRecipient(),
         _configService.getPaymentMethodsStatus(),
         _configService.isMerchandiseStoreEnabled(),
+        _configService.getMaxCluesAllowed(),
+        _configService.getDefaultAllowedMinigames(),
       ]);
       _exchangeRateController.text = (results[0] as double).toStringAsFixed(2);
       _gatewayFeeController.text = (results[1] as double).toStringAsFixed(2);
@@ -167,6 +177,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
 
       _paymentMethodsConfig = results[8] as PaymentMethodsConfig;
       _merchandiseStoreEnabled = results[9] as bool;
+
+      _maxCluesController.text = (results[10] as int).toString();
+      _privateAllowedMinigames
+        ..clear()
+        ..addAll(results[11] as List<String>);
     } catch (e) {
       debugPrint('[GlobalConfigScreen] Error loading config: $e');
     } finally {
@@ -347,6 +362,30 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         return;
       }
 
+      // Competencias privadas: validar pool de minijuegos y máximo de pistas.
+      final maxClues = int.tryParse(_maxCluesController.text);
+      if (maxClues == null || maxClues < 1) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Máximo de pistas inválido (mínimo 1)'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        setState(() => _isSaving = false);
+        return;
+      }
+      if (_privateAllowedMinigames.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+                'Selecciona al menos un minijuego para las competencias privadas'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        setState(() => _isSaving = false);
+        return;
+      }
+
       final rateSuccess = await _configService.updateExchangeRate(exchangeRate);
       final feeSuccess =
           await _configService.updateGatewayFeePercentage(gatewayFee);
@@ -367,6 +406,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         'cedula': _pmCedulaController.text.trim(),
         'telefono': _pmTelefonoController.text.trim(),
       });
+      final privateSuccess =
+          await _configService.updatePrivateCompetitionConfig(
+        maxCluesAllowed: maxClues,
+        defaultAllowedMinigames: _privateAllowedMinigames.toList(),
+      );
 
       PowerItem.updateGlobalCosts(_powerDefaultCosts);
 
@@ -376,7 +420,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             powerSuccess &&
             minigameEnabledSuccess &&
             minigameSuccess &&
-            pmSuccess) {
+            pmSuccess &&
+            privateSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Configuración guardada exitosamente'),
@@ -576,6 +621,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     _buildCollapsibleSection(_sections[7], _buildPowerCostsContent()),
                   if (_sectionMatchesSearch(_sections[8]))
                     _buildCollapsibleSection(_sections[8], _buildMinigameTimingContent()),
+                  if (_sectionMatchesSearch(_sections[9]))
+                    _buildCollapsibleSection(_sections[9], _buildPrivateMinigamesContent()),
 
                   const SizedBox(height: 24),
 
@@ -1500,6 +1547,106 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               ],
             );
           },
+        ),
+      ],
+    );
+  }
+
+  /// Configuración del POOL de minijuegos que los usuarios podrán elegir al
+  /// crear sus competencias privadas, más el máximo de pistas permitido.
+  Widget _buildPrivateMinigamesContent() {
+    final textColor = Theme.of(context).textTheme.displayLarge?.color;
+    final secondaryTextColor = Theme.of(context).textTheme.bodyMedium?.color;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Define qué minijuegos estarán disponibles para los usuarios que creen '
+          'competencias privadas. Los no seleccionados aparecerán bloqueados (🔒).',
+          style:
+              TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+        ),
+        const SizedBox(height: 16),
+
+        // Máximo de pistas permitido
+        TextFormField(
+          controller: _maxCluesController,
+          keyboardType: TextInputType.number,
+          style: TextStyle(color: textColor, fontSize: 16),
+          decoration: InputDecoration(
+            labelText: 'Máximo de pistas por competencia',
+            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+            prefixIcon: Icon(Icons.tag,
+                color: secondaryTextColor?.withOpacity(0.38), size: 20),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                  color: Theme.of(context).dividerColor.withOpacity(0.2)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: AppTheme.lGoldAction),
+            ),
+            filled: true,
+            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+          ),
+          validator: (value) {
+            final parsed = int.tryParse(value ?? '');
+            if (parsed == null || parsed < 1) return 'Mínimo 1';
+            return null;
+          },
+        ),
+        const SizedBox(height: 20),
+
+        Row(
+          children: [
+            Text(
+              'Minijuegos disponibles',
+              style: TextStyle(
+                  color: textColor, fontWeight: FontWeight.bold, fontSize: 14),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              '(${_privateAllowedMinigames.length} seleccionados)',
+              style: TextStyle(
+                  color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: PuzzleType.values.map((pt) {
+            final selected = _privateAllowedMinigames.contains(pt.dbValue);
+            return FilterChip(
+              label: Text(pt.label, style: const TextStyle(fontSize: 12)),
+              selected: selected,
+              showCheckmark: true,
+              checkmarkColor: AppTheme.lGoldAction,
+              selectedColor: AppTheme.lGoldAction.withOpacity(0.22),
+              backgroundColor: Theme.of(context).dividerColor.withOpacity(0.05),
+              side: BorderSide(
+                color: selected
+                    ? AppTheme.lGoldAction
+                    : Theme.of(context).dividerColor.withOpacity(0.2),
+              ),
+              labelStyle: TextStyle(
+                color: selected ? textColor : secondaryTextColor?.withOpacity(0.8),
+                fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+              ),
+              onSelected: (value) {
+                setState(() {
+                  if (value) {
+                    _privateAllowedMinigames.add(pt.dbValue);
+                  } else {
+                    _privateAllowedMinigames.remove(pt.dbValue);
+                  }
+                });
+              },
+            );
+          }).toList(),
         ),
       ],
     );
