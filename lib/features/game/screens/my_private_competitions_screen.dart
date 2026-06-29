@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/event_provider.dart';
 import '../../layouts/screens/home_screen.dart';
+import 'create_private_competition_screen.dart';
 
 /// Lista las competencias PRIVADAS a las que el usuario está unido.
 /// Permite reentrar a las activas/en espera y ver al ganador de las recién
@@ -25,6 +26,8 @@ class _MyPrivateCompetitionsScreenState
 
   late Future<List<Map<String, dynamic>>> _future;
   String? _enteringId;
+  String? _deletingId;
+  String? _editingId;
 
   @override
   void initState() {
@@ -68,6 +71,137 @@ class _MyPrivateCompetitionsScreenState
       });
     } catch (_) {
       if (mounted) setState(() => _enteringId = null);
+    }
+  }
+
+  /// Edita una competencia que aún NO ha comenzado (status 'pending').
+  /// Carga el evento y sus pistas y abre el formulario en modo edición.
+  Future<void> _edit(Map<String, dynamic> comp) async {
+    final id = comp['id'] as String;
+    setState(() => _editingId = id);
+    try {
+      final provider = context.read<EventProvider>();
+      final event = await provider.ensureEventLoaded(id);
+      if (!mounted) return;
+      if (event == null) {
+        setState(() => _editingId = null);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Esta competencia ya no está disponible.'),
+            backgroundColor: AppTheme.dangerRed,
+          ),
+        );
+        _refresh();
+        return;
+      }
+      if (event.status != 'pending') {
+        setState(() => _editingId = null);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Solo puedes editar una competencia que aún no ha comenzado.'),
+            backgroundColor: AppTheme.warningOrange,
+          ),
+        );
+        _refresh();
+        return;
+      }
+      final clues = await provider.fetchCluesForEvent(id);
+      if (!mounted) return;
+      setState(() => _editingId = null);
+      final saved = await Navigator.of(context).push<bool>(
+        MaterialPageRoute(
+          builder: (_) => CreatePrivateCompetitionScreen(
+            editEvent: event,
+            editClues: clues,
+          ),
+        ),
+      );
+      if (saved == true && mounted) _refresh();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _editingId = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('No se pudo abrir la edición: '
+              '${e.toString().replaceFirst('Exception: ', '')}'),
+          backgroundColor: AppTheme.dangerRed,
+        ),
+      );
+    }
+  }
+
+  Future<void> _delete(Map<String, dynamic> comp) async {
+    final id = comp['id'] as String;
+    final title = (comp['title'] ?? 'esta competencia') as String;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF15131A),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: AppTheme.dangerRed.withOpacity(0.4)),
+        ),
+        title: const Row(
+          children: [
+            Icon(Icons.delete_outline, color: AppTheme.dangerRed),
+            SizedBox(width: 10),
+            Expanded(
+              child: Text('¿Eliminar competencia?',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18)),
+            ),
+          ],
+        ),
+        content: Text(
+          'Se eliminará "$title" de forma permanente, junto con sus '
+          'participantes y resultados. Esta acción no se puede deshacer.',
+          style: const TextStyle(color: Colors.white70, height: 1.4),
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancelar',
+                style: TextStyle(color: Colors.white60)),
+          ),
+          ElevatedButton.icon(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            icon: const Icon(Icons.delete_forever, size: 20),
+            label: const Text('Eliminar'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.dangerRed,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _deletingId = id);
+    try {
+      await context.read<EventProvider>().deletePrivateCompetition(id);
+      if (!mounted) return;
+      setState(() => _deletingId = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Competencia eliminada')),
+      );
+      _refresh();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _deletingId = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
+          backgroundColor: AppTheme.dangerRed,
+        ),
+      );
     }
   }
 
@@ -316,6 +450,35 @@ class _MyPrivateCompetitionsScreenState
                   ),
                 ),
                 const SizedBox(width: 8),
+                // Editar: solo el creador y solo si aún no ha comenzado.
+                if (isOwner && status == 'pending')
+                  (_editingId == comp['id'])
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: _accent))
+                      : IconButton(
+                          tooltip: 'Editar competencia',
+                          icon: const Icon(Icons.edit_outlined,
+                              color: _accent, size: 22),
+                          onPressed: (isEntering || _deletingId == comp['id'])
+                              ? null
+                              : () => _edit(comp),
+                        ),
+                if (isOwner)
+                  (_deletingId == comp['id'])
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: AppTheme.dangerRed))
+                      : IconButton(
+                          tooltip: 'Eliminar competencia',
+                          icon: const Icon(Icons.delete_outline,
+                              color: AppTheme.dangerRed, size: 22),
+                          onPressed: isEntering ? null : () => _delete(comp),
+                        ),
                 isEntering
                     ? const SizedBox(
                         height: 20,

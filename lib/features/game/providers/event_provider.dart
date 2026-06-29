@@ -189,11 +189,44 @@ class EventProvider with ChangeNotifier {
     }
   }
 
-  /// Secure admin-only event start via RPC.
+  /// Secure event start via RPC.
   /// The ONLY way to transition an event from 'pending' to 'active'.
+  ///
+  /// El RPC `start_event` puede RECHAZAR el inicio devolviendo
+  /// `{success:false, error:...}` (p. ej. el creador no tiene suficientes
+  /// participantes frente a los ganadores configurados). Antes este resultado
+  /// se ignoraba y el cliente asumía que había iniciado; ahora lo validamos y
+  /// lanzamos una [Exception] con un mensaje legible para avisar al creador.
   Future<void> startEvent(String eventId) async {
     try {
-      await _eventService.startEvent(eventId);
+      final result = await _eventService.startEvent(eventId);
+
+      if (result['success'] != true) {
+        final error = result['error']?.toString() ?? 'UNKNOWN';
+        switch (error) {
+          case 'NOT_ENOUGH_PARTICIPANTS':
+            final participants = (result['participants'] as num?)?.toInt() ?? 0;
+            final winners = (result['winners'] as num?)?.toInt() ?? 1;
+            throw Exception(
+              'Necesitas más participantes para iniciar: hay $participants '
+              'inscrito${participants == 1 ? '' : 's'} y configuraste $winners '
+              'ganador${winners == 1 ? '' : 'es'}. Debe quedar al menos un '
+              'perdedor, así que necesitas al menos ${winners + 1} '
+              'participantes. Comparte el PIN para que se unan más.',
+            );
+          case 'NOT_OWNER':
+            throw Exception('Solo el creador puede iniciar esta competencia.');
+          case 'EVENT_NOT_FOUND':
+            throw Exception('No se encontró la competencia.');
+          case 'AUTH_REQUIRED':
+            throw Exception('Debes iniciar sesión para iniciar la competencia.');
+          case 'NOT_ELIGIBLE':
+            throw Exception(
+                'La competencia no se puede iniciar en su estado actual.');
+          default:
+            throw Exception('No se pudo iniciar la competencia.');
+        }
+      }
 
       // Optimistic local update
       final index = _events.indexWhere((e) => e.id == eventId);
@@ -203,6 +236,24 @@ class EventProvider with ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Error starting event via RPC: $e');
+      rethrow;
+    }
+  }
+
+  /// Reemplaza TODAS las pistas de un evento por las indicadas (usado al editar
+  /// una competencia privada que aún no ha comenzado). Borra las existentes y
+  /// crea el nuevo lote. La RLS "Owners manage clues of their private events"
+  /// autoriza ambas operaciones al creador.
+  Future<void> replaceEventClues(
+      String eventId, List<Map<String, dynamic>> cluesData) async {
+    try {
+      final existing = await _eventService.fetchCluesForEvent(eventId);
+      for (final clue in existing) {
+        await _eventService.deleteClue(clue.id);
+      }
+      await _eventService.createCluesBatch(eventId, cluesData);
+    } catch (e) {
+      debugPrint('Error reemplazando pistas del evento: $e');
       rethrow;
     }
   }
@@ -221,6 +272,39 @@ class EventProvider with ChangeNotifier {
     } catch (e) {
       debugPrint('Error eliminando evento: $e');
       rethrow;
+    }
+  }
+
+  /// Elimina una competencia PRIVADA de la que el usuario es creador.
+  /// Valida la propiedad en el backend (RPC `delete_private_competition`) y
+  /// cascadea el borrado de jugadores, pistas, tienda, etc.
+  ///
+  /// Lanza [Exception] con un mensaje legible si el backend rechaza el borrado
+  /// (p. ej. no eres el creador).
+  Future<void> deletePrivateCompetition(String eventId) async {
+    final res = await Supabase.instance.client
+        .rpc('delete_private_competition', params: {'p_event_id': eventId});
+
+    final map = (res is Map) ? res : <String, dynamic>{};
+    if (map['success'] == true) {
+      final index = _events.indexWhere((e) => e.id == eventId);
+      if (index != -1) {
+        _events.removeAt(index);
+        notifyListeners();
+      }
+      return;
+    }
+
+    final error = map['error']?.toString() ?? 'UNKNOWN';
+    switch (error) {
+      case 'NOT_OWNER':
+        throw Exception('Solo el creador puede eliminar esta competencia.');
+      case 'NOT_PRIVATE':
+        throw Exception('Esta competencia no se puede eliminar.');
+      case 'AUTH_REQUIRED':
+        throw Exception('Debes iniciar sesión para eliminar la competencia.');
+      default:
+        throw Exception('No se pudo eliminar la competencia.');
     }
   }
 

@@ -760,14 +760,27 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   }
 
   /// Sync real inventory from backend.
-  Future<void> syncRealInventory({PowerEffectManager? effectProvider}) async {
+  ///
+  /// [eventId] : evento al que pertenece la sesión de juego actual. DEBE
+  /// pasarse explícitamente (p.ej. `widget.eventId` de HomeScreen) para evitar
+  /// usar un `currentEventId` obsoleto cuando el usuario participa en varias
+  /// competencias (privadas/locales). Si se omite, cae al `currentEventId`.
+  ///
+  /// Bug que corrige: con el usuario inscrito en >1 evento, resolver el
+  /// gamePlayerId del caster contra un evento equivocado provocaba que el
+  /// ataque se registrara en un evento y el target escuchara en otro
+  /// (se gastaba el poder pero el target nunca lo recibía).
+  Future<void> syncRealInventory(
+      {PowerEffectManager? effectProvider, String? eventIdOverride}) async {
     if (_currentPlayer == null) {
       debugPrint('[DEBUG] ❌ syncRealInventory: _currentPlayer is NULL');
       return;
     }
 
     try {
-      final eventId = _currentPlayer!.currentEventId;
+      final eventId = (eventIdOverride != null && eventIdOverride.isNotEmpty)
+          ? eventIdOverride
+          : _currentPlayer!.currentEventId;
       debugPrint('[DEBUG] 🔄 syncRealInventory START');
       debugPrint('[DEBUG]    userId: ${_currentPlayer!.userId}');
       debugPrint('[DEBUG]    eventId: $eventId');

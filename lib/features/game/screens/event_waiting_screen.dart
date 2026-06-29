@@ -2,6 +2,11 @@ import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../game/models/event.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
@@ -14,6 +19,8 @@ import 'package:provider/provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/game_request_provider.dart';
 import '../providers/event_provider.dart';
+import '../models/clue.dart';
+import '../../events/services/event_service.dart';
 import '../widgets/event_launch_countdown_overlay.dart'; // NEW: 5-second launch overlay
 
 class EventWaitingScreen extends StatefulWidget {
@@ -38,8 +45,10 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
   bool _isNavigating =
       false; // Guard: evita doble-navegación entre Realtime y Polling
   bool _startingPrivate = false; // Creador iniciando su competencia privada
+  bool _generatingPdf = false; // Creador descargando el PDF de QRs
   int _participantCount = 0;
   int _maxParticipants = 0;
+  List<String> _participantNames = []; // Nombres de los inscritos (vista creador)
   late AnimationController _controller;
   late Animation<double> _pulseAnimation;
 
@@ -155,6 +164,141 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     } catch (e) {
       debugPrint("Error loading initial counts: $e");
     }
+
+    // El creador ve la lista de inscritos en vivo.
+    if (_isPrivateOwner) _fetchParticipantNames();
+  }
+
+  /// Carga los nombres de los inscritos (no espectadores) para mostrarlos al
+  /// creador en la sala unificada.
+  Future<void> _fetchParticipantNames() async {
+    try {
+      final supabase = Supabase.instance.client;
+      final players = await supabase
+          .from('game_players')
+          .select('user_id')
+          .eq('event_id', widget.event.id)
+          .not('status', 'in', '(spectator,banned)');
+
+      final ids = players
+          .map((p) => p['user_id']?.toString())
+          .whereType<String>()
+          .toList();
+      if (ids.isEmpty) {
+        if (mounted) setState(() => _participantNames = []);
+        return;
+      }
+
+      final profiles = await supabase
+          .from('profiles')
+          .select('id, name')
+          .inFilter('id', ids);
+
+      final names = profiles
+          .map((p) => (p['name'] ?? '').toString())
+          .where((n) => n.isNotEmpty)
+          .toList()
+        ..sort();
+
+      if (mounted) setState(() => _participantNames = names);
+    } catch (e) {
+      debugPrint('⚠️ Error fetching participant names: $e');
+    }
+  }
+
+  /// QR de acceso a la competencia (igual formato que el escáner espera).
+  String get _eventQrData => 'EVENT:${widget.event.id}:${widget.event.pin}';
+
+  /// QR de la tienda presencial (solo si la tienda es presencial).
+  String get _storeQrData => 'STORE:${widget.event.id}:online';
+
+  bool get _isOnlineEvent => widget.event.type == 'online';
+  bool get _isPresentialStore => widget.event.storeMode == 'presencial';
+
+  /// Genera y comparte el PDF con el QR de acceso (y, en presencial, los QRs de
+  /// pista y de tienda) para que el creador los imprima/coloque.
+  Future<void> _exportPdf() async {
+    if (_generatingPdf) return;
+    setState(() => _generatingPdf = true);
+    try {
+      // En online solo se necesita el QR de acceso; las pistas se juegan dentro
+      // de la app. Solo presencial requiere QRs físicos de pista.
+      final clues = _isOnlineEvent
+          ? const <Clue>[]
+          : await EventService(Supabase.instance.client)
+              .fetchCluesForEvent(widget.event.id);
+
+      final doc = pw.Document();
+      final font = await PdfGoogleFonts.nunitoBold();
+
+      pw.Widget qrPage(String data, String label, String sub) {
+        return pw.Center(
+          child: pw.Column(
+            mainAxisAlignment: pw.MainAxisAlignment.center,
+            children: [
+              pw.Text(label, style: pw.TextStyle(font: font, fontSize: 26)),
+              pw.SizedBox(height: 8),
+              if (sub.isNotEmpty)
+                pw.Text(sub, style: pw.TextStyle(font: font, fontSize: 14)),
+              pw.SizedBox(height: 24),
+              pw.BarcodeWidget(
+                barcode: pw.Barcode.qrCode(),
+                data: data,
+                width: 320,
+                height: 320,
+              ),
+              pw.SizedBox(height: 16),
+              pw.Text(data, style: pw.TextStyle(font: font, fontSize: 12)),
+            ],
+          ),
+        );
+      }
+
+      // Página de acceso (PIN)
+      doc.addPage(pw.Page(
+        pageFormat: PdfPageFormat.a4,
+        build: (_) => qrPage(_eventQrData, widget.event.title,
+            'PIN de acceso: ${widget.event.pin}'),
+      ));
+
+      // QR de tienda (solo si la tienda es presencial)
+      if (_isPresentialStore) {
+        doc.addPage(pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          build: (_) => qrPage(
+            _storeQrData,
+            'Tienda de poderes',
+            'Coloca este QR en el punto de venta para entrar a la tienda.',
+          ),
+        ));
+      }
+
+      // Una página por pista
+      for (int i = 0; i < clues.length; i++) {
+        final Clue c = clues[i];
+        doc.addPage(pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          build: (_) =>
+              qrPage('CLUE:${widget.event.id}:${c.id}', 'Pista ${i + 1}', c.title),
+        ));
+      }
+
+      await Printing.sharePdf(
+        bytes: await doc.save(),
+        filename:
+            'competencia_${widget.event.title.replaceAll(RegExp(r'\s+'), '_')}.pdf',
+      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text('No se pudo generar el PDF: $e'),
+              backgroundColor: AppTheme.dangerRed),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _generatingPdf = false);
+    }
   }
 
   RealtimeChannel? _eventChannel;
@@ -231,6 +375,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       if (mounted) {
         setState(() => _participantCount = resp.count ?? 0);
       }
+      if (_isPrivateOwner) _fetchParticipantNames();
     } catch (e) {
       debugPrint('❌ _refreshParticipantCount error: $e');
     }
@@ -331,8 +476,67 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
 
   /// Inicio EXCLUSIVO del creador para una competencia privada.
   /// No exige mínimo de jugadores: puede iniciar aunque esté solo.
+  /// Avisa al creador cuando no hay suficientes participantes para iniciar
+  /// (debe quedar al menos un perdedor: participantes > ganadores).
+  Future<void> _showNotEnoughParticipantsDialog(int winners) async {
+    final int needed = winners + 1;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF15131A),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: AppTheme.warningOrange.withOpacity(0.5)),
+        ),
+        title: const Row(
+          children: [
+            Icon(Icons.groups_rounded, color: AppTheme.warningOrange),
+            SizedBox(width: 10),
+            Expanded(
+              child: Text('Faltan participantes',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18)),
+            ),
+          ],
+        ),
+        content: Text(
+          'Hay $_participantCount participante${_participantCount == 1 ? '' : 's'} '
+          'y configuraste $winners ganador${winners == 1 ? '' : 'es'}.\n\n'
+          'Siempre debe quedar al menos un perdedor, así que necesitas al menos '
+          '$needed participantes para iniciar. Comparte el PIN o el QR para que '
+          'se unan más jugadores.',
+          style: const TextStyle(color: Colors.white70, height: 1.4),
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.lGoldAction,
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+            child: const Text('Entendido'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _startPrivateCompetition() async {
     if (_startingPrivate || _isNavigating) return;
+
+    // Guard proactivo: debe quedar al menos un perdedor. Si los inscritos no
+    // superan a los ganadores configurados, avisamos al creador y NO iniciamos.
+    // (El servidor lo vuelve a validar en start_event como fuente de verdad.)
+    final int winners = widget.event.configuredWinners;
+    if (_participantCount <= winners) {
+      await _showNotEnoughParticipantsDialog(winners);
+      return;
+    }
 
     final confirmed = await _confirmStart();
     if (!confirmed || !mounted) return;
@@ -575,6 +779,208 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     super.dispose();
   }
 
+  Widget _lobbyGlassCard({required Widget child, Color? borderColor}) {
+    final accent = borderColor ?? AppTheme.lGoldAction;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 18),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0D0D0F).withOpacity(0.55),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: accent.withOpacity(0.4), width: 1.2),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  /// Vista del CREADOR: código de acceso (QR + PIN), inscritos en vivo y
+  /// descarga de los QRs de pista. El botón de iniciar vive abajo (sticky).
+  Widget _buildOwnerLobbyPanel() {
+    const accent = AppTheme.lGoldAction;
+    final double screenH = MediaQuery.of(context).size.height;
+    final double qrSize = screenH < 760 ? 140 : 180;
+    return Column(
+      children: [
+        _lobbyGlassCard(
+          child: Column(
+            children: [
+              const Text('CÓDIGO DE ACCESO',
+                  style: TextStyle(
+                      fontSize: 12,
+                      letterSpacing: 2,
+                      color: Colors.white60,
+                      fontWeight: FontWeight.bold)),
+              const SizedBox(height: 14),
+              // QR sobre tarjeta blanca para contraste/escaneo.
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: QrImageView(
+                  data: _eventQrData,
+                  size: qrSize,
+                  backgroundColor: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                widget.event.pin,
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 6,
+                  color: accent,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: widget.event.pin));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('PIN copiado')),
+                  );
+                },
+                icon: const Icon(Icons.copy, size: 16, color: Colors.white70),
+                label: const Text('Copiar PIN',
+                    style: TextStyle(color: Colors.white70)),
+              ),
+              const Text(
+                'Comparte este código o QR para que se unan los participantes.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white54, fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Inscritos en vivo
+        _lobbyGlassCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.groups_rounded, color: accent, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    'INSCRITOS ($_participantCount)',
+                    style: const TextStyle(
+                        fontSize: 13,
+                        letterSpacing: 1.5,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (_participantNames.isEmpty)
+                const Text(
+                  'Aún no se ha unido nadie. Puedes iniciar aunque estés solo.',
+                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    // Limitamos los chips visibles para no crecer sin control
+                    // cuando hay muchos inscritos; el resto se resume en "+N".
+                    ..._participantNames.take(10).map((name) => Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: accent.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: accent.withOpacity(0.4)),
+                          ),
+                          child: Text(name,
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 12)),
+                        )),
+                    if (_participantNames.length > 10)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.08),
+                          borderRadius: BorderRadius.circular(20),
+                          border:
+                              Border.all(color: Colors.white.withOpacity(0.25)),
+                        ),
+                        child: Text('+${_participantNames.length - 10} más',
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 12)),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Descargar PDF de QRs
+        OutlinedButton.icon(
+          onPressed: _generatingPdf ? null : _exportPdf,
+          icon: _generatingPdf
+              ? const SizedBox(
+                  height: 18,
+                  width: 18,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: accent))
+              : const Icon(Icons.picture_as_pdf),
+          label: Text(_generatingPdf
+              ? 'Generando PDF...'
+              : (_isOnlineEvent
+                  ? 'Descargar PDF de acceso'
+                  : 'Descargar QRs de pista (PDF)')),
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            side: const BorderSide(color: accent, width: 1.4),
+            foregroundColor: accent,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Vista del PARTICIPANTE en una competencia privada: espera al creador.
+  /// No muestra el QR ni el botón de iniciar.
+  Widget _buildParticipantWaitingPanel() {
+    return _lobbyGlassCard(
+      borderColor: Colors.orangeAccent,
+      child: Column(
+        children: [
+          const Icon(Icons.hourglass_top_rounded,
+              color: Colors.orangeAccent, size: 36),
+          const SizedBox(height: 12),
+          Text(
+            'INSCRITOS: $_participantCount',
+            style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Manténte atento, la partida está por comenzar.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final playerProvider = context.watch<PlayerProvider>();
@@ -590,6 +996,12 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     // Competencia privada: el creador inicia manualmente; el resto espera a él.
     final bool isPrivate = widget.event.isPrivate;
     final bool isOwner = _isPrivateOwner;
+
+    // Modo compacto: la vista privada es densa (QR + inscritos + PDF) y en
+    // pantallas bajas el header decorativo empuja el contenido. Compactamos
+    // el héroe y los espaciados para minimizar el scroll sin romper el estilo.
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final bool isCompact = isPrivate || screenHeight < 760;
 
     final String headerText = _waitingForAdmin
         ? (isPrivate
@@ -608,7 +1020,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     final String subtitleText = _waitingForAdmin
         ? (isPrivate
             ? (isOwner
-                ? 'Pulsa INICIAR cuando quieras.\nPuedes empezar aunque estés solo.'
+                ? 'Pulsa INICIAR cuando quieras.'
                 : 'El creador iniciará la competencia\nen cualquier momento.')
             : (isAutomatedOnline
                 ? 'Iniciamos cuando lleguen $_minPlayersToStart jugadores\no cuando la sala esté llena.'
@@ -673,12 +1085,14 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           ),
 
           SafeArea(
-            child: Stack(
+            child: Column(
               children: [
-                Center(
+                Expanded(
+                  child: Center(
                   child: SingleChildScrollView(
                     child: Padding(
-                      padding: const EdgeInsets.all(30.0),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 24, vertical: isCompact ? 10 : 24),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -686,7 +1100,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                           ScaleTransition(
                             scale: _pulseAnimation,
                             child: Container(
-                              padding: const EdgeInsets.all(30),
+                              padding: EdgeInsets.all(isCompact ? 16 : 30),
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: primaryAccent.withOpacity(0.1),
@@ -700,10 +1114,11 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                   ),
                                 ],
                               ),
-                              child: Icon(iconData, size: 60, color: iconColor),
+                              child: Icon(iconData,
+                                  size: isCompact ? 40 : 60, color: iconColor),
                             ),
                           ),
-                          const SizedBox(height: 50),
+                          SizedBox(height: isCompact ? 18 : 50),
 
                           Text(
                             headerText,
@@ -738,10 +1153,17 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                             ),
                           ),
 
-                          const SizedBox(height: 60),
+                          SizedBox(height: isCompact ? 24 : 60),
 
+                          // ── Competencia privada: vista unificada ──
+                          // Creador: QR de acceso + PIN + inscritos + PDF.
+                          // Participante: espera al creador (sin QR).
+                          if (isPrivate && isOwner)
+                            _buildOwnerLobbyPanel()
+                          else if (isPrivate)
+                            _buildParticipantWaitingPanel()
                           // Countdown or Admin Wait indicator
-                          if (_waitingForAdmin)
+                          else if (_waitingForAdmin)
                             // Admin-wait state
                             ClipRRect(
                               borderRadius: BorderRadius.circular(24),
@@ -974,7 +1396,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                           if (_bannerPool.isNotEmpty)
                             Padding(
                               padding:
-                                  const EdgeInsets.only(top: 20, bottom: 80),
+                                  const EdgeInsets.only(top: 20, bottom: 8),
                               child: SizedBox(
                                 height: 90,
                                 child: PageView.builder(
@@ -1000,12 +1422,11 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                       ),
                     ),
                   ),
+                  ),
                 ),
-                // Bottom "Back" button
-                Positioned(
-                  bottom: 20,
-                  left: 0,
-                  right: 0,
+                // Barra de acciones inferior fija (no se superpone al contenido)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [

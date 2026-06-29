@@ -164,6 +164,19 @@ class EventDomainService {
       }
     }
 
+    // Validate configured winners: siempre dentro de [1, 3].
+    if (configuredWinners < 1 || configuredWinners > 3) {
+      throw ArgumentError(
+          'configuredWinners debe ser 1, 2 o 3 (recibido: $configuredWinners).');
+    }
+    // En competencias privadas SIEMPRE debe haber al menos un perdedor:
+    // los ganadores no pueden igualar ni superar el máximo de participantes.
+    if (isPrivate && configuredWinners >= maxParticipants) {
+      throw ArgumentError(
+          'En competencias privadas los ganadores ($configuredWinners) deben ser '
+          'menos que el máximo de participantes ($maxParticipants).');
+    }
+
     return GameEvent(
       id: id,
       title: title,

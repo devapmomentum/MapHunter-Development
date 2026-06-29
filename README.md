@@ -43,6 +43,92 @@ Para llegar a 10,000 **concurrentes** (todos jugando al mismo segundo), se deben
 
 ---
 
+## 🧩 Análisis: Tipos de Evento y el Modo Local (Competencias Privadas)
+
+> Sección añadida para documentar cómo funciona cada tipo de evento, qué falla
+> en el **Modo Local** (competencias privadas) respecto a los eventos normales,
+> y el plan para que **todo funcione igual** (monedas, poderes, banners,
+> minijuegos, realtime). El objetivo del modo privado es ser idéntico a un
+> evento normal, con la **única** diferencia de que es privado (acceso por
+> PIN/QR, no aparece en los feeds globales).
+
+### Tipos de evento
+
+| Tipo | Entrada | Inscripción (crea fila `game_players`) | Inicio | Monedas iniciales |
+|------|---------|----------------------------------------|--------|-------------------|
+| **Online público** | `HomeScreen` (feed) | RPC `join_online_paid_event` / `join_online_free_event` | Auto-arranca al alcanzar mínimo de jugadores | **400** (DEFAULT de tabla) |
+| **Presencial público** | `HomeScreen` (feed) | `submitRequest` → admin aprueba → `createGamePlayer` | El admin pulsa INICIAR | **400** (DEFAULT de tabla) |
+| **Privado / Local** | PIN o QR (`MODO LOCAL`) | RPC `join_private_event` (self-service, sin aprobación) | Solo el **creador** lo inicia; sin mínimo de jugadores | **0** ❌ (bug) |
+
+El **MODO LOCAL** (`local_competition_hub_screen.dart`) no es un tercer modo de
+juego: es la puerta de entrada a **competencias privadas**, que internamente son
+`online` o `on_site` (presencial). Al entrar por PIN/QR, `HomeScreen` deriva el
+modo desde el propio evento vía `AppModeProvider.configureForPrivateCompetition()`.
+
+### 🐞 Fallas del Modo Local respecto a los eventos normales
+
+1. **Monedas iniciales en 0 (BUG PRINCIPAL).**
+   La tabla `game_players` define `coins bigint DEFAULT 400`. Los eventos
+   normales **omiten** la columna `coins` al insertar
+   (`createGamePlayer`, `join_online_paid_event`, `join_online_free_event`),
+   por lo que el jugador entra con **400** monedas.
+   En cambio, los RPC del modo privado **fuerzan `coins = 0`** explícitamente:
+   - `join_private_event` → `INSERT ... VALUES (..., 'active', 0, 3, ...)`
+     (`supabase/migrations/20260626120000_private_competition_join_and_start.sql:81`)
+   - `start_event` (auto-inscripción del creador privado) → `coins = 0`
+     (misma migración, línea ~157)
+   - `start_event` (bulk-enroll) → `coins = 0` (línea ~183, y la versión previa
+     en `20260310130000_start_event_bulk_enroll.sql:81`)
+
+   **Consecuencia:** el participante de una competencia privada empieza sin
+   monedas y **no puede comprar poderes** en la tienda (que sí existe), lo que
+   a su vez hace que los poderes/sabotajes parezcan "no funcionar" en local.
+
+2. **Efecto en cascada sobre poderes/banners.** No hay ninguna rama de código
+   que desactive poderes, banners de patrocinador, minijuegos o realtime en modo
+   local — usan exactamente la misma maquinaria que los eventos normales
+   (`power_effect_provider.dart`, `sabotage_overlay.dart`,
+   `game_stream_service.dart`, suscripciones realtime con filtro `target_id`).
+   El motivo por el que "no funcionan" es **derivado del bug de monedas**: sin
+   monedas no se compran poderes. Al corregir las monedas, poderes y sabotajes
+   operan igual que en un evento normal.
+
+### ✅ Diferencias que SÍ son por diseño (deben conservarse)
+
+Estas NO son fallas; son las que hacen que la competencia sea "privada":
+
+- **Acceso:** solo por PIN/QR. `fetchEvents` excluye `is_private = true` de los
+  feeds globales (`event_service.dart:288`).
+- **Inicio:** lo controla el creador (`created_by_admin_id = auth.uid()`); puede
+  empezar solo, sin mínimo de jugadores.
+- **Economía aislada:** `entry_fee = 0` (gratis) y las recompensas van a
+  `private_competition_rewards`, no a la economía global de tréboles/retiros
+  (`20260623120100_private_competition_reward_isolation.sql`).
+- **Minijuegos permitidos:** `allowed_minigames` (whitelist configurable por el
+  creador: `slidingPuzzle`, `ticTacToe`, `emojiMovie`).
+- **Tienda:** `store_mode` configurable (online = entrada directa; presencial =
+  requiere escanear QR). La tienda de poderes con precios globales **siempre se
+  crea** (`createDefaultOnlineStore`).
+
+### 🔧 Plan de corrección
+
+Unificar la asignación de monedas iniciales para que el modo privado se comporte
+igual que los eventos normales:
+
+- **Migración nueva** que redefine `join_private_event` y `start_event` para
+  **omitir la columna `coins`** en los `INSERT INTO game_players` (deja actuar el
+  `DEFAULT 400` de la tabla, fuente única de verdad). Esto cubre las tres rutas:
+  unión self-service, auto-inscripción del creador y bulk-enroll.
+- **Data-fix idempotente** que actualiza a 400 las monedas de participantes
+  `active` de competencias privadas **no finalizadas** que actualmente estén en 0
+  (y que aún no hayan ganado/gastado monedas), para no romper partidas en curso.
+
+Tras el fix, poderes, banners, minijuegos y realtime quedan operativos en el
+modo local sin cambios adicionales, ya que nunca estuvieron desactivados a nivel
+de código.
+
+---
+
 ## 🛠️ Estructura Técnica
 
 ```

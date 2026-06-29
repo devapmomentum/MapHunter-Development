@@ -176,6 +176,12 @@ class EventService {
                 event.betTicketPrice, // NEW: Persist betting price
             'sponsors_enabled': event.sponsorsEnabled,
             'sponsors_selective': event.sponsorsSelective,
+            // Campos del modo privado: necesarios para que la edición de una
+            // competencia privada (minijuegos, nº de pistas, modo de tienda)
+            // se persista correctamente.
+            'selected_clues_count': event.selectedCluesCount,
+            'allowed_minigames': event.allowedMinigames,
+            'store_mode': event.storeMode,
           })
           .eq('id', event.id)
           .select()

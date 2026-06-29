@@ -870,11 +870,14 @@ class GameProvider extends ChangeNotifier implements IResettable {
     try {
       final isCompleted = await _gameService.checkRaceStatus(_currentEventId!);
 
-      if (isCompleted && totalClues > 0) {
-        _setRaceCompleted(true, 'Server Health Check');
-      } else {
-        _setRaceCompleted(false, 'Server Health Check (Falsed or 0 clues)');
-      }
+      // El estado del servidor (events.status == 'completed') es la única
+      // fuente de verdad. NO exigir totalClues > 0: en la sala de espera el
+      // jugador puede tener _clues vacío (tras salir y reingresar, o si
+      // fetchClues falló) y, aún así, la carrera ya terminó en el servidor.
+      // Con el gate anterior la navegación al podio nunca se disparaba por el
+      // fallback de polling → loading infinito pese a que el podio ya existe.
+      // (Coherente con _setRaceCompleted, que ya removió ese mismo gate.)
+      _setRaceCompleted(isCompleted, 'Server Health Check');
     } catch (e) {
       debugPrint('Error checking race status: $e');
     }

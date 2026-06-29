@@ -14,7 +14,7 @@ import '../providers/event_provider.dart';
 import '../../admin/services/event_domain_service.dart';
 import '../../admin/widgets/shared/location_picker_widget.dart';
 import '../../mall/services/store_service.dart';
-import 'private_competition_created_screen.dart';
+import '../../layouts/screens/home_screen.dart';
 
 /// Vista DEDICADA para que un usuario cree una competencia privada (Modo Local).
 /// Es independiente de la pantalla de creación del panel admin: flujo y PIN
@@ -23,7 +23,19 @@ import 'private_competition_created_screen.dart';
 /// Estética de juego (no admin): fondo día/noche (`PlayerProvider.isDarkMode`),
 /// contenedores translúcidos (glass) y tipografía Orbitron.
 class CreatePrivateCompetitionScreen extends StatefulWidget {
-  const CreatePrivateCompetitionScreen({super.key});
+  /// Si se pasa [editEvent], la pantalla funciona en MODO EDICIÓN sobre esa
+  /// competencia (que debe seguir 'pending', sin comenzar): precarga los
+  /// campos, NO regenera el PIN ni reinscribe, y guarda con updateEvent +
+  /// reemplazo de pistas. [editClues] son las pistas actuales (para precargar
+  /// el modo presencial). En modo creación ambos son null.
+  final GameEvent? editEvent;
+  final List<Clue>? editClues;
+
+  const CreatePrivateCompetitionScreen({
+    super.key,
+    this.editEvent,
+    this.editClues,
+  });
 
   @override
   State<CreatePrivateCompetitionScreen> createState() =>
@@ -47,6 +59,15 @@ class _CreatePrivateCompetitionScreenState
   int _maxParticipants = 10;
   int _numberOfClues = 3;
   int _maxCluesAllowed = 20;
+
+  /// Cantidad de ganadores (podio) que define el CREADOR.
+  /// Rango: 1..3, y SIEMPRE menor que el nº de participantes (debe haber al
+  /// menos un perdedor). El máximo efectivo es min(3, maxParticipants - 1).
+  int _configuredWinners = 1;
+
+  /// Tope dinámico de ganadores: nunca más que (participantes - 1) ni más de 3.
+  int get _maxWinners =>
+      (_maxParticipants - 1).clamp(1, 3);
 
   latlng.LatLng? _location;
   String? _locationName;
@@ -76,6 +97,9 @@ class _CreatePrivateCompetitionScreenState
 
   static const Color _accent = AppTheme.lGoldAction;
 
+  /// ¿La pantalla está editando una competencia existente?
+  bool get _isEditing => widget.editEvent != null;
+
   @override
   void initState() {
     super.initState();
@@ -100,14 +124,63 @@ class _CreatePrivateCompetitionScreenState
             ..addAll(defaults);
         }
         _ensureClueDrafts(3);
+        if (_isEditing) _applyEditPrefill();
         _loadingConfig = false;
       });
     } catch (_) {
       if (mounted) {
         setState(() {
           _ensureClueDrafts(3);
+          if (_isEditing) _applyEditPrefill();
           _loadingConfig = false;
         });
+      }
+    }
+  }
+
+  /// Precarga el formulario con los datos de la competencia a editar.
+  /// Debe llamarse DESPUÉS de fijar el pool/minijuegos por defecto.
+  void _applyEditPrefill() {
+    final e = widget.editEvent!;
+    _titleController.text = e.title;
+    _descriptionController.text = e.description;
+    _type = e.type == 'online' ? 'online' : 'on_site';
+    _storeMode = e.storeMode == 'presencial' ? 'presencial' : 'online';
+    _maxParticipants = e.maxParticipants.clamp(2, 100);
+    // Ganadores dentro del tope dinámico (depende de _maxParticipants ya fijado).
+    _configuredWinners = e.configuredWinners.clamp(1, _maxWinners);
+    _numberOfClues =
+        (e.selectedCluesCount ?? _numberOfClues).clamp(1, _maxCluesAllowed);
+
+    // Minijuegos elegidos por el creador (intersección con el pool permitido).
+    final allowed = e.allowedMinigames.where(_permittedPool.contains).toSet();
+    if (allowed.isNotEmpty) {
+      _allowedMinigames
+        ..clear()
+        ..addAll(allowed);
+    }
+
+    // Ubicación (solo presencial, si hay coordenadas válidas).
+    if (_type == 'on_site' && (e.latitude != 0.0 || e.longitude != 0.0)) {
+      _location = latlng.LatLng(e.latitude, e.longitude);
+      _locationName = e.locationName;
+    }
+
+    // Pistas presenciales: reconstruir los borradores desde las pistas reales.
+    final editClues = widget.editClues;
+    if (_type == 'on_site' && editClues != null && editClues.isNotEmpty) {
+      for (final d in _clueDrafts) {
+        d.dispose();
+      }
+      _clueDrafts.clear();
+      final sorted = [...editClues]
+        ..sort((a, b) => a.sequenceIndex.compareTo(b.sequenceIndex));
+      for (final c in sorted) {
+        final pt = c.puzzleType.dbValue;
+        _clueDrafts.add(_ClueDraft(
+          puzzleType: _permittedPool.contains(pt) ? pt : _defaultPuzzleType,
+          hintText: c.hint,
+        ));
       }
     }
   }
@@ -164,6 +237,12 @@ class _CreatePrivateCompetitionScreenState
   String? _validate() {
     if (_titleController.text.trim().isEmpty) {
       return 'Ponle un título a tu competencia.';
+    }
+    if (_configuredWinners < 1 || _configuredWinners > 3) {
+      return 'La cantidad de ganadores debe estar entre 1 y 3.';
+    }
+    if (_configuredWinners >= _maxParticipants) {
+      return 'Debe haber al menos un perdedor: los ganadores ($_configuredWinners) no pueden igualar ni superar el máximo de participantes ($_maxParticipants).';
     }
     if (_type == 'on_site') {
       if (_location == null) {
@@ -263,6 +342,39 @@ class _CreatePrivateCompetitionScreenState
       // Las competencias online siempre usan tienda online; en presencial lo
       // decide el creador.
       final String storeMode = isOnline ? 'online' : _storeMode;
+
+      // ── MODO EDICIÓN ─────────────────────────────────────────────────────
+      // Conserva id/pin/creador/estado: solo actualiza la configuración y
+      // reemplaza las pistas. No reinscribe ni navega al juego.
+      if (_isEditing) {
+        final original = widget.editEvent!;
+        final updated = original.copyWith(
+          title: _titleController.text.trim(),
+          description: _descriptionController.text.trim(),
+          locationName: isOnline ? 'Online' : (_locationName ?? 'Ubicación'),
+          latitude: isOnline ? 0.0 : _location?.latitude,
+          longitude: isOnline ? 0.0 : _location?.longitude,
+          maxParticipants: _maxParticipants,
+          configuredWinners: _configuredWinners,
+          type: _type,
+          selectedCluesCount: _effectiveClueCount,
+          allowedMinigames: _effectiveAllowedMinigames,
+          storeMode: storeMode,
+        );
+        await eventProvider.updateEvent(updated, null);
+        await eventProvider.replaceEventClues(original.id, _buildClues());
+
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Cambios guardados'),
+            backgroundColor: AppTheme.successGreen,
+          ),
+        );
+        Navigator.of(context).pop(true);
+        return;
+      }
+
       final event = EventDomainService.createConfiguredEvent(
         id: const Uuid().v4(),
         title: _titleController.text.trim(),
@@ -277,7 +389,7 @@ class _CreatePrivateCompetitionScreenState
         eventType: _type,
         imageFileName: '',
         entryFee: 0, // los torneos privados son gratuitos (sin economía global)
-        configuredWinners: 3,
+        configuredWinners: _configuredWinners,
         isPrivate: true,
         selectedCluesCount: _effectiveClueCount,
         allowedMinigames: _effectiveAllowedMinigames,
@@ -301,16 +413,17 @@ class _CreatePrivateCompetitionScreenState
         debugPrint('No se pudo crear la tienda de la competencia privada: $e');
       }
 
+      // El creador entra directo a la sala unificada (una sola pantalla):
+      // se auto-inscribe como participante y cae en EventWaitingScreen (vía
+      // HomeScreen), donde verá el QR de acceso, los participantes, podrá
+      // descargar los QRs de pista e iniciar la competencia. Si sale, la
+      // competencia queda "por comenzar" en "Mis competencias".
+      await eventProvider.joinPrivateEvent(createdId);
+
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => PrivateCompetitionCreatedScreen(
-            eventId: createdId,
-            pin: event.pin,
-            title: event.title,
-            isOnline: isOnline,
-            storeMode: storeMode,
-          ),
+          builder: (_) => HomeScreen(eventId: createdId),
         ),
       );
     } catch (e) {
@@ -318,7 +431,7 @@ class _CreatePrivateCompetitionScreenState
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text('Error al crear: $e'),
+            content: Text(_isEditing ? 'Error al guardar: $e' : 'Error al crear: $e'),
             backgroundColor: AppTheme.dangerRed),
       );
     }
@@ -352,10 +465,12 @@ class _CreatePrivateCompetitionScreenState
                             color: Colors.white),
                         onPressed: () => Navigator.of(context).pop(),
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'CREAR COMPETENCIA',
-                          style: TextStyle(
+                          _isEditing
+                              ? 'EDITAR COMPETENCIA'
+                              : 'CREAR COMPETENCIA',
+                          style: const TextStyle(
                             fontFamily: 'Orbitron',
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -491,8 +606,37 @@ class _CreatePrivateCompetitionScreenState
                                       value: _maxParticipants,
                                       min: 2,
                                       max: 100,
+                                      onChanged: (v) => setState(() {
+                                        _maxParticipants = v;
+                                        // Mantener ganadores < participantes
+                                        // (al menos un perdedor) y <= 3.
+                                        if (_configuredWinners > _maxWinners) {
+                                          _configuredWinners = _maxWinners;
+                                        }
+                                      }),
+                                    ),
+                                    const Divider(
+                                        height: 20, color: Colors.white12),
+                                    _buildStepper(
+                                      label: 'Cantidad de ganadores',
+                                      value: _configuredWinners,
+                                      min: 1,
+                                      max: _maxWinners,
                                       onChanged: (v) => setState(
-                                          () => _maxParticipants = v),
+                                          () => _configuredWinners = v),
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.only(top: 6),
+                                      child: Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          'Siempre debe haber al menos un perdedor: los ganadores no pueden igualar ni superar a los participantes.',
+                                          style: TextStyle(
+                                              fontSize: 11,
+                                              color: Colors.white54,
+                                              height: 1.3),
+                                        ),
+                                      ),
                                     ),
                                     // El número de pistas en presencial se
                                     // controla agregando/quitando pistas abajo.
@@ -1014,8 +1158,10 @@ class _CreatePrivateCompetitionScreenState
               width: 18,
               child: CircularProgressIndicator(
                   strokeWidth: 2, color: Colors.white))
-          : const Icon(Icons.check),
-      label: Text(_submitting ? 'Creando...' : 'Crear competencia'),
+          : Icon(_isEditing ? Icons.save : Icons.check),
+      label: Text(_submitting
+          ? (_isEditing ? 'Guardando...' : 'Creando...')
+          : (_isEditing ? 'Guardar cambios' : 'Crear competencia')),
       style: ElevatedButton.styleFrom(
         backgroundColor: _accent,
         foregroundColor: Colors.black,

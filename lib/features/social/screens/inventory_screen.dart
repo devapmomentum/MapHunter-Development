@@ -488,26 +488,32 @@ class _InventoryScreenState extends State<InventoryScreen> {
         final eventId = widget.eventId ?? gameProvider.currentEventId;
 
         if (eventId != null) {
-          // Si estamos en un evento, SOLO mostrar participantes del ranking
-          // Esto asegura que se muestren en orden de ranking y solo los del evento
-          if (gameProvider.leaderboard.isEmpty &&
-              gameProvider.currentEventId == eventId) {
-            debugPrint('InventoryScreen: Leaderboard empty, fetching...');
-            await gameProvider.fetchLeaderboard();
-          }
-          candidates = gameProvider.leaderboard;
-        } else {
-          candidates = gameProvider.leaderboard;
+          // CRÍTICO (multi-competencia): anclar el ranking a ESTE evento y
+          // refrescarlo SIEMPRE antes de atacar. Reutilizar un leaderboard
+          // obsoleto de otra competencia deja al caster (evento actual) y al
+          // target (evento viejo) en eventos distintos: el RPC aborta con
+          // 'target_not_in_event' y el propio jugador aparece como víctima.
+          gameProvider.ensureEventContext(eventId);
+          await gameProvider.fetchLeaderboard();
         }
+        candidates = gameProvider.leaderboard;
 
         // 2. Filtrar: Excluirme a mí mismo
+        //    Comparamos por userId (independiente del evento) además del id de
+        //    juego: el gamePlayerId cambia entre competencias y, si el ranking
+        //    quedara de otro evento, el filtro por id fallaría y me vería a mí
+        //    mismo como objetivo.
+        final String? myUserId = playerProvider.currentPlayer?.userId;
         final rivals = candidates.where((p) {
           final String pId = (p is Player) ? p.id : (p['id'] ?? '');
+          final String pUserId =
+              (p is Player) ? p.userId : (p['user_id']?.toString() ?? '');
 
           // USAR EL GETTER DEL MODELO: p.isInvisible leerá el status 'invisible' de la vista
           final bool isTargetInvisible =
               (p is Player) ? p.isInvisible : (p['status'] == 'invisible');
-          final bool isMe = pId == myPlayerId;
+          final bool isMe =
+              (myUserId != null && pUserId == myUserId) || pId == myPlayerId;
 
           // Solo se muestran si NO son el usuario actual y NO están invisibles
           return !isMe && !isTargetInvisible;

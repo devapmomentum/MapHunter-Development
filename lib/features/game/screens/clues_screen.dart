@@ -103,8 +103,13 @@ class _CluesScreenState extends State<CluesScreen> {
           powerEffectProvider.startListening(gamePlayerId, eventId: widget.eventId);
         } else {
            debugPrint("⚠️ CluesScreen: gamePlayerId is NULL. Attempting to sync inventory to recover it...");
-           // Intento de recuperación: Sync de inventario trae el ID
-           await playerProvider.syncRealInventory(effectProvider: powerEffectProvider);
+           // Intento de recuperación: Sync de inventario trae el ID.
+           // Anclamos a widget.eventId para resolver el gamePlayerId del evento
+           // actual (evita mezclar game_players de otras competencias).
+           await playerProvider.syncRealInventory(
+             effectProvider: powerEffectProvider,
+             eventIdOverride: widget.eventId,
+           );
         }
       }
     });

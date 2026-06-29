@@ -166,12 +166,33 @@ class _WinnerCelebrationScreenState extends State<WinnerCelebrationScreen> {
             .limit(3);
 
         if (topPlayers.isNotEmpty) {
-          // Also verify OUR OWN placement is included (for last finisher).
-          // The last finisher's final_placement may not have propagated yet.
+          // Also verify OUR OWN placement has propagated (the last finisher's
+          // final_placement may lag). topPlayers is limited to the top 3, so we
+          // must check our OWN row directly — checking membership in topPlayers
+          // would force every player outside the top 3 (the vast majority in a
+          // large event) to wait the full retry budget even when their
+          // placement is already in the DB.
           final pp = Provider.of<PlayerProvider>(context, listen: false);
           final curUid = pp.currentPlayer?.userId ?? pp.currentPlayer?.id;
-          final myPlacementExists = curUid == null ||
-              topPlayers.any((p) => p['user_id'].toString() == curUid);
+
+          bool myPlacementExists = curUid == null;
+          if (curUid != null) {
+            if (topPlayers.any((p) => p['user_id'].toString() == curUid)) {
+              // Fast path: we're already in the top 3.
+              myPlacementExists = true;
+            } else {
+              // Otherwise query our own row to see if final_placement is set.
+              final mine = await supabase
+                  .from('game_players')
+                  .select('final_placement')
+                  .eq('event_id', widget.eventId)
+                  .eq('user_id', curUid)
+                  .maybeSingle();
+              myPlacementExists =
+                  mine != null && mine['final_placement'] != null;
+            }
+          }
+
           if (myPlacementExists || retries >= 5) {
             break; // Data arrived (or partial after 5 retries — show what we have)
           }

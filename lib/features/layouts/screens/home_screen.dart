@@ -87,13 +87,23 @@ class _HomeScreenState extends State<HomeScreen> {
       final effectProvider =
           Provider.of<PowerEffectManager>(context, listen: false);
 
+      // Sincronizar contexto del evento actual ANTES de resolver el inventario,
+      // para que el gamePlayerId del caster quede anclado a ESTE evento y no a
+      // un currentEventId obsoleto (clave cuando el usuario está en varias
+      // competencias privadas/locales).
+      playerProvider.setCurrentEventContext(widget.eventId);
+
       // Spectators don't need inventory sync
       if (playerProvider.currentPlayer?.role != 'spectator') {
-        playerProvider.syncRealInventory(effectProvider: effectProvider);
+        // Pasamos widget.eventId explícitamente: el caster SIEMPRE debe
+        // resolverse contra el evento actual. De lo contrario, el ataque se
+        // registra en un evento mientras el target escucha en otro y el poder
+        // se gasta sin que el target lo reciba.
+        playerProvider.syncRealInventory(
+          effectProvider: effectProvider,
+          eventIdOverride: widget.eventId,
+        );
       }
-
-      // Sincronizar contexto del evento actual
-      playerProvider.setCurrentEventContext(widget.eventId);
 
       // P2: Suscribir EventProvider a cambios Realtime del evento
       // Esto permite que HomeScreen.build() reaccione automáticamente
