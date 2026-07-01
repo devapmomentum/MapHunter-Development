@@ -7,6 +7,7 @@ import '../../game/services/betting_service.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CompetitionFinancialsWidget extends StatefulWidget {
   final GameEvent event;
@@ -118,7 +119,7 @@ class _CompetitionFinancialsWidgetState
 
         for (var bet in betsToDisplay) {
           final userId = bet['user_id'] as String;
-          final bettorName = bet['bettor_name'] as String? ?? 'Apostador';
+          final bettorName = bet['bettor_name'] as String? ?? AppLocalizations.of(context)!.bettorLabel;
           final bettorAvatarId = bet['bettor_avatar_id'] as String?;
           final amount = (bet['amount'] as num).toInt();
 
@@ -168,7 +169,7 @@ class _CompetitionFinancialsWidgetState
                 child: Column(
                   children: [
                     Text(
-                      'POTE DE APUESTAS EN VIVO',
+                      AppLocalizations.of(context)!.liveBetsPotTitle,
                       style: TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12, letterSpacing: 1.5, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 10),
@@ -189,9 +190,9 @@ class _CompetitionFinancialsWidgetState
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        _buildMiniStat(Icons.people, '$uniqueBettors', 'Apostadores'),
+                        _buildMiniStat(Icons.people, '$uniqueBettors', AppLocalizations.of(context)!.bettorsLabel),
                         const SizedBox(width: 24),
-                        _buildMiniStat(Icons.receipt_long, '${rawBets.length}', 'Tickets'),
+                        _buildMiniStat(Icons.receipt_long, '${rawBets.length}', AppLocalizations.of(context)!.ticketsLabel),
                       ],
                     ),
                   ],
@@ -204,7 +205,7 @@ class _CompetitionFinancialsWidgetState
                   Icon(Icons.person_search, color: primaryColor, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'Apostadores',
+                    AppLocalizations.of(context)!.bettorsLabel,
                     style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const Spacer(),
@@ -224,7 +225,7 @@ class _CompetitionFinancialsWidgetState
                         children: [
                           Icon(Icons.casino_outlined, color: textColor?.withOpacity(0.1), size: 48),
                           const SizedBox(height: 12),
-                          Text('Aún no hay apuestas', style: TextStyle(color: textColor?.withOpacity(0.3), fontSize: 16)),
+                          Text(AppLocalizations.of(context)!.noBetsYet, style: TextStyle(color: textColor?.withOpacity(0.3), fontSize: 16)),
                         ],
                       ),
                     )
@@ -287,13 +288,13 @@ class _CompetitionFinancialsWidgetState
             child: Text(initial, style: TextStyle(color: _getBettorColor(index), fontWeight: FontWeight.bold)),
           ),
           title: Text(
-            hasEnrichedData ? bettor.name : 'Apostador #${index + 1}',
+            hasEnrichedData ? bettor.name : '${AppLocalizations.of(context)!.bettorLabel} #${index + 1}',
             style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
           ),
           subtitle: Row(
             children: [
               Text(
-                '${bettor.bets.length} apuesta(s) · Total: ${bettor.totalBet} ',
+                '${bettor.bets.length} ${AppLocalizations.of(context)!.betLabel}(s) · Total: ${bettor.totalBet} ',
                 style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12),
               ),
               const CoinImage(size: 12),
@@ -325,12 +326,12 @@ class _CompetitionFinancialsWidgetState
               children: [
                 Icon(Icons.flag, color: textColor?.withOpacity(0.3), size: 14),
                 const SizedBox(width: 6),
-                Text('Apostó a:', style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
+                Text(AppLocalizations.of(context)!.betOnLabel, style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
               ],
             ),
             const SizedBox(height: 8),
             ...bettor.bets.map((bet) {
-              final racerName = bet['racer_name'] as String? ?? 'Participante';
+              final racerName = bet['racer_name'] as String? ?? AppLocalizations.of(context)!.racerLabel;
               final amount = (bet['amount'] as num).toInt();
               final createdAt = DateTime.tryParse(bet['created_at']?.toString() ?? '')?.toLocal();
               
@@ -352,7 +353,7 @@ class _CompetitionFinancialsWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              hasEnrichedData ? racerName : 'Participante',
+                              hasEnrichedData ? racerName : AppLocalizations.of(context)!.participantLabel,
                               style: TextStyle(color: textColor, fontSize: 13, fontWeight: FontWeight.w500),
                             ),
                             if (createdAt != null)
@@ -408,7 +409,7 @@ class _CompetitionFinancialsWidgetState
             return Center(child: CircularProgressIndicator(color: primaryColor));
          }
          if (snapshot.hasError) {
-            return Center(child: Text('Error cargando resultados: ${snapshot.error}', style: const TextStyle(color: Colors.red)));
+            return Center(child: Text(AppLocalizations.of(context)!.loadingResultsError(snapshot.error.toString()), style: const TextStyle(color: Colors.red)));
          }
          
          final data = snapshot.data ?? {};
@@ -437,7 +438,7 @@ class _CompetitionFinancialsWidgetState
                  children: [
                    Expanded(
                      child: _buildFinanceCard(
-                       title: 'POTE COMPETENCIA (70%)',
+                       title: AppLocalizations.of(context)!.competitionPotTitle,
                        amount: '$pot ',
                        icon: Icons.emoji_events,
                        color: primaryColor,
@@ -447,7 +448,7 @@ class _CompetitionFinancialsWidgetState
                    const SizedBox(width: 10),
                    Expanded(
                      child: _buildFinanceCard(
-                       title: 'POTE APUESTAS',
+                       title: AppLocalizations.of(context)!.bettingPotTitle,
                        amount: '$bettingPot ',
                        icon: Icons.casino,
                        color: const Color(0xFFD4AF37),
@@ -458,7 +459,7 @@ class _CompetitionFinancialsWidgetState
                ),
                const SizedBox(height: 24),
                
-               Text("🏆 Podio de Ganadores", style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold)),
+               Text(AppLocalizations.of(context)!.winnersPodiumTitle, style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold)),
                const SizedBox(height: 12),
                if (podium.isEmpty)
                   Container(
@@ -474,13 +475,13 @@ class _CompetitionFinancialsWidgetState
                         Icon(Icons.info_outline, color: primaryColor.withOpacity(0.5), size: 30),
                         const SizedBox(height: 12),
                         Text(
-                          "Los premios aún no han sido distribuidos.", 
+                          AppLocalizations.of(context)!.distributionPendingDesc, 
                           style: TextStyle(color: textColor?.withOpacity(0.8), fontWeight: FontWeight.bold),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          "Usa el botón 'Distribuir Premios' en la pestaña 'Detalles' para generar la liquidación final.",
+                          AppLocalizations.of(context)!.distributionInstructions,
                           style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12),
                           textAlign: TextAlign.center,
                         ),
@@ -515,8 +516,8 @@ class _CompetitionFinancialsWidgetState
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('${r['name']}', style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 15)),
-                                Text('Posición #${r['rank']}', style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
+                                Text(r['name']?.toString() ?? AppLocalizations.of(context)!.unknownLabel, style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 15)),
+                                Text(AppLocalizations.of(context)!.positionLabel(r['rank'].toString()), style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
                               ],
                             ),
                           ),
@@ -524,7 +525,7 @@ class _CompetitionFinancialsWidgetState
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               if (prizeAmount > 0) ...[
-                                Text('Premio', style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                Text(AppLocalizations.of(context)!.prizeLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -535,7 +536,7 @@ class _CompetitionFinancialsWidgetState
                               ],
                               if (commission > 0) ...[
                                 const SizedBox(height: 4),
-                                Text('Comisión Apuestas', style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                Text(AppLocalizations.of(context)!.bettingCommissionLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -545,7 +546,7 @@ class _CompetitionFinancialsWidgetState
                                 ),
                               ],
                               if (prizeAmount == 0 && commission == 0) ...[
-                                Text('Premio', style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                Text(AppLocalizations.of(context)!.prizeLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -576,7 +577,7 @@ class _CompetitionFinancialsWidgetState
                Divider(color: Theme.of(context).dividerColor.withOpacity(0.1)),
                const SizedBox(height: 12),
                
-               Text("📊 Desglose de Apuestas", style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold)),
+               Text(AppLocalizations.of(context)!.bettingBreakdownTitle, style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold)),
                const SizedBox(height: 12),
                
                if (bettors.isEmpty)
@@ -584,7 +585,7 @@ class _CompetitionFinancialsWidgetState
                     padding: const EdgeInsets.all(24.0),
                     child: Center(
                       child: Text(
-                        "No hubieron apuestas en este evento.",
+                        AppLocalizations.of(context)!.noBetsInEvent,
                         style: TextStyle(color: textColor?.withOpacity(0.35), fontStyle: FontStyle.italic),
                       ),
                     ),
@@ -595,7 +596,7 @@ class _CompetitionFinancialsWidgetState
                     final int totalWon = (b['total_won'] as num?)?.toInt() ?? 0;
                     final bool isWinner = totalWon > 0;
                     final List<dynamic> individualBets = b['individual_bets'] as List<dynamic>? ?? [];
-                    final String bettorName = b['name'] as String? ?? 'Apostador';
+                    final String bettorName = b['name'] as String? ?? AppLocalizations.of(context)!.bettorLabel;
                     final String initial = bettorName.isNotEmpty ? bettorName[0].toUpperCase() : '?';
                     
                     return Card(
@@ -624,7 +625,7 @@ class _CompetitionFinancialsWidgetState
                               ],
                             ],
                           ),
-                          subtitle: Text('${b['bets_count']} apuesta(s)', style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
+                          subtitle: Text('${b['bets_count']} ${AppLocalizations.of(context)!.betLabel}(s)', style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -632,7 +633,7 @@ class _CompetitionFinancialsWidgetState
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                    Text('Apostado', style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                    Text(AppLocalizations.of(context)!.betAmountLabelShort, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
                                      Row(
                                        mainAxisSize: MainAxisSize.min,
                                        children: [
@@ -647,7 +648,7 @@ class _CompetitionFinancialsWidgetState
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                    Text('Ganancia', style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                    Text(AppLocalizations.of(context)!.earningsLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
                                      Row(
                                        mainAxisSize: MainAxisSize.min,
                                        children: [
@@ -675,12 +676,12 @@ class _CompetitionFinancialsWidgetState
                               children: [
                                 Icon(Icons.flag, color: textColor?.withOpacity(0.3), size: 14),
                                 const SizedBox(width: 6),
-                                Text('Apostó a:', style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
+                                Text(AppLocalizations.of(context)!.betOnLabel, style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
                               ],
                             ),
                             const SizedBox(height: 8),
                             ...individualBets.map((bet) {
-                              final racerName = bet['racer_name'] as String? ?? 'Jugador';
+                              final racerName = bet['racer_name'] as String? ?? AppLocalizations.of(context)!.playerLabel;
                               final amount = (bet['amount'] as num?)?.toInt() ?? 0;
                               final bool won = bet['won'] == true;
                               
@@ -724,8 +725,8 @@ class _CompetitionFinancialsWidgetState
                                           color: won ? Colors.green.withOpacity(0.1) : Colors.red.withOpacity(0.1),
                                           borderRadius: BorderRadius.circular(10),
                                         ),
-                                        child: Text(
-                                          won ? 'Ganó' : 'Perdió',
+                                          child: Text(
+                                            won ? AppLocalizations.of(context)!.wonLabel : AppLocalizations.of(context)!.lostLabel,
                                           style: TextStyle(
                                             color: won ? Colors.green : Colors.redAccent,
                                             fontSize: 10,

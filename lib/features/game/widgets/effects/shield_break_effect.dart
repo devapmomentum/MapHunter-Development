@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ShieldBreakEffect extends StatefulWidget {
   final VoidCallback? onComplete;
@@ -114,9 +115,9 @@ class _ShieldBreakEffectState extends State<ShieldBreakEffect>
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: Colors.red, width: 2),
                         ),
-                        child: const Text(
-                          '¡ESCUDO ROTO!',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.shieldBroken,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 24,
                             fontWeight: FontWeight.w900,

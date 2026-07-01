@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:provider/provider.dart';
@@ -60,8 +61,15 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
       vsync: this,
     );
 
-    _startLocationUpdates();
-    _showClueScannerTutorial();
+    if (widget.clue is OnlineClue) {
+      setState(() {
+        _distanceToTarget = 0;
+        _hasReceivedFirstFix = true;
+      });
+    } else {
+      _startLocationUpdates();
+      _showClueScannerTutorial();
+    }
 
     // Listen for race completion so we navigate even from hot/cold screen
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -209,7 +217,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                   color: Colors.red, size: 40),
               const SizedBox(width: 10),
               Expanded(
-                  child: Text("Ubicación Falsa Detectada",
+                  child: Text(AppLocalizations.of(context)!.fakeGpsDetectedTitle,
                       style: TextStyle(
                           color: isDarkMode
                               ? Colors.white
@@ -218,7 +226,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
             ],
           ),
           content: Text(
-            "Para jugar limpio, debes desactivar las aplicaciones de ubicación falsa (Fake GPS).\n\nEl juego se detendrá hasta que uses tu ubicación real.",
+            AppLocalizations.of(context)!.fakeGpsDetectedDesc,
             style: TextStyle(
                 color: isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A)),
           ),
@@ -228,8 +236,8 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                 Navigator.of(context).pop(); // Cerrar dialogo
                 Navigator.of(context).pop(); // Salir de la pantalla de juego
               },
-              child: const Text("SALIR DEL JUEGO",
-                  style: TextStyle(color: Colors.red)),
+              child: Text(AppLocalizations.of(context)!.exitGame.toUpperCase(),
+                  style: const TextStyle(color: Colors.red)),
             ),
           ],
         ),
@@ -313,11 +321,10 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
     } else {
       _shakeController.forward(from: 0.0);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-              "QR Incorrecto. Ese no es el código de esta misión, intenta de nuevo."),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.incorrectQrCode),
           backgroundColor: AppTheme.dangerRed,
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
@@ -325,13 +332,14 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
 
   // --- UI HELPERS ---
 
-  String get _temperatureStatus {
+  String _temperatureStatus(BuildContext context) {
     double dist = _forceProximity ? 5.0 : _distanceToTarget;
-    if (dist > 500) return "CONGELADO";
-    if (dist > 200) return "FRÍO";
-    if (dist > 50) return "TIBIO";
-    if (dist > 10) return "CALIENTE";
-    return "¡AQUÍ ESTÁ!";
+    final l10n = AppLocalizations.of(context)!;
+    if (dist > 500) return l10n.congelado;
+    if (dist > 200) return l10n.frio;
+    if (dist > 50) return l10n.tibio;
+    if (dist > 10) return l10n.caliente;
+    return l10n.aquiEsta;
   }
 
   Color get _temperatureColor {
@@ -394,10 +402,10 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                           color: goldAccent, size: 40),
                     ),
                     const SizedBox(height: 20),
-                    const Text(
-                      '¿SALIR DE LA BÚSQUEDA?',
+                    Text(
+                      AppLocalizations.of(context)!.stopSearchTitle.toUpperCase(),
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: goldAccent,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -406,8 +414,8 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Si sales ahora, interrumpirás la búsqueda del objetivo y tu progreso actual.',
+                    Text(
+                      AppLocalizations.of(context)!.stopSearchDesc,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white70,
@@ -424,9 +432,9 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                             style: TextButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
-                            child: const Text(
-                              'CANCELAR',
-                              style: TextStyle(
+                            child: Text(
+                              AppLocalizations.of(context)!.cancel.toUpperCase(),
+                              style: const TextStyle(
                                   color: Colors.white54,
                                   fontWeight: FontWeight.bold),
                             ),
@@ -446,9 +454,9 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                               ),
                             ),
                             onPressed: () => Navigator.of(context).pop(true),
-                            child: const Text(
-                              'SALIR',
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                            child: Text(
+                              AppLocalizations.of(context)!.confirmExit.toUpperCase(),
+                              style: const TextStyle(fontWeight: FontWeight.bold),
                             ),
                           ),
                         ),
@@ -463,14 +471,15 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
         false;
   }
 
-  List<Widget> _buildBackgroundElements() {
-    final status = _temperatureStatus;
+  List<Widget> _buildBackgroundElements(BuildContext context) {
+    final status = _temperatureStatus(context);
+    final l10n = AppLocalizations.of(context)!;
     IconData icon;
     Color color = _temperatureColor.withOpacity(0.12); // Slightly more visible
 
-    if (status == "CONGELADO" || status == "FRÍO") {
+    if (status == l10n.congelado || status == l10n.frio) {
       icon = Icons.ac_unit;
-    } else if (status == "CALIENTE" || status == "TIBIO") {
+    } else if (status == l10n.caliente || status == l10n.tibio) {
       icon = Icons.local_fire_department;
     } else {
       return []; // No bg elements for "¡AQUÍ ESTÁ!"
@@ -508,9 +517,9 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
     final bool isDarkMode = true /* always dark UI */;
 
     final bool shouldForceDark = isDarkMode ||
-        _temperatureStatus == "CONGELADO" ||
-        _temperatureStatus == "FRÍO" ||
-        _temperatureStatus == "¡AQUÍ ESTÁ!";
+        _temperatureStatus(context) == AppLocalizations.of(context)!.congelado ||
+        _temperatureStatus(context) == AppLocalizations.of(context)!.frio ||
+        _temperatureStatus(context) == AppLocalizations.of(context)!.aquiEsta;
     final bool useDarkStyle = shouldForceDark;
 
     final Color effectiveTextColor =
@@ -559,7 +568,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
             ),
           ),
           title: Text(
-            widget.clue.title.toUpperCase(),
+            widget.clue.getLocalizedTitle(Localizations.localeOf(context).languageCode).toUpperCase(),
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
@@ -626,7 +635,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                       ),
                     ),
                   ),
-                  ..._buildBackgroundElements(),
+                  ..._buildBackgroundElements(context),
 
                   SafeArea(
                     child: SingleChildScrollView(
@@ -671,14 +680,14 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                       ),
                                       child: Column(
                                         children: [
-                                          const Row(
+                                          Row(
                                             children: [
-                                              Icon(Icons.search,
+                                              const Icon(Icons.search,
                                                   color: AppTheme.accentGold,
                                                   size: 20),
-                                              SizedBox(width: 8),
-                                              Text("OBJETIVO",
-                                                  style: TextStyle(
+                                              const SizedBox(width: 8),
+                                              Text(AppLocalizations.of(context)!.objective.toUpperCase(),
+                                                  style: const TextStyle(
                                                       color:
                                                           AppTheme.accentGold,
                                                       fontWeight:
@@ -690,7 +699,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                           Text(
                                             widget.clue.hint.isNotEmpty
                                                 ? widget.clue.hint
-                                                : "Encuentra la ubicación...",
+                                                : AppLocalizations.of(context)!.findLocation,
                                             textAlign: TextAlign.center,
                                             style: const TextStyle(
                                                 fontSize: 16,
@@ -728,7 +737,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                 ),
                                 const SizedBox(height: 15),
                                 Text(
-                                  _temperatureStatus,
+                                  _temperatureStatus(context),
                                   style: TextStyle(
                                     fontSize: 44,
                                     fontWeight: FontWeight.bold,
@@ -738,14 +747,14 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                           color: _temperatureColor
                                               .withOpacity(0.9),
                                           blurRadius: 25),
-                                      Shadow(
+                                      const Shadow(
                                           color: Colors.black, blurRadius: 10),
                                     ],
                                   ),
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  "${currentDistance.toInt()}m del objetivo",
+                                  AppLocalizations.of(context)!.metersFromTarget(currentDistance.toInt().toString()),
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w900,
@@ -785,10 +794,10 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                             ),
                                           ),
                                           const SizedBox(width: 12),
-                                          const Expanded(
+                                          Expanded(
                                             child: Text(
-                                              "Buscando señal GPS... Esto puede tardar unos segundos dependiendo de tu ubicación.",
-                                              style: TextStyle(
+                                              AppLocalizations.of(context)!.searchingGps,
+                                              style: const TextStyle(
                                                 color: Colors.white70,
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w500,
@@ -819,8 +828,8 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                       ),
                                       label: Text(
                                         _forceProximity
-                                            ? "RESTAURAR GPS REAL"
-                                            : "¿PROBLEMAS CON EL GPS? ESTOY AQUÍ",
+                                            ? AppLocalizations.of(context)!.restoreRealGps.toUpperCase()
+                                            : AppLocalizations.of(context)!.gpsIssuesPrompt.toUpperCase(),
                                         style: const TextStyle(
                                           color: Colors.white54,
                                           fontSize: 12,
@@ -840,9 +849,9 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                     const EdgeInsets.symmetric(horizontal: 20),
                                 child: Column(
                                   children: [
-                                    const Text(
-                                      "¡ESTÁS EN LA ZONA!",
-                                      style: TextStyle(
+                                    Text(
+                                      AppLocalizations.of(context)!.youAreInZone.toUpperCase(),
+                                      style: const TextStyle(
                                         fontSize: 22,
                                         fontWeight: FontWeight.bold,
                                         color: AppTheme.successGreen,
@@ -912,9 +921,9 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                                   ),
                                                 ),
                                                 const SizedBox(height: 10),
-                                                const Text(
-                                                  "Escanea el QR de la pista",
-                                                  style: TextStyle(
+                                                Text(
+                                                  AppLocalizations.of(context)!.findClueQrHint,
+                                                  style: const TextStyle(
                                                       color: Colors.white,
                                                       fontSize: 14,
                                                       fontWeight:
@@ -965,8 +974,8 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                         },
                                         icon:
                                             const Icon(Icons.qr_code, size: 20),
-                                        label: const Text("ESCANEAR AHORA",
-                                            style: TextStyle(
+                                        label: Text(AppLocalizations.of(context)!.scanNow,
+                                            style: const TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 16)),
                                       ),
@@ -993,7 +1002,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                           if (scanned != null)
                                             _handleScannedCode(scanned);
                                         },
-                                        child: const Text("VERIFICAR CÓDIGO",
+                                        child: Text(AppLocalizations.of(context)!.verifyCode,
                                             style: TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 15)),

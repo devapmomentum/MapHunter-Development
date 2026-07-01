@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../models/sponsor.dart';
 import '../services/sponsor_service.dart';
 import 'sponsor_detail_screen.dart';
@@ -35,7 +36,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error al cargar patrocinadores: $e')),
+          SnackBar(content: Text('${AppLocalizations.of(context)!.adminErrorLoadingSponsors}: $e')),
         );
       }
     }
@@ -49,22 +50,21 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: cardColor,
-        title: Text('Eliminar Patrocinador',
+        title: Text(AppLocalizations.of(context)!.deleteSponsor,
             style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
         content: Text(
-          '¿Estás seguro de que deseas eliminar a "${sponsor.name}"?\n\nEsta acción no se puede deshacer.',
-          style: TextStyle(color: textColor?.withOpacity(0.7)),
-        ),
+          AppLocalizations.of(context)!.adminDeleteSponsorConfirm(sponsor.name),
+          style: TextStyle(color: textColor?.withOpacity(0.7))),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('Cancelar', style: TextStyle(color: textColor?.withOpacity(0.6))),
+            child: Text(AppLocalizations.of(context)!.cancelLabel, style: TextStyle(color: textColor?.withOpacity(0.6))),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Eliminar',
+            child: Text(AppLocalizations.of(context)!.deleteLabel,
                 style:
-                    TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                    const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -75,15 +75,14 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
         await _sponsorService.deleteSponsor(sponsor.id);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-                content: Text('Patrocinador eliminado correctamente')),
+            SnackBar(content: Text(AppLocalizations.of(context)!.sponsorDeletedSuccessfully)),
           );
           _loadSponsors();
         }
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error al eliminar: $e')),
+            SnackBar(content: Text('${AppLocalizations.of(context)!.adminErrorDeletingSponsor}: $e')),
           );
         }
       }
@@ -110,8 +109,8 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
         backgroundColor: AppTheme.lGoldAction,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
-        label: const Text("Nuevo Patrocinador",
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        label: Text(AppLocalizations.of(context)!.newSponsor,
+            style: const TextStyle(fontWeight: FontWeight.bold)),
       ),
       body: Container(
         color: Theme.of(context).scaffoldBackgroundColor,
@@ -125,7 +124,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
                 children: [
                    Expanded(
                     child: Text(
-                      "Gestionar Patrocinadores",
+                      AppLocalizations.of(context)!.manageSponsors,
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -154,7 +153,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
                                   color: textColor?.withOpacity(0.2)),
                               const SizedBox(height: 16),
                               Text(
-                                "No hay patrocinadores registrados",
+                                AppLocalizations.of(context)!.noSponsorsRegistered,
                                 style: TextStyle(
                                     color: textColor?.withOpacity(0.5), fontSize: 18),
                               ),
@@ -258,8 +257,8 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
                             color: AppTheme.successGreen.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text("ACTIVO",
-                              style: TextStyle(
+                          child: Text(AppLocalizations.of(context)!.activeLabel,
+                              style: const TextStyle(
                                   color: AppTheme.successGreen,
                                   fontSize: 8,
                                   fontWeight: FontWeight.bold)),

@@ -6,6 +6,7 @@ import '../../features/game/providers/event_provider.dart';
 import '../utils/global_keys.dart';
 import '../../features/game/screens/scenarios_screen.dart';
 import '../models/player.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Monitor que detecta si la sesión de juego actual ha sido invalidada
 /// (por ejemplo, si un admin reinicia el evento y borra la inscripción del jugador)
@@ -141,8 +142,8 @@ class _GameSessionMonitorState extends State<GameSessionMonitor> {
         );
 
         final kickMessage = isBanned
-            ? "Has sido baneado de la competencia."
-            : "Tu sesión en el evento ha sido reiniciada por un administrador.";
+            ? AppLocalizations.of(rootNavigatorKey.currentContext!)!.bannedFromCompetitionMessage
+            : AppLocalizations.of(rootNavigatorKey.currentContext!)!.sessionResetByAdminMessage;
 
         ScaffoldMessenger.of(rootNavigatorKey.currentContext!).showSnackBar(
           SnackBar(

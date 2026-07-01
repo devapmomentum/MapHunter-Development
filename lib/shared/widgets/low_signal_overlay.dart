@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Overlay visual que se muestra cuando hay señal baja.
 /// Incluye un contador regresivo de 10 segundos.
@@ -109,8 +110,8 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                   const SizedBox(height: 24),
 
                   // Título
-                  const Text(
-                    'CONEXIÓN INESTABLE',
+                  Text(
+                    AppLocalizations.of(context)!.unstableConnection.toUpperCase(),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -123,7 +124,7 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
 
                   // Mensaje
                   Text(
-                    'Intentando reconectar ...',
+                    AppLocalizations.of(context)!.reconnectingLabel,
                     style: TextStyle(
                       color: Colors.white.withOpacity(0.4),
                       fontSize: 14,
@@ -200,8 +201,8 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                           ),
                         ),
                         const SizedBox(height: 12),
-                        const Text(
-                          'Serás desconectado si no se recupera la conexión',
+                        Text(
+                          AppLocalizations.of(context)!.willBeDisconnected,
                           style: TextStyle(
                             color: Color(0xFFE33E5D),
                             fontSize: 12,

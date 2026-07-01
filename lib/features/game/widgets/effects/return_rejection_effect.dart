@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ReturnRejectionEffect extends StatefulWidget {
   final String? returnedBy;
@@ -90,9 +91,9 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                               ),
                             ),
                             const SizedBox(height: 20),
-                            const Text(
-                              "REVERSO",
-                              style: TextStyle(
+                            Text(
+                              AppLocalizations.of(context)!.reverse,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 32,
                                 fontWeight: FontWeight.w900,
@@ -136,9 +137,9 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text(
-                            "DEVOLUCIÓN DE:",
-                            style: TextStyle(
+                          Text(
+                            AppLocalizations.of(context)!.returnFrom,
+                            style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
@@ -146,7 +147,7 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                             ),
                           ),
                           Text(
-                            widget.returnedBy?.toUpperCase() ?? "UN RIVAL",
+                            widget.returnedBy?.toUpperCase() ?? AppLocalizations.of(context)!.aRival,
                             style: const TextStyle(
                               color: Colors.cyanAccent,
                               fontSize: 18,
@@ -173,10 +174,10 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                           bottomRight: Radius.circular(10),
                         ),
                       ),
-                      child: const Text(
-                        "¡SUFRES TU PODER!",
+                      child: Text(
+                        AppLocalizations.of(context)!.youSufferYourPower,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 14,
                           fontWeight: FontWeight.w900,

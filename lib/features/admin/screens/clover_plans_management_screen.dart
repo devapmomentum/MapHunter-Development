@@ -5,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../wallet/models/clover_plan.dart';
 import '../../wallet/services/clover_plan_service.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CloverPlansManagementScreen extends StatefulWidget {
   const CloverPlansManagementScreen({super.key});
@@ -61,7 +62,7 @@ class _CloverPlansManagementScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Plan "${plan.name}" actualizado'),
+            content: Text(AppLocalizations.of(context)!.adminPlanUpdated(plan.name)),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -71,7 +72,7 @@ class _CloverPlansManagementScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
+            content: Text('${AppLocalizations.of(context)!.errorLabel}: $e'),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -111,7 +112,7 @@ class _CloverPlansManagementScreenState
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    'Editar ${plan.name}',
+                    AppLocalizations.of(context)!.adminEditCloverPlan(plan.name),
                     style: TextStyle(
                         color: textColor, fontWeight: FontWeight.bold, fontSize: 18),
                   ),
@@ -123,7 +124,7 @@ class _CloverPlansManagementScreenState
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Precio (USD)',
+                  Text(AppLocalizations.of(context)!.adminPriceLabel,
                       style: TextStyle(color: textColor?.withOpacity(0.7))),
                   const SizedBox(height: 8),
                   TextField(
@@ -148,7 +149,7 @@ class _CloverPlansManagementScreenState
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text('Cantidad de Tréboles',
+                  Text(AppLocalizations.of(context)!.adminCloversQuantityLabel,
                       style: TextStyle(color: textColor?.withOpacity(0.7))),
                   const SizedBox(height: 8),
                   TextField(
@@ -177,12 +178,12 @@ class _CloverPlansManagementScreenState
                   ),
                   const SizedBox(height: 16),
                   SwitchListTile(
-                    title: Text('Plan Activo',
+                    title: Text(AppLocalizations.of(context)!.adminActivePlan,
                         style: TextStyle(color: textColor)),
                     subtitle: Text(
                       isActive
-                          ? 'Visible para usuarios'
-                          : 'Oculto para usuarios',
+                          ? AppLocalizations.of(context)!.adminVisibleToUsers
+                          : AppLocalizations.of(context)!.adminHiddenFromUsers,
                       style:
                            TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12),
                     ),
@@ -197,7 +198,7 @@ class _CloverPlansManagementScreenState
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text('Cancelar',
+                child: Text(AppLocalizations.of(context)!.cancelLabel,
                     style: TextStyle(color: textColor?.withOpacity(0.6))),
               ),
               ElevatedButton(
@@ -207,14 +208,14 @@ class _CloverPlansManagementScreenState
 
                   if (newPrice == null || newPrice <= 0) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Precio inválido')),
+                      SnackBar(content: Text(AppLocalizations.of(context)!.adminInvalidPrice)),
                     );
                     return;
                   }
 
                   if (newClovers == null || newClovers <= 0) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Cantidad inválida')),
+                      SnackBar(content: Text(AppLocalizations.of(context)!.adminInvalidQuantity)),
                     );
                     return;
                   }
@@ -233,7 +234,7 @@ class _CloverPlansManagementScreenState
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   elevation: 0,
                 ),
-                child: const Text('Guardar'),
+                child: Text(AppLocalizations.of(context)!.saveLabel),
               ),
             ],
           );
@@ -253,7 +254,7 @@ class _CloverPlansManagementScreenState
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          'Gestión de Planes',
+          AppLocalizations.of(context)!.adminPlansManagementTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold, letterSpacing: 0.5),
         ),
         leading: IconButton(
@@ -264,7 +265,7 @@ class _CloverPlansManagementScreenState
           IconButton(
             icon: const Icon(Icons.refresh_rounded, color: AppTheme.lGoldAction),
             onPressed: _loadPlans,
-            tooltip: 'Recargar',
+            tooltip: AppLocalizations.of(context)!.reloadLabel,
           ),
         ],
       ),
@@ -283,7 +284,7 @@ class _CloverPlansManagementScreenState
                         const SizedBox(height: 16),
                         ElevatedButton(
                           onPressed: _loadPlans,
-                          child: const Text('Reintentar'),
+                          child: Text(AppLocalizations.of(context)!.retryLabel),
                         ),
                       ],
                     ),
@@ -292,7 +293,7 @@ class _CloverPlansManagementScreenState
                     padding: const EdgeInsets.all(16),
                     children: [
                       Text(
-                        'Planes de Tréboles',
+                        AppLocalizations.of(context)!.adminCloverPlansTitle,
                         style: TextStyle(
                           color: textColor,
                           fontSize: 18,
@@ -375,7 +376,7 @@ class _CloverPlansManagementScreenState
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              'INACTIVO',
+                              AppLocalizations.of(context)!.adminInactiveStatus,
                               style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 9, fontWeight: FontWeight.bold),
                             ),
                           ),
@@ -383,7 +384,7 @@ class _CloverPlansManagementScreenState
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${plan.cloversQuantity} Tréboles',
+                      AppLocalizations.of(context)!.adminCloversLabelCount(plan.cloversQuantity),
                       style: TextStyle(
                         color: plan.isActive ? textColor?.withOpacity(0.5) : Colors.grey.withOpacity(0.5),
                         fontSize: isNarrow ? 12 : 14,
@@ -426,7 +427,7 @@ class _CloverPlansManagementScreenState
                 icon: Icon(Icons.edit_rounded,
                     color: AppTheme.lGoldAction.withOpacity(0.7), size: isNarrow ? 18 : 24),
                 onPressed: () => _showEditDialog(plan),
-                tooltip: 'Editar',
+                tooltip: AppLocalizations.of(context)!.editLabel,
               ),
             ],
           );

@@ -9,6 +9,7 @@ import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'game_over_overlay.dart';
 import '../../../mall/screens/mall_screen.dart';
 
@@ -123,7 +124,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
         setState(() => _secondsRemaining--);
       } else {
         _timer?.cancel();
-        _loseLife("¡Tiempo agotado!");
+        _loseLife(AppLocalizations.of(context)!.timeUp);
       }
     });
   }
@@ -271,9 +272,9 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                         color: AppTheme.accentGold, size: 40),
                     ),
                     const SizedBox(height: 20),
-                    const Text(
-                      "¿REINICIAR NIVEL?",
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.restartLevelTitle,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.w900,
@@ -283,9 +284,9 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      "Reiniciar el nivel te costará 1 VIDA.\n¿Deseas continuar?",
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.restartLevelCostMessage,
+                      style: const TextStyle(
                         color: Colors.white70, 
                         fontSize: 14,
                         height: 1.5,
@@ -298,8 +299,8 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                         Expanded(
                           child: TextButton(
                             onPressed: () => Navigator.pop(context, false),
-                            child: const Text("CANCELAR", 
-                              style: TextStyle(
+                            child: Text(AppLocalizations.of(context)!.cancelLabel, 
+                              style: const TextStyle(
                                 color: Colors.white54, 
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 1.2,
@@ -330,8 +331,8 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                                 ),
                                 elevation: 0,
                               ),
-                              child: const Text("REINICIAR", 
-                                style: TextStyle(fontWeight: FontWeight.bold)),
+                              child: Text(AppLocalizations.of(context)!.restartLabel, 
+                                style: const TextStyle(fontWeight: FontWeight.bold)),
                             ),
                           ),
                         ),
@@ -366,8 +367,8 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
 
         if (newLives <= 0) {
           _showOverlayState(
-              title: "GAME OVER",
-              message: "Te has quedado sin vidas al reiniciar.",
+              title: AppLocalizations.of(context)!.gameOverTitle,
+              message: AppLocalizations.of(context)!.outOfLivesMessage,
               retry: false,
               showShop: true);
         } else {
@@ -420,14 +421,14 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                           color: AppTheme.warningOrange, size: 20),
                       ),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "SISTEMA REINICIADO",
-                              style: TextStyle(
+                              AppLocalizations.of(context)!.systemRestartedTitle,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
@@ -435,10 +436,10 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                                 fontFamily: 'Orbitron',
                               ),
                             ),
-                            SizedBox(height: 2),
+                            const SizedBox(height: 2),
                             Text(
-                              "Se ha descontado -1 ❤️ de tu cuenta",
-                              style: TextStyle(
+                              AppLocalizations.of(context)!.lifeDeductedMessage,
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 11,
                               ),
@@ -478,6 +479,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
     }
   }
 
+
   void _loseLife(String reason) async {
     _timer?.cancel();
     _isGameOver = true;
@@ -490,13 +492,13 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
+            title: AppLocalizations.of(context)!.failedTitle,
             message: "$reason",
             retry: true,
             showShop: false);
@@ -554,8 +556,8 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
               ),
 
               const SizedBox(height: 10),
-              const Text("Desliza el dedo para rellenar todo el camino",
-                  style: TextStyle(color: Colors.white70),
+              Text(AppLocalizations.of(context)!.blockFillInstructions,
+                  style: const TextStyle(color: Colors.white70),
                   textAlign: TextAlign.center),
               const SizedBox(height: 10),
 
@@ -658,8 +660,8 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                 child: OutlinedButton.icon(
                   onPressed: _showOverlay ? null : _undoMove,
                   icon: const Icon(Icons.refresh_rounded, size: 18),
-                  label: const Text("REINICIAR NIVEL", 
-                    style: TextStyle(
+                  label: Text(AppLocalizations.of(context)!.restartLevelTitle, 
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.2,
                     )),
@@ -706,8 +708,8 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

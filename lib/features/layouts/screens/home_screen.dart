@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../l10n/app_localizations.dart';
 import 'dart:async';
 import 'package:map_hunter/features/game/models/event.dart';
 import 'package:provider/provider.dart';
@@ -347,19 +348,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Salir del Evento',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.exitEvent,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  '¿Estás seguro de que deseas salir del evento actual? Tu progreso se guardará, pero dejarás la carrera momentáneamente.',
+                Text(
+                  AppLocalizations.of(context)!.exitEventDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 24),
                 Row(
@@ -367,9 +368,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     Expanded(
                       child: TextButton(
                         onPressed: () => Navigator.pop(ctx),
-                        child: const Text(
-                          'CANCELAR',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.cancel.toUpperCase(),
+                          style: const TextStyle(
                               color: Colors.white54,
                               fontWeight: FontWeight.bold),
                         ),
@@ -389,9 +390,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text(
-                          'SALIR',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                        child: Text(
+                          AppLocalizations.of(context)!.confirmExit,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -533,10 +534,10 @@ class _HomeScreenState extends State<HomeScreen> {
               showUnselectedLabels: true,
               elevation: 0,
               items: [
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.map),
-                  activeIcon: Icon(Icons.map, size: 28),
-                  label: 'Pistas',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.map),
+                  activeIcon: const Icon(Icons.map, size: 28),
+                  label: AppLocalizations.of(context)!.pistas,
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(isSpectator
@@ -545,24 +546,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   activeIcon: Icon(
                       isSpectator ? Icons.rss_feed : Icons.inventory_2,
                       size: 28),
-                  label: isSpectator ? 'En Vivo' : 'Inventario',
+                  label: isSpectator ? AppLocalizations.of(context)!.liveFeed : AppLocalizations.of(context)!.inventory,
                 ),
                 if (isSpectator)
-                  const BottomNavigationBarItem(
-                    icon: Icon(Icons.flash_on),
-                    activeIcon: Icon(Icons.flash_on, size: 28),
-                    label: 'Sabotajes',
+                  BottomNavigationBarItem(
+                    icon: const Icon(Icons.flash_on),
+                    activeIcon: const Icon(Icons.flash_on, size: 28),
+                    label: AppLocalizations.of(context)!.sabotage,
                   ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.leaderboard_outlined),
-                  activeIcon: Icon(Icons.leaderboard, size: 28),
-                  label: 'Ranking',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.leaderboard_outlined),
+                  activeIcon: const Icon(Icons.leaderboard, size: 28),
+                  label: AppLocalizations.of(context)!.rank,
                 ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.sensor_door_outlined),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.sensor_door_outlined),
                   activeIcon:
-                      Icon(Icons.sensor_door, color: AppTheme.dangerRed),
-                  label: 'Salir',
+                      const Icon(Icons.sensor_door, color: AppTheme.dangerRed),
+                  label: AppLocalizations.of(context)!.exit,
                 ),
               ],
             ),

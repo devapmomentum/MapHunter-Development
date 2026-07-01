@@ -13,6 +13,7 @@ import '../services/sponsor_rotation_manager.dart';
 import '../../admin/models/sponsor.dart';
 import '../providers/spectator_feed_provider.dart';
 import 'scenarios_screen.dart';
+import '../../../l10n/app_localizations.dart';
 
 import 'winner_celebration_screen.dart';
 
@@ -203,8 +204,8 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
 
   Widget _buildBody(bool isDarkMode) {
     return ExitProtectionWrapper(
-      title: '¿Salir de la competencia?',
-      message: 'No se perderá tu progreso.',
+      title: AppLocalizations.of(context)!.exitCompetitionTitle,
+      message: AppLocalizations.of(context)!.exitCompetitionDesc,
       onExit: _handleExitCompetition,
       child: Scaffold(
       backgroundColor: AppTheme.dSurface0,
@@ -266,13 +267,13 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                 color: AppTheme.successGreen, size: 26),
                           ),
                           const SizedBox(width: 14),
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "DESAFÍO COMPLETADO",
-                                  style: TextStyle(
+                                  AppLocalizations.of(context)!.challengeCompleted,
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w900,
                                     fontFamily: 'Orbitron',
@@ -280,10 +281,10 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                     letterSpacing: 1.2,
                                   ),
                                 ),
-                                SizedBox(height: 2),
+                                const SizedBox(height: 2),
                                 Text(
-                                  "Esperando resultados finales...",
-                                  style: TextStyle(
+                                  AppLocalizations.of(context)!.waitingForFinalResults,
+                                  style: const TextStyle(
                                     color: Colors.white60,
                                     fontSize: 11,
                                   ),
@@ -328,9 +329,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                     fontFamily: 'Orbitron',
                                   ),
                                 ),
-                                const Text(
-                                  "RANK",
-                                  style: TextStyle(
+                                Text(
+                                  AppLocalizations.of(context)!.rankLabel,
+                                  style: const TextStyle(
                                     color: AppTheme.accentGold,
                                     fontSize: 8,
                                     fontWeight: FontWeight.bold,
@@ -386,9 +387,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Text(
-                          "TABLA DE POSICIONES EN VIVO",
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.liveLeaderboard,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w800,
                             fontFamily: 'Orbitron',
@@ -420,9 +421,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                 ),
                               ),
                               const SizedBox(width: 5),
-                              const Text(
-                                "EN VIVO",
-                                style: TextStyle(
+                              Text(
+                                AppLocalizations.of(context)!.live,
+                                style: const TextStyle(
                                   color: AppTheme.successGreen,
                                   fontSize: 9,
                                   fontWeight: FontWeight.w700,
@@ -509,9 +510,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 8),
-                                    const Text(
-                                      'ACTIVIDAD EN VIVO',
-                                      style: TextStyle(
+                                    Text(
+                                      AppLocalizations.of(context)!.liveActivity,
+                                      style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w800,
                                         fontFamily: 'Orbitron',
@@ -532,7 +533,7 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                         ),
                                         const SizedBox(width: 6),
                                         Text(
-                                          "Actualizando...",
+                                          AppLocalizations.of(context)!.updating,
                                           style: TextStyle(
                                             color: Colors.white.withOpacity(0.35),
                                             fontSize: 9,
@@ -560,7 +561,7 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                               ),
                                               const SizedBox(height: 6),
                                               Text(
-                                                'Sin actividad reciente',
+                                                AppLocalizations.of(context)!.noRecentActivity,
                                                 style: TextStyle(
                                                   color: Colors.white
                                                       .withOpacity(0.3),

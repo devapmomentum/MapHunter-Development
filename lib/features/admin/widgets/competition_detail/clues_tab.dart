@@ -3,6 +3,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../game/models/event.dart';
 import '../../../game/models/clue.dart';
 import '../clue_form_dialog.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class CluesTab extends StatelessWidget {
   final GameEvent event;
@@ -29,7 +30,7 @@ class CluesTab extends StatelessWidget {
         }
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return Center(
-              child: Text("No hay pistas configuradas para este evento.",
+              child: Text(AppLocalizations.of(context)!.noCluesConfigured,
                   style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))));
         }
 
@@ -68,11 +69,11 @@ class CluesTab extends StatelessWidget {
                       IconButton(
                         icon: const Icon(Icons.qr_code_rounded,
                             color: AppTheme.lGoldAction),
-                        tooltip: "Ver QR",
+                        tooltip: AppLocalizations.of(context)!.viewQR,
                         onPressed: () {
                           final qrData = "CLUE:${event.id}:${clue.id}";
                           onShowQR(qrData, clue.title,
-                              "Pista: ${clue.puzzleType.label}",
+                              AppLocalizations.of(context)!.clueTypeLabel(clue.puzzleType.label),
                               hint: clue.hint);
                         },
                       ),

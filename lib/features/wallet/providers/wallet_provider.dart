@@ -36,8 +36,6 @@ class WalletProvider extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
   bool get hasError => _errorMessage != null;
 
-  /// Formatted balance for display.
-  String get formattedBalance => '${_balance.toStringAsFixed(2)} tréboles';
 
   /// Check if user can afford an amount.
   bool canAfford(double amount) => _balance >= amount;
@@ -61,7 +59,7 @@ class WalletProvider extends ChangeNotifier {
       await _loadTransactions();
       debugPrint('[WalletProvider] Initialized for $userId with balance: $_balance');
     } catch (e) {
-      _errorMessage = 'Error al cargar el wallet: $e';
+      _errorMessage = 'Error loading wallet: $e';
       debugPrint('[WalletProvider] Error initializing: $e');
     } finally {
       _isLoading = false;
@@ -110,7 +108,7 @@ class WalletProvider extends ChangeNotifier {
         return false;
       }
     } catch (e) {
-      _errorMessage = 'Error procesando recarga: $e';
+      _errorMessage = 'Error processing recharge: $e';
       notifyListeners();
       return false;
     } finally {
@@ -127,7 +125,7 @@ class WalletProvider extends ChangeNotifier {
     if (_currentUserId == null) return false;
 
     if (!canAfford(amount)) {
-      _errorMessage = 'Saldo insuficiente';
+      _errorMessage = 'Insufficient balance';
       notifyListeners();
       return false;
     }
@@ -152,7 +150,7 @@ class WalletProvider extends ChangeNotifier {
         return false;
       }
     } catch (e) {
-      _errorMessage = 'Error procesando pago: $e';
+      _errorMessage = 'Error processing payment: $e';
       return false;
     } finally {
       _isLoading = false;
@@ -178,7 +176,7 @@ class WalletProvider extends ChangeNotifier {
   /// Initiate external payment flow via Pago a Pago
   Future<void> initiateExternalTopUp(double amount, double cloversAmount) async {
     if (_paymentService == null) {
-      _errorMessage = "Servicio de pagos no configurado";
+      _errorMessage = "Payment service not configured";
       notifyListeners();
       return;
     }
@@ -200,7 +198,7 @@ class WalletProvider extends ChangeNotifier {
         debugPrint('[WalletProvider] Redirection disabled. URL: $url');
       }
     } catch (e) {
-      _errorMessage = 'Error iniciando pago: $e';
+      _errorMessage = 'Error initiating payment: $e';
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -232,7 +230,7 @@ class WalletProvider extends ChangeNotifier {
           amount: (data['amount'] as num).toDouble(),
           type: _parseTransactionType(data['type'], (data['amount'] as num).toDouble()),
           status: _parseTransactionStatus(data['status']),
-          description: data['description'] ?? 'Transacción',
+          description: data['description'] ?? 'Transaction',
           createdAt: DateTime.parse(data['created_at']),
           metadata: {
             'payment_url': data['payment_url'], // crucial for resuming

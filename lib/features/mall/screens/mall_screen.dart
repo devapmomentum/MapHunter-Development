@@ -10,6 +10,7 @@ import '../../auth/providers/player_provider.dart';
 import '../../game/screens/qr_scanner_screen.dart'; // Import Scanner
 import '../../../core/providers/app_mode_provider.dart'; // IMPORT AGREGADO
 import '../../../shared/widgets/development_bypass_button.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class MallScreen extends StatefulWidget {
   const MallScreen({super.key});
@@ -122,7 +123,7 @@ class _MallScreenState extends State<MallScreen> {
                       const SizedBox(height: 16),
                       // Title
                       Text(
-                        'Entrar a Tienda',
+                        AppLocalizations.of(context)!.enterStore,
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
@@ -160,9 +161,9 @@ class _MallScreenState extends State<MallScreen> {
                       ),
                       const SizedBox(height: 8),
                       // Subtitle
-                      const Text(
-                        'Para entrar debes escanear el código QR ubicado en la tienda física.',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.scanToEnterHint,
+                        style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 14,
                           height: 1.4,
@@ -172,7 +173,7 @@ class _MallScreenState extends State<MallScreen> {
                       const SizedBox(height: 24),
                       // DEV BYPASS: Only visible for admin role
                       DevelopmentBypassButton(
-                        label: 'DEV: Entrar sin QR',
+                        label: AppLocalizations.of(context)!.devBypassQr,
                         icon: Icons.storefront,
                         onBypass: () {
                           Navigator.pop(dialogContext);
@@ -202,8 +203,8 @@ class _MallScreenState extends State<MallScreen> {
                           ),
                           child: ElevatedButton.icon(
                             icon: const Icon(Icons.qr_code_scanner, size: 20),
-                            label: const Text('ESCANEAR QR',
-                                style: TextStyle(
+                            label: Text(AppLocalizations.of(context)!.scanQrButton,
+                                style: const TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                     letterSpacing: 1)),
@@ -272,9 +273,9 @@ class _MallScreenState extends State<MallScreen> {
                                                 ),
                                               ),
                                               const SizedBox(height: 20),
-                                              const Text(
-                                                'CÓDIGO INCORRECTO',
-                                                style: TextStyle(
+                                              Text(
+                                                AppLocalizations.of(context)!.incorrectQrCodeTitle,
+                                                style: const TextStyle(
                                                   color: AppTheme.dangerRed,
                                                   fontSize: 17,
                                                   fontWeight: FontWeight.w900,
@@ -284,7 +285,7 @@ class _MallScreenState extends State<MallScreen> {
                                               ),
                                               const SizedBox(height: 12),
                                               Text(
-                                                'El código QR escaneado no pertenece a esta tienda. Intenta de nuevo.',
+                                                AppLocalizations.of(context)!.incorrectQrDetail,
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                   color: Colors.white.withOpacity(0.7),
@@ -304,9 +305,9 @@ class _MallScreenState extends State<MallScreen> {
                                                       borderRadius: BorderRadius.circular(14),
                                                     ),
                                                   ),
-                                                  child: const Text(
-                                                    'ENTENDIDO',
-                                                    style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0),
+                                                  child: Text(
+                                                    AppLocalizations.of(context)!.understoodButton,
+                                                    style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0),
                                                   ),
                                                 ),
                                               ),
@@ -328,7 +329,7 @@ class _MallScreenState extends State<MallScreen> {
                       TextButton(
                         onPressed: () => Navigator.pop(dialogContext, false),
                         child: Text(
-                          'Cancelar',
+                          AppLocalizations.of(context)!.cancelButton,
                           style: TextStyle(
                             color: Colors.white70.withOpacity(0.5),
                             fontSize: 13,
@@ -390,7 +391,7 @@ class _MallScreenState extends State<MallScreen> {
             children: [
                 AppBar(
                   title: Text(
-                    Provider.of<AppModeProvider>(context).isStoreOnline ? "Tienda Online" : "Tiendas Aliadas",
+                    Provider.of<AppModeProvider>(context).isStoreOnline ? AppLocalizations.of(context)!.onlineStoreTitle : AppLocalizations.of(context)!.alliedStoresTitle,
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                   ),
                   backgroundColor: Colors.transparent,
@@ -420,14 +421,14 @@ class _MallScreenState extends State<MallScreen> {
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: const [
+                              children: [
                                 Text(
-                                  "Directorio de Tiendas",
-                                  style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                                  AppLocalizations.of(context)!.storeDirectoryTitle,
+                                  style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
                                 ),
                                 Text(
-                                  "Busca sabotajes y vidas en las tiendas aliadas.",
-                                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                                  AppLocalizations.of(context)!.searchSabotagesHint,
+                                  style: const TextStyle(color: Colors.white70, fontSize: 12),
                                 ),
                               ],
                             ),
@@ -447,7 +448,7 @@ class _MallScreenState extends State<MallScreen> {
                           const CircularProgressIndicator(color: AppTheme.accentGold),
                           const SizedBox(height: 16),
                           Text(
-                            'Cargando...',
+                            AppLocalizations.of(context)!.loadingStores,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,
@@ -633,9 +634,9 @@ class _MallScreenState extends State<MallScreen> {
         children: [
           Icon(Icons.store_outlined, size: 80, color: AppTheme.accentGold.withOpacity(0.4)),
           const SizedBox(height: 20),
-          const Text(
-            "No hay tiendas disponibles",
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.noStoresAvailableTitle,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -643,7 +644,7 @@ class _MallScreenState extends State<MallScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            "Aún no se han registrado tiendas para este evento",
+            AppLocalizations.of(context)!.noStoresAvailableDetail,
             style: TextStyle(
               color: Colors.white.withOpacity(0.7),
               fontSize: 13,

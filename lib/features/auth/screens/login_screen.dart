@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:geolocator/geolocator.dart';
 import '../providers/player_provider.dart';
+import '../../../core/providers/language_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/models/player.dart';
 import '../../../core/theme/app_theme.dart';
 import 'register_screen.dart';
@@ -247,7 +249,7 @@ class _LoginScreenState extends State<LoginScreen>
       final statusResult = await gameProvider
           .checkUserEventStatus(player.userId)
           .timeout(const Duration(seconds: 10), onTimeout: () {
-        throw TimeoutException('La verificación de estado tardó demasiado');
+        throw TimeoutException('Status verification timed out');
       });
       debugPrint('LoginScreen: User status is ${statusResult.status}');
 
@@ -260,8 +262,8 @@ class _LoginScreenState extends State<LoginScreen>
           await playerProvider.logout();
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Tu cuenta ha sido suspendida.'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.accountSuspended),
               backgroundColor: Colors.red,
             ),
           );
@@ -299,7 +301,7 @@ class _LoginScreenState extends State<LoginScreen>
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  ErrorHandler.getFriendlyErrorMessage(e),
+                  ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!),
                   style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
@@ -335,8 +337,8 @@ class _LoginScreenState extends State<LoginScreen>
       LoadingOverlay.hide(context);
       
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Correo de verificación reenviado. Revisa tu bandeja de entrada.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.verificationEmailResent),
           backgroundColor: AppTheme.successGreen,
           behavior: SnackBarBehavior.floating,
         ),
@@ -346,7 +348,7 @@ class _LoginScreenState extends State<LoginScreen>
       LoadingOverlay.hide(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(ErrorHandler.getFriendlyErrorMessage(e)),
+          content: Text(ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!)),
           backgroundColor: AppTheme.dangerRed,
           behavior: SnackBarBehavior.floating,
         ),
@@ -389,9 +391,9 @@ class _LoginScreenState extends State<LoginScreen>
                 borderRadius: BorderRadius.circular(24),
                 side: const BorderSide(color: dGoldMain, width: 2),
               ),
-              title: const Text(
-                'RECUPERAR ACCESO',
-                style: TextStyle(
+              title: Text(
+                AppLocalizations.of(context)!.recoverAccess,
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontFamily: 'Orbitron',
@@ -405,16 +407,16 @@ class _LoginScreenState extends State<LoginScreen>
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Ingresa tu email de cazador y recibirás el enlace de restauración:',
-                      style: TextStyle(color: Colors.white70, fontSize: 13),
+                    Text(
+                      AppLocalizations.of(context)!.recoverAccessDesc,
+                      style: const TextStyle(color: Colors.white70, fontSize: 13),
                     ),
                     const SizedBox(height: 20),
                     TextFormField(
                       controller: emailController,
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
-                        labelText: 'EMAIL DEL GREMIO',
+                        labelText: AppLocalizations.of(context)!.guildEmail,
                         labelStyle: const TextStyle(
                             color: Colors.white54, fontSize: 12),
                         prefixIcon:
@@ -434,8 +436,8 @@ class _LoginScreenState extends State<LoginScreen>
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty)
-                          return 'Ingresa tu email';
-                        if (!value.contains('@')) return 'Email inválido';
+                          return AppLocalizations.of(context)!.emailHint;
+                        if (!value.contains('@')) return AppLocalizations.of(context)!.emailInvalid;
                         return null;
                       },
                     ),
@@ -447,9 +449,9 @@ class _LoginScreenState extends State<LoginScreen>
               actions: [
                 TextButton(
                   onPressed: isSending ? null : () => Navigator.pop(context),
-                  child: const Text('CANCELAR',
+                  child: Text(AppLocalizations.of(context)!.cancel,
                       style:
-                          TextStyle(color: Colors.white54, letterSpacing: 1)),
+                          const TextStyle(color: Colors.white54, letterSpacing: 1)),
                 ),
                 const SizedBox(width: 8),
                 Container(
@@ -490,9 +492,9 @@ class _LoginScreenState extends State<LoginScreen>
                                 if (!mounted) return;
                                 Navigator.pop(context);
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content: Text(
-                                        'Transmisión enviada. Revisa tu correo.'),
+                                        AppLocalizations.of(context)!.resetEmailSent),
                                     backgroundColor: AppTheme.accentGold,
                                   ),
                                 );
@@ -502,7 +504,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   SnackBar(
                                     content: Text(
                                         ErrorHandler.getFriendlyErrorMessage(
-                                            e)),
+                                            e, AppLocalizations.of(context)!)),
                                     backgroundColor: AppTheme.dangerRed,
                                   ),
                                 );
@@ -519,8 +521,8 @@ class _LoginScreenState extends State<LoginScreen>
                                   AlwaysStoppedAnimation<Color>(Colors.black),
                             ),
                           )
-                        : const Text('ENVIAR ENLACE',
-                            style: TextStyle(
+                        : Text(AppLocalizations.of(context)!.sendLink,
+                            style: const TextStyle(
                                 fontWeight: FontWeight.w900, fontSize: 13)),
                   ),
                 ),
@@ -570,7 +572,7 @@ class _LoginScreenState extends State<LoginScreen>
                 Icon(Icons.location_on_outlined, size: 60, color: currentBrand),
                 const SizedBox(height: 16),
                 Text(
-                  'Ubicación Necesaria',
+                  AppLocalizations.of(context)!.locationRequired,
                   style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -578,7 +580,7 @@ class _LoginScreenState extends State<LoginScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Para encontrar los tesoros ocultos, necesitamos acceder a tu ubicación.',
+                  AppLocalizations.of(context)!.locationRequiredDesc,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: currentText.withOpacity(0.7)),
                 ),
@@ -609,8 +611,8 @@ class _LoginScreenState extends State<LoginScreen>
                       Navigator.pop(context);
                       await _requestNativePermissions();
                     },
-                    child: const Text('ACTIVAR UBICACIÓN',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(AppLocalizations.of(context)!.activateLocation,
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ),
                 // === BOTÓN DE DESARROLLADOR ===
@@ -629,7 +631,7 @@ class _LoginScreenState extends State<LoginScreen>
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    child: const Text('SALTAR POR AHORA'),
+                    child: Text(AppLocalizations.of(context)!.skipForNow),
                   ),
                 ),
               ],
@@ -793,21 +795,64 @@ class _LoginScreenState extends State<LoginScreen>
                                     children: [
                                       Align(
                                         alignment: Alignment.topRight,
-                                        child: IconButton(
-                                          icon: Icon(
-                                            isDarkMode
-                                                ? Icons.wb_sunny_outlined
-                                                : Icons
-                                                    .nightlight_round_outlined,
-                                            color: Colors.white,
-                                            size: 28,
-                                          ),
-                                          onPressed: () {
-                                            debugPrint(
-                                                "Toggle presionado: actual=$isDarkMode");
-                                            playerProvider
-                                                .toggleDarkMode(!isDarkMode);
-                                          },
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Consumer<LanguageProvider>(
+                                              builder: (context, langProvider, child) {
+                                                return GestureDetector(
+                                                  onTap: () {
+                                                    langProvider.toggleLanguage();
+                                                  },
+                                                  child: Container(
+                                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.white.withOpacity(0.05),
+                                                      borderRadius: BorderRadius.circular(15),
+                                                      border: Border.all(
+                                                        color: AppTheme.accentGold.withOpacity(0.3),
+                                                        width: 1,
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisSize: MainAxisSize.min,
+                                                      children: [
+                                                        Text(
+                                                          langProvider.isSpanish ? '🇪🇸' : '🇺🇸',
+                                                          style: const TextStyle(fontSize: 18),
+                                                        ),
+                                                        const SizedBox(width: 6),
+                                                        Text(
+                                                          langProvider.isSpanish ? 'ES' : 'EN',
+                                                          style: const TextStyle(
+                                                            color: Colors.white,
+                                                            fontWeight: FontWeight.bold,
+                                                            fontSize: 10,
+                                                            fontFamily: 'Orbitron',
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                            IconButton(
+                                              icon: Icon(
+                                                isDarkMode
+                                                    ? Icons.wb_sunny_outlined
+                                                    : Icons.nightlight_round_outlined,
+                                                color: Colors.white,
+                                                size: 28,
+                                              ),
+                                              onPressed: () {
+                                                debugPrint(
+                                                    "Toggle presionado: actual=$isDarkMode");
+                                                playerProvider
+                                                    .toggleDarkMode(!isDarkMode);
+                                              },
+                                            ),
+                                          ],
                                         ),
                                       ),
                                       const SizedBox(height: 10),
@@ -818,8 +863,8 @@ class _LoginScreenState extends State<LoginScreen>
                                         fit: BoxFit.contain,
                                       ),
                                       const SizedBox(height: 10),
-                                      Text(
-                                        "Búsqueda del tesoro ☘️",
+                                        Text(
+                                          AppLocalizations.of(context)!.treasureHunt,
                                         style: TextStyle(
                                           fontSize: 14,
                                           color: Colors.white.withOpacity(0.9),
@@ -830,7 +875,7 @@ class _LoginScreenState extends State<LoginScreen>
                                       const SizedBox(height: 40),
 
                                       Text(
-                                        'INICIA TU AVENTURA',
+                                        AppLocalizations.of(context)!.loginTitle,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyLarge
@@ -854,16 +899,18 @@ class _LoginScreenState extends State<LoginScreen>
                                         ],
                                         style: const TextStyle(
                                             color: Colors.white),
-                                        decoration: const InputDecoration(
-                                          labelText: 'EMAIL',
+                                        decoration: InputDecoration(
+                                          labelText: AppLocalizations.of(context)!.emailLabel,
                                           prefixIcon:
                                               Icon(Icons.email_outlined),
                                         ),
                                         validator: (value) {
-                                          if (value == null || value.isEmpty)
-                                            return 'Ingresa tu email';
-                                          if (!value.contains('@'))
-                                            return 'Email inválido';
+                                          if (value == null || value.isEmpty) {
+                                            return AppLocalizations.of(context)!.emailHint;
+                                          }
+                                          if (!value.contains('@')) {
+                                            return AppLocalizations.of(context)!.emailInvalid;
+                                          }
                                           return null;
                                         },
                                       ),
@@ -881,7 +928,7 @@ class _LoginScreenState extends State<LoginScreen>
                                         style: const TextStyle(
                                             color: Colors.white),
                                         decoration: InputDecoration(
-                                          labelText: 'CONTRASEÑA',
+                                          labelText: AppLocalizations.of(context)!.passwordLabel,
                                           prefixIcon:
                                               const Icon(Icons.lock_outline),
                                           suffixIcon: IconButton(
@@ -899,10 +946,12 @@ class _LoginScreenState extends State<LoginScreen>
                                           ),
                                         ),
                                         validator: (value) {
-                                          if (value == null || value.isEmpty)
-                                            return 'Ingresa tu contraseña';
-                                          if (value.length < 6)
-                                            return 'Mínimo 6 caracteres';
+                                          if (value == null || value.isEmpty) {
+                                            return AppLocalizations.of(context)!.passwordHint;
+                                          }
+                                          if (value.length < 6) {
+                                            return AppLocalizations.of(context)!.passwordTooShort;
+                                          }
                                           return null;
                                         },
                                       ),
@@ -911,7 +960,7 @@ class _LoginScreenState extends State<LoginScreen>
                                         child: TextButton(
                                           onPressed: _showForgotPasswordDialog,
                                           child: Text(
-                                            '¿Olvidaste tu contraseña?',
+                                            AppLocalizations.of(context)!.forgotPassword,
                                             style: TextStyle(
                                               color:
                                                   Colors.white.withOpacity(0.8),
@@ -976,8 +1025,8 @@ class _LoginScreenState extends State<LoginScreen>
                                                               Colors.black54),
                                                     ),
                                                   )
-                                                : const Text(
-                                                    'INICIAR SESIÓN',
+                                                : Text(
+                                                    AppLocalizations.of(context)!.loginButton,
                                                     style: TextStyle(
                                                       fontSize: 16,
                                                       fontWeight:
@@ -996,7 +1045,7 @@ class _LoginScreenState extends State<LoginScreen>
                                             MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            '¿No tienes cuenta? ',
+                                            AppLocalizations.of(context)!.dontHaveAccount,
                                             style: TextStyle(
                                                 color: Colors.white
                                                     .withOpacity(0.8)),
@@ -1010,7 +1059,7 @@ class _LoginScreenState extends State<LoginScreen>
                                               );
                                             },
                                             child: Text(
-                                              'Regístrate',
+                                              AppLocalizations.of(context)!.register,
                                               style: TextStyle(
                                                 color: dGoldMain,
                                                 fontWeight: FontWeight.bold,
@@ -1045,9 +1094,9 @@ class _LoginScreenState extends State<LoginScreen>
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text(
-          'BY',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context)!.by,
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 13,
             fontWeight: FontWeight.bold,

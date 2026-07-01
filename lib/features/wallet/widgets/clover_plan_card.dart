@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/clover_plan.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// A selectable card widget for displaying a clover purchase plan.
 /// 
@@ -80,7 +81,7 @@ class CloverPlanCard extends StatelessWidget {
               
               // Quantity
               Text(
-                '${plan.cloversQuantity} tréboles',
+                '${plan.cloversQuantity} ${AppLocalizations.of(context)!.cloversLabel.toLowerCase()}',
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.4),
                   fontSize: 11,
@@ -111,7 +112,7 @@ class CloverPlanCard extends StatelessWidget {
               if (feePercentage != null && feePercentage! > 0) ...[
                 const SizedBox(height: 6),
                 Text(
-                  '+${feePercentage!.toStringAsFixed(0)}% pasarela',
+                  '+${feePercentage!.toStringAsFixed(0)}% ${AppLocalizations.of(context)!.gatewayLabel.toLowerCase()}',
                   style: TextStyle(
                     color: Colors.orangeAccent.withOpacity(0.6),
                     fontSize: 9,

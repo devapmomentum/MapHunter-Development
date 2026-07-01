@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'effect_timer.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class FreezeEffect extends StatefulWidget {
   final DateTime? expiresAt;
@@ -173,9 +174,9 @@ class _FreezeEffectState extends State<FreezeEffect>
                         ],
                       ),
                       child: Text(
-                        "¡CONGELADO!",
+                        AppLocalizations.of(context)?.frozenEffectTitle.toUpperCase() ?? 'FROZEN!',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 34,
                           fontWeight: FontWeight.w900,

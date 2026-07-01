@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/coin_image.dart';
 
@@ -171,7 +172,7 @@ class _CloverRewardEffectState extends State<CloverRewardEffect>
                         ),
                         
                         Text(
-                          'TRÉBOLES OBTENIDOS',
+                          AppLocalizations.of(context)!.cloversObtained,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -185,7 +186,7 @@ class _CloverRewardEffectState extends State<CloverRewardEffect>
                         
                         const SizedBox(height: 8),
                         Text(
-                          '¡SABOTAJE EXITOSO!',
+                          AppLocalizations.of(context)!.sabotageSuccessful,
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w400,

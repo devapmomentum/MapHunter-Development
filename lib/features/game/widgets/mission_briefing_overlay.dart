@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import '../models/story_data.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 
 class MissionBriefingOverlay extends StatefulWidget {
   final int stampIndex;
@@ -53,7 +54,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay>
 
   void _startTypewriter() {
     final moment = StoryData.moments[(widget.stampIndex - 1).clamp(0, StoryData.moments.length - 1)];
-    final fullText = moment.description;
+    final fullText = moment.getDescription(context);
     int index = 0;
 
     _typewriterTimer = Timer.periodic(const Duration(milliseconds: 30), (timer) {
@@ -156,9 +157,9 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay>
             child: TextButton.icon(
               onPressed: widget.onStart,
               icon: const Icon(Icons.skip_next, color: Colors.white54, size: 18),
-              label: const Text(
-                "SALTAR",
-                style: TextStyle(
+              label: Text(
+                AppLocalizations.of(context)!.skipLabel,
+                style: const TextStyle(
                   color: Colors.white54,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -246,7 +247,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay>
                         child: Column(
                           children: [
                             Text(
-                              "SISTEMAS CALIBRANDO...",
+                              AppLocalizations.of(context)!.calibratingSystems,
                               style: TextStyle(
                                 fontSize: 10,
                                 letterSpacing: 5,
@@ -256,7 +257,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay>
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              moment.title.toUpperCase(),
+                              moment.getTitle(context).toUpperCase(),
                               style: const TextStyle(
                                 fontSize: 32,
                                 fontWeight: FontWeight.w900,
@@ -319,7 +320,7 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay>
                           ),
                           textAlign: TextAlign.left,
                         ),
-                        if (_displayText.length < moment.description.length)
+                        if (_displayText.length < moment.getDescription(context).length)
                           const Text("_", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                       ],
                     ),
@@ -346,9 +347,9 @@ class _MissionBriefingOverlayState extends State<MissionBriefingOverlay>
                           elevation: 15,
                           shadowColor: AppTheme.primaryPurple.withOpacity(0.5),
                         ),
-                        child: const Text(
-                          "ESTABLECER CONEXIÓN",
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.establishConnection,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 2,

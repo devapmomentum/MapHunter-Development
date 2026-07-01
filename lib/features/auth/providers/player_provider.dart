@@ -705,12 +705,12 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
     }
 
     if (toBuy.isEmpty) {
-      return "¡Ya tienes todo al máximo!";
+      return "Everything is already at maximum!";
     }
 
     // 2. Check funds
     if ((_currentPlayer!.coins) < totalCost) {
-      return "Faltan monedas. Costo: $totalCost, Tienes: ${_currentPlayer!.coins}";
+      return "Not enough coins. Cost: $totalCost, You have: ${_currentPlayer!.coins}";
     }
 
     // 3. Execute purchases
@@ -732,9 +732,9 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
         }
       }
 
-      return "Compra masiva completada. Items comprados: $successCount por $totalCost monedas.";
+      return "Bulk purchase complete. Items bought: $successCount for $totalCost coins.";
     } catch (e) {
-      return "Error durante la compra masiva: $e";
+      return "Error during bulk purchase: $e";
     }
   }
 
@@ -999,7 +999,7 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
           return PowerUseResult.error;
       }
     } catch (e) {
-      _lastPowerError = "Excepción al usar poder: $e";
+      _lastPowerError = "Exception using power: $e";
       debugPrint('Error using power: $e');
       rethrow;
     } finally {
@@ -1349,7 +1349,7 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
               }
 
               debugPrint('PlayerProvider: 🚨 Session conflict confirmed! Logging out...');
-              _banMessage = 'Tu sesión se inició en otro dispositivo.';
+              _banMessage = 'Your session was started on another device.';
               await logout(clearBanMessage: false);
               return;
             }

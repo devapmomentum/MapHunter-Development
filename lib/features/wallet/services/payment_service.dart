@@ -37,7 +37,7 @@ class PaymentService {
       final String? dni = profileData['dni']?.toString();
 
       if (email == null || phone == null || dni == null) {
-        throw Exception('Perfil incompleto. Verifique email, teléfono y DNI.');
+        throw Exception('Incomplete profile. Please verify email, phone, and DNI.');
       }
 
       // Calculate expiration (15 minutes)
@@ -55,7 +55,7 @@ class PaymentService {
           'email': email,
           'phone': phone,
           'dni': dni,
-          'motive': 'Recarga de Tréboles - Map Hunter',
+          'motive': 'Clover Top-up - Map Hunter',
           'type_order': 'EXTERNAL',
           'expires_at': expiresAt,
           'extra_data': {
@@ -66,7 +66,7 @@ class PaymentService {
       );
 
       if (functionResponse.status != 200) {
-        throw Exception('Error en servicio de pagos (${functionResponse.status}): ${functionResponse.data}');
+        throw Exception('Payment service error (${functionResponse.status}): ${functionResponse.data}');
       }
 
       final responseData = functionResponse.data;
@@ -75,7 +75,7 @@ class PaymentService {
       }
 
       if (responseData == null) {
-         throw Exception('Respuesta vacía del servicio de pagos');
+         throw Exception('Empty response from payment service');
       }
       
       if (responseData['success'] == false) {
@@ -89,7 +89,7 @@ class PaymentService {
       final String? rawPaymentUrl = dataObj['payment_url']?.toString() ?? dataObj['url']?.toString();
 
       if (orderId == null || orderId.isEmpty || rawPaymentUrl == null || rawPaymentUrl.isEmpty) {
-        throw Exception('Datos de orden incompletos en la respuesta: $responseData');
+        throw Exception('Incomplete order data in response: $responseData');
       }
 
       // 3. Prepare Redirect URL with Return Parameter
@@ -145,12 +145,12 @@ class PaymentService {
           }
         }
         
-        throw Exception('DB Error: ${error.message} (Code: ${error.code})');
+        throw Exception('Database Error: ${error.message} (Code: ${error.code})');
         
       } catch (dbError) {
         // Critical Failure Block
         debugPrint('[PaymentService] CRITICAL GENERIC PERSISTENCE ERROR: $dbError');
-        throw Exception('Error de conexión: No se pudo registrar la orden. Por favor intente nuevamente.');
+        throw Exception('Connection error: Could not register order. Please try again.');
       }
 
       debugPrint('[PaymentService] Order saved successfully. Returning URL.');
@@ -166,7 +166,7 @@ class PaymentService {
   Future<void> launchPaymentUrl(String url) async {
     final uri = Uri.parse(url);
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      throw Exception('No se pudo abrir el enlace de pago: $url');
+      throw Exception('Could not open payment link: $url');
     }
   }
 

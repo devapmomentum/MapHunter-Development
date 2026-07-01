@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../models/country_code.dart';
 import '../providers/profile_registration_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Campo de teléfono gamificado con selector de código de país.
 ///
@@ -93,7 +94,7 @@ class GamePhoneInputField extends StatelessWidget {
               LengthLimitingTextInputFormatter(selectedCode.maxLength),
             ],
             decoration: InputDecoration(
-              labelText: 'NÚMERO DE TELÉFONO',
+              labelText: AppLocalizations.of(context)!.phoneNumberLabel,
               labelStyle: TextStyle(
                 color: labelColor,
                 fontSize: 14,
@@ -274,7 +275,7 @@ class _CountryCodePickerSheetState extends State<_CountryCodePickerSheet> {
                 Icon(Icons.public, color: widget.focusedBorderColor, size: 22),
                 const SizedBox(width: 8),
                 Text(
-                  'SELECCIONA TU PAÍS',
+                  AppLocalizations.of(context)!.selectCountry,
                   style: TextStyle(
                     color: widget.textColor,
                     fontWeight: FontWeight.bold,
@@ -293,7 +294,7 @@ class _CountryCodePickerSheetState extends State<_CountryCodePickerSheet> {
               controller: _searchController,
               style: TextStyle(color: widget.textColor),
               decoration: InputDecoration(
-                hintText: 'Buscar país o código...',
+                hintText: AppLocalizations.of(context)!.searchCountry,
                 hintStyle: TextStyle(color: widget.hintColor),
                 prefixIcon:
                     Icon(Icons.search, color: widget.focusedBorderColor),

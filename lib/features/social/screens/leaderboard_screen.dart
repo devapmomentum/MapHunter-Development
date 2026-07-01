@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
@@ -110,7 +111,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      "¡FELICIDADES ${displayLeaderboard[0].name.toUpperCase()}!",
+                      AppLocalizations.of(context)!.congratulationsWinner(displayLeaderboard[0].name.toUpperCase()),
                       style: const TextStyle(
                         color: AppTheme.accentGold,
                         fontWeight: FontWeight.w900,
@@ -121,9 +122,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 5),
-                    const Text(
-                      "Ha recolectado TODOS los tréboles",
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                    Text(
+                      AppLocalizations.of(context)!.allCloversCollected,
+                      style: const TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ],
                 ),
@@ -139,7 +140,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Ranking',
+                          AppLocalizations.of(context)!.rankingTitle,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 28,
@@ -150,8 +151,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Más pistas completadas',
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.moreCluesCompleted,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -226,8 +227,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               ),
             
             // Si hay menos de 3, mostrar mensaje o lista simple
-            if (displayLeaderboard.isEmpty)
-               Expanded(child: Center(child: Text("Cargando ranking...", style: TextStyle(color: currentTextSec)))),
+             if (displayLeaderboard.isEmpty)
+                Expanded(child: Center(child: Text(AppLocalizations.of(context)!.loadingRanking, style: TextStyle(color: currentTextSec)))),
 
             // Rest of the leaderboard
             if (displayLeaderboard.isNotEmpty)
@@ -367,7 +368,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           ),
           child: Center(
             child: Text(
-              '${player.totalXP} Pistas', // CAMBIO AQUI: XP -> Pistas
+              AppLocalizations.of(context)!.cluesCount(player.totalXP),
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,

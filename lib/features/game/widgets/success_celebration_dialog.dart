@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../models/clue.dart';
 import '../../../../shared/widgets/coin_image.dart';
@@ -93,13 +94,14 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                           ),
                         ],
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
                           Text(
                             widget.isPractice
-                                ? '¡ENTRENAMIENTO COMPLETADO!'
-                                : '¡DESAFÍO COMPLETADO!',
+                                ? AppLocalizations.of(context)!.trainingCompleted
+                                : AppLocalizations.of(context)!.challengeCompleted,
                             style: TextStyle(
                               fontSize: 18, // Slightly smaller to avoid overflow
                               fontWeight: FontWeight.bold,
@@ -109,7 +111,10 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            "¡Trébol Dorado ${widget.clue.sequenceIndex + 1} de ${widget.totalClues} recolectado!",
+                            AppLocalizations.of(context)!.cloverCollectedMsg(
+                              (widget.clue.sequenceIndex + 1).toString(),
+                              widget.totalClues.toString(),
+                            ),
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.white.withOpacity(0.7),
@@ -129,8 +134,8 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                               children: [
                                 Text(
                                   widget.nextClueHint != null
-                                      ? "SIGUIENTE UBICACIÓN"
-                                      : "¡MISIÓN COMPLETADA!",
+                                      ? AppLocalizations.of(context)!.nextLocation
+                                      : AppLocalizations.of(context)!.missionCompleted,
                                   style: const TextStyle(
                                     color: AppTheme.accentGold,
                                     fontSize: 10,
@@ -141,8 +146,8 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                                 const SizedBox(height: 8),
                                 Text(
                                   widget.isPractice
-                                      ? "Has dominado este minijuego en modo entrenamiento."
-                                      : (widget.nextClueHint ?? "¡Has completado todas las misiones!"),
+                                      ? AppLocalizations.of(context)!.masteredMinigameTraining
+                                      : (widget.nextClueHint ?? AppLocalizations.of(context)!.allMissionsCompleted),
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 14,
@@ -172,7 +177,7 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                           if (widget.showNextStep) ...[
                             const SizedBox(height: 20),
                             Text(
-                              "¡Siguiente misión desbloqueada en el mapa!",
+                              AppLocalizations.of(context)!.missionUnlocked,
                               style: TextStyle(
                                 color: Colors.white.withOpacity(0.7),
                                 fontSize: 12,
@@ -194,12 +199,15 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                               ),
                               icon: Icon(widget.isPractice ? Icons.check_circle : Icons.map),
                               label: Text(
-                                widget.isPractice ? 'CONTINUAR' : 'VOLVER AL MAPA',
+                                widget.isPractice 
+                                    ? AppLocalizations.of(context)!.continueLabel 
+                                    : AppLocalizations.of(context)!.backToMap,
                                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     Positioned(

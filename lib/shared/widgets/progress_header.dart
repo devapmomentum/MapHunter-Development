@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 import '../../features/game/providers/game_provider.dart';
 import '../../features/auth/providers/player_provider.dart';
 import '../../core/theme/app_theme.dart';
-import '../../../shared/widgets/coin_image.dart';
+import 'coin_image.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 
 class ProgressHeader extends StatelessWidget {
   final VoidCallback? onExit;
@@ -12,7 +13,7 @@ class ProgressHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-  return Consumer2<GameProvider, PlayerProvider>(
+    return Consumer2<GameProvider, PlayerProvider>(
     builder: (context, gameProvider, playerProvider, child) {
       final player = playerProvider.currentPlayer;
       if (player == null) return const SizedBox.shrink();
@@ -119,7 +120,7 @@ class ProgressHeader extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Nivel ${player.level} • ${player.localizedProfession}',
+                          '${AppLocalizations.of(context)!.level} ${player.level} • ${player.getLocalizedProfession(context)}',
                           style: const TextStyle(
                             fontSize: 14,
                             color: Colors.white70,
@@ -134,9 +135,9 @@ class ProgressHeader extends StatelessWidget {
                               borderRadius: BorderRadius.circular(5),
                               border: Border.all(color: Colors.blueAccent, width: 1),
                             ),
-                            child: const Text(
-                              'MODO ESPECTADOR',
-                              style: TextStyle(
+                            child: Text(
+                              AppLocalizations.of(context)!.suspendedObserve.toUpperCase(),
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.blueAccent,
@@ -204,7 +205,7 @@ class ProgressHeader extends StatelessWidget {
                       child: IconButton(
                         icon: const Icon(Icons.exit_to_app, color: Colors.white, size: 20),
                         onPressed: onExit,
-                        tooltip: "Salir del Evento",
+                        tooltip: AppLocalizations.of(context)!.confirmExit,
                         constraints: const BoxConstraints(),
                         padding: const EdgeInsets.all(8),
                       ),
@@ -221,7 +222,7 @@ class ProgressHeader extends StatelessWidget {
                   const Icon(Icons.check_circle, color: Colors.white, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'Progreso: ${gameProvider.completedClues}/${gameProvider.totalClues}',
+                    '${AppLocalizations.of(context)!.progress}: ${gameProvider.completedClues}/${gameProvider.totalClues}',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,

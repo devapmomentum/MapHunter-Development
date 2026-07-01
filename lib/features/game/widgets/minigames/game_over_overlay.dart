@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../buy_coins_with_clovers_modal.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Overlay that appears when a minigame ends (win or lose).
 /// Shows title, message, and action buttons (Retry, Shop, Exit).
@@ -106,7 +107,7 @@ class GameOverOverlay extends StatelessWidget {
                         // Retry button
                         if (onRetry != null)
                           _buildButton(
-                            label: 'REINTENTAR',
+                            label: AppLocalizations.of(context)!.retry.toUpperCase(),
                             icon: Icons.refresh_rounded,
                             color: AppTheme.accentGold,
                             onTap: onRetry!,
@@ -122,7 +123,7 @@ class GameOverOverlay extends StatelessWidget {
                               
                               if (coins == 0) {
                                 return _buildButton(
-                                  label: 'COMPRAR MONEDAS',
+                                  label: AppLocalizations.of(context)!.buyCoins.toUpperCase(),
                                   icon: Icons.currency_exchange_rounded,
                                   color: AppTheme.accentGold,
                                   onTap: () async {
@@ -136,7 +137,7 @@ class GameOverOverlay extends StatelessWidget {
                               }
                               
                               return _buildButton(
-                                label: 'IR A LA TIENDA',
+                                label: AppLocalizations.of(context)!.shop.toUpperCase(),
                                 icon: Icons.storefront_rounded,
                                 color: AppTheme.accentGold,
                                 onTap: onGoToShop!,
@@ -149,7 +150,7 @@ class GameOverOverlay extends StatelessWidget {
                         if (onExit != null) ...[
                           const SizedBox(height: 12),
                           _buildButton(
-                            label: 'SALIR',
+                            label: AppLocalizations.of(context)!.exit.toUpperCase(),
                             icon: Icons.exit_to_app_rounded,
                             color: Colors.white54,
                             onTap: onExit!,

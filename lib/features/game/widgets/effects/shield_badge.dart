@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/power_effect_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ShieldBadge extends StatelessWidget {
   const ShieldBadge({super.key});
@@ -18,7 +19,7 @@ class ShieldBadge extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8.0),
       child: Tooltip(
-        message: 'Escudo Activo: Bloqueará el próximo ataque',
+        message: AppLocalizations.of(context)!.shieldActiveTooltip,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(

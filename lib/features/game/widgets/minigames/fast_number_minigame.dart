@@ -8,6 +8,7 @@ import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'game_over_overlay.dart';
 import '../race_track_widget.dart';
 import '../../utils/minigame_logic_helper.dart';
@@ -112,7 +113,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
 
   void _handleTimeOut() {
     _gameTimer.cancel();
-    _loseLife("¡Tiempo agotado!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _startPreparation() {
@@ -201,7 +202,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
       setState(() {
         _isError = true;
         _attemptsRemaining--;
-        _statusMessage = "CÓDIGO INCORRECTO";
+        _statusMessage = AppLocalizations.of(context)!.wrongCodeLabel;
         _statusColor = AppTheme.dangerRed;
         _currentInput = ""; // Clear input for next attempt
       });
@@ -216,7 +217,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
           }
         });
       } else {
-        _loseLife("Se agotaron los intentos.");
+        _loseLife(AppLocalizations.of(context)!.attemptsExhaustedReason);
       }
     }
   }
@@ -242,13 +243,13 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
       if (livesLeftCount <= 0) {
         setState(() => _isGameOver = true);
         _showOverlayState(
-          title: "ERROR CRÍTICO",
-          message: "$reason - Sin vidas.",
+          title: AppLocalizations.of(context)!.criticalError,
+          message: "$reason - ${AppLocalizations.of(context)!.outOfLivesMessage}",
         );
       } else {
         _showOverlayState(
-          title: "FALLO DE SINCRONÍA",
-          message: "$reason -1 Vida.",
+          title: AppLocalizations.of(context)!.syncFailure,
+          message: AppLocalizations.of(context)!.failedWithReason(reason),
           retry: true,
         );
       }
@@ -258,7 +259,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
   void _handleGiveUp() {
     _gameTimer.cancel();
     _stateTimer?.cancel();
-    _loseLife("Abandono.");
+    _loseLife(AppLocalizations.of(context)!.surrenderReason);
   }
 
   void _showOverlayState(
@@ -297,7 +298,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                 child: Column(
                   children: [
                     SizedBox(height: (isSmall || isWide) ? 2 : 10),
-                    const Text("CAPTURA EL NÚMERO",
+                    Text(AppLocalizations.of(context)!.captureTheNumber,
                         style: TextStyle(
                             color: AppTheme.accentGold,
                             fontSize: 18,
@@ -314,7 +315,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text("ESTADO:",
+                          Text(AppLocalizations.of(context)!.stateLabel,
                               style: TextStyle(
                                   color: Colors.white54,
                                   fontSize: 10,
@@ -322,10 +323,10 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                                   decoration: TextDecoration.none)),
                           Text(
                               _state == GameState.showing
-                                  ? "¡ATENTO AL NÚMERO!"
+                                  ? AppLocalizations.of(context)!.watchTheNumber
                                   : _state == GameState.inputting
-                                      ? "INGRESA EL NÚMERO"
-                                      : "PREPARANDO...",
+                                      ? AppLocalizations.of(context)!.enterTheNumber
+                                      : AppLocalizations.of(context)!.preparingLabel,
                               style: TextStyle(
                                   color: _statusColor,
                                   fontSize: (isSmall || isWide) ? 11 : 13,
@@ -333,7 +334,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                                   decoration: TextDecoration.none)),
                         ],
                       ),
-                      _buildStatusPill(Icons.speed, "CAPTURA VELOZ"),
+                      _buildStatusPill(Icons.speed, AppLocalizations.of(context)!.fastCaptureLabel),
                     ],
                   ),
                 ),

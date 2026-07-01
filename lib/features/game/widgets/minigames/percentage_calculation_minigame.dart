@@ -11,6 +11,7 @@ import 'game_over_overlay.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class PercentageCalculationMinigame extends StatefulWidget {
   final Clue clue;
@@ -89,7 +90,7 @@ class _PercentageCalculationMinigameState
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "Tiempo agotado.");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -215,13 +216,13 @@ class _PercentageCalculationMinigameState
 
       if (newLives <= 0) {
         _endGame(
-            win: false, reason: "Cálculo erróneo. Sin vidas.", lives: newLives);
+            win: false, reason: AppLocalizations.of(context)!.calculationErrorNoLives, lives: newLives);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text("¡ERROR DE CÁLCULO! -1 Vida"),
+          SnackBar(
+              content: Text(AppLocalizations.of(context)!.calculationErrorMinusLife),
               backgroundColor: AppTheme.dangerRed,
-              duration: Duration(milliseconds: 1000)),
+              duration: const Duration(milliseconds: 1000)),
         );
         _startTimer();
       }
@@ -245,8 +246,8 @@ class _PercentageCalculationMinigameState
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = "GAME OVER";
-        _overlayMessage = reason ?? "Perdiste";
+        _overlayTitle = AppLocalizations.of(context)!.gameOverTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.youLost;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -278,7 +279,8 @@ class _PercentageCalculationMinigameState
           // [FIX] Removed outer horizontal padding to prevent double-padding (parent adds 16px)
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.start, // [FIX] Align to start for scrollability
+            mainAxisAlignment: MainAxisAlignment
+                .start, // [FIX] Align to start for scrollability
             children: [
               const SizedBox(height: 12),
 
@@ -293,9 +295,9 @@ class _PercentageCalculationMinigameState
               const SizedBox(height: 16),
 
               // 3. Instructions (Mini)
-              const Text(
-                "ELIGE EL RESULTADO",
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.chooseResult,
+                style: const TextStyle(
                   color: Colors.white38,
                   fontSize: 10,
                   fontWeight: FontWeight.w900,
@@ -349,14 +351,16 @@ class _PercentageCalculationMinigameState
           _buildInfoItem(
             icon: Icons.timer_rounded,
             value: "$_secondsRemaining",
-            label: "TIEMPO",
-            color: _secondsRemaining < 10 ? AppTheme.dangerRed : AppTheme.accentGold,
+            label: AppLocalizations.of(context)!.timeLabel,
+            color: _secondsRemaining < 10
+                ? AppTheme.dangerRed
+                : AppTheme.accentGold,
           ),
           Container(height: 20, width: 1, color: Colors.white12),
           _buildInfoItem(
             icon: Icons.bolt_rounded,
             value: "$_score/$_targetScore",
-            label: "PROGRESO",
+            label: AppLocalizations.of(context)!.progressTitle,
             color: AppTheme.successGreen,
           ),
         ],
@@ -431,7 +435,7 @@ class _PercentageCalculationMinigameState
           child: Column(
             children: [
               Text(
-                "¿CUÁNTO ES EL?",
+                AppLocalizations.of(context)!.howMuchIs,
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.5),
                   fontSize: 11,
@@ -468,11 +472,11 @@ class _PercentageCalculationMinigameState
                   ],
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  "DE",
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.ofLabel,
+                  style: const TextStyle(
                     color: Colors.white24,
                     fontSize: 12,
                     fontWeight: FontWeight.w900,
@@ -498,7 +502,6 @@ class _PercentageCalculationMinigameState
     );
   }
 
-
   Widget _buildOptionsGrid() {
     return GridView.builder(
       shrinkWrap: true,
@@ -516,15 +519,18 @@ class _PercentageCalculationMinigameState
         final isSelected = _selectedIdx == index;
 
         // Improved visibility for better contrast against background
-        Color cardColor = Colors.black.withOpacity(0.5); // Darker, more solid background
-        Color borderColor = Colors.white.withOpacity(0.25); // More visible border
+        Color cardColor =
+            Colors.black.withOpacity(0.5); // Darker, more solid background
+        Color borderColor =
+            Colors.white.withOpacity(0.25); // More visible border
         Color textColor = Colors.white;
 
         if (isSelected && _wasCorrect != null) {
           cardColor = _wasCorrect!
               ? AppTheme.successGreen.withOpacity(0.3)
               : AppTheme.dangerRed.withOpacity(0.3);
-          borderColor = _wasCorrect! ? AppTheme.successGreen : AppTheme.dangerRed;
+          borderColor =
+              _wasCorrect! ? AppTheme.successGreen : AppTheme.dangerRed;
           textColor = _wasCorrect! ? AppTheme.successGreen : AppTheme.dangerRed;
         }
 
@@ -582,5 +588,3 @@ class _PercentageCalculationMinigameState
     );
   }
 }
-
-

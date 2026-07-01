@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/power_item.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ShopItemCard extends StatefulWidget {
   final PowerItem item;
@@ -43,12 +44,13 @@ class _ShopItemCardState extends State<ShopItemCard> {
   Widget build(BuildContext context) {
     final bool isLife = widget.item.id == 'extra_life';
     final int currentOwned = widget.ownedCount ?? 0;
-    final int availableToBuy = isLife ? (3 - currentOwned) : (widget.maxPerEvent - currentOwned);
+    final int availableToBuy =
+        isLife ? (3 - currentOwned) : (widget.maxPerEvent - currentOwned);
     final bool atLimit = availableToBuy <= 0;
-    
+
     // Color acento dinámico según el tipo
-    final Color accentColor = isLife ? AppTheme.dangerRed : AppTheme.primaryPurple;
-  
+    final Color accentColor =
+        isLife ? AppTheme.dangerRed : AppTheme.primaryPurple;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
@@ -96,7 +98,7 @@ class _ShopItemCardState extends State<ShopItemCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.item.name,
+                            widget.item.getLocalizedName(context),
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -105,7 +107,7 @@ class _ShopItemCardState extends State<ShopItemCard> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            widget.item.description,
+                            widget.item.getLocalizedDescription(context),
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.white.withOpacity(0.6),
@@ -120,12 +122,12 @@ class _ShopItemCardState extends State<ShopItemCard> {
                     ),
                   ],
                 ),
-                
+
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 12),
                   child: Divider(color: Colors.white10, height: 1),
                 ),
-                
+
                 // Footer compacto
                 Row(
                   children: [
@@ -133,7 +135,6 @@ class _ShopItemCardState extends State<ShopItemCard> {
                       _buildQuantitySelector(accentColor),
                       const SizedBox(width: 12),
                     ],
-                    
                     Expanded(
                       child: _buildBuyButton(atLimit),
                     ),
@@ -202,7 +203,9 @@ class _ShopItemCardState extends State<ShopItemCard> {
         border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Text(
-        atLimit ? 'AGOTADO' : '$currentOwned/${isLife ? 3 : widget.maxPerEvent}',
+        atLimit
+            ? (AppLocalizations.of(context)?.soldOut ?? 'SOLD OUT')
+            : '$currentOwned/${isLife ? 3 : widget.maxPerEvent}',
         style: TextStyle(
           color: color,
           fontSize: 10,
@@ -211,7 +214,6 @@ class _ShopItemCardState extends State<ShopItemCard> {
       ),
     );
   }
-
 
   Widget _buildQuantitySelector(Color accentColor) {
     return Container(
@@ -254,70 +256,73 @@ class _ShopItemCardState extends State<ShopItemCard> {
 
   Widget _buildBuyButton(bool atLimit) {
     return ElevatedButton(
-      onPressed: (atLimit || _isPurchasing) ? null : () async {
-        setState(() => _isPurchasing = true);
-        try {
-          await widget.onPurchase(_quantity);
-        } finally {
-          if (mounted) setState(() => _isPurchasing = false);
-        }
-      },
+      onPressed: (atLimit || _isPurchasing)
+          ? null
+          : () async {
+              setState(() => _isPurchasing = true);
+              try {
+                await widget.onPurchase(_quantity);
+              } finally {
+                if (mounted) setState(() => _isPurchasing = false);
+              }
+            },
       style: ElevatedButton.styleFrom(
         backgroundColor: AppTheme.successGreen,
-        disabledBackgroundColor: atLimit ? AppTheme.dangerRed : AppTheme.successGreen.withOpacity(0.5),
+        disabledBackgroundColor: atLimit
+            ? AppTheme.dangerRed
+            : AppTheme.successGreen.withOpacity(0.5),
         disabledForegroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       child: _isPurchasing
-        ? const Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                width: 14,
-                height: 14,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              ),
-              SizedBox(width: 8),
-              Text(
-                'Cargando...',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-            ],
-          )
-        : atLimit
-          ? const Text(
-              'AGOTADO', 
-              style: TextStyle(
-                fontWeight: FontWeight.bold, 
-                color: Colors.white,
-                letterSpacing: 1.2,
-              )
-            )
-          : Row(
+          ? Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  'Comprar',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                const SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
                 ),
-                const SizedBox(width: 6),
-                const Icon(Icons.monetization_on, size: 14, color: Colors.amber),
-                const SizedBox(width: 2),
+                const SizedBox(width: 8),
                 Text(
-                  '${widget.item.cost * _quantity}',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  AppLocalizations.of(context)?.loading ?? 'Loading...',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
               ],
-            ),
+            )
+          : atLimit
+              ? Text(AppLocalizations.of(context)?.soldOut ?? 'SOLD OUT',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    letterSpacing: 1.2,
+                  ))
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)?.buyButton ?? 'BUY',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(width: 6),
+                    const Icon(Icons.monetization_on,
+                        size: 14, color: Colors.amber),
+                    const SizedBox(width: 2),
+                    Text(
+                      '${widget.item.cost * _quantity}',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
     );
   }
 }

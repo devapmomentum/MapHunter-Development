@@ -29,7 +29,7 @@ class SecurityGuard {
 
     } on PlatformException catch (e) {
       if (e.code == 'UNAVAILABLE') return; // Plugin no soportado temporalmente
-      throw CustomSecurityException('Protección de memoria inyectada.', '0xERR-MEM-INJECT');
+      throw CustomSecurityException('Memory protection injection detected.', '0xERR-MEM-INJECT');
     } catch (e) {
       // Ignorar de forma segura si el plugin nativo no ha sido compilado en Windows
       // (Ocurre si el usuario hizo Hot Restart en lugar de cerrar el proceso y volver a compilar).
@@ -81,7 +81,7 @@ class SecurityGuard {
           throw CustomSecurityException('Cuenta bloqueada.', 'BLOCKED');
         }
         final refCode = responseMap['reference_code'] ?? '0xERR-GENERIC';
-        throw CustomSecurityException('Validación matemática rechazada.', refCode);
+        throw CustomSecurityException('Mathematical validation rejected.', refCode);
       }
 
       return responseMap;

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../game/providers/game_request_provider.dart';
 import '../../game/models/game_request.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 class GlobalGameRequestsScreen extends StatefulWidget {
@@ -36,23 +37,28 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text("$actionName Inscripción",
+        title: Text(
+            approve
+                ? AppLocalizations.of(context)!.adminApproveRegistrationTitle
+                : AppLocalizations.of(context)!.adminRejectRegistrationTitle,
             style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color)),
         content: Text(
-          "¿Estás seguro de que deseas $actionName a ${request.playerName} para el evento \"${request.eventName}\"?",
+          approve
+              ? AppLocalizations.of(context)!.adminApproveRegistrationConfirm('${request.playerName} — ${request.eventName ?? ""}')
+              : AppLocalizations.of(context)!.adminRejectRegistrationConfirm('${request.playerName} — ${request.eventName ?? ""}'),
           style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text("Cancelar")),
+              child: Text(AppLocalizations.of(context)!.cancelLabel)),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: approve ? AppTheme.successGreen : AppTheme.dangerRed,
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(actionName.toUpperCase()),
+            child: Text(approve ? AppLocalizations.of(context)!.approveLabel.toUpperCase() : AppLocalizations.of(context)!.rejectLabel.toUpperCase()),
           ),
         ],
       ),
@@ -68,26 +74,26 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
         if (mounted) {
           if (result['success'] == true) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('✅ Inscripción aprobada'), backgroundColor: AppTheme.successGreen),
+              SnackBar(content: Text(AppLocalizations.of(context)!.registrationApproved), backgroundColor: AppTheme.successGreen),
             );
           } else {
              ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('❌ Error: ${result['error']}'), backgroundColor: AppTheme.dangerRed),
+              SnackBar(content: Text('❌ ${AppLocalizations.of(context)!.errorLabel}: ${result['error']}'), backgroundColor: AppTheme.dangerRed),
             );
           }
         }
       } else {
         await provider.rejectRequest(request.id);
         if (mounted) {
-           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('🚫 Inscripción rechazada'), backgroundColor: AppTheme.dangerRed),
+            ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(AppLocalizations.of(context)!.registrationRejected), backgroundColor: AppTheme.dangerRed),
           );
         }
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('❌ Error crítico: $e'), backgroundColor: AppTheme.dangerRed),
+          SnackBar(content: Text('❌ ${AppLocalizations.of(context)!.criticalErrorLabel}: $e'), backgroundColor: AppTheme.dangerRed),
         );
       }
     } finally {
@@ -121,15 +127,15 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                   _buildFilterChip('Pendientes', 'pending'),
+                   _buildFilterChip(AppLocalizations.of(context)!.adminFilterChipPending, 'pending'),
                    const SizedBox(width: 8),
-                   _buildFilterChip('Aprobados', 'approved'),
+                   _buildFilterChip(AppLocalizations.of(context)!.adminFilterChipApproved, 'approved'),
                    const SizedBox(width: 8),
-                   _buildFilterChip('Pagados', 'paid'),
+                   _buildFilterChip(AppLocalizations.of(context)!.adminFilterChipPaid, 'paid'),
                    const SizedBox(width: 8),
-                   _buildFilterChip('Rechazados', 'rejected'),
+                   _buildFilterChip(AppLocalizations.of(context)!.adminFilterChipRejected, 'rejected'),
                    const SizedBox(width: 8),
-                   _buildFilterChip('Todos', 'all'),
+                   _buildFilterChip(AppLocalizations.of(context)!.adminFilterChipAll, 'all'),
                 ],
               ),
             ),
@@ -152,10 +158,10 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                                 children: [
                                   Icon(Icons.person_add_disabled, size: 64, color: hintTextColor),
                                   const SizedBox(height: 16),
-                                  Text("No hay solicitudes con este filtro", 
+                                  Text(AppLocalizations.of(context)!.adminNoRequestsWithFilter, 
                                       style: TextStyle(color: secondaryTextColor)),
                                   const SizedBox(height: 8),
-                                  Text("Desliza hacia abajo para actualizar", 
+                                  Text(AppLocalizations.of(context)!.adminSwipeDownToUpdate, 
                                       style: TextStyle(color: hintTextColor, fontSize: 12)),
                                 ],
                               ),
@@ -220,7 +226,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                     children: [
                       Text(request.playerName, 
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      Text(request.playerEmail ?? 'Sin email', 
+                      Text(request.playerEmail ?? AppLocalizations.of(context)!.noEmailLabel, 
                           style: TextStyle(color: secondaryTextColor, fontSize: 12)),
                     ],
                   ),
@@ -244,7 +250,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                 const Icon(Icons.emoji_events, size: 14, color: Colors.amber),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(request.eventName ?? 'Evento desconocido', 
+                  child: Text(request.eventName ?? AppLocalizations.of(context)!.adminUnknownEvent, 
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                 ),
                 Text(date, style: TextStyle(color: hintTextColor, fontSize: 11)),
@@ -262,7 +268,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                       onPressed: () => _handleAction(request, false),
-                      child: const Text("Rechazar"),
+                      child: Text(AppLocalizations.of(context)!.rejectLabel),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -274,7 +280,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                       onPressed: () => _handleAction(request, true),
-                      child: const Text("Aprobar"),
+                      child: Text(AppLocalizations.of(context)!.approveLabel),
                     ),
                   ),
                 ],

@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
@@ -97,7 +98,7 @@ class _WalletScreenState extends State<WalletScreen> {
         });
       }
     } catch (e) {
-      debugPrint("Error loading history: $e");
+      debugPrint("${AppLocalizations.of(context)!.errorLoadingHistory('')}: $e");
     } finally {
       if (mounted) {
         setState(() => _isLoadingHistory = false);
@@ -139,19 +140,19 @@ class _WalletScreenState extends State<WalletScreen> {
       // 1. Create account if not exists
       if (_stripeStatus == 'not_started') {
         final accId = await _stripeConnectService.createAccount();
-        if (accId == null) throw "No se pudo crear la cuenta de Stripe";
+        if (accId == null) throw AppLocalizations.of(context)!.errorCreatingStripeAccount;
       }
 
       // 2. Generate Link
       final url = await _stripeConnectService.createOnboardingLink();
-      if (url == null) throw "No se pudo generar el enlace de registro";
+      if (url == null) throw AppLocalizations.of(context)!.errorGeneratingOnboardingLink;
 
       // 3. Launch
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
       } else {
-        throw "No se pudo abrir el navegador";
+        throw AppLocalizations.of(context)!.errorOpeningBrowser;
       }
     } catch (e) {
       if (mounted) {
@@ -198,9 +199,9 @@ class _WalletScreenState extends State<WalletScreen> {
                     ),
 
                   // WALLET TITLE - Restored to center
-                  const Text(
-                    'WALLET',
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.wallet.toUpperCase(),
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontFamily: 'Orbitron',
                       fontSize: 22,
@@ -266,7 +267,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'TRÉBOLES:',
+                                      AppLocalizations.of(context)!.trebolesTitle,
                                       style: TextStyle(
                                         color: isDarkMode
                                             ? Colors.white
@@ -323,7 +324,7 @@ class _WalletScreenState extends State<WalletScreen> {
                               icon: _rechargeEnabled == false
                                   ? Icons.construction
                                   : Icons.add_circle_outline,
-                              label: 'RECARGAR',
+                              label: AppLocalizations.of(context)!.recharge,
                               color: _rechargeEnabled == false
                                   ? Colors.grey
                                   : AppTheme.accentGold,
@@ -345,7 +346,7 @@ class _WalletScreenState extends State<WalletScreen> {
                             opacity: _isLoading ? 0.5 : 1.0,
                             child: _buildActionButton(
                               icon: Icons.remove_circle_outline,
-                              label: 'RETIRAR',
+                              label: AppLocalizations.of(context)!.withdraw,
                               color: AppTheme.secondaryPink,
                               onTap: _isLoading
                                   ? () {}
@@ -407,7 +408,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                 ),
                                 const SizedBox(width: 12),
                                 Text(
-                                  'HISTORIAL RECIENTE',
+                                  AppLocalizations.of(context)!.recentHistory,
                                   style: TextStyle(
                                     color: isDarkMode
                                         ? Colors.white
@@ -435,9 +436,9 @@ class _WalletScreenState extends State<WalletScreen> {
                                       ),
                                     ).then((_) => _loadRecentTransactions());
                                   },
-                                  child: const Text(
-                                    'Ver Todo',
-                                    style: TextStyle(
+                                  child: Text(
+                                    AppLocalizations.of(context)!.viewAll,
+                                    style: const TextStyle(
                                       color: AppTheme.accentGold,
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
@@ -456,7 +457,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 20.0),
                                   child: Text(
-                                    'No hay transacciones recientes',
+                                    AppLocalizations.of(context)!.noRecentTransactions,
                                     style: TextStyle(
                                         color: isDarkMode
                                             ? Colors.white38
@@ -499,19 +500,19 @@ class _WalletScreenState extends State<WalletScreen> {
                                               context: context,
                                               builder: (context) => AlertDialog(
                                                 backgroundColor: isDarkMode ? AppTheme.cardBg : Colors.white,
-                                                title: Text('Cancelar Orden', style: TextStyle(color: isDarkMode ? Colors.white : const Color(0xFF1A1A1D))),
+                                                title: Text(AppLocalizations.of(context)!.cancelOrder, style: TextStyle(color: isDarkMode ? Colors.white : const Color(0xFF1A1A1D))),
                                                 content: Text(
-                                                  '¿Estás seguro de que quieres cancelar esta orden pendiente?',
+                                                  AppLocalizations.of(context)!.cancelOrderConfirm,
                                                   style: TextStyle(color: isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A)),
                                                 ),
                                                 actions: [
                                                   TextButton(
                                                     onPressed: () => Navigator.pop(context, false),
-                                                    child: const Text('No', style: TextStyle(color: Colors.white54)),
+                                                    child: Text(AppLocalizations.of(context)!.no, style: const TextStyle(color: Colors.white54)),
                                                   ),
                                                   TextButton(
                                                     onPressed: () => Navigator.pop(context, true),
-                                                    child: const Text('Sí, Cancelar', style: TextStyle(color: AppTheme.dangerRed)),
+                                                    child: Text(AppLocalizations.of(context)!.yesCancel, style: const TextStyle(color: AppTheme.dangerRed)),
                                                   ),
                                                 ],
                                               ),
@@ -523,10 +524,10 @@ class _WalletScreenState extends State<WalletScreen> {
                                               bool success;
                                               final currentItem = _recentTransactions[index];
                                               if (currentItem.canCancelWithdrawal) {
-                                                LoadingOverlay.show(context, message: 'Cancelando retiro y devolviendo saldo...');
+                                                LoadingOverlay.show(context, message: AppLocalizations.of(context)!.cancellingWithdrawal);
                                                 success = await _transactionRepository.cancelWithdrawal(currentItem.id);
                                               } else {
-                                                LoadingOverlay.show(context, message: 'Cancelando orden...');
+                                                LoadingOverlay.show(context, message: AppLocalizations.of(context)!.cancellingOrder);
                                                 success = await _transactionRepository.cancelOrder(currentItem.id);
                                               }
                                               
@@ -535,8 +536,8 @@ class _WalletScreenState extends State<WalletScreen> {
                                                 ScaffoldMessenger.of(context).showSnackBar(
                                                   SnackBar(
                                                     content: Text(success 
-                                                      ? (currentItem.canCancelWithdrawal ? 'Retiro cancelado y tréboles devueltos' : 'Orden cancelada') 
-                                                      : 'Error al cancelar'),
+                                                      ? (currentItem.canCancelWithdrawal ? AppLocalizations.of(context)!.withdrawalCancelled : AppLocalizations.of(context)!.orderCancelled) 
+                                                      : AppLocalizations.of(context)!.errorCancelling),
                                                     backgroundColor: success ? AppTheme.successGreen : AppTheme.dangerRed,
                                                   ),
                                                 );
@@ -815,8 +816,8 @@ class _WalletScreenState extends State<WalletScreen> {
     if (result == true) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('¡Pago verificado! Actualizando saldo...'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.paymentVerified),
           backgroundColor: AppTheme.successGreen,
         ),
       );
@@ -837,13 +838,13 @@ class _WalletScreenState extends State<WalletScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.cardBg,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.construction, color: Colors.orange, size: 28),
-            SizedBox(width: 12),
+            const Icon(Icons.construction, color: Colors.orange, size: 28),
+            const SizedBox(width: 12),
             Text(
-              'En Mantenimiento',
-              style: TextStyle(
+              AppLocalizations.of(context)!.underMaintenance,
+              style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
                 fontFamily: 'Orbitron',
@@ -852,10 +853,9 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
           ],
         ),
-        content: const Text(
-          'El sistema de recargas está temporalmente en mantenimiento.\n\n'
-          'Pronto estará disponible nuevamente. Disculpa las molestias.',
-          style: TextStyle(color: Colors.white70, height: 1.5),
+        content: Text(
+          AppLocalizations.of(context)!.maintenanceMessage,
+          style: const TextStyle(color: Colors.white70, height: 1.5),
         ),
         actions: [
           ElevatedButton(
@@ -867,7 +867,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text('ENTENDIDO'),
+            child: Text(AppLocalizations.of(context)!.understood.toUpperCase()),
           ),
         ],
       ),
@@ -944,8 +944,8 @@ class _WalletScreenState extends State<WalletScreen> {
                 _showStripePlanSelectorDialog();
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                      content: Text('Método no disponible por el momento')),
+                  SnackBar(
+                      content: Text(AppLocalizations.of(context)!.paymentMethodNotAvailable)),
                 );
               }
             }));
@@ -998,9 +998,9 @@ class _WalletScreenState extends State<WalletScreen> {
                         Icon(Icons.add_circle,
                             color: AppTheme.accentGold, size: 22),
                         const SizedBox(width: 12),
-                        const Text(
-                          'Comprar Tréboles',
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.buyClovers,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
@@ -1011,9 +1011,9 @@ class _WalletScreenState extends State<WalletScreen> {
                     ),
                     const SizedBox(height: 20),
 
-                    const Text(
-                      'Selecciona un plan de tréboles:',
-                      style: TextStyle(color: Colors.white70, fontSize: 13),
+                    Text(
+                      AppLocalizations.of(context)!.selectPlan,
+                      style: const TextStyle(color: Colors.white70, fontSize: 13),
                     ),
                     const SizedBox(height: 16),
 
@@ -1113,8 +1113,8 @@ class _WalletScreenState extends State<WalletScreen> {
                       children: [
                         TextButton(
                           onPressed: () => Navigator.pop(ctx),
-                          child: const Text('Cancelar',
-                              style: TextStyle(
+                          child: Text(AppLocalizations.of(context)!.cancel,
+                              style: const TextStyle(
                                   color: Colors.white54,
                                   fontWeight: FontWeight.bold)),
                         ),
@@ -1137,8 +1137,8 @@ class _WalletScreenState extends State<WalletScreen> {
                                 borderRadius: BorderRadius.circular(12)),
                             elevation: 0,
                           ),
-                          child: const Text('Pagar',
-                              style: TextStyle(fontWeight: FontWeight.bold)),
+                          child: Text(AppLocalizations.of(context)!.pay,
+                              style: const TextStyle(fontWeight: FontWeight.bold)),
                         ),
                       ],
                     ),
@@ -1215,10 +1215,10 @@ class _WalletScreenState extends State<WalletScreen> {
                                 color: Color(0xFF635BFF), size: 20),
                           ),
                           const SizedBox(width: 12),
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              'Pagar con Tarjeta',
-                              style: TextStyle(
+                              AppLocalizations.of(context)!.payWithCard,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18,
@@ -1235,9 +1235,9 @@ class _WalletScreenState extends State<WalletScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      const Text(
-                        'Selecciona un plan de tréboles:',
-                        style: TextStyle(color: Colors.white70, fontSize: 13),
+                      Text(
+                        AppLocalizations.of(context)!.selectPlan,
+                        style: const TextStyle(color: Colors.white70, fontSize: 13),
                       ),
                       const SizedBox(height: 16),
 
@@ -1342,10 +1342,10 @@ class _WalletScreenState extends State<WalletScreen> {
                               const Icon(Icons.credit_card_rounded,
                                   color: Color(0xFF10B981), size: 18),
                               const SizedBox(width: 10),
-                              const Expanded(
+                              Expanded(
                                 child: Text(
-                                  'Se usará tu tarjeta guardada',
-                                  style: TextStyle(
+                                  AppLocalizations.of(context)!.savedCardUsed,
+                                  style: const TextStyle(
                                     color: Color(0xFF10B981),
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -1357,7 +1357,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   setDialogState(() => saveCard = !saveCard);
                                 },
                                 child: Text(
-                                  saveCard ? 'Usar otra' : 'Usar guardada',
+                                  saveCard ? AppLocalizations.of(context)!.useAnother : AppLocalizations.of(context)!.useSaved,
                                   style: TextStyle(
                                     color: saveCard
                                         ? Colors.white54
@@ -1395,21 +1395,21 @@ class _WalletScreenState extends State<WalletScreen> {
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Expanded(
+                                Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Guardar tarjeta para futuros pagos',
-                                        style: TextStyle(
+                                        AppLocalizations.of(context)!.saveCard,
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
                                       Text(
-                                        'Tu próxima recarga será más rápida',
-                                        style: TextStyle(
+                                        AppLocalizations.of(context)!.saveCardSub,
+                                        style: const TextStyle(
                                           color: Colors.white38,
                                           fontSize: 11,
                                         ),
@@ -1432,8 +1432,8 @@ class _WalletScreenState extends State<WalletScreen> {
                           TextButton(
                             onPressed:
                                 _isLoading ? null : () => Navigator.pop(ctx),
-                            child: const Text('Cancelar',
-                                style: TextStyle(
+                            child: Text(AppLocalizations.of(context)!.cancel,
+                                style: const TextStyle(
                                     color: Colors.white54,
                                     fontWeight: FontWeight.bold)),
                           ),
@@ -1462,9 +1462,9 @@ class _WalletScreenState extends State<WalletScreen> {
                                             StripePaymentResult.success) {
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
-                                            const SnackBar(
+                                            SnackBar(
                                               content: Text(
-                                                  '¡Pago exitoso! Tus tréboles serán acreditados en instantes.'),
+                                                  AppLocalizations.of(context)!.paymentVerified),
                                               backgroundColor:
                                                   Color(0xFF10B981),
                                             ),
@@ -1499,9 +1499,9 @@ class _WalletScreenState extends State<WalletScreen> {
                                             StripePaymentResult.cancelled) {
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
-                                            const SnackBar(
+                                            SnackBar(
                                                 content:
-                                                    Text('Pago cancelado.')),
+                                                    Text(AppLocalizations.of(context)!.operationCancelled)),
                                           );
                                         }
                                         // StripePaymentResult.failed already shows its own SnackBar inside StripeService
@@ -1527,9 +1527,9 @@ class _WalletScreenState extends State<WalletScreen> {
                                       child: CircularProgressIndicator(
                                           strokeWidth: 2, color: Colors.white))
                                   : const Icon(Icons.lock_rounded, size: 16),
-                              label: const Text(
-                                'Pagar',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                              label: Text(
+                                AppLocalizations.of(context)!.pay,
+                                style: const TextStyle(fontWeight: FontWeight.bold),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -1557,7 +1557,7 @@ class _WalletScreenState extends State<WalletScreen> {
 
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Error: No hay usuario autenticado.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.notAuthenticated)),
       );
       return;
     }
@@ -1588,7 +1588,7 @@ class _WalletScreenState extends State<WalletScreen> {
       debugPrint('[WalletScreen] RAW RESPONSE: $responseData');
 
       if (responseData == null) {
-        throw Exception('Respuesta vacía del servicio de pagos');
+        throw Exception('Empty response from payment service');
       }
 
       if (responseData['success'] == false) {
@@ -1605,7 +1605,7 @@ class _WalletScreenState extends State<WalletScreen> {
           : double.tryParse(dataObj['amount_ves']?.toString() ?? '');
 
       if (dbOrderId == null || dbOrderId.isEmpty) {
-        throw Exception('Datos de validación no recibidos');
+        throw Exception('Validation data not received');
       }
 
       if (!mounted) return;
@@ -1633,8 +1633,8 @@ class _WalletScreenState extends State<WalletScreen> {
       if (result == true) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('¡Pago verificado! Actualizando saldo...'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.paymentVerified),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -1650,7 +1650,7 @@ class _WalletScreenState extends State<WalletScreen> {
         // Refresh anyway to show the pending order if it was created
         _loadRecentTransactions();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Operación cancelada o pendiente.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.operationCancelled)),
         );
       }
     } catch (e) {
@@ -1731,9 +1731,9 @@ class _WalletScreenState extends State<WalletScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Retirar Tréboles',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.withdrawClovers,
+                        style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
@@ -1785,12 +1785,12 @@ class _WalletScreenState extends State<WalletScreen> {
                   final isRateValid = (snapshot.data?[1] as bool?) ?? false;
 
                   if (plans.isEmpty) {
-                    return const SizedBox(
+                    return SizedBox(
                       height: 100,
                       child: Center(
                         child: Text(
-                          'No hay planes de retiro disponibles',
-                          style: TextStyle(color: Colors.white70),
+                          AppLocalizations.of(context)!.noWithdrawalPlans,
+                          style: const TextStyle(color: Colors.white70),
                         ),
                       ),
                     );
@@ -1810,15 +1810,15 @@ class _WalletScreenState extends State<WalletScreen> {
                             border: Border.all(
                                 color: const Color(0xFF635BFF).withOpacity(0.5)),
                           ),
-                          child: const Row(
+                          child: Row(
                             children: [
-                              Icon(Icons.verified_user_rounded,
+                              const Icon(Icons.verified_user_rounded,
                                   color: Color(0xFF635BFF), size: 22),
-                              SizedBox(width: 10),
+                              const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  'Tu cuenta está vinculada. El dinero se enviará automáticamente a tu balance de Stripe.',
-                                  style: TextStyle(
+                                  AppLocalizations.of(context)!.automatedStripeNote,
+                                  style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500),
@@ -1839,15 +1839,15 @@ class _WalletScreenState extends State<WalletScreen> {
                             border: Border.all(
                                 color: Colors.redAccent.withOpacity(0.5)),
                           ),
-                          child: const Row(
+                          child: Row(
                             children: [
-                              Icon(Icons.warning_amber_rounded,
+                              const Icon(Icons.warning_amber_rounded,
                                   color: Colors.redAccent, size: 22),
-                              SizedBox(width: 10),
+                              const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  'El sistema de cambio está en mantenimiento temporal. Los retiros no están disponibles en este momento.',
-                                  style: TextStyle(
+                                  AppLocalizations.of(context)!.exchangeMaintenanceTitle,
+                                  style: const TextStyle(
                                       color: Colors.redAccent,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500),
@@ -1858,9 +1858,9 @@ class _WalletScreenState extends State<WalletScreen> {
                         ),
                         const SizedBox(height: 12),
                       ],
-                      const Text(
-                        'Selecciona cuántos tréboles quieres retirar:',
-                        style: TextStyle(color: Colors.white70),
+                      Text(
+                        AppLocalizations.of(context)!.selectWithdrawAmount,
+                        style: const TextStyle(color: Colors.white70),
                       ),
                       const SizedBox(height: 16),
                       // Plan Cards
@@ -1931,7 +1931,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                         Row(
                                           children: [
                                             Text(
-                                              'Costo: ${plan.cloversCost} ',
+                                              '${AppLocalizations.of(context)!.cost}: ${plan.cloversCost} ',
                                               style: const TextStyle(
                                                 color: Colors.white60,
                                                 fontSize: 14,
@@ -1996,9 +1996,9 @@ class _WalletScreenState extends State<WalletScreen> {
             actions: [
               TextButton(
                 onPressed: _isLoading ? null : () => Navigator.pop(ctx),
-                child: const Text(
-                  'Cancelar',
-                  style: TextStyle(
+                child: Text(
+                  AppLocalizations.of(context)!.cancel,
+                  style: const TextStyle(
                     color: Colors.white54,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
@@ -2029,7 +2029,7 @@ class _WalletScreenState extends State<WalletScreen> {
                       disabledBackgroundColor: Colors.grey.withOpacity(0.3),
                     ),
                     child: Text(
-                      isRateValid ? 'Confirmar Retiro' : 'En Mantenimiento',
+                      isRateValid ? AppLocalizations.of(context)!.confirmWithdrawal : AppLocalizations.of(context)!.inMaintenance,
                       style: const TextStyle(color: Colors.white),
                     ),
                   );
@@ -2078,8 +2078,8 @@ class _WalletScreenState extends State<WalletScreen> {
       if (data?['success'] == true) {
         final isPending = data?['pending'] == true;
         final message = data?['message'] ?? (isPending
-              ? 'Retiro en proceso. Se confirmara pronto.'
-              : '¡Retiro procesado exitosamente!');
+              ? AppLocalizations.of(context)!.withdrawalInProcess
+              : AppLocalizations.of(context)!.withdrawalSuccess);
               
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(message),
@@ -2133,10 +2133,10 @@ class _WalletScreenState extends State<WalletScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(0, Icons.weekend, 'Local'),
-            _buildNavItem(1, Icons.explore, 'Escenarios'),
-            _buildNavItem(2, Icons.account_balance_wallet, 'Recargas'),
-            _buildNavItem(3, Icons.person, 'Perfil'),
+            _buildNavItem(0, Icons.weekend, AppLocalizations.of(context)!.local),
+            _buildNavItem(1, Icons.explore, AppLocalizations.of(context)!.scenarios),
+            _buildNavItem(2, Icons.account_balance_wallet, AppLocalizations.of(context)!.recharge),
+            _buildNavItem(3, Icons.person, AppLocalizations.of(context)!.profile),
           ],
         ),
       ),
@@ -2218,24 +2218,24 @@ class _WalletScreenState extends State<WalletScreen> {
         ),
         title: Row(
           children: [
-            Icon(Icons.construction, color: AppTheme.accentGold),
+            const Icon(Icons.construction, color: AppTheme.accentGold),
             const SizedBox(width: 12),
-            const Text(
-              'Próximamente',
+            Text(
+              AppLocalizations.of(context)!.comingSoon,
               style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             ),
           ],
         ),
         content: Text(
-          'La sección "$featureName" estará disponible muy pronto. ¡Mantente atento a las actualizaciones!',
+          AppLocalizations.of(context)!.featureComingSoon(featureName),
           style: const TextStyle(color: Colors.white70),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text(
-              'Entendido',
+              AppLocalizations.of(context)!.understood,
               style: TextStyle(color: AppTheme.accentGold),
             ),
           ),
@@ -2259,10 +2259,10 @@ class _WalletScreenState extends State<WalletScreen> {
             children: [
               const Icon(Icons.verified_user_rounded, color: Color(0xFF10B981), size: 20),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Cuenta de Stripe Verificada',
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.stripeVerified,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
@@ -2286,12 +2286,12 @@ class _WalletScreenState extends State<WalletScreen> {
     }
 
     final String title = _stripeStatus == 'pending' 
-        ? 'COMPLETAR REGISTRO STRIPE' 
-        : 'RECIBIR PAGOS POR STRIPE';
+        ? AppLocalizations.of(context)!.completeStripeRegistration 
+        : AppLocalizations.of(context)!.receiveStripePayments;
     
     final String subtitle = _stripeStatus == 'pending'
-        ? 'Faltan datos para habilitar tus cobros automáticamente.'
-        : 'Vincula tu cuenta para retirar tus premios de forma instantánea.';
+        ? AppLocalizations.of(context)!.missingStripeData
+        : AppLocalizations.of(context)!.linkStripeAccount;
 
     final Color statusColor = _stripeStatus == 'pending' ? Colors.orange : const Color(0xFFFECB00);
 
@@ -2363,7 +2363,7 @@ class _WalletScreenState extends State<WalletScreen> {
                         elevation: 0,
                       ),
                       child: Text(
-                        _stripeStatus == 'pending' ? 'CONTINUAR' : 'VINCULAR AHORA',
+                        _stripeStatus == 'pending' ? AppLocalizations.of(context)!.continueLabel : AppLocalizations.of(context)!.linkNow,
                         style: const TextStyle(
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1.5,

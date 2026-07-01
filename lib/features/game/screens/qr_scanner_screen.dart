@@ -1,4 +1,5 @@
 import 'dart:ui';
+import '../../../l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -40,10 +41,10 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
         if (!InputSanitizer.isValidQRCode(sanitized)) {
           setState(() => _isProcessing = false);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Código QR no válido'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.invalidQrCode),
               backgroundColor: Colors.red,
-              duration: Duration(seconds: 2),
+              duration: const Duration(seconds: 2),
             ),
           );
           return;
@@ -130,7 +131,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
             right: 0,
             child: Center(
               child: Text(
-                'ESCANEAR QR',
+                AppLocalizations.of(context)!.scanQrTitle,
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 16,
@@ -176,8 +177,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                             const SizedBox(width: 10),
                             Text(
                               widget.expectedClueId != null 
-                                  ? 'Busca el código QR de la pista' 
-                                  : 'Apunta la cámara al código QR',
+                                  ? AppLocalizations.of(context)!.findClueQrHint 
+                                  : AppLocalizations.of(context)!.pointCameraQrHint,
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 14,
@@ -188,7 +189,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'El escaneo es automático',
+                          AppLocalizations.of(context)!.automaticScanHint,
                           style: TextStyle(
                             color: Colors.white.withOpacity(0.5),
                             fontSize: 12,
@@ -213,7 +214,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                     const CircularProgressIndicator(color: AppTheme.accentGold),
                     const SizedBox(height: 16),
                     Text(
-                      'Procesando...',
+                      AppLocalizations.of(context)!.processingLabel,
                       style: TextStyle(
                         color: AppTheme.accentGold,
                         fontSize: 14,

@@ -21,6 +21,7 @@ import '../services/clue_navigator_service.dart'; // New Service
 import 'puzzle_screen.dart';
 import 'waiting_room_screen.dart'; // NEW IMPORT
 import '../providers/power_effect_provider.dart'; // SHIELD FIX
+import '../../../l10n/app_localizations.dart';
 
 class CluesScreen extends StatefulWidget {
   // 1. Recibimos el ID del evento obligatorio
@@ -256,19 +257,19 @@ class _CluesScreenState extends State<CluesScreen> {
           borderRadius: BorderRadius.circular(24),
           side: const BorderSide(color: AppTheme.secondaryPink, width: 1.5),
         ),
-        title: Text(clue.title ?? 'Pista Completada', 
+        title: Text(clue.getLocalizedTitle(Localizations.localeOf(context).languageCode), 
           style: const TextStyle(color: Colors.white, fontFamily: 'Orbitron', fontWeight: FontWeight.bold, fontSize: 18)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "¡Ya completaste este desafío!",
-                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green, fontSize: 14),
+              Text(
+                AppLocalizations.of(context)!.clueAlreadyCompleted,
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green, fontSize: 14),
               ),
               const SizedBox(height: 12),
-              Text(clue.hint.isNotEmpty ? clue.hint : 'Misión completada', 
+              Text(clue.hint.isNotEmpty ? clue.hint : AppLocalizations.of(context)!.missionCompleted, 
                 style: const TextStyle(color: Colors.white70, fontSize: 13)),
             ],
           ),
@@ -284,7 +285,7 @@ class _CluesScreenState extends State<CluesScreen> {
             ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text("CERRAR", style: TextStyle(color: AppTheme.secondaryPink, fontWeight: FontWeight.bold)),
+            child: Text(AppLocalizations.of(context)!.close.toUpperCase(), style: const TextStyle(color: AppTheme.secondaryPink, fontWeight: FontWeight.bold)),
           )
         ],
       ),
@@ -357,7 +358,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                 const CircularProgressIndicator(color: AppTheme.accentGold),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'Cargando...',
+                                  AppLocalizations.of(context)!.loading,
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 16,
@@ -380,7 +381,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                           size: 60, color: Colors.red),
                                       const SizedBox(height: 16),
                                       Text(
-                                        'Error al cargar pistas',
+                                        AppLocalizations.of(context)!.clueLoadError,
                                         style: Theme.of(context).textTheme.titleLarge,
                                       ),
                                       const SizedBox(height: 8),
@@ -397,7 +398,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                       ElevatedButton(
                                         onPressed: () => gameProvider.fetchClues(
                                             eventId: widget.eventId),
-                                        child: const Text('Reintentar'),
+                                        child: Text(AppLocalizations.of(context)!.retry),
                                       ),
                                     ],
                                   ),
@@ -415,7 +416,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                         ),
                                         const SizedBox(height: 20),
                                         Text(
-                                          'No hay pistas disponibles',
+                                          AppLocalizations.of(context)!.noCluesAvailable,
                                           style: Theme.of(context)
                                               .textTheme
                                               .headlineMedium
@@ -429,7 +430,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                             gameProvider.fetchClues(
                                                 eventId: widget.eventId);
                                           },
-                                          child: const Text('Recargar'),
+                                          child: Text(AppLocalizations.of(context)!.reload),
                                         ),
                                       ],
                                     ),
@@ -464,9 +465,9 @@ class _CluesScreenState extends State<CluesScreen> {
                                             if (isFuture) {
                                               ScaffoldMessenger.of(context)
                                                   .showSnackBar(
-                                                const SnackBar(
+                                                SnackBar(
                                                     content: Text(
-                                                        "Debes completar la pista anterior primero.")),
+                                                        AppLocalizations.of(context)!.completePreviousClueFirst)),
                                               );
                                               return;
                                             }
@@ -535,13 +536,13 @@ class _CluesScreenState extends State<CluesScreen> {
           borderRadius: BorderRadius.circular(24),
           side: const BorderSide(color: AppTheme.secondaryPink, width: 1.5),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.lock_open_rounded, color: AppTheme.secondaryPink),
-            SizedBox(width: 12),
+            const Icon(Icons.lock_open_rounded, color: AppTheme.secondaryPink),
+            const SizedBox(width: 12),
             Text(
-              "DESBLOQUEAR",
-              style: TextStyle(
+              AppLocalizations.of(context)!.unlock,
+              style: const TextStyle(
                 color: Colors.white,
                 fontFamily: 'Orbitron',
                 fontWeight: FontWeight.bold,
@@ -553,9 +554,9 @@ class _CluesScreenState extends State<CluesScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              "Para acceder a esta misión, debes encontrar el código QR en la ubicación real.",
-              style: TextStyle(color: Colors.white70, fontSize: 13),
+            Text(
+              AppLocalizations.of(context)!.scanQrToUnlockDesc,
+              style: const TextStyle(color: Colors.white70, fontSize: 13),
             ),
             const SizedBox(height: 24),
             SizedBox(
@@ -589,17 +590,17 @@ class _CluesScreenState extends State<CluesScreen> {
                       _unlockAndProceed(clue);
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Código QR incorrecto para esta misión."),
+                        SnackBar(
+                          content: Text(AppLocalizations.of(context)!.incorrectQrCode),
                         ),
                       );
                     }
                   }
                 },
                 icon: const Icon(Icons.qr_code_scanner),
-                label: const Text(
-                  "ESCANEAR QR",
-                  style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.0),
+                label: Text(
+                  AppLocalizations.of(context)!.scanQr,
+                  style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.0),
                 ),
               ),
             ),

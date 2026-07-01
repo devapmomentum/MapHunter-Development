@@ -9,6 +9,7 @@ import '../utils/global_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_login_screen.dart';
+import '../../l10n/app_localizations.dart';
 import 'low_signal_overlay.dart';
 
 /// Widget que monitorea la conectividad y toma acciones
@@ -142,11 +143,9 @@ class _ConnectivityMonitorState extends State<ConnectivityMonitor> {
                   debugPrint('ConnectivityMonitor: LoseLife timeout sync'),
             ),
       );
-      message =
-          '¡Perdiste conexión durante el minijuego!\nHas perdido una vida.';
+      message = AppLocalizations.of(context)!.connectionLostDuringMinigame;
     } else {
-      message =
-          'Perdiste conexión a internet.\nPor favor, reconéctate e inicia sesión.';
+      message = AppLocalizations.of(context)!.connectionLostGeneral;
     }
 
     // 1. Mostrar mensaje y redirigir INMEDIATAMENTE

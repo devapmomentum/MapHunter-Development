@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ScenarioCountdown extends StatefulWidget {
   final DateTime targetDate;
@@ -62,7 +63,7 @@ class _ScenarioCountdownState extends State<ScenarioCountdown> {
       // Time is up: Show different badge based on event status
       final bool isActive = widget.eventStatus == 'active';
       final Color badgeColor = isActive ? Colors.greenAccent : Colors.orangeAccent;
-      final String badgeText = isActive ? "EN CURSO" : "ESPERANDO ADMIN";
+      final String badgeText = isActive ? AppLocalizations.of(context)!.inProgressCaps : AppLocalizations.of(context)!.waitingAdmin;
 
       return ClipRRect(
         borderRadius: BorderRadius.circular(20),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ReturnSuccessEffect extends StatefulWidget {
   final String attackerName;
@@ -34,21 +35,23 @@ class _ReturnSuccessEffectState extends State<ReturnSuccessEffect> with SingleTi
     super.dispose();
   }
 
-  String _getPowerName(String? slug) {
-    if (slug == null) return "un hechizo";
+  String _getPowerName(BuildContext context, String? slug) {
+    final l10n = AppLocalizations.of(context)!;
+    if (slug == null) return "un hechizo"; // Localize this too?
     switch(slug) {
-      case 'black_screen': return "PANTALLA NEGRA";
-      case 'freeze': return "CONGELAMIENTO";
-      case 'life_steal': return "ROBO DE VIDA";
-      case 'blur_screen': return "VISIÓN BORROSA";
-      case 'invisibility': return "INVISIBILIDAD";
+      case 'black_screen': return l10n.powerBlackScreen;
+      case 'freeze': return l10n.powerFreeze;
+      case 'life_steal': return l10n.powerLifeSteal;
+      case 'blur_screen': return l10n.powerBlurScreen;
+      case 'invisibility': return l10n.powerInvisibility;
       default: return "un hechizo";
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final powerName = _getPowerName(widget.powerSlug);
+    final l10n = AppLocalizations.of(context)!;
+    final powerName = _getPowerName(context, widget.powerSlug);
 
     // Usamos SafeArea + Align para posicionarlo "al costado" (arriba a la derecha o izquierda)
     // Sin bloquear el resto de la pantalla.
@@ -95,10 +98,10 @@ class _ReturnSuccessEffectState extends State<ReturnSuccessEffect> with SingleTi
                         child: const Icon(Icons.security_rounded, color: Colors.cyanAccent, size: 18),
                       ),
                       const SizedBox(width: 10),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          "¡REBOTE EXITOSO!",
-                          style: TextStyle(
+                          l10n.reverseSuccessful,
+                          style: const TextStyle(
                             color: Colors.cyanAccent,
                             fontWeight: FontWeight.w900,
                             fontSize: 13,
@@ -110,35 +113,8 @@ class _ReturnSuccessEffectState extends State<ReturnSuccessEffect> with SingleTi
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        const TextSpan(
-                          text: "Has devuelto ",
-                        ),
-                        TextSpan(
-                          text: powerName,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                        const TextSpan(
-                          text: " a ",
-                        ),
-                        TextSpan(
-                          text: widget.attackerName,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.redAccent,
-                          ),
-                        ),
-                        const TextSpan(
-                          text: ".",
-                        ),
-                      ],
-                    ),
+                  Text(
+                    l10n.returnedAttackTo(powerName, widget.attackerName),
                     style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 13,
@@ -147,9 +123,9 @@ class _ReturnSuccessEffectState extends State<ReturnSuccessEffect> with SingleTi
                     ),
                   ),
                   const SizedBox(height: 10),
-                  const Text(
-                    "¡Sigue jugando!",
-                    style: TextStyle(
+                  Text(
+                    l10n.keepPlaying,
+                    style: const TextStyle(
                       color: Colors.greenAccent,
                       fontSize: 11,
                       fontWeight: FontWeight.w800,

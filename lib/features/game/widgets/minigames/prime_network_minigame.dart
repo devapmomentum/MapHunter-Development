@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../models/clue.dart';
 import '../../providers/game_provider.dart';
@@ -94,7 +95,7 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "Se acabó el tiempo.");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.outOfTime);
         }
       });
     });
@@ -201,14 +202,14 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "Activaste una alarma (No primo).",
+            reason: AppLocalizations.of(context)!.alarmNotPrime,
             lives: newLives);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text("¡ALARMA! No es Primo. -1 Vida"),
+          SnackBar(
+              content: Text(AppLocalizations.of(context)!.notPrimeAlarm),
               backgroundColor: AppTheme.dangerRed,
-              duration: Duration(milliseconds: 1000)),
+              duration: const Duration(milliseconds: 1000)),
         );
         _startTimer();
       }
@@ -238,8 +239,8 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
       setState(() {
         _isGameOver = true;
         _showOverlay = true;
-        _overlayTitle = "GAME OVER";
-        _overlayMessage = reason ?? "Perdiste";
+        _overlayTitle = AppLocalizations.of(context)!.gameOverTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.youLost;
         
         final currentLives = lives ??
             Provider.of<PlayerProvider>(context, listen: false)
@@ -336,7 +337,7 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
           right: 0,
           child: Column(
             children: [
-              const Text("TOCA SOLO LOS NÚMEROS PRIMOS",
+              Text(AppLocalizations.of(context)!.tapOnlyPrimeNumbers,
                   style: TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 16,
@@ -353,7 +354,7 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
                       color: Colors.black54,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text("Cifras: $_primesFound / $_primesToFind",
+                    child: Text(AppLocalizations.of(context)!.figuresLabel(_primesFound.toString(), _primesToFind.toString()),
                         style: const TextStyle(color: Colors.white)),
                   ),
                   const SizedBox(width: 20),
@@ -364,7 +365,7 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
                       color: Colors.black54,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text("Tiempo: $_secondsRemaining",
+                    child: Text(AppLocalizations.of(context)!.timeLabelWithSeconds(_secondsRemaining.toString()),
                         style: const TextStyle(color: Colors.white)),
                   )
                 ],

@@ -64,22 +64,22 @@ class AuthService {
         throw _handleAuthError(error);
       }
 
-      if (data == null) throw 'No se recibió respuesta del servidor';
+      if (data == null) throw 'No response received from the server';
 
       // Manejar el caso donde la respuesta no sea un Map directo (ej. si el SDK no decodifica automáticamente)
       final Map<String, dynamic> payload;
       if (data is Map) {
         payload = Map<String, dynamic>.from(data);
       } else {
-        throw 'Respuesta del servidor inválida: Se esperaba JSON';
+        throw 'Invalid server response: expected JSON';
       }
 
       if (payload['session'] != null) {
         final sessionData = payload['session'];
-        
+
         // En Supabase 2.x, setSession requiere el refresh_token string
         final String? refreshToken = sessionData['refresh_token'];
-        if (refreshToken == null) throw 'La sesión no contiene un token de refresco válido';
+        if (refreshToken == null) throw 'The session does not contain a valid refresh token';
         
         await _supabase.auth.setSession(refreshToken);
         
@@ -88,7 +88,7 @@ class AuthService {
 
           if (user['email_confirmed_at'] == null) {
             await logout(); 
-            throw AuthUserException('Tu cuenta aún no está activa. Por favor, verifica tu correo electrónico.', isUnverified: true);
+            throw AuthUserException('Your account is not yet active. Please verify your email address.', isUnverified: true);
           }
 
           final userId = user['id'] as String;
@@ -108,9 +108,9 @@ class AuthService {
 
           return userId;
         }
-        throw 'No se recibió información del usuario';
+        throw 'No user information received';
       } else {
-        throw 'No se recibió una sesión válida';
+        throw 'No valid session received';
       }
     } catch (e) {
       if (e is AuthUserException) rethrow;
@@ -122,7 +122,7 @@ class AuthService {
         final details = e.details;
         if (details is Map && details['unverified'] == true) {
           throw AuthUserException(
-            _handleAuthError(details['error'] ?? 'Debes confirmar tu correo para entrar.'),
+            _handleAuthError(details['error'] ?? 'You must confirm your email to sign in.'),
             isUnverified: true,
           );
         }
@@ -153,7 +153,7 @@ class AuthService {
       if (role != 'admin' && role != 'staff') {
         debugPrint('AuthService: Access denied for $email (Role: $role)');
         await logout(); // Limpiar sesión inmediatamente
-        throw 'Acceso denegado: No tienes permisos suficientes.';
+        throw 'Access denied: Insufficient permissions.';
       }
 
       return userId;
@@ -217,7 +217,7 @@ class AuthService {
 
         return data['user']['id'] as String;
       }
-      throw 'No se recibió información del usuario';
+      throw 'No user information received';
     } catch (e) {
       debugPrint('AuthService: Error registering: $e');
       throw _handleAuthError(e);
@@ -361,75 +361,75 @@ class AuthService {
     }
   }
 
-  /// Convierte errores de autenticación en mensajes legibles para el usuario.
+  /// Converts authentication errors into readable messages for the user.
   String _handleAuthError(dynamic e) {
     if (e is FormatException) {
-      return 'Error de comunicación: El servidor envió una respuesta con formato inválido. (${e.message})';
+      return 'Communication error: The server sent a response with invalid format. (${e.message})';
     }
-    
+
     String errorMsg = e.toString().toLowerCase();
 
     if (errorMsg.contains('invalid login credentials') ||
         errorMsg.contains('invalid credentials')) {
-      return 'Email o contraseña incorrectos. Verifica tus datos e intenta de nuevo.';
+      return 'Incorrect email or password. Please check your credentials and try again.';
     }
     if (errorMsg.contains('contraseña incorrecta')) {
-      return 'Contraseña incorrecta. Por favor, verifica e intenta de nuevo.';
+      return 'Incorrect password. Please check and try again.';
     }
     if (errorMsg.contains('cédula ya está registrada')) {
-      return 'Esta cédula ya está registrada. Intenta con otra.';
+      return 'This ID is already registered. Please try a different one.';
     }
     if (errorMsg.contains('teléfono ya está registrado')) {
-      return 'Este teléfono ya está registrado. Intenta con otro.';
+      return 'This phone number is already registered. Please try a different one.';
     }
     if (errorMsg.contains('formato de cédula')) {
-      return 'Formato de cédula inválido. Usa V12345678 o E12345678.';
+      return 'Invalid ID format. Use V12345678 or E12345678.';
     }
     if (errorMsg.contains('formato de teléfono')) {
-      return 'Formato de teléfono inválido. Usa formato internacional (+584121234567) o local (04121234567).';
+      return 'Invalid phone format. Use international (+584121234567) or local (04121234567) format.';
     }
     if (errorMsg.contains('user already registered') ||
         errorMsg.contains('already exists')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return 'This email is already registered. Please sign in.';
     }
     if (errorMsg.contains('profiles_id_fkey') ||
         errorMsg.contains('foreign key constraint')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return 'This email is already registered. Please sign in.';
     }
     if (errorMsg.contains('database error saving new user')) {
-      return 'No se pudo completar el registro. La cédula o el teléfono ya están en uso por otra cuenta.';
+      return 'Registration could not be completed. The ID or phone number is already in use by another account.';
     }
     if (errorMsg.contains('user not found')) {
-      return 'No existe una cuenta con este correo electrónico.';
+      return 'No account found with this email address.';
     }
     if (errorMsg.contains('is invalid') && errorMsg.contains('email')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return 'This email is already registered. Please sign in.';
     }
     if (errorMsg.contains('password should be at least 6 characters')) {
-      return 'La contraseña debe tener al menos 6 caracteres.';
+      return 'Password must be at least 6 characters.';
     }
     if (errorMsg.contains('network') || errorMsg.contains('connection')) {
-      return 'Error de conexión. Revisa tu internet e intenta de nuevo.';
+      return 'Connection error. Please check your internet and try again.';
     }
     if (errorMsg.contains('email not confirmed')) {
-      return 'Debes confirmar tu correo electrónico antes de entrar.';
+      return 'You must confirm your email address before signing in.';
     }
     if (errorMsg.contains('aún no está activa')) {
-      return 'Tu cuenta aún no está activa. Por favor, verifica tu correo electrónico.';
+      return 'Your account is not yet active. Please verify your email address.';
     }
     if (errorMsg.contains('rate limit') ||
         errorMsg.contains('too many requests')) {
-      return 'Demasiados intentos. Por favor espera unos minutos antes de intentar de nuevo.';
+      return 'Too many attempts. Please wait a few minutes before trying again.';
     }
     if (errorMsg.contains('422') ||
         errorMsg.contains('different from the old password')) {
-      return 'La nueva contraseña debe ser diferente a la anterior.';
+      return 'The new password must be different from the previous one.';
     }
     if (errorMsg.contains('suspendida') || errorMsg.contains('banned')) {
-      return 'Tu cuenta ha sido suspendida permanentemente.';
+      return 'Your account has been permanently suspended.';
     }
 
-    // Limpiar el prefijo 'Exception: ' si existe
+    // Remove 'Exception: ' prefix if present
     return e
         .toString()
         .replaceAll('Exception: ', '')
@@ -455,7 +455,7 @@ class AuthService {
 
       if (response.status != 200) {
         final error = response.data['error'] ??
-            'Error desconocido al guardar método de pago';
+            'Unknown error saving payment method';
         throw error;
       }
     } catch (e) {

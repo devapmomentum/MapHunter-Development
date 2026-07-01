@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/services/version_check_service.dart';
 import '../../features/game/services/whats_new_service.dart';
 import '../utils/global_keys.dart';
@@ -59,10 +60,10 @@ class WhatsNewDialog extends StatelessWidget {
                   const SizedBox(height: 16),
                   
                   // Title
-                  const Text(
-                    "SISTEMA ACTUALIZADO",
+                  Text(
+                    AppLocalizations.of(context)!.systemUpdated,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontFamily: 'Orbitron',
                       fontSize: 22,
                       fontWeight: FontWeight.w900,
@@ -82,7 +83,7 @@ class WhatsNewDialog extends StatelessWidget {
                         border: Border.all(color: Colors.white24),
                       ),
                       child: Text(
-                        "Versión ${status.localVersion}",
+                        AppLocalizations.of(context)!.versionLabel(status.localVersion),
                         style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 12,
@@ -94,8 +95,8 @@ class WhatsNewDialog extends StatelessWidget {
                   const SizedBox(height: 24),
 
                   // Changelog Text
-                  const Text(
-                    "Detección de nuevas anomalías corregidas y optimizaciones de red completadas:",
+                  Text(
+                    AppLocalizations.of(context)!.anomaliesDetected,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 14,
@@ -143,11 +144,11 @@ class WhatsNewDialog extends StatelessWidget {
                       ),
                     )
                   else
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 20),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 20),
                       child: Text(
-                        "Mejoras de rendimiento y corrección de errores generales.",
-                        style: TextStyle(color: Colors.white54, fontStyle: FontStyle.italic),
+                        AppLocalizations.of(context)!.performanceImprovements,
+                        style: const TextStyle(color: Colors.white54, fontStyle: FontStyle.italic),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -170,9 +171,9 @@ class WhatsNewDialog extends StatelessWidget {
                       elevation: 10,
                       shadowColor: AppTheme.accentGold.withOpacity(0.5),
                     ),
-                    child: const Text(
-                      "RECIBIDO Y ENTENDIDO",
-                      style: TextStyle(
+                    child: Text(
+                      AppLocalizations.of(context)!.receivedAndUnderstood,
+                      style: const TextStyle(
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.5,
                       ),

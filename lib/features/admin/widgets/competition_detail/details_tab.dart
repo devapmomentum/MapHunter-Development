@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../../shared/widgets/coin_image.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../game/models/event.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -165,7 +166,7 @@ class _DetailsTabState extends State<DetailsTab> {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        _eventType == 'online' ? 'EVENTO ONLINE' : 'EVENTO PRESENCIAL',
+                        _eventType == 'online' ? AppLocalizations.of(context)!.onlineEventLabel : AppLocalizations.of(context)!.onSiteEventLabel,
                         style: TextStyle(
                           color: _eventType == 'online'
                               ? Colors.blueAccent
@@ -185,9 +186,9 @@ class _DetailsTabState extends State<DetailsTab> {
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.3)),
                     ),
-                    child: const Text(
-                      'AUTOMATIZADO',
-                      style: TextStyle(
+                    child: Text(
+                      AppLocalizations.of(context)!.automatedLabel,
+                      style: const TextStyle(
                         color: AppTheme.lGoldAction,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
@@ -206,8 +207,8 @@ class _DetailsTabState extends State<DetailsTab> {
                       ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                       : Theme.of(context).textTheme.displayLarge?.color,
                   fontWeight: FontWeight.bold),
-              decoration: _buildInputDecoration('Título'),
-              validator: (v) => v!.isEmpty ? 'Requerido' : null,
+              decoration: _buildInputDecoration(AppLocalizations.of(context)!.titleLabel),
+              validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
               onSaved: (v) => widget.onTitleSaved(v!),
             ),
             const SizedBox(height: 16),
@@ -219,8 +220,8 @@ class _DetailsTabState extends State<DetailsTab> {
                   color: widget.isEventActive 
                       ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                       : Theme.of(context).textTheme.bodyMedium?.color),
-              decoration: _buildInputDecoration('Descripción'),
-              validator: (v) => v!.isEmpty ? 'Requerido' : null,
+              decoration: _buildInputDecoration(AppLocalizations.of(context)!.descriptionLabel),
+              validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
               onSaved: (v) => widget.onDescriptionSaved(v!),
             ),
             const SizedBox(height: 16),
@@ -228,15 +229,15 @@ class _DetailsTabState extends State<DetailsTab> {
             // --- Sponsors Toggle ---
             SwitchListTile(
               title: Text(
-                'Patrocinadores',
+                AppLocalizations.of(context)!.sponsorsLabel,
                 style: TextStyle(
                   color: Theme.of(context).textTheme.bodyMedium?.color,
                 ),
               ),
               subtitle: Text(
                 widget.sponsorsEnabled
-                    ? 'Sponsors activos habilitados en este evento'
-                    : 'Sin patrocinadores en este evento',
+                    ? AppLocalizations.of(context)!.sponsorsActiveDesc
+                    : AppLocalizations.of(context)!.noSponsorsDesc,
                 style: TextStyle(
                   color: Theme.of(context).textTheme.bodySmall?.color,
                   fontSize: 12,
@@ -258,15 +259,15 @@ class _DetailsTabState extends State<DetailsTab> {
             const SizedBox(height: 8),
             SwitchListTile(
               title: Text(
-                'Solo ciertos patrocinadores',
+                AppLocalizations.of(context)!.onlySpecificSponsors,
                 style: TextStyle(
                   color: Theme.of(context).textTheme.bodyMedium?.color,
                 ),
               ),
               subtitle: Text(
                 widget.sponsorsEnabled
-                    ? 'Selecciona manualmente los sponsors'
-                    : 'Activa patrocinadores primero',
+                    ? AppLocalizations.of(context)!.selectSponsorsManualDesc
+                    : AppLocalizations.of(context)!.activateSponsorsFirstDesc,
                 style: TextStyle(
                   color: Theme.of(context).textTheme.bodySmall?.color,
                   fontSize: 12,
@@ -289,7 +290,7 @@ class _DetailsTabState extends State<DetailsTab> {
               const SizedBox(height: 8),
               if (widget.availableSponsors.isEmpty)
                 Text(
-                  'No hay sponsors activos disponibles',
+                  AppLocalizations.of(context)!.noActiveSponsorsAvailable,
                   style: TextStyle(
                     color: Theme.of(context).textTheme.bodySmall?.color,
                   ),
@@ -312,7 +313,7 @@ class _DetailsTabState extends State<DetailsTab> {
                         ),
                       ),
                       subtitle: Text(
-                        'Plan: ${sponsor.planType}',
+                        AppLocalizations.of(context)!.planLabel(sponsor.planType),
                         style: TextStyle(
                           color:
                               Theme.of(context).textTheme.bodySmall?.color,
@@ -341,14 +342,14 @@ class _DetailsTabState extends State<DetailsTab> {
                                 ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                                 : Theme.of(context).textTheme.bodyMedium?.color),
                         decoration:
-                            _buildInputDecoration('PIN (6 dígitos)'),
+                            _buildInputDecoration(AppLocalizations.of(context)!.pinLabel),
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                           LengthLimitingTextInputFormatter(6),
                         ],
                         validator: (v) =>
-                            v!.length != 6 ? 'Debe tener 6 dígitos' : null,
+                            v!.length != 6 ? AppLocalizations.of(context)!.mustBe6DigitsError : null,
                         onSaved: (v) => widget.onPinSaved(v!),
                       ),
                       const SizedBox(height: 16),
@@ -409,14 +410,14 @@ class _DetailsTabState extends State<DetailsTab> {
                                   ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
                           decoration:
-                              _buildInputDecoration('PIN (6 dígitos)'),
+                              _buildInputDecoration(AppLocalizations.of(context)!.pinLabel),
                           keyboardType: TextInputType.number,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(6),
                           ],
                           validator: (v) =>
-                              v!.length != 6 ? 'Debe tener 6 dígitos' : null,
+                              v!.length != 6 ? AppLocalizations.of(context)!.mustBe6DigitsError : null,
                           onSaved: (v) => widget.onPinSaved(v!),
                         ),
                       ),
@@ -434,7 +435,7 @@ class _DetailsTabState extends State<DetailsTab> {
                           child: IconButton(
                             icon:
                                 const Icon(Icons.qr_code_rounded, color: AppTheme.lGoldAction),
-                            tooltip: "Ver QR del Evento",
+                            tooltip: AppLocalizations.of(context)!.viewEventQR,
                             onPressed: widget.onShowQR,
                           ),
                         ),
@@ -452,7 +453,7 @@ class _DetailsTabState extends State<DetailsTab> {
                           child: IconButton(
                             icon: const Icon(Icons.picture_as_pdf_rounded,
                                 color: Colors.blueAccent),
-                            tooltip: "Guardar Todos los QRs (PDF)",
+                            tooltip: AppLocalizations.of(context)!.saveAllQRsPDF,
                             onPressed: widget.onGenerateAllQRs,
                           ),
                         ),
@@ -466,7 +467,7 @@ class _DetailsTabState extends State<DetailsTab> {
                                   ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
                           decoration:
-                              _buildInputDecoration('Max. Jugadores'),
+                              _buildInputDecoration(AppLocalizations.of(context)!.maxPlayersLabel),
                           keyboardType: TextInputType.number,
                           onSaved: (v) => widget.onMaxParticipantsSaved(int.parse(v!)),
                         ),
@@ -486,9 +487,9 @@ class _DetailsTabState extends State<DetailsTab> {
                             color: widget.isEventActive 
                                 ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                                 : Theme.of(context).textTheme.bodyMedium?.color),
-                        decoration: _buildInputDecoration('Precio Entrada').copyWith(
+                        decoration: _buildInputDecoration(AppLocalizations.of(context)!.entryFeeLabel).copyWith(
                           suffix: const CoinImage(size: 16),
-                          helperText: '0 para GRATIS',
+                          helperText: AppLocalizations.of(context)!.zeroForFreeDesc,
                           helperStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
                         ),
                         keyboardType: TextInputType.number,
@@ -504,7 +505,7 @@ class _DetailsTabState extends State<DetailsTab> {
                             color: widget.isEventActive 
                                 ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                                 : Theme.of(context).textTheme.bodyMedium?.color),
-                        decoration: _buildInputDecoration('Precio Apuesta').copyWith(
+                        decoration: _buildInputDecoration(AppLocalizations.of(context)!.betPriceLabel).copyWith(
                           suffix: const CoinImage(size: 16),
                         ),
                         keyboardType: TextInputType.number,
@@ -524,9 +525,9 @@ class _DetailsTabState extends State<DetailsTab> {
                               color: widget.isEventActive 
                                   ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
-                          decoration: _buildInputDecoration('Precio Entrada').copyWith(
+                          decoration: _buildInputDecoration(AppLocalizations.of(context)!.entryFeeLabel).copyWith(
                             suffix: const CoinImage(size: 16),
-                            helperText: '0 para GRATIS',
+                            helperText: AppLocalizations.of(context)!.zeroForFreeDesc,
                             helperStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
                           ),
                           keyboardType: TextInputType.number,
@@ -544,7 +545,7 @@ class _DetailsTabState extends State<DetailsTab> {
                               color: widget.isEventActive 
                                   ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
-                          decoration: _buildInputDecoration('Precio Apuesta').copyWith(
+                          decoration: _buildInputDecoration(AppLocalizations.of(context)!.betPriceLabel).copyWith(
                             suffix: const CoinImage(size: 16),
                           ),
                           keyboardType: TextInputType.number,
@@ -558,7 +559,7 @@ class _DetailsTabState extends State<DetailsTab> {
             const SizedBox(height: 16),
 
             // Winners Selection
-            const Text("Configuración de Premios",
+            Text(AppLocalizations.of(context)!.prizesConfigTitle,
                 style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w900,
@@ -575,7 +576,7 @@ class _DetailsTabState extends State<DetailsTab> {
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Cantidad de Ganadores:",
+                        Text(AppLocalizations.of(context)!.winnersCountLabel,
                             style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color)),
                         const SizedBox(height: 12),
                         SizedBox(
@@ -605,7 +606,7 @@ class _DetailsTabState extends State<DetailsTab> {
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Cantidad de Ganadores:",
+                        Text(AppLocalizations.of(context)!.winnersCountLabel,
                             style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color)),
                         SegmentedButton<int>(
                           segments: const [
@@ -643,7 +644,7 @@ class _DetailsTabState extends State<DetailsTab> {
             const SizedBox(height: 24),
 
             // --- Pricing Section (NEW: Match Creation) ---
-            const Text("Tienda y Precios",
+            Text(AppLocalizations.of(context)!.storeAndPricesTitle,
                 style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
@@ -667,7 +668,7 @@ class _DetailsTabState extends State<DetailsTab> {
                                 onPressed: () =>
                                     widget.onShowGlobalPrices(false),
                                 icon: const Icon(Icons.shopping_bag_outlined),
-                                label: const Text("Precios Jugadores"),
+                                label: Text(AppLocalizations.of(context)!.playerPricesLabel),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: Theme.of(context).textTheme.bodyMedium?.color,
                                     side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
@@ -684,7 +685,7 @@ class _DetailsTabState extends State<DetailsTab> {
                                 onPressed: () =>
                                     widget.onShowGlobalPrices(true),
                                 icon: const Icon(Icons.visibility_outlined),
-                                label: const Text("Precios Espectadores"),
+                                label: Text(AppLocalizations.of(context)!.spectatorPricesLabel),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: AppTheme.lGoldAction,
                                     side: const BorderSide(
@@ -704,7 +705,7 @@ class _DetailsTabState extends State<DetailsTab> {
                                 onPressed: () =>
                                     widget.onShowGlobalPrices(false),
                                 icon: const Icon(Icons.shopping_bag_outlined),
-                                label: const Text("Precios Jugadores"),
+                                label: Text(AppLocalizations.of(context)!.playerPricesLabel),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: Theme.of(context).textTheme.bodyMedium?.color,
                                   side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
@@ -719,7 +720,7 @@ class _DetailsTabState extends State<DetailsTab> {
                                 onPressed: () =>
                                     widget.onShowGlobalPrices(true),
                                 icon: const Icon(Icons.visibility_outlined),
-                                label: const Text("Precios Espectadores"),
+                                label: Text(AppLocalizations.of(context)!.spectatorPricesLabel),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: AppTheme.lGoldAction,
                                   side: const BorderSide(
@@ -733,7 +734,7 @@ class _DetailsTabState extends State<DetailsTab> {
                         ),
                   const SizedBox(height: 12),
                   Text(
-                    "Estos precios sobrescriben los valores por defecto de los poderes en este evento.",
+                    AppLocalizations.of(context)!.pricesOverrideDesc,
                     style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4), fontSize: 12),
                     textAlign: TextAlign.center,
                   ),
@@ -749,7 +750,7 @@ class _DetailsTabState extends State<DetailsTab> {
                    color: widget.isEventActive 
                        ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                        : Theme.of(context).textTheme.bodyMedium?.color),
-              decoration: _buildInputDecoration('Pista de Victoria / Final'),
+              decoration: _buildInputDecoration(AppLocalizations.of(context)!.victoryClueLabel),
               onSaved: (v) => widget.onClueSaved(v!),
             ),
             const SizedBox(height: 16),
@@ -763,8 +764,8 @@ class _DetailsTabState extends State<DetailsTab> {
                          color: widget.isEventActive 
                              ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
                              : Theme.of(context).textTheme.bodyMedium?.color),
-                    decoration: _buildInputDecoration('Nombre de Ubicación'),
-                    validator: (v) => v!.isEmpty ? 'Requerido' : null,
+                    decoration: _buildInputDecoration(AppLocalizations.of(context)!.locationNameLabel),
+                    validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
                     onSaved: (v) => widget.onLocationNameSaved(v!),
                   ),
                 ),
@@ -782,7 +783,7 @@ class _DetailsTabState extends State<DetailsTab> {
                      child: IconButton(
                        icon:
                            const Icon(Icons.map_rounded, color: AppTheme.lGoldAction),
-                       tooltip: "Seleccionar en Mapa",
+                       tooltip: AppLocalizations.of(context)!.selectOnMapButton,
                        onPressed: widget.onSelectLocation,
                      ),
                   ),
@@ -875,8 +876,8 @@ class _DetailsTabState extends State<DetailsTab> {
                 onPressed: widget.isEventActive ? null : widget.onSave,
                 icon: Icon(widget.isEventActive ? Icons.lock_rounded : Icons.save_rounded),
                 label: Text(widget.isEventActive
-                    ? "Evento No Editable (${widget.event.status == 'active' ? 'En Curso' : widget.event.status == 'completed' ? 'Completado' : 'Bloqueado'})"
-                    : "Guardar Cambios"),
+                    ? "${AppLocalizations.of(context)!.eventNotEditableLabel} (${widget.event.status == 'active' ? AppLocalizations.of(context)!.activeStatus : widget.event.status == 'completed' ? AppLocalizations.of(context)!.completedStatus : AppLocalizations.of(context)!.blockedStatus})"
+                    : AppLocalizations.of(context)!.saveChangesButton),
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
                       widget.isEventActive ? Colors.grey : AppTheme.lGoldAction,
@@ -890,8 +891,8 @@ class _DetailsTabState extends State<DetailsTab> {
             // --- Station QR Access Code ---
             if (widget.event.type != 'online') ...[
               const SizedBox(height: 24),
-              const Text("Estación QR (Tablets)",
-                  style: TextStyle(
+              Text(AppLocalizations.of(context)!.qrStationTitle,
+                  style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,
                       color: AppTheme.lGoldAction)),
@@ -989,8 +990,8 @@ class _StationAccessCodeWidgetState extends State<_StationAccessCodeWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Código de Estación',
-                          style: TextStyle(fontSize: 12, color: Colors.grey)),
+                      Text(AppLocalizations.of(context)!.stationCodeLabel,
+                          style: const TextStyle(fontSize: 12, color: Colors.grey)),
                       Text(
                         _code!,
                         style: const TextStyle(
@@ -1005,13 +1006,13 @@ class _StationAccessCodeWidgetState extends State<_StationAccessCodeWidget> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.copy_rounded, size: 20),
-                  tooltip: 'Copiar código',
+                  tooltip: AppLocalizations.of(context)!.copyCodeButton,
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: _code!));
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Código copiado'),
-                        duration: Duration(seconds: 1),
+                      SnackBar(
+                        content: Text(AppLocalizations.of(context)!.codeCopiedMessage),
+                        duration: const Duration(seconds: 1),
                       ),
                     );
                   },
@@ -1020,7 +1021,7 @@ class _StationAccessCodeWidgetState extends State<_StationAccessCodeWidget> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Comparte este código con los operadores de las tablets.',
+              AppLocalizations.of(context)!.shareCodeWithOperatorsDesc,
               style: TextStyle(
                   color: Theme.of(context)
                       .textTheme
@@ -1047,7 +1048,7 @@ class _StationAccessCodeWidgetState extends State<_StationAccessCodeWidget> {
                           : Icons.refresh_rounded,
                       size: 18),
               label: Text(
-                  _code == null ? 'Generar Código' : 'Regenerar Código'),
+                  _code == null ? AppLocalizations.of(context)!.generateCodeButton : AppLocalizations.of(context)!.regenerateCodeButton),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppTheme.lGoldAction,
                 side: const BorderSide(color: AppTheme.lGoldAction),

@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
 import '../../../core/providers/app_mode_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ClueCard extends StatelessWidget {
   final Clue clue;
@@ -114,7 +115,7 @@ class ClueCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              clue.title,
+                              clue.getLocalizedTitle(Localizations.localeOf(context).languageCode),
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w900,
@@ -126,11 +127,11 @@ class ClueCard extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               clue.isCompleted
-                                  ? 'Completada'
+                                  ? AppLocalizations.of(context)!.completed
                                   : isLocked
-                                      ? 'Bloqueada'
+                                      ? AppLocalizations.of(context)!.locked
                                       : isOnline 
-                                          ? 'Misión Disponible'
+                                          ? AppLocalizations.of(context)!.missionAvailable
                                           : clue.typeName,
                               style: TextStyle(
                                 fontSize: 12,

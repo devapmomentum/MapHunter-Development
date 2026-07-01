@@ -10,6 +10,7 @@ import 'game_over_overlay.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class MissingOperatorMinigame extends StatefulWidget {
   final Clue clue;
@@ -88,7 +89,7 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "Tiempo agotado.");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -199,14 +200,14 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "Operador incorrecto. Sin vidas.",
+            reason: AppLocalizations.of(context)!.wrongOperatorNoLives,
             lives: newLives);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text("¡INCORRECTO! -1 Vida"),
+          SnackBar(
+              content: Text(AppLocalizations.of(context)!.incorrectMinusLife),
               backgroundColor: AppTheme.dangerRed,
-              duration: Duration(milliseconds: 1000)),
+              duration: const Duration(milliseconds: 1000)),
         );
         _startTimer();
       }
@@ -230,8 +231,8 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = "GAME OVER";
-        _overlayMessage = reason ?? "Perdiste";
+        _overlayTitle = AppLocalizations.of(context)!.gameOverTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.youLost;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -278,9 +279,9 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
                       ),
                     ],
                   ),
-                  child: const Text(
-                    "SISTEMA: OPERADOR FALTANTE",
-                    style: TextStyle(
+                  child: Text(
+                    AppLocalizations.of(context)!.systemMissingOperator,
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
@@ -299,7 +300,7 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
                     Expanded(
                       child: _buildStatItem(
                         icon: Icons.timer_outlined,
-                        label: "TIEMPO",
+                        label: AppLocalizations.of(context)!.timeLabel,
                         value: "$_secondsRemaining",
                         color: _secondsRemaining < 10
                             ? AppTheme.dangerRed
@@ -310,7 +311,7 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
                     Expanded(
                       child: _buildStatItem(
                         icon: Icons.bolt_rounded,
-                        label: "OBJETIVO",
+                        label: AppLocalizations.of(context)!.objectiveLabel,
                         value: "$_score / $_targetScore",
                         color: AppTheme.successGreen,
                       ),

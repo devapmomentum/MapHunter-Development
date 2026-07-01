@@ -8,6 +8,8 @@ import '../../../shared/models/player.dart';
 import '../services/admin_service.dart';
 import '../../../shared/widgets/coin_image.dart';
 import '../../mall/models/power_item.dart';
+import '../../../l10n/app_localizations.dart';
+
 
 class RequestTile extends StatefulWidget {
   final GameRequest request;
@@ -58,23 +60,24 @@ class _RequestTileState extends State<RequestTile> {
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
     final cardColor = Theme.of(context).cardTheme.color;
 
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: cardColor,
         title: Text(
-            isBanned ? "Desbanear de Competencia" : "Banear de Competencia",
+            isBanned ? l10n.unbanFromCompetition : l10n.banFromCompetition,
             style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
         content: Text(
           isBanned
-              ? "¿Permitir el acceso nuevamente a este usuario a esta competencia?"
-              : "¿Estás seguro? El usuario será expulsado de esta competencia.",
+              ? l10n.unbanConfirmation
+              : l10n.banConfirmation,
           style: TextStyle(color: textColor?.withOpacity(0.7)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text("Cancelar", style: TextStyle(color: textColor?.withOpacity(0.6))),
+            child: Text(l10n.cancel, style: TextStyle(color: textColor?.withOpacity(0.6))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -91,18 +94,18 @@ class _RequestTileState extends State<RequestTile> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                         content: Text(isBanned
-                            ? "Usuario desbaneado de competencia"
-                            : "Usuario baneado de competencia")),
+                            ? l10n.userUnbannedMsg
+                            : l10n.userBannedMsg)),
                   );
                 }
               } catch (e) {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context)
-                      .showSnackBar(SnackBar(content: Text("Error: $e")));
+                      .showSnackBar(SnackBar(content: Text("${l10n.errorTitle}: $e")));
                 }
               }
             },
-            child: Text(isBanned ? "DESBANEAR" : "BANEAR"),
+            child: Text(isBanned ? l10n.unbanButtonLabel : l10n.banButtonLabel),
           ),
         ],
       ),
@@ -119,17 +122,18 @@ class _RequestTileState extends State<RequestTile> {
 
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       final success = result['success'] == true;
       if (success) {
         final paid = result['paid'] == true;
-        final amount = result['amount'] ?? 0;
+        final amount = (result['amount'] ?? 0).toString();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
               children: [
                 Text(paid
-                    ? '✅ Aprobado y cobrado: $amount '
-                    : '✅ Aprobado (evento gratuito)'),
+                    ? l10n.approvedAndCharged(amount)
+                    : l10n.approvedFreeEvent),
                 if (paid) const CoinImage(size: 16),
               ],
             ),
@@ -143,18 +147,18 @@ class _RequestTileState extends State<RequestTile> {
           case 'PAYMENT_FAILED':
             final paymentError = result['payment_error'] ?? '';
             message = paymentError == 'INSUFFICIENT_CLOVERS'
-                ? '❌ Saldo insuficiente del usuario'
-                : '❌ Error en el pago: $paymentError';
+                ? l10n.insufficientUserBalance
+                : l10n.errorInPayment(paymentError.toString());
             break;
           case 'REQUEST_NOT_PENDING':
             message =
-                '⚠️ La solicitud ya no está pendiente (${result['current_status']})';
+                l10n.requestNotPending(result['current_status']?.toString() ?? 'unknown');
             break;
           case 'REQUEST_NOT_FOUND':
-            message = '⚠️ Solicitud no encontrada';
+            message = l10n.requestNotFound;
             break;
           default:
-            message = '❌ Error: $error';
+            message = '${l10n.errorTitle}: $error';
         }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(message), backgroundColor: Colors.red),
@@ -164,7 +168,7 @@ class _RequestTileState extends State<RequestTile> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('Error al aprobar: $e'),
+              content: Text('${AppLocalizations.of(context)!.errorApproving}: $e'),
               backgroundColor: Colors.red),
         );
       }
@@ -174,7 +178,8 @@ class _RequestTileState extends State<RequestTile> {
   }
 
   void _showAdjustDialog(BuildContext context, String field, int currentValue) {
-    final label = field == 'coins' ? 'Monedas' : 'Vidas';
+    final l10n = AppLocalizations.of(context)!;
+    final label = field == 'coins' ? l10n.coinsLabel : l10n.livesLabel;
     final customIcon = field == 'coins'
         ? const Icon(Icons.monetization_on, size: 22, color: Colors.amber)
         : null;
@@ -200,7 +205,7 @@ class _RequestTileState extends State<RequestTile> {
                   else
                     Icon(icon, color: color, size: 22),
                   const SizedBox(width: 8),
-                  Text('Ajustar $label',
+                  Text(l10n.adjustLabel(label),
                       style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
                 ],
               ),
@@ -208,7 +213,7 @@ class _RequestTileState extends State<RequestTile> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    widget.request.playerName ?? 'Jugador',
+                    widget.request.playerName ?? l10n.aPlayer,
                     style: TextStyle(color: textColor?.withOpacity(0.7), fontSize: 14),
                   ),
                   const SizedBox(height: 16),
@@ -280,7 +285,7 @@ class _RequestTileState extends State<RequestTile> {
                   if (field == 'lives')
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
-                      child: Text('Máximo: 3 vidas',
+                      child: Text(l10n.maxLivesNote,
                           style:
                               TextStyle(color: textColor?.withOpacity(0.4), fontSize: 11)),
                     ),
@@ -289,7 +294,7 @@ class _RequestTileState extends State<RequestTile> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: Text('Cancelar', style: TextStyle(color: textColor?.withOpacity(0.6))),
+                  child: Text(l10n.cancel, style: TextStyle(color: textColor?.withOpacity(0.6))),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(backgroundColor: color, foregroundColor: Colors.white),
@@ -300,7 +305,7 @@ class _RequestTileState extends State<RequestTile> {
                     await _applyStatChange(
                         field, finalValue.clamp(0, maxValue));
                   },
-                  child: const Text('Guardar'),
+                  child: Text(l10n.save),
                 ),
               ],
             );
@@ -322,10 +327,11 @@ class _RequestTileState extends State<RequestTile> {
         value: newValue,
       );
       if (mounted) {
-        final label = field == 'coins' ? 'Monedas' : 'Vidas';
+        final l10n = AppLocalizations.of(context)!;
+        final label = field == 'coins' ? l10n.coinsLabel : l10n.livesLabel;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅ $label actualizado a $newValue'),
+            content: Text('✅ $label ${l10n.updateSuccessful} ($newValue)'),
             backgroundColor: Colors.green,
           ),
         );
@@ -361,13 +367,14 @@ class _RequestTileState extends State<RequestTile> {
           return !excludedIds.contains(p.id);
         }).toList();
 
+        final l10n = AppLocalizations.of(context)!;
         return AlertDialog(
           backgroundColor: cardColor,
           title: Row(
             children: [
               Icon(Icons.bolt, color: primaryColor, size: 22),
               const SizedBox(width: 8),
-              Text('Afectar Jugador', style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
+              Text(l10n.affectPlayer, style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
             ],
           ),
           content: SizedBox(
@@ -398,7 +405,7 @@ class _RequestTileState extends State<RequestTile> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: Text('Cancelar', style: TextStyle(color: textColor?.withOpacity(0.6))),
+              child: Text(AppLocalizations.of(context)!.cancel, style: TextStyle(color: textColor?.withOpacity(0.6))),
             ),
           ],
         );
@@ -417,18 +424,29 @@ class _RequestTileState extends State<RequestTile> {
         powerSlug: power.id,
       );
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('⚡ ${power.name} aplicado a ${widget.request.playerName}'),
+                Text(l10n.powerAppliedTo(power.name, widget.request.playerName ?? l10n.aPlayer)),
             backgroundColor: Colors.blueAccent,
           ),
         );
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final msg = switch (e) {
+          AdminServiceException(:final code, :final details) => switch (code) {
+              AdminErrorCode.adminRegistrationFailed =>
+                l10n.adminRegistrationFailed(details),
+              AdminErrorCode.targetPlayerNotFound =>
+                l10n.adminTargetPlayerNotFound,
+            },
+          _ => 'Error: $e',
+        };
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text(msg), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -484,7 +502,7 @@ class _RequestTileState extends State<RequestTile> {
                                   const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                         )
                       : null,
-                  title: Text(widget.request.playerName ?? 'Desconocido',
+                  title: Text(widget.request.playerName ?? AppLocalizations.of(context)!.unknownLabel,
                       style: TextStyle(
                         color: isBanned ? Colors.redAccent : textColor,
                         decoration:
@@ -494,16 +512,16 @@ class _RequestTileState extends State<RequestTile> {
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.request.playerEmail ?? 'No email',
+                      Text(widget.request.playerEmail ?? AppLocalizations.of(context)!.noEmailLabel,
                           style: TextStyle(color: textColor?.withOpacity(0.5))),
                       if (widget.request.createdAt != null)
                         Text(
-                          'Solicitud: ${_formatDate(widget.request.createdAt!)}',
+                          '${AppLocalizations.of(context)!.requestLabel}: ${_formatDate(widget.request.createdAt!)}',
                           style: TextStyle(
                               color: textColor?.withOpacity(0.35), fontSize: 11),
                         ),
                       if (widget.isReadOnly && widget.progress != null)
-                        Text("Pistas completadas: ${widget.progress}",
+                        Text(AppLocalizations.of(context)!.completedClues(widget.progress!),
                             style: const TextStyle(
                                 color: AppTheme.lGoldAction, fontSize: 12, fontWeight: FontWeight.bold)),
                     ],
@@ -521,8 +539,8 @@ class _RequestTileState extends State<RequestTile> {
                               borderRadius: BorderRadius.circular(4),
                               border: Border.all(color: Colors.redAccent.withOpacity(0.5)),
                             ),
-                            child: const Text("SUSPENDIDO",
-                                style: TextStyle(
+                            child: Text(AppLocalizations.of(context)!.suspendedStatus,
+                                style: const TextStyle(
                                     color: Colors.redAccent,
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold)),
@@ -534,7 +552,7 @@ class _RequestTileState extends State<RequestTile> {
                         IconButton(
                           icon: Icon(isBanned ? Icons.lock_open_rounded : Icons.block_rounded, size: 20),
                           color: isBanned ? Colors.green : Colors.red,
-                          tooltip: isBanned ? "Desbanear" : "Banear",
+                          tooltip: isBanned ? AppLocalizations.of(context)!.unbanButtonLabel : AppLocalizations.of(context)!.banButtonLabel,
                           onPressed: () => _toggleBan(
                               context,
                               playerProvider,
@@ -582,7 +600,7 @@ class _RequestTileState extends State<RequestTile> {
                                 size: 14, color: AppTheme.lGoldAction),
                             value: widget.coins!,
                             color: AppTheme.lGoldAction,
-                            label: 'Monedas',
+                            label: AppLocalizations.of(context)!.coinsLabel,
                             onTap: widget.eventId != null && !_isAdjusting
                                 ? () => _showAdjustDialog(
                                     context, 'coins', widget.coins!)
@@ -593,7 +611,7 @@ class _RequestTileState extends State<RequestTile> {
                             icon: Icons.favorite,
                             value: widget.lives!,
                             color: Colors.redAccent,
-                            label: 'Vidas',
+                            label: AppLocalizations.of(context)!.livesLabel,
                             onTap: widget.eventId != null && !_isAdjusting
                                 ? () => _showAdjustDialog(
                                     context, 'lives', widget.lives!)
@@ -604,7 +622,7 @@ class _RequestTileState extends State<RequestTile> {
                           value: 0,
                           showValue: false,
                           color: AppTheme.lGoldAction,
-                          label: 'Lanzar Poder',
+                          label: AppLocalizations.of(context)!.launchedLabel,
                           onTap: widget.eventId != null && !_isGrantingPower
                               ? () => _showPowerSelectionDialog(context)
                               : null,

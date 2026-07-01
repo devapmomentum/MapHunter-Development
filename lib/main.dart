@@ -8,7 +8,10 @@ import 'dart:ui'; // For Helper -> PointerDeviceKind
 import 'dart:io' show Platform;
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
 import 'core/services/stripe_service.dart';
+import 'core/providers/language_provider.dart';
 
 // Imports existentes
 import 'features/auth/screens/splash_screen.dart';
@@ -85,6 +88,13 @@ Future<void> main() async {
 
   // 1. Pantalla de error amigable para el usuario
   ErrorWidget.builder = (FlutterErrorDetails details) {
+    // Detectar idioma usando la variable global sincronizada
+    final isEn = globalLanguageCode == 'en';
+
+    final String title = isEn ? 'UPS! SOMETHING FAILED' : '¡UPS! ALGO FALLÓ';
+    final String subtitle = isEn ? 'ANOMALY DETECTED' : 'ANOMALÍA DETECTADA';
+    final String buttonText = isEn ? 'RETRY' : 'REINTENTAR';
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
@@ -110,9 +120,9 @@ Future<void> main() async {
                 const Icon(Icons.bolt_rounded,
                     color: Color(0xFFFECB00), size: 60),
                 const SizedBox(height: 24),
-                const Text(
-                  '¡UPS! ALGO FALLÓ',
-                  style: TextStyle(
+                Text(
+                  title,
+                  style: const TextStyle(
                     fontFamily: 'Orbitron',
                     fontSize: 22,
                     color: Color(0xFFFECB00),
@@ -122,18 +132,19 @@ Future<void> main() async {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Hemos detectado una anomalía en el sistema. Estamos trabajando para restaurar la conexión.',
-                  style: TextStyle(
-                      color: Colors.white70, fontSize: 14, height: 1.5),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                    letterSpacing: 1.2,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 32),
                 ElevatedButton(
                   onPressed: () {
                     // Reiniciar app o volver a inicio
-                    // Nota: En Flutter no hay una forma nativa trivial de "reiniciar"
-                    // pero podemos redirigir al punto de entrada.
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFECB00),
@@ -143,8 +154,10 @@ Future<void> main() async {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: const Text('REINTENTAR',
-                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  child: Text(
+                    buttonText,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ),
               ],
             ),
@@ -296,6 +309,7 @@ class _MapHunterAppState extends State<MapHunterApp>
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => LanguageProvider()),
         // --- Shared AuthService (Single Source of Truth) ---
         Provider<AuthService>(
             create: (_) =>
@@ -505,6 +519,17 @@ class _MapHunterAppState extends State<MapHunterApp>
             navigatorKey: rootNavigatorKey,
             navigatorObservers: [routeObserver],
             debugShowCheckedModeBanner: false,
+            locale: context.watch<LanguageProvider>().currentLocale,
+            localizationsDelegates: [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [
+              Locale('es'),
+              Locale('en'),
+            ],
             scrollBehavior: const MaterialScrollBehavior().copyWith(
               dragDevices: {
                 PointerDeviceKind.mouse,

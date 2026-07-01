@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../game/models/event.dart';
 import '../../../mall/models/mall_store.dart';
 import '../../../mall/providers/store_provider.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class StoresTab extends StatelessWidget {
   final GameEvent event;
@@ -38,7 +39,7 @@ class StoresTab extends StatelessWidget {
 
               if (stores.isEmpty) {
                 return Center(
-                  child: Text("No hay tiendas registradas",
+                  child: Text(AppLocalizations.of(context)!.noStoresRegistered,
                       style: TextStyle(
                           color: Theme.of(context)
                               .textTheme
@@ -150,12 +151,12 @@ class StoresTab extends StatelessWidget {
                             IconButton(
                                 icon: const Icon(Icons.qr_code_rounded,
                                     color: AppTheme.lGoldAction),
-                                tooltip: "Ver QR",
+                                tooltip: AppLocalizations.of(context)!.viewQR,
                                 onPressed: () => onShowQR(
                                       store.qrCodeData,
-                                      "QR de Tienda",
+                                      AppLocalizations.of(context)!.storeQRLabel,
                                       store.name,
-                                      hint: "Escanear para entrar",
+                                      hint: AppLocalizations.of(context)!.scanToEnterHint,
                                     )),
                           IconButton(
                             icon: const Icon(Icons.edit_rounded,

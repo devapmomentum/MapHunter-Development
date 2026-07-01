@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +12,7 @@ import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
 import '../../../mall/screens/mall_screen.dart';
 import '../../../../shared/widgets/animated_cyber_background.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../race_track_widget.dart';
 import '../../utils/minigame_logic_helper.dart';
 
@@ -133,7 +134,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
 
   void _handleTimeOut() {
     _timer.cancel();
-    _loseLife("-íTiempo agotado!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _addRed() {
@@ -201,7 +202,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
       _handleWin();
     } else {
       HapticFeedback.heavyImpact();
-      _loseLife("Mezcla incorrecta.");
+      _loseLife(AppLocalizations.of(context)!.incorrectAnswer);
     }
   }
 
@@ -239,8 +240,8 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
         );
       } else {
         _showOverlayState(
-          title: "ERROR DE COLOR",
-          message: "$reason -1 Vida.",
+          title: AppLocalizations.of(context)!.colorErrorTitle,
+          message: AppLocalizations.of(context)!.failedWithLivesLost(reason),
           retry: true,
         );
       }
@@ -265,7 +266,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
 
   void _handleGiveUp() {
     _timer.cancel();
-    _loseLife("Abandono.");
+    _loseLife(AppLocalizations.of(context)!.surrenderReason);
   }
 
   @override
@@ -343,18 +344,18 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                     Expanded(
                       child: Column(
                         children: [
-                          const Text(
-                            "IGUALA EL CÓCTEL",
-                            style: TextStyle(
+                          Text(
+                            AppLocalizations.of(context)!.matchCocktailTitle,
+                            style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 1.5,
                                 decoration: TextDecoration.none),
                           ),
-                          const Text(
-                            "Mezcla los ingredientes para igualar el color objetivo.",
-                            style: TextStyle(
+                          Text(
+                            AppLocalizations.of(context)!.mixIngredientsHint,
+                            style: const TextStyle(
                                 color: Colors.white38,
                                 fontSize: 9,
                                 fontStyle: FontStyle.italic,
@@ -365,13 +366,13 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              _buildColorCircle("OBJETIVO", _targetColor),
+                              _buildColorCircle(AppLocalizations.of(context)!.targetLabelShort, _targetColor),
                               const Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 10),
                                 child: Icon(Icons.compare_arrows,
                                     color: Colors.white12, size: 16),
                               ),
-                              _buildColorCircle("TU MEZCLA", currentColor),
+                              _buildColorCircle(AppLocalizations.of(context)!.yourMixLabel, currentColor),
                             ],
                           ),
                           const SizedBox(height: 15),
@@ -427,7 +428,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12)),
                               ),
-                              child: const Text("SERVIR CÓCTEL",
+                              child: Text(AppLocalizations.of(context)!.serveCocktail,
                                   style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w900)),
@@ -475,7 +476,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                       setState(() {
                         _canRetry = true;
                         _showShopButton = false;
-                        _overlayMessage = "¡Vidas recargadas!";
+                        _overlayMessage = AppLocalizations.of(context)!.livesObtained;
                       });
                     }
                   }

@@ -50,7 +50,7 @@ class ClueActionHandler {
         ),
       );
     } catch (e) {
-      _showErrorSnackBar(context, 'Error al cargar el minijuego: $e');
+      _showErrorSnackBar(context, 'Error loading minigame: $e');
     }
   }
 
@@ -89,7 +89,7 @@ class ClueActionHandler {
 
       default:
         debugPrint('[ClueActionHandler] Unknown PhysicalClue type: ${clue.type}');
-        _showErrorSnackBar(context, 'Tipo de pista no reconocido.');
+        _showErrorSnackBar(context, 'Unrecognized clue type.');
         break;
     }
   }
@@ -109,7 +109,7 @@ class ClueActionHandler {
             ),
           );
         } catch (e) {
-          _showErrorSnackBar(context, 'Error: Tipo de minijuego inválido.');
+          _showErrorSnackBar(context, 'Error: Invalid minigame type.');
         }
         break;
 
@@ -124,7 +124,7 @@ class ClueActionHandler {
 
       case ClueType.geolocation:
         // Cannot navigate without PhysicalClue casting for coordinates
-        _showErrorSnackBar(context, 'Error: Datos de ubicación no disponibles.');
+        _showErrorSnackBar(context, 'Error: Location data not available.');
         break;
 
       case ClueType.npcInteraction:

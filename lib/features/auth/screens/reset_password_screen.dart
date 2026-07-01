@@ -6,6 +6,7 @@ import '../providers/player_provider.dart';
 import 'login_screen.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/loading_overlay.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -42,13 +43,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
         // Mostrar éxito con estilo premium
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Row(
               children: [
-                Icon(Icons.check_circle_outline, color: Colors.white),
-                SizedBox(width: 12),
-                Text('¡Contraseña actualizada con éxito!', 
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+                const Icon(Icons.check_circle_outline, color: Colors.white),
+                const SizedBox(width: 12),
+                Text(AppLocalizations.of(context)!.passwordUpdatedSuccess, 
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
               ],
             ),
             backgroundColor: AppTheme.successGreen,
@@ -67,7 +68,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(ErrorHandler.getFriendlyErrorMessage(e)),
+            content: Text(ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!)),
             backgroundColor: AppTheme.dangerRed,
             behavior: SnackBarBehavior.floating,
           ),
@@ -135,9 +136,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     const SizedBox(height: 24),
                     
                     // Título con estilo Cyber
-                    const Text(
-                      "RESTABLECER ACCESO",
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.resetAccess,
+                      style: const TextStyle(
                         fontFamily: 'Orbitron',
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -146,9 +147,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      "Ingresa tu nueva clave de seguridad",
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.enterNewSecurityKey,
+                      style: const TextStyle(
                         fontSize: 14,
                         color: Colors.white70,
                       ),
@@ -179,7 +180,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             // Campo Nueva Contraseña
-                            _buildLabel("NUEVA CONTRASEÑA"),
+                            _buildLabel(AppLocalizations.of(context)!.newPasswordLabel),
                             const SizedBox(height: 8),
                             TextFormField(
                               controller: _passwordController,
@@ -191,15 +192,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 isPassword: true,
                               ),
                               validator: (value) {
-                                if (value == null || value.isEmpty) return 'Campo requerido';
-                                if (value.length < 6) return 'Mínimo 6 caracteres';
+                                if (value == null || value.isEmpty) return AppLocalizations.of(context)!.requiredField;
+                                if (value.length < 6) return AppLocalizations.of(context)!.passwordTooShort;
                                 return null;
                               },
                             ),
                             const SizedBox(height: 20),
 
                             // Campo Repetir Contraseña
-                            _buildLabel("CONFIRMAR CONTRASEÑA"),
+                            _buildLabel(AppLocalizations.of(context)!.confirmPasswordLabel),
                             const SizedBox(height: 8),
                             TextFormField(
                               controller: _confirmPasswordController,
@@ -210,7 +211,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 icon: Icons.verified_user_outlined,
                               ),
                               validator: (value) {
-                                if (value != _passwordController.text) return 'Las contraseñas no coinciden';
+                                if (value != _passwordController.text) return AppLocalizations.of(context)!.passwordsDoNotMatch;
                                 return null;
                               },
                             ),
@@ -246,9 +247,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                   ),
-                                  child: const Text(
-                                    'ACTUALIZAR CONTRASEÑA',
-                                    style: TextStyle(
+                                  child: Text(
+                                    AppLocalizations.of(context)!.updatePasswordButton,
+                                    style: const TextStyle(
                                       fontWeight: FontWeight.w900,
                                       letterSpacing: 1.2,
                                       fontSize: 15,
@@ -269,7 +270,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         MaterialPageRoute(builder: (_) => const LoginScreen())
                       ),
                       child: Text(
-                        "CANCELAR Y VOLVER AL LOGIN",
+                        AppLocalizations.of(context)!.cancelAndBackToLogin,
                         style: TextStyle(
                           color: Colors.white.withOpacity(0.5),
                           fontSize: 12,

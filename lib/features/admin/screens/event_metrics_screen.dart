@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../events/services/event_service.dart';
 import '../../game/models/event.dart';
+import '../../../l10n/app_localizations.dart';
 
 class EventMetricsScreen extends StatefulWidget {
   const EventMetricsScreen({super.key});
@@ -17,7 +18,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
   List<GameEvent> _events = [];
   List<GameEvent> _filteredEvents = [];
   int _totalPlayers = 0;
-  String _timeFilter = 'Todo';
+  String _timeFilter = 'today';
   Map<int, int> _hourlyFlow = {};
   int _peakHour = -1;
   int? _selectedHour;
@@ -42,11 +43,11 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       _events = allEvents.where((e) {
         final vzlaDate = e.date.toUtc().subtract(const Duration(hours: 4));
 
-        if (_timeFilter == 'Hoy') {
+        if (_timeFilter == 'today') {
           return vzlaDate.year == nowVzla.year &&
               vzlaDate.month == nowVzla.month &&
               vzlaDate.day == nowVzla.day;
-        } else if (_timeFilter == 'Semana') {
+        } else if (_timeFilter == 'week') {
           return nowVzla.difference(vzlaDate).inDays <= 7;
         }
         return true;
@@ -65,7 +66,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
 
       _hourlyFlow = {};
       hourSum.forEach((hour, sum) {
-        if (_timeFilter == 'Hoy') {
+        if (_timeFilter == 'today') {
           _hourlyFlow[hour] = sum;
         } else {
           _hourlyFlow[hour] = (sum / (hourCount[hour] ?? 1)).round();
@@ -142,8 +143,8 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                 Expanded(
                   child: Text(
                     _selectedHour == null
-                        ? "Historial de Eventos Online"
-                        : "Eventos a las ${_selectedHour.toString().padLeft(2, '0')}:00 (Vzla)",
+                        ? AppLocalizations.of(context)!.adminOnlineEventHistory
+                        : '${AppLocalizations.of(context)!.adminOnlineEventHistory} — ${_selectedHour.toString().padLeft(2, '0')}:00',
                     style: TextStyle(
                       color: textColor,
                       fontSize: 18,
@@ -156,7 +157,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                   TextButton.icon(
                     onPressed: () => _filterByHour(null),
                     icon: const Icon(Icons.close, size: 16),
-                    label: const Text("Limpiar Filtro"),
+                    label: Text(AppLocalizations.of(context)!.adminClearFilter),
                     style: TextButton.styleFrom(
                         foregroundColor: Theme.of(context).colorScheme.error),
                   ),
@@ -197,16 +198,16 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _timeFilter == 'Hoy'
-                ? "Distribución por Horas (Flujo Real)"
-                : "Distribución por Horas (Promedio por Evento)",
+            _timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday
+                ? AppLocalizations.of(context)!.adminHourlyDistributionReal
+                : AppLocalizations.of(context)!.adminHourlyDistributionAvg,
             style: TextStyle(
                 color: textColor, fontSize: 16, fontWeight: FontWeight.bold),
           ),
           Text(
-            _timeFilter == 'Hoy'
-                ? "Pulsa una barra para filtrar eventos por rango de hora."
-                : "Promedio estimado de participantes históricos por cada hora.",
+            _timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday
+                ? AppLocalizations.of(context)!.adminHourlyChartTapTooltip
+                : AppLocalizations.of(context)!.adminHourlyChartAvgTooltip,
             style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12),
           ),
           const SizedBox(height: 20),
@@ -225,9 +226,9 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                   child: GestureDetector(
                     onTap: () => _filterByHour(index),
                     child: Tooltip(
-                      message: _timeFilter == 'Hoy'
-                          ? "${index.toString().padLeft(2, '0')}:00 - $players jugadores"
-                          : "${index.toString().padLeft(2, '0')}:00 - Promedio $players",
+                      message: _timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday
+                          ? "${index.toString().padLeft(2, '0')}:00 - $players ${AppLocalizations.of(context)!.adminParticipantsLabel.toLowerCase()}"
+                          : "${index.toString().padLeft(2, '0')}:00 - ${AppLocalizations.of(context)!.averageLabel} $players",
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
                         child: Column(
@@ -294,7 +295,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Métricas de Eventos",
+              AppLocalizations.of(context)!.adminEventMetricsTitle,
               style: TextStyle(
                 color: textColor,
                 fontSize: 24,
@@ -302,7 +303,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
               ),
             ),
             Text(
-              "Análisis de flujo y participación.",
+              AppLocalizations.of(context)!.adminFlowAnalysis,
               style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 14),
             ),
           ],
@@ -311,7 +312,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           onPressed: _loadMetrics,
           icon: Icon(Icons.refresh,
               color: Theme.of(context).primaryColor, size: 20),
-          tooltip: "Actualizar",
+          tooltip: AppLocalizations.of(context)!.reloadLabel,
         ),
       ],
     );
@@ -324,20 +325,20 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       crossAxisAlignment: WrapCrossAlignment.start,
       children: [
         _MetricCard(
-          title: "Total Eventos",
+          title: AppLocalizations.of(context)!.adminTotalEvents,
           value: _events.length.toString(),
           icon: Icons.cloud_outlined,
           color: Theme.of(context).primaryColor,
         ),
         _MetricCard(
-          title: "Participantes",
+          title: AppLocalizations.of(context)!.adminParticipantsLabel,
           value: _totalPlayers.toString(),
           icon: Icons.people_outline,
           color: Theme.of(context).colorScheme.secondary,
         ),
         if (_peakHour != -1)
           _MetricCard(
-            title: "Hora Pico (Vzla)",
+            title: AppLocalizations.of(context)!.adminPeakHourVzla,
             value: "${_peakHour.toString().padLeft(2, '0')}:00",
             icon: Icons.access_time_filled,
             color: Colors.orangeAccent,
@@ -361,12 +362,11 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           value: _timeFilter,
           dropdownColor: cardColor,
           style: TextStyle(color: textColor, fontSize: 13),
-          items: ['Hoy', 'Semana', 'Todo'].map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value, style: TextStyle(color: textColor)),
-            );
-          }).toList(),
+          items: [
+            DropdownMenuItem(value: 'today', child: Text(AppLocalizations.of(context)!.adminTimeFilterToday, style: TextStyle(color: textColor))),
+            DropdownMenuItem(value: 'week', child: Text(AppLocalizations.of(context)!.adminTimeFilterWeek, style: TextStyle(color: textColor))),
+            DropdownMenuItem(value: 'all', child: Text(AppLocalizations.of(context)!.adminTimeFilterAll, style: TextStyle(color: textColor))),
+          ],
           onChanged: (val) {
             if (val != null) {
               setState(() => _timeFilter = val);
@@ -385,7 +385,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 40),
           child: Text(
-            "No hay eventos para este filtro.",
+            AppLocalizations.of(context)!.adminNoEventsForFilter,
             style: TextStyle(color: textColor?.withOpacity(0.4)),
           ),
         ),

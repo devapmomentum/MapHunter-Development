@@ -12,6 +12,7 @@ import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
 import '../../utils/country_helper.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class CapitalCitiesMinigame extends StatefulWidget {
   final Clue clue;
@@ -65,10 +66,8 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
   Future<void> _loadDataAndStart() async {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
 
-    // Si no hay datos, cargarlos
-    if (gameProvider.minigameCapitals.isEmpty) {
-      await gameProvider.loadMinigameData();
-    }
+    final locale = Localizations.localeOf(context).languageCode;
+    await gameProvider.loadMinigameData(locale: locale);
 
     if (mounted) {
       setState(() {
@@ -82,32 +81,60 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
           _startGame();
         } else {
           // Fallback logic if Supabase is empty or fails
-          _capitals = {
-            "España": "Madrid",
-            "Francia": "París",
-            "Italia": "Roma",
-            "Alemania": "Berlín",
-            "Reino Unido": "Londres",
-            "Portugal": "Lisboa",
-            "EEUU": "Washington D.C.",
-            "Canadá": "Ottawa",
-            "México": "Ciudad de México",
-            "Brasil": "Brasilia",
-            "Argentina": "Buenos Aires",
-            "Chile": "Santiago",
-            "Colombia": "Bogotá",
-            "Venezuela": "Caracas",
-            "Perú": "Lima",
-            "Japón": "Tokio",
-            "China": "Pekín",
-            "Corea del Sur": "Seúl",
-            "Australia": "Camberra",
-            "Rusia": "Moscú",
-            "Egipto": "El Cairo",
-            "Sudáfrica": "Pretoria",
-            "India": "Nueva Delhi",
-            "Turquía": "Ankara",
-          };
+          final locale = Localizations.localeOf(context).languageCode;
+          _capitals = locale == 'en'
+              ? {
+                  "Spain": "Madrid",
+                  "France": "Paris",
+                  "Italy": "Rome",
+                  "Germany": "Berlin",
+                  "United Kingdom": "London",
+                  "Portugal": "Lisbon",
+                  "USA": "Washington D.C.",
+                  "Canada": "Ottawa",
+                  "Mexico": "Mexico City",
+                  "Brazil": "Brasília",
+                  "Argentina": "Buenos Aires",
+                  "Chile": "Santiago",
+                  "Colombia": "Bogotá",
+                  "Venezuela": "Caracas",
+                  "Peru": "Lima",
+                  "Japan": "Tokyo",
+                  "China": "Beijing",
+                  "South Korea": "Seoul",
+                  "Australia": "Canberra",
+                  "Russia": "Moscow",
+                  "Egypt": "Cairo",
+                  "South Africa": "Pretoria",
+                  "India": "New Delhi",
+                  "Turkey": "Ankara",
+                }
+              : {
+                  "España": "Madrid",
+                  "Francia": "París",
+                  "Italia": "Roma",
+                  "Alemania": "Berlín",
+                  "Reino Unido": "Londres",
+                  "Portugal": "Lisboa",
+                  "EEUU": "Washington D.C.",
+                  "Canadá": "Ottawa",
+                  "México": "Ciudad de México",
+                  "Brasil": "Brasilia",
+                  "Argentina": "Buenos Aires",
+                  "Chile": "Santiago",
+                  "Colombia": "Bogotá",
+                  "Venezuela": "Caracas",
+                  "Perú": "Lima",
+                  "Japón": "Tokio",
+                  "China": "Pekín",
+                  "Corea del Sur": "Seúl",
+                  "Australia": "Camberra",
+                  "Rusia": "Moscú",
+                  "Egipto": "El Cairo",
+                  "Sudáfrica": "Pretoria",
+                  "India": "Nueva Delhi",
+                  "Turquía": "Ankara",
+                };
           _startGame();
         }
       });
@@ -147,7 +174,7 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "Se acabó el tiempo.");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -212,7 +239,7 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "Capital incorrecta.\n\nLa respuesta era: $_correctAnswer",
+            reason: "${AppLocalizations.of(context)!.incorrectAnswerMsg}\n\n${AppLocalizations.of(context)!.realityLabel} $_correctAnswer",
             lives: newLives);
       } else {
         showDialog(
@@ -220,18 +247,18 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
           barrierDismissible: false,
           builder: (context) => AlertDialog(
             backgroundColor: AppTheme.surfaceDark,
-            title: const Text("¡RESPUESTA INCORRECTA!",
+            title: Text(AppLocalizations.of(context)!.incorrectAnswer,
                 style: TextStyle(color: AppTheme.dangerRed, fontSize: 18)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("La capital de esta bandera:",
-                    style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.capitalOfThisFlag,
+                    style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 10),
                 Text(CountryHelper.getEmoji(_currentCountry) ?? "🏳️",
                     style: const TextStyle(fontSize: 60)),
                 const SizedBox(height: 10),
-                const Text("es:", style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.isLabel, style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 10),
                 Text(_correctAnswer,
                     textAlign: TextAlign.center,
@@ -248,8 +275,8 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
                   _generateRound();
                   _startTimer();
                 },
-                child: const Text("CONTINUAR",
-                    style: TextStyle(color: AppTheme.accentGold)),
+                child: Text(AppLocalizations.of(context)!.continueLabel,
+                    style: const TextStyle(color: AppTheme.accentGold)),
               ),
             ],
           ),
@@ -275,8 +302,8 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = currentLives <= 0 ? "GAME OVER" : "INTENTA DE NUEVO";
-        _overlayMessage = reason ?? "Capital incorrecta";
+        _overlayTitle = currentLives <= 0 ? AppLocalizations.of(context)!.gameOverTitle : AppLocalizations.of(context)!.tryAgainTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.incorrectAnswerMsg;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -304,14 +331,14 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
         Padding(
           padding: const EdgeInsets.all(16.0),
           child: _capitals.isEmpty
-              ? const Center(
+              ? Center(
                   child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                      CircularProgressIndicator(color: AppTheme.accentGold),
-                      SizedBox(height: 10),
-                      Text("Cargando datos...",
-                          style: TextStyle(color: Colors.white70)),
+                      const CircularProgressIndicator(color: AppTheme.accentGold),
+                      const SizedBox(height: 10),
+                      Text(AppLocalizations.of(context)!.loadingChallenge,
+                          style: const TextStyle(color: Colors.white70)),
                     ],
                   ),
                 )
@@ -356,7 +383,7 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
                       ),
                     ),
 
-                    const Text("¿CUÁL ES LA CAPITAL DE ESTA BANDERA?",
+                    Text(AppLocalizations.of(context)!.whatIsTheCapital,
                         style: TextStyle(
                             color: Colors.white60,
                             fontSize: 14,

@@ -174,7 +174,7 @@ class InventoryService {
             .eq('event_id', eventId)
             .maybeSingle();
 
-        if (gp == null) throw 'Error al registrar como espectador. Intenta de nuevo.';
+        if (gp == null) throw 'Error registering as spectator. Please try again.';
       }
       final String gpId = gp['id'];
 
@@ -198,9 +198,9 @@ class InventoryService {
           : Map<String, dynamic>.from(paymentResult as Map);
 
       if (payment['success'] != true) {
-        final error = payment['error'] ?? 'Pago con tréboles fallido';
+        final error = payment['error'] ?? 'Clover payment failed';
         if (error == 'INSUFFICIENT_CLOVERS') {
-          throw 'No tienes tréboles suficientes (tienes: ${payment['current']}, necesitas: ${payment['required']})';
+          throw 'Not enough clovers (you have: ${payment['current']}, you need: ${payment['required']})';
         }
         throw error;
       }

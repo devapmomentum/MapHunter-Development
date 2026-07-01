@@ -96,7 +96,7 @@ class ShopProvider extends ChangeNotifier {
       _errorMessage = null;
     } catch (e) {
       debugPrint("ShopProvider: Error loading shop items: $e");
-      _errorMessage = "Error cargando items de la tienda";
+      _errorMessage = "Error loading shop items";
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -137,7 +137,7 @@ class ShopProvider extends ChangeNotifier {
       return result.success;
     } catch (e) {
       debugPrint("ShopProvider: Error purchasing item: $e");
-      _errorMessage = "Error al comprar el item";
+      _errorMessage = "Error purchasing item";
       notifyListeners();
       rethrow;
     }
@@ -159,7 +159,7 @@ class ShopProvider extends ChangeNotifier {
       return result.success;
     } catch (e) {
       debugPrint("ShopProvider: Error purchasing extra life: $e");
-      _errorMessage = "Error al comprar vida extra";
+      _errorMessage = "Error purchasing extra life";
       notifyListeners();
       rethrow;
     }
@@ -199,12 +199,12 @@ class ShopProvider extends ChangeNotifier {
     }
 
     if (toBuy.isEmpty) {
-      return "¡Ya tienes todo al máximo!";
+      return "Everything is already at maximum!";
     }
 
     // 2. Check funds
     if (currentCoins < totalCost) {
-      return "Faltan monedas. Costo: $totalCost, Tienes: $currentCoins";
+      return "Not enough coins. Cost: $totalCost, You have: $currentCoins";
     }
 
     // 3. Execute purchases sequentially
@@ -238,9 +238,9 @@ class ShopProvider extends ChangeNotifier {
         }
       }
 
-      return "Compra masiva completada. Items comprados: $successCount por $totalCost monedas.";
+      return "Bulk purchase complete. Items bought: $successCount for $totalCost coins.";
     } catch (e) {
-      return "Error durante la compra masiva: $e";
+      return "Error during bulk purchase: $e";
     }
   }
 

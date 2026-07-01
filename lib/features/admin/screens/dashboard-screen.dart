@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../services/admin_service.dart';
 import 'event_creation_screen.dart';
@@ -39,13 +40,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // Definición completa de todos los módulos disponibles para 'admin'
   final List<Map<String, dynamic>> _allModules = [
     {
-      "title": "Dashboard",
+      "title": "adminDashboard",
       "icon": Icons.dashboard,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => 
           _WelcomeDashboardView(onNavigate: setIndex, moduleTitles: currentTitles),
     },
     {
-      "title": "Crear Evento",
+      "title": "adminCreateEvent",
       "icon": Icons.add_circle_outline,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => ChangeNotifierProvider(
         create: (_) => EventCreationProvider(),
@@ -53,81 +54,81 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
     },
     {
-      "title": "Competencias",
+      "title": "adminCompetitions",
       "icon": Icons.emoji_events,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const CompetitionsManagementScreen(),
     },
     {
-      "title": "Modo Online",
+      "title": "adminOnlineMode",
       "icon": Icons.cloud_done,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const OnlineAutomationScreen(),
     },
     {
-      "title": "Usuarios",
+      "title": "adminUsers",
       "icon": Icons.people,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const UserManagementScreen(),
     },
     {
-      "title": "Compras",
+      "title": "adminCloverPlans",
       "icon": Icons.local_offer,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const CloverPlansManagementScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Planes Retiro",
+      "title": "adminWithdrawalPlans",
       "icon": Icons.money_off,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const WithdrawalPlansManagementScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Solicitudes",
+      "title": "adminGameRequests",
       "icon": Icons.pending_actions,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const GlobalGameRequestsScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Retiros y Canjes",
+      "title": "adminOutflow",
       "icon": Icons.receipt_long,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const OutflowManagementScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Stripe",
+      "title": "adminStripeOrders",
       "icon": Icons.credit_card,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const StripeOrdersScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Tienda Admin",
+      "title": "adminMerchandise",
       "icon": Icons.storefront,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const MerchandiseManagementScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Métricas",
+      "title": "adminMetrics",
       "icon": Icons.analytics,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const EventMetricsScreen(),
     },
     {
-      "title": "Minijuegos",
+      "title": "adminMinigames",
       "icon": Icons.games,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const _MinigamesListView(),
       "onlyAdmin": true,
     },
     {
-      "title": "Patrocinadores",
+      "title": "adminSponsors",
       "icon": Icons.business_center,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const SponsorsManagementScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Auditoría",
+      "title": "adminAuditLogs",
       "icon": Icons.history_edu,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const AuditLogsScreen(),
       "onlyAdmin": true,
     },
     {
-      "title": "Configuración",
+      "title": "adminSettings",
       "icon": Icons.settings,
       "view": (VoidCallback goToDashboard, Function(int) setIndex, List<String> currentTitles) => const GlobalConfigScreen(),
       "onlyAdmin": true,
@@ -142,22 +143,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   void _handleLogout(BuildContext context) async {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
     final shouldLogout = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text('Cerrar Sesión',
+        title: Text(l10n.adminLogoutConfirmTitle,
             style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
-        content: Text('¿Estás seguro de que deseas salir?',
+        content: Text(l10n.adminLogoutConfirmDesc,
             style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Salir', style: TextStyle(color: Colors.red)),
+            child: Text(l10n.exit, style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -195,7 +197,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }).toList();
 
     // Extraer títulos, iconos y vistas de los módulos filtrados
-    final List<String> titles = filteredModules.map((m) => m['title'] as String).toList();
+    final l10n = AppLocalizations.of(context)!;
+    final List<String> titles = filteredModules.map((m) {
+      final key = m['title'] as String;
+      // Mapeo dinámico simple (esto asume que las llaves existen en l10n)
+      switch (key) {
+        case 'adminDashboard': return l10n.adminDashboard;
+        case 'adminCreateEvent': return l10n.adminCreateEvent;
+        case 'adminCompetitions': return l10n.adminCompetitions;
+        case 'adminOnlineMode': return l10n.adminOnlineMode;
+        case 'adminUsers': return l10n.adminUsers;
+        case 'adminCloverPlans': return l10n.adminCloverPlans;
+        case 'adminWithdrawalPlans': return l10n.adminWithdrawalPlans;
+        case 'adminGameRequests': return l10n.adminGameRequests;
+        case 'adminOutflow': return l10n.adminOutflow;
+        case 'adminStripeOrders': return l10n.adminStripeOrders;
+        case 'adminMerchandise': return l10n.adminMerchandise;
+        case 'adminMetrics': return l10n.adminMetrics;
+        case 'adminMinigames': return l10n.adminMinigames;
+        case 'adminSponsors': return l10n.adminSponsors;
+        case 'adminAuditLogs': return l10n.adminAuditLogs;
+        case 'adminSettings': return l10n.adminSettings;
+        default: return key;
+      }
+    }).toList();
     final List<IconData> icons = filteredModules.map((m) => m['icon'] as IconData).toList();
     
     final List<Widget> views = filteredModules.map((m) {
@@ -246,7 +271,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Sistema Admin",
+                                  AppLocalizations.of(context)!.adminSystemTitle,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     color: Theme.of(context).textTheme.bodyLarge?.color,
@@ -256,7 +281,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 ),
                                 if (!isNarrow)
                                   Text(
-                                    "MapHunter Admin",
+                                    AppLocalizations.of(context)!.adminSystemSubtitle,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       color: Theme.of(context).textTheme.bodySmall?.color,
@@ -298,7 +323,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      isAdmin ? "Administrador" : "Staff",
+                                      isAdmin 
+                                        ? AppLocalizations.of(context)!.adminRoleAdmin 
+                                        : AppLocalizations.of(context)!.adminRoleStaff,
                                       style: TextStyle(
                                           color: Theme.of(context).textTheme.bodyLarge?.color,
                                           fontWeight: FontWeight.bold,
@@ -328,7 +355,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               IconButton(
                                 icon: Icon(Icons.sports_esports,
                                   color: goldActionColor, size: 20),
-                                tooltip: "Modo Jugador",
+                                tooltip: AppLocalizations.of(context)!.adminPlayerModeTooltip,
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
                                 onPressed: () {
@@ -345,7 +372,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 icon: Icon(Icons.logout,
                                     color: Theme.of(context).textTheme.bodySmall?.color,
                                     size: 20),
-                                tooltip: "Salir",
+                                tooltip: AppLocalizations.of(context)!.adminLogoutTooltip,
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
                                 onPressed: () => _handleLogout(context),
@@ -389,10 +416,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         onTap: () {
                           if (index < views.length) {
                             setState(() => _selectedIndex = index);
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content: Text("Módulo en desarrollo")));
                           }
                         },
                         child: AnimatedContainer(
@@ -528,7 +551,7 @@ class _WelcomeDashboardViewState extends State<_WelcomeDashboardView> {
                   size: 80, color: accentGold),
               const SizedBox(height: 20),
               Text(
-                "Bienvenido al Panel de Administración",
+                AppLocalizations.of(context)!.adminWelcomeTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     color: Theme.of(context).textTheme.bodyLarge?.color,
@@ -538,7 +561,7 @@ class _WelcomeDashboardViewState extends State<_WelcomeDashboardView> {
               ),
               const SizedBox(height: 10),
               Text(
-                "Selecciona una opción del menú superior para comenzar.",
+                AppLocalizations.of(context)!.adminWelcomeSubtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color),
               ),
@@ -549,43 +572,43 @@ class _WelcomeDashboardViewState extends State<_WelcomeDashboardView> {
                 alignment: WrapAlignment.center,
                 children: [
                    _SummaryCard(
-                       title: "Usuarios Activos",
+                       title: AppLocalizations.of(context)!.adminStatActiveUsers,
                        value: _activeUsers,
                        color: accentGold),
                    _SummaryCard(
-                       title: "Eventos Creados",
+                       title: AppLocalizations.of(context)!.adminStatCreatedEvents,
                        value: _createdEvents,
                        color: Colors.blueAccent),
                     if (player?.isAdmin == true)
                       _SummaryCard(
-                        title: "Tesorería (Ganancia)",
+                        title: AppLocalizations.of(context)!.adminStatTreasury,
                         value: "$_platformEarnings ☘️",
                         color: AppTheme.successGreen,
                         onTap: () {
                            ScaffoldMessenger.of(context).showSnackBar(
-                             const SnackBar(content: Text('Este es el balance acumulado del 30% de comisiones.'))
+                             SnackBar(content: Text(AppLocalizations.of(context)!.adminStatTreasuryDesc))
                            );
                         },
                       ),
                     if (player?.isAdmin == true)
                       _SummaryCard(
-                        title: "Ingresos Brutos (Stripe)",
+                        title: AppLocalizations.of(context)!.adminStatGrossIncome,
                         value: _totalGrossIncome,
                         color: Colors.deepPurpleAccent,
                         onTap: () {
                            ScaffoldMessenger.of(context).showSnackBar(
-                             const SnackBar(content: Text('Total recolectado por Stripe/PayPal antes de comisiones y premios.'))
+                             SnackBar(content: Text(AppLocalizations.of(context)!.adminStatGrossIncomeDesc))
                            );
                         },
                       ),
                     if (isDark || player?.isAdmin == true)
                       _SummaryCard(
-                        title: "Solicitudes Pendientes",
+                        title: AppLocalizations.of(context)!.adminStatPendingRequests,
                         value: _pendingRequests,
                         color: Colors.orangeAccent,
                         onTap: () {
                           // Buscar el índice de 'Competencias' o 'Solicitudes' en la lista filtrada
-                          final idx = widget.moduleTitles.indexWhere((t) => t == 'Solicitudes' || t == 'Competencias');
+                          final idx = widget.moduleTitles.indexWhere((t) => t == AppLocalizations.of(context)!.adminGameRequests || t == AppLocalizations.of(context)!.adminCompetitions);
                           if (idx != -1) widget.onNavigate?.call(idx);
                         },
                       ),
@@ -607,15 +630,15 @@ class _MinigamesListView extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final List<Map<String, dynamic>> minigames = [
       {
-        'title': 'Secuencia de Memoria',
-        'subtitle': 'Juego tipo Simon Dice con colores neón.',
+        'title': AppLocalizations.of(context)!.adminMinigameMemoryTitle,
+        'subtitle': AppLocalizations.of(context)!.adminMinigameMemorySubtitle,
         'icon': Icons.psychology,
         'color': Colors.cyanAccent,
         'screen': const SequenceConfigScreen(),
       },
       {
-        'title': 'Cócteles de Neón',
-        'subtitle': 'Mezcla de sabores y colores en el bar.',
+        'title': AppLocalizations.of(context)!.adminMinigameCocktailTitle,
+        'subtitle': AppLocalizations.of(context)!.adminMinigameCocktailSubtitle,
         'icon': Icons.local_bar,
         'color': Colors.pinkAccent,
         'screen': const DrinkMixerConfigScreen(),
@@ -628,14 +651,14 @@ class _MinigamesListView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Configuración de Minijuegos",
+            AppLocalizations.of(context)!.adminMinigamesTitle,
             style: TextStyle(
                 color: Theme.of(context).textTheme.bodyLarge?.color, 
                 fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
           Text(
-            "Prueba y ajusta los parámetros de los desafíos del juego.",
+            AppLocalizations.of(context)!.adminMinigamesSubtitle,
             style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color, fontSize: 16),
           ),
           const SizedBox(height: 30),

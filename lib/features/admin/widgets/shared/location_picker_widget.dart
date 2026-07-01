@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 import 'package:latlong2/latlong.dart' as latlng;
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
@@ -94,12 +95,12 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
         final response = await http.get(url);
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
-          return data['display_name'] ?? 'Ubicación seleccionada';
+          return data['display_name'] ?? 'Selected location';
         } else {
-          return 'Ubicación seleccionada';
+          return 'Selected location';
         }
       } catch (_) {
-        return 'Ubicación seleccionada';
+        return 'Selected location';
       }
   }
 
@@ -234,7 +235,7 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                         controller: _searchController,
                         style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color, fontWeight: FontWeight.bold),
                         decoration: InputDecoration(
-                          hintText: 'Buscar dirección...',
+                          hintText: AppLocalizations.of(context)!.searchAddressHint,
                           hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
                           border: InputBorder.none,
                           prefixIcon: const Icon(Icons.location_searching_rounded, color: AppTheme.lGoldAction, size: 20),
@@ -350,9 +351,9 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                                         temp.longitude < -73.5 ||
                                         temp.longitude > -59.5) {
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
+                                        SnackBar(
                                           content: Text(
-                                              '⚠️ Por favor selecciona una ubicación dentro de Venezuela'),
+                                              '⚠️ ${AppLocalizations.of(context)!.selectLocationWithinCountryError}'),
                                           backgroundColor: Colors.red,
                                         ),
                                       );
@@ -362,8 +363,8 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                                     Navigator.of(context).pop();
                                   },
                                   icon: const Icon(Icons.check_circle_rounded, color: Colors.white),
-                                  label: const Text('SELECCIONAR ESTA UBICACIÓN', 
-                                    style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
+                                  label: Text(AppLocalizations.of(context)!.locationSelectThisLocation,
+                                    style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: AppTheme.lGoldAction,
                                     foregroundColor: Colors.white,
@@ -415,7 +416,7 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
           ),
           onPressed: _selectLocationOnMap,
           icon: const Icon(Icons.map_rounded),
-          label: const Text('SELECCIONAR UBICACIÓN', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5)),
+          label: Text(AppLocalizations.of(context)!.locationSelectLocation, style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5)),
         ),
         if (_pickedLocation != null && _pickedAddress != null)
           Padding(
@@ -426,7 +427,7 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Ubicación: $_pickedAddress',
+                    AppLocalizations.of(context)!.locationSelectedAddress(_pickedAddress!),
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
                         fontSize: 13,

@@ -7,6 +7,8 @@ import '../services/betting_service.dart';
 import 'package:intl/intl.dart';
 import '../../../shared/widgets/coin_image.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 class SpectatorBettingPotWidget extends StatefulWidget {
   final String eventId;
 
@@ -57,9 +59,9 @@ class _SpectatorBettingPotWidgetState extends State<SpectatorBettingPotWidget> {
         showDialog(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Debug Info'),
+            title: Text(AppLocalizations.of(context)!.debugInfo),
             content: SingleChildScrollView(child: Text(response.toString())),
-            actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK'))],
+            actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.okButton))],
           ),
         );
       }
@@ -107,9 +109,9 @@ class _SpectatorBettingPotWidgetState extends State<SpectatorBettingPotWidget> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        "POTE DE APUESTAS",
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.bettingPotTitle.toUpperCase(),
+                        style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,

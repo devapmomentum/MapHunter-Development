@@ -297,8 +297,14 @@ serve(async (req: Request) => {
             .from('events')
             .insert({
                 id: eventId,
-                title: `⚡ Competencia Online #${new Date().getTime().toString().slice(-4)}`,
-                description: '¡Demuestra tu habilidad!',
+                title: {
+                    es: `⚡ Competencia Online #${new Date().getTime().toString().slice(-4)}`,
+                    en: `⚡ Online Competition #${new Date().getTime().toString().slice(-4)}`
+                },
+                description: {
+                    es: '¡Demuestra tu habilidad!',
+                    en: 'Show your skills!'
+                },
                 image_url: 'https://shxbfwdapwbizxspicai.supabase.co/storage/v1/object/public/logos/default_event_logo.png',
                 location_name: 'Online',
                 latitude: 0,
@@ -307,7 +313,10 @@ serve(async (req: Request) => {
                 date: eventDate.toISOString(),
                 max_participants: playerCount,
                 pin: pin,
-                clue: '🏆 ¡Felicidades! Has completado el circuito online.',
+                clue: {
+                    es: '🏆 ¡Felicidades! Has completado el circuito online.',
+                    en: '🏆 Congratulations! You have completed the online circuit.'
+                },
                 type: 'online',
                 entry_fee: entryFee,
                 status: 'pending',   // ← starts pending; activated by auto_start_online_event RPC
@@ -390,7 +399,7 @@ serve(async (req: Request) => {
         // 5. Create Clues (Minigames)
         const clues = selectedPuzzles.map((puzzle, index) => ({
             event_id: eventId,
-            title: `Minijuego ${index + 1}`,
+            title: `Mission ${index + 1}`,
             description: 'Supera el desafío para avanzar',
             type: 'minigame',
             puzzle_type: puzzle,

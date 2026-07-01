@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 import '../models/story_data.dart';
@@ -26,20 +27,20 @@ class _StoryIntroScreenState extends State<StoryIntroScreen>
   int _currentPage = 0;
   final PageController _pageController = PageController();
   
-  final List<StoryPage> _storyPages = [
-    StoryPage(
-      title: 'Protocolo Asthoria',
-      subtitle: 'El Salto del Tiempo',
-      description:
-          'Año 2412. Te despiertas en una ciudad de neón y metal frío. No recuerdas cómo llegaste aquí, pero tu armadura de caballero desentona con las pantallas holográficas que te rodean.\n\nUn anciano que se hace llamar "El Arquitecto" te contacta por un visor: un experimento de alquimia prohibida te lanzó al futuro.\n\nPara volver a tu hogar en el Reino de Asthoria, debes localizar 9 Fallas Temporales (códigos QR) y extraer su energía a través de simulaciones de datos.',
-      icon: Icons.auto_stories,
-      gradient: [const Color(0xFF6366F1), const Color(0xFF8B5CF6)],
-    ),
-  ];
+  late final List<StoryPage> _storyPages;
 
   @override
   void initState() {
     super.initState();
+    _storyPages = [
+      StoryPage(
+        title: AppLocalizations.of(context)!.storyTitle,
+        subtitle: AppLocalizations.of(context)!.storySubtitle,
+        description: AppLocalizations.of(context)!.storyDescription,
+        icon: Icons.auto_stories,
+        gradient: [const Color(0xFF6366F1), const Color(0xFF8B5CF6)],
+      ),
+    ];
     
     _mainController = AnimationController(
       vsync: this,
@@ -168,7 +169,7 @@ class _StoryIntroScreenState extends State<StoryIntroScreen>
                           onPressed: _skipIntro,
                           icon: Icon(Icons.skip_next, color: Colors.white70),
                           label: Text(
-                            'Saltar',
+                            AppLocalizations.of(context)!.skipButton,
                             style: TextStyle(color: Colors.white70),
                           ),
                         ),
@@ -225,7 +226,7 @@ class _StoryIntroScreenState extends State<StoryIntroScreen>
                           ElevatedButton.icon(
                             onPressed: _previousPage,
                             icon: const Icon(Icons.arrow_back),
-                            label: const Text('Anterior'),
+                            label: Text(AppLocalizations.of(context)!.previousButton),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.white24,
                               foregroundColor: Colors.white,
@@ -245,8 +246,8 @@ class _StoryIntroScreenState extends State<StoryIntroScreen>
                               ? Icons.play_arrow
                               : Icons.arrow_forward),
                           label: Text(_currentPage == _storyPages.length - 1
-                              ? 'COMENZAR'
-                              : 'SIGUIENTE'),
+                              ? AppLocalizations.of(context)!.startButton
+                              : AppLocalizations.of(context)!.nextButton.toUpperCase()),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.primaryPurple,
                             foregroundColor: Colors.white,

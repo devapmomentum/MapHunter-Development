@@ -10,6 +10,7 @@ class MerchandiseProvider extends ChangeNotifier {
   List<MerchandiseRedemption> _adminRedemptions = [];
   bool _isLoading = false;
   String? _error;
+  String _locale = 'es';
 
   MerchandiseProvider(this._service);
 
@@ -21,24 +22,27 @@ class MerchandiseProvider extends ChangeNotifier {
   String? get error => _error;
 
   List<MerchandiseItem> getItemsByCategory(String category) {
-    if (category.toLowerCase() == 'todos') return _items;
-    return _items.where((item) => item.category.toLowerCase() == category.toLowerCase()).toList();
+    final lower = category.toLowerCase();
+    if (lower == 'todos' || lower == 'all' || lower == '') return _items;
+    return _items.where((item) => item.category.toLowerCase() == lower).toList();
   }
 
   List<String> get categories {
-    final Set<String> cats = {'Todos'};
+    final allLabel = _locale == 'en' ? 'All' : 'Todos';
+    final Set<String> cats = {allLabel};
     for (var item in _items) {
-      cats.add(item.category);
+      if (item.category.isNotEmpty) cats.add(item.category);
     }
     return cats.toList();
   }
 
   // --- ACTIONS ---
 
-  Future<void> loadItems({bool includeUnavailable = false}) async {
+  Future<void> loadItems({bool includeUnavailable = false, String locale = 'es'}) async {
+    _locale = locale;
     _setLoading(true);
     try {
-      _items = await _service.getItems(includeUnavailable: includeUnavailable);
+      _items = await _service.getItems(includeUnavailable: includeUnavailable, locale: locale);
       _error = null;
     } catch (e) {
       _error = e.toString();

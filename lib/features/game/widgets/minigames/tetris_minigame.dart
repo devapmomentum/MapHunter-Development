@@ -8,6 +8,7 @@ import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'game_over_overlay.dart';
 import '../../../mall/screens/mall_screen.dart';
@@ -424,7 +425,7 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
   void _gameOver() {
     _timer?.cancel();
     setState(() => _isGameOver = true);
-    _loseLife("El juego ha terminado.");
+    _loseLife(AppLocalizations.of(context)!.gameOverReason);
   }
 
   void _winGame() {
@@ -444,13 +445,13 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
+            title: AppLocalizations.of(context)!.failedTitle,
             message: "$reason",
             retry: true,
             showShop: false);
@@ -658,10 +659,10 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                                 ),
                                 child: Column(
                                   children: [
-                                    const FittedBox(
+                                    FittedBox(
                                       fit: BoxFit.scaleDown,
-                                      child: Text("META",
-                                          style: TextStyle(
+                                      child: Text(AppLocalizations.of(context)!.goalLabelShort,
+                                          style: const TextStyle(
                                               color: AppTheme.accentGold,
                                               fontSize: 12,
                                               fontWeight: FontWeight.bold)),
@@ -690,7 +691,7 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                                 padding: const EdgeInsets.all(4),
                                 child: Column(
                                   children: [
-                                    const Text("NEXT",
+                                    Text(AppLocalizations.of(context)!.nextLabel,
                                         style: TextStyle(
                                             color: Colors.white38,
                                             fontSize: 8,
@@ -718,9 +719,9 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                 // Mantenerlos como opción secundaria o para accesibilidad
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: const Text(
-                    "Desliza para mover • Toca para rotar",
-                    style: TextStyle(
+                  child: Text(
+                    AppLocalizations.of(context)!.tetrisControlsInstructions,
+                    style: const TextStyle(
                       color: Colors.white54,
                       fontSize: 12,
                       letterSpacing: 1.0,
@@ -775,8 +776,8 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

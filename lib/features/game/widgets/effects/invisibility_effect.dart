@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'effect_timer.dart';
 
 class InvisibilityEffect extends StatelessWidget {
@@ -48,7 +49,7 @@ class InvisibilityEffect extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            'MODO INVISIBLE',
+                            AppLocalizations.of(context)!.invisibilityMode,
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.9),
                               fontSize: 12,

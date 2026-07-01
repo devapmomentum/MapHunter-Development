@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class LifeStealEffect extends StatefulWidget {
   final String casterName;
@@ -114,19 +115,19 @@ class _LifeStealEffectState extends State<LifeStealEffect>
                                   ),
                                 ),
                                 const SizedBox(height: 8),
-                                const Text(
-                                  '¡TE HA ROBADO UNA VIDA!',
-                                  style: TextStyle(
-                                    color: Colors.redAccent,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 3,
-                                    decoration: TextDecoration.none,
-                                    shadows: [
-                                      Shadow(color: Colors.black, blurRadius: 4),
-                                    ],
+                                  Text(
+                                    AppLocalizations.of(context)!.lifeStolenFromYou,
+                                    style: const TextStyle(
+                                      color: Colors.redAccent,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 3,
+                                      decoration: TextDecoration.none,
+                                      shadows: [
+                                        Shadow(color: Colors.black, blurRadius: 4),
+                                      ],
+                                    ),
                                   ),
-                                ),
                               ],
                             ),
                           ),

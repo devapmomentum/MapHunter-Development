@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 import '../../features/game/models/i_targetable.dart';
 
 class Player implements ITargetable {
@@ -286,21 +288,46 @@ class Player implements ITargetable {
     }
   }
 
-  /// Returns the profession name in Spanish for UI display.
-  String get localizedProfession {
-    switch (profession.toLowerCase()) {
-      case 'novice':
-        return 'Novato';
-      case 'speedrunner':
-        return 'Velocista';
-      case 'warrior':
-        return 'Guerrero';
-      case 'strategist':
-        return 'Estratega';
-      case 'balanced':
-        return 'Equilibrado / Versátil';
-      default:
-        return profession;
+  /// Returns the profession name localized for UI display.
+  String getLocalizedProfession(BuildContext context) {
+    // We try to use AppLocalizations if available
+    try {
+      final l10n = AppLocalizations.of(context)!;
+      switch (profession.toLowerCase()) {
+        case 'novice':
+        case 'novato':
+          return l10n.rankNovice;
+        case 'speedrunner':
+        case 'velocista':
+          return l10n.rankSpeedrunner;
+        case 'warrior':
+        case 'guerrero':
+          return l10n.rankWarrior;
+        case 'strategist':
+        case 'estratega':
+          return l10n.rankStrategist;
+        case 'balanced':
+        case 'equilibrado':
+          return l10n.rankBalanced;
+        default:
+          return profession;
+      }
+    } catch (_) {
+      // Fallback to Spanish if localizations not yet loaded
+      switch (profession.toLowerCase()) {
+        case 'novice':
+          return 'Novato';
+        case 'speedrunner':
+          return 'Velocista';
+        case 'warrior':
+          return 'Guerrero';
+        case 'strategist':
+          return 'Estratega';
+        case 'balanced':
+          return 'Equilibrado';
+        default:
+          return profession;
+      }
     }
   }
   

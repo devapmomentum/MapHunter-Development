@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import 'withdrawal_requests_management_screen.dart';
 import 'merchandise_redemptions_screen.dart';
+import '../../../l10n/app_localizations.dart';
 
 class OutflowManagementScreen extends StatefulWidget {
   const OutflowManagementScreen({super.key});
@@ -49,10 +50,10 @@ class _OutflowManagementScreenState extends State<OutflowManagementScreen> with 
             indicatorColor: goldColor,
             labelColor: goldColor,
             unselectedLabelColor: Colors.grey,
-            tabs: const [
+            tabs: [
               Tab(
                 icon: Icon(Icons.redeem),
-                text: 'Canjes Merch',
+                text: AppLocalizations.of(context)!.adminMerchRedemptionsTab,
               ),
             ],
           ),

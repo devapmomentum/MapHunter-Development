@@ -3,6 +3,7 @@ import 'dart:ui';
 import '../../core/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 import '../../features/auth/providers/player_provider.dart';
+import '../../l10n/app_localizations.dart';
 
 class TutorialStep {
   final String title;
@@ -171,9 +172,9 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                               Expanded(
                                 child: TextButton(
                                   onPressed: () => setState(() => _currentIndex--),
-                                    child: const Text(
-                                      'ATRÁS',
-                                      style: TextStyle(
+                                    child: Text(
+                                      AppLocalizations.of(context)!.back,
+                                      style: const TextStyle(
                                         color: Colors.white38, // Siempre blanco38 
                                         fontWeight: FontWeight.bold,
                                         fontSize: 12
@@ -207,7 +208,7 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                                   ),
                                   onPressed: _next,
                                   child: Text(
-                                    _currentIndex == widget.steps.length - 1 ? '¡LISTO PARA JUGAR!' : 'SIGUIENTE',
+                                    _currentIndex == widget.steps.length - 1 ? AppLocalizations.of(context)!.readyToPlay : AppLocalizations.of(context)!.next,
                                     style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1),
                                   ),
                                 ),
@@ -242,7 +243,7 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    'OMITIR TUTORIAL',
+                                    AppLocalizations.of(context)!.skipTutorial,
                                     style: TextStyle(
                                       color: AppTheme.accentGold.withOpacity(0.5),
                                       fontSize: 10,

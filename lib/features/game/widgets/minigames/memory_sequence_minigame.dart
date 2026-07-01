@@ -9,6 +9,7 @@ import '../../utils/minigame_logic_helper.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
 import '../../../mall/screens/mall_screen.dart';
@@ -52,7 +53,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
     const Color(0xFFFF3D00), // Orange (4)
   ];
 
-  String _statusMessage = 'ESPERANDO...';
+  String _statusMessage = '';
 
   // Overlay State
   bool _showOverlay = false;
@@ -119,7 +120,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
 
   void _handleTimeOut() {
     _stopTimer();
-    _loseLife("¡Tiempo agotado!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _startGame() {
@@ -128,7 +129,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
       _isGameActive = true;
       _sequence = [];
       _playerInput = [];
-      _statusMessage = 'MEMORIZA...';
+      _statusMessage = AppLocalizations.of(context)!.memorizeLabel;
     });
     _nextRound();
   }
@@ -146,7 +147,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
     setState(() {
       _playerInput = [];
       _isPlayerTurn = false;
-      _statusMessage = 'OBSERVA';
+      _statusMessage = AppLocalizations.of(context)!.observeLabel;
       _sequence.add(nextVal);
     });
     _playSequence();
@@ -174,7 +175,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
     if (!mounted || _isGameOver) return;
     setState(() {
       _isPlayerTurn = true;
-      _statusMessage = 'TU TURNO';
+      _statusMessage = AppLocalizations.of(context)!.yourTurnLabel;
     });
   }
 
@@ -198,7 +199,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
         _handleRoundSuccess();
       }
     } else {
-      _loseLife("Secuencia Incorrecta.");
+      _loseLife(AppLocalizations.of(context)!.wrongSequenceReason);
     }
   }
 
@@ -215,7 +216,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
     
     setState(() {
       _isPlayerTurn = false;
-      _statusMessage = '¡BIEN!';
+      _statusMessage = AppLocalizations.of(context)!.goodJobLabel;
     });
 
     if (_sequence.length >= _currentDifficulty) {
@@ -229,7 +230,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
 
   void _handleGiveUp() {
     _stopTimer();
-    _loseLife("Te has rendido.");
+    _loseLife(AppLocalizations.of(context)!.surrenderReason);
   }
 
   void _loseLife(String reason) async {
@@ -249,13 +250,13 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
+            title: AppLocalizations.of(context)!.failedTitle,
             message: "$reason",
             retry: true,
             showShop: false);
@@ -280,7 +281,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
                   children: [
                     // LEVEL
                     Text(
-                      "NIVEL ${_sequence.length}/$_currentDifficulty",
+                      "${AppLocalizations.of(context)!.levelLabelShort} ${_sequence.length}/$_currentDifficulty",
                       style: TextStyle(
                           color: Colors.white.withOpacity(0.5),
                           fontSize: 10,
@@ -290,7 +291,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
 
                     // STATUS TEXT
                     Text(
-                      _isPlayerTurn ? "TU TURNO" : "MEMORIZA",
+                      _isPlayerTurn ? AppLocalizations.of(context)!.yourTurnLabel : AppLocalizations.of(context)!.memorizeLabel,
                       style: TextStyle(
                         color: _isPlayerTurn
                             ? Colors.greenAccent
@@ -378,7 +379,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
                       setState(() {
                         _canRetry = true;
                         _showShopButton = false;
-                        _overlayMessage = "¡Vidas recargadas!";
+                        _overlayMessage = AppLocalizations.of(context)!.livesObtained;
                       });
                     }
                   }

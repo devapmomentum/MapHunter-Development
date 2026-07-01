@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../models/clue.dart';
@@ -208,7 +209,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
       if (_secondsRemaining > 0) {
         setState(() => _secondsRemaining--);
       } else {
-        _loseGlobalLife("¡Se acabó el tiempo!", isTimeOut: true);
+        _loseGlobalLife(AppLocalizations.of(context)!.timeUp, isTimeOut: true);
       }
     });
   }
@@ -281,19 +282,19 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
         newHead.x >= cols ||
         newHead.y < 0 ||
         newHead.y >= rows) {
-      _handleCrash("¡Chocaste con la pared!");
+      _handleCrash(AppLocalizations.of(context)!.hitWall);
       return;
     }
 
     // Colisión a sí mismo
     if (_snake.contains(newHead)) {
-      _handleCrash("¡Te mordiste la cola!");
+      _handleCrash(AppLocalizations.of(context)!.hitSelf);
       return;
     }
 
     // Colisión Obstáculos
     if (_obstacles.contains(newHead)) {
-      _handleCrash("¡Chocaste con una roca!");
+      _handleCrash(AppLocalizations.of(context)!.hitRock);
       return;
     }
 
@@ -317,10 +318,10 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
           _startGameLoop(); // Reinicia el loop con la nueva velocidad
 
           // Feedback visual
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text("¡MODO TURBO ACTIVADO! 🍊💨"),
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(AppLocalizations.of(context)!.turboModeActivated),
             backgroundColor: Colors.deepOrange,
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
           ));
         }
 
@@ -348,8 +349,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
         ScaffoldMessenger.of(context)
             .hideCurrentSnackBar(); // Hide previous if any
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(
-              "¡Choque! Intentos restantes: ${_crashAllowance - 1}. Reiniciando..."),
+          content: Text(AppLocalizations.of(context)!.crashAttemptsLeft((_crashAllowance - 1).toString())),
           duration: const Duration(milliseconds: 1000),
           backgroundColor: AppTheme.warningOrange,
         ));
@@ -384,7 +384,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
       });
 
       if (_crashAllowance <= 0) {
-        _loseGlobalLife("¡Agotaste tus intentos!");
+        _loseGlobalLife(AppLocalizations.of(context)!.outOfAttempts);
       } else {
         debugPrint("Scheduling restart...");
         // Resume loop after delay
@@ -427,13 +427,13 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfGlobalLives,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
+            title: AppLocalizations.of(context)!.failedTitle,
             message: "$reason",
             retry: true,
             showShop: false);
@@ -770,8 +770,8 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../game/providers/event_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../game/models/event.dart';
+import '../../../l10n/app_localizations.dart';
 import 'competition_detail_screen.dart';
 
 class CompetitionsManagementScreen extends StatefulWidget {
@@ -42,27 +43,28 @@ class _CompetitionsManagementScreenState
   }
 
   Future<void> _deleteEvent(GameEvent event) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text('Eliminar Competencia',
+        title: Text(l10n.adminDeleteEventConfirmTitle,
             style: TextStyle(
                 color: Theme.of(context).textTheme.displayLarge?.color)),
         content: Text(
-          '¿Estás seguro de que deseas eliminar "${event.title}"?\n\nEsta acción no se puede deshacer.',
+          l10n.adminDeleteEventConfirmDesc(event.getLocalizedTitle(Localizations.localeOf(context).languageCode)),
           style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Eliminar',
+            child: Text(l10n.delete,
                 style:
-                    TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                    const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -74,14 +76,14 @@ class _CompetitionsManagementScreenState
             .deleteEvent(event.id);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-                content: Text('Competencia eliminada correctamente')),
+            SnackBar(
+                content: Text(AppLocalizations.of(context)!.adminDeleteEventSuccess)),
           );
         }
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error al eliminar: $e')),
+            SnackBar(content: Text(AppLocalizations.of(context)!.adminDeleteEventError(e.toString()))),
           );
         }
       }
@@ -136,7 +138,7 @@ class _CompetitionsManagementScreenState
               children: [
                 Expanded(
                   child: Text(
-                    "Gestionar Competencias",
+                    AppLocalizations.of(context)!.adminManageCompetitionsTitle,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -164,7 +166,7 @@ class _CompetitionsManagementScreenState
               child: Row(
                 children: [
                   _buildFilterChip(
-                    label: 'En Curso',
+                    label: AppLocalizations.of(context)!.adminStatusInProgress,
                     isActive: _selectedFilter == 'active',
                     onTap: () => setState(() => _selectedFilter = 'active'),
                     activeColor: AppTheme.lGoldAction,
@@ -172,7 +174,7 @@ class _CompetitionsManagementScreenState
                   ),
                   const SizedBox(width: 12),
                   _buildFilterChip(
-                    label: 'Por Comenzar',
+                    label: AppLocalizations.of(context)!.adminStatusUpcoming,
                     isActive: _selectedFilter == 'pending',
                     onTap: () => setState(() => _selectedFilter = 'pending'),
                     activeColor: Colors.blueAccent,
@@ -180,7 +182,7 @@ class _CompetitionsManagementScreenState
                   ),
                   const SizedBox(width: 12),
                   _buildFilterChip(
-                    label: 'Finalizados',
+                    label: AppLocalizations.of(context)!.adminStatusFinished,
                     isActive: _selectedFilter == 'completed',
                     onTap: () => setState(() => _selectedFilter = 'completed'),
                     activeColor: Colors.grey,
@@ -213,7 +215,7 @@ class _CompetitionsManagementScreenState
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyLarge?.color),
                     decoration: InputDecoration(
-                      labelText: 'Tipo de evento',
+                      labelText: AppLocalizations.of(context)!.adminFilterEventType,
                       labelStyle: TextStyle(
                           color: Theme.of(context)
                               .textTheme
@@ -223,18 +225,18 @@ class _CompetitionsManagementScreenState
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                     ),
-                    items: const [
+                    items: [
                       DropdownMenuItem(
                         value: 'all',
-                        child: Text('Todos'),
+                        child: Text(AppLocalizations.of(context)!.adminFilterAll),
                       ),
                       DropdownMenuItem(
                         value: 'online',
-                        child: Text('Online'),
+                        child: Text(AppLocalizations.of(context)!.adminFilterOnline),
                       ),
                       DropdownMenuItem(
                         value: 'on_site',
-                        child: Text('Presencial'),
+                        child: Text(AppLocalizations.of(context)!.adminFilterOnSite),
                       ),
                     ],
                     onChanged: (value) {
@@ -256,7 +258,7 @@ class _CompetitionsManagementScreenState
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyLarge?.color),
                     decoration: InputDecoration(
-                      hintText: 'Buscar por título...',
+                      hintText: AppLocalizations.of(context)!.adminSearchHint,
                       hintStyle: TextStyle(
                           color: Theme.of(context)
                               .textTheme
@@ -311,7 +313,7 @@ class _CompetitionsManagementScreenState
                                     ?.withOpacity(0.3)),
                             const SizedBox(height: 16),
                             Text(
-                              "No hay competencias con esos filtros",
+                              AppLocalizations.of(context)!.adminNoCompetitionsFound,
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
@@ -364,7 +366,9 @@ class _CompetitionsManagementScreenState
                                     ),
                                   ),
                                   title: Text(
-                                    event.title,
+                                    event.getLocalizedTitle(
+                                        Localizations.localeOf(context)
+                                            .languageCode),
                                     style: TextStyle(
                                       color: Theme.of(context)
                                           .textTheme
@@ -395,7 +399,7 @@ class _CompetitionsManagementScreenState
                                             Expanded(
                                               child: Text(
                                                 event.locationName ??
-                                                    'Sin ubicación',
+                                                    AppLocalizations.of(context)!.adminNoLocation,
                                                   style: TextStyle(
                                                       color: Theme.of(context)
                                                           .textTheme
@@ -460,7 +464,7 @@ class _CompetitionsManagementScreenState
                                     icon: const Icon(Icons.delete_outline,
                                         color: Colors.redAccent),
                                     onPressed: () => _deleteEvent(event),
-                                    tooltip: "Eliminar Evento",
+                                    tooltip: AppLocalizations.of(context)!.adminDeleteEventConfirmTitle,
                                   ),
                                 ),
                                 Container(
@@ -494,8 +498,8 @@ class _CompetitionsManagementScreenState
                                     },
                                     icon:
                                         const Icon(Icons.visibility, size: 18),
-                                    label: const Text(
-                                        "Ver Detalles y Solicitudes"),
+                                    label: Text(
+                                        AppLocalizations.of(context)!.adminViewDetailsAndRequests),
                                     style: OutlinedButton.styleFrom(
                                       foregroundColor: AppTheme.lGoldAction,
                                       side: BorderSide(

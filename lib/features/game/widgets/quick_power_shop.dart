@@ -7,6 +7,7 @@ import '../../mall/models/power_item.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/game_provider.dart';
 import '../providers/power_interfaces.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Compact overlay that shows purchasable powers above the race tracker
 /// without covering the minigame area.
@@ -67,13 +68,13 @@ class _QuickPowerShopState extends State<QuickPowerShop>
       final eventId = gameProvider.currentEventId;
 
       if (eventId == null) {
-        _showSnack('Debes estar en un evento para comprar.');
+        _showSnack(AppLocalizations.of(context)!.mustBeInEventToBuy);
         return;
       }
 
       final coins = playerProvider.currentPlayer?.coins ?? 0;
       if (coins < item.cost) {
-        _showSnack('No tienes suficientes monedas.');
+        _showSnack(AppLocalizations.of(context)!.notEnoughCoins);
         return;
       }
 
@@ -98,9 +99,12 @@ class _QuickPowerShopState extends State<QuickPowerShop>
       }
 
       if (!mounted) return;
-      _showSnack('${item.icon} ${item.name} comprado', isSuccess: true);
+      _showSnack(
+          AppLocalizations.of(context)!
+              .itemPurchasedMsg(item.icon, item.getLocalizedName(context)),
+          isSuccess: true);
     } catch (e) {
-      if (mounted) _showSnack('Error: $e');
+      if (mounted) _showSnack('${AppLocalizations.of(context)!.errorTitle}: $e');
     } finally {
       if (mounted) {
         setState(() {
@@ -166,9 +170,9 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                       const Icon(Icons.storefront_rounded,
                           color: AppTheme.accentGold, size: 18),
                       const SizedBox(width: 6),
-                      const Text(
-                        'TIENDA RÁPIDA',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.quickShopTitle,
+                        style: const TextStyle(
                           color: AppTheme.accentGold,
                           fontSize: 12,
                           fontWeight: FontWeight.w900,
@@ -191,7 +195,7 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.monetization_on,
-                                        size: 14, color: Colors.amber),
+                                size: 14, color: Colors.amber),
                             const SizedBox(width: 4),
                             Text(
                               '$coins',
@@ -227,11 +231,11 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                 ),
                 // Items horizontal list
                 SizedBox(
-                  height: 95,
+                  height: 105,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 10),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                     itemCount: items.length,
                     separatorBuilder: (_, __) => const SizedBox(width: 6),
                     itemBuilder: (context, index) {
@@ -240,8 +244,7 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                       final int owned = (eventId != null && !isLife)
                           ? (playerProvider.getPowerCount(item.id, eventId))
                           : (isLife ? (gameProvider.lives) : 0);
-                      final bool atLimit =
-                          isLife ? owned >= 3 : owned >= 3;
+                      final bool atLimit = isLife ? owned >= 3 : owned >= 3;
                       final bool canAfford = coins >= item.cost;
                       final bool isBuying = _purchasingItemId == item.id;
 
@@ -301,9 +304,7 @@ class _QuickShopItem extends StatelessWidget {
             color: item.color.withOpacity(0.12),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: disabled
-                  ? Colors.white12
-                  : item.color.withOpacity(0.5),
+              color: disabled ? Colors.white12 : item.color.withOpacity(0.5),
               width: 1,
             ),
           ),
@@ -325,7 +326,7 @@ class _QuickShopItem extends StatelessWidget {
               const SizedBox(height: 2),
               // Name
               Text(
-                item.name,
+                item.getLocalizedName(context),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 8,
@@ -351,7 +352,7 @@ class _QuickShopItem extends StatelessWidget {
                     )
                   else ...[
                     const Icon(Icons.monetization_on,
-                                        size: 14, color: Colors.amber),
+                        size: 14, color: Colors.amber),
                     const SizedBox(width: 2),
                     Text(
                       '${item.cost}',

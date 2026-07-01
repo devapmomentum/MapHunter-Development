@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../shared/models/player.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
 import '../../mall/models/power_item.dart';
@@ -135,7 +136,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Inventario',
+                                        AppLocalizations.of(context)!.inventory,
                                         style: TextStyle(
                                           color: currentText,
                                           fontSize: 28,
@@ -313,7 +314,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                                 .canActivateDefensePower(
                                                     itemDef.id)) {
                                               isDisabled = true;
-                                              disabledLabel = 'Defensa en uso';
+                                              disabledLabel = AppLocalizations.of(context)!.defenseInUse;
                                             }
                                           }
                                         }
@@ -379,9 +380,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   targetStore = MallStore(
                     id: 'virtual_global',
                     eventId: eventId,
-                    name: 'Tienda Global',
+                    name: AppLocalizations.of(context)!.globalStoreName,
                     description:
-                        'Catálogo de poderes disponibles para el evento online.',
+                        AppLocalizations.of(context)!.globalStoreDesc,
                     imageUrl: 'asset/images/personajesgrupal.png',
                     qrCodeData: 'SKIP_QR',
                     products: [],
@@ -397,7 +398,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 }
               } catch (e) {
                 if (mounted) {
-                  _showSnackBar('Error cargando tienda: $e', Colors.red);
+                  _showSnackBar('${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.errorLoadingStore}: $e', Colors.red);
                 }
               } finally {
                 if (mounted) setState(() => _isLoading = false);
@@ -409,8 +410,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
             }
           },
           label: Text(Provider.of<AppModeProvider>(context).isStoreOnline
-              ? 'Mall'
-              : 'Ir al Mall'),
+              ? AppLocalizations.of(context)!.mall
+              : AppLocalizations.of(context)!.goToMall),
           icon: const Icon(Icons.store),
           backgroundColor: AppTheme.accentGold,
           foregroundColor:
@@ -451,8 +452,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
         if (myGamePlayerId == null || myGamePlayerId.isEmpty) {
           showGameSnackBar(
             context,
-            title: 'Sin gamePlayerId',
-            message: 'Aún no entras al evento activo',
+            title: AppLocalizations.of(context)!.noGamePlayerIdTitle,
+            message: AppLocalizations.of(context)!.noGamePlayerIdMessage,
             isError: true,
           );
           return;
@@ -461,7 +462,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         await _executePower(
           item,
           myGamePlayerId,
-          'todos los rivales',
+          AppLocalizations.of(context)!.allRivals,
           isOffensive: true,
           effectProvider: effectProvider,
           gameProvider: gameProvider,
@@ -471,8 +472,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
         if (!mounted) return; // Prevent context usage after dispose
         showGameSnackBar(
           context,
-          title: 'Error',
-          message: 'Error enviando Pantalla Borrosa: $e',
+          title: AppLocalizations.of(context)!.errorTitle,
+          message: AppLocalizations.of(context)!.errorSendingBlur(e.toString()),
           isError: true,
         );
       }
@@ -524,8 +525,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
         if (rivals.isEmpty) {
           showGameSnackBar(context,
-              title: 'Sin Víctimas',
-              message: 'No hay otros jugadores disponibles para sabotear.',
+              title: AppLocalizations.of(context)!.noVictimsTitle,
+              message: AppLocalizations.of(context)!.noVictimsMessage,
               isError: true);
           return;
         }
@@ -549,11 +550,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.all(16.0),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
                   child: Text(
-                    'SELECCIONA TU VÍCTIMA',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.selectYourVictim,
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
@@ -616,8 +617,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
                           final targetGp = rival.gamePlayerId;
                           if (targetGp == null || targetGp.isEmpty) {
                             showGameSnackBar(context,
-                                title: 'Sin gamePlayerId',
-                                message: 'El rival no tiene gamePlayerId',
+                                title: AppLocalizations.of(context)!.noGamePlayerIdTitle,
+                                message: AppLocalizations.of(context)!.rivalNoGamePlayerId,
                                 isError: true);
                             return;
                           }
@@ -641,20 +642,20 @@ class _InventoryScreenState extends State<InventoryScreen> {
       } catch (e) {
         debugPrint("Error cargando rivales: $e");
         showGameSnackBar(context,
-            title: 'Error',
-            message: 'Error cargando rivales: $e',
+            title: AppLocalizations.of(context)!.errorTitle,
+            message: '${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.loadingRivalsError}: $e',
             isError: true);
       }
     } else {
       // --- MODO DEFENSA/BUFF: USAR EN MÍ MISMO ---
       if (myGamePlayerId == null || myGamePlayerId.isEmpty) {
         showGameSnackBar(context,
-            title: 'Sin gamePlayerId',
-            message: 'Aún no entras al evento activo',
+            title: AppLocalizations.of(context)!.noGamePlayerIdTitle,
+            message: AppLocalizations.of(context)!.noGamePlayerIdMessage,
             isError: true);
         return;
       }
-      _executePower(item, myGamePlayerId, "Mí mismo",
+      _executePower(item, myGamePlayerId, AppLocalizations.of(context)!.myself,
           isOffensive: false,
           effectProvider: effectProvider,
           gameProvider: gameProvider);
@@ -723,8 +724,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(isOffensive
-              ? '¡Ataque enviado correctamente a $targetName!'
-              : '¡${item.name} activado correctamente!'),
+              ? AppLocalizations.of(context)!.attackSentTo(targetName)
+              : AppLocalizations.of(context)!.powerActivated(item.name)),
           backgroundColor: AppTheme.successGreen,
           behavior: SnackBarBehavior.floating,
         ),
@@ -740,22 +741,22 @@ class _InventoryScreenState extends State<InventoryScreen> {
           "InventoryScreen: Ataque bloqueado, suprimiendo error genérico.");
     } else if (result == PowerUseResult.gameFinished) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-              '⚠️ No puedes usar poderes porque ya terminaste la carrera.'),
+              AppLocalizations.of(context)!.cannotUsePowerFinished),
           backgroundColor: Colors.grey,
         ),
       );
     } else if (result == PowerUseResult.targetFinished) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('⚠️ El objetivo ya terminó la carrera.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.targetFinished),
           backgroundColor: Colors.grey,
         ),
       );
     } else {
       final errorMsg = playerProvider.lastPowerError ??
-          'Error: No se pudo usar el objeto (¿Sin munición o error de conexión?)';
+          AppLocalizations.of(context)!.errorUsingItem;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(errorMsg),
@@ -777,7 +778,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            'Inventario vacío',
+            AppLocalizations.of(context)!.emptyInventory,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               color: AppTheme.accentGold,
               fontWeight: FontWeight.bold,
@@ -791,9 +792,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          const Text(
-            'Visita La Tiendita para comprar poderes',
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.visitStoreToBuy,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -805,7 +807,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ),
               ],
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -885,8 +886,10 @@ class _AttackSuccessDialogState extends State<_AttackSuccessDialog>
                     color: Colors.transparent,
                     child: Text(
                       widget.item == null
-                          ? '¡ATAQUE ENVIADO!'
-                          : '¡${widget.item!.id == "extra_life" || widget.item!.id == "shield" ? "USADO" : "LANZADO"}!',
+                          ? AppLocalizations.of(context)!.attackSent
+                          : (widget.item!.id == "extra_life" || widget.item!.id == "shield" 
+                              ? AppLocalizations.of(context)!.usedLabel 
+                              : AppLocalizations.of(context)!.launchedLabel),
                       style: const TextStyle(
                         color: AppTheme.accentGold,
                         fontSize: 20,
@@ -901,7 +904,7 @@ class _AttackSuccessDialogState extends State<_AttackSuccessDialog>
                     child: Text(
                       widget.targetName.isEmpty
                           ? ''
-                          : 'Objetivo: ${widget.targetName}',
+                          : AppLocalizations.of(context)!.targetLabel(widget.targetName),
                       style: const TextStyle(color: Colors.white, fontSize: 10),
                     ),
                   ),

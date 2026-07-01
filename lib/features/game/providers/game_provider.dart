@@ -115,6 +115,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
   List<Map<String, dynamic>> _minigameChronologicalEvents = [];
   List<Map<String, dynamic>> _minigameEmojiMovies = [];
   bool _isMinigameDataLoading = false;
+  String? _minigameDataLocale;
 
   // New: Sponsor Pool & Rotation
   Sponsor? _currentSponsor;
@@ -256,6 +257,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
     _minigameChronologicalEvents = [];
     _minigameEmojiMovies = [];
     _isMinigameDataLoading = false;
+    _minigameDataLocale = null;
     _currentSponsor = null;
     _sponsorRotation.reset();
     _currentUserId = null;
@@ -1029,8 +1031,9 @@ class GameProvider extends ChangeNotifier implements IResettable {
   }
 
   /// Carga los datos de los minijuegos desde Supabase si no han sido cargados.
-  Future<void> loadMinigameData() async {
+  Future<void> loadMinigameData({String locale = 'es'}) async {
     if (_isMinigameDataLoading) return;
+    if (_minigameDataLocale == locale && _minigameTFStatements.isNotEmpty) return;
 
     _isMinigameDataLoading = true;
     notifyListeners();
@@ -1038,15 +1041,16 @@ class GameProvider extends ChangeNotifier implements IResettable {
     try {
       final results = await Future.wait([
         _gameService.fetchMinigameCapitals(),
-        _gameService.fetchMinigameTrueFalse(),
-        _gameService.fetchMinigameChronologicalOrder(),
-        _gameService.fetchMinigameEmojiMovies(),
+        _gameService.fetchMinigameTrueFalse(locale),
+        _gameService.fetchMinigameChronologicalOrder(locale),
+        _gameService.fetchMinigameEmojiMovies(locale),
       ]);
 
       _minigameCapitals = (results[0] as List).map((e) => Map<String, String>.from(e as Map)).toList();
       _minigameTFStatements = (results[1] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
       _minigameChronologicalEvents = (results[2] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
       _minigameEmojiMovies = (results[3] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      _minigameDataLocale = locale;
 
       debugPrint(
           'GameProvider: Loaded ${_minigameCapitals.length} capitals, ${_minigameTFStatements.length} TF statements, ${_minigameChronologicalEvents.length} chrono events, and ${_minigameEmojiMovies.length} movie events.');

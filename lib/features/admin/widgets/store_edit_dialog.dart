@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 import '../../mall/models/mall_store.dart';
 import '../../mall/models/power_item.dart';
 import 'package:image_picker/image_picker.dart';
@@ -121,14 +122,15 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
       backgroundColor: Theme.of(context).cardTheme.color,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       title: Text(
           widget.isGlobalMode
-              ? 'Precios Globales'
-              : (widget.store == null ? 'Nueva Tienda' : 'Editar Tienda'),
+              ? l10n.storeGlobalPrices
+              : (widget.store == null ? l10n.storeNewStore : l10n.storeEditStore),
           style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color, fontWeight: FontWeight.bold)),
       content: SizedBox(
         width: 450,
@@ -169,7 +171,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                                 Icon(Icons.add_a_photo_rounded,
                                     size: 48, color: AppTheme.lGoldAction.withOpacity(0.5)),
                                 const SizedBox(height: 12),
-                                Text("Imagen de la Tienda",
+                                Text(l10n.storeImageLabel,
                                     style: TextStyle(
                                         color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5), 
                                         fontSize: 14,
@@ -184,14 +186,14 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                     initialValue: _name,
                     style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color, fontWeight: FontWeight.bold),
                     decoration: InputDecoration(
-                        labelText: 'Nombre de la Tienda',
+                        labelText: l10n.storeNameLabel,
                         labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6)),
                         prefixIcon: const Icon(Icons.store_rounded, color: AppTheme.lGoldAction),
                         filled: true,
                         fillColor: Theme.of(context).dividerColor.withOpacity(0.03),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                     ),
-                    validator: (v) => v!.isEmpty ? 'Por favor ingresa un nombre' : null,
+                    validator: (v) => v!.isEmpty ? l10n.storeEnterName : null,
                     onSaved: (v) => _name = v!,
                   ),
                   const SizedBox(height: 12),
@@ -200,7 +202,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                     style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
                     maxLines: 2,
                     decoration: InputDecoration(
-                        labelText: 'Descripción (Opcional)',
+                        labelText: l10n.storeDescriptionOptional,
                         labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6)),
                         prefixIcon: const Icon(Icons.description_rounded, color: AppTheme.lGoldAction),
                         filled: true,
@@ -217,8 +219,8 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                     const SizedBox(width: 10),
                     Text(
                         widget.isGlobalMode
-                            ? "PRECIOS POR DEFECTO"
-                            : "PRODUCTOS DISPONIBLES",
+                            ? l10n.storeDefaultPrices
+                            : l10n.storeAvailableProducts,
                         style: TextStyle(
                             color: Theme.of(context).textTheme.displayLarge?.color?.withOpacity(0.8), 
                             fontSize: 13,
@@ -250,7 +252,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                               )),
                           subtitle: Text(
-                              "Precio actual: ${_customCosts[item.id] ?? item.cost}  (Base: ${item.cost})",
+                              l10n.storeCurrentPrice(_customCosts[item.id] ?? item.cost, item.cost),
                               style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6), fontSize: 12)),
                           secondary: Container(
                             padding: const EdgeInsets.all(8),
@@ -286,7 +288,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                               keyboardType: TextInputType.number,
                               style: const TextStyle(color: AppTheme.lGoldAction, fontWeight: FontWeight.bold, fontSize: 16),
                               decoration: InputDecoration(
-                                labelText: widget.isSpectator ? 'Costo (Tréboles)' : 'Costo (Monedas)',
+                                labelText: widget.isSpectator ? l10n.storeCostClovers : l10n.storeCostCoins,
                                 labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5), fontSize: 12),
                                 isDense: true,
                                 prefixIcon: const Icon(Icons.monetization_on_rounded, color: AppTheme.lGoldAction, size: 18),
@@ -318,7 +320,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text("CANCELAR", style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6), fontWeight: FontWeight.bold))),
+            child: Text(l10n.cancel, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6), fontWeight: FontWeight.bold))),
         ElevatedButton(
           onPressed: _submit,
           style: ElevatedButton.styleFrom(
@@ -328,7 +330,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             elevation: 4,
           ),
-          child: const Text("GUARDAR CAMBIOS", style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
+          child: Text(l10n.storeSaveChanges, style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
         ),
       ],
     );

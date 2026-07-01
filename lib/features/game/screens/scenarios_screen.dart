@@ -8,6 +8,7 @@ import '../../../core/services/terms_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import 'dart:ui';
 import 'dart:async'; // Added back
@@ -111,13 +112,13 @@ class _ScenariosScreenState extends State<ScenariosScreen>
     final isDarkMode = playerProvider.isDarkMode;
 
     _showPremiumExitDialog(
-      title: '¿Qué deseas hacer?',
-      subtitle: 'Puedes cambiar de modo de juego o cerrar tu sesión.',
+      title: AppLocalizations.of(context)!.whatDoYouWantToDo,
+      subtitle: AppLocalizations.of(context)!.logoutOptionsDesc,
       isDarkMode: isDarkMode,
       options: [
         _DialogOption(
           icon: Icons.swap_horiz_rounded,
-          label: 'CAMBIAR MODO',
+          label: AppLocalizations.of(context)!.changeMode,
           gradientColors: [AppTheme.dGoldMain, const Color(0xFFE5A700)],
           textColor: Colors.black,
           onTap: () {
@@ -130,7 +131,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
         ),
         _DialogOption(
           icon: Icons.logout_rounded,
-          label: 'CERRAR SESIÓN',
+          label: AppLocalizations.of(context)!.logout,
           gradientColors: [AppTheme.dangerRed, const Color(0xFFB71C1C)],
           textColor: Colors.white,
           onTap: () async {
@@ -156,15 +157,14 @@ class _ScenariosScreenState extends State<ScenariosScreen>
     final player = playerProvider.currentPlayer;
     if (player != null && !player.emailVerified) {
       _showPremiumExitDialog(
-        title: 'VERIFICACIÓN REQUERIDA',
+        title: AppLocalizations.of(context)!.verificationRequired,
         subtitle:
-            'Debes verificar tu correo electrónico antes de participar en eventos. '
-            'Revisa tu bandeja de entrada.',
+            AppLocalizations.of(context)!.verificationEmailDesc,
         isDarkMode: true,
         options: [
           _DialogOption(
             icon: Icons.edit_outlined,
-            label: 'EDITAR CORREO',
+            label: AppLocalizations.of(context)!.editEmail,
             gradientColors: [AppTheme.dGoldMain, const Color(0xFFE5A700)],
             textColor: Colors.black,
             onTap: () {
@@ -178,7 +178,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
           ),
           _DialogOption(
             icon: Icons.refresh_rounded,
-            label: 'YA VERIFIQUÉ',
+            label: AppLocalizations.of(context)!.iVerified,
             gradientColors: [AppTheme.dBrandMain, const Color(0xFF7B2CBF)],
             textColor: Colors.white,
             onTap: () async {
@@ -189,16 +189,16 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 final updatedPlayer = playerProvider.currentPlayer;
                 if (updatedPlayer != null && updatedPlayer.emailVerified) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('¡Email verificado! Ya puedes participar.'),
+                    SnackBar(
+                      content: Text(AppLocalizations.of(context)!.emailVerifiedSuccess),
                       backgroundColor: AppTheme.successGreen,
                     ),
                   );
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       content: Text(
-                          'Tu email aún no está verificado. Revisa tu bandeja.'),
+                          AppLocalizations.of(context)!.emailNotVerified),
                       backgroundColor: Colors.orange,
                     ),
                   );
@@ -217,12 +217,12 @@ class _ScenariosScreenState extends State<ScenariosScreen>
 
     _showPremiumExitDialog(
       title: scenario.name.toUpperCase(),
-      subtitle: '¿Cómo deseas participar en esta aventura?',
+      subtitle: AppLocalizations.of(context)!.howToParticipate,
       isDarkMode: isDarkMode,
       options: [
         _DialogOption(
           icon: isPaid ? Icons.payments_rounded : Icons.sports_esports_rounded,
-          label: isPaid ? 'INSCRIBIRSE JUGADOR' : 'MODO JUGADOR',
+          label: isPaid ? AppLocalizations.of(context)!.joinAsPlayer : AppLocalizations.of(context)!.playerMode,
           gradientColors: [AppTheme.dGoldMain, const Color(0xFFE5A700)],
           textColor: Colors.black,
           onTap: () {
@@ -232,7 +232,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
         ),
         _DialogOption(
           icon: Icons.visibility_rounded,
-          label: 'MODO ESPECTADOR',
+          label: AppLocalizations.of(context)!.spectatorMode,
           gradientColors: [AppTheme.dBrandMain, const Color(0xFF7B2CBF)],
           textColor: Colors.white,
           onTap: () {
@@ -247,14 +247,14 @@ class _ScenariosScreenState extends State<ScenariosScreen>
   void _showSpectatorWarningDialog(Scenario scenario) {
     const isDarkMode = true;
     _showPremiumExitDialog(
-      title: '¡ADVERTENCIA!',
+      title: AppLocalizations.of(context)!.warning,
       subtitle:
-          'Si ingresas como espectador, no podrás inscribirte como participante después en este evento.',
+          AppLocalizations.of(context)!.spectatorWarningDesc,
       isDarkMode: isDarkMode,
       options: [
         _DialogOption(
           icon: Icons.visibility_rounded,
-          label: 'ENTRAR COMO ESPECTADOR',
+          label: AppLocalizations.of(context)!.enterAsSpectator,
           gradientColors: [AppTheme.dangerRed, const Color(0xFFB71C1C)],
           textColor: Colors.white,
           onTap: () {
@@ -434,7 +434,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                       TextButton(
                         onPressed: () => Navigator.pop(context),
                         child: Text(
-                          'Cancelar',
+                          AppLocalizations.of(context)!.cancel,
                           style: TextStyle(
                             color: textSecColor.withOpacity(0.5),
                             fontSize: 13,
@@ -480,21 +480,21 @@ class _ScenariosScreenState extends State<ScenariosScreen>
               children: [
                 const Icon(Icons.info_outline, color: currentOrange, size: 40),
                 const SizedBox(height: 16),
-                const Text('Conócenos',
+                Text(AppLocalizations.of(context)!.aboutUs,
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
-                const Text(
-                  'MapHunter es una experiencia de búsqueda del tesoro con realidad aumentada. ¡Explora, resuelve pistas y compite por premios increíbles!',
+                Text(
+                  AppLocalizations.of(context)!.knowUsDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 24),
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('ENTENDIDO',
+                  child: Text(AppLocalizations.of(context)!.understood,
                       style: TextStyle(
                           color: currentOrange, fontWeight: FontWeight.bold)),
                 ),
@@ -549,21 +549,21 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 const Icon(Icons.support_agent_outlined,
                     color: currentOrange, size: 40),
                 const SizedBox(height: 16),
-                const Text('Soporte',
+                Text(AppLocalizations.of(context)!.support,
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
-                const Text(
-                  '¿Necesitas ayuda? Contáctanos a través de nuestro correo de soporte: soporte@maphunter.com',
+                Text(
+                  AppLocalizations.of(context)!.supportCenterDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 24),
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('ENTENDIDO',
+                  child: Text(AppLocalizations.of(context)!.understood,
                       style: TextStyle(
                           color: currentOrange, fontWeight: FontWeight.bold)),
                 ),
@@ -993,8 +993,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                   });
                 }
               } else {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text('Error al inicializar el juego.')));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text(AppLocalizations.of(context)!.gameInitError)));
               }
             }
           }
@@ -1010,8 +1010,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 result.type == AccessResultType.suspended) {
               _showErrorDialog(result.message!,
                   title: result.type == AccessResultType.suspended
-                      ? '⛔ Acceso Denegado'
-                      : '⛔ Ubicación Falsa');
+                      ? AppLocalizations.of(context)!.accessDenied
+                      : AppLocalizations.of(context)!.fakeGpsTitle);
             } else {
               ScaffoldMessenger.of(context)
                   .showSnackBar(SnackBar(content: Text(result.message!)));
@@ -1058,16 +1058,16 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                   context: context,
                   builder: (ctx) => AlertDialog(
                     backgroundColor: AppTheme.cardBg,
-                    title: const Text('💰 Evento de Pago',
-                        style: TextStyle(
+                    title: Text(AppLocalizations.of(context)!.paidEventTitle,
+                        style: const TextStyle(
                             color: Colors.white, fontWeight: FontWeight.bold)),
                     content: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text('Este evento cuesta ${scenario.entryFee} ',
+                        Text('${AppLocalizations.of(context)!.eventCostLabel} ${scenario.entryFee} ',
                             style: const TextStyle(color: Colors.white70)),
                         const CoinImage(size: 16),
-                        Text('.\n\nTu saldo: $userClovers ',
+                        Text('${AppLocalizations.of(context)!.yourBalanceLabel} $userClovers ',
                             style: const TextStyle(color: Colors.white70)),
                         const CoinImage(size: 16),
                       ],
@@ -1075,14 +1075,14 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                     actions: [
                       TextButton(
                           onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('Cancelar',
-                              style: TextStyle(color: Colors.white54))),
+                          child: Text(AppLocalizations.of(context)!.cancel,
+                              style: const TextStyle(color: Colors.white54))),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.accentGold,
                             foregroundColor: Colors.black),
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('PAGAR Y ENTRAR'),
+                        child: Text(AppLocalizations.of(context)!.payAndEnter),
                       ),
                     ],
                   ),
@@ -1126,11 +1126,11 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                   HomeScreen(eventId: scenario.id)));
                     }
                   } else {
-                    final error = result['error'] ?? 'Error desconocido';
+                    final error = result['error'] ?? AppLocalizations.of(context)!.errorTitle;
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                         content: Text(error == 'PAYMENT_FAILED'
-                            ? 'Saldo insuficiente al procesar el pago.'
-                            : 'Error procesando el pago.')));
+                            ? AppLocalizations.of(context)!.insufficientBalanceToProcess
+                            : AppLocalizations.of(context)!.errorProcessingPayment)));
                   }
                   setState(() => _isProcessing = false);
                 }
@@ -1140,32 +1140,32 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                   context: context,
                   builder: (ctx) => AlertDialog(
                     backgroundColor: AppTheme.cardBg,
-                    title: const Text('Saldo Insuficiente',
-                        style: TextStyle(
+                    title: Text(AppLocalizations.of(context)!.insufficientBalanceTitle,
+                        style: const TextStyle(
                             color: AppTheme.dangerRed,
                             fontWeight: FontWeight.bold)),
                     content: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text('Este evento cuesta ${scenario.entryFee} ',
+                        Text('${AppLocalizations.of(context)!.eventCostLabel} ${scenario.entryFee} ',
                             style: const TextStyle(color: Colors.white70)),
                         const CoinImage(size: 16),
-                        Text('.\nSolo tienes $userClovers ',
+                        Text('${AppLocalizations.of(context)!.onlyHaveLabel} $userClovers ',
                             style: const TextStyle(color: Colors.white70)),
                         const CoinImage(size: 16),
-                        const Text('.',
-                            style: TextStyle(color: Colors.white70)),
+                        Text(AppLocalizations.of(context)!.availableLabel,
+                            style: const TextStyle(color: Colors.white70)),
                       ],
                     ),
                     actions: [
                       TextButton(
                           onPressed: () => Navigator.pop(ctx),
-                          child: const Text('Cerrar')),
+                          child: Text(AppLocalizations.of(context)!.close)),
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.primaryPurple),
                         icon: const Icon(Icons.account_balance_wallet),
-                        label: const Text('IR A BILLETERA'),
+                        label: Text(AppLocalizations.of(context)!.goToWallet),
                         onPressed: () {
                           Navigator.pop(ctx);
                           Navigator.push(
@@ -1207,7 +1207,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                   LoadingOverlay.hide(
                       context); // Close loading despite error so we can show snackbar
                 ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error al ingresar: $e')));
+                    SnackBar(content: Text(AppLocalizations.of(context)!.unexpectedError(e.toString()))));
               }
             }
           } else {
@@ -1241,8 +1241,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 context: context,
                 builder: (ctx) => AlertDialog(
                   backgroundColor: AppTheme.cardBg,
-                  title: const Text('Confirmar Inscripción',
-                      style: TextStyle(
+                  title: Text(AppLocalizations.of(context)!.confirmEnrollment,
+                      style: const TextStyle(
                           color: Colors.white, fontWeight: FontWeight.bold)),
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -1250,7 +1250,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                     children: [
                       Row(
                         children: [
-                          Text('Este evento tiene un costo de $entryFee ',
+                          Text('${AppLocalizations.of(context)!.eventCostLabel} $entryFee ',
                               style: const TextStyle(color: Colors.white70)),
                           const CoinImage(size: 16),
                           const Text('.',
@@ -1260,14 +1260,14 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Text('Tu saldo: $userClovers ',
+                          Text('${AppLocalizations.of(context)!.yourBalanceLabel} $userClovers ',
                               style: const TextStyle(color: Colors.white70)),
                           const CoinImage(size: 16),
                         ],
                       ),
                       Row(
                         children: [
-                          Text('Despues del pago: ${userClovers - entryFee} ',
+                          Text('${AppLocalizations.of(context)!.afterPaymentLabel} ${userClovers - entryFee} ',
                               style: const TextStyle(color: Colors.white70)),
                           const CoinImage(size: 16),
                         ],
@@ -1277,7 +1277,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, false),
-                      child: const Text('Cancelar',
+                      child: Text(AppLocalizations.of(context)!.cancel,
                           style: TextStyle(color: Colors.white54)),
                     ),
                     ElevatedButton(
@@ -1286,7 +1286,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                         foregroundColor: Colors.black,
                       ),
                       onPressed: () => Navigator.pop(ctx, true),
-                      child: const Text('PAGAR Y ENTRAR'),
+                      child: Text(AppLocalizations.of(context)!.payAndEnter),
                     ),
                   ],
                 ),
@@ -1332,8 +1332,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                         content: Text(joinResult['error'] == 'PAYMENT_FAILED'
-                            ? 'Saldo insuficiente al procesar.'
-                            : 'Error al inscribirse. Intenta de nuevo.')),
+                            ? AppLocalizations.of(context)!.insufficientBalanceToProcess
+                            : AppLocalizations.of(context)!.errorJoiningEvent)),
                   );
                 }
                 setState(() => _isProcessing = false);
@@ -1353,8 +1353,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
               context: context,
               builder: (ctx) => AlertDialog(
                 backgroundColor: AppTheme.cardBg,
-                title: const Text('Saldo Insuficiente',
-                    style: TextStyle(
+                title: Text(AppLocalizations.of(context)!.insufficientBalanceTitle,
+                    style: const TextStyle(
                         color: AppTheme.dangerRed,
                         fontWeight: FontWeight.bold)),
                 content: Column(
@@ -1363,20 +1363,20 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                   children: [
                     Row(
                       children: [
-                        Text('Este evento cuesta $entryFee ',
+                        Text('${AppLocalizations.of(context)!.eventCostLabel} $entryFee ',
                             style: const TextStyle(color: Colors.white70)),
                         const CoinImage(size: 16),
-                        const Text('.',
-                            style: TextStyle(color: Colors.white70)),
+                        Text('.',
+                            style: TextStyle(color: AppTheme.accentGold.withOpacity(0.5))),
                       ],
                     ),
                     Row(
                       children: [
-                        Text('Solo tienes $userClovers ',
+                        Text('${AppLocalizations.of(context)!.onlyHaveLabel} $userClovers ',
                             style: const TextStyle(color: Colors.white70)),
                         const CoinImage(size: 16),
-                        const Text(' disponibles.',
-                            style: TextStyle(color: Colors.white70)),
+                        Text(' ${AppLocalizations.of(context)!.availableLabel}.',
+                            style: const TextStyle(color: Colors.white70)),
                       ],
                     ),
                   ],
@@ -1384,8 +1384,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(ctx),
-                    child: const Text('Cancelar',
-                        style: TextStyle(color: Colors.white54)),
+                    child: Text(AppLocalizations.of(context)!.cancel,
+                        style: const TextStyle(color: Colors.white54)),
                   ),
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
@@ -1393,7 +1393,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                       foregroundColor: Colors.white,
                     ),
                     icon: const Icon(Icons.account_balance_wallet),
-                    label: const Text('IR A BILLETERA'),
+                    label: Text(AppLocalizations.of(context)!.goToWallet),
                     onPressed: () {
                       Navigator.pop(ctx);
                       Navigator.push(
@@ -1499,8 +1499,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                             ),
 
                             Text(
-                              '¡EVENTO LLENO!',
-                              style: TextStyle(
+                              AppLocalizations.of(context)!.eventFull,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 24,
                                 fontWeight: FontWeight.w900,
@@ -1517,7 +1517,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                 children: [
                                   Text(
                                     result.message ??
-                                        'El cupo de jugadores activos (${scenario.maxPlayers}) ha sido alcanzado.',
+                                        AppLocalizations.of(context)!.eventFullDesc(scenario.maxPlayers.toString()),
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
                                       color: Colors.white,
@@ -1526,10 +1526,10 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                     ),
                                   ),
                                   const SizedBox(height: 16),
-                                  const Text(
-                                    'No te preocupes, aún puedes vivir la experiencia desde el modo espectador.',
+                                  Text(
+                                    AppLocalizations.of(context)!.eventFullSpectatorDesc,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       color: Colors.white70,
                                       fontSize: 14,
                                       height: 1.6,
@@ -1570,16 +1570,16 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                 BorderRadius.circular(16),
                                           ),
                                         ),
-                                        child: const Row(
+                                        child: Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
                                           children: [
-                                            Icon(Icons.visibility_rounded,
+                                            const Icon(Icons.visibility_rounded,
                                                 color: Colors.white),
-                                            SizedBox(width: 12),
+                                            const SizedBox(width: 12),
                                             Text(
-                                              'MODO ESPECTADOR',
-                                              style: TextStyle(
+                                              AppLocalizations.of(context)!.spectatorModeCaps,
+                                              style: const TextStyle(
                                                 color: Colors.white,
                                                 fontSize: 15,
                                                 fontWeight: FontWeight.w800,
@@ -1601,9 +1601,9 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 12, horizontal: 24),
                                     ),
-                                    child: const Text(
-                                      'VOLVER AL INICIO',
-                                      style: TextStyle(
+                                    child: Text(
+                                      AppLocalizations.of(context)!.backToHomeCaps,
+                                      style: const TextStyle(
                                         color: Colors.white38,
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold,
@@ -1642,7 +1642,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
+            content: Text('${AppLocalizations.of(context)!.errorLabel}: $e'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 4),
           ),
@@ -1717,7 +1717,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
     }
   }
 
-  void _showErrorDialog(String msg, {String title = 'Atención'}) {
+  void _showErrorDialog(String msg, {String? title}) {
+    final effectiveTitle = title ?? AppLocalizations.of(context)!.warning;
     // FORCED TO TRUE: Scenarios screen is always dark
     const isDarkMode = true;
     final Color currentText =
@@ -1729,7 +1730,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
         context: context,
         builder: (ctx) => AlertDialog(
               backgroundColor: currentCard,
-              title: Text(title,
+              title: Text(effectiveTitle,
                   style: const TextStyle(
                       color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
               content: Text(
@@ -1739,7 +1740,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
               actions: [
                 TextButton(
                     onPressed: () => Navigator.pop(ctx),
-                    child: Text('Entendido',
+                    child: Text(AppLocalizations.of(context)!.understood,
                         style: TextStyle(
                             color: isDarkMode
                                 ? AppTheme.dGoldMain
@@ -1792,8 +1793,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                       color: purpleAccent, size: 32),
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Próximamente',
+                Text(
+                  AppLocalizations.of(context)!.comingSoon,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -1804,7 +1805,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'La sección "$featureName" estará disponible muy pronto. ¡Mantente atento a las actualizaciones!',
+                  AppLocalizations.of(context)!.featureComingSoon(featureName),
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
@@ -1822,8 +1823,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                       ),
                       elevation: 0,
                     ),
-                    child: const Text(
-                      'ENTENDIDO',
+                    child: Text(
+                      AppLocalizations.of(context)!.understood,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Orbitron',
@@ -1863,13 +1864,13 @@ class _ScenariosScreenState extends State<ScenariosScreen>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _buildNavItem(0, Icons.sports_esports_outlined, 'Modos'),
-                  _buildNavItem(1, Icons.explore_outlined, 'Escenarios'),
+                  _buildNavItem(0, Icons.sports_esports_outlined, AppLocalizations.of(context)!.modes),
+                  _buildNavItem(1, Icons.explore_outlined, AppLocalizations.of(context)!.scenarios),
                   _buildNavItem(
-                      2, Icons.account_balance_wallet_outlined, 'Wallet'),
+                      2, Icons.account_balance_wallet_outlined, AppLocalizations.of(context)!.wallet),
                   if (_isMerchandiseStoreEnabled)
-                    _buildNavItem(3, Icons.storefront_outlined, 'Tienda'),
-                  _buildNavItem(4, Icons.person_outline, 'Perfil'),
+                    _buildNavItem(3, Icons.storefront_outlined, AppLocalizations.of(context)!.store),
+                  _buildNavItem(4, Icons.person_outline, AppLocalizations.of(context)!.profile),
                 ],
               ),
             ),
@@ -2025,13 +2026,13 @@ class _ScenariosScreenState extends State<ScenariosScreen>
             borderRadius: BorderRadius.circular(18),
           ),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.visibility_outlined, color: Colors.white, size: 20),
-            SizedBox(width: 8),
+            const Icon(Icons.visibility_outlined, color: Colors.white, size: 20),
+            const SizedBox(width: 8),
             Text(
-              "🚫 SUSPENDIDO - OBSERVAR",
+              AppLocalizations.of(context)!.suspendedObserve,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -2087,7 +2088,9 @@ class _ScenariosScreenState extends State<ScenariosScreen>
     }
 
     // Convertir Eventos a Escenarios usando Mapper
-    final List<Scenario> scenarios = ScenarioMapper.fromEvents(visibleEvents);
+    final String locale = Localizations.localeOf(context).languageCode;
+    final List<Scenario> scenarios =
+        ScenarioMapper.fromEvents(visibleEvents, locale: locale);
 
     final Color currentBrandDeep =
         isDarkMode ? AppTheme.dBrandDeep : AppTheme.lBrandSurface;
@@ -2098,13 +2101,13 @@ class _ScenariosScreenState extends State<ScenariosScreen>
         if (didPop) return;
 
         _showPremiumExitDialog(
-          title: '¿Qué deseas hacer?',
-          subtitle: 'Puedes cambiar de modo de juego o salir de la aplicación.',
+          title: AppLocalizations.of(context)!.whatDoYouWantToDo,
+          subtitle: AppLocalizations.of(context)!.changeModeOrExit,
           isDarkMode: isDarkMode,
           options: [
             _DialogOption(
               icon: Icons.swap_horiz_rounded,
-              label: 'CAMBIAR MODO',
+              label: AppLocalizations.of(context)!.changeMode,
               gradientColors: [AppTheme.dGoldMain, const Color(0xFFE5A700)],
               textColor: Colors.black,
               onTap: () {
@@ -2118,7 +2121,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
             ),
             _DialogOption(
               icon: Icons.exit_to_app_rounded,
-              label: 'SALIR DE LA APP',
+              label: AppLocalizations.of(context)!.exitApp,
               gradientColors: [AppTheme.dangerRed, const Color(0xFFB71C1C)],
               textColor: Colors.white,
               onTap: () {
@@ -2193,8 +2196,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
           const Icon(Icons.mark_email_unread_outlined,
               color: AppTheme.accentGold, size: 80),
           const SizedBox(height: 24),
-          const Text(
-            "VERIFICACIÓN REQUERIDA",
+          Text(
+            AppLocalizations.of(context)!.verificationRequiredTitle,
             style: TextStyle(
               fontFamily: 'Orbitron',
               color: AppTheme.accentGold,
@@ -2205,8 +2208,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          const Text(
-            "Debes verificar tu correo electrónico antes de acceder a las diferentes secciones.\n\nRevisa tu bandeja de entrada o dirígete a tu perfil para actualizar o reenviar el enlace de verificación.",
+          Text(
+            AppLocalizations.of(context)!.verificationRequiredDesc,
             style: TextStyle(
               color: Colors.white70,
               fontSize: 15,
@@ -2219,7 +2222,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
           ElevatedButton.icon(
             onPressed: () => setState(() => _navIndex = 4),
             icon: const Icon(Icons.person),
-            label: const Text('IR A MI PERFIL'),
+            label: Text(AppLocalizations.of(context)!.goToProfile),
             style: ElevatedButton.styleFrom(
               backgroundColor: currentAction,
               foregroundColor: Colors.black,
@@ -2240,16 +2243,16 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 final updatedPlayer = playerProvider.currentPlayer;
                 if (updatedPlayer != null && updatedPlayer.emailVerified) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       content:
-                          Text("Email verificado correctamente. ¡Bienvenido!"),
+                          Text(AppLocalizations.of(context)!.emailVerifiedMsg),
                       backgroundColor: AppTheme.successGreen,
                     ),
                   );
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Aún no has verificado tu email."),
+                    SnackBar(
+                      content: Text(AppLocalizations.of(context)!.emailNotVerifiedMsg),
                       backgroundColor: AppTheme.dangerRed,
                     ),
                   );
@@ -2257,7 +2260,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
               }
             },
             icon: const Icon(Icons.refresh),
-            label: const Text('YA VERIFIQUÉ'),
+            label: Text(AppLocalizations.of(context)!.alreadyVerified),
             style: TextButton.styleFrom(
               foregroundColor: Colors.white70,
             ),
@@ -2272,8 +2275,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       child: Column(
         children: [
-          const Text(
-            "MODOS",
+          Text(
+            AppLocalizations.of(context)!.modesTitle,
             style: TextStyle(
               fontFamily: 'Orbitron',
               fontSize: 22,
@@ -2283,14 +2286,14 @@ class _ScenariosScreenState extends State<ScenariosScreen>
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            "¿Cómo deseas jugar hoy?",
+          Text(
+            AppLocalizations.of(context)!.howToPlayToday,
             style: TextStyle(color: Colors.white70, fontSize: 14),
           ),
           const SizedBox(height: 40),
           _buildModeCard(
-            title: "MODO PRESENCIAL",
-            description: "Aventura real con GPS y códigos QR.",
+            title: AppLocalizations.of(context)!.presencialMode,
+            description: AppLocalizations.of(context)!.presencialDesc,
             icon: Icons.location_on_outlined,
             color: AppTheme.dGoldMain,
             onTap: () {
@@ -2306,8 +2309,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
           ),
           const SizedBox(height: 16),
           _buildModeCard(
-            title: "MODO ONLINE",
-            description: "Juega desde cualquier lugar con PIN.",
+            title: AppLocalizations.of(context)!.onlineMode,
+            description: AppLocalizations.of(context)!.onlineDesc,
             icon: Icons.wifi,
             color: const Color(0xFF00F0FF),
             onTap: () {
@@ -2338,9 +2341,8 @@ class _ScenariosScreenState extends State<ScenariosScreen>
           ),
           const SizedBox(height: 16),*/
           _buildModeCard(
-            title: "MODO LOCAL",
-            description:
-                "Crea o únete a una competencia privada con tus amigos.",
+            title: AppLocalizations.of(context)!.localMode,
+            description: AppLocalizations.of(context)!.localModeDesc,
             icon: Icons.home_outlined,
             color: const Color(0xFF9D4EDD),
             onTap: () => Navigator.push(
@@ -2465,7 +2467,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
             ),
           ),
           const SizedBox(height: 24),
-          const Text("PRÓXIMAMENTE",
+          Text(AppLocalizations.of(context)!.comingSoonCaps,
               style: TextStyle(
                 color: Colors.white70,
                 letterSpacing: 2,
@@ -2479,7 +2481,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
               backgroundColor: AppTheme.accentGold,
               foregroundColor: Colors.black,
             ),
-            child: const Text('VOLVER A ESCENARIOS'),
+            child: Text(AppLocalizations.of(context)!.backToScenarios),
           ),
         ],
       ),
@@ -2748,7 +2750,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       child: Row(children: [
                                         Icon(Icons.person, color: currentBrand),
                                         const SizedBox(width: 12),
-                                        Text('Perfil',
+                                        Text(AppLocalizations.of(context)!.profile,
                                             style:
                                                 TextStyle(color: currentText))
                                       ])),
@@ -2758,7 +2760,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                         Icon(Icons.info_outline,
                                             color: currentBrand),
                                         const SizedBox(width: 12),
-                                        Text('Conócenos',
+                                        Text(AppLocalizations.of(context)!.aboutUs,
                                             style:
                                                 TextStyle(color: currentText))
                                       ])),
@@ -2768,7 +2770,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                         Icon(Icons.description_outlined,
                                             color: currentBrand),
                                         const SizedBox(width: 12),
-                                        Text('Términos',
+                                        Text(AppLocalizations.of(context)!.terms,
                                             style:
                                                 TextStyle(color: currentText))
                                       ])),
@@ -2778,7 +2780,17 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                         Icon(Icons.support_agent_outlined,
                                             color: currentBrand),
                                         const SizedBox(width: 12),
-                                        Text('Soporte',
+                                        Text(AppLocalizations.of(context)!.support,
+                                            style:
+                                                TextStyle(color: currentText))
+                                      ])),
+                                  PopupMenuItem(
+                                      value: 'logout',
+                                      child: Row(children: [
+                                        const Icon(Icons.logout_rounded,
+                                            color: AppTheme.dangerRed),
+                                        const SizedBox(width: 12),
+                                        Text(AppLocalizations.of(context)!.logout,
                                             style:
                                                 TextStyle(color: currentText))
                                       ])),
@@ -2883,7 +2895,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
 
                     Center(
                       child: Text(
-                        "Búsqueda del tesoro ☘️",
+                        AppLocalizations.of(context)!.treasureHunt,
                         style: TextStyle(
                           fontSize: 14,
                           color: currentTextSec,
@@ -2898,7 +2910,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 30),
                       child: Text(
-                        '¡Embárcate en una emocionante búsqueda del tesoro resolviendo pistas intrigantes para descubrir el gran premio oculto!',
+                        AppLocalizations.of(context)!.treasureHuntDesc,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: currentText,
@@ -2914,7 +2926,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                       padding: const EdgeInsets.symmetric(horizontal: 24.0),
                       child: Center(
                         child: Text(
-                          "ELIGE TU AVENTURA",
+                          AppLocalizations.of(context)!.chooseYourAdventure,
                           style: TextStyle(
                               color: currentAction,
                               fontSize: 18, // Reduced size
@@ -2984,7 +2996,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       _buildFilterChip(
-                                        label: 'Todos',
+                                        label: AppLocalizations.of(context)!.allModality,
                                         isActive: _selectedModality == 'all',
                                         onTap: () => setState(() => _selectedModality = 'all'),
                                         activeColor: AppTheme.dGoldMain,
@@ -2993,7 +3005,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       ),
                                       const SizedBox(width: 6),
                                       _buildFilterChip(
-                                        label: 'Presencial',
+                                        label: AppLocalizations.of(context)!.presencialModality,
                                         isActive: _selectedModality == 'presencial',
                                         onTap: () => setState(() => _selectedModality = 'presencial'),
                                         activeColor: AppTheme.dBrandMain,
@@ -3002,7 +3014,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       ),
                                       const SizedBox(width: 6),
                                       _buildFilterChip(
-                                        label: 'Online',
+                                        label: AppLocalizations.of(context)!.onlineModality,
                                         isActive: _selectedModality == 'online',
                                         onTap: () => setState(() => _selectedModality = 'online'),
                                         activeColor: AppTheme.primaryPurple,
@@ -3016,7 +3028,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       _buildFilterChip(
-                                        label: 'Todos',
+                                        label: AppLocalizations.of(context)!.all,
                                         isActive: _selectedFilter == 'all',
                                         onTap: () => setState(() => _selectedFilter = 'all'),
                                         activeColor: AppTheme.dGoldMain,
@@ -3025,7 +3037,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       ),
                                       const SizedBox(width: 6),
                                       _buildFilterChip(
-                                        label: 'En curso',
+                                        label: AppLocalizations.of(context)!.inProgress,
                                         isActive: _selectedFilter == 'active',
                                         onTap: () => setState(() => _selectedFilter = 'active'),
                                         activeColor: AppTheme.successGreen,
@@ -3034,7 +3046,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       ),
                                       const SizedBox(width: 6),
                                       _buildFilterChip(
-                                        label: 'Próximos',
+                                        label: AppLocalizations.of(context)!.upcoming,
                                         isActive: _selectedFilter == 'pending',
                                         onTap: () => setState(() => _selectedFilter = 'pending'),
                                         activeColor: Colors.blueAccent,
@@ -3043,7 +3055,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                       ),
                                       const SizedBox(width: 6),
                                       _buildFilterChip(
-                                        label: 'Finalizados',
+                                        label: AppLocalizations.of(context)!.finished,
                                         isActive: _selectedFilter == 'completed',
                                         onTap: () => setState(() => _selectedFilter = 'completed'),
                                         activeColor: Colors.grey.shade700,
@@ -3067,7 +3079,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                               : scenarios.isEmpty
                                   ? Center(
                                       child: Text(
-                                          "No hay competencias disponibles",
+                                          AppLocalizations.of(context)!.noCompetitionsAvailable,
                                           style:
                                               TextStyle(color: currentTextSec)))
                                   : ScrollConfiguration(
@@ -3203,12 +3215,12 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                   borderRadius: BorderRadius.circular(20),
                                                                   border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
                                                                 ),
-                                                                child: const Row(
+                                                                child: Row(
                                                                   mainAxisSize: MainAxisSize.min,
                                                                   children: [
-                                                                    Icon(Icons.play_arrow, color: Colors.white, size: 16),
-                                                                    SizedBox(width: 6),
-                                                                    Text('EN CURSO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 0.5)),
+                                                                    const Icon(Icons.play_arrow, color: Colors.white, size: 16),
+                                                                    const SizedBox(width: 6),
+                                                                    Text(AppLocalizations.of(context)!.inProgressCaps, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 0.5)),
                                                                   ],
                                                                 ),
                                                               )
@@ -3220,12 +3232,12 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                   borderRadius: BorderRadius.circular(20),
                                                                   border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
                                                                 ),
-                                                                child: const Row(
+                                                                child: Row(
                                                                   mainAxisSize: MainAxisSize.min,
                                                                   children: [
-                                                                    Icon(Icons.admin_panel_settings, color: Colors.white, size: 16),
-                                                                    SizedBox(width: 6),
-                                                                    Text('ESPERANDO ADMIN', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 0.5)),
+                                                                    const Icon(Icons.admin_panel_settings, color: Colors.white, size: 16),
+                                                                    const SizedBox(width: 6),
+                                                                    Text(AppLocalizations.of(context)!.waitingAdmin, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 0.5)),
                                                                   ],
                                                                 ),
                                                               )
@@ -3264,7 +3276,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                       children: [
                                                                         const Icon(Icons.people_outline, color: Colors.white, size: 14),
                                                                         const SizedBox(width: 4),
-                                                                        Text(scenario.isCompleted ? 'FINALIZADA' : 'MÁX: ${scenario.maxPlayers}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 0.5)),
+                                                                        Text(scenario.isCompleted ? AppLocalizations.of(context)!.finishedCaps : '${AppLocalizations.of(context)!.maxPlayersLabel}: ${scenario.maxPlayers}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 0.5)),
                                                                       ],
                                                                     ),
                                                                   ),
@@ -3280,9 +3292,9 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                       child: Row(
                                                                         mainAxisSize: MainAxisSize.min,
                                                                         children: [
-                                                                          const Icon(Icons.workspace_premium, color: AppTheme.accentGold, size: 14),
+                                                                          Icon(Icons.workspace_premium, color: AppTheme.accentGold, size: 14),
                                                                           const SizedBox(width: 4),
-                                                                          Text("BOTÍN: ${_formatCompactAmount((scenario.pot * 0.70).round())} ", style: const TextStyle(color: AppTheme.accentGold, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 0.5)),
+                                                                          Text("${AppLocalizations.of(context)!.loot}: ${_formatCompactAmount((scenario.pot * 0.70).round())} ", style: const TextStyle(color: AppTheme.accentGold, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 0.5)),
                                                                           const CoinImage(size: 10),
                                                                         ],
                                                                       ),
@@ -3300,9 +3312,9 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                       child: Row(
                                                                         mainAxisSize: MainAxisSize.min,
                                                                         children: [
-                                                                          const Icon(Icons.casino, color: AppTheme.dBrandMain, size: 14),
+                                                                          Icon(Icons.casino, color: AppTheme.dBrandMain, size: 14),
                                                                           const SizedBox(width: 4),
-                                                                          Text("APUESTAS: ${_formatCompactAmount(_bettingPotMap[scenario.id] ?? 0)} ", style: const TextStyle(color: AppTheme.dBrandMain, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 0.5)),
+                                                                          Text("${AppLocalizations.of(context)!.bets}: ${_formatCompactAmount(_bettingPotMap[scenario.id] ?? 0)} ", style: const TextStyle(color: AppTheme.dBrandMain, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 0.5)),
                                                                           const CoinImage(size: 10),
                                                                         ],
                                                                       ),
@@ -3319,7 +3331,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                   child: ElevatedButton(
                                                                     onPressed: () => _onScenarioSelected(scenario),
                                                                     style: ElevatedButton.styleFrom(backgroundColor: AppTheme.accentGold, foregroundColor: Colors.black, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
-                                                                    child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.emoji_events, size: 18), SizedBox(width: 8), Text('VER PODIO', style: TextStyle(fontWeight: FontWeight.bold))]),
+                                                                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.emoji_events, size: 18), const SizedBox(width: 8), Text(AppLocalizations.of(context)!.viewPodium, style: const TextStyle(fontWeight: FontWeight.bold))]),
                                                                   ),
                                                                 ),
                                                               )
@@ -3332,7 +3344,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                   child: ElevatedButton(
                                                                     onPressed: () => _onSpectatorSelected(scenario),
                                                                     style: ElevatedButton.styleFrom(backgroundColor: Colors.transparent, foregroundColor: Colors.white, side: const BorderSide(color: Colors.white60, width: 1.5), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), elevation: 0),
-                                                                    child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.visibility), SizedBox(width: 8), Text("MODO ESPECTADOR", style: TextStyle(fontWeight: FontWeight.bold))]),
+                                                                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.visibility), const SizedBox(width: 8), Text(AppLocalizations.of(context)!.spectatorMode, style: const TextStyle(fontWeight: FontWeight.bold))]),
                                                                   ),
                                                                 ),
                                                               )
@@ -3345,7 +3357,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                       child: ElevatedButton(
                                                                         onPressed: () => _onScenarioSelected(scenario),
                                                                         style: ElevatedButton.styleFrom(backgroundColor: currentAction, foregroundColor: (isDarkMode && currentAction == AppTheme.dGoldMain) ? Colors.black : Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
-                                                                        child: scenario.isCompleted ? const Text("VER PODIO", style: TextStyle(fontWeight: FontWeight.bold)) : _participantStatusMap[scenario.id] == true ? const Text("ENTRAR AL EVENTO", style: TextStyle(fontWeight: FontWeight.bold)) : scenario.entryFee == 0 ? const Text("INSCRIBETE (GRATIS)", style: TextStyle(fontWeight: FontWeight.bold)) : Row(mainAxisSize: MainAxisSize.min, children: [Text("INSCRIBETE (${scenario.entryFee} ", style: const TextStyle(fontWeight: FontWeight.bold)), const CoinImage(size: 16), const Text(")", style: TextStyle(fontWeight: FontWeight.bold))]),
+                                                                        child: scenario.isCompleted ? Text(AppLocalizations.of(context)!.viewPodium, style: const TextStyle(fontWeight: FontWeight.bold)) : _participantStatusMap[scenario.id] == true ? Text(AppLocalizations.of(context)!.enterEvent, style: const TextStyle(fontWeight: FontWeight.bold)) : scenario.entryFee == 0 ? Text(AppLocalizations.of(context)!.registerFree, style: const TextStyle(fontWeight: FontWeight.bold)) : Row(mainAxisSize: MainAxisSize.min, children: [Text("${AppLocalizations.of(context)!.registerWithFee} (${scenario.entryFee} ", style: const TextStyle(fontWeight: FontWeight.bold)), const CoinImage(size: 16), const Text(")", style: TextStyle(fontWeight: FontWeight.bold))]),
                                                                       ),
                                                                     ),
                                                                   ),
@@ -3357,7 +3369,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                                                                         child: TextButton(
                                                                           onPressed: () => _showSpectatorWarningDialog(scenario),
                                                                           style: TextButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white30), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)), backgroundColor: Colors.black26),
-                                                                          child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.visibility, size: 16), SizedBox(width: 8), Text("MODO ESPECTADOR", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold))]),
+                                                                          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.visibility, size: 16), const SizedBox(width: 8), Text(AppLocalizations.of(context)!.spectatorMode, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold))]),
                                                                         ),
                                                                       ),
                                                                     ),

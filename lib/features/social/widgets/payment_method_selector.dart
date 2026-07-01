@@ -3,6 +3,7 @@ import '../../../core/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../core/providers/payment_methods_config_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class PaymentMethodSelector extends StatefulWidget {
   final Function(String) onMethodSelected;
@@ -34,10 +35,10 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
     final allMethods = <_PaymentMethodUiSpec>[
       _PaymentMethodUiSpec(
         id: 'stripe',
-        name: 'Tarjeta de Credito / Debito',
+        name: AppLocalizations.of(context)?.creditDebitCard ?? 'Credit / Debit Card',
         icon: Icons.credit_card_rounded,
         color: AppTheme.accentGold,
-        description: 'Visa, Mastercard, Amex — pago en USD',
+        description: AppLocalizations.of(context)?.cardDescription ?? 'Visa, Mastercard, Amex — USD payment',
       ),
     ];
 
@@ -70,8 +71,8 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Selecciona el Método de Pago',
+            Text(
+              AppLocalizations.of(context)?.selectPaymentMethod ?? 'Select Payment Method',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -116,12 +117,12 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(
-        children: const [
-          Icon(Icons.info_outline, size: 48, color: Colors.white24),
-          SizedBox(height: 12),
+        children: [
+          const Icon(Icons.info_outline, size: 48, color: Colors.white24),
+          const SizedBox(height: 12),
           Text(
-            'No hay metodos de pago disponibles por ahora',
-            style: TextStyle(color: Colors.white60),
+            AppLocalizations.of(context)?.noPaymentMethods ?? 'No payment methods available right now',
+            style: const TextStyle(color: Colors.white60),
             textAlign: TextAlign.center,
           ),
         ],

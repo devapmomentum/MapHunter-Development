@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../l10n/app_localizations.dart';
 
 enum StripePaymentResult { success, cancelled, failed }
 
@@ -86,8 +87,8 @@ class StripeService {
       debugPrint('[StripeService] Stripe not available. Init status: $_initialized, Web: $kIsWeb');
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('El servicio de Stripe no está disponible en este momento. Verifica tu configuración.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.stripeNotAvailable),
             backgroundColor: Colors.orange,
           ),
         );
@@ -117,7 +118,7 @@ class StripeService {
 
       final data = response.data as Map<String, dynamic>;
       if (data['success'] != true) {
-        throw Exception('Error: ${data['error'] ?? 'Respuesta inválida del servidor'}');
+        throw Exception('Error: ${data['error'] ?? 'Invalid server response'}');
       }
 
       final paymentData = data['data'] as Map<String, dynamic>;
@@ -134,7 +135,7 @@ class StripeService {
 
       if (kIsWeb) {
         if (checkoutUrl.isEmpty) {
-          throw Exception('No se recibió URL de Checkout para Web');
+          throw Exception('No Checkout URL received for Web');
         }
         debugPrint('[StripeService] Redirigiendo a Stripe Checkout: $checkoutUrl');
         
@@ -226,37 +227,37 @@ class StripeService {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Pago fallido: $message ${declineCode != null ? "($declineCode)" : ""}'),
+                content: Text(AppLocalizations.of(context)!.stripePaymentFailed(message ?? "")),
                 backgroundColor: Colors.red,
                 duration: const Duration(seconds: 10),
                 action: SnackBarAction(
-                  label: 'VER MÁS',
+                  label: AppLocalizations.of(context)!.stripeViewMore,
                   textColor: Colors.white,
                   onPressed: () {
                     showDialog(
                       context: context,
                       builder: (ctx) => AlertDialog(
-                        title: const Text('Detalle del Rechazo'),
+                        title: Text(AppLocalizations.of(context)!.stripeRejectionDetail),
                         content: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Código del error: ${e.error.code}'),
+                            Text(AppLocalizations.of(context)!.stripeErrorCode(e.error.code.toString())),
                             const SizedBox(height: 8),
-                            Text('Motivo técnico (Decline): ${declineCode ?? "No disponible"}'),
+                            Text(AppLocalizations.of(context)!.stripeDeclineReason(declineCode ?? "N/A")),
                             const SizedBox(height: 8),
-                            Text('Mensaje de Stripe: $message'),
+                            Text(AppLocalizations.of(context)!.stripeStripeMessage(message ?? "")),
                             const SizedBox(height: 12),
-                            const Text(
-                              'Sugerencia: Si es una tarjeta real, verifica si tiene activadas las compras internacionales/online.',
-                              style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
+                            Text(
+                              AppLocalizations.of(context)!.stripeSuggestion,
+                              style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
                             ),
                           ],
                         ),
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(ctx),
-                            child: const Text('Entendido'),
+                            child: Text(AppLocalizations.of(context)!.stripeUnderstood),
                           ),
                         ],
                       ),
@@ -276,12 +277,12 @@ class StripeService {
         showDialog(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: const Text('Error en el Proceso'),
+            title: Text(AppLocalizations.of(context)!.stripeProcessError),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Ha ocurrido un error inesperado al procesar el pago.'),
+                Text(AppLocalizations.of(context)!.stripeUnexpectedError),
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.all(8),
@@ -296,7 +297,7 @@ class StripeService {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Entendido'),
+                child: Text(AppLocalizations.of(context)!.stripeUnderstood),
               ),
             ],
           ),
