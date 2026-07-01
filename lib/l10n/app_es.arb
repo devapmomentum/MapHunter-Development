@@ -7406,5 +7406,601 @@
     "placeholders": {
       "number": { "type": "int" }
     }
+  },
+  "lcValidateTitleRequired": "Ponle un título a tu competencia.",
+  "@lcValidateTitleRequired": {},
+  "lcValidateWinnersRange": "La cantidad de ganadores debe estar entre 1 y 3.",
+  "@lcValidateWinnersRange": {},
+  "lcValidateWinnersVsParticipants": "Debe haber al menos un perdedor: los ganadores ({winners}) no pueden igualar ni superar el máximo de participantes ({participants}).",
+  "@lcValidateWinnersVsParticipants": {
+    "placeholders": {
+      "winners": {"type": "int"},
+      "participants": {"type": "int"}
+    }
+  },
+  "lcValidateLocationRequired": "Selecciona la ubicación de la competencia presencial.",
+  "@lcValidateLocationRequired": {},
+  "lcValidateAddOneClue": "Agrega al menos una pista.",
+  "@lcValidateAddOneClue": {},
+  "lcValidateWriteClueForMinigame": "Escribe la pista del minijuego {index}.",
+  "@lcValidateWriteClueForMinigame": {
+    "placeholders": {
+      "index": {"type": "int"}
+    }
+  },
+  "lcValidateSelectMinigame": "Selecciona al menos un minijuego permitido.",
+  "@lcValidateSelectMinigame": {},
+  "lcValidateAtLeastOneClue": "Debe haber al menos 1 pista.",
+  "@lcValidateAtLeastOneClue": {},
+  "lcChangesSaved": "Cambios guardados",
+  "@lcChangesSaved": {},
+  "lcErrorCouldNotCreate": "No se pudo crear la competencia.",
+  "@lcErrorCouldNotCreate": {},
+  "lcErrorSaving": "Error al guardar: {error}",
+  "@lcErrorSaving": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "lcErrorCreating": "Error al crear: {error}",
+  "@lcErrorCreating": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "lcEditCompetitionTitle": "EDITAR COMPETENCIA",
+  "@lcEditCompetitionTitle": {},
+  "lcCreateCompetitionTitle": "CREAR COMPETENCIA",
+  "@lcCreateCompetitionTitle": {},
+  "lcTitleFieldLabel": "Título *",
+  "@lcTitleFieldLabel": {},
+  "lcDescriptionFieldLabel": "Descripción (opcional)",
+  "@lcDescriptionFieldLabel": {},
+  "lcSectionCompetitionType": "Tipo de competencia",
+  "@lcSectionCompetitionType": {},
+  "lcSectionLocation": "Ubicación",
+  "@lcSectionLocation": {},
+  "lcSectionPowerStore": "Tienda de poderes",
+  "@lcSectionPowerStore": {},
+  "lcPowerStoreDescription": "Elige cómo comprarán poderes los jugadores. Los precios son los oficiales del juego y no se pueden modificar.",
+  "@lcPowerStoreDescription": {},
+  "lcStepperMaxParticipants": "Máx. participantes",
+  "@lcStepperMaxParticipants": {},
+  "lcStepperWinnersCount": "Cantidad de ganadores",
+  "@lcStepperWinnersCount": {},
+  "lcWinnersHint": "Siempre debe haber al menos un perdedor: los ganadores no pueden igualar ni superar a los participantes.",
+  "@lcWinnersHint": {},
+  "lcStepperNumberOfClues": "Número de pistas (máx {max})",
+  "@lcStepperNumberOfClues": {
+    "placeholders": {
+      "max": {"type": "int"}
+    }
+  },
+  "lcSectionMinigames": "Minijuegos",
+  "@lcSectionMinigames": {},
+  "lcMinigamesDescription": "Activa los permitidos para tu competencia. Los marcados con 🔒 no están disponibles en el modo privado.",
+  "@lcMinigamesDescription": {},
+  "lcSectionClues": "Pistas",
+  "@lcSectionClues": {},
+  "lcCluesDescription": "Cada pista lleva a un minijuego. Escribe la pista que verán los jugadores para encontrarlo.",
+  "@lcCluesDescription": {},
+  "lcAddClueButton": "Agregar pista",
+  "@lcAddClueButton": {},
+  "lcMaxCluesButton": "Máximo {max} pistas",
+  "@lcMaxCluesButton": {
+    "placeholders": {
+      "max": {"type": "int"}
+    }
+  },
+  "lcClueTileLabel": "Pista",
+  "@lcClueTileLabel": {},
+  "lcRemoveClueTooltip": "Quitar pista",
+  "@lcRemoveClueTooltip": {},
+  "lcClueForPlayersLabel": "Pista para los jugadores",
+  "@lcClueForPlayersLabel": {},
+  "lcTypeOnline": "Online",
+  "@lcTypeOnline": {},
+  "lcTypeOnSite": "Presencial",
+  "@lcTypeOnSite": {},
+  "lcStoreModeOnline": "Online",
+  "@lcStoreModeOnline": {},
+  "lcStoreModeOnlineHint": "Compra directa en la app",
+  "@lcStoreModeOnlineHint": {},
+  "lcStoreModeOnSite": "Presencial",
+  "@lcStoreModeOnSite": {},
+  "lcStoreModeOnSiteHint": "Escaneando el QR de tienda",
+  "@lcStoreModeOnSiteHint": {},
+  "lcSubmitSaving": "Guardando...",
+  "@lcSubmitSaving": {},
+  "lcSubmitCreating": "Creando...",
+  "@lcSubmitCreating": {},
+  "lcSubmitSaveChanges": "Guardar cambios",
+  "@lcSubmitSaveChanges": {},
+  "lcSubmitCreate": "Crear competencia",
+  "@lcSubmitCreate": {},
+  "lcCompetitionNoLongerAvailable": "Esta competencia ya no está disponible.",
+  "@lcCompetitionNoLongerAvailable": {},
+  "lcCanOnlyEditPending": "Solo puedes editar una competencia que aún no ha comenzado.",
+  "@lcCanOnlyEditPending": {},
+  "lcCouldNotOpenEdit": "No se pudo abrir la edición: {error}",
+  "@lcCouldNotOpenEdit": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "lcThisCompetitionFallback": "esta competencia",
+  "@lcThisCompetitionFallback": {},
+  "lcDeleteCompetitionTitle": "¿Eliminar competencia?",
+  "@lcDeleteCompetitionTitle": {},
+  "lcDeleteCompetitionContent": "Se eliminará \"{title}\" de forma permanente, junto con sus participantes y resultados. Esta acción no se puede deshacer.",
+  "@lcDeleteCompetitionContent": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "lcCancel": "Cancelar",
+  "@lcCancel": {},
+  "lcDelete": "Eliminar",
+  "@lcDelete": {},
+  "lcCompetitionDeleted": "Competencia eliminada",
+  "@lcCompetitionDeleted": {},
+  "lcMyCompetitionsTitle": "MIS COMPETENCIAS",
+  "@lcMyCompetitionsTitle": {},
+  "lcEmptyStateTitle": "No estás en ninguna competencia",
+  "@lcEmptyStateTitle": {},
+  "lcEmptyStateSubtitle": "Crea una competencia privada o únete con un PIN para verla aquí.",
+  "@lcEmptyStateSubtitle": {},
+  "lcCompetitionFallback": "Competencia",
+  "@lcCompetitionFallback": {},
+  "lcStatusActive": "EN CURSO",
+  "@lcStatusActive": {},
+  "lcStatusCompleted": "FINALIZADA",
+  "@lcStatusCompleted": {},
+  "lcStatusPending": "EN ESPERA",
+  "@lcStatusPending": {},
+  "lcWinnerLabel": "🏆 Ganador: {name}",
+  "@lcWinnerLabel": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "lcSeeResults": "🏆 Ver resultados",
+  "@lcSeeResults": {},
+  "lcWillBeDeletedSoon": "Se eliminará pronto (1 h tras finalizar).",
+  "@lcWillBeDeletedSoon": {},
+  "lcParticipantsCount": "{count} participantes",
+  "@lcParticipantsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "lcEditCompetitionTooltip": "Editar competencia",
+  "@lcEditCompetitionTooltip": {},
+  "lcDeleteCompetitionTooltip": "Eliminar competencia",
+  "@lcDeleteCompetitionTooltip": {},
+  "lcJoinErrorEmptyPin": "Ingresa un PIN o escanea un código QR.",
+  "@lcJoinErrorEmptyPin": {},
+  "lcJoinErrorNotFound": "No se encontró ninguna competencia privada con ese código.",
+  "@lcJoinErrorNotFound": {},
+  "lcJoinTitle": "UNIRSE A COMPETENCIA",
+  "@lcJoinTitle": {},
+  "lcJoinSubtitle": "Pídele el código al organizador o escanea el QR de la competencia.",
+  "@lcJoinSubtitle": {},
+  "lcJoinEnterPinLabel": "INGRESA EL PIN DE ACCESO",
+  "@lcJoinEnterPinLabel": {},
+  "lcJoinButton": "Unirse",
+  "@lcJoinButton": {},
+  "lcJoinOrDivider": "o",
+  "@lcJoinOrDivider": {},
+  "lcJoinScanQr": "Escanear QR",
+  "@lcJoinScanQr": {},
+  "lcHubTitle": "MODO LOCAL",
+  "@lcHubTitle": {},
+  "lcHubSubtitle": "Competencias privadas para jugar con amigos.",
+  "@lcHubSubtitle": {},
+  "lcHubCreateTitle": "CREAR COMPETENCIA",
+  "@lcHubCreateTitle": {},
+  "lcHubCreateDescription": "Configura un torneo privado: pistas, minijuegos permitidos y código de acceso (PIN/QR).",
+  "@lcHubCreateDescription": {},
+  "lcHubJoinTitle": "UNIRSE A COMPETENCIA",
+  "@lcHubJoinTitle": {},
+  "lcHubJoinDescription": "Ingresa el PIN o escanea el QR que te compartió el organizador.",
+  "@lcHubJoinDescription": {},
+  "lcHubMineTitle": "MIS COMPETENCIAS",
+  "@lcHubMineTitle": {},
+  "lcHubMineDescription": "Vuelve a las competencias activas o mira al ganador de las que terminaron.",
+  "@lcHubMineDescription": {},
+  "wltUnknownError": "Error desconocido",
+  "@wltUnknownError": {},
+  "wltNotDefined": "No definido",
+  "@wltNotDefined": {},
+  "wltToLinkedStripeAccount": "A: Tu cuenta Stripe vinculada",
+  "@wltToLinkedStripeAccount": {},
+  "wltToStripe": "A: Stripe ({email})",
+  "@wltToStripe": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "wltToPaypal": "A: PayPal ({email})",
+  "@wltToPaypal": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "wltToBank": "A: {bankCode} - {phone}",
+  "@wltToBank": {
+    "placeholders": {
+      "bankCode": {"type": "String"},
+      "phone": {"type": "String"}
+    }
+  },
+  "svcEventFull": "La competencia ya alcanzó su cupo máximo.",
+  "@svcEventFull": {},
+  "svcEventCompleted": "Esta competencia ya finalizó.",
+  "@svcEventCompleted": {},
+  "svcEventNotFound": "No se encontró la competencia.",
+  "@svcEventNotFound": {},
+  "svcAuthRequiredJoin": "Debes iniciar sesión para unirte.",
+  "@svcAuthRequiredJoin": {},
+  "svcCouldNotJoin": "No se pudo unir a la competencia.",
+  "@svcCouldNotJoin": {},
+  "svcNotEnoughParticipants": "Necesitas más participantes para iniciar: hay {participants} inscritos y necesitas al menos {minNeeded} participantes. Debe quedar al menos un perdedor. Comparte el PIN para que se unan más.",
+  "@svcNotEnoughParticipants": {
+    "placeholders": {
+      "participants": {"type": "int"},
+      "minNeeded": {"type": "int"}
+    }
+  },
+  "svcOnlyOwnerStart": "Solo el creador puede iniciar esta competencia.",
+  "@svcOnlyOwnerStart": {},
+  "svcAuthRequiredStart": "Debes iniciar sesión para iniciar la competencia.",
+  "@svcAuthRequiredStart": {},
+  "svcNotEligibleStart": "La competencia no se puede iniciar en su estado actual.",
+  "@svcNotEligibleStart": {},
+  "svcCouldNotStart": "No se pudo iniciar la competencia.",
+  "@svcCouldNotStart": {},
+  "svcOnlyOwnerDelete": "Solo el creador puede eliminar esta competencia.",
+  "@svcOnlyOwnerDelete": {},
+  "svcCannotDeleteEvent": "Esta competencia no se puede eliminar.",
+  "@svcCannotDeleteEvent": {},
+  "svcAuthRequiredDelete": "Debes iniciar sesión para eliminar la competencia.",
+  "@svcAuthRequiredDelete": {},
+  "svcCouldNotDelete": "No se pudo eliminar la competencia.",
+  "@svcCouldNotDelete": {},
+  "svcShieldBroken": "Escudo roto",
+  "@svcShieldBroken": {},
+  "svcNoPlayer": "Sin jugador",
+  "@svcNoPlayer": {},
+  "svcEverythingAtMax": "¡Todo está ya al máximo!",
+  "@svcEverythingAtMax": {},
+  "svcNotEnoughCoins": "Monedas insuficientes. Costo: {cost}, Tienes: {coins}",
+  "@svcNotEnoughCoins": {
+    "placeholders": {
+      "cost": {"type": "int"},
+      "coins": {"type": "int"}
+    }
+  },
+  "svcBulkPurchaseComplete": "Compra masiva completada. Ítems comprados: {count} por {cost} monedas.",
+  "@svcBulkPurchaseComplete": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "cost": {"type": "int"}
+    }
+  },
+  "svcBulkPurchaseError": "Error durante la compra masiva: {error}",
+  "@svcBulkPurchaseError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcARival": "Un rival",
+  "@svcARival": {},
+  "svcUnknownExecutionError": "Error desconocido tras ejecución",
+  "@svcUnknownExecutionError": {},
+  "svcBannedByAdmin": "Has sido baneado por un administrador.",
+  "@svcBannedByAdmin": {},
+  "svcSessionOnAnotherDevice": "Tu sesión se inició en otro dispositivo.",
+  "@svcSessionOnAnotherDevice": {},
+  "svcConnectionError": "Error de conexión: {error}",
+  "@svcConnectionError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcErrorStatusData": "Error {status}: {data}",
+  "@svcErrorStatusData": {
+    "placeholders": {
+      "status": {"type": "String"},
+      "data": {"type": "String"}
+    }
+  },
+  "svcErrorFunctionException": "Error: {details} ({reasonPhrase})",
+  "@svcErrorFunctionException": {
+    "placeholders": {
+      "details": {"type": "String"},
+      "reasonPhrase": {"type": "String"}
+    }
+  },
+  "svcException": "Excepción: {error}",
+  "@svcException": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcErrorStatus": "Error {status}",
+  "@svcErrorStatus": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
+  "svcNetworkError": "Error de red: {error}",
+  "@svcNetworkError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcSessionExpired": "La sesión expiró. Por favor inicia sesión de nuevo.",
+  "@svcSessionExpired": {},
+  "svcFailedToStartGame": "No se pudo iniciar el juego: {status}",
+  "@svcFailedToStartGame": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
+  "svcUserNotAuthenticated": "Usuario no autenticado",
+  "@svcUserNotAuthenticated": {},
+  "svcUnknownResetError": "Error desconocido al reiniciar evento",
+  "@svcUnknownResetError": {},
+  "svcEventNotFoundStream": "Evento no encontrado",
+  "@svcEventNotFoundStream": {},
+  "svcRpcReturnedFalse": "La función RPC retornó false (no se encontró el registro o falló)",
+  "@svcRpcReturnedFalse": {},
+  "svcUnknownUser": "Usuario desconocido",
+  "@svcUnknownUser": {},
+  "svcDistributionCompleted": "Distribución completada",
+  "@svcDistributionCompleted": {},
+  "svcUnknownError": "Error desconocido",
+  "@svcUnknownError": {},
+  "svcConnectionOrRpcError": "Error de conexión o RPC: {error}",
+  "@svcConnectionOrRpcError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcPlayerNotFoundInEvent": "Jugador no encontrado en el evento",
+  "@svcPlayerNotFoundInEvent": {},
+  "svcNoAuthenticatedAdmin": "No hay un administrador autenticado",
+  "@svcNoAuthenticatedAdmin": {},
+  "svcPowerNotFoundInDb": "Poder \"{powerSlug}\" no encontrado en la base de datos.",
+  "@svcPowerNotFoundInDb": {
+    "placeholders": {
+      "powerSlug": {"type": "String"}
+    }
+  },
+  "svcUser": "Usuario",
+  "@svcUser": {},
+  "svcPlayerFallback": "Jugador",
+  "@svcPlayerFallback": {},
+  "svcBettor": "Apostador",
+  "@svcBettor": {},
+  "svcWinner": "Ganador",
+  "@svcWinner": {},
+  "svcInvalidWinnersCount": "configuredWinners debe ser 1, 2 o 3 (recibido: {received}).",
+  "@svcInvalidWinnersCount": {
+    "placeholders": {
+      "received": {"type": "int"}
+    }
+  },
+  "svcWinnersMustBeLessThanMax": "En competencias privadas los ganadores ({winners}) deben ser menos que el máximo de participantes ({maxParticipants}).",
+  "@svcWinnersMustBeLessThanMax": {
+    "placeholders": {
+      "winners": {"type": "int"},
+      "maxParticipants": {"type": "int"}
+    }
+  },
+  "svcAccountNotActive": "Tu cuenta aún no está activa. Por favor verifica tu correo electrónico.",
+  "@svcAccountNotActive": {},
+  "svcCommunicationError": "Error de comunicación: el servidor envió una respuesta con formato inválido. ({message})",
+  "@svcCommunicationError": {
+    "placeholders": {
+      "message": {"type": "String"}
+    }
+  },
+  "svcIncorrectEmailOrPassword": "Correo o contraseña incorrectos. Verifica tus credenciales e inténtalo de nuevo.",
+  "@svcIncorrectEmailOrPassword": {},
+  "svcIncorrectPassword": "Contraseña incorrecta. Verifica e inténtalo de nuevo.",
+  "@svcIncorrectPassword": {},
+  "svcIdAlreadyRegistered": "Esta cédula ya está registrada. Por favor prueba con otra.",
+  "@svcIdAlreadyRegistered": {},
+  "svcPhoneAlreadyRegistered": "Este número de teléfono ya está registrado. Por favor prueba con otro.",
+  "@svcPhoneAlreadyRegistered": {},
+  "svcInvalidIdFormat": "Formato de cédula inválido. Usa V12345678 o E12345678.",
+  "@svcInvalidIdFormat": {},
+  "svcInvalidPhoneFormat": "Formato de teléfono inválido. Usa formato internacional (+584121234567) o local (04121234567).",
+  "@svcInvalidPhoneFormat": {},
+  "svcEmailAlreadyRegistered": "Este correo ya está registrado. Por favor inicia sesión.",
+  "@svcEmailAlreadyRegistered": {},
+  "svcRegistrationCouldNotComplete": "No se pudo completar el registro. La cédula o el teléfono ya están en uso por otra cuenta.",
+  "@svcRegistrationCouldNotComplete": {},
+  "svcNoAccountWithEmail": "No se encontró ninguna cuenta con este correo electrónico.",
+  "@svcNoAccountWithEmail": {},
+  "svcPasswordMinLength": "La contraseña debe tener al menos 6 caracteres.",
+  "@svcPasswordMinLength": {},
+  "svcConnectionErrorRetry": "Error de conexión. Verifica tu internet e inténtalo de nuevo.",
+  "@svcConnectionErrorRetry": {},
+  "svcMustConfirmEmail": "Debes confirmar tu correo electrónico antes de iniciar sesión.",
+  "@svcMustConfirmEmail": {},
+  "svcTooManyAttempts": "Demasiados intentos. Espera unos minutos antes de intentarlo de nuevo.",
+  "@svcTooManyAttempts": {},
+  "svcNewPasswordMustDiffer": "La nueva contraseña debe ser diferente de la anterior.",
+  "@svcNewPasswordMustDiffer": {},
+  "svcAccountSuspended": "Tu cuenta ha sido suspendida permanentemente.",
+  "@svcAccountSuspended": {},
+  "gmPdfAccessPin": "PIN de acceso: {pin}",
+  "@gmPdfAccessPin": {
+    "placeholders": {
+      "pin": {"type": "String"}
+    }
+  },
+  "gmPowersStore": "Tienda de poderes",
+  "@gmPowersStore": {},
+  "gmStoreQrHint": "Coloca este QR en el punto de venta para entrar a la tienda.",
+  "@gmStoreQrHint": {},
+  "gmClueNumber": "Pista {number}",
+  "@gmClueNumber": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+  "gmPdfGenerationError": "No se pudo generar el PDF: {error}",
+  "@gmPdfGenerationError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "gmConfirmStartAloneBody": "Vas a iniciar la competencia tú solo. Aún no se ha unido nadie más.\n\n¿Deseas comenzar de todas formas?",
+  "@gmConfirmStartAloneBody": {},
+  "gmConfirmStartWithOthersBody": "Se unirán {count} {count, plural, one{jugador} other{jugadores}} además de ti.\n\nUna vez iniciada, el juego comenzará para todos. ¿Seguro que quieres iniciar?",
+  "@gmConfirmStartWithOthersBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "gmStartCompetitionQuestion": "¿Iniciar competencia?",
+  "@gmStartCompetitionQuestion": {},
+  "gmYesStart": "Sí, iniciar",
+  "@gmYesStart": {},
+  "gmNotEnoughParticipantsTitle": "Faltan participantes",
+  "@gmNotEnoughParticipantsTitle": {},
+  "gmNotEnoughParticipantsBody": "Hay {participants} {participants, plural, one{participante} other{participantes}} y configuraste {winners} {winners, plural, one{ganador} other{ganadores}}.\n\nSiempre debe quedar al menos un perdedor, así que necesitas al menos {needed} participantes para iniciar. Comparte el PIN o el QR para que se unan más jugadores.",
+  "@gmNotEnoughParticipantsBody": {
+    "placeholders": {
+      "participants": {"type": "int"},
+      "winners": {"type": "int"},
+      "needed": {"type": "int"}
+    }
+  },
+  "gmCouldNotStart": "No se pudo iniciar: {error}",
+  "@gmCouldNotStart": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "gmAccessCode": "CÓDIGO DE ACCESO",
+  "@gmAccessCode": {},
+  "gmPinCopied": "PIN copiado",
+  "@gmPinCopied": {},
+  "gmCopyPin": "Copiar PIN",
+  "@gmCopyPin": {},
+  "gmShareCodeHint": "Comparte este código o QR para que se unan los participantes.",
+  "@gmShareCodeHint": {},
+  "gmEnrolledCount": "INSCRITOS ({count})",
+  "@gmEnrolledCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "gmNobodyJoinedYet": "Aún no se ha unido nadie. Puedes iniciar aunque estés solo.",
+  "@gmNobodyJoinedYet": {},
+  "gmMoreCount": "+{count} más",
+  "@gmMoreCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "gmGeneratingPdf": "Generando PDF...",
+  "@gmGeneratingPdf": {},
+  "gmDownloadAccessPdf": "Descargar PDF de acceso",
+  "@gmDownloadAccessPdf": {},
+  "gmDownloadCluePdf": "Descargar QRs de pista (PDF)",
+  "@gmDownloadCluePdf": {},
+  "gmEnrolledLabel": "INSCRITOS: {count}",
+  "@gmEnrolledLabel": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "gmStayTunedHint": "Manténte atento, la partida está por comenzar.",
+  "@gmStayTunedHint": {},
+  "gmStarting": "INICIANDO...",
+  "@gmStarting": {},
+  "gmStartCompetition": "INICIAR COMPETENCIA",
+  "@gmStartCompetition": {},
+  "gmDevSkipWait": "DEV: Saltar Espera",
+  "@gmDevSkipWait": {},
+  "gmBuyAllDev": "Comprar Todo (DEV)",
+  "@gmBuyAllDev": {},
+  "admMaxCluesInvalid": "Máximo de pistas inválido (mínimo 1)",
+  "@admMaxCluesInvalid": {},
+  "admSelectAtLeastOneMinigame": "Selecciona al menos un minijuego para las competencias privadas",
+  "@admSelectAtLeastOneMinigame": {},
+  "admErrorWithMessage": "Error: {message}",
+  "@admErrorWithMessage": {
+    "placeholders": {
+      "message": {"type": "String"}
+    }
+  },
+  "admExchangeRateHint": "Ej: 56.50",
+  "@admExchangeRateHint": {},
+  "admPerOneUsd": "por 1 USD",
+  "@admPerOneUsd": {},
+  "admGatewayFeeHint": "Ej: 3.0",
+  "@admGatewayFeeHint": {},
+  "admBankCodeHint": "Ej: 0134",
+  "@admBankCodeHint": {},
+  "admIdCardHint": "Ej: 12345678",
+  "@admIdCardHint": {},
+  "admPhoneHint": "Ej: 04121234567",
+  "@admPhoneHint": {},
+  "admPrivateMinigamesDesc": "Define qué minijuegos estarán disponibles para los usuarios que creen competencias privadas. Los no seleccionados aparecerán bloqueados (🔒).",
+  "@admPrivateMinigamesDesc": {},
+  "admMaxCluesLabel": "Máximo de pistas por competencia",
+  "@admMaxCluesLabel": {},
+  "admMinimumOne": "Mínimo 1",
+  "@admMinimumOne": {},
+  "admAvailableMinigames": "Minijuegos disponibles",
+  "@admAvailableMinigames": {},
+  "admSelectedCount": "({count} seleccionados)",
+  "@admSelectedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "admCloversAmount": "Tréboles: {amount}",
+  "@admCloversAmount": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "admNoOrders": "No hay órdenes",
+  "@admNoOrders": {},
+  "admNoOrdersWithStatus": "No hay órdenes con estado \"{status}\"",
+  "@admNoOrdersWithStatus": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
+  "admQrHintLabel": "Pista: {hint}",
+  "@admQrHintLabel": {
+    "placeholders": {
+      "hint": {"type": "String"}
+    }
+  },
+  "admQrScanToAccess": "Escanea este código para acceder",
+  "@admQrScanToAccess": {},
+  "admPrintButton": "IMPRIMIR",
+  "@admPrintButton": {},
+  "admSaveButton": "GUARDAR",
+  "@admSaveButton": {},
+  "admDoneButton": "LISTO",
+  "@admDoneButton": {},
+  "authxResend": "REENVIAR",
+  "@authxResend": {},
+  "authxErrorWithDetail": "Error: {detail}",
+  "@authxErrorWithDetail": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
   }
 }

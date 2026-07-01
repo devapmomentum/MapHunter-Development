@@ -4,6 +4,8 @@ import '../../auth/services/auth_service.dart';
 import '../../../shared/models/player.dart';
 import '../models/admin_stats.dart';
 import '../models/audit_log.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 enum AdminErrorCode { adminRegistrationFailed, targetPlayerNotFound }
 
@@ -139,7 +141,7 @@ class AdminService {
 
       if (!success) {
         throw Exception(
-            "La función RPC retornó false (no se encontró el registro o falló)");
+            lookupAppLocalizations(Locale(globalLanguageCode)).svcRpcReturnedFalse);
       }
     } catch (e) {
       debugPrint('AdminService: Error toggling game ban via RPC: $e');
@@ -203,6 +205,7 @@ class AdminService {
       final data = response as Map<String, dynamic>;
       final bool success = data['success'] ?? false;
 
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       List<Map<String, dynamic>> mappedResults = [];
 
       // Si fue exitoso, mapeamos los campos y buscamos nombres reales de usuarios
@@ -226,7 +229,7 @@ class AdminService {
           final uid = res['user_id'] as String;
           mappedResults.add({
             'place': res['rank'] ?? 0,
-            'user': namesMap[uid] ?? 'Unknown User',
+            'user': namesMap[uid] ?? l10n.svcUnknownUser,
             'amount': res['amount'] ?? 0,
           });
         }
@@ -235,7 +238,7 @@ class AdminService {
       return {
         'success': success,
         'message': data['message'] ??
-            (success ? 'Distribution completed' : 'Unknown error'),
+            (success ? l10n.svcDistributionCompleted : l10n.svcUnknownError),
         'pot': data['distributable_pot'] ?? 0.0,
         'results': mappedResults,
         'winners_count': data['winners_count'] ?? 0,
@@ -244,7 +247,8 @@ class AdminService {
       debugPrint('AdminService: Error distributing prizes via RPC: $e');
       return {
         'success': false,
-        'message': 'Connection or RPC error: $e',
+        'message': lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcConnectionOrRpcError(e.toString()),
         'pot': 0.0,
         'results': [],
       };
@@ -434,6 +438,7 @@ class AdminService {
       String eventId) async {
     debugPrint(
         '💰 AdminService: FALLBACK client-side financial results for $eventId');
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
     try {
       // 1. Fetch Prize Distributions (Podium)
       List<dynamic> prizeDistributions = [];
@@ -584,7 +589,7 @@ class AdminService {
           final profile = profilesMap[uid] ?? {};
           podium.add({
             'user_id': uid,
-            'name': profile['name'] ?? 'Usuario',
+            'name': profile['name'] ?? l10n.svcUser,
             'avatar_id': profile['avatar_id'],
             'rank': p['position'],
             'amount': p['amount'],
@@ -623,7 +628,7 @@ class AdminService {
             final profile = profilesMap[uid] ?? {};
             podium.add({
               'user_id': uid,
-              'name': profile['name'] ?? 'Usuario',
+              'name': profile['name'] ?? l10n.svcUser,
               'avatar_id': profile['avatar_id'],
               'rank': p['final_placement'],
               'amount': 0,
@@ -644,13 +649,13 @@ class AdminService {
         final amount = (b['amount'] as num).toInt();
         final racerId = b['racer_id'] as String;
         final racerProfile = profilesMap[racerId];
-        final racerName = racerProfile?['name'] as String? ?? 'Jugador';
+        final racerName = racerProfile?['name'] as String? ?? l10n.svcPlayerFallback;
 
         if (!bettorsMap.containsKey(uid)) {
           final profile = profilesMap[uid] ?? {};
           bettorsMap[uid] = {
             'user_id': uid,
-            'name': profile['name'] ?? 'Apostador',
+            'name': profile['name'] ?? l10n.svcBettor,
             'avatar_id': profile['avatar_id'],
             'total_bet': 0,
             'total_won': 0,
@@ -680,7 +685,7 @@ class AdminService {
           final profile = profilesMap[uid] ?? {};
           bettorsMap[uid] = {
             'user_id': uid,
-            'name': profile['name'] ?? 'Ganador',
+            'name': profile['name'] ?? l10n.svcWinner,
             'avatar_id': profile['avatar_id'],
             'total_bet': 0,
             'total_won': amount,
@@ -810,7 +815,10 @@ class AdminService {
           .eq('event_id', eventId)
           .maybeSingle();
 
-      if (gp == null) throw 'Jugador no encontrado en el evento';
+      if (gp == null) {
+        throw lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcPlayerNotFoundInEvent;
+      }
       final String gpId = gp['id'];
 
       final power = await _supabase
@@ -880,7 +888,10 @@ class AdminService {
 
       // A. Asegurar que el admin tiene un game_player_id en este evento
       final adminUserId = _supabase.auth.currentUser?.id;
-      if (adminUserId == null) throw 'No authenticated admin user';
+      if (adminUserId == null) {
+        throw lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcNoAuthenticatedAdmin;
+      }
 
       var adminGp = await _supabase
           .from('game_players')
@@ -934,7 +945,8 @@ class AdminService {
           .maybeSingle();
 
       if (power == null) {
-        throw 'Poder "$powerSlug" no encontrado en la base de datos.';
+        throw lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcPowerNotFoundInDb(powerSlug);
       }
 
       final String powerId = power['id'];

@@ -7410,5 +7410,601 @@
     "placeholders": {
       "number": { "type": "int" }
     }
+  },
+  "lcValidateTitleRequired": "Give your competition a title.",
+  "@lcValidateTitleRequired": {},
+  "lcValidateWinnersRange": "The number of winners must be between 1 and 3.",
+  "@lcValidateWinnersRange": {},
+  "lcValidateWinnersVsParticipants": "There must be at least one loser: the winners ({winners}) cannot equal or exceed the maximum number of participants ({participants}).",
+  "@lcValidateWinnersVsParticipants": {
+    "placeholders": {
+      "winners": {"type": "int"},
+      "participants": {"type": "int"}
+    }
+  },
+  "lcValidateLocationRequired": "Select the location for the on-site competition.",
+  "@lcValidateLocationRequired": {},
+  "lcValidateAddOneClue": "Add at least one clue.",
+  "@lcValidateAddOneClue": {},
+  "lcValidateWriteClueForMinigame": "Write the clue for minigame {index}.",
+  "@lcValidateWriteClueForMinigame": {
+    "placeholders": {
+      "index": {"type": "int"}
+    }
+  },
+  "lcValidateSelectMinigame": "Select at least one allowed minigame.",
+  "@lcValidateSelectMinigame": {},
+  "lcValidateAtLeastOneClue": "There must be at least 1 clue.",
+  "@lcValidateAtLeastOneClue": {},
+  "lcChangesSaved": "Changes saved",
+  "@lcChangesSaved": {},
+  "lcErrorCouldNotCreate": "The competition could not be created.",
+  "@lcErrorCouldNotCreate": {},
+  "lcErrorSaving": "Error saving: {error}",
+  "@lcErrorSaving": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "lcErrorCreating": "Error creating: {error}",
+  "@lcErrorCreating": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "lcEditCompetitionTitle": "EDIT COMPETITION",
+  "@lcEditCompetitionTitle": {},
+  "lcCreateCompetitionTitle": "CREATE COMPETITION",
+  "@lcCreateCompetitionTitle": {},
+  "lcTitleFieldLabel": "Title *",
+  "@lcTitleFieldLabel": {},
+  "lcDescriptionFieldLabel": "Description (optional)",
+  "@lcDescriptionFieldLabel": {},
+  "lcSectionCompetitionType": "Competition type",
+  "@lcSectionCompetitionType": {},
+  "lcSectionLocation": "Location",
+  "@lcSectionLocation": {},
+  "lcSectionPowerStore": "Power store",
+  "@lcSectionPowerStore": {},
+  "lcPowerStoreDescription": "Choose how players will buy powers. Prices are the official game prices and cannot be changed.",
+  "@lcPowerStoreDescription": {},
+  "lcStepperMaxParticipants": "Max. participants",
+  "@lcStepperMaxParticipants": {},
+  "lcStepperWinnersCount": "Number of winners",
+  "@lcStepperWinnersCount": {},
+  "lcWinnersHint": "There must always be at least one loser: the winners cannot equal or exceed the participants.",
+  "@lcWinnersHint": {},
+  "lcStepperNumberOfClues": "Number of clues (max {max})",
+  "@lcStepperNumberOfClues": {
+    "placeholders": {
+      "max": {"type": "int"}
+    }
+  },
+  "lcSectionMinigames": "Minigames",
+  "@lcSectionMinigames": {},
+  "lcMinigamesDescription": "Enable the ones allowed for your competition. Those marked with 🔒 are not available in private mode.",
+  "@lcMinigamesDescription": {},
+  "lcSectionClues": "Clues",
+  "@lcSectionClues": {},
+  "lcCluesDescription": "Each clue leads to a minigame. Write the clue players will see to find it.",
+  "@lcCluesDescription": {},
+  "lcAddClueButton": "Add clue",
+  "@lcAddClueButton": {},
+  "lcMaxCluesButton": "Maximum {max} clues",
+  "@lcMaxCluesButton": {
+    "placeholders": {
+      "max": {"type": "int"}
+    }
+  },
+  "lcClueTileLabel": "Clue",
+  "@lcClueTileLabel": {},
+  "lcRemoveClueTooltip": "Remove clue",
+  "@lcRemoveClueTooltip": {},
+  "lcClueForPlayersLabel": "Clue for players",
+  "@lcClueForPlayersLabel": {},
+  "lcTypeOnline": "Online",
+  "@lcTypeOnline": {},
+  "lcTypeOnSite": "On-site",
+  "@lcTypeOnSite": {},
+  "lcStoreModeOnline": "Online",
+  "@lcStoreModeOnline": {},
+  "lcStoreModeOnlineHint": "Direct purchase in the app",
+  "@lcStoreModeOnlineHint": {},
+  "lcStoreModeOnSite": "On-site",
+  "@lcStoreModeOnSite": {},
+  "lcStoreModeOnSiteHint": "By scanning the store QR",
+  "@lcStoreModeOnSiteHint": {},
+  "lcSubmitSaving": "Saving...",
+  "@lcSubmitSaving": {},
+  "lcSubmitCreating": "Creating...",
+  "@lcSubmitCreating": {},
+  "lcSubmitSaveChanges": "Save changes",
+  "@lcSubmitSaveChanges": {},
+  "lcSubmitCreate": "Create competition",
+  "@lcSubmitCreate": {},
+  "lcCompetitionNoLongerAvailable": "This competition is no longer available.",
+  "@lcCompetitionNoLongerAvailable": {},
+  "lcCanOnlyEditPending": "You can only edit a competition that has not started yet.",
+  "@lcCanOnlyEditPending": {},
+  "lcCouldNotOpenEdit": "Could not open editing: {error}",
+  "@lcCouldNotOpenEdit": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "lcThisCompetitionFallback": "this competition",
+  "@lcThisCompetitionFallback": {},
+  "lcDeleteCompetitionTitle": "Delete competition?",
+  "@lcDeleteCompetitionTitle": {},
+  "lcDeleteCompetitionContent": "\"{title}\" will be permanently deleted, along with its participants and results. This action cannot be undone.",
+  "@lcDeleteCompetitionContent": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "lcCancel": "Cancel",
+  "@lcCancel": {},
+  "lcDelete": "Delete",
+  "@lcDelete": {},
+  "lcCompetitionDeleted": "Competition deleted",
+  "@lcCompetitionDeleted": {},
+  "lcMyCompetitionsTitle": "MY COMPETITIONS",
+  "@lcMyCompetitionsTitle": {},
+  "lcEmptyStateTitle": "You're not in any competition",
+  "@lcEmptyStateTitle": {},
+  "lcEmptyStateSubtitle": "Create a private competition or join with a PIN to see it here.",
+  "@lcEmptyStateSubtitle": {},
+  "lcCompetitionFallback": "Competition",
+  "@lcCompetitionFallback": {},
+  "lcStatusActive": "IN PROGRESS",
+  "@lcStatusActive": {},
+  "lcStatusCompleted": "FINISHED",
+  "@lcStatusCompleted": {},
+  "lcStatusPending": "WAITING",
+  "@lcStatusPending": {},
+  "lcWinnerLabel": "🏆 Winner: {name}",
+  "@lcWinnerLabel": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "lcSeeResults": "🏆 View results",
+  "@lcSeeResults": {},
+  "lcWillBeDeletedSoon": "It will be deleted soon (1 h after finishing).",
+  "@lcWillBeDeletedSoon": {},
+  "lcParticipantsCount": "{count} participants",
+  "@lcParticipantsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "lcEditCompetitionTooltip": "Edit competition",
+  "@lcEditCompetitionTooltip": {},
+  "lcDeleteCompetitionTooltip": "Delete competition",
+  "@lcDeleteCompetitionTooltip": {},
+  "lcJoinErrorEmptyPin": "Enter a PIN or scan a QR code.",
+  "@lcJoinErrorEmptyPin": {},
+  "lcJoinErrorNotFound": "No private competition was found with that code.",
+  "@lcJoinErrorNotFound": {},
+  "lcJoinTitle": "JOIN COMPETITION",
+  "@lcJoinTitle": {},
+  "lcJoinSubtitle": "Ask the organizer for the code or scan the competition QR.",
+  "@lcJoinSubtitle": {},
+  "lcJoinEnterPinLabel": "ENTER THE ACCESS PIN",
+  "@lcJoinEnterPinLabel": {},
+  "lcJoinButton": "Join",
+  "@lcJoinButton": {},
+  "lcJoinOrDivider": "or",
+  "@lcJoinOrDivider": {},
+  "lcJoinScanQr": "Scan QR",
+  "@lcJoinScanQr": {},
+  "lcHubTitle": "LOCAL MODE",
+  "@lcHubTitle": {},
+  "lcHubSubtitle": "Private competitions to play with friends.",
+  "@lcHubSubtitle": {},
+  "lcHubCreateTitle": "CREATE COMPETITION",
+  "@lcHubCreateTitle": {},
+  "lcHubCreateDescription": "Set up a private tournament: clues, allowed minigames and access code (PIN/QR).",
+  "@lcHubCreateDescription": {},
+  "lcHubJoinTitle": "JOIN COMPETITION",
+  "@lcHubJoinTitle": {},
+  "lcHubJoinDescription": "Enter the PIN or scan the QR shared by the organizer.",
+  "@lcHubJoinDescription": {},
+  "lcHubMineTitle": "MY COMPETITIONS",
+  "@lcHubMineTitle": {},
+  "lcHubMineDescription": "Return to active competitions or see the winner of finished ones.",
+  "@lcHubMineDescription": {},
+  "wltUnknownError": "Unknown error",
+  "@wltUnknownError": {},
+  "wltNotDefined": "Not defined",
+  "@wltNotDefined": {},
+  "wltToLinkedStripeAccount": "To: Your linked Stripe account",
+  "@wltToLinkedStripeAccount": {},
+  "wltToStripe": "To: Stripe ({email})",
+  "@wltToStripe": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "wltToPaypal": "To: PayPal ({email})",
+  "@wltToPaypal": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "wltToBank": "To: {bankCode} - {phone}",
+  "@wltToBank": {
+    "placeholders": {
+      "bankCode": {"type": "String"},
+      "phone": {"type": "String"}
+    }
+  },
+  "svcEventFull": "The competition has already reached its maximum capacity.",
+  "@svcEventFull": {},
+  "svcEventCompleted": "This competition has already ended.",
+  "@svcEventCompleted": {},
+  "svcEventNotFound": "The competition was not found.",
+  "@svcEventNotFound": {},
+  "svcAuthRequiredJoin": "You must sign in to join.",
+  "@svcAuthRequiredJoin": {},
+  "svcCouldNotJoin": "Could not join the competition.",
+  "@svcCouldNotJoin": {},
+  "svcNotEnoughParticipants": "You need more participants to start: there are {participants} enrolled and you need at least {minNeeded} participants. At least one loser must remain. Share the PIN so more can join.",
+  "@svcNotEnoughParticipants": {
+    "placeholders": {
+      "participants": {"type": "int"},
+      "minNeeded": {"type": "int"}
+    }
+  },
+  "svcOnlyOwnerStart": "Only the creator can start this competition.",
+  "@svcOnlyOwnerStart": {},
+  "svcAuthRequiredStart": "You must sign in to start the competition.",
+  "@svcAuthRequiredStart": {},
+  "svcNotEligibleStart": "The competition cannot be started in its current state.",
+  "@svcNotEligibleStart": {},
+  "svcCouldNotStart": "Could not start the competition.",
+  "@svcCouldNotStart": {},
+  "svcOnlyOwnerDelete": "Only the creator can delete this competition.",
+  "@svcOnlyOwnerDelete": {},
+  "svcCannotDeleteEvent": "This competition cannot be deleted.",
+  "@svcCannotDeleteEvent": {},
+  "svcAuthRequiredDelete": "You must sign in to delete the competition.",
+  "@svcAuthRequiredDelete": {},
+  "svcCouldNotDelete": "Could not delete the competition.",
+  "@svcCouldNotDelete": {},
+  "svcShieldBroken": "Shield broken",
+  "@svcShieldBroken": {},
+  "svcNoPlayer": "No player",
+  "@svcNoPlayer": {},
+  "svcEverythingAtMax": "Everything is already at maximum!",
+  "@svcEverythingAtMax": {},
+  "svcNotEnoughCoins": "Not enough coins. Cost: {cost}, You have: {coins}",
+  "@svcNotEnoughCoins": {
+    "placeholders": {
+      "cost": {"type": "int"},
+      "coins": {"type": "int"}
+    }
+  },
+  "svcBulkPurchaseComplete": "Bulk purchase complete. Items bought: {count} for {cost} coins.",
+  "@svcBulkPurchaseComplete": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "cost": {"type": "int"}
+    }
+  },
+  "svcBulkPurchaseError": "Error during bulk purchase: {error}",
+  "@svcBulkPurchaseError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcARival": "A rival",
+  "@svcARival": {},
+  "svcUnknownExecutionError": "Unknown error after execution",
+  "@svcUnknownExecutionError": {},
+  "svcBannedByAdmin": "You have been banned by an administrator.",
+  "@svcBannedByAdmin": {},
+  "svcSessionOnAnotherDevice": "Your session was started on another device.",
+  "@svcSessionOnAnotherDevice": {},
+  "svcConnectionError": "Connection error: {error}",
+  "@svcConnectionError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcErrorStatusData": "Error {status}: {data}",
+  "@svcErrorStatusData": {
+    "placeholders": {
+      "status": {"type": "String"},
+      "data": {"type": "String"}
+    }
+  },
+  "svcErrorFunctionException": "Error: {details} ({reasonPhrase})",
+  "@svcErrorFunctionException": {
+    "placeholders": {
+      "details": {"type": "String"},
+      "reasonPhrase": {"type": "String"}
+    }
+  },
+  "svcException": "Exception: {error}",
+  "@svcException": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcErrorStatus": "Error {status}",
+  "@svcErrorStatus": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
+  "svcNetworkError": "Network error: {error}",
+  "@svcNetworkError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcSessionExpired": "Session expired. Please sign in again.",
+  "@svcSessionExpired": {},
+  "svcFailedToStartGame": "Failed to start game: {status}",
+  "@svcFailedToStartGame": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
+  "svcUserNotAuthenticated": "User not authenticated",
+  "@svcUserNotAuthenticated": {},
+  "svcUnknownResetError": "Unknown error while resetting the event",
+  "@svcUnknownResetError": {},
+  "svcEventNotFoundStream": "Event not found",
+  "@svcEventNotFoundStream": {},
+  "svcRpcReturnedFalse": "The RPC function returned false (record not found or failed)",
+  "@svcRpcReturnedFalse": {},
+  "svcUnknownUser": "Unknown User",
+  "@svcUnknownUser": {},
+  "svcDistributionCompleted": "Distribution completed",
+  "@svcDistributionCompleted": {},
+  "svcUnknownError": "Unknown error",
+  "@svcUnknownError": {},
+  "svcConnectionOrRpcError": "Connection or RPC error: {error}",
+  "@svcConnectionOrRpcError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "svcPlayerNotFoundInEvent": "Player not found in the event",
+  "@svcPlayerNotFoundInEvent": {},
+  "svcNoAuthenticatedAdmin": "No authenticated admin user",
+  "@svcNoAuthenticatedAdmin": {},
+  "svcPowerNotFoundInDb": "Power \"{powerSlug}\" not found in the database.",
+  "@svcPowerNotFoundInDb": {
+    "placeholders": {
+      "powerSlug": {"type": "String"}
+    }
+  },
+  "svcUser": "User",
+  "@svcUser": {},
+  "svcPlayerFallback": "Player",
+  "@svcPlayerFallback": {},
+  "svcBettor": "Bettor",
+  "@svcBettor": {},
+  "svcWinner": "Winner",
+  "@svcWinner": {},
+  "svcInvalidWinnersCount": "configuredWinners must be 1, 2 or 3 (received: {received}).",
+  "@svcInvalidWinnersCount": {
+    "placeholders": {
+      "received": {"type": "int"}
+    }
+  },
+  "svcWinnersMustBeLessThanMax": "In private competitions the number of winners ({winners}) must be less than the maximum number of participants ({maxParticipants}).",
+  "@svcWinnersMustBeLessThanMax": {
+    "placeholders": {
+      "winners": {"type": "int"},
+      "maxParticipants": {"type": "int"}
+    }
+  },
+  "svcAccountNotActive": "Your account is not yet active. Please verify your email address.",
+  "@svcAccountNotActive": {},
+  "svcCommunicationError": "Communication error: The server sent a response with invalid format. ({message})",
+  "@svcCommunicationError": {
+    "placeholders": {
+      "message": {"type": "String"}
+    }
+  },
+  "svcIncorrectEmailOrPassword": "Incorrect email or password. Please check your credentials and try again.",
+  "@svcIncorrectEmailOrPassword": {},
+  "svcIncorrectPassword": "Incorrect password. Please check and try again.",
+  "@svcIncorrectPassword": {},
+  "svcIdAlreadyRegistered": "This ID is already registered. Please try a different one.",
+  "@svcIdAlreadyRegistered": {},
+  "svcPhoneAlreadyRegistered": "This phone number is already registered. Please try a different one.",
+  "@svcPhoneAlreadyRegistered": {},
+  "svcInvalidIdFormat": "Invalid ID format. Use V12345678 or E12345678.",
+  "@svcInvalidIdFormat": {},
+  "svcInvalidPhoneFormat": "Invalid phone format. Use international (+584121234567) or local (04121234567) format.",
+  "@svcInvalidPhoneFormat": {},
+  "svcEmailAlreadyRegistered": "This email is already registered. Please sign in.",
+  "@svcEmailAlreadyRegistered": {},
+  "svcRegistrationCouldNotComplete": "Registration could not be completed. The ID or phone number is already in use by another account.",
+  "@svcRegistrationCouldNotComplete": {},
+  "svcNoAccountWithEmail": "No account found with this email address.",
+  "@svcNoAccountWithEmail": {},
+  "svcPasswordMinLength": "Password must be at least 6 characters.",
+  "@svcPasswordMinLength": {},
+  "svcConnectionErrorRetry": "Connection error. Please check your internet and try again.",
+  "@svcConnectionErrorRetry": {},
+  "svcMustConfirmEmail": "You must confirm your email address before signing in.",
+  "@svcMustConfirmEmail": {},
+  "svcTooManyAttempts": "Too many attempts. Please wait a few minutes before trying again.",
+  "@svcTooManyAttempts": {},
+  "svcNewPasswordMustDiffer": "The new password must be different from the previous one.",
+  "@svcNewPasswordMustDiffer": {},
+  "svcAccountSuspended": "Your account has been permanently suspended.",
+  "@svcAccountSuspended": {},
+  "gmPdfAccessPin": "Access PIN: {pin}",
+  "@gmPdfAccessPin": {
+    "placeholders": {
+      "pin": {"type": "String"}
+    }
+  },
+  "gmPowersStore": "Powers store",
+  "@gmPowersStore": {},
+  "gmStoreQrHint": "Place this QR at the point of sale to enter the store.",
+  "@gmStoreQrHint": {},
+  "gmClueNumber": "Clue {number}",
+  "@gmClueNumber": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+  "gmPdfGenerationError": "Could not generate the PDF: {error}",
+  "@gmPdfGenerationError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "gmConfirmStartAloneBody": "You are about to start the competition on your own. Nobody else has joined yet.\n\nDo you want to start anyway?",
+  "@gmConfirmStartAloneBody": {},
+  "gmConfirmStartWithOthersBody": "{count} {count, plural, one{player} other{players}} will join besides you.\n\nOnce started, the game will begin for everyone. Are you sure you want to start?",
+  "@gmConfirmStartWithOthersBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "gmStartCompetitionQuestion": "Start competition?",
+  "@gmStartCompetitionQuestion": {},
+  "gmYesStart": "Yes, start",
+  "@gmYesStart": {},
+  "gmNotEnoughParticipantsTitle": "Not enough participants",
+  "@gmNotEnoughParticipantsTitle": {},
+  "gmNotEnoughParticipantsBody": "There {participants, plural, one{is {participants} participant} other{are {participants} participants}} and you set {winners} {winners, plural, one{winner} other{winners}}.\n\nThere must always be at least one loser, so you need at least {needed} participants to start. Share the PIN or QR so more players can join.",
+  "@gmNotEnoughParticipantsBody": {
+    "placeholders": {
+      "participants": {"type": "int"},
+      "winners": {"type": "int"},
+      "needed": {"type": "int"}
+    }
+  },
+  "gmCouldNotStart": "Could not start: {error}",
+  "@gmCouldNotStart": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "gmAccessCode": "ACCESS CODE",
+  "@gmAccessCode": {},
+  "gmPinCopied": "PIN copied",
+  "@gmPinCopied": {},
+  "gmCopyPin": "Copy PIN",
+  "@gmCopyPin": {},
+  "gmShareCodeHint": "Share this code or QR so participants can join.",
+  "@gmShareCodeHint": {},
+  "gmEnrolledCount": "ENROLLED ({count})",
+  "@gmEnrolledCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "gmNobodyJoinedYet": "Nobody has joined yet. You can start even if you're alone.",
+  "@gmNobodyJoinedYet": {},
+  "gmMoreCount": "+{count} more",
+  "@gmMoreCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "gmGeneratingPdf": "Generating PDF...",
+  "@gmGeneratingPdf": {},
+  "gmDownloadAccessPdf": "Download access PDF",
+  "@gmDownloadAccessPdf": {},
+  "gmDownloadCluePdf": "Download clue QRs (PDF)",
+  "@gmDownloadCluePdf": {},
+  "gmEnrolledLabel": "ENROLLED: {count}",
+  "@gmEnrolledLabel": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "gmStayTunedHint": "Stay tuned, the game is about to begin.",
+  "@gmStayTunedHint": {},
+  "gmStarting": "STARTING...",
+  "@gmStarting": {},
+  "gmStartCompetition": "START COMPETITION",
+  "@gmStartCompetition": {},
+  "gmDevSkipWait": "DEV: Skip Wait",
+  "@gmDevSkipWait": {},
+  "gmBuyAllDev": "Buy All (DEV)",
+  "@gmBuyAllDev": {},
+  "admMaxCluesInvalid": "Invalid maximum number of clues (minimum 1)",
+  "@admMaxCluesInvalid": {},
+  "admSelectAtLeastOneMinigame": "Select at least one minigame for private competitions",
+  "@admSelectAtLeastOneMinigame": {},
+  "admErrorWithMessage": "Error: {message}",
+  "@admErrorWithMessage": {
+    "placeholders": {
+      "message": {"type": "String"}
+    }
+  },
+  "admExchangeRateHint": "e.g. 56.50",
+  "@admExchangeRateHint": {},
+  "admPerOneUsd": "per 1 USD",
+  "@admPerOneUsd": {},
+  "admGatewayFeeHint": "e.g. 3.0",
+  "@admGatewayFeeHint": {},
+  "admBankCodeHint": "e.g. 0134",
+  "@admBankCodeHint": {},
+  "admIdCardHint": "e.g. 12345678",
+  "@admIdCardHint": {},
+  "admPhoneHint": "e.g. 04121234567",
+  "@admPhoneHint": {},
+  "admPrivateMinigamesDesc": "Define which minigames will be available to users who create private competitions. Unselected ones will appear locked (🔒).",
+  "@admPrivateMinigamesDesc": {},
+  "admMaxCluesLabel": "Maximum clues per competition",
+  "@admMaxCluesLabel": {},
+  "admMinimumOne": "Minimum 1",
+  "@admMinimumOne": {},
+  "admAvailableMinigames": "Available minigames",
+  "@admAvailableMinigames": {},
+  "admSelectedCount": "({count} selected)",
+  "@admSelectedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "admCloversAmount": "Clovers: {amount}",
+  "@admCloversAmount": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "admNoOrders": "No orders",
+  "@admNoOrders": {},
+  "admNoOrdersWithStatus": "No orders with status \"{status}\"",
+  "@admNoOrdersWithStatus": {
+    "placeholders": {
+      "status": {"type": "String"}
+    }
+  },
+  "admQrHintLabel": "Hint: {hint}",
+  "@admQrHintLabel": {
+    "placeholders": {
+      "hint": {"type": "String"}
+    }
+  },
+  "admQrScanToAccess": "Scan this code to access",
+  "@admQrScanToAccess": {},
+  "admPrintButton": "PRINT",
+  "@admPrintButton": {},
+  "admSaveButton": "SAVE",
+  "@admSaveButton": {},
+  "admDoneButton": "DONE",
+  "@admDoneButton": {},
+  "authxResend": "RESEND",
+  "@authxResend": {},
+  "authxErrorWithDetail": "Error: {detail}",
+  "@authxErrorWithDetail": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
   }
 }

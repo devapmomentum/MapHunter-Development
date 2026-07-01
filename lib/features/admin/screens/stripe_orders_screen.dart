@@ -101,7 +101,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                       style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
                     ),
                   Text(
-                    'Tréboles: ${extraData['clovers_amount'] ?? '?'}',
+                    AppLocalizations.of(context)!.admCloversAmount((extraData['clovers_amount'] ?? '?').toString()),
                     style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
                   ),
                 ],
@@ -801,7 +801,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                           style: ElevatedButton.styleFrom(
                               backgroundColor: primaryColor,
                               foregroundColor: Colors.black),
-                          child: const Text('Reintentar'),
+                          child: Text(AppLocalizations.of(context)!.retryLabel),
                         ),
                       ],
                     ),
@@ -820,7 +820,9 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                                         color: textColor?.withOpacity(0.2), size: 64),
                                     const SizedBox(height: 16),
                                     Text(
-                                      'No hay órdenes ${_filterStatus != 'all' ? 'con estado "$_filterStatus"' : ''}',
+                                      _filterStatus != 'all'
+                                          ? AppLocalizations.of(context)!.admNoOrdersWithStatus(_statusLabel(_filterStatus))
+                                          : AppLocalizations.of(context)!.admNoOrders,
                                       style: TextStyle(
                                           color: textColor?.withOpacity(0.5), fontSize: 14),
                                     ),

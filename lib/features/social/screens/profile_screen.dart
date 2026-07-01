@@ -2091,7 +2091,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
             content: Text(
                 errorMsg.contains('password') || errorMsg.contains('contraseña')
                     ? AppLocalizations.of(context)!.wrongPassword
-                    : "Error: $e"),
+                    : AppLocalizations.of(context)!.authxErrorWithDetail(e.toString())),
             backgroundColor: currentRed),
       );
     }

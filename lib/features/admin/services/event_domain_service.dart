@@ -1,9 +1,12 @@
 import 'dart:math';
+import 'dart:ui';
 import 'package:uuid/uuid.dart';
 import '../../game/models/event.dart';
 import '../../mall/models/mall_store.dart';
 import '../../mall/models/power_item.dart'; // NEW
 import '../../../core/enums/entry_types.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 enum EntryFeeValidationError { belowMinimum, aboveMaximum }
 
@@ -169,17 +172,16 @@ class EventDomainService {
       if (error != null) throw EntryFeeException(error);
     }
 
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
     // Validate configured winners: siempre dentro de [1, 3].
     if (configuredWinners < 1 || configuredWinners > 3) {
-      throw ArgumentError(
-          'configuredWinners debe ser 1, 2 o 3 (recibido: $configuredWinners).');
+      throw ArgumentError(l10n.svcInvalidWinnersCount(configuredWinners));
     }
     // En competencias privadas SIEMPRE debe haber al menos un perdedor:
     // los ganadores no pueden igualar ni superar el máximo de participantes.
     if (isPrivate && configuredWinners >= maxParticipants) {
       throw ArgumentError(
-          'En competencias privadas los ganadores ($configuredWinners) deben ser '
-          'menos que el máximo de participantes ($maxParticipants).');
+          l10n.svcWinnersMustBeLessThanMax(configuredWinners, maxParticipants));
     }
 
     return GameEvent(

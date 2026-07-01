@@ -1,8 +1,11 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../game/models/event.dart';
 import '../../game/models/clue.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 class EventService {
   final SupabaseClient _supabase;
@@ -540,9 +543,10 @@ class EventService {
   /// Clues and event configuration are NEVER deleted.
   Future<Map<String, dynamic>> safeResetEvent(String eventId) async {
     try {
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       final userId = _supabase.auth.currentUser?.id;
       if (userId == null) {
-        throw Exception('Usuario no autenticado');
+        throw Exception(l10n.svcUserNotAuthenticated);
       }
 
       final result = await _supabase.rpc('safe_reset_event', params: {
@@ -553,8 +557,7 @@ class EventService {
       final response = Map<String, dynamic>.from(result as Map);
 
       if (response['success'] != true) {
-        throw Exception(
-            response['message'] ?? 'Error desconocido al reiniciar evento');
+        throw Exception(response['message'] ?? l10n.svcUnknownResetError);
       }
 
       debugPrint(
@@ -620,7 +623,9 @@ class EventService {
         .map((data) {
           if (data.isEmpty) {
             // Si no hay datos (ej. borrado), lanzar error o manejarlo
-            throw Exception('Evento no encontrado');
+            throw Exception(
+                lookupAppLocalizations(Locale(globalLanguageCode))
+                    .svcEventNotFoundStream);
           }
           final eventData = data.first;
 

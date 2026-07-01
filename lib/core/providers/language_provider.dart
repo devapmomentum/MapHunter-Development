@@ -13,9 +13,25 @@ class LanguageProvider with ChangeNotifier {
 
   Locale get currentLocale => _currentLocale;
 
+  /// Idiomas soportados por la app. Debe coincidir con `supportedLocales`
+  /// en `MaterialApp` y con los archivos `.arb` disponibles.
+  static const List<String> supportedLanguages = ['es', 'en'];
+
   Future<void> _loadLanguage() async {
     final prefs = await SharedPreferences.getInstance();
-    final languageCode = prefs.getString(_languageKey) ?? 'es';
+    final saved = prefs.getString(_languageKey);
+
+    // Primer arranque: si el usuario no ha elegido idioma, usamos el del
+    // dispositivo cuando esté soportado; si no, caemos a español.
+    final String languageCode;
+    if (saved != null && supportedLanguages.contains(saved)) {
+      languageCode = saved;
+    } else {
+      final deviceCode =
+          WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      languageCode = supportedLanguages.contains(deviceCode) ? deviceCode : 'es';
+    }
+
     _currentLocale = Locale(languageCode);
     globalLanguageCode = languageCode;
     notifyListeners();

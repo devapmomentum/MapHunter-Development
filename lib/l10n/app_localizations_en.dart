@@ -6669,4 +6669,772 @@ class AppLocalizationsEn extends AppLocalizations {
   String emojiMoviePlaceholderOption(int number) {
     return 'Movie $number';
   }
+
+  @override
+  String get lcValidateTitleRequired => 'Give your competition a title.';
+
+  @override
+  String get lcValidateWinnersRange =>
+      'The number of winners must be between 1 and 3.';
+
+  @override
+  String lcValidateWinnersVsParticipants(int winners, int participants) {
+    return 'There must be at least one loser: the winners ($winners) cannot equal or exceed the maximum number of participants ($participants).';
+  }
+
+  @override
+  String get lcValidateLocationRequired =>
+      'Select the location for the on-site competition.';
+
+  @override
+  String get lcValidateAddOneClue => 'Add at least one clue.';
+
+  @override
+  String lcValidateWriteClueForMinigame(int index) {
+    return 'Write the clue for minigame $index.';
+  }
+
+  @override
+  String get lcValidateSelectMinigame =>
+      'Select at least one allowed minigame.';
+
+  @override
+  String get lcValidateAtLeastOneClue => 'There must be at least 1 clue.';
+
+  @override
+  String get lcChangesSaved => 'Changes saved';
+
+  @override
+  String get lcErrorCouldNotCreate => 'The competition could not be created.';
+
+  @override
+  String lcErrorSaving(String error) {
+    return 'Error saving: $error';
+  }
+
+  @override
+  String lcErrorCreating(String error) {
+    return 'Error creating: $error';
+  }
+
+  @override
+  String get lcEditCompetitionTitle => 'EDIT COMPETITION';
+
+  @override
+  String get lcCreateCompetitionTitle => 'CREATE COMPETITION';
+
+  @override
+  String get lcTitleFieldLabel => 'Title *';
+
+  @override
+  String get lcDescriptionFieldLabel => 'Description (optional)';
+
+  @override
+  String get lcSectionCompetitionType => 'Competition type';
+
+  @override
+  String get lcSectionLocation => 'Location';
+
+  @override
+  String get lcSectionPowerStore => 'Power store';
+
+  @override
+  String get lcPowerStoreDescription =>
+      'Choose how players will buy powers. Prices are the official game prices and cannot be changed.';
+
+  @override
+  String get lcStepperMaxParticipants => 'Max. participants';
+
+  @override
+  String get lcStepperWinnersCount => 'Number of winners';
+
+  @override
+  String get lcWinnersHint =>
+      'There must always be at least one loser: the winners cannot equal or exceed the participants.';
+
+  @override
+  String lcStepperNumberOfClues(int max) {
+    return 'Number of clues (max $max)';
+  }
+
+  @override
+  String get lcSectionMinigames => 'Minigames';
+
+  @override
+  String get lcMinigamesDescription =>
+      'Enable the ones allowed for your competition. Those marked with 🔒 are not available in private mode.';
+
+  @override
+  String get lcSectionClues => 'Clues';
+
+  @override
+  String get lcCluesDescription =>
+      'Each clue leads to a minigame. Write the clue players will see to find it.';
+
+  @override
+  String get lcAddClueButton => 'Add clue';
+
+  @override
+  String lcMaxCluesButton(int max) {
+    return 'Maximum $max clues';
+  }
+
+  @override
+  String get lcClueTileLabel => 'Clue';
+
+  @override
+  String get lcRemoveClueTooltip => 'Remove clue';
+
+  @override
+  String get lcClueForPlayersLabel => 'Clue for players';
+
+  @override
+  String get lcTypeOnline => 'Online';
+
+  @override
+  String get lcTypeOnSite => 'On-site';
+
+  @override
+  String get lcStoreModeOnline => 'Online';
+
+  @override
+  String get lcStoreModeOnlineHint => 'Direct purchase in the app';
+
+  @override
+  String get lcStoreModeOnSite => 'On-site';
+
+  @override
+  String get lcStoreModeOnSiteHint => 'By scanning the store QR';
+
+  @override
+  String get lcSubmitSaving => 'Saving...';
+
+  @override
+  String get lcSubmitCreating => 'Creating...';
+
+  @override
+  String get lcSubmitSaveChanges => 'Save changes';
+
+  @override
+  String get lcSubmitCreate => 'Create competition';
+
+  @override
+  String get lcCompetitionNoLongerAvailable =>
+      'This competition is no longer available.';
+
+  @override
+  String get lcCanOnlyEditPending =>
+      'You can only edit a competition that has not started yet.';
+
+  @override
+  String lcCouldNotOpenEdit(String error) {
+    return 'Could not open editing: $error';
+  }
+
+  @override
+  String get lcThisCompetitionFallback => 'this competition';
+
+  @override
+  String get lcDeleteCompetitionTitle => 'Delete competition?';
+
+  @override
+  String lcDeleteCompetitionContent(String title) {
+    return '\"$title\" will be permanently deleted, along with its participants and results. This action cannot be undone.';
+  }
+
+  @override
+  String get lcCancel => 'Cancel';
+
+  @override
+  String get lcDelete => 'Delete';
+
+  @override
+  String get lcCompetitionDeleted => 'Competition deleted';
+
+  @override
+  String get lcMyCompetitionsTitle => 'MY COMPETITIONS';
+
+  @override
+  String get lcEmptyStateTitle => 'You\'re not in any competition';
+
+  @override
+  String get lcEmptyStateSubtitle =>
+      'Create a private competition or join with a PIN to see it here.';
+
+  @override
+  String get lcCompetitionFallback => 'Competition';
+
+  @override
+  String get lcStatusActive => 'IN PROGRESS';
+
+  @override
+  String get lcStatusCompleted => 'FINISHED';
+
+  @override
+  String get lcStatusPending => 'WAITING';
+
+  @override
+  String lcWinnerLabel(String name) {
+    return '🏆 Winner: $name';
+  }
+
+  @override
+  String get lcSeeResults => '🏆 View results';
+
+  @override
+  String get lcWillBeDeletedSoon =>
+      'It will be deleted soon (1 h after finishing).';
+
+  @override
+  String lcParticipantsCount(int count) {
+    return '$count participants';
+  }
+
+  @override
+  String get lcEditCompetitionTooltip => 'Edit competition';
+
+  @override
+  String get lcDeleteCompetitionTooltip => 'Delete competition';
+
+  @override
+  String get lcJoinErrorEmptyPin => 'Enter a PIN or scan a QR code.';
+
+  @override
+  String get lcJoinErrorNotFound =>
+      'No private competition was found with that code.';
+
+  @override
+  String get lcJoinTitle => 'JOIN COMPETITION';
+
+  @override
+  String get lcJoinSubtitle =>
+      'Ask the organizer for the code or scan the competition QR.';
+
+  @override
+  String get lcJoinEnterPinLabel => 'ENTER THE ACCESS PIN';
+
+  @override
+  String get lcJoinButton => 'Join';
+
+  @override
+  String get lcJoinOrDivider => 'or';
+
+  @override
+  String get lcJoinScanQr => 'Scan QR';
+
+  @override
+  String get lcHubTitle => 'LOCAL MODE';
+
+  @override
+  String get lcHubSubtitle => 'Private competitions to play with friends.';
+
+  @override
+  String get lcHubCreateTitle => 'CREATE COMPETITION';
+
+  @override
+  String get lcHubCreateDescription =>
+      'Set up a private tournament: clues, allowed minigames and access code (PIN/QR).';
+
+  @override
+  String get lcHubJoinTitle => 'JOIN COMPETITION';
+
+  @override
+  String get lcHubJoinDescription =>
+      'Enter the PIN or scan the QR shared by the organizer.';
+
+  @override
+  String get lcHubMineTitle => 'MY COMPETITIONS';
+
+  @override
+  String get lcHubMineDescription =>
+      'Return to active competitions or see the winner of finished ones.';
+
+  @override
+  String get wltUnknownError => 'Unknown error';
+
+  @override
+  String get wltNotDefined => 'Not defined';
+
+  @override
+  String get wltToLinkedStripeAccount => 'To: Your linked Stripe account';
+
+  @override
+  String wltToStripe(String email) {
+    return 'To: Stripe ($email)';
+  }
+
+  @override
+  String wltToPaypal(String email) {
+    return 'To: PayPal ($email)';
+  }
+
+  @override
+  String wltToBank(String bankCode, String phone) {
+    return 'To: $bankCode - $phone';
+  }
+
+  @override
+  String get svcEventFull =>
+      'The competition has already reached its maximum capacity.';
+
+  @override
+  String get svcEventCompleted => 'This competition has already ended.';
+
+  @override
+  String get svcEventNotFound => 'The competition was not found.';
+
+  @override
+  String get svcAuthRequiredJoin => 'You must sign in to join.';
+
+  @override
+  String get svcCouldNotJoin => 'Could not join the competition.';
+
+  @override
+  String svcNotEnoughParticipants(int participants, int minNeeded) {
+    return 'You need more participants to start: there are $participants enrolled and you need at least $minNeeded participants. At least one loser must remain. Share the PIN so more can join.';
+  }
+
+  @override
+  String get svcOnlyOwnerStart =>
+      'Only the creator can start this competition.';
+
+  @override
+  String get svcAuthRequiredStart =>
+      'You must sign in to start the competition.';
+
+  @override
+  String get svcNotEligibleStart =>
+      'The competition cannot be started in its current state.';
+
+  @override
+  String get svcCouldNotStart => 'Could not start the competition.';
+
+  @override
+  String get svcOnlyOwnerDelete =>
+      'Only the creator can delete this competition.';
+
+  @override
+  String get svcCannotDeleteEvent => 'This competition cannot be deleted.';
+
+  @override
+  String get svcAuthRequiredDelete =>
+      'You must sign in to delete the competition.';
+
+  @override
+  String get svcCouldNotDelete => 'Could not delete the competition.';
+
+  @override
+  String get svcShieldBroken => 'Shield broken';
+
+  @override
+  String get svcNoPlayer => 'No player';
+
+  @override
+  String get svcEverythingAtMax => 'Everything is already at maximum!';
+
+  @override
+  String svcNotEnoughCoins(int cost, int coins) {
+    return 'Not enough coins. Cost: $cost, You have: $coins';
+  }
+
+  @override
+  String svcBulkPurchaseComplete(int count, int cost) {
+    return 'Bulk purchase complete. Items bought: $count for $cost coins.';
+  }
+
+  @override
+  String svcBulkPurchaseError(String error) {
+    return 'Error during bulk purchase: $error';
+  }
+
+  @override
+  String get svcARival => 'A rival';
+
+  @override
+  String get svcUnknownExecutionError => 'Unknown error after execution';
+
+  @override
+  String get svcBannedByAdmin => 'You have been banned by an administrator.';
+
+  @override
+  String get svcSessionOnAnotherDevice =>
+      'Your session was started on another device.';
+
+  @override
+  String svcConnectionError(String error) {
+    return 'Connection error: $error';
+  }
+
+  @override
+  String svcErrorStatusData(String status, String data) {
+    return 'Error $status: $data';
+  }
+
+  @override
+  String svcErrorFunctionException(String details, String reasonPhrase) {
+    return 'Error: $details ($reasonPhrase)';
+  }
+
+  @override
+  String svcException(String error) {
+    return 'Exception: $error';
+  }
+
+  @override
+  String svcErrorStatus(String status) {
+    return 'Error $status';
+  }
+
+  @override
+  String svcNetworkError(String error) {
+    return 'Network error: $error';
+  }
+
+  @override
+  String get svcSessionExpired => 'Session expired. Please sign in again.';
+
+  @override
+  String svcFailedToStartGame(String status) {
+    return 'Failed to start game: $status';
+  }
+
+  @override
+  String get svcUserNotAuthenticated => 'User not authenticated';
+
+  @override
+  String get svcUnknownResetError => 'Unknown error while resetting the event';
+
+  @override
+  String get svcEventNotFoundStream => 'Event not found';
+
+  @override
+  String get svcRpcReturnedFalse =>
+      'The RPC function returned false (record not found or failed)';
+
+  @override
+  String get svcUnknownUser => 'Unknown User';
+
+  @override
+  String get svcDistributionCompleted => 'Distribution completed';
+
+  @override
+  String get svcUnknownError => 'Unknown error';
+
+  @override
+  String svcConnectionOrRpcError(String error) {
+    return 'Connection or RPC error: $error';
+  }
+
+  @override
+  String get svcPlayerNotFoundInEvent => 'Player not found in the event';
+
+  @override
+  String get svcNoAuthenticatedAdmin => 'No authenticated admin user';
+
+  @override
+  String svcPowerNotFoundInDb(String powerSlug) {
+    return 'Power \"$powerSlug\" not found in the database.';
+  }
+
+  @override
+  String get svcUser => 'User';
+
+  @override
+  String get svcPlayerFallback => 'Player';
+
+  @override
+  String get svcBettor => 'Bettor';
+
+  @override
+  String get svcWinner => 'Winner';
+
+  @override
+  String svcInvalidWinnersCount(int received) {
+    return 'configuredWinners must be 1, 2 or 3 (received: $received).';
+  }
+
+  @override
+  String svcWinnersMustBeLessThanMax(int winners, int maxParticipants) {
+    return 'In private competitions the number of winners ($winners) must be less than the maximum number of participants ($maxParticipants).';
+  }
+
+  @override
+  String get svcAccountNotActive =>
+      'Your account is not yet active. Please verify your email address.';
+
+  @override
+  String svcCommunicationError(String message) {
+    return 'Communication error: The server sent a response with invalid format. ($message)';
+  }
+
+  @override
+  String get svcIncorrectEmailOrPassword =>
+      'Incorrect email or password. Please check your credentials and try again.';
+
+  @override
+  String get svcIncorrectPassword =>
+      'Incorrect password. Please check and try again.';
+
+  @override
+  String get svcIdAlreadyRegistered =>
+      'This ID is already registered. Please try a different one.';
+
+  @override
+  String get svcPhoneAlreadyRegistered =>
+      'This phone number is already registered. Please try a different one.';
+
+  @override
+  String get svcInvalidIdFormat =>
+      'Invalid ID format. Use V12345678 or E12345678.';
+
+  @override
+  String get svcInvalidPhoneFormat =>
+      'Invalid phone format. Use international (+584121234567) or local (04121234567) format.';
+
+  @override
+  String get svcEmailAlreadyRegistered =>
+      'This email is already registered. Please sign in.';
+
+  @override
+  String get svcRegistrationCouldNotComplete =>
+      'Registration could not be completed. The ID or phone number is already in use by another account.';
+
+  @override
+  String get svcNoAccountWithEmail =>
+      'No account found with this email address.';
+
+  @override
+  String get svcPasswordMinLength => 'Password must be at least 6 characters.';
+
+  @override
+  String get svcConnectionErrorRetry =>
+      'Connection error. Please check your internet and try again.';
+
+  @override
+  String get svcMustConfirmEmail =>
+      'You must confirm your email address before signing in.';
+
+  @override
+  String get svcTooManyAttempts =>
+      'Too many attempts. Please wait a few minutes before trying again.';
+
+  @override
+  String get svcNewPasswordMustDiffer =>
+      'The new password must be different from the previous one.';
+
+  @override
+  String get svcAccountSuspended =>
+      'Your account has been permanently suspended.';
+
+  @override
+  String gmPdfAccessPin(String pin) {
+    return 'Access PIN: $pin';
+  }
+
+  @override
+  String get gmPowersStore => 'Powers store';
+
+  @override
+  String get gmStoreQrHint =>
+      'Place this QR at the point of sale to enter the store.';
+
+  @override
+  String gmClueNumber(String number) {
+    return 'Clue $number';
+  }
+
+  @override
+  String gmPdfGenerationError(String error) {
+    return 'Could not generate the PDF: $error';
+  }
+
+  @override
+  String get gmConfirmStartAloneBody =>
+      'You are about to start the competition on your own. Nobody else has joined yet.\n\nDo you want to start anyway?';
+
+  @override
+  String gmConfirmStartWithOthersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'players',
+      one: 'player',
+    );
+    return '$count $_temp0 will join besides you.\n\nOnce started, the game will begin for everyone. Are you sure you want to start?';
+  }
+
+  @override
+  String get gmStartCompetitionQuestion => 'Start competition?';
+
+  @override
+  String get gmYesStart => 'Yes, start';
+
+  @override
+  String get gmNotEnoughParticipantsTitle => 'Not enough participants';
+
+  @override
+  String gmNotEnoughParticipantsBody(
+      int participants, int winners, int needed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      participants,
+      locale: localeName,
+      other: 'are $participants participants',
+      one: 'is $participants participant',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      winners,
+      locale: localeName,
+      other: 'winners',
+      one: 'winner',
+    );
+    return 'There $_temp0 and you set $winners $_temp1.\n\nThere must always be at least one loser, so you need at least $needed participants to start. Share the PIN or QR so more players can join.';
+  }
+
+  @override
+  String gmCouldNotStart(String error) {
+    return 'Could not start: $error';
+  }
+
+  @override
+  String get gmAccessCode => 'ACCESS CODE';
+
+  @override
+  String get gmPinCopied => 'PIN copied';
+
+  @override
+  String get gmCopyPin => 'Copy PIN';
+
+  @override
+  String get gmShareCodeHint =>
+      'Share this code or QR so participants can join.';
+
+  @override
+  String gmEnrolledCount(String count) {
+    return 'ENROLLED ($count)';
+  }
+
+  @override
+  String get gmNobodyJoinedYet =>
+      'Nobody has joined yet. You can start even if you\'re alone.';
+
+  @override
+  String gmMoreCount(String count) {
+    return '+$count more';
+  }
+
+  @override
+  String get gmGeneratingPdf => 'Generating PDF...';
+
+  @override
+  String get gmDownloadAccessPdf => 'Download access PDF';
+
+  @override
+  String get gmDownloadCluePdf => 'Download clue QRs (PDF)';
+
+  @override
+  String gmEnrolledLabel(String count) {
+    return 'ENROLLED: $count';
+  }
+
+  @override
+  String get gmStayTunedHint => 'Stay tuned, the game is about to begin.';
+
+  @override
+  String get gmStarting => 'STARTING...';
+
+  @override
+  String get gmStartCompetition => 'START COMPETITION';
+
+  @override
+  String get gmDevSkipWait => 'DEV: Skip Wait';
+
+  @override
+  String get gmBuyAllDev => 'Buy All (DEV)';
+
+  @override
+  String get admMaxCluesInvalid =>
+      'Invalid maximum number of clues (minimum 1)';
+
+  @override
+  String get admSelectAtLeastOneMinigame =>
+      'Select at least one minigame for private competitions';
+
+  @override
+  String admErrorWithMessage(String message) {
+    return 'Error: $message';
+  }
+
+  @override
+  String get admExchangeRateHint => 'e.g. 56.50';
+
+  @override
+  String get admPerOneUsd => 'per 1 USD';
+
+  @override
+  String get admGatewayFeeHint => 'e.g. 3.0';
+
+  @override
+  String get admBankCodeHint => 'e.g. 0134';
+
+  @override
+  String get admIdCardHint => 'e.g. 12345678';
+
+  @override
+  String get admPhoneHint => 'e.g. 04121234567';
+
+  @override
+  String get admPrivateMinigamesDesc =>
+      'Define which minigames will be available to users who create private competitions. Unselected ones will appear locked (🔒).';
+
+  @override
+  String get admMaxCluesLabel => 'Maximum clues per competition';
+
+  @override
+  String get admMinimumOne => 'Minimum 1';
+
+  @override
+  String get admAvailableMinigames => 'Available minigames';
+
+  @override
+  String admSelectedCount(int count) {
+    return '($count selected)';
+  }
+
+  @override
+  String admCloversAmount(String amount) {
+    return 'Clovers: $amount';
+  }
+
+  @override
+  String get admNoOrders => 'No orders';
+
+  @override
+  String admNoOrdersWithStatus(String status) {
+    return 'No orders with status \"$status\"';
+  }
+
+  @override
+  String admQrHintLabel(String hint) {
+    return 'Hint: $hint';
+  }
+
+  @override
+  String get admQrScanToAccess => 'Scan this code to access';
+
+  @override
+  String get admPrintButton => 'PRINT';
+
+  @override
+  String get admSaveButton => 'SAVE';
+
+  @override
+  String get admDoneButton => 'DONE';
+
+  @override
+  String get authxResend => 'RESEND';
+
+  @override
+  String authxErrorWithDetail(String detail) {
+    return 'Error: $detail';
+  }
 }

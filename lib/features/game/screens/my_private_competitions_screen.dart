@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/event_provider.dart';
 import '../../layouts/screens/home_screen.dart';
@@ -53,8 +54,8 @@ class _MyPrivateCompetitionsScreenState
       if (event == null) {
         setState(() => _enteringId = null);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Esta competencia ya no está disponible.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.lcCompetitionNoLongerAvailable),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -86,8 +87,8 @@ class _MyPrivateCompetitionsScreenState
       if (event == null) {
         setState(() => _editingId = null);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Esta competencia ya no está disponible.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.lcCompetitionNoLongerAvailable),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -97,8 +98,8 @@ class _MyPrivateCompetitionsScreenState
       if (event.status != 'pending') {
         setState(() => _editingId = null);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Solo puedes editar una competencia que aún no ha comenzado.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.lcCanOnlyEditPending),
             backgroundColor: AppTheme.warningOrange,
           ),
         );
@@ -122,8 +123,8 @@ class _MyPrivateCompetitionsScreenState
       setState(() => _editingId = null);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('No se pudo abrir la edición: '
-              '${e.toString().replaceFirst('Exception: ', '')}'),
+          content: Text(AppLocalizations.of(context)!.lcCouldNotOpenEdit(
+              e.toString().replaceFirst('Exception: ', ''))),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -132,7 +133,7 @@ class _MyPrivateCompetitionsScreenState
 
   Future<void> _delete(Map<String, dynamic> comp) async {
     final id = comp['id'] as String;
-    final title = (comp['title'] ?? 'esta competencia') as String;
+    final title = (comp['title'] ?? AppLocalizations.of(context)!.lcThisCompetitionFallback) as String;
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -142,13 +143,13 @@ class _MyPrivateCompetitionsScreenState
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: AppTheme.dangerRed.withOpacity(0.4)),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.delete_outline, color: AppTheme.dangerRed),
-            SizedBox(width: 10),
+            const Icon(Icons.delete_outline, color: AppTheme.dangerRed),
+            const SizedBox(width: 10),
             Expanded(
-              child: Text('¿Eliminar competencia?',
-                  style: TextStyle(
+              child: Text(AppLocalizations.of(context)!.lcDeleteCompetitionTitle,
+                  style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       fontSize: 18)),
@@ -156,21 +157,20 @@ class _MyPrivateCompetitionsScreenState
           ],
         ),
         content: Text(
-          'Se eliminará "$title" de forma permanente, junto con sus '
-          'participantes y resultados. Esta acción no se puede deshacer.',
+          AppLocalizations.of(context)!.lcDeleteCompetitionContent(title),
           style: const TextStyle(color: Colors.white70, height: 1.4),
         ),
         actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancelar',
-                style: TextStyle(color: Colors.white60)),
+            child: Text(AppLocalizations.of(context)!.lcCancel,
+                style: const TextStyle(color: Colors.white60)),
           ),
           ElevatedButton.icon(
             onPressed: () => Navigator.of(ctx).pop(true),
             icon: const Icon(Icons.delete_forever, size: 20),
-            label: const Text('Eliminar'),
+            label: Text(AppLocalizations.of(context)!.lcDelete),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.dangerRed,
               foregroundColor: Colors.white,
@@ -190,7 +190,7 @@ class _MyPrivateCompetitionsScreenState
       if (!mounted) return;
       setState(() => _deletingId = null);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Competencia eliminada')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.lcCompetitionDeleted)),
       );
       _refresh();
     } catch (e) {
@@ -232,10 +232,10 @@ class _MyPrivateCompetitionsScreenState
                             color: Colors.white),
                         onPressed: () => Navigator.of(context).pop(),
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'MIS COMPETENCIAS',
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.lcMyCompetitionsTitle,
+                          style: const TextStyle(
                             fontFamily: 'Orbitron',
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -301,19 +301,19 @@ class _MyPrivateCompetitionsScreenState
                   Icon(Icons.groups_outlined,
                       size: 64, color: _accent.withOpacity(0.7)),
                   const SizedBox(height: 16),
-                  const Text(
-                    'No estás en ninguna competencia',
+                  Text(
+                    AppLocalizations.of(context)!.lcEmptyStateTitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Crea una competencia privada o únete con un PIN para verla aquí.',
+                  Text(
+                    AppLocalizations.of(context)!.lcEmptyStateSubtitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white60, fontSize: 13),
+                    style: const TextStyle(color: Colors.white60, fontSize: 13),
                   ),
                 ],
               ),
@@ -325,8 +325,9 @@ class _MyPrivateCompetitionsScreenState
   }
 
   Widget _card(Map<String, dynamic> comp) {
+    final l10n = AppLocalizations.of(context)!;
     final status = (comp['status'] ?? 'pending') as String;
-    final title = (comp['title'] ?? 'Competencia') as String;
+    final title = (comp['title'] ?? l10n.lcCompetitionFallback) as String;
     final pin = (comp['pin'] ?? '') as String;
     final count = (comp['participant_count'] as num?)?.toInt() ?? 0;
     final isOwner = comp['is_owner'] == true;
@@ -336,9 +337,9 @@ class _MyPrivateCompetitionsScreenState
 
     final (Color statusColor, String statusLabel, IconData statusIcon) =
         switch (status) {
-      'active' => (AppTheme.successGreen, 'EN CURSO', Icons.bolt),
-      'completed' => (Colors.white54, 'FINALIZADA', Icons.emoji_events),
-      _ => (AppTheme.warningOrange, 'EN ESPERA', Icons.hourglass_top),
+      'active' => (AppTheme.successGreen, l10n.lcStatusActive, Icons.bolt),
+      'completed' => (Colors.white54, l10n.lcStatusCompleted, Icons.emoji_events),
+      _ => (AppTheme.warningOrange, l10n.lcStatusPending, Icons.hourglass_top),
     };
 
     return GestureDetector(
@@ -413,15 +414,15 @@ class _MyPrivateCompetitionsScreenState
                       if (isCompleted) ...[
                         Text(
                           winnerName != null && winnerName.isNotEmpty
-                              ? '🏆 Ganador: $winnerName'
-                              : '🏆 Ver resultados',
+                              ? l10n.lcWinnerLabel(winnerName)
+                              : l10n.lcSeeResults,
                           style: const TextStyle(
                               color: AppTheme.lGoldAction, fontSize: 13),
                         ),
                         const SizedBox(height: 2),
-                        const Text(
-                          'Se eliminará pronto (1 h tras finalizar).',
-                          style: TextStyle(
+                        Text(
+                          l10n.lcWillBeDeletedSoon,
+                          style: const TextStyle(
                               color: Colors.white38, fontSize: 11),
                         ),
                       ] else
@@ -430,7 +431,7 @@ class _MyPrivateCompetitionsScreenState
                             const Icon(Icons.people,
                                 size: 13, color: Colors.white54),
                             const SizedBox(width: 4),
-                            Text('$count participantes',
+                            Text(l10n.lcParticipantsCount(count),
                                 style: const TextStyle(
                                     color: Colors.white60, fontSize: 12)),
                             if (pin.isNotEmpty) ...[
@@ -459,7 +460,7 @@ class _MyPrivateCompetitionsScreenState
                           child: CircularProgressIndicator(
                               strokeWidth: 2, color: _accent))
                       : IconButton(
-                          tooltip: 'Editar competencia',
+                          tooltip: l10n.lcEditCompetitionTooltip,
                           icon: const Icon(Icons.edit_outlined,
                               color: _accent, size: 22),
                           onPressed: (isEntering || _deletingId == comp['id'])
@@ -474,7 +475,7 @@ class _MyPrivateCompetitionsScreenState
                           child: CircularProgressIndicator(
                               strokeWidth: 2, color: AppTheme.dangerRed))
                       : IconButton(
-                          tooltip: 'Eliminar competencia',
+                          tooltip: l10n.lcDeleteCompetitionTooltip,
                           icon: const Icon(Icons.delete_outline,
                               color: AppTheme.dangerRed, size: 22),
                           onPressed: isEntering ? null : () => _delete(comp),

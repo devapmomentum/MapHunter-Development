@@ -385,8 +385,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       final maxClues = int.tryParse(_maxCluesController.text);
       if (maxClues == null || maxClues < 1) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Máximo de pistas inválido (mínimo 1)'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.admMaxCluesInvalid),
             backgroundColor: Colors.red,
           ),
         );
@@ -395,9 +395,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       }
       if (_privateAllowedMinigames.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-                'Selecciona al menos un minijuego para las competencias privadas'),
+                AppLocalizations.of(context)!.admSelectAtLeastOneMinigame),
             backgroundColor: Colors.red,
           ),
         );
@@ -459,7 +459,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text(AppLocalizations.of(context)!.admErrorWithMessage(e.toString())), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -830,7 +830,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           controller: _exchangeRateController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           style: TextStyle(color: textColor, fontSize: 18),
-          decoration: _inputDecoration(hint: 'Ej: 56.50', prefix: 'Bs. ', suffix: 'por 1 USD').copyWith(
+          decoration: _inputDecoration(hint: AppLocalizations.of(context)!.admExchangeRateHint, prefix: 'Bs. ', suffix: AppLocalizations.of(context)!.admPerOneUsd).copyWith(
             fillColor: Theme.of(context).cardTheme.color,
           ),
           validator: (value) {
@@ -881,7 +881,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           controller: _gatewayFeeController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           style: TextStyle(color: textColor, fontSize: 18),
-          decoration: _inputDecoration(hint: 'Ej: 3.0', suffix: '%').copyWith(
+          decoration: _inputDecoration(hint: AppLocalizations.of(context)!.admGatewayFeeHint, suffix: '%').copyWith(
             fillColor: Theme.of(context).cardTheme.color,
             suffixStyle: const TextStyle(color: AppTheme.lGoldAction, fontSize: 18),
           ),
@@ -1110,7 +1110,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context)!.adminBankCodeLabel,
             labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
-            hintText: 'Ej: 0134',
+            hintText: AppLocalizations.of(context)!.admBankCodeHint,
             hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
             prefixIcon: Icon(Icons.account_balance, color: primaryColor.withOpacity(0.7), size: 20),
             enabledBorder: OutlineInputBorder(
@@ -1133,7 +1133,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context)!.adminIdCardLabel,
             labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
-            hintText: 'Ej: 12345678',
+            hintText: AppLocalizations.of(context)!.admIdCardHint,
             hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
             prefixIcon: Icon(Icons.badge_outlined, color: primaryColor.withOpacity(0.7), size: 20),
             enabledBorder: OutlineInputBorder(
@@ -1156,7 +1156,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context)!.adminPhoneLabel,
             labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
-            hintText: 'Ej: 04121234567',
+            hintText: AppLocalizations.of(context)!.admPhoneHint,
             hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
             prefixIcon: Icon(Icons.phone_rounded, color: primaryColor.withOpacity(0.7), size: 20),
             enabledBorder: OutlineInputBorder(
@@ -1592,8 +1592,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Define qué minijuegos estarán disponibles para los usuarios que creen '
-          'competencias privadas. Los no seleccionados aparecerán bloqueados (🔒).',
+          AppLocalizations.of(context)!.admPrivateMinigamesDesc,
           style:
               TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
         ),
@@ -1605,7 +1604,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           keyboardType: TextInputType.number,
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
-            labelText: 'Máximo de pistas por competencia',
+            labelText: AppLocalizations.of(context)!.admMaxCluesLabel,
             labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
             prefixIcon: Icon(Icons.tag,
                 color: secondaryTextColor?.withOpacity(0.38), size: 20),
@@ -1623,7 +1622,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           ),
           validator: (value) {
             final parsed = int.tryParse(value ?? '');
-            if (parsed == null || parsed < 1) return 'Mínimo 1';
+            if (parsed == null || parsed < 1) return AppLocalizations.of(context)!.admMinimumOne;
             return null;
           },
         ),
@@ -1632,13 +1631,13 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         Row(
           children: [
             Text(
-              'Minijuegos disponibles',
+              AppLocalizations.of(context)!.admAvailableMinigames,
               style: TextStyle(
                   color: textColor, fontWeight: FontWeight.bold, fontSize: 14),
             ),
             const SizedBox(width: 8),
             Text(
-              '(${_privateAllowedMinigames.length} seleccionados)',
+              AppLocalizations.of(context)!.admSelectedCount(_privateAllowedMinigames.length),
               style: TextStyle(
                   color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
             ),

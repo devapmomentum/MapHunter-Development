@@ -149,7 +149,7 @@ class _WithdrawalPlansManagementScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
+            content: Text(AppLocalizations.of(context)!.admErrorWithMessage(e.toString())),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -608,7 +608,7 @@ class _WithdrawalPlansManagementScreenState
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : const Text('ACTUALIZAR', style: TextStyle(fontWeight: FontWeight.bold)),
+                        : Text(AppLocalizations.of(context)!.adminUpdateRateButton, style: const TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ],
               );

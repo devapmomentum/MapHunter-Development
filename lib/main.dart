@@ -530,6 +530,18 @@ class _MapHunterAppState extends State<MapHunterApp>
               Locale('es'),
               Locale('en'),
             ],
+            // Fallback seguro: si llega un locale no soportado, resolvemos por
+            // código de idioma y, en último caso, usamos español.
+            localeResolutionCallback: (locale, supportedLocales) {
+              if (locale != null) {
+                for (final supported in supportedLocales) {
+                  if (supported.languageCode == locale.languageCode) {
+                    return supported;
+                  }
+                }
+              }
+              return const Locale('es');
+            },
             scrollBehavior: const MaterialScrollBehavior().copyWith(
               dragDevices: {
                 PointerDeviceKind.mouse,

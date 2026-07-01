@@ -311,7 +311,7 @@ class _LoginScreenState extends State<LoginScreen>
           behavior: SnackBarBehavior.floating,
           action: isUnverified 
             ? SnackBarAction(
-                label: 'REENVIAR',
+                label: AppLocalizations.of(context)!.authxResend,
                 textColor: Colors.white,
                 onPressed: () => _resendVerification(_emailController.text.trim().toLowerCase()),
               )

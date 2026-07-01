@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../models/event.dart';
 import '../providers/event_provider.dart';
@@ -67,7 +68,7 @@ class _JoinPrivateCompetitionScreenState
   Future<void> _submit() async {
     final pin = _pinController.text.trim().toUpperCase();
     if (pin.isEmpty) {
-      setState(() => _error = 'Ingresa un PIN o escanea un código QR.');
+      setState(() => _error = AppLocalizations.of(context)!.lcJoinErrorEmptyPin);
       return;
     }
 
@@ -90,7 +91,7 @@ class _JoinPrivateCompetitionScreenState
     if (event == null) {
       setState(() {
         _isLoading = false;
-        _error = 'No se encontró ninguna competencia privada con ese código.';
+        _error = AppLocalizations.of(context)!.lcJoinErrorNotFound;
       });
       return;
     }
@@ -156,10 +157,10 @@ class _JoinPrivateCompetitionScreenState
                         Icon(Icons.lock_open_rounded,
                             size: 64, color: _accent),
                         const SizedBox(height: 16),
-                        const Text(
-                          'UNIRSE A COMPETENCIA',
+                        Text(
+                          AppLocalizations.of(context)!.lcJoinTitle,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontFamily: 'Orbitron',
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -168,10 +169,10 @@ class _JoinPrivateCompetitionScreenState
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
-                          'Pídele el código al organizador o escanea el QR de la competencia.',
+                        Text(
+                          AppLocalizations.of(context)!.lcJoinSubtitle,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 13, color: Colors.white70),
                         ),
                         const SizedBox(height: 28),
@@ -179,9 +180,9 @@ class _JoinPrivateCompetitionScreenState
                         _glassCard(
                           child: Column(
                             children: [
-                              const Text(
-                                'INGRESA EL PIN DE ACCESO',
-                                style: TextStyle(
+                              Text(
+                                AppLocalizations.of(context)!.lcJoinEnterPinLabel,
+                                style: const TextStyle(
                                     fontSize: 12,
                                     letterSpacing: 1.5,
                                     color: Colors.white60),
@@ -256,7 +257,7 @@ class _JoinPrivateCompetitionScreenState
                                             strokeWidth: 2,
                                             color: Colors.black),
                                       )
-                                    : const Text('Unirse'),
+                                    : Text(AppLocalizations.of(context)!.lcJoinButton),
                               ),
                             ],
                           ),
@@ -268,11 +269,11 @@ class _JoinPrivateCompetitionScreenState
                             Expanded(
                                 child: Divider(
                                     color: Colors.white.withOpacity(0.2))),
-                            const Padding(
+                            Padding(
                               padding:
-                                  EdgeInsets.symmetric(horizontal: 12),
-                              child: Text('o',
-                                  style: TextStyle(color: Colors.white54)),
+                                  const EdgeInsets.symmetric(horizontal: 12),
+                              child: Text(AppLocalizations.of(context)!.lcJoinOrDivider,
+                                  style: const TextStyle(color: Colors.white54)),
                             ),
                             Expanded(
                                 child: Divider(
@@ -284,7 +285,7 @@ class _JoinPrivateCompetitionScreenState
                         OutlinedButton.icon(
                           onPressed: _isLoading ? null : _scanQr,
                           icon: const Icon(Icons.qr_code_scanner),
-                          label: const Text('Escanear QR'),
+                          label: Text(AppLocalizations.of(context)!.lcJoinScanQr),
                           style: OutlinedButton.styleFrom(
                             minimumSize: const Size(double.infinity, 52),
                             side: const BorderSide(color: _accent, width: 1.4),

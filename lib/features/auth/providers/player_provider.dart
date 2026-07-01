@@ -14,6 +14,8 @@ import '../services/power_service.dart';
 import '../../admin/services/admin_service.dart';
 import '../../game/strategies/power_response.dart';
 import '../../../core/services/session_service.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 enum PowerUseResult {
   success,
@@ -673,7 +675,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   /// Developer Method: Purchase all powers up to max limit (3)
   /// Returns a summary string of what was bought or if failed.
   Future<String> purchaseFullStock(String eventId) async {
-    if (_currentPlayer == null) return "No player";
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+    if (_currentPlayer == null) return l10n.svcNoPlayer;
 
     int totalCost = 0;
     Map<PowerItem, int> toBuy = {};
@@ -705,12 +708,12 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
     }
 
     if (toBuy.isEmpty) {
-      return "Everything is already at maximum!";
+      return l10n.svcEverythingAtMax;
     }
 
     // 2. Check funds
     if ((_currentPlayer!.coins) < totalCost) {
-      return "Not enough coins. Cost: $totalCost, You have: ${_currentPlayer!.coins}";
+      return l10n.svcNotEnoughCoins(totalCost, _currentPlayer!.coins);
     }
 
     // 3. Execute purchases
@@ -732,9 +735,9 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
         }
       }
 
-      return "Bulk purchase complete. Items bought: $successCount for $totalCost coins.";
+      return l10n.svcBulkPurchaseComplete(successCount, totalCost);
     } catch (e) {
-      return "Error during bulk purchase: $e";
+      return l10n.svcBulkPurchaseError(e.toString());
     }
   }
 
@@ -967,8 +970,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
       switch (response.result) {
         case PowerUseResultType.reflected:
           if (powerSlug != 'return' && !effectProvider.isReturnArmed) {
-            effectProvider
-                .notifyPowerReturned(response.returnedByName ?? 'Un rival');
+            effectProvider.notifyPowerReturned(response.returnedByName ??
+                lookupAppLocalizations(Locale(globalLanguageCode)).svcARival);
           }
           await refreshProfile();
           return PowerUseResult.reflected;
@@ -992,8 +995,9 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
 
         case PowerUseResultType.error:
         default:
-          _lastPowerError =
-              response.errorMessage ?? "Error desconocido tras ejecución";
+          _lastPowerError = response.errorMessage ??
+              lookupAppLocalizations(Locale(globalLanguageCode))
+                  .svcUnknownExecutionError;
           debugPrint(
               "PlayerProvider: ❌ Power Execution Error: $_lastPowerError");
           return PowerUseResult.error;
@@ -1196,7 +1200,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
       // Check ban BEFORE notifying a "valid" state
       if (finalPlayer.status == PlayerStatus.banned) {
         debugPrint("BANNED user detected in realtime. Logging out...");
-        _banMessage = 'Has sido baneado por un administrador.';
+        _banMessage = lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcBannedByAdmin;
         await logout(clearBanMessage: false);
         return;
       }
@@ -1349,7 +1354,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
               }
 
               debugPrint('PlayerProvider: 🚨 Session conflict confirmed! Logging out...');
-              _banMessage = 'Your session was started on another device.';
+              _banMessage = lookupAppLocalizations(Locale(globalLanguageCode))
+                  .svcSessionOnAnotherDevice;
               await logout(clearBanMessage: false);
               return;
             }

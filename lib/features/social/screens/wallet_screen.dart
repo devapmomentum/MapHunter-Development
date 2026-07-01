@@ -1741,10 +1741,10 @@ class _WalletScreenState extends State<WalletScreen> {
                       ),
                       Text(
                         isAutomatedStripe
-                            ? 'A: Tu cuenta Stripe vinculada'
+                            ? AppLocalizations.of(context)!.wltToLinkedStripeAccount
                             : (isStripe
-                                ? 'A: Stripe ($email)'
-                                : (isPaypal ? 'A: PayPal ($email)' : 'A: $bankCode - $phone')),
+                                ? AppLocalizations.of(context)!.wltToStripe(email)
+                                : (isPaypal ? AppLocalizations.of(context)!.wltToPaypal(email) : AppLocalizations.of(context)!.wltToBank(bankCode, phone))),
                         style: const TextStyle(
                             color: Colors.white60, fontSize: 11),
                       ),
@@ -2091,7 +2091,7 @@ class _WalletScreenState extends State<WalletScreen> {
             .refreshProfile();
         _loadRecentTransactions();
       } else {
-        throw Exception(data?['error'] ?? 'Error desconocido');
+        throw Exception(data?['error'] ?? AppLocalizations.of(context)!.wltUnknownError);
       }
     } catch (e) {
       debugPrint('[WalletScreen] Withdrawal error: $e');

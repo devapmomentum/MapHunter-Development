@@ -7,6 +7,8 @@ import '../../game/repositories/power_repository_interface.dart';
 import '../../mall/models/power_item.dart';
 import '../../../core/services/effect_timer_service.dart';
 import '../../../core/services/feedback_event_queue.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 import 'power_interfaces.dart';
 
@@ -938,7 +940,8 @@ class PowerEffectProvider extends ChangeNotifier
     if (action == DefenseAction.shieldBroken) {
       _feedbackQueue.add(PowerFeedbackEvent(
         PowerFeedbackType.shieldBroken,
-        message: 'Shield broken',
+        message: lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcShieldBroken,
       ));
       debugPrint(
           '[SHIELD] 🛡️💥 Shield broken feedback event queued (guaranteed delivery)');

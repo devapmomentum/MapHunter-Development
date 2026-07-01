@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/pago_a_pago_models.dart';
+import '../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 /// Service that proxies all payment operations through Supabase Edge Functions.
 /// 
@@ -25,23 +28,28 @@ class PagoAPagoService {
 
       debugPrint('[PagoAPagoService] Response status: ${response.status}');
 
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       if (response.status == 200) {
         return PaymentOrderResponse.fromJson(response.data);
       } else {
         return PaymentOrderResponse(
           success: false,
-          message: 'Error ${response.status}: ${response.data}',
+          message: l10n.svcErrorStatusData(
+              response.status.toString(), response.data.toString()),
         );
       }
     } catch (e) {
       debugPrint('[PagoAPagoService] Exception: $e');
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       if (e is FunctionException) {
         return PaymentOrderResponse(
           success: false,
-          message: 'Error: ${e.details} (${e.reasonPhrase})',
+          message: l10n.svcErrorFunctionException(
+              e.details.toString(), e.reasonPhrase ?? ''),
         );
       }
-      return PaymentOrderResponse(success: false, message: 'Excepción: $e');
+      return PaymentOrderResponse(
+          success: false, message: l10n.svcException(e.toString()));
     }
   }
 
@@ -76,24 +84,30 @@ class PagoAPagoService {
 
       debugPrint('[PagoAPagoService] Withdrawal status: ${response.status}');
 
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       if (response.status == 200) {
         return WithdrawalResponse.fromJson(response.data);
       } else {
         final errorData = response.data;
         return WithdrawalResponse(
           success: false,
-          message: errorData?['error'] ?? errorData?['message'] ?? 'Error ${response.status}',
+          message: errorData?['error'] ??
+              errorData?['message'] ??
+              l10n.svcErrorStatus(response.status.toString()),
         );
       }
     } catch (e) {
       debugPrint('[PagoAPagoService] Withdrawal exception: $e');
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       if (e is FunctionException) {
         return WithdrawalResponse(
           success: false,
-          message: 'Error: ${e.details} (${e.reasonPhrase})',
+          message: l10n.svcErrorFunctionException(
+              e.details.toString(), e.reasonPhrase ?? ''),
         );
       }
-      return WithdrawalResponse(success: false, message: 'Error de red: $e');
+      return WithdrawalResponse(
+          success: false, message: l10n.svcNetworkError(e.toString()));
     }
   }
 
@@ -119,16 +133,29 @@ class PagoAPagoService {
 
       debugPrint('[PagoAPagoService] Mpay validation status: ${response.status}');
 
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       if (response.status == 200 && response.data is Map<String, dynamic>) {
         return response.data as Map<String, dynamic>;
       }
-      return {'success': false, 'message': 'Error ${response.status}: ${response.data}'};
+      return {
+        'success': false,
+        'message': l10n.svcErrorStatusData(
+            response.status.toString(), response.data.toString())
+      };
     } catch (e) {
       debugPrint('[PagoAPagoService] Mpay validation exception: $e');
+      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
       if (e is FunctionException) {
-        return {'success': false, 'message': 'Error: ${e.details} (${e.reasonPhrase})'};
+        return {
+          'success': false,
+          'message': l10n.svcErrorFunctionException(
+              e.details.toString(), e.reasonPhrase ?? '')
+        };
       }
-      return {'success': false, 'message': 'Error de conexión: $e'};
+      return {
+        'success': false,
+        'message': l10n.svcConnectionError(e.toString())
+      };
     }
   }
 }

@@ -12391,6 +12391,1236 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pel�cula {number}'**
   String emojiMoviePlaceholderOption(int number);
+
+  /// No description provided for @lcValidateTitleRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle un título a tu competencia.'**
+  String get lcValidateTitleRequired;
+
+  /// No description provided for @lcValidateWinnersRange.
+  ///
+  /// In es, this message translates to:
+  /// **'La cantidad de ganadores debe estar entre 1 y 3.'**
+  String get lcValidateWinnersRange;
+
+  /// No description provided for @lcValidateWinnersVsParticipants.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe haber al menos un perdedor: los ganadores ({winners}) no pueden igualar ni superar el máximo de participantes ({participants}).'**
+  String lcValidateWinnersVsParticipants(int winners, int participants);
+
+  /// No description provided for @lcValidateLocationRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona la ubicación de la competencia presencial.'**
+  String get lcValidateLocationRequired;
+
+  /// No description provided for @lcValidateAddOneClue.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega al menos una pista.'**
+  String get lcValidateAddOneClue;
+
+  /// No description provided for @lcValidateWriteClueForMinigame.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe la pista del minijuego {index}.'**
+  String lcValidateWriteClueForMinigame(int index);
+
+  /// No description provided for @lcValidateSelectMinigame.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona al menos un minijuego permitido.'**
+  String get lcValidateSelectMinigame;
+
+  /// No description provided for @lcValidateAtLeastOneClue.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe haber al menos 1 pista.'**
+  String get lcValidateAtLeastOneClue;
+
+  /// No description provided for @lcChangesSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambios guardados'**
+  String get lcChangesSaved;
+
+  /// No description provided for @lcErrorCouldNotCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo crear la competencia.'**
+  String get lcErrorCouldNotCreate;
+
+  /// No description provided for @lcErrorSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar: {error}'**
+  String lcErrorSaving(String error);
+
+  /// No description provided for @lcErrorCreating.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al crear: {error}'**
+  String lcErrorCreating(String error);
+
+  /// No description provided for @lcEditCompetitionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'EDITAR COMPETENCIA'**
+  String get lcEditCompetitionTitle;
+
+  /// No description provided for @lcCreateCompetitionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'CREAR COMPETENCIA'**
+  String get lcCreateCompetitionTitle;
+
+  /// No description provided for @lcTitleFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Título *'**
+  String get lcTitleFieldLabel;
+
+  /// No description provided for @lcDescriptionFieldLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción (opcional)'**
+  String get lcDescriptionFieldLabel;
+
+  /// No description provided for @lcSectionCompetitionType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de competencia'**
+  String get lcSectionCompetitionType;
+
+  /// No description provided for @lcSectionLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicación'**
+  String get lcSectionLocation;
+
+  /// No description provided for @lcSectionPowerStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda de poderes'**
+  String get lcSectionPowerStore;
+
+  /// No description provided for @lcPowerStoreDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige cómo comprarán poderes los jugadores. Los precios son los oficiales del juego y no se pueden modificar.'**
+  String get lcPowerStoreDescription;
+
+  /// No description provided for @lcStepperMaxParticipants.
+  ///
+  /// In es, this message translates to:
+  /// **'Máx. participantes'**
+  String get lcStepperMaxParticipants;
+
+  /// No description provided for @lcStepperWinnersCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad de ganadores'**
+  String get lcStepperWinnersCount;
+
+  /// No description provided for @lcWinnersHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Siempre debe haber al menos un perdedor: los ganadores no pueden igualar ni superar a los participantes.'**
+  String get lcWinnersHint;
+
+  /// No description provided for @lcStepperNumberOfClues.
+  ///
+  /// In es, this message translates to:
+  /// **'Número de pistas (máx {max})'**
+  String lcStepperNumberOfClues(int max);
+
+  /// No description provided for @lcSectionMinigames.
+  ///
+  /// In es, this message translates to:
+  /// **'Minijuegos'**
+  String get lcSectionMinigames;
+
+  /// No description provided for @lcMinigamesDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa los permitidos para tu competencia. Los marcados con 🔒 no están disponibles en el modo privado.'**
+  String get lcMinigamesDescription;
+
+  /// No description provided for @lcSectionClues.
+  ///
+  /// In es, this message translates to:
+  /// **'Pistas'**
+  String get lcSectionClues;
+
+  /// No description provided for @lcCluesDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada pista lleva a un minijuego. Escribe la pista que verán los jugadores para encontrarlo.'**
+  String get lcCluesDescription;
+
+  /// No description provided for @lcAddClueButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar pista'**
+  String get lcAddClueButton;
+
+  /// No description provided for @lcMaxCluesButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo {max} pistas'**
+  String lcMaxCluesButton(int max);
+
+  /// No description provided for @lcClueTileLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista'**
+  String get lcClueTileLabel;
+
+  /// No description provided for @lcRemoveClueTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar pista'**
+  String get lcRemoveClueTooltip;
+
+  /// No description provided for @lcClueForPlayersLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista para los jugadores'**
+  String get lcClueForPlayersLabel;
+
+  /// No description provided for @lcTypeOnline.
+  ///
+  /// In es, this message translates to:
+  /// **'Online'**
+  String get lcTypeOnline;
+
+  /// No description provided for @lcTypeOnSite.
+  ///
+  /// In es, this message translates to:
+  /// **'Presencial'**
+  String get lcTypeOnSite;
+
+  /// No description provided for @lcStoreModeOnline.
+  ///
+  /// In es, this message translates to:
+  /// **'Online'**
+  String get lcStoreModeOnline;
+
+  /// No description provided for @lcStoreModeOnlineHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Compra directa en la app'**
+  String get lcStoreModeOnlineHint;
+
+  /// No description provided for @lcStoreModeOnSite.
+  ///
+  /// In es, this message translates to:
+  /// **'Presencial'**
+  String get lcStoreModeOnSite;
+
+  /// No description provided for @lcStoreModeOnSiteHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escaneando el QR de tienda'**
+  String get lcStoreModeOnSiteHint;
+
+  /// No description provided for @lcSubmitSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando...'**
+  String get lcSubmitSaving;
+
+  /// No description provided for @lcSubmitCreating.
+  ///
+  /// In es, this message translates to:
+  /// **'Creando...'**
+  String get lcSubmitCreating;
+
+  /// No description provided for @lcSubmitSaveChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get lcSubmitSaveChanges;
+
+  /// No description provided for @lcSubmitCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear competencia'**
+  String get lcSubmitCreate;
+
+  /// No description provided for @lcCompetitionNoLongerAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta competencia ya no está disponible.'**
+  String get lcCompetitionNoLongerAvailable;
+
+  /// No description provided for @lcCanOnlyEditPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo puedes editar una competencia que aún no ha comenzado.'**
+  String get lcCanOnlyEditPending;
+
+  /// No description provided for @lcCouldNotOpenEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la edición: {error}'**
+  String lcCouldNotOpenEdit(String error);
+
+  /// No description provided for @lcThisCompetitionFallback.
+  ///
+  /// In es, this message translates to:
+  /// **'esta competencia'**
+  String get lcThisCompetitionFallback;
+
+  /// No description provided for @lcDeleteCompetitionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar competencia?'**
+  String get lcDeleteCompetitionTitle;
+
+  /// No description provided for @lcDeleteCompetitionContent.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará \"{title}\" de forma permanente, junto con sus participantes y resultados. Esta acción no se puede deshacer.'**
+  String lcDeleteCompetitionContent(String title);
+
+  /// No description provided for @lcCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get lcCancel;
+
+  /// No description provided for @lcDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get lcDelete;
+
+  /// No description provided for @lcCompetitionDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Competencia eliminada'**
+  String get lcCompetitionDeleted;
+
+  /// No description provided for @lcMyCompetitionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'MIS COMPETENCIAS'**
+  String get lcMyCompetitionsTitle;
+
+  /// No description provided for @lcEmptyStateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No estás en ninguna competencia'**
+  String get lcEmptyStateTitle;
+
+  /// No description provided for @lcEmptyStateSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea una competencia privada o únete con un PIN para verla aquí.'**
+  String get lcEmptyStateSubtitle;
+
+  /// No description provided for @lcCompetitionFallback.
+  ///
+  /// In es, this message translates to:
+  /// **'Competencia'**
+  String get lcCompetitionFallback;
+
+  /// No description provided for @lcStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'EN CURSO'**
+  String get lcStatusActive;
+
+  /// No description provided for @lcStatusCompleted.
+  ///
+  /// In es, this message translates to:
+  /// **'FINALIZADA'**
+  String get lcStatusCompleted;
+
+  /// No description provided for @lcStatusPending.
+  ///
+  /// In es, this message translates to:
+  /// **'EN ESPERA'**
+  String get lcStatusPending;
+
+  /// No description provided for @lcWinnerLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'🏆 Ganador: {name}'**
+  String lcWinnerLabel(String name);
+
+  /// No description provided for @lcSeeResults.
+  ///
+  /// In es, this message translates to:
+  /// **'🏆 Ver resultados'**
+  String get lcSeeResults;
+
+  /// No description provided for @lcWillBeDeletedSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará pronto (1 h tras finalizar).'**
+  String get lcWillBeDeletedSoon;
+
+  /// No description provided for @lcParticipantsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} participantes'**
+  String lcParticipantsCount(int count);
+
+  /// No description provided for @lcEditCompetitionTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar competencia'**
+  String get lcEditCompetitionTooltip;
+
+  /// No description provided for @lcDeleteCompetitionTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar competencia'**
+  String get lcDeleteCompetitionTooltip;
+
+  /// No description provided for @lcJoinErrorEmptyPin.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa un PIN o escanea un código QR.'**
+  String get lcJoinErrorEmptyPin;
+
+  /// No description provided for @lcJoinErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró ninguna competencia privada con ese código.'**
+  String get lcJoinErrorNotFound;
+
+  /// No description provided for @lcJoinTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'UNIRSE A COMPETENCIA'**
+  String get lcJoinTitle;
+
+  /// No description provided for @lcJoinSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pídele el código al organizador o escanea el QR de la competencia.'**
+  String get lcJoinSubtitle;
+
+  /// No description provided for @lcJoinEnterPinLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'INGRESA EL PIN DE ACCESO'**
+  String get lcJoinEnterPinLabel;
+
+  /// No description provided for @lcJoinButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Unirse'**
+  String get lcJoinButton;
+
+  /// No description provided for @lcJoinOrDivider.
+  ///
+  /// In es, this message translates to:
+  /// **'o'**
+  String get lcJoinOrDivider;
+
+  /// No description provided for @lcJoinScanQr.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear QR'**
+  String get lcJoinScanQr;
+
+  /// No description provided for @lcHubTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'MODO LOCAL'**
+  String get lcHubTitle;
+
+  /// No description provided for @lcHubSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Competencias privadas para jugar con amigos.'**
+  String get lcHubSubtitle;
+
+  /// No description provided for @lcHubCreateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'CREAR COMPETENCIA'**
+  String get lcHubCreateTitle;
+
+  /// No description provided for @lcHubCreateDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Configura un torneo privado: pistas, minijuegos permitidos y código de acceso (PIN/QR).'**
+  String get lcHubCreateDescription;
+
+  /// No description provided for @lcHubJoinTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'UNIRSE A COMPETENCIA'**
+  String get lcHubJoinTitle;
+
+  /// No description provided for @lcHubJoinDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el PIN o escanea el QR que te compartió el organizador.'**
+  String get lcHubJoinDescription;
+
+  /// No description provided for @lcHubMineTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'MIS COMPETENCIAS'**
+  String get lcHubMineTitle;
+
+  /// No description provided for @lcHubMineDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Vuelve a las competencias activas o mira al ganador de las que terminaron.'**
+  String get lcHubMineDescription;
+
+  /// No description provided for @wltUnknownError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error desconocido'**
+  String get wltUnknownError;
+
+  /// No description provided for @wltNotDefined.
+  ///
+  /// In es, this message translates to:
+  /// **'No definido'**
+  String get wltNotDefined;
+
+  /// No description provided for @wltToLinkedStripeAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'A: Tu cuenta Stripe vinculada'**
+  String get wltToLinkedStripeAccount;
+
+  /// No description provided for @wltToStripe.
+  ///
+  /// In es, this message translates to:
+  /// **'A: Stripe ({email})'**
+  String wltToStripe(String email);
+
+  /// No description provided for @wltToPaypal.
+  ///
+  /// In es, this message translates to:
+  /// **'A: PayPal ({email})'**
+  String wltToPaypal(String email);
+
+  /// No description provided for @wltToBank.
+  ///
+  /// In es, this message translates to:
+  /// **'A: {bankCode} - {phone}'**
+  String wltToBank(String bankCode, String phone);
+
+  /// No description provided for @svcEventFull.
+  ///
+  /// In es, this message translates to:
+  /// **'La competencia ya alcanzó su cupo máximo.'**
+  String get svcEventFull;
+
+  /// No description provided for @svcEventCompleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta competencia ya finalizó.'**
+  String get svcEventCompleted;
+
+  /// No description provided for @svcEventNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró la competencia.'**
+  String get svcEventNotFound;
+
+  /// No description provided for @svcAuthRequiredJoin.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes iniciar sesión para unirte.'**
+  String get svcAuthRequiredJoin;
+
+  /// No description provided for @svcCouldNotJoin.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo unir a la competencia.'**
+  String get svcCouldNotJoin;
+
+  /// No description provided for @svcNotEnoughParticipants.
+  ///
+  /// In es, this message translates to:
+  /// **'Necesitas más participantes para iniciar: hay {participants} inscritos y necesitas al menos {minNeeded} participantes. Debe quedar al menos un perdedor. Comparte el PIN para que se unan más.'**
+  String svcNotEnoughParticipants(int participants, int minNeeded);
+
+  /// No description provided for @svcOnlyOwnerStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo el creador puede iniciar esta competencia.'**
+  String get svcOnlyOwnerStart;
+
+  /// No description provided for @svcAuthRequiredStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes iniciar sesión para iniciar la competencia.'**
+  String get svcAuthRequiredStart;
+
+  /// No description provided for @svcNotEligibleStart.
+  ///
+  /// In es, this message translates to:
+  /// **'La competencia no se puede iniciar en su estado actual.'**
+  String get svcNotEligibleStart;
+
+  /// No description provided for @svcCouldNotStart.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar la competencia.'**
+  String get svcCouldNotStart;
+
+  /// No description provided for @svcOnlyOwnerDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo el creador puede eliminar esta competencia.'**
+  String get svcOnlyOwnerDelete;
+
+  /// No description provided for @svcCannotDeleteEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta competencia no se puede eliminar.'**
+  String get svcCannotDeleteEvent;
+
+  /// No description provided for @svcAuthRequiredDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes iniciar sesión para eliminar la competencia.'**
+  String get svcAuthRequiredDelete;
+
+  /// No description provided for @svcCouldNotDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo eliminar la competencia.'**
+  String get svcCouldNotDelete;
+
+  /// No description provided for @svcShieldBroken.
+  ///
+  /// In es, this message translates to:
+  /// **'Escudo roto'**
+  String get svcShieldBroken;
+
+  /// No description provided for @svcNoPlayer.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin jugador'**
+  String get svcNoPlayer;
+
+  /// No description provided for @svcEverythingAtMax.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Todo está ya al máximo!'**
+  String get svcEverythingAtMax;
+
+  /// No description provided for @svcNotEnoughCoins.
+  ///
+  /// In es, this message translates to:
+  /// **'Monedas insuficientes. Costo: {cost}, Tienes: {coins}'**
+  String svcNotEnoughCoins(int cost, int coins);
+
+  /// No description provided for @svcBulkPurchaseComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Compra masiva completada. Ítems comprados: {count} por {cost} monedas.'**
+  String svcBulkPurchaseComplete(int count, int cost);
+
+  /// No description provided for @svcBulkPurchaseError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error durante la compra masiva: {error}'**
+  String svcBulkPurchaseError(String error);
+
+  /// No description provided for @svcARival.
+  ///
+  /// In es, this message translates to:
+  /// **'Un rival'**
+  String get svcARival;
+
+  /// No description provided for @svcUnknownExecutionError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error desconocido tras ejecución'**
+  String get svcUnknownExecutionError;
+
+  /// No description provided for @svcBannedByAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Has sido baneado por un administrador.'**
+  String get svcBannedByAdmin;
+
+  /// No description provided for @svcSessionOnAnotherDevice.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión se inició en otro dispositivo.'**
+  String get svcSessionOnAnotherDevice;
+
+  /// No description provided for @svcConnectionError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de conexión: {error}'**
+  String svcConnectionError(String error);
+
+  /// No description provided for @svcErrorStatusData.
+  ///
+  /// In es, this message translates to:
+  /// **'Error {status}: {data}'**
+  String svcErrorStatusData(String status, String data);
+
+  /// No description provided for @svcErrorFunctionException.
+  ///
+  /// In es, this message translates to:
+  /// **'Error: {details} ({reasonPhrase})'**
+  String svcErrorFunctionException(String details, String reasonPhrase);
+
+  /// No description provided for @svcException.
+  ///
+  /// In es, this message translates to:
+  /// **'Excepción: {error}'**
+  String svcException(String error);
+
+  /// No description provided for @svcErrorStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Error {status}'**
+  String svcErrorStatus(String status);
+
+  /// No description provided for @svcNetworkError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de red: {error}'**
+  String svcNetworkError(String error);
+
+  /// No description provided for @svcSessionExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'La sesión expiró. Por favor inicia sesión de nuevo.'**
+  String get svcSessionExpired;
+
+  /// No description provided for @svcFailedToStartGame.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar el juego: {status}'**
+  String svcFailedToStartGame(String status);
+
+  /// No description provided for @svcUserNotAuthenticated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario no autenticado'**
+  String get svcUserNotAuthenticated;
+
+  /// No description provided for @svcUnknownResetError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error desconocido al reiniciar evento'**
+  String get svcUnknownResetError;
+
+  /// No description provided for @svcEventNotFoundStream.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento no encontrado'**
+  String get svcEventNotFoundStream;
+
+  /// No description provided for @svcRpcReturnedFalse.
+  ///
+  /// In es, this message translates to:
+  /// **'La función RPC retornó false (no se encontró el registro o falló)'**
+  String get svcRpcReturnedFalse;
+
+  /// No description provided for @svcUnknownUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario desconocido'**
+  String get svcUnknownUser;
+
+  /// No description provided for @svcDistributionCompleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Distribución completada'**
+  String get svcDistributionCompleted;
+
+  /// No description provided for @svcUnknownError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error desconocido'**
+  String get svcUnknownError;
+
+  /// No description provided for @svcConnectionOrRpcError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de conexión o RPC: {error}'**
+  String svcConnectionOrRpcError(String error);
+
+  /// No description provided for @svcPlayerNotFoundInEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugador no encontrado en el evento'**
+  String get svcPlayerNotFoundInEvent;
+
+  /// No description provided for @svcNoAuthenticatedAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay un administrador autenticado'**
+  String get svcNoAuthenticatedAdmin;
+
+  /// No description provided for @svcPowerNotFoundInDb.
+  ///
+  /// In es, this message translates to:
+  /// **'Poder \"{powerSlug}\" no encontrado en la base de datos.'**
+  String svcPowerNotFoundInDb(String powerSlug);
+
+  /// No description provided for @svcUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get svcUser;
+
+  /// No description provided for @svcPlayerFallback.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugador'**
+  String get svcPlayerFallback;
+
+  /// No description provided for @svcBettor.
+  ///
+  /// In es, this message translates to:
+  /// **'Apostador'**
+  String get svcBettor;
+
+  /// No description provided for @svcWinner.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganador'**
+  String get svcWinner;
+
+  /// No description provided for @svcInvalidWinnersCount.
+  ///
+  /// In es, this message translates to:
+  /// **'configuredWinners debe ser 1, 2 o 3 (recibido: {received}).'**
+  String svcInvalidWinnersCount(int received);
+
+  /// No description provided for @svcWinnersMustBeLessThanMax.
+  ///
+  /// In es, this message translates to:
+  /// **'En competencias privadas los ganadores ({winners}) deben ser menos que el máximo de participantes ({maxParticipants}).'**
+  String svcWinnersMustBeLessThanMax(int winners, int maxParticipants);
+
+  /// No description provided for @svcAccountNotActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta aún no está activa. Por favor verifica tu correo electrónico.'**
+  String get svcAccountNotActive;
+
+  /// No description provided for @svcCommunicationError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de comunicación: el servidor envió una respuesta con formato inválido. ({message})'**
+  String svcCommunicationError(String message);
+
+  /// No description provided for @svcIncorrectEmailOrPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo o contraseña incorrectos. Verifica tus credenciales e inténtalo de nuevo.'**
+  String get svcIncorrectEmailOrPassword;
+
+  /// No description provided for @svcIncorrectPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña incorrecta. Verifica e inténtalo de nuevo.'**
+  String get svcIncorrectPassword;
+
+  /// No description provided for @svcIdAlreadyRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta cédula ya está registrada. Por favor prueba con otra.'**
+  String get svcIdAlreadyRegistered;
+
+  /// No description provided for @svcPhoneAlreadyRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'Este número de teléfono ya está registrado. Por favor prueba con otro.'**
+  String get svcPhoneAlreadyRegistered;
+
+  /// No description provided for @svcInvalidIdFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato de cédula inválido. Usa V12345678 o E12345678.'**
+  String get svcInvalidIdFormat;
+
+  /// No description provided for @svcInvalidPhoneFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'Formato de teléfono inválido. Usa formato internacional (+584121234567) o local (04121234567).'**
+  String get svcInvalidPhoneFormat;
+
+  /// No description provided for @svcEmailAlreadyRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'Este correo ya está registrado. Por favor inicia sesión.'**
+  String get svcEmailAlreadyRegistered;
+
+  /// No description provided for @svcRegistrationCouldNotComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo completar el registro. La cédula o el teléfono ya están en uso por otra cuenta.'**
+  String get svcRegistrationCouldNotComplete;
+
+  /// No description provided for @svcNoAccountWithEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró ninguna cuenta con este correo electrónico.'**
+  String get svcNoAccountWithEmail;
+
+  /// No description provided for @svcPasswordMinLength.
+  ///
+  /// In es, this message translates to:
+  /// **'La contraseña debe tener al menos 6 caracteres.'**
+  String get svcPasswordMinLength;
+
+  /// No description provided for @svcConnectionErrorRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de conexión. Verifica tu internet e inténtalo de nuevo.'**
+  String get svcConnectionErrorRetry;
+
+  /// No description provided for @svcMustConfirmEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes confirmar tu correo electrónico antes de iniciar sesión.'**
+  String get svcMustConfirmEmail;
+
+  /// No description provided for @svcTooManyAttempts.
+  ///
+  /// In es, this message translates to:
+  /// **'Demasiados intentos. Espera unos minutos antes de intentarlo de nuevo.'**
+  String get svcTooManyAttempts;
+
+  /// No description provided for @svcNewPasswordMustDiffer.
+  ///
+  /// In es, this message translates to:
+  /// **'La nueva contraseña debe ser diferente de la anterior.'**
+  String get svcNewPasswordMustDiffer;
+
+  /// No description provided for @svcAccountSuspended.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta ha sido suspendida permanentemente.'**
+  String get svcAccountSuspended;
+
+  /// No description provided for @gmPdfAccessPin.
+  ///
+  /// In es, this message translates to:
+  /// **'PIN de acceso: {pin}'**
+  String gmPdfAccessPin(String pin);
+
+  /// No description provided for @gmPowersStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda de poderes'**
+  String get gmPowersStore;
+
+  /// No description provided for @gmStoreQrHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Coloca este QR en el punto de venta para entrar a la tienda.'**
+  String get gmStoreQrHint;
+
+  /// No description provided for @gmClueNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista {number}'**
+  String gmClueNumber(String number);
+
+  /// No description provided for @gmPdfGenerationError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo generar el PDF: {error}'**
+  String gmPdfGenerationError(String error);
+
+  /// No description provided for @gmConfirmStartAloneBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Vas a iniciar la competencia tú solo. Aún no se ha unido nadie más.\n\n¿Deseas comenzar de todas formas?'**
+  String get gmConfirmStartAloneBody;
+
+  /// No description provided for @gmConfirmStartWithOthersBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se unirán {count} {count, plural, one{jugador} other{jugadores}} además de ti.\n\nUna vez iniciada, el juego comenzará para todos. ¿Seguro que quieres iniciar?'**
+  String gmConfirmStartWithOthersBody(int count);
+
+  /// No description provided for @gmStartCompetitionQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Iniciar competencia?'**
+  String get gmStartCompetitionQuestion;
+
+  /// No description provided for @gmYesStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, iniciar'**
+  String get gmYesStart;
+
+  /// No description provided for @gmNotEnoughParticipantsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan participantes'**
+  String get gmNotEnoughParticipantsTitle;
+
+  /// No description provided for @gmNotEnoughParticipantsBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay {participants} {participants, plural, one{participante} other{participantes}} y configuraste {winners} {winners, plural, one{ganador} other{ganadores}}.\n\nSiempre debe quedar al menos un perdedor, así que necesitas al menos {needed} participantes para iniciar. Comparte el PIN o el QR para que se unan más jugadores.'**
+  String gmNotEnoughParticipantsBody(int participants, int winners, int needed);
+
+  /// No description provided for @gmCouldNotStart.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar: {error}'**
+  String gmCouldNotStart(String error);
+
+  /// No description provided for @gmAccessCode.
+  ///
+  /// In es, this message translates to:
+  /// **'CÓDIGO DE ACCESO'**
+  String get gmAccessCode;
+
+  /// No description provided for @gmPinCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'PIN copiado'**
+  String get gmPinCopied;
+
+  /// No description provided for @gmCopyPin.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar PIN'**
+  String get gmCopyPin;
+
+  /// No description provided for @gmShareCodeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparte este código o QR para que se unan los participantes.'**
+  String get gmShareCodeHint;
+
+  /// No description provided for @gmEnrolledCount.
+  ///
+  /// In es, this message translates to:
+  /// **'INSCRITOS ({count})'**
+  String gmEnrolledCount(String count);
+
+  /// No description provided for @gmNobodyJoinedYet.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no se ha unido nadie. Puedes iniciar aunque estés solo.'**
+  String get gmNobodyJoinedYet;
+
+  /// No description provided for @gmMoreCount.
+  ///
+  /// In es, this message translates to:
+  /// **'+{count} más'**
+  String gmMoreCount(String count);
+
+  /// No description provided for @gmGeneratingPdf.
+  ///
+  /// In es, this message translates to:
+  /// **'Generando PDF...'**
+  String get gmGeneratingPdf;
+
+  /// No description provided for @gmDownloadAccessPdf.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargar PDF de acceso'**
+  String get gmDownloadAccessPdf;
+
+  /// No description provided for @gmDownloadCluePdf.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargar QRs de pista (PDF)'**
+  String get gmDownloadCluePdf;
+
+  /// No description provided for @gmEnrolledLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'INSCRITOS: {count}'**
+  String gmEnrolledLabel(String count);
+
+  /// No description provided for @gmStayTunedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Manténte atento, la partida está por comenzar.'**
+  String get gmStayTunedHint;
+
+  /// No description provided for @gmStarting.
+  ///
+  /// In es, this message translates to:
+  /// **'INICIANDO...'**
+  String get gmStarting;
+
+  /// No description provided for @gmStartCompetition.
+  ///
+  /// In es, this message translates to:
+  /// **'INICIAR COMPETENCIA'**
+  String get gmStartCompetition;
+
+  /// No description provided for @gmDevSkipWait.
+  ///
+  /// In es, this message translates to:
+  /// **'DEV: Saltar Espera'**
+  String get gmDevSkipWait;
+
+  /// No description provided for @gmBuyAllDev.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprar Todo (DEV)'**
+  String get gmBuyAllDev;
+
+  /// No description provided for @admMaxCluesInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo de pistas inválido (mínimo 1)'**
+  String get admMaxCluesInvalid;
+
+  /// No description provided for @admSelectAtLeastOneMinigame.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona al menos un minijuego para las competencias privadas'**
+  String get admSelectAtLeastOneMinigame;
+
+  /// No description provided for @admErrorWithMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Error: {message}'**
+  String admErrorWithMessage(String message);
+
+  /// No description provided for @admExchangeRateHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 56.50'**
+  String get admExchangeRateHint;
+
+  /// No description provided for @admPerOneUsd.
+  ///
+  /// In es, this message translates to:
+  /// **'por 1 USD'**
+  String get admPerOneUsd;
+
+  /// No description provided for @admGatewayFeeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 3.0'**
+  String get admGatewayFeeHint;
+
+  /// No description provided for @admBankCodeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 0134'**
+  String get admBankCodeHint;
+
+  /// No description provided for @admIdCardHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 12345678'**
+  String get admIdCardHint;
+
+  /// No description provided for @admPhoneHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 04121234567'**
+  String get admPhoneHint;
+
+  /// No description provided for @admPrivateMinigamesDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Define qué minijuegos estarán disponibles para los usuarios que creen competencias privadas. Los no seleccionados aparecerán bloqueados (🔒).'**
+  String get admPrivateMinigamesDesc;
+
+  /// No description provided for @admMaxCluesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo de pistas por competencia'**
+  String get admMaxCluesLabel;
+
+  /// No description provided for @admMinimumOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínimo 1'**
+  String get admMinimumOne;
+
+  /// No description provided for @admAvailableMinigames.
+  ///
+  /// In es, this message translates to:
+  /// **'Minijuegos disponibles'**
+  String get admAvailableMinigames;
+
+  /// No description provided for @admSelectedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'({count} seleccionados)'**
+  String admSelectedCount(int count);
+
+  /// No description provided for @admCloversAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Tréboles: {amount}'**
+  String admCloversAmount(String amount);
+
+  /// No description provided for @admNoOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay órdenes'**
+  String get admNoOrders;
+
+  /// No description provided for @admNoOrdersWithStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay órdenes con estado \"{status}\"'**
+  String admNoOrdersWithStatus(String status);
+
+  /// No description provided for @admQrHintLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista: {hint}'**
+  String admQrHintLabel(String hint);
+
+  /// No description provided for @admQrScanToAccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanea este código para acceder'**
+  String get admQrScanToAccess;
+
+  /// No description provided for @admPrintButton.
+  ///
+  /// In es, this message translates to:
+  /// **'IMPRIMIR'**
+  String get admPrintButton;
+
+  /// No description provided for @admSaveButton.
+  ///
+  /// In es, this message translates to:
+  /// **'GUARDAR'**
+  String get admSaveButton;
+
+  /// No description provided for @admDoneButton.
+  ///
+  /// In es, this message translates to:
+  /// **'LISTO'**
+  String get admDoneButton;
+
+  /// No description provided for @authxResend.
+  ///
+  /// In es, this message translates to:
+  /// **'REENVIAR'**
+  String get authxResend;
+
+  /// No description provided for @authxErrorWithDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Error: {detail}'**
+  String authxErrorWithDetail(String detail);
 }
 
 class _AppLocalizationsDelegate

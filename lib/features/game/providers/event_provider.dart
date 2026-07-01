@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/event.dart';
 import '../models/clue.dart';
 import '../../events/services/event_service.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 class EventProvider with ChangeNotifier {
   final EventService _eventService;
@@ -53,18 +56,19 @@ class EventProvider with ChangeNotifier {
     final map = (res is Map) ? res : <String, dynamic>{};
     if (map['success'] == true) return true;
 
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
     final error = map['error']?.toString() ?? 'UNKNOWN';
     switch (error) {
       case 'EVENT_FULL':
-        throw Exception('La competencia ya alcanzó su cupo máximo.');
+        throw Exception(l10n.svcEventFull);
       case 'EVENT_COMPLETED':
-        throw Exception('Esta competencia ya finalizó.');
+        throw Exception(l10n.svcEventCompleted);
       case 'EVENT_NOT_FOUND':
-        throw Exception('No se encontró la competencia.');
+        throw Exception(l10n.svcEventNotFound);
       case 'AUTH_REQUIRED':
-        throw Exception('Debes iniciar sesión para unirte.');
+        throw Exception(l10n.svcAuthRequiredJoin);
       default:
-        throw Exception('No se pudo unir a la competencia.');
+        throw Exception(l10n.svcCouldNotJoin);
     }
   }
 
@@ -202,29 +206,25 @@ class EventProvider with ChangeNotifier {
       final result = await _eventService.startEvent(eventId);
 
       if (result['success'] != true) {
+        final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
         final error = result['error']?.toString() ?? 'UNKNOWN';
         switch (error) {
           case 'NOT_ENOUGH_PARTICIPANTS':
             final participants = (result['participants'] as num?)?.toInt() ?? 0;
             final winners = (result['winners'] as num?)?.toInt() ?? 1;
             throw Exception(
-              'Necesitas más participantes para iniciar: hay $participants '
-              'inscrito${participants == 1 ? '' : 's'} y configuraste $winners '
-              'ganador${winners == 1 ? '' : 'es'}. Debe quedar al menos un '
-              'perdedor, así que necesitas al menos ${winners + 1} '
-              'participantes. Comparte el PIN para que se unan más.',
+              l10n.svcNotEnoughParticipants(participants, winners + 1),
             );
           case 'NOT_OWNER':
-            throw Exception('Solo el creador puede iniciar esta competencia.');
+            throw Exception(l10n.svcOnlyOwnerStart);
           case 'EVENT_NOT_FOUND':
-            throw Exception('No se encontró la competencia.');
+            throw Exception(l10n.svcEventNotFound);
           case 'AUTH_REQUIRED':
-            throw Exception('Debes iniciar sesión para iniciar la competencia.');
+            throw Exception(l10n.svcAuthRequiredStart);
           case 'NOT_ELIGIBLE':
-            throw Exception(
-                'La competencia no se puede iniciar en su estado actual.');
+            throw Exception(l10n.svcNotEligibleStart);
           default:
-            throw Exception('No se pudo iniciar la competencia.');
+            throw Exception(l10n.svcCouldNotStart);
         }
       }
 
@@ -295,16 +295,17 @@ class EventProvider with ChangeNotifier {
       return;
     }
 
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
     final error = map['error']?.toString() ?? 'UNKNOWN';
     switch (error) {
       case 'NOT_OWNER':
-        throw Exception('Solo el creador puede eliminar esta competencia.');
+        throw Exception(l10n.svcOnlyOwnerDelete);
       case 'NOT_PRIVATE':
-        throw Exception('Esta competencia no se puede eliminar.');
+        throw Exception(l10n.svcCannotDeleteEvent);
       case 'AUTH_REQUIRED':
-        throw Exception('Debes iniciar sesión para eliminar la competencia.');
+        throw Exception(l10n.svcAuthRequiredDelete);
       default:
-        throw Exception('No se pudo eliminar la competencia.');
+        throw Exception(l10n.svcCouldNotDelete);
     }
   }
 

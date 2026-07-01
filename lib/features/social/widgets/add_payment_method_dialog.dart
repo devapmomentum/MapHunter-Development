@@ -111,7 +111,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
   Widget build(BuildContext context) {
     final playerProvider = Provider.of<PlayerProvider>(context);
     final player = playerProvider.currentPlayer;
-    final dni = player?.cedula ?? 'No definido';
+    final dni = player?.cedula ?? AppLocalizations.of(context)!.wltNotDefined;
     final phone = CountryCode.formatForDisplay(player?.phone);
 
     return Dialog(

@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/clue.dart';
 import '../models/power_effect.dart';
 import '../../../shared/models/player.dart';
 import '../../../core/security/security_guard.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 class GameService {
   final SupabaseClient _supabase;
@@ -32,7 +35,8 @@ class GameService {
     }
     
     if (session == null || session.accessToken.isEmpty) {
-      throw const AuthException('Session expired. Please sign in again.');
+      throw AuthException(
+          lookupAppLocalizations(Locale(globalLanguageCode)).svcSessionExpired);
     }
     
     return {
@@ -367,7 +371,8 @@ class GameService {
           method: HttpMethod.post);
 
       if (response.status != 200) {
-        throw Exception('Failed to start game: ${response.status}');
+        throw Exception(lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcFailedToStartGame(response.status.toString()));
       }
     } catch (e) {
       debugPrint('Error starting game: $e');

@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 class BettingService {
   final SupabaseClient _supabase;
@@ -23,7 +26,11 @@ class BettingService {
       return Map<String, dynamic>.from(response);
     } catch (e) {
       debugPrint('BettingService: Error placing bets: $e');
-      return {'success': false, 'message': 'Error de conexión: $e'};
+      return {
+        'success': false,
+        'message': lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcConnectionError(e.toString())
+      };
     }
   }
 
@@ -125,7 +132,11 @@ class BettingService {
       return Map<String, dynamic>.from(response);
     } catch (e) {
       debugPrint('BettingService: Error getting bet outcome: $e');
-      return {'success': false, 'message': 'Error de conexión: $e'};
+      return {
+        'success': false,
+        'message': lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcConnectionError(e.toString())
+      };
     }
   }
 

@@ -136,7 +136,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(paymentProvider.error ?? 'Error desconocido'),
+              content: Text(paymentProvider.error ?? AppLocalizations.of(context)!.wltUnknownError),
               backgroundColor: AppTheme.dangerRed,
             ),
           );

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import 'create_private_competition_screen.dart';
 import 'join_private_competition_screen.dart';
@@ -75,9 +76,9 @@ class LocalCompetitionHubScreen extends StatelessWidget {
                   const Spacer(flex: 1),
                   Icon(Icons.groups_outlined, size: 64, color: _accent),
                   const SizedBox(height: 16),
-                  const Text(
-                    "MODO LOCAL",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.lcHubTitle,
+                    style: const TextStyle(
                       fontFamily: 'Orbitron',
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -87,34 +88,31 @@ class LocalCompetitionHubScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    "Competencias privadas para jugar con amigos.",
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                  Text(
+                    AppLocalizations.of(context)!.lcHubSubtitle,
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                     textAlign: TextAlign.center,
                   ),
                   const Spacer(flex: 1),
                   _buildOptionCard(
-                    title: "CREAR COMPETENCIA",
-                    description:
-                        "Configura un torneo privado: pistas, minijuegos permitidos y código de acceso (PIN/QR).",
+                    title: AppLocalizations.of(context)!.lcHubCreateTitle,
+                    description: AppLocalizations.of(context)!.lcHubCreateDescription,
                     icon: Icons.add_circle_outline,
                     color: AppTheme.lGoldAction,
                     onTap: () => _openCreate(context),
                   ),
                   const SizedBox(height: 16),
                   _buildOptionCard(
-                    title: "UNIRSE A COMPETENCIA",
-                    description:
-                        "Ingresa el PIN o escanea el QR que te compartió el organizador.",
+                    title: AppLocalizations.of(context)!.lcHubJoinTitle,
+                    description: AppLocalizations.of(context)!.lcHubJoinDescription,
                     icon: Icons.login_rounded,
                     color: const Color(0xFF00F0FF),
                     onTap: () => _openJoin(context),
                   ),
                   const SizedBox(height: 16),
                   _buildOptionCard(
-                    title: "MIS COMPETENCIAS",
-                    description:
-                        "Vuelve a las competencias activas o mira al ganador de las que terminaron.",
+                    title: AppLocalizations.of(context)!.lcHubMineTitle,
+                    description: AppLocalizations.of(context)!.lcHubMineDescription,
                     icon: Icons.emoji_events_outlined,
                     color: _accent,
                     onTap: () => _openMine(context),

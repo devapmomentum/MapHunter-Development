@@ -218,7 +218,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                               IconButton(
                                 icon: const Icon(Icons.rocket_launch,
                                     color: AppTheme.accentGold),
-                                tooltip: 'Comprar Todo (DEV)',
+                                tooltip: AppLocalizations.of(context)!.gmBuyAllDev,
                                 onPressed: () async {
                                   final playerProvider =
                                       Provider.of<PlayerProvider>(context,

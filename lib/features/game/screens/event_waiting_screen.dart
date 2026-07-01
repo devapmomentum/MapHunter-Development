@@ -259,7 +259,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       doc.addPage(pw.Page(
         pageFormat: PdfPageFormat.a4,
         build: (_) => qrPage(_eventQrData, widget.event.title,
-            'PIN de acceso: ${widget.event.pin}'),
+            AppLocalizations.of(context)!.gmPdfAccessPin(widget.event.pin)),
       ));
 
       // QR de tienda (solo si la tienda es presencial)
@@ -268,8 +268,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           pageFormat: PdfPageFormat.a4,
           build: (_) => qrPage(
             _storeQrData,
-            'Tienda de poderes',
-            'Coloca este QR en el punto de venta para entrar a la tienda.',
+            AppLocalizations.of(context)!.gmPowersStore,
+            AppLocalizations.of(context)!.gmStoreQrHint,
           ),
         ));
       }
@@ -280,7 +280,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         doc.addPage(pw.Page(
           pageFormat: PdfPageFormat.a4,
           build: (_) =>
-              qrPage('CLUE:${widget.event.id}:${c.id}', 'Pista ${i + 1}', c.title),
+              qrPage('CLUE:${widget.event.id}:${c.id}', AppLocalizations.of(context)!.gmClueNumber((i + 1).toString()), c.title),
         ));
       }
 
@@ -293,7 +293,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('No se pudo generar el PDF: $e'),
+              content: Text(AppLocalizations.of(context)!.gmPdfGenerationError(e.toString())),
               backgroundColor: AppTheme.dangerRed),
         );
       }
@@ -419,8 +419,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
   Future<bool> _confirmStart() async {
     final int others = (_participantCount - 1).clamp(0, 9999);
     final String body = others <= 0
-        ? 'Vas a iniciar la competencia tú solo. Aún no se ha unido nadie más.\n\n¿Deseas comenzar de todas formas?'
-        : 'Se unirán $others ${others == 1 ? 'jugador' : 'jugadores'} además de ti.\n\nUna vez iniciada, el juego comenzará para todos. ¿Seguro que quieres iniciar?';
+        ? AppLocalizations.of(context)!.gmConfirmStartAloneBody
+        : AppLocalizations.of(context)!.gmConfirmStartWithOthersBody(others);
 
     final result = await showDialog<bool>(
       context: context,
@@ -435,10 +435,10 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           children: [
             const Icon(Icons.flag_rounded, color: AppTheme.lGoldAction),
             const SizedBox(width: 10),
-            const Expanded(
+            Expanded(
               child: Text(
-                '¿Iniciar competencia?',
-                style: TextStyle(
+                AppLocalizations.of(context)!.gmStartCompetitionQuestion,
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -455,13 +455,13 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancelar',
-                style: TextStyle(color: Colors.white60)),
+            child: Text(AppLocalizations.of(context)!.cancel,
+                style: const TextStyle(color: Colors.white60)),
           ),
           ElevatedButton.icon(
             onPressed: () => Navigator.of(ctx).pop(true),
             icon: const Icon(Icons.play_arrow_rounded, size: 20),
-            label: const Text('Sí, iniciar'),
+            label: Text(AppLocalizations.of(context)!.gmYesStart),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.lGoldAction,
               foregroundColor: Colors.black,
@@ -489,13 +489,13 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: AppTheme.warningOrange.withOpacity(0.5)),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.groups_rounded, color: AppTheme.warningOrange),
-            SizedBox(width: 10),
+            const Icon(Icons.groups_rounded, color: AppTheme.warningOrange),
+            const SizedBox(width: 10),
             Expanded(
-              child: Text('Faltan participantes',
-                  style: TextStyle(
+              child: Text(AppLocalizations.of(context)!.gmNotEnoughParticipantsTitle,
+                  style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       fontSize: 18)),
@@ -503,11 +503,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           ],
         ),
         content: Text(
-          'Hay $_participantCount participante${_participantCount == 1 ? '' : 's'} '
-          'y configuraste $winners ganador${winners == 1 ? '' : 'es'}.\n\n'
-          'Siempre debe quedar al menos un perdedor, así que necesitas al menos '
-          '$needed participantes para iniciar. Comparte el PIN o el QR para que '
-          'se unan más jugadores.',
+          AppLocalizations.of(context)!.gmNotEnoughParticipantsBody(
+              _participantCount, winners, needed),
           style: const TextStyle(color: Colors.white70, height: 1.4),
         ),
         actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -520,7 +517,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
             ),
-            child: const Text('Entendido'),
+            child: Text(AppLocalizations.of(context)!.understood),
           ),
         ],
       ),
@@ -553,8 +550,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       setState(() => _startingPrivate = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('No se pudo iniciar: '
-              '${e.toString().replaceFirst('Exception: ', '')}'),
+          content: Text(AppLocalizations.of(context)!.gmCouldNotStart(
+              e.toString().replaceFirst('Exception: ', ''))),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -813,8 +810,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         _lobbyGlassCard(
           child: Column(
             children: [
-              const Text('CÓDIGO DE ACCESO',
-                  style: TextStyle(
+              Text(AppLocalizations.of(context)!.gmAccessCode,
+                  style: const TextStyle(
                       fontSize: 12,
                       letterSpacing: 2,
                       color: Colors.white60,
@@ -847,17 +844,17 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: widget.event.pin));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('PIN copiado')),
+                    SnackBar(content: Text(AppLocalizations.of(context)!.gmPinCopied)),
                   );
                 },
                 icon: const Icon(Icons.copy, size: 16, color: Colors.white70),
-                label: const Text('Copiar PIN',
-                    style: TextStyle(color: Colors.white70)),
+                label: Text(AppLocalizations.of(context)!.gmCopyPin,
+                    style: const TextStyle(color: Colors.white70)),
               ),
-              const Text(
-                'Comparte este código o QR para que se unan los participantes.',
+              Text(
+                AppLocalizations.of(context)!.gmShareCodeHint,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white54, fontSize: 12),
+                style: const TextStyle(color: Colors.white54, fontSize: 12),
               ),
             ],
           ),
@@ -874,7 +871,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                   const Icon(Icons.groups_rounded, color: accent, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'INSCRITOS ($_participantCount)',
+                    AppLocalizations.of(context)!.gmEnrolledCount(_participantCount.toString()),
                     style: const TextStyle(
                         fontSize: 13,
                         letterSpacing: 1.5,
@@ -885,9 +882,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
               ),
               const SizedBox(height: 12),
               if (_participantNames.isEmpty)
-                const Text(
-                  'Aún no se ha unido nadie. Puedes iniciar aunque estés solo.',
-                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                Text(
+                  AppLocalizations.of(context)!.gmNobodyJoinedYet,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
                 )
               else
                 Wrap(
@@ -918,7 +915,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                           border:
                               Border.all(color: Colors.white.withOpacity(0.25)),
                         ),
-                        child: Text('+${_participantNames.length - 10} más',
+                        child: Text(AppLocalizations.of(context)!.gmMoreCount((_participantNames.length - 10).toString()),
                             style: const TextStyle(
                                 color: Colors.white70, fontSize: 12)),
                       ),
@@ -940,10 +937,10 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                       strokeWidth: 2, color: accent))
               : const Icon(Icons.picture_as_pdf),
           label: Text(_generatingPdf
-              ? 'Generando PDF...'
+              ? AppLocalizations.of(context)!.gmGeneratingPdf
               : (_isOnlineEvent
-                  ? 'Descargar PDF de acceso'
-                  : 'Descargar QRs de pista (PDF)')),
+                  ? AppLocalizations.of(context)!.gmDownloadAccessPdf
+                  : AppLocalizations.of(context)!.gmDownloadCluePdf)),
           style: OutlinedButton.styleFrom(
             padding: const EdgeInsets.symmetric(vertical: 14),
             side: const BorderSide(color: accent, width: 1.4),
@@ -967,17 +964,17 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
               color: Colors.orangeAccent, size: 36),
           const SizedBox(height: 12),
           Text(
-            'INSCRITOS: $_participantCount',
+            AppLocalizations.of(context)!.gmEnrolledLabel(_participantCount.toString()),
             style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Manténte atento, la partida está por comenzar.',
+          Text(
+            AppLocalizations.of(context)!.gmStayTunedHint,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+            style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
           ),
         ],
       ),
@@ -1462,8 +1459,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                 : const Icon(Icons.play_arrow_rounded),
                             label: Text(
                               _startingPrivate
-                                  ? 'INICIANDO...'
-                                  : 'INICIAR COMPETENCIA',
+                                  ? AppLocalizations.of(context)!.gmStarting
+                                  : AppLocalizations.of(context)!.gmStartCompetition,
                               style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 15,
@@ -1500,8 +1497,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                 widget.onTimerFinished();
                               },
                               icon: const Icon(Icons.developer_mode, size: 18),
-                              label: const Text('DEV: Saltar Espera',
-                                  style: TextStyle(
+                              label: Text(AppLocalizations.of(context)!.gmDevSkipWait,
+                                  style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14)),
                             ),

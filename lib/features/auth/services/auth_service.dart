@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../shared/models/player.dart';
 import '../../../core/storage/secure_local_storage.dart';
 import '../../../core/services/session_service.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 /// Excepción personalizada para errores de autenticación con metadatos.
 class AuthUserException implements Exception {
@@ -87,8 +89,11 @@ class AuthService {
           final user = payload['user'];
 
           if (user['email_confirmed_at'] == null) {
-            await logout(); 
-            throw AuthUserException('Your account is not yet active. Please verify your email address.', isUnverified: true);
+            await logout();
+            throw AuthUserException(
+                lookupAppLocalizations(Locale(globalLanguageCode))
+                    .svcAccountNotActive,
+                isUnverified: true);
           }
 
           final userId = user['id'] as String;
@@ -363,70 +368,72 @@ class AuthService {
 
   /// Converts authentication errors into readable messages for the user.
   String _handleAuthError(dynamic e) {
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+
     if (e is FormatException) {
-      return 'Communication error: The server sent a response with invalid format. (${e.message})';
+      return l10n.svcCommunicationError(e.message);
     }
 
     String errorMsg = e.toString().toLowerCase();
 
     if (errorMsg.contains('invalid login credentials') ||
         errorMsg.contains('invalid credentials')) {
-      return 'Incorrect email or password. Please check your credentials and try again.';
+      return l10n.svcIncorrectEmailOrPassword;
     }
     if (errorMsg.contains('contraseña incorrecta')) {
-      return 'Incorrect password. Please check and try again.';
+      return l10n.svcIncorrectPassword;
     }
     if (errorMsg.contains('cédula ya está registrada')) {
-      return 'This ID is already registered. Please try a different one.';
+      return l10n.svcIdAlreadyRegistered;
     }
     if (errorMsg.contains('teléfono ya está registrado')) {
-      return 'This phone number is already registered. Please try a different one.';
+      return l10n.svcPhoneAlreadyRegistered;
     }
     if (errorMsg.contains('formato de cédula')) {
-      return 'Invalid ID format. Use V12345678 or E12345678.';
+      return l10n.svcInvalidIdFormat;
     }
     if (errorMsg.contains('formato de teléfono')) {
-      return 'Invalid phone format. Use international (+584121234567) or local (04121234567) format.';
+      return l10n.svcInvalidPhoneFormat;
     }
     if (errorMsg.contains('user already registered') ||
         errorMsg.contains('already exists')) {
-      return 'This email is already registered. Please sign in.';
+      return l10n.svcEmailAlreadyRegistered;
     }
     if (errorMsg.contains('profiles_id_fkey') ||
         errorMsg.contains('foreign key constraint')) {
-      return 'This email is already registered. Please sign in.';
+      return l10n.svcEmailAlreadyRegistered;
     }
     if (errorMsg.contains('database error saving new user')) {
-      return 'Registration could not be completed. The ID or phone number is already in use by another account.';
+      return l10n.svcRegistrationCouldNotComplete;
     }
     if (errorMsg.contains('user not found')) {
-      return 'No account found with this email address.';
+      return l10n.svcNoAccountWithEmail;
     }
     if (errorMsg.contains('is invalid') && errorMsg.contains('email')) {
-      return 'This email is already registered. Please sign in.';
+      return l10n.svcEmailAlreadyRegistered;
     }
     if (errorMsg.contains('password should be at least 6 characters')) {
-      return 'Password must be at least 6 characters.';
+      return l10n.svcPasswordMinLength;
     }
     if (errorMsg.contains('network') || errorMsg.contains('connection')) {
-      return 'Connection error. Please check your internet and try again.';
+      return l10n.svcConnectionErrorRetry;
     }
     if (errorMsg.contains('email not confirmed')) {
-      return 'You must confirm your email address before signing in.';
+      return l10n.svcMustConfirmEmail;
     }
     if (errorMsg.contains('aún no está activa')) {
-      return 'Your account is not yet active. Please verify your email address.';
+      return l10n.svcAccountNotActive;
     }
     if (errorMsg.contains('rate limit') ||
         errorMsg.contains('too many requests')) {
-      return 'Too many attempts. Please wait a few minutes before trying again.';
+      return l10n.svcTooManyAttempts;
     }
     if (errorMsg.contains('422') ||
         errorMsg.contains('different from the old password')) {
-      return 'The new password must be different from the previous one.';
+      return l10n.svcNewPasswordMustDiffer;
     }
     if (errorMsg.contains('suspendida') || errorMsg.contains('banned')) {
-      return 'Your account has been permanently suspended.';
+      return l10n.svcAccountSuspended;
     }
 
     // Remove 'Exception: ' prefix if present

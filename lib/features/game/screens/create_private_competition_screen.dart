@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../core/services/app_config_service.dart';
 import '../../auth/providers/player_provider.dart';
 import '../models/clue.dart';
@@ -235,32 +236,34 @@ class _CreatePrivateCompetitionScreenState
   }
 
   String? _validate() {
+    final l10n = AppLocalizations.of(context)!;
     if (_titleController.text.trim().isEmpty) {
-      return 'Ponle un título a tu competencia.';
+      return l10n.lcValidateTitleRequired;
     }
     if (_configuredWinners < 1 || _configuredWinners > 3) {
-      return 'La cantidad de ganadores debe estar entre 1 y 3.';
+      return l10n.lcValidateWinnersRange;
     }
     if (_configuredWinners >= _maxParticipants) {
-      return 'Debe haber al menos un perdedor: los ganadores ($_configuredWinners) no pueden igualar ni superar el máximo de participantes ($_maxParticipants).';
+      return l10n.lcValidateWinnersVsParticipants(
+          _configuredWinners, _maxParticipants);
     }
     if (_type == 'on_site') {
       if (_location == null) {
-        return 'Selecciona la ubicación de la competencia presencial.';
+        return l10n.lcValidateLocationRequired;
       }
       if (_clueDrafts.isEmpty) {
-        return 'Agrega al menos una pista.';
+        return l10n.lcValidateAddOneClue;
       }
       for (int i = 0; i < _clueDrafts.length; i++) {
         if (_clueDrafts[i].hint.text.trim().isEmpty) {
-          return 'Escribe la pista del minijuego ${i + 1}.';
+          return l10n.lcValidateWriteClueForMinigame(i + 1);
         }
       }
     } else {
       if (_allowedMinigames.isEmpty) {
-        return 'Selecciona al menos un minijuego permitido.';
+        return l10n.lcValidateSelectMinigame;
       }
-      if (_numberOfClues < 1) return 'Debe haber al menos 1 pista.';
+      if (_numberOfClues < 1) return l10n.lcValidateAtLeastOneClue;
     }
     return null;
   }
@@ -366,8 +369,8 @@ class _CreatePrivateCompetitionScreenState
 
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Cambios guardados'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.lcChangesSaved),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -398,7 +401,7 @@ class _CreatePrivateCompetitionScreenState
 
       final createdId = await eventProvider.createEvent(event, null);
       if (createdId == null) {
-        throw Exception('No se pudo crear la competencia.');
+        throw Exception(AppLocalizations.of(context)!.lcErrorCouldNotCreate);
       }
 
       await eventProvider.createCluesBatch(createdId, _buildClues());
@@ -431,7 +434,9 @@ class _CreatePrivateCompetitionScreenState
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(_isEditing ? 'Error al guardar: $e' : 'Error al crear: $e'),
+            content: Text(_isEditing
+                ? AppLocalizations.of(context)!.lcErrorSaving(e.toString())
+                : AppLocalizations.of(context)!.lcErrorCreating(e.toString())),
             backgroundColor: AppTheme.dangerRed),
       );
     }
@@ -468,8 +473,8 @@ class _CreatePrivateCompetitionScreenState
                       Expanded(
                         child: Text(
                           _isEditing
-                              ? 'EDITAR COMPETENCIA'
-                              : 'CREAR COMPETENCIA',
+                              ? AppLocalizations.of(context)!.lcEditCompetitionTitle
+                              : AppLocalizations.of(context)!.lcCreateCompetitionTitle,
                           style: const TextStyle(
                             fontFamily: 'Orbitron',
                             fontSize: 18,
@@ -499,13 +504,13 @@ class _CreatePrivateCompetitionScreenState
                                   children: [
                                     _styledField(
                                       controller: _titleController,
-                                      label: 'Título *',
+                                      label: AppLocalizations.of(context)!.lcTitleFieldLabel,
                                       icon: Icons.emoji_events_outlined,
                                     ),
                                     const SizedBox(height: 14),
                                     _styledField(
                                       controller: _descriptionController,
-                                      label: 'Descripción (opcional)',
+                                      label: AppLocalizations.of(context)!.lcDescriptionFieldLabel,
                                       icon: Icons.notes,
                                       maxLines: 2,
                                     ),
@@ -520,7 +525,7 @@ class _CreatePrivateCompetitionScreenState
                                   crossAxisAlignment:
                                       CrossAxisAlignment.start,
                                   children: [
-                                    _sectionLabel('Tipo de competencia'),
+                                    _sectionLabel(AppLocalizations.of(context)!.lcSectionCompetitionType),
                                     const SizedBox(height: 12),
                                     _typeSelector(),
                                   ],
@@ -535,7 +540,7 @@ class _CreatePrivateCompetitionScreenState
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      _sectionLabel('Ubicación'),
+                                      _sectionLabel(AppLocalizations.of(context)!.lcSectionLocation),
                                       const SizedBox(height: 8),
                                       ClipRRect(
                                         borderRadius:
@@ -580,11 +585,11 @@ class _CreatePrivateCompetitionScreenState
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      _sectionLabel('Tienda de poderes'),
+                                      _sectionLabel(AppLocalizations.of(context)!.lcSectionPowerStore),
                                       const SizedBox(height: 6),
-                                      const Text(
-                                        'Elige cómo comprarán poderes los jugadores. Los precios son los oficiales del juego y no se pueden modificar.',
-                                        style: TextStyle(
+                                      Text(
+                                        AppLocalizations.of(context)!.lcPowerStoreDescription,
+                                        style: const TextStyle(
                                             fontSize: 12,
                                             color: Colors.white60,
                                             height: 1.4),
@@ -602,7 +607,7 @@ class _CreatePrivateCompetitionScreenState
                                 child: Column(
                                   children: [
                                     _buildStepper(
-                                      label: 'Máx. participantes',
+                                      label: AppLocalizations.of(context)!.lcStepperMaxParticipants,
                                       value: _maxParticipants,
                                       min: 2,
                                       max: 100,
@@ -618,20 +623,20 @@ class _CreatePrivateCompetitionScreenState
                                     const Divider(
                                         height: 20, color: Colors.white12),
                                     _buildStepper(
-                                      label: 'Cantidad de ganadores',
+                                      label: AppLocalizations.of(context)!.lcStepperWinnersCount,
                                       value: _configuredWinners,
                                       min: 1,
                                       max: _maxWinners,
                                       onChanged: (v) => setState(
                                           () => _configuredWinners = v),
                                     ),
-                                    const Padding(
-                                      padding: EdgeInsets.only(top: 6),
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 6),
                                       child: Align(
                                         alignment: Alignment.centerLeft,
                                         child: Text(
-                                          'Siempre debe haber al menos un perdedor: los ganadores no pueden igualar ni superar a los participantes.',
-                                          style: TextStyle(
+                                          AppLocalizations.of(context)!.lcWinnersHint,
+                                          style: const TextStyle(
                                               fontSize: 11,
                                               color: Colors.white54,
                                               height: 1.3),
@@ -644,8 +649,8 @@ class _CreatePrivateCompetitionScreenState
                                       const Divider(
                                           height: 20, color: Colors.white12),
                                       _buildStepper(
-                                        label:
-                                            'Número de pistas (máx $_maxCluesAllowed)',
+                                        label: AppLocalizations.of(context)!
+                                            .lcStepperNumberOfClues(_maxCluesAllowed),
                                         value: _numberOfClues,
                                         min: 1,
                                         max: _maxCluesAllowed,
@@ -667,11 +672,11 @@ class _CreatePrivateCompetitionScreenState
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      _sectionLabel('Minijuegos'),
+                                      _sectionLabel(AppLocalizations.of(context)!.lcSectionMinigames),
                                       const SizedBox(height: 4),
-                                      const Text(
-                                        'Activa los permitidos para tu competencia. Los marcados con 🔒 no están disponibles en el modo privado.',
-                                        style: TextStyle(
+                                      Text(
+                                        AppLocalizations.of(context)!.lcMinigamesDescription,
+                                        style: const TextStyle(
                                             fontSize: 12,
                                             color: Colors.white60,
                                             height: 1.4),
@@ -778,11 +783,11 @@ class _CreatePrivateCompetitionScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionLabel('Pistas'),
+          _sectionLabel(AppLocalizations.of(context)!.lcSectionClues),
           const SizedBox(height: 4),
-          const Text(
-            'Cada pista lleva a un minijuego. Escribe la pista que verán los jugadores para encontrarlo.',
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.lcCluesDescription,
+            style: const TextStyle(
                 fontSize: 12, color: Colors.white60, height: 1.4),
           ),
           const SizedBox(height: 14),
@@ -797,8 +802,8 @@ class _CreatePrivateCompetitionScreenState
               icon: const Icon(Icons.add, size: 18),
               label: Text(
                 canAdd
-                    ? 'Agregar pista'
-                    : 'Máximo $_maxCluesAllowed pistas',
+                    ? AppLocalizations.of(context)!.lcAddClueButton
+                    : AppLocalizations.of(context)!.lcMaxCluesButton(_maxCluesAllowed),
               ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _accent,
@@ -851,10 +856,10 @@ class _CreatePrivateCompetitionScreenState
                 ),
               ),
               const SizedBox(width: 8),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Pista',
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.lcClueTileLabel,
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 13,
                       fontWeight: FontWeight.w600),
@@ -867,7 +872,7 @@ class _CreatePrivateCompetitionScreenState
                   constraints: const BoxConstraints(),
                   icon: const Icon(Icons.delete_outline,
                       color: Colors.white54, size: 20),
-                  tooltip: 'Quitar pista',
+                  tooltip: AppLocalizations.of(context)!.lcRemoveClueTooltip,
                   onPressed: () => _removeClueDraft(index),
                 ),
             ],
@@ -917,7 +922,7 @@ class _CreatePrivateCompetitionScreenState
             minLines: 1,
             maxLines: 3,
             decoration: InputDecoration(
-              labelText: 'Pista para los jugadores',
+              labelText: AppLocalizations.of(context)!.lcClueForPlayersLabel,
               labelStyle: const TextStyle(color: Colors.white70),
               prefixIcon:
                   const Icon(Icons.lightbulb_outline, color: _accent),
@@ -983,9 +988,9 @@ class _CreatePrivateCompetitionScreenState
 
     return Row(
       children: [
-        option('online', 'Online', Icons.public),
+        option('online', AppLocalizations.of(context)!.lcTypeOnline, Icons.public),
         const SizedBox(width: 12),
-        option('on_site', 'Presencial', Icons.map),
+        option('on_site', AppLocalizations.of(context)!.lcTypeOnSite, Icons.map),
       ],
     );
   }
@@ -1054,11 +1059,13 @@ class _CreatePrivateCompetitionScreenState
 
     return Column(
       children: [
-        option('online', 'Online', Icons.shopping_cart,
-            'Compra directa en la app'),
+        option('online', AppLocalizations.of(context)!.lcStoreModeOnline,
+            Icons.shopping_cart,
+            AppLocalizations.of(context)!.lcStoreModeOnlineHint),
         const SizedBox(height: 10),
-        option('presencial', 'Presencial', Icons.qr_code_scanner,
-            'Escaneando el QR de tienda'),
+        option('presencial', AppLocalizations.of(context)!.lcStoreModeOnSite,
+            Icons.qr_code_scanner,
+            AppLocalizations.of(context)!.lcStoreModeOnSiteHint),
       ],
     );
   }
@@ -1160,8 +1167,12 @@ class _CreatePrivateCompetitionScreenState
                   strokeWidth: 2, color: Colors.white))
           : Icon(_isEditing ? Icons.save : Icons.check),
       label: Text(_submitting
-          ? (_isEditing ? 'Guardando...' : 'Creando...')
-          : (_isEditing ? 'Guardar cambios' : 'Crear competencia')),
+          ? (_isEditing
+              ? AppLocalizations.of(context)!.lcSubmitSaving
+              : AppLocalizations.of(context)!.lcSubmitCreating)
+          : (_isEditing
+              ? AppLocalizations.of(context)!.lcSubmitSaveChanges
+              : AppLocalizations.of(context)!.lcSubmitCreate)),
       style: ElevatedButton.styleFrom(
         backgroundColor: _accent,
         foregroundColor: Colors.black,
