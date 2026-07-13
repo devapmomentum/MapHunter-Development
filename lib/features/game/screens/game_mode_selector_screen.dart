@@ -12,6 +12,7 @@ import '../../../shared/widgets/master_tutorial_content.dart';
 import 'scenarios_screen.dart';
 import 'game_request_screen.dart'; // Mantener import por si se usa en futuro
 import '../../../core/providers/app_mode_provider.dart'; // IMPORT AGREGADO
+import '../../../core/utils/page_transitions.dart';
 import '../../game/providers/power_effect_provider.dart';
 import 'training_center_screen.dart';
 import 'local_competition_hub_screen.dart';
@@ -171,7 +172,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                                 // Navegar a escenarios (flujo normal)
                                 Navigator.push(
                                     context,
-                                    MaterialPageRoute(
+                                    SmoothPageRoute(
                                         builder: (_) =>
                                             const ScenariosScreen(isOnline: false)));
                               },
@@ -195,7 +196,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                                 // Navegar a escenarios o input de PIN
                                 Navigator.push(
                                     context,
-                                    MaterialPageRoute(
+                                    SmoothPageRoute(
                                         builder: (_) =>
                                             const ScenariosScreen(isOnline: true)));
                               },
@@ -231,7 +232,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                               onTap: () {
                                 Navigator.push(
                                   context,
-                                  MaterialPageRoute(
+                                  SmoothPageRoute(
                                     builder: (_) =>
                                         const LocalCompetitionHubScreen(),
                                   ),

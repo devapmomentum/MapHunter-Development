@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../../../core/services/terms_service.dart';
+import '../../../core/utils/page_transitions.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -124,7 +125,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
           onTap: () {
             Navigator.pop(context);
             Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (_) => const GameModeSelectorScreen()),
+              SmoothPageRoute(builder: (_) => const GameModeSelectorScreen()),
               (route) => false,
             );
           },
@@ -2113,7 +2114,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
               onTap: () {
                 Navigator.pop(context);
                 Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(
+                  SmoothPageRoute(
                       builder: (_) => const GameModeSelectorScreen()),
                   (route) => false,
                 );
@@ -2347,7 +2348,7 @@ class _ScenariosScreenState extends State<ScenariosScreen>
             color: const Color(0xFF9D4EDD),
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
+              SmoothPageRoute(
                 builder: (_) => const LocalCompetitionHubScreen(),
               ),
             ),

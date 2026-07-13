@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import 'create_private_competition_screen.dart';
@@ -21,7 +22,7 @@ class LocalCompetitionHubScreen extends StatelessWidget {
   void _openCreate(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
+      SmoothPageRoute(
         builder: (_) => const CreatePrivateCompetitionScreen(),
       ),
     );
@@ -30,7 +31,7 @@ class LocalCompetitionHubScreen extends StatelessWidget {
   void _openJoin(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
+      SmoothPageRoute(
         builder: (_) => const JoinPrivateCompetitionScreen(),
       ),
     );
@@ -39,7 +40,7 @@ class LocalCompetitionHubScreen extends StatelessWidget {
   void _openMine(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
+      SmoothPageRoute(
         builder: (_) => const MyPrivateCompetitionsScreen(),
       ),
     );
