@@ -7484,6 +7484,23 @@
   "@lcSectionMinigames": {},
   "lcMinigamesDescription": "Enable the ones allowed for your competition. Those marked with 🔒 are not available in private mode.",
   "@lcMinigamesDescription": {},
+  "lcMinigamesRandomTitle": "Random minigames",
+  "@lcMinigamesRandomTitle": {},
+  "lcMinigamesRandomHint": "Each clue gets a random minigame from the selected ones.",
+  "@lcMinigamesRandomHint": {},
+  "lcMinigamesSelectedCount": "Selected: {selected}/{total}",
+  "@lcMinigamesSelectedCount": {
+    "placeholders": {
+      "selected": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "lcMinigamesCapReached": "You can only pick {count} (the number of clues). Unselect one or turn on random.",
+  "@lcMinigamesCapReached": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "lcSectionClues": "Clues",
   "@lcSectionClues": {},
   "lcCluesDescription": "Each clue leads to a minigame. Write the clue players will see to find it.",

@@ -7480,6 +7480,23 @@
   "@lcSectionMinigames": {},
   "lcMinigamesDescription": "Activa los permitidos para tu competencia. Los marcados con 🔒 no están disponibles en el modo privado.",
   "@lcMinigamesDescription": {},
+  "lcMinigamesRandomTitle": "Minijuegos aleatorios",
+  "@lcMinigamesRandomTitle": {},
+  "lcMinigamesRandomHint": "Cada pista recibe un minijuego al azar entre los seleccionados.",
+  "@lcMinigamesRandomHint": {},
+  "lcMinigamesSelectedCount": "Seleccionados: {selected}/{total}",
+  "@lcMinigamesSelectedCount": {
+    "placeholders": {
+      "selected": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "lcMinigamesCapReached": "Solo puedes elegir {count} (el número de pistas). Desmarca uno o activa los aleatorios.",
+  "@lcMinigamesCapReached": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "lcSectionClues": "Pistas",
   "@lcSectionClues": {},
   "lcCluesDescription": "Cada pista lleva a un minijuego. Escribe la pista que verán los jugadores para encontrarlo.",

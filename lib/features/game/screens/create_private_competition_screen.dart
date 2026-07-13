@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -89,6 +90,12 @@ class _CreatePrivateCompetitionScreenState
     'emojiMovie',
   };
 
+  /// Si es true (solo modo ONLINE), cada pista recibe un minijuego elegido al
+  /// azar entre los seleccionados, en vez de ciclarlos en orden fijo.
+  bool _randomMinigames = false;
+
+  final Random _rand = Random();
+
   /// Modo PRESENCIAL: una pista por cada minijuego, con su texto de pista y el
   /// minijuego elegido. El creador las agrega/quita y ordena manualmente.
   final List<_ClueDraft> _clueDrafts = [];
@@ -126,6 +133,7 @@ class _CreatePrivateCompetitionScreenState
         }
         _ensureClueDrafts(3);
         if (_isEditing) _applyEditPrefill();
+        _enforceSelectionCap();
         _loadingConfig = false;
       });
     } catch (_) {
@@ -133,6 +141,7 @@ class _CreatePrivateCompetitionScreenState
         setState(() {
           _ensureClueDrafts(3);
           if (_isEditing) _applyEditPrefill();
+          _enforceSelectionCap();
           _loadingConfig = false;
         });
       }
@@ -223,11 +232,56 @@ class _CreatePrivateCompetitionScreenState
     super.dispose();
   }
 
+  /// Tope de minijuegos seleccionables en modo FIJO (no aleatorio): no puede
+  /// haber más minijuegos elegidos que pistas, porque cada pista recibe uno en
+  /// orden. En modo aleatorio no hay tope (se elige el pool libremente).
+  int get _minigameSelectionCap => _numberOfClues;
+
+  /// Recorta la selección al tope cuando aplica (modo fijo). Conserva los
+  /// primeros en el orden del pool para que sea determinista.
+  void _enforceSelectionCap() {
+    if (_randomMinigames) return;
+    if (_allowedMinigames.length <= _minigameSelectionCap) return;
+    final kept = _permittedPool
+        .where(_allowedMinigames.contains)
+        .take(_minigameSelectionCap)
+        .toSet();
+    _allowedMinigames
+      ..clear()
+      ..addAll(kept);
+  }
+
+  /// Cambia el modo aleatorio. Al apagarlo, recorta la selección al tope.
+  void _setRandomMinigames(bool value) {
+    setState(() {
+      _randomMinigames = value;
+      if (!value) _enforceSelectionCap();
+    });
+  }
+
   void _toggleMinigame(String dbValue) {
     // Solo se pueden alternar los minijuegos del pool permitido.
     if (!_permittedPool.contains(dbValue)) return;
+
+    final alreadySelected = _allowedMinigames.contains(dbValue);
+
+    // Modo fijo: no dejar seleccionar más minijuegos que pistas.
+    if (!alreadySelected &&
+        !_randomMinigames &&
+        _allowedMinigames.length >= _minigameSelectionCap) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!
+              .lcMinigamesCapReached(_minigameSelectionCap)),
+          backgroundColor: AppTheme.warningOrange,
+          duration: const Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+
     setState(() {
-      if (_allowedMinigames.contains(dbValue)) {
+      if (alreadySelected) {
         _allowedMinigames.remove(dbValue);
       } else {
         _allowedMinigames.add(dbValue);
@@ -308,7 +362,11 @@ class _CreatePrivateCompetitionScreenState
 
     final allowed = _allowedMinigames.toList();
     for (int i = 0; i < _numberOfClues; i++) {
-      final dbValue = allowed[i % allowed.length];
+      // Aleatorio: minijuego al azar del pool seleccionado. Fijo: se ciclan en
+      // orden para repartirlos de forma equilibrada entre las pistas.
+      final dbValue = _randomMinigames
+          ? allowed[_rand.nextInt(allowed.length)]
+          : allowed[i % allowed.length];
       final pt = PuzzleType.values.firstWhere(
         (e) => e.dbValue == dbValue,
         orElse: () => PuzzleType.slidingPuzzle,
@@ -654,8 +712,12 @@ class _CreatePrivateCompetitionScreenState
                                         value: _numberOfClues,
                                         min: 1,
                                         max: _maxCluesAllowed,
-                                        onChanged: (v) => setState(
-                                            () => _numberOfClues = v),
+                                        onChanged: (v) => setState(() {
+                                          _numberOfClues = v;
+                                          // Si baja el nº de pistas, recorta la
+                                          // selección al nuevo tope (modo fijo).
+                                          _enforceSelectionCap();
+                                        }),
                                       ),
                                     ],
                                   ],
@@ -681,6 +743,25 @@ class _CreatePrivateCompetitionScreenState
                                             color: Colors.white60,
                                             height: 1.4),
                                       ),
+                                      const SizedBox(height: 14),
+                                      _randomMinigamesToggle(),
+                                      if (!_randomMinigames) ...[
+                                        const SizedBox(height: 10),
+                                        Text(
+                                          AppLocalizations.of(context)!
+                                              .lcMinigamesSelectedCount(
+                                                  _allowedMinigames.length,
+                                                  _numberOfClues),
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.bold,
+                                            color: _allowedMinigames.length >=
+                                                    _numberOfClues
+                                                ? _accent
+                                                : Colors.white70,
+                                          ),
+                                        ),
+                                      ],
                                       const SizedBox(height: 14),
                                       _minigamesGrid(),
                                     ],
@@ -1070,6 +1151,63 @@ class _CreatePrivateCompetitionScreenState
     );
   }
 
+  Widget _randomMinigamesToggle() {
+    final l10n = AppLocalizations.of(context)!;
+    return GestureDetector(
+      onTap: () => _setRandomMinigames(!_randomMinigames),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+        decoration: BoxDecoration(
+          color: _randomMinigames
+              ? _accent.withOpacity(0.18)
+              : Colors.white.withOpacity(0.04),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: _randomMinigames ? _accent : Colors.white.withOpacity(0.15),
+            width: _randomMinigames ? 1.6 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.shuffle,
+                color: _randomMinigames ? _accent : Colors.white60, size: 22),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.lcMinigamesRandomTitle,
+                    style: TextStyle(
+                      color: _randomMinigames ? _accent : Colors.white70,
+                      fontWeight: _randomMinigames
+                          ? FontWeight.bold
+                          : FontWeight.normal,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.lcMinigamesRandomHint,
+                    style: const TextStyle(
+                        color: Colors.white54, fontSize: 11, height: 1.3),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Switch(
+              value: _randomMinigames,
+              activeColor: _accent,
+              onChanged: _setRandomMinigames,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _minigamesGrid() {
     // Permitidos primero, bloqueados después.
     final permitted = PuzzleType.values
@@ -1118,39 +1256,48 @@ class _CreatePrivateCompetitionScreenState
       );
     }
 
-    return GestureDetector(
-      onTap: () => _toggleMinigame(pt.dbValue),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? _accent.withOpacity(0.22)
-              : Colors.white.withOpacity(0.06),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected ? _accent : Colors.white.withOpacity(0.2),
-            width: isSelected ? 1.5 : 1,
+    // Modo fijo: al llegar al tope (= nº de pistas), los no seleccionados se
+    // ven deshabilitados. Tocarlos igual muestra el aviso del tope.
+    final bool capBlocked = !_randomMinigames &&
+        !isSelected &&
+        _allowedMinigames.length >= _minigameSelectionCap;
+
+    return Opacity(
+      opacity: capBlocked ? 0.4 : 1.0,
+      child: GestureDetector(
+        onTap: () => _toggleMinigame(pt.dbValue),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? _accent.withOpacity(0.22)
+                : Colors.white.withOpacity(0.06),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: isSelected ? _accent : Colors.white.withOpacity(0.2),
+              width: isSelected ? 1.5 : 1,
+            ),
           ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isSelected ? Icons.check_circle : Icons.circle_outlined,
-              size: 14,
-              color: isSelected ? _accent : Colors.white54,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              pt.label,
-              style: TextStyle(
-                fontSize: 12,
-                color: isSelected ? Colors.white : Colors.white70,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isSelected ? Icons.check_circle : Icons.circle_outlined,
+                size: 14,
+                color: isSelected ? _accent : Colors.white54,
               ),
-            ),
-          ],
+              const SizedBox(width: 6),
+              Text(
+                pt.label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isSelected ? Colors.white : Colors.white70,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

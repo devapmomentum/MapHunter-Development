@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/mall_store.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import 'store_detail_screen.dart';
 import '../providers/store_provider.dart';
 import '../../game/providers/game_provider.dart';
@@ -50,7 +51,7 @@ class _MallScreenState extends State<MallScreen> {
     if (isOnline) {
        Navigator.push(
          context, 
-         MaterialPageRoute(builder: (_) => StoreDetailScreen(store: store))
+         SmoothPageRoute(builder: (_) => StoreDetailScreen(store: store))
        );
        return;
     }
@@ -179,7 +180,7 @@ class _MallScreenState extends State<MallScreen> {
                           Navigator.pop(dialogContext);
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => StoreDetailScreen(store: store)),
+                            SmoothPageRoute(builder: (_) => StoreDetailScreen(store: store)),
                           );
                         },
                       ),
@@ -221,14 +222,14 @@ class _MallScreenState extends State<MallScreen> {
                               
                               final scannedCode = await Navigator.push<String>(
                                 context,
-                                MaterialPageRoute(builder: (_) => const QRScannerScreen()),
+                                SmoothPageRoute(builder: (_) => const QRScannerScreen()),
                               );
                               if (scannedCode != null && context.mounted) {
                                 if (scannedCode == store.qrCodeData || scannedCode == "DEV_SKIP_CODE") {
                                   // Código correcto - navegar a tienda
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (_) => StoreDetailScreen(store: store)),
+                                    SmoothPageRoute(builder: (_) => StoreDetailScreen(store: store)),
                                   );
                                 } else {
                                   // Código incorrecto - mostrar error con diseño cyberpunk
@@ -349,7 +350,7 @@ class _MallScreenState extends State<MallScreen> {
     if (result == true && context.mounted) {
        Navigator.push(
          context, 
-         MaterialPageRoute(builder: (_) => StoreDetailScreen(store: store))
+         SmoothPageRoute(builder: (_) => StoreDetailScreen(store: store))
        );
     }
   }

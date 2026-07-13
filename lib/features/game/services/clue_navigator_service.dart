@@ -9,6 +9,7 @@ import '../screens/puzzle_screen.dart';
 import '../screens/clue_finder_screen.dart';
 import '../../mall/screens/mall_screen.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../core/providers/app_mode_provider.dart';
 import '../providers/game_provider.dart';
 import '../providers/event_provider.dart';
@@ -95,7 +96,7 @@ class ClueNavigatorService {
       if (isMinigameType || hasRiddle || clue is OnlineClue) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => PuzzleScreen(clue: clue)),
+          SmoothPageRoute(builder: (_) => PuzzleScreen(clue: clue)),
         );
         return;
       }
@@ -234,7 +235,7 @@ class ClueNavigatorService {
       if (isMinigameType || hasRiddle) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => PuzzleScreen(clue: clue)),
+          SmoothPageRoute(builder: (_) => PuzzleScreen(clue: clue)),
         );
       } else if (clue is PhysicalClue) {
         // For physical clues without any minigame/puzzle (pure QR scan/NPC)

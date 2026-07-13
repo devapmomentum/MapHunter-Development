@@ -5,6 +5,7 @@ import '../providers/game_provider.dart';
 import '../providers/event_provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../models/clue.dart';
 import 'dart:async';
 import '../widgets/race_track_widget.dart';
@@ -977,7 +978,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
                       // Navigate to new puzzle screen
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        SmoothPageRoute(
                           builder: (context) => PuzzleScreen(clue: clue),
                         ),
                       );

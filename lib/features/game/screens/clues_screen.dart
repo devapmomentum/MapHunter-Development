@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import '../widgets/clue_card.dart';
 import '../../../shared/widgets/progress_header.dart';
@@ -489,7 +490,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                               if (player?.role == 'spectator') {
                                                 Navigator.push(
                                                   context,
-                                                  MaterialPageRoute(
+                                                  SmoothPageRoute(
                                                       builder: (_) =>
                                                           PuzzleScreen(clue: clue)),
                                                 );

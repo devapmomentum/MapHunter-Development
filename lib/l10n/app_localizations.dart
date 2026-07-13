@@ -12548,6 +12548,30 @@ abstract class AppLocalizations {
   /// **'Activa los permitidos para tu competencia. Los marcados con 🔒 no están disponibles en el modo privado.'**
   String get lcMinigamesDescription;
 
+  /// No description provided for @lcMinigamesRandomTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Minijuegos aleatorios'**
+  String get lcMinigamesRandomTitle;
+
+  /// No description provided for @lcMinigamesRandomHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada pista recibe un minijuego al azar entre los seleccionados.'**
+  String get lcMinigamesRandomHint;
+
+  /// No description provided for @lcMinigamesSelectedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionados: {selected}/{total}'**
+  String lcMinigamesSelectedCount(int selected, int total);
+
+  /// No description provided for @lcMinigamesCapReached.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo puedes elegir {count} (el número de pistas). Desmarca uno o activa los aleatorios.'**
+  String lcMinigamesCapReached(int count);
+
   /// No description provided for @lcSectionClues.
   ///
   /// In es, this message translates to:

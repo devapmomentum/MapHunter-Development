@@ -7,6 +7,7 @@ import 'package:map_hunter/features/game/providers/game_provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
 import '../../mall/models/power_item.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../core/providers/app_mode_provider.dart'; // IMPORT AGREGADO
 import '../widgets/inventory_item_card.dart';
 import '../../mall/screens/mall_screen.dart';
@@ -392,7 +393,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 if (mounted) {
                   Navigator.push(
                       context,
-                      MaterialPageRoute(
+                      SmoothPageRoute(
                           builder: (_) =>
                               StoreDetailScreen(store: targetStore)));
                 }

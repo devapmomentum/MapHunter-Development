@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../shared/models/player.dart';
 import '../../auth/providers/player_provider.dart';
 import '../models/clue.dart';
@@ -956,7 +957,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
   void _startTutorialMinigame(TutorialStateProvider tutorial) {
     tutorial.setStage(TutorialStage.minigame);
     Navigator.of(context).push(
-      MaterialPageRoute(
+      SmoothPageRoute(
         builder: (_) => PuzzleScreen(
           clue: tutorial.currentClue,
           isPractice: true,

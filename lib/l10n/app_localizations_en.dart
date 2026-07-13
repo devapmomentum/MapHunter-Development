@@ -6765,6 +6765,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enable the ones allowed for your competition. Those marked with 🔒 are not available in private mode.';
 
   @override
+  String get lcMinigamesRandomTitle => 'Random minigames';
+
+  @override
+  String get lcMinigamesRandomHint =>
+      'Each clue gets a random minigame from the selected ones.';
+
+  @override
+  String lcMinigamesSelectedCount(int selected, int total) {
+    return 'Selected: $selected/$total';
+  }
+
+  @override
+  String lcMinigamesCapReached(int count) {
+    return 'You can only pick $count (the number of clues). Unselect one or turn on random.';
+  }
+
+  @override
   String get lcSectionClues => 'Clues';
 
   @override

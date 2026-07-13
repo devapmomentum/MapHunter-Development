@@ -5,6 +5,7 @@ import '../screens/qr_scanner_screen.dart';
 import '../screens/clue_finder_screen.dart';
 import '../../mall/screens/mall_screen.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 
 /// ClueActionHandler: External action handler following SRP.
 /// 
@@ -45,7 +46,7 @@ class ClueActionHandler {
     try {
       Navigator.push(
         context,
-        MaterialPageRoute(
+        SmoothPageRoute(
           builder: (_) => PuzzleScreen(clue: clue),
         ),
       );
@@ -104,7 +105,7 @@ class ClueActionHandler {
         try {
           Navigator.push(
             context,
-            MaterialPageRoute(
+            SmoothPageRoute(
               builder: (_) => PuzzleScreen(clue: clue as OnlineClue),
             ),
           );

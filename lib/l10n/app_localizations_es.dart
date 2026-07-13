@@ -6792,6 +6792,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'Activa los permitidos para tu competencia. Los marcados con 🔒 no están disponibles en el modo privado.';
 
   @override
+  String get lcMinigamesRandomTitle => 'Minijuegos aleatorios';
+
+  @override
+  String get lcMinigamesRandomHint =>
+      'Cada pista recibe un minijuego al azar entre los seleccionados.';
+
+  @override
+  String lcMinigamesSelectedCount(int selected, int total) {
+    return 'Seleccionados: $selected/$total';
+  }
+
+  @override
+  String lcMinigamesCapReached(int count) {
+    return 'Solo puedes elegir $count (el número de pistas). Desmarca uno o activa los aleatorios.';
+  }
+
+  @override
   String get lcSectionClues => 'Pistas';
 
   @override
