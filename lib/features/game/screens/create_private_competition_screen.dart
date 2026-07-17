@@ -74,12 +74,21 @@ class _CreatePrivateCompetitionScreenState
   latlng.LatLng? _location;
   String? _locationName;
 
+  /// Minijuegos NO disponibles en el modo local: su contenido (palabra u
+  /// opciones) se sirve desde la BD y no carga en competencias privadas, así
+  /// que se excluyen del pool aunque la config remota los devuelva.
+  static const Set<String> _blockedInPrivate = {
+    'hangman',
+    'emojiMovie',
+    'chronologicalOrder',
+    'capitalCities',
+  };
+
   /// Pool FIJO de minijuegos permitidos en el modo privado (definido por
   /// configuración remota). El resto de `PuzzleType` se muestra bloqueado 🔒.
   final Set<String> _permittedPool = {
     'slidingPuzzle',
     'ticTacToe',
-    'emojiMovie',
   };
 
   /// Subconjunto del pool que el usuario decide incluir en su competencia
@@ -87,7 +96,6 @@ class _CreatePrivateCompetitionScreenState
   final Set<String> _allowedMinigames = {
     'slidingPuzzle',
     'ticTacToe',
-    'emojiMovie',
   };
 
   /// Si es true (solo modo ONLINE), cada pista recibe un minijuego elegido al
@@ -124,13 +132,18 @@ class _CreatePrivateCompetitionScreenState
         _maxCluesAllowed = maxClues;
         if (_numberOfClues > maxClues) _numberOfClues = maxClues;
         if (defaults.isNotEmpty) {
+          final allowed =
+              defaults.where((d) => !_blockedInPrivate.contains(d));
           _permittedPool
             ..clear()
-            ..addAll(defaults);
+            ..addAll(allowed);
           _allowedMinigames
             ..clear()
-            ..addAll(defaults);
+            ..addAll(allowed);
         }
+        // Defensa: nunca dejar un minijuego bloqueado en el pool/selección.
+        _permittedPool.removeWhere(_blockedInPrivate.contains);
+        _allowedMinigames.removeWhere(_blockedInPrivate.contains);
         _ensureClueDrafts(3);
         if (_isEditing) _applyEditPrefill();
         _enforceSelectionCap();
@@ -251,11 +264,18 @@ class _CreatePrivateCompetitionScreenState
       ..addAll(kept);
   }
 
-  /// Cambia el modo aleatorio. Al apagarlo, recorta la selección al tope.
+  /// Cambia el modo aleatorio.
+  /// - Al ENCENDERLO: desmarca los fijos (la selección manual ya no aplica) —
+  ///   el azar usa TODOS los minijuegos disponibles del pool.
+  /// - Al APAGARLO: recorta la selección al tope (modo fijo).
   void _setRandomMinigames(bool value) {
     setState(() {
       _randomMinigames = value;
-      if (!value) _enforceSelectionCap();
+      if (value) {
+        _allowedMinigames.clear();
+      } else {
+        _enforceSelectionCap();
+      }
     });
   }
 
@@ -314,7 +334,8 @@ class _CreatePrivateCompetitionScreenState
         }
       }
     } else {
-      if (_allowedMinigames.isEmpty) {
+      // En aleatorio no se selecciona nada: el azar usa todo el pool.
+      if (!_randomMinigames && _allowedMinigames.isEmpty) {
         return l10n.lcValidateSelectMinigame;
       }
       if (_numberOfClues < 1) return l10n.lcValidateAtLeastOneClue;
@@ -327,9 +348,16 @@ class _CreatePrivateCompetitionScreenState
       _type == 'on_site' ? _clueDrafts.length : _numberOfClues;
 
   /// Minijuegos habilitados según el modo (para el guard de la BD).
-  List<String> get _effectiveAllowedMinigames => _type == 'on_site'
-      ? _clueDrafts.map((d) => d.puzzleType).toSet().toList()
-      : _allowedMinigames.toList();
+  /// En online aleatorio se habilita TODO el pool disponible (el azar puede
+  /// asignar cualquiera); en online fijo, solo los seleccionados.
+  List<String> get _effectiveAllowedMinigames {
+    if (_type == 'on_site') {
+      return _clueDrafts.map((d) => d.puzzleType).toSet().toList();
+    }
+    return _randomMinigames
+        ? _permittedPool.toList()
+        : _allowedMinigames.toList();
+  }
 
   /// Construye las pistas para guardar.
   /// - Online: cicla los minijuegos permitidos entre N pistas.
@@ -360,10 +388,12 @@ class _CreatePrivateCompetitionScreenState
       return clues;
     }
 
-    final allowed = _allowedMinigames.toList();
+    // Aleatorio: usa TODO el pool disponible. Fijo: solo los seleccionados.
+    final allowed =
+        (_randomMinigames ? _permittedPool : _allowedMinigames).toList();
     for (int i = 0; i < _numberOfClues; i++) {
-      // Aleatorio: minijuego al azar del pool seleccionado. Fijo: se ciclan en
-      // orden para repartirlos de forma equilibrada entre las pistas.
+      // Aleatorio: minijuego al azar de todo el pool. Fijo: se ciclan en orden
+      // para repartirlos de forma equilibrada entre las pistas.
       final dbValue = _randomMinigames
           ? allowed[_rand.nextInt(allowed.length)]
           : allowed[i % allowed.length];
@@ -745,7 +775,10 @@ class _CreatePrivateCompetitionScreenState
                                       ),
                                       const SizedBox(height: 14),
                                       _randomMinigamesToggle(),
-                                      if (!_randomMinigames) ...[
+                                      if (_randomMinigames) ...[
+                                        const SizedBox(height: 12),
+                                        _randomAllNote(),
+                                      ] else ...[
                                         const SizedBox(height: 10),
                                         Text(
                                           AppLocalizations.of(context)!
@@ -761,9 +794,9 @@ class _CreatePrivateCompetitionScreenState
                                                 : Colors.white70,
                                           ),
                                         ),
+                                        const SizedBox(height: 14),
+                                        _minigamesGrid(),
                                       ],
-                                      const SizedBox(height: 14),
-                                      _minigamesGrid(),
                                     ],
                                   ),
                                 ),
@@ -1204,6 +1237,31 @@ class _CreatePrivateCompetitionScreenState
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _randomAllNote() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: _accent.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _accent.withOpacity(0.3)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.casino, color: _accent, size: 18),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              AppLocalizations.of(context)!.lcMinigamesRandomAllNote,
+              style: const TextStyle(
+                  fontSize: 12, color: Colors.white70, height: 1.3),
+            ),
+          ),
+        ],
       ),
     );
   }

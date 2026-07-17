@@ -6769,7 +6769,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lcMinigamesRandomHint =>
-      'Each clue gets a random minigame from the selected ones.';
+      'Each clue gets a random minigame from all available ones.';
+
+  @override
+  String get lcMinigamesRandomAllNote =>
+      '🎲 All available minigames will be used at random. You don\'t need to pick any.';
 
   @override
   String lcMinigamesSelectedCount(int selected, int total) {

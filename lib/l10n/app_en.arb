@@ -7486,8 +7486,10 @@
   "@lcMinigamesDescription": {},
   "lcMinigamesRandomTitle": "Random minigames",
   "@lcMinigamesRandomTitle": {},
-  "lcMinigamesRandomHint": "Each clue gets a random minigame from the selected ones.",
+  "lcMinigamesRandomHint": "Each clue gets a random minigame from all available ones.",
   "@lcMinigamesRandomHint": {},
+  "lcMinigamesRandomAllNote": "🎲 All available minigames will be used at random. You don't need to pick any.",
+  "@lcMinigamesRandomAllNote": {},
   "lcMinigamesSelectedCount": "Selected: {selected}/{total}",
   "@lcMinigamesSelectedCount": {
     "placeholders": {

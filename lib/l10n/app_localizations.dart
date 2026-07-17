@@ -12557,8 +12557,14 @@ abstract class AppLocalizations {
   /// No description provided for @lcMinigamesRandomHint.
   ///
   /// In es, this message translates to:
-  /// **'Cada pista recibe un minijuego al azar entre los seleccionados.'**
+  /// **'Cada pista recibe un minijuego al azar entre todos los disponibles.'**
   String get lcMinigamesRandomHint;
+
+  /// No description provided for @lcMinigamesRandomAllNote.
+  ///
+  /// In es, this message translates to:
+  /// **'🎲 Se usarán TODOS los minijuegos disponibles al azar. No necesitas elegir ninguno.'**
+  String get lcMinigamesRandomAllNote;
 
   /// No description provided for @lcMinigamesSelectedCount.
   ///

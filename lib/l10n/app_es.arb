@@ -7482,8 +7482,10 @@
   "@lcMinigamesDescription": {},
   "lcMinigamesRandomTitle": "Minijuegos aleatorios",
   "@lcMinigamesRandomTitle": {},
-  "lcMinigamesRandomHint": "Cada pista recibe un minijuego al azar entre los seleccionados.",
+  "lcMinigamesRandomHint": "Cada pista recibe un minijuego al azar entre todos los disponibles.",
   "@lcMinigamesRandomHint": {},
+  "lcMinigamesRandomAllNote": "🎲 Se usarán TODOS los minijuegos disponibles al azar. No necesitas elegir ninguno.",
+  "@lcMinigamesRandomAllNote": {},
   "lcMinigamesSelectedCount": "Seleccionados: {selected}/{total}",
   "@lcMinigamesSelectedCount": {
     "placeholders": {
