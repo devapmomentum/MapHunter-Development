@@ -1,13 +1,6 @@
 -- ============================================================================
 -- MODO "COMPETENCIA LOCAL / PRIVADA"
 -- Migración B: aislamiento de recompensas.
--- ----------------------------------------------------------------------------
--- En competencias privadas (events.is_private = true) la finalización debe:
---   * Registrar las posiciones locales (game_players.final_placement).
---   * Marcar el evento como completado.
---   * NO repartir el pot, NO cobrar comisión a tesorería, NO escribir en
---     wallet_ledger / prize_distributions y NO alterar profiles (clovers/XP).
--- Se parchean las DOS funciones que finalizan competencias.
 -- ============================================================================
 
 -- 1. distribute_event_prizes -------------------------------------------------
@@ -39,9 +32,7 @@ BEGIN
   END IF;
 
   -- ── AISLAMIENTO COMPETENCIA PRIVADA ───────────────────────────────────────
-  -- Registra SOLO posiciones locales; sin pot, comisión, wallet ni ranking.
   IF COALESCE(v_event_record.is_private, false) THEN
-    -- Asignar posiciones locales a todos los participantes (no espectadores)
     UPDATE game_players gp
     SET final_placement = ranked.pos
     FROM (
@@ -55,7 +46,6 @@ BEGIN
     ) AS ranked
     WHERE gp.id = ranked.id;
 
-    -- Finalizar evento. winner_id = primer puesto local.
     UPDATE events
     SET status = 'completed',
         completed_at = NOW(),
@@ -107,7 +97,6 @@ BEGIN
   AND status = 'completed';
 
   IF v_completed_count < v_event_record.configured_winners AND v_completed_count < v_participant_count THEN
-    -- Only admins can force distribute prizes before the race is finished
     IF (auth.role() != 'service_role') AND (NOT public.is_admin(auth.uid())) THEN
         RETURN json_build_object('success', false, 'message', 'La carrera aún no ha terminado o no tienes permisos para forzar la distribución.');
     END IF;
@@ -141,14 +130,11 @@ BEGIN
 
   -- 7.1. Handle Treasury Commission (30%)
   IF v_commission_amount > 0 THEN
-      -- Find treasury user by email
       SELECT id INTO v_treasury_user_id FROM profiles WHERE email = 'tesoreria@maphunter.com' LIMIT 1;
 
       IF v_treasury_user_id IS NOT NULL THEN
-          -- Update Treasury Balance
           UPDATE profiles SET clovers = COALESCE(clovers, 0) + v_commission_amount WHERE id = v_treasury_user_id;
 
-          -- Log to Ledger
           INSERT INTO public.wallet_ledger (user_id, amount, description, metadata)
           VALUES (
             v_treasury_user_id,
@@ -181,18 +167,15 @@ BEGIN
         v_prize_amount := floor(v_distributable_pot * v_share);
 
         IF v_prize_amount > 0 THEN
-            -- A. Update User Wallet
             UPDATE profiles
             SET clovers = COALESCE(clovers, 0) + v_prize_amount
             WHERE id = v_winners.user_id;
 
-            -- B. Record Distribution Log
             INSERT INTO prize_distributions
             (event_id, user_id, position, amount, pot_total, participants_count, entry_fee, rpc_success)
             VALUES
             (p_event_id, v_winners.user_id, v_rank, v_prize_amount, v_distributable_pot, v_participant_count, v_event_record.entry_fee, true);
 
-            -- C. Log to Wallet Ledger
             INSERT INTO public.wallet_ledger (user_id, amount, description, metadata)
             VALUES (
               v_winners.user_id,
@@ -201,7 +184,6 @@ BEGIN
               jsonb_build_object('type', 'event_prize', 'event_id', p_event_id, 'rank', v_rank)
             );
 
-            -- D. Add to results
             v_distribution_results := array_append(v_distribution_results, jsonb_build_object(
                 'user_id', v_winners.user_id,
                 'rank', v_rank,
@@ -240,12 +222,10 @@ declare
   total_pot decimal;
   tier_name text;
 
-  -- Shares
   p1_share decimal := 0;
   p2_share decimal := 0;
   p3_share decimal := 0;
 
-  -- Leaderboard
   leaderboard_cursor refcursor;
   p_rank integer := 0;
   p_row record;
@@ -253,10 +233,8 @@ declare
 
   results_json jsonb := '[]'::jsonb;
 begin
-  -- 1. Get Current User
   current_user_id := auth.uid();
 
-  -- 2. Validate Event & Caller Status
   select * into event_record from events where id = target_event_id;
 
   if event_record.status = 'completed' then
@@ -264,7 +242,6 @@ begin
   end if;
 
   -- ── AISLAMIENTO COMPETENCIA PRIVADA ───────────────────────────────────────
-  -- Registra posiciones locales; sin reparto de pot ni ranking global.
   if coalesce(event_record.is_private, false) then
     update game_players gp
     set final_placement = ranked.pos
@@ -296,7 +273,6 @@ begin
      return json_build_object('success', false, 'message', 'Player not found in event');
   end if;
 
-  -- 3. Calculate Pot
   entry_fee := coalesce(event_record.entry_fee, 0);
 
   select count(*) into participants_count
@@ -311,7 +287,6 @@ begin
      return json_build_object('success', true, 'message', 'Event completed (No Pot)');
   end if;
 
-  -- 4. Determine Tiers
   if participants_count < 5 then
     tier_name := 'Tier 1 (<5)';
     p1_share := 1.00;
@@ -326,7 +301,6 @@ begin
     p3_share := 0.20;
   end if;
 
-  -- 5. Fetch Leaderboard (TOP 3)
   open leaderboard_cursor for
     select user_id, completed_clues_count
     from game_players
@@ -362,7 +336,6 @@ begin
 
   close leaderboard_cursor;
 
-  -- 6. Close Event
   update events set status = 'completed', completed_at = now(), winner_id = current_user_id
   where id = target_event_id;
 

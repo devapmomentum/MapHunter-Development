@@ -1,15 +1,3 @@
--- ============================================================================
--- MODO "COMPETENCIA LOCAL / PRIVADA"
--- Migración E: listado de "mis competencias" + auto-borrado tras finalizar.
--- ----------------------------------------------------------------------------
---   * get_my_private_competitions(): competencias privadas a las que el usuario
---     está unido. Las FINALIZADAS se muestran solo durante 1 hora (para ver al
---     ganador); luego se eliminan.
---   * delete_expired_private_competitions(): borra las privadas completadas con
---     más de 1 hora de antigüedad (CASCADE limpia clues/game_players/etc.).
---   * pg_cron: ejecuta la limpieza cada 10 minutos.
--- ============================================================================
-
 -- 1. Listado de mis competencias privadas ------------------------------------
 CREATE OR REPLACE FUNCTION public.get_my_private_competitions()
 RETURNS TABLE (
@@ -48,7 +36,6 @@ AS $$
       WHERE gp.event_id = e.id
         AND gp.user_id = auth.uid()
     )
-    -- Finalizadas: visibles solo durante 1 hora tras completarse.
     AND (
       e.status <> 'completed'
       OR e.completed_at IS NULL
@@ -92,12 +79,11 @@ $$;
 GRANT EXECUTE ON FUNCTION public.delete_expired_private_competitions() TO service_role;
 
 -- 3. Programación pg_cron (cada 10 minutos) ----------------------------------
--- Idempotente: si el job ya existe, lo eliminamos antes de recrearlo.
 DO $$
 BEGIN
   PERFORM cron.unschedule('delete-expired-private-competitions');
 EXCEPTION WHEN OTHERS THEN
-  NULL; -- el job no existía aún
+  NULL;
 END $$;
 
 SELECT cron.schedule(

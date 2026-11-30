@@ -7485,4 +7485,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String authxErrorWithDetail(String detail) {
     return 'Error: $detail';
   }
+
+  @override
+  String get hubmyLoginButton => 'ENTRAR CON HUBMY';
+
+  @override
+  String get hubmyManagedEmail => 'Gestionado por Hubmy';
+
+  @override
+  String get hubmyDeletePrompt => 'Escribe ELIMINAR para confirmar:';
+
+  @override
+  String get hubmyDeleteConfirmError => 'Escribe ELIMINAR para confirmar';
 }

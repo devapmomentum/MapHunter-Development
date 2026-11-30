@@ -1,24 +1,3 @@
--- ============================================================================
--- FIX: Validación de "cantidad de ganadores" (configured_winners)
--- ----------------------------------------------------------------------------
--- Reglas de negocio:
---   * configured_winners ∈ [1, 3] SIEMPRE.
---   * En competencias PRIVADAS el creador define el nº de ganadores, pero
---     NUNCA puede haber más (ni igual) ganadores que participantes: siempre
---     debe quedar al menos un perdedor.
---
--- Modelo de cierre (igual para público y privado): register_race_finisher
--- cierra el evento cuando v_position >= v_required_winners. Para privadas
--- clampeamos v_required_winners a (participantes_vivos - 1) para garantizar el
--- perdedor incluso si alguien se une/sale tras iniciar (en privadas se puede
--- unir gente con el evento ya activo). Por eso el clamp va en runtime con el
--- conteo EN VIVO y no en start_event (donde el conteo aún puede crecer).
---
--- Para los eventos PÚBLICOS no se altera el comportamiento: el online sigue
--- terminando según la cantidad de jugadores (configured_winners se fija
--- dinámicamente en auto_start_online_event) y el clamp privado no aplica.
--- ============================================================================
-
 -- 1. Data-fix: normalizar valores fuera de rango antes de la restricción ------
 UPDATE public.events
 SET configured_winners = LEAST(GREATEST(COALESCE(configured_winners, 1), 1), 3)
@@ -35,9 +14,6 @@ ALTER TABLE public.events
   CHECK (configured_winners IS NULL OR (configured_winners BETWEEN 1 AND 3));
 
 -- 3. start_event: normaliza configured_winners a [1,3] (sanidad) -------------
---    Idéntica a la versión vigente (omite `coins`, DEFAULT 400), añadiendo
---    sólo la normalización del rango de ganadores. NO clampea por
---    participantes aquí (pueden seguir uniéndose en privadas activas).
 CREATE OR REPLACE FUNCTION public.start_event(p_event_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -80,7 +56,6 @@ BEGIN
     );
   END IF;
 
-  -- Sanidad: normalizar configured_winners a [1,3] por si llegó fuera de rango.
   IF COALESCE(v_event.configured_winners, 1) < 1
      OR COALESCE(v_event.configured_winners, 1) > 3 THEN
     UPDATE public.events
@@ -88,7 +63,6 @@ BEGIN
     WHERE id = p_event_id;
   END IF;
 
-  -- Privadas: auto-inscribir al creador. Se OMITE `coins` (DEFAULT 400).
   IF COALESCE(v_event.is_private, false) THEN
     INSERT INTO public.game_players (
       event_id, user_id, status, lives,
@@ -100,7 +74,6 @@ BEGIN
     ON CONFLICT (event_id, user_id) DO NOTHING;
   END IF;
 
-  -- Bulk-enroll. Se OMITE `coins` (DEFAULT 400).
   FOR v_req IN
     SELECT gr.user_id
     FROM   public.game_requests gr
@@ -142,9 +115,6 @@ GRANT EXECUTE ON FUNCTION public.start_event(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.start_event(uuid) TO service_role;
 
 -- 4. register_race_finisher: clamp de ganadores para privadas ----------------
---    Idéntica a la versión vigente, añadiendo que para eventos privados el
---    nº de ganadores efectivo nunca supere (participantes_vivos - 1), de modo
---    que SIEMPRE quede al menos un perdedor. Para públicos no cambia nada.
 CREATE OR REPLACE FUNCTION public.register_race_finisher(p_event_id uuid, p_user_id uuid)
  RETURNS json
  LANGUAGE plpgsql
@@ -163,7 +133,6 @@ DECLARE
   v_current_placement int;
   v_distribution_result json;
 BEGIN
-  -- Security validation — prevent user spoofing
   IF auth.role() != 'service_role' THEN
     IF auth.uid() IS NULL THEN
       RETURN json_build_object('success', false, 'message', 'No autorizado');
@@ -173,7 +142,6 @@ BEGIN
     END IF;
   END IF;
 
-  -- A. Lock Event
   SELECT status, configured_winners, is_private
   INTO v_event_status, v_configured_winners, v_is_private
   FROM events
@@ -184,12 +152,8 @@ BEGIN
     RETURN json_build_object('success', false, 'message', 'Evento no encontrado');
   END IF;
 
-  -- Normalize configured winners to at least 1
   v_required_winners := GREATEST(COALESCE(v_configured_winners, 1), 1);
 
-  -- PRIVADAS: garantizar al menos un perdedor. El nº de ganadores efectivo
-  -- nunca puede igualar/superar a los participantes vivos. Usamos el conteo
-  -- EN VIVO porque en privadas se puede unir/salir gente tras iniciar.
   IF COALESCE(v_is_private, false) THEN
     SELECT COUNT(*) INTO v_total_participants
     FROM game_players
@@ -198,12 +162,10 @@ BEGIN
     v_required_winners := GREATEST(LEAST(v_required_winners, v_total_participants - 1), 1);
   END IF;
 
-  -- B. Validate User Status
   SELECT status, final_placement INTO v_user_status, v_current_placement
   FROM game_players
   WHERE event_id = p_event_id AND user_id = p_user_id;
 
-  -- If user is already completed AND event is also completed, return cached result
   IF v_user_status = 'completed' AND v_event_status = 'completed' THEN
      SELECT amount INTO v_prize_amount
      FROM prize_distributions
@@ -218,7 +180,6 @@ BEGIN
      );
   END IF;
 
-  -- Stuck state recovery — user marked completed but event still active
   IF v_user_status = 'completed' AND v_event_status != 'completed' THEN
      SELECT COUNT(*) INTO v_winners_count
      FROM game_players WHERE event_id = p_event_id AND status = 'completed';
@@ -226,7 +187,6 @@ BEGIN
      SELECT COUNT(*) INTO v_total_participants
      FROM game_players WHERE event_id = p_event_id AND status IN ('active', 'completed');
 
-     -- Re-aplicar clamp privado con el conteo vigente
      IF COALESCE(v_is_private, false) THEN
        v_required_winners := GREATEST(LEAST(v_required_winners, v_total_participants - 1), 1);
      END IF;
@@ -254,7 +214,6 @@ BEGIN
      );
   END IF;
 
-  -- If event already completed and user is NOT completed, mark them late
   IF v_event_status = 'completed' THEN
      SELECT COUNT(*) INTO v_winners_count
      FROM game_players WHERE event_id = p_event_id AND status = 'completed';
@@ -274,21 +233,17 @@ BEGIN
      RETURN json_build_object('success', false, 'message', 'Usuario no activo en el evento');
   END IF;
 
-  -- C. Count current winners
   SELECT COUNT(*) INTO v_winners_count
   FROM game_players
   WHERE event_id = p_event_id AND status = 'completed';
 
-  -- If podium already full, trigger distribution as recovery
   IF v_winners_count >= v_required_winners THEN
      SELECT public.distribute_event_prizes(p_event_id) INTO v_distribution_result;
      RETURN json_build_object('success', false, 'message', 'Podio completo', 'race_completed', true);
   END IF;
 
-  -- D. Calculate Position
   v_position := v_winners_count + 1;
 
-  -- E. Register Completion with Position
   UPDATE game_players
   SET
     status = 'completed',
@@ -297,13 +252,11 @@ BEGIN
     final_placement = v_position
   WHERE event_id = p_event_id AND user_id = p_user_id;
 
-  -- F. Check if event should close (Podium Full OR Last Participant)
   SELECT COUNT(*) INTO v_total_participants
   FROM game_players
   WHERE event_id = p_event_id
   AND status IN ('active', 'completed');
 
-  -- Re-aplicar clamp privado con el conteo vigente (puede haber cambiado)
   IF COALESCE(v_is_private, false) THEN
     v_required_winners := GREATEST(LEAST(v_required_winners, v_total_participants - 1), 1);
   END IF;

@@ -9,14 +9,14 @@ git config --global --add safe.directory /tmp/flutter
 export PATH="/tmp/flutter/bin:$PATH"
 
 # 4. Crear .env desde las variables de Vercel
+#    OJO: el .env se empaqueta en el bundle web y es público. Solo valores
+#    públicos aquí; los secretos (Pago a Pago, Hubmy API key...) viven en los
+#    secrets de las Edge Functions.
 cat <<EOF > .env
 SUPABASE_URL=$SUPABASE_URL
 SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
-PAGO_PAGO_API_KEY=$PAGO_PAGO_API_KEY
-PAGO_PAGO_API_URL=$PAGO_PAGO_API_URL
-PAGO_PAGO_CANCEL_URL=$PAGO_PAGO_CANCEL_URL
-PAGO_PAGO_WITHDRAW_URL=$PAGO_PAGO_WITHDRAW_URL
-PAGO_PAGO_WEBHOOK_URL=$PAGO_PAGO_WEBHOOK_URL
+HUBMY_APP_ID=$HUBMY_APP_ID
+HUBMY_API_BASE=$HUBMY_API_BASE
 EOF
 
 # 5. Compilar para web

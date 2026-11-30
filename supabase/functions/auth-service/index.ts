@@ -539,7 +539,7 @@ serve(async (req) => {
       // 1. Fetch current profile to check if email is verified
       const { data: currentProfile, error: currentProfileError } = await userSupabase
         .from("profiles")
-        .select("email_verified")
+        .select("email_verified, hubmy_user_id")
         .eq("id", user.id)
         .single();
 
@@ -556,6 +556,11 @@ serve(async (req) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         if (!emailRegex.test(trimmedEmail)) {
           throw new Error("Formato de email inválido");
+        }
+
+        // Cuentas vinculadas a Hubmy: el email lo gestiona Hubmy
+        if (currentProfile.hubmy_user_id && trimmedEmail !== user.email) {
+          throw new Error("Tu correo está vinculado a Hubmy. Cámbialo desde tu cuenta de Hubmy.");
         }
 
         // Only process if email actually changed OR if it hasn't been verified yet.
@@ -746,9 +751,9 @@ serve(async (req) => {
 
     // --- DELETE ACCOUNT (Self-deletion) ---
     if (path === "delete-account" && req.method === "DELETE") {
-      const { password } = await req.json();
+      const { password, confirm } = await req.json();
 
-      if (!password) {
+      if (!password && confirm !== "ELIMINAR") {
         throw new Error("Se requiere la contraseña para eliminar la cuenta");
       }
 
@@ -778,15 +783,28 @@ serve(async (req) => {
         throw new Error("Sesión inválida o expirada");
       }
 
-      // Verify password by attempting to sign in
-      const { error: passwordError } =
-        await supabaseClient.auth.signInWithPassword({
-          email: user.email!,
-          password: password,
-        });
+      if (password) {
+        // Verify password by attempting to sign in
+        const { error: passwordError } =
+          await supabaseClient.auth.signInWithPassword({
+            email: user.email!,
+            password: password,
+          });
 
-      if (passwordError) {
-        throw new Error("Contraseña incorrecta");
+        if (passwordError) {
+          throw new Error("Contraseña incorrecta");
+        }
+      } else {
+        // Sin contraseña: solo cuentas que entraron con Hubmy (pueden no tener una)
+        const { data: ownProfile } = await userSupabase
+          .from("profiles")
+          .select("hubmy_user_id")
+          .eq("id", user.id)
+          .single();
+
+        if (!ownProfile?.hubmy_user_id) {
+          throw new Error("Se requiere la contraseña para eliminar la cuenta");
+        }
       }
 
       // Use service role to delete user data and auth account

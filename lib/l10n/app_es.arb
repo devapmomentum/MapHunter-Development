@@ -8021,5 +8021,21 @@
     "placeholders": {
       "detail": {"type": "String"}
     }
+  },
+  "hubmyLoginButton": "ENTRAR CON HUBMY",
+  "@hubmyLoginButton": {
+    "description": "Botón de login con Hubmy (solo web)"
+  },
+  "hubmyManagedEmail": "Gestionado por Hubmy",
+  "@hubmyManagedEmail": {
+    "description": "Ayuda bajo el email bloqueado de una cuenta de Hubmy"
+  },
+  "hubmyDeletePrompt": "Escribe ELIMINAR para confirmar:",
+  "@hubmyDeletePrompt": {
+    "description": "ELIMINAR no se traduce: auth-service lo compara literal"
+  },
+  "hubmyDeleteConfirmError": "Escribe ELIMINAR para confirmar",
+  "@hubmyDeleteConfirmError": {
+    "description": "ELIMINAR no se traduce: auth-service lo compara literal"
   }
 }

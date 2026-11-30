@@ -1,19 +1,3 @@
--- Competencias privadas: modo de tienda (online vs presencial) + tienda propia.
---
--- 1) Nueva columna events.store_mode:
---    - 'online'     => la tienda se entra directo (sin QR), como un evento online.
---    - 'presencial' => la tienda se entra escaneando el QR de tienda (físico).
---    Para competencias online el valor es siempre 'online'. Para presenciales lo
---    elige el creador. Los eventos públicos NO usan esta columna (siguen el modo
---    seleccionado en el selector de modo), por eso es NULL por defecto.
---
--- 2) Política RLS para que un usuario pueda crear/gestionar la tienda
---    (mall_stores) de SU PROPIA competencia privada. Hasta ahora solo los
---    administradores podían insertar en mall_stores, por lo que las competencias
---    privadas se quedaban sin tienda. Los precios de los poderes provienen del
---    catálogo global (app_config.power_default_costs); el creador no puede
---    modificarlos desde la app.
-
 -- 1. Columna store_mode
 ALTER TABLE public.events
   ADD COLUMN IF NOT EXISTS store_mode TEXT;

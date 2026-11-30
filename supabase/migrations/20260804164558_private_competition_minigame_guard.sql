@@ -1,14 +1,3 @@
--- ============================================================================
--- MODO "COMPETENCIA LOCAL / PRIVADA"
--- Migración C: enforcement en BD del set de minijuegos permitidos.
--- ----------------------------------------------------------------------------
--- Garantiza que una competencia PRIVADA nunca contenga una pista cuyo
--- minijuego (puzzle_type) NO esté en events.allowed_minigames. Como los
--- jugadores solo inician minijuegos que existen como pista, esto bloquea los
--- minijuegos no permitidos "bajo ninguna circunstancia" a nivel de base de
--- datos (defensa en profundidad junto a la validación de la UI).
--- ============================================================================
-
 CREATE OR REPLACE FUNCTION public.enforce_private_event_allowed_minigames()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -17,7 +6,6 @@ DECLARE
   v_is_private boolean;
   v_allowed text[];
 BEGIN
-  -- Solo evaluamos pistas de tipo minijuego con puzzle_type definido.
   IF NEW.puzzle_type IS NULL THEN
     RETURN NEW;
   END IF;

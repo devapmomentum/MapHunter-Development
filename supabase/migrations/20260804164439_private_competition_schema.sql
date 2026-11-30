@@ -1,16 +1,6 @@
 -- ============================================================================
 -- MODO "COMPETENCIA LOCAL / PRIVADA"
 -- Migración A: esquema, índice de PIN, configuración global y RLS.
--- ----------------------------------------------------------------------------
--- Decisiones de diseño (acordadas con el equipo):
---   * Se REUTILIZA la columna existente `events.pin` como código de acceso.
---     No se crea `access_pin` para evitar duplicar el flujo de QR/PDF que ya
---     codifica `EVENT:{event_id}:{pin}`.
---   * `is_private` nace en DEFAULT false para NO afectar a los eventos
---     existentes ni a la creación global de administradores. Solo el nuevo
---     flujo de torneo privado lo activa explícitamente.
---   * `max_clues_allowed` vive en `app_config` (modificable por el admin).
---   * `allowed_minigames` por defecto: slidingPuzzle, ticTacToe, emojiMovie.
 -- ============================================================================
 
 -- 1. Nuevas columnas en events ----------------------------------------------
@@ -28,8 +18,6 @@ COMMENT ON COLUMN public.events.allowed_minigames IS
   'IDs (PuzzleType.dbValue) de los minijuegos habilitados. El resto se muestra con candado y no puede iniciarse.';
 
 -- 2. Backfill de eventos existentes -----------------------------------------
--- Permanecen públicos (is_private=false ya aplicado por DEFAULT). Registramos
--- el número real de pistas que tienen para mantener consistencia.
 UPDATE public.events e
 SET selected_clues_count = COALESCE((
       SELECT COUNT(*) FROM public.clues c WHERE c.event_id = e.id
@@ -37,14 +25,10 @@ SET selected_clues_count = COALESCE((
 WHERE e.selected_clues_count IS NULL;
 
 -- 3. PIN único por evento privado -------------------------------------------
--- Índice único PARCIAL: solo aplica a competencias privadas con pin presente,
--- de modo que el acceso directo por PIN/QR sea inequívoco. Los eventos
--- públicos pueden seguir compartiendo o repitiendo PIN sin conflicto.
 CREATE UNIQUE INDEX IF NOT EXISTS events_private_pin_unique_idx
   ON public.events (pin)
   WHERE is_private = true AND pin IS NOT NULL;
 
--- Búsqueda rápida del feed público (excluye privados).
 CREATE INDEX IF NOT EXISTS events_public_feed_idx
   ON public.events (is_private, status, created_at DESC);
 
@@ -62,9 +46,6 @@ VALUES (
 ON CONFLICT (key) DO NOTHING;
 
 -- 5. RLS: permitir que cualquier usuario autenticado cree torneos PRIVADOS ---
--- Las políticas existentes (admin/staff) siguen vigentes para eventos
--- públicos. Esta política permisiva adicional habilita a usuarios normales,
--- pero ÚNICAMENTE para insertar eventos marcados como privados y de su autoría.
 DROP POLICY IF EXISTS "Users can create their own private events" ON public.events;
 CREATE POLICY "Users can create their own private events"
   ON public.events
@@ -75,7 +56,6 @@ CREATE POLICY "Users can create their own private events"
     AND created_by_admin_id = auth.uid()::text
   );
 
--- Permitir que el creador gestione (UPDATE/DELETE) su propio torneo privado.
 DROP POLICY IF EXISTS "Owners can update their own private events" ON public.events;
 CREATE POLICY "Owners can update their own private events"
   ON public.events

@@ -1,20 +1,3 @@
--- ============================================================================
--- LIMPIEZA SERVIDOR-SIDE de competencias ONLINE automáticas sin llenar
--- ----------------------------------------------------------------------------
--- Problema: auto_start_online_event() (is_automated_event_flow.sql) solo se
--- invoca desde el cliente (event_waiting_screen.dart), cuando algún jugador
--- tiene abierta la sala de espera al vencer el cronómetro. Si nadie se unió a
--- una competencia generada automáticamente, esa llamada nunca ocurre y el
--- evento queda "pending" para siempre — mientras el cron de generación sigue
--- creando nuevas competencias encima, acumulando cientos de filas huérfanas.
---
--- Solución: función SECURITY DEFINER que NO depende de auth.uid() (la corre
--- pg_cron como postgres), replica la misma lógica de resolución
--- (activar si hay quórum, borrar si no) para TODAS las competencias online
--- automáticas "pending" cuyo countdown ya venció. Se programa cada 2 minutos,
--- garantizando que nunca se acumule más de una sin resolver por generación.
--- ============================================================================
-
 CREATE OR REPLACE FUNCTION public.cleanup_expired_pending_online_events()
 RETURNS integer
 LANGUAGE plpgsql
@@ -75,7 +58,6 @@ $$;
 
 GRANT EXECUTE ON FUNCTION public.cleanup_expired_pending_online_events() TO service_role;
 
--- Programación pg_cron (cada 2 minutos) — idempotente.
 DO $$
 BEGIN
   PERFORM cron.unschedule('cleanup-expired-pending-online-events');

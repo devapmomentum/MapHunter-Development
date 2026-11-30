@@ -13651,6 +13651,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Error: {detail}'**
   String authxErrorWithDetail(String detail);
+
+  /// Botón de login con Hubmy (solo web)
+  ///
+  /// In es, this message translates to:
+  /// **'ENTRAR CON HUBMY'**
+  String get hubmyLoginButton;
+
+  /// Ayuda bajo el email bloqueado de una cuenta de Hubmy
+  ///
+  /// In es, this message translates to:
+  /// **'Gestionado por Hubmy'**
+  String get hubmyManagedEmail;
+
+  /// ELIMINAR no se traduce: auth-service lo compara literal
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe ELIMINAR para confirmar:'**
+  String get hubmyDeletePrompt;
+
+  /// ELIMINAR no se traduce: auth-service lo compara literal
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe ELIMINAR para confirmar'**
+  String get hubmyDeleteConfirmError;
 }
 
 class _AppLocalizationsDelegate

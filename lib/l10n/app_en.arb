@@ -8025,5 +8025,9 @@
     "placeholders": {
       "detail": {"type": "String"}
     }
-  }
+  },
+  "hubmyLoginButton": "SIGN IN WITH HUBMY",
+  "hubmyManagedEmail": "Managed by Hubmy",
+  "hubmyDeletePrompt": "Type ELIMINAR to confirm:",
+  "hubmyDeleteConfirmError": "Type ELIMINAR to confirm"
 }

@@ -9,6 +9,7 @@ import '../../game/providers/power_effect_provider.dart';
 import '../../game/providers/power_interfaces.dart';
 import '../../game/providers/game_provider.dart';
 import '../services/auth_service.dart';
+import '../services/hubmy_auth_service.dart';
 import '../services/inventory_service.dart';
 import '../services/power_service.dart';
 import '../../admin/services/admin_service.dart';
@@ -291,6 +292,26 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
     }
   }
 
+  /// Completa el "Login con Hubmy" si la app volvió del callback.
+  /// Devuelve false si no había un login de Hubmy pendiente.
+  Future<bool> completeHubmyLogin() async {
+    try {
+      _isNewlyRegistered = false;
+      _lastLoginTime = DateTime.now(); // Guard: same as login
+      final userId = await HubmyAuthService.instance.completePendingLogin();
+      if (userId == null) {
+        _lastLoginTime = null;
+        return false;
+      }
+      await restoreSession(userId);
+      return true;
+    } catch (e) {
+      _lastLoginTime = null;
+      debugPrint('Error completing Hubmy login: $e');
+      rethrow;
+    }
+  }
+
   Future<void> register(String name, String email, String password,
       {String? cedula, String? phone}) async {
     try {
@@ -430,13 +451,13 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   }
 
   /// Elimina la cuenta del usuario permanentemente.
-  Future<void> deleteAccount(String password) async {
+  Future<void> deleteAccount(String password, {String? confirmText}) async {
     if (_isProcessing) return;
     _isProcessing = true;
     notifyListeners();
 
     try {
-      await _authService.deleteAccount(password);
+      await _authService.deleteAccount(password, confirmText: confirmText);
       // El logout se maneja dentro del servicio, pero limpiamos estado local por si acaso
       resetState();
     } catch (e) {

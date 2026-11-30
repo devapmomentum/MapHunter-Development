@@ -1,24 +1,3 @@
--- ============================================================================
--- FIX: No iniciar una competencia PRIVADA si los participantes <= ganadores
--- ----------------------------------------------------------------------------
--- Regla de negocio (modo privado / local):
---   Siempre debe quedar al menos un PERDEDOR. Por tanto, el creador no puede
---   INICIAR la competencia si la cantidad de participantes inscritos es igual
---   o menor a la cantidad de ganadores configurada (configured_winners).
---   En ese caso start_event aborta SIN activar el evento y devuelve el error
---   'NOT_ENOUGH_PARTICIPANTS' con el detalle (participants / winners) para que
---   el cliente avise al creador.
---
--- Es la contraparte en el INICIO de la validación que ya existe en la creación
--- (configured_winners < max_participants) y del clamp en runtime de
--- register_race_finisher: aquí validamos contra los inscritos REALES, no contra
--- el máximo configurado, porque al iniciar puede haber menos gente de la que
--- permite el cupo.
---
--- Para eventos PÚBLICOS no cambia nada: el guard solo aplica a is_private = true.
--- El resto de la función es idéntica a la versión vigente (20260628140000).
--- ============================================================================
-
 CREATE OR REPLACE FUNCTION public.start_event(p_event_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -63,7 +42,6 @@ BEGIN
     );
   END IF;
 
-  -- Sanidad: normalizar configured_winners a [1,3] por si llegó fuera de rango.
   IF COALESCE(v_event.configured_winners, 1) < 1
      OR COALESCE(v_event.configured_winners, 1) > 3 THEN
     UPDATE public.events
@@ -73,7 +51,6 @@ BEGIN
 
   v_required_winners := LEAST(GREATEST(COALESCE(v_event.configured_winners, 1), 1), 3);
 
-  -- Privadas: auto-inscribir al creador. Se OMITE `coins` (DEFAULT 400).
   IF COALESCE(v_event.is_private, false) THEN
     INSERT INTO public.game_players (
       event_id, user_id, status, lives,
@@ -84,9 +61,6 @@ BEGIN
     )
     ON CONFLICT (event_id, user_id) DO NOTHING;
 
-    -- GUARD: debe haber al menos un perdedor. Contamos los inscritos REALES
-    -- (incluido el creador recién asegurado) excluyendo espectadores/baneados.
-    -- Si participantes <= ganadores, NO se inicia y se avisa al creador.
     SELECT COUNT(*) INTO v_participant_count
     FROM public.game_players
     WHERE event_id = p_event_id
@@ -102,7 +76,6 @@ BEGIN
     END IF;
   END IF;
 
-  -- Bulk-enroll. Se OMITE `coins` (DEFAULT 400).
   FOR v_req IN
     SELECT gr.user_id
     FROM   public.game_requests gr
