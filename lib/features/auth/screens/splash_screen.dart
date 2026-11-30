@@ -10,6 +10,7 @@ import '../../game/providers/connectivity_provider.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
 import 'login_screen.dart';
 import 'avatar_selection_screen.dart';
+import 'hubmy_profile_completion_screen.dart';
 import '../services/hubmy_auth_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/version_check_service.dart';
@@ -133,6 +134,12 @@ class _SplashScreenState extends State<SplashScreen>
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (_) => const DashboardScreen()),
+            );
+          } else if (player.needsHubmyProfileCompletion) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const HubmyProfileCompletionScreen()),
             );
           } else if (!_hasValidAvatar(player.avatarId)) {
             // Igual que LoginScreen: sin avatar válido -> elegirlo primero

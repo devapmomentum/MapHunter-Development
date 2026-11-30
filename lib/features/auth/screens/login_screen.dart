@@ -10,6 +10,7 @@ import '../../../shared/models/player.dart';
 import '../../../core/theme/app_theme.dart';
 import 'register_screen.dart';
 import 'avatar_selection_screen.dart';
+import 'hubmy_profile_completion_screen.dart';
 import '../../game/screens/scenarios_screen.dart';
 import '../../game/screens/game_request_screen.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
@@ -22,6 +23,7 @@ import '../../game/providers/connectivity_provider.dart';
 import '../../game/providers/game_provider.dart';
 import '../services/auth_service.dart';
 import '../services/hubmy_auth_service.dart';
+import '../widgets/hubmy_login_button.dart';
 import 'dart:async'; // For TimeoutException
 import 'dart:math' as math;
 import '../../../shared/widgets/loading_overlay.dart';
@@ -258,6 +260,14 @@ class _LoginScreenState extends State<LoginScreen>
       if (player.hasAdminAccess) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (_) => const DashboardScreen()),
+        );
+        return;
+      }
+
+      if (player.needsHubmyProfileCompletion) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+              builder: (_) => const HubmyProfileCompletionScreen()),
         );
         return;
       }
@@ -1083,32 +1093,12 @@ class _LoginScreenState extends State<LoginScreen>
                                         SizedBox(
                                           width: double.infinity,
                                           height: 52,
-                                          child: OutlinedButton.icon(
+                                          child: HubmyLoginButton(
+                                            label: AppLocalizations.of(context)!
+                                                .hubmyLoginButton,
                                             onPressed: _isLoggingIn
                                                 ? null
                                                 : _handleHubmyLogin,
-                                            icon: const Icon(
-                                                Icons.hub_outlined,
-                                                size: 20),
-                                            label: Text(
-                                              AppLocalizations.of(context)!
-                                                  .hubmyLoginButton,
-                                              style: const TextStyle(
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w800,
-                                                letterSpacing: 1.2,
-                                              ),
-                                            ),
-                                            style: OutlinedButton.styleFrom(
-                                              foregroundColor: dGoldMain,
-                                              side: BorderSide(
-                                                  color: dGoldMain,
-                                                  width: 1.5),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                              ),
-                                            ),
                                           ),
                                         ),
                                       ],

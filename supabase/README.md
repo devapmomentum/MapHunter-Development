@@ -6,18 +6,22 @@
 | **dev** | `dpgcterrszryrvywbnqo` | Pruebas con servicios reales (Hubmy, pagos). Su historial de migraciones no coincide con el repo. |
 | **local** | Docker (`supabase start`) | Desarrollo diario: migraciones, RPCs, policies, lógica del juego. |
 
-Usa siempre la misma versión del CLI. La v3 rechaza este `config.toml`:
+El CLI está fijado en la versión 2.93.0 en `package.json`, porque la v3 rechaza este `config.toml`. Instálalo una vez en la raíz del repo y úsalo con `npx supabase`:
 
 ```sh
-alias sb='npx -y supabase@2.93.0'
+npm install
+npx supabase --version   # 2.93.0
 ```
+
+Sin `npm install`, `npx supabase` descarga la última versión (v3) y falla. Para subir de versión se cambia `package.json` y se adapta `config.toml` (por ejemplo, en la v3 `[inbucket]` pasa a `[local_smtp]`). El `overrides` de `tar` corrige una vulnerabilidad de la versión que trae el CLI.
 
 ## Base local
 
 ### Primera vez
 
 ```sh
-sb start                 # aplica supabase/migrations/* y luego supabase/seed.sql
+npm install              # instala el CLI fijado (solo la primera vez)
+npx supabase start       # aplica supabase/migrations/* y luego supabase/seed.sql
 cp .env.local .env       # la app Flutter apunta a la base local
 flutter run -d chrome --web-port 8080
 ```
@@ -40,10 +44,10 @@ Los puertos son los 544xx, y no los 543xx que trae Supabase por defecto, para no
 ### Día a día
 
 ```sh
-sb start / sb stop                 # levantar y apagar (los datos se conservan)
-sb db reset                        # borrar todo y volver a migraciones + seed
-sb migration new <nombre>          # nueva migración
-sb functions serve --env-file supabase/functions/.env.local   # Edge Functions locales
+npx supabase start / stop                   # levantar y apagar (los datos se conservan)
+npx supabase db reset                       # borrar todo y volver a migraciones + seed
+npx supabase migration new <nombre>         # nueva migración
+npx supabase functions serve --env-file supabase/functions/.env.local   # Edge Functions locales
 ```
 
 Los crons que llaman a Edge Functions (`auto-online-event-tick`, `update-bcv-rate-job`) leen la URL y la clave del vault. El seed las deja apuntando a `functions serve`. Si no está corriendo, esas llamadas fallan sin consecuencias.
@@ -98,7 +102,7 @@ Primero hay que pasar esas lecturas a una vista con solo las columnas públicas 
 
 En prod no están registradas `20260804162000` ni `20261126120000`, aunque su contenido ya existe allí. Hay dos opciones:
 
-- Marcarlas como aplicadas, que es lo recomendado: `sb migration repair --status applied 20260804162000 20261126120000 --linked`, con el repo vinculado a prod.
+- Marcarlas como aplicadas, que es lo recomendado: `npx supabase migration repair --status applied 20260804162000 20261126120000 --linked`, con el repo vinculado a prod.
 - O dejar que `db push` las ejecute. Se pueden ejecutar dos veces sin problema y no cambian nada.
 
 Dev tiene registradas con **otros números de versión** las migraciones de la competición privada (`20260623…` a `20260703…`) y le faltan tablas del repo, por ejemplo `station_tokens`. Antes de usar `db push` en dev hay que ordenar su historial.

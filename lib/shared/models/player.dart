@@ -260,6 +260,9 @@ class Player implements ITargetable {
       phone != null &&
       phone!.isNotEmpty;
 
+  bool get needsHubmyProfileCompletion =>
+      isHubmyAccount && !hasCompletePaymentProfile;
+
   void addExperience(int xp) {
     experience += xp;
     totalXP += xp;

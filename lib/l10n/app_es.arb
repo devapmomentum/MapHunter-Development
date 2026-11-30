@@ -8037,5 +8037,19 @@
   "hubmyDeleteConfirmError": "Escribe ELIMINAR para confirmar",
   "@hubmyDeleteConfirmError": {
     "description": "ELIMINAR no se traduce: auth-service lo compara literal"
-  }
+  },
+  "hubmyProfileCompletionDescription": "Entraste con Hubmy. Para jugar y cobrar premios necesitamos completar tu perfil con estos datos.",
+  "@hubmyProfileCompletionDescription": {},
+  "hubmyIdDigitsRange": "Debe tener entre 6 y 9 dígitos",
+  "@hubmyIdDigitsRange": {},
+  "hubmyConnectedBadge": "Cuenta Hubmy conectada",
+  "@hubmyConnectedBadge": {},
+  "hubmyProfileDocumentSection": "Documento de identidad",
+  "@hubmyProfileDocumentSection": {},
+  "hubmyProfilePhoneSection": "Teléfono de contacto",
+  "@hubmyProfilePhoneSection": {},
+  "phoneRequired": "Ingresa tu número de teléfono",
+  "@phoneRequired": {},
+  "phoneMinDigits": "Mínimo {count} dígitos",
+  "@phoneMinDigits": {"placeholders": {"count": {"type": "int"}}}
 }

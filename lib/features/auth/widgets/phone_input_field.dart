@@ -12,6 +12,7 @@ import '../../../l10n/app_localizations.dart';
 class GamePhoneInputField extends StatelessWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
+  final bool showLabel;
 
   // --- Colores adaptables para encajar en cualquier UI de juego ---
   final Color backgroundColor;
@@ -27,6 +28,7 @@ class GamePhoneInputField extends StatelessWidget {
     super.key,
     required this.controller,
     this.validator,
+    this.showLabel = true,
     this.backgroundColor = const Color(0xFF2A2A2E),
     this.borderColor = const Color(0xFF3D3D4D),
     this.focusedBorderColor = const Color(0xFFFECB00), // Gold
@@ -94,7 +96,10 @@ class GamePhoneInputField extends StatelessWidget {
               LengthLimitingTextInputFormatter(selectedCode.maxLength),
             ],
             decoration: InputDecoration(
-              labelText: AppLocalizations.of(context)!.phoneNumberLabel,
+              labelText: showLabel
+                  ? AppLocalizations.of(context)!.phoneNumberLabel
+                  : null,
+              errorMaxLines: 2,
               labelStyle: TextStyle(
                 color: labelColor,
                 fontSize: 14,

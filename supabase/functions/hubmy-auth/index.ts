@@ -193,6 +193,38 @@ async function resolveSupabaseUser(admin: SupabaseClient, hubmyUser: HubmyUser):
   return userId;
 }
 
+const E164_PHONE = /^\+\d{7,15}$/;
+
+function normalizeHubmyPhone(rawPhone?: string): string | null {
+  const phone = (rawPhone ?? "").replace(/[\s.\-()]/g, "");
+  return E164_PHONE.test(phone) ? phone : null;
+}
+
+async function saveHubmyPhoneIfMissing(
+  admin: SupabaseClient,
+  userId: string,
+  rawPhone?: string,
+): Promise<void> {
+  const phone = normalizeHubmyPhone(rawPhone);
+  if (!phone) return;
+
+  const { data: phoneOwner, error: lookupError } = await admin
+    .from("profiles")
+    .select("id")
+    .eq("phone", phone)
+    .maybeSingle();
+  if (lookupError || phoneOwner) return;
+
+  const { error: updateError } = await admin
+    .from("profiles")
+    .update({ phone })
+    .eq("id", userId)
+    .or("phone.is.null,phone.eq.");
+  if (updateError) {
+    console.warn(`hubmy-auth: phone not saved user=${userId}`, updateError.message);
+  }
+}
+
 async function handleCallback(req: Request): Promise<Response> {
   const params = await readCallbackParams(req);
   const state = params.state ?? "";
@@ -219,6 +251,8 @@ async function handleCallback(req: Request): Promise<Response> {
       .eq("id", userId)
       .maybeSingle();
     if (profile?.status === "banned") throw new HubmyLoginError("banned");
+
+    await saveHubmyPhoneIfMissing(admin, userId, hubmyUser.phone);
 
     const { data: authUser, error: authUserError } = await admin.auth.admin.getUserById(userId);
     if (authUserError || !authUser?.user?.email) {

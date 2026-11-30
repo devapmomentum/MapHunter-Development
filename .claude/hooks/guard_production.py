@@ -113,8 +113,11 @@ def strip_package_runner(words):
         while remaining and remaining[0].startswith("-"):
             remaining = remaining[1:]
         return remaining
-    if len(words) >= 2 and words[0] in {"pnpm", "yarn", "bun"} and words[1] in {"dlx", "exec", "x"}:
-        return words[2:]
+    if len(words) >= 2 and words[0] in {"npm", "pnpm", "yarn", "bun"} and words[1] in {"dlx", "exec", "x"}:
+        remaining = words[2:]
+        while remaining and remaining[0].startswith("-"):
+            remaining = remaining[1:]
+        return remaining
     return words
 
 

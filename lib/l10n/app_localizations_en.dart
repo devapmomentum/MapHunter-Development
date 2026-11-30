@@ -7470,4 +7470,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hubmyDeleteConfirmError => 'Type ELIMINAR to confirm';
+
+  @override
+  String get hubmyProfileCompletionDescription =>
+      'You signed in with Hubmy. To play and claim prizes we need to complete your profile with these details.';
+
+  @override
+  String get hubmyIdDigitsRange => 'Must be 6 to 9 digits';
+
+  @override
+  String get hubmyConnectedBadge => 'Hubmy account connected';
+
+  @override
+  String get hubmyProfileDocumentSection => 'Identity document';
+
+  @override
+  String get hubmyProfilePhoneSection => 'Contact phone';
+
+  @override
+  String get phoneRequired => 'Enter your phone number';
+
+  @override
+  String phoneMinDigits(int count) {
+    return 'Minimum $count digits';
+  }
 }

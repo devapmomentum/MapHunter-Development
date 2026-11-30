@@ -75,7 +75,7 @@ Si hay desvío, se descarta su cambio, se corrige el encargo y se repite. No se 
 Ningún cambio hecho por un agente se integra sin pasar por agentes supervisores distintos del que lo hizo:
 
 - **Revisor**: lee el diff sin la explicación del autor y busca errores de lógica, regresiones, problemas de seguridad e incumplimientos de este archivo.
-- **Probador**: ejecuta las pruebas, el análisis estático y, si aplica, la base local (`npx -y supabase@2.93.0 db reset`) y el flujo real afectado. Reporta comandos y salidas.
+- **Probador**: ejecuta las pruebas, el análisis estático y, si aplica, la base local (`npx supabase db reset`) y el flujo real afectado. Reporta comandos y salidas.
 
 Si el revisor o el probador encuentran un problema, el cambio vuelve al autor con el hallazgo. Un hallazgo se da por resuelto solo cuando un supervisor lo verifica de nuevo.
 
@@ -99,6 +99,6 @@ Registra en el resumen final qué supervisores se usaron, cómo les fue en sus c
 ## 5. Contexto del proyecto
 
 - **Entornos de Supabase**: prod `hyjelngckvqoanckqwep`, dev `dpgcterrszryrvywbnqo`, local en Docker. Ver `supabase/README.md`.
-- **CLI de Supabase**: usa siempre `npx -y supabase@2.93.0`. La v3 rechaza `config.toml` y por defecto actúa sobre la base local.
+- **CLI de Supabase**: usa `npx supabase`, que toma la versión 2.93.0 fijada en `package.json` (requiere `npm install` una vez en la raíz). Sin eso, npx descarga la v3, que rechaza `config.toml` y por defecto actúa sobre la base local.
 - **Remotos de git**: `second` (`devsmomentum/Juego_QR`, privado) es donde trabaja el equipo; `origin` (`krondon/Map-Hunter`) es público.
 - **Secretos**: nunca en el `.env` de la raíz ni en código. Ese archivo se empaqueta en la app y en web es público. Los secretos van en `supabase/functions/.env.<entorno>` (ignorado por git) o en los secrets de Supabase.

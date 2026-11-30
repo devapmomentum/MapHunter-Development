@@ -13675,6 +13675,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Escribe ELIMINAR para confirmar'**
   String get hubmyDeleteConfirmError;
+
+  /// No description provided for @hubmyProfileCompletionDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Entraste con Hubmy. Para jugar y cobrar premios necesitamos completar tu perfil con estos datos.'**
+  String get hubmyProfileCompletionDescription;
+
+  /// No description provided for @hubmyIdDigitsRange.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe tener entre 6 y 9 dígitos'**
+  String get hubmyIdDigitsRange;
+
+  /// No description provided for @hubmyConnectedBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta Hubmy conectada'**
+  String get hubmyConnectedBadge;
+
+  /// No description provided for @hubmyProfileDocumentSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Documento de identidad'**
+  String get hubmyProfileDocumentSection;
+
+  /// No description provided for @hubmyProfilePhoneSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono de contacto'**
+  String get hubmyProfilePhoneSection;
+
+  /// No description provided for @phoneRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa tu número de teléfono'**
+  String get phoneRequired;
+
+  /// No description provided for @phoneMinDigits.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínimo {count} dígitos'**
+  String phoneMinDigits(int count);
 }
 
 class _AppLocalizationsDelegate

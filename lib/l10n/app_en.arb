@@ -8029,5 +8029,12 @@
   "hubmyLoginButton": "SIGN IN WITH HUBMY",
   "hubmyManagedEmail": "Managed by Hubmy",
   "hubmyDeletePrompt": "Type ELIMINAR to confirm:",
-  "hubmyDeleteConfirmError": "Type ELIMINAR to confirm"
+  "hubmyDeleteConfirmError": "Type ELIMINAR to confirm",
+  "hubmyProfileCompletionDescription": "You signed in with Hubmy. To play and claim prizes we need to complete your profile with these details.",
+  "hubmyIdDigitsRange": "Must be 6 to 9 digits",
+  "hubmyConnectedBadge": "Hubmy account connected",
+  "hubmyProfileDocumentSection": "Identity document",
+  "hubmyProfilePhoneSection": "Contact phone",
+  "phoneRequired": "Enter your phone number",
+  "phoneMinDigits": "Minimum {count} digits"
 }

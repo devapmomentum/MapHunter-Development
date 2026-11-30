@@ -93,8 +93,6 @@ supabase/import_map.json
 supabase/import_map.json
 
 node_modules/
-package-lock.json
-package.json
 *.js
 # Entorno local (supabase start)
 .env.local
