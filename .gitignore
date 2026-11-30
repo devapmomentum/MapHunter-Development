@@ -82,7 +82,6 @@ supabase/schem_BD.sql
 Documentación _ Guía de Integración de Pasarela.pdf
 technical_documentation(1).pdf
 technical_documentation.docx
-supabase/config.toml
 technical_documentation.pdf
 eliminacion_cuenta_usuario.md
 
@@ -97,3 +96,5 @@ node_modules/
 package-lock.json
 package.json
 *.js
+# Entorno local (supabase start)
+.env.local
