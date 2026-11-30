@@ -1123,10 +1123,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   // Correo
                   TextFormField(
                     controller: emailController,
-                    style: const TextStyle(color: Colors.white),
+                    // Cuentas de Hubmy: el correo se gestiona en Hubmy
+                    readOnly: player.isHubmyAccount == true,
+                    style: TextStyle(
+                        color: player.isHubmyAccount == true
+                            ? Colors.white54
+                            : Colors.white),
                     keyboardType: TextInputType.emailAddress,
                     decoration: _fieldDecoration(
-                        'CORREO ELECTRÓNICO', Icons.email_outlined),
+                            'CORREO ELECTRÓNICO', Icons.email_outlined)
+                        .copyWith(
+                      helperText: player.isHubmyAccount == true
+                          ? 'Gestionado por Hubmy'
+                          : null,
+                      helperStyle: const TextStyle(color: Colors.white54),
+                    ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Ingresa tu email';
@@ -1820,8 +1831,16 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
     super.dispose();
   }
 
+  /// Las cuentas de Hubmy pueden no tener contraseña: confirman escribiendo ELIMINAR.
+  bool get _isHubmyAccount =>
+      Provider.of<PlayerProvider>(context, listen: false)
+          .currentPlayer
+          ?.isHubmyAccount ==
+      true;
+
   @override
   Widget build(BuildContext context) {
+    final isHubmy = _isHubmyAccount;
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 40),
@@ -1884,8 +1903,10 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                   style: TextStyle(color: Colors.white70, fontSize: 13),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  "Ingresa tu contraseña:",
+                Text(
+                  isHubmy
+                      ? "Escribe ELIMINAR para confirmar:"
+                      : "Ingresa tu contraseña:",
                   style: TextStyle(
                       color: currentRed,
                       fontWeight: FontWeight.bold,
@@ -1894,11 +1915,14 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                 const SizedBox(height: 12),
                 TextField(
                   controller: _passwordController,
-                  obscureText: _obscurePassword,
+                  obscureText: !isHubmy && _obscurePassword,
+                  textCapitalization: isHubmy
+                      ? TextCapitalization.characters
+                      : TextCapitalization.none,
                   enabled: !_isDeleting,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: "Contraseña",
+                    hintText: isHubmy ? "ELIMINAR" : "Contraseña",
                     hintStyle: TextStyle(color: Colors.white.withOpacity(0.3)),
                     filled: true,
                     fillColor: Colors.white.withOpacity(0.05),
@@ -1916,9 +1940,11 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(color: currentRed),
                     ),
-                    prefixIcon:
-                        const Icon(Icons.lock, color: currentRed, size: 20),
-                    suffixIcon: IconButton(
+                    prefixIcon: Icon(
+                        isHubmy ? Icons.delete_forever : Icons.lock,
+                        color: currentRed,
+                        size: 20),
+                    suffixIcon: isHubmy ? null : IconButton(
                       icon: Icon(
                         _obscurePassword
                             ? Icons.visibility_off
@@ -1974,7 +2000,16 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   }
 
   Future<void> _handleDelete() async {
+    final isHubmy = _isHubmyAccount;
     final password = _passwordController.text.trim();
+    if (isHubmy && password.toUpperCase() != 'ELIMINAR') {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text("Escribe ELIMINAR para confirmar"),
+            backgroundColor: currentRed),
+      );
+      return;
+    }
     if (password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -2002,7 +2037,11 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
 
       // 2. Ejecutar borrado permanente
       // El servicio invocará el logout global, lo que disparará el AuthMonitor
-      await playerProvider.deleteAccount(password);
+      if (isHubmy) {
+        await playerProvider.deleteAccount('', confirmText: 'ELIMINAR');
+      } else {
+        await playerProvider.deleteAccount(password);
+      }
 
       // 3. No navegamos manualmente aquí. AuthMonitor detectará el Logout
       // y nos llevará al Login de forma limpia, evitando el problema de pantalla negra.

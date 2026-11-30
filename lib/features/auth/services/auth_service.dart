@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../shared/models/player.dart';
 import '../../../core/storage/secure_local_storage.dart';
 import '../../../core/services/session_service.dart';
+import 'hubmy_auth_service.dart';
 
 /// Excepción personalizada para errores de autenticación con metadatos.
 class AuthUserException implements Exception {
@@ -237,6 +238,13 @@ class AuthService {
       }
     }
 
+    // 1.5 Cerrar la sesión de Hubmy de esta app (si entró con Hubmy)
+    try {
+      await HubmyAuthService.instance.endSession();
+    } catch (e) {
+      debugPrint('AuthService: Error ending Hubmy session: $e');
+    }
+
     // 2. Limpiar token local PRIMERO — garantiza que el storage quede limpio
     //    incluso si signOut() falla por red, sesión expirada, etc.
     try {
@@ -465,11 +473,17 @@ class AuthService {
   ///
   /// Invoca a la Edge Function 'auth-service/delete-account'.
   /// Si tiene éxito, el usuario es eliminado de la base de datos.
-  Future<void> deleteAccount(String password) async {
+  ///
+  /// Las cuentas vinculadas a Hubmy pueden no tener contraseña: en ese caso se
+  /// manda [password] vacío y [confirmText] = 'ELIMINAR'.
+  Future<void> deleteAccount(String password, {String? confirmText}) async {
     try {
       final response = await _supabase.functions.invoke(
         'auth-service/delete-account',
-        body: {'password': password},
+        body: {
+          if (password.isNotEmpty) 'password': password,
+          if (confirmText != null) 'confirm': confirmText,
+        },
         method: HttpMethod.delete,
       );
 

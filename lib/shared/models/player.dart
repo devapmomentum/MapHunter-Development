@@ -33,6 +33,7 @@ class Player implements ITargetable {
   final String? stripeCustomerId; // Stripe Customer ID for saved cards
   final String? stripeConnectId; // Stripe Connect Account ID
   final bool stripeOnboardingCompleted; // Whether onboarding is finished
+  final String? hubmyUserId; // ID del usuario en Hubmy si la cuenta está vinculada (Login con Hubmy)
   Map<String, dynamic> stats;
   final DateTime? createdAt;
 
@@ -68,6 +69,7 @@ class Player implements ITargetable {
     this.emailVerified = true,
     this.stripeCustomerId,
     this.stripeConnectId,
+    this.hubmyUserId,
     this.stripeOnboardingCompleted = false,
   })  : _avatarUrl = avatarUrl ?? '',
         inventory = inventory ?? [],
@@ -183,6 +185,7 @@ class Player implements ITargetable {
       stripeCustomerId: json['stripe_customer_id'],
       stripeConnectId: json['stripe_connect_id'],
       stripeOnboardingCompleted: json['stripe_onboarding_completed'] ?? false,
+      hubmyUserId: json['hubmy_user_id'],
     );
   }
 
@@ -244,6 +247,9 @@ class Player implements ITargetable {
       status == PlayerStatus.slowed &&
       (frozenUntil == null ||
           DateTime.now().toUtc().isBefore(frozenUntil!.toUtc()));
+
+  /// La cuenta está vinculada a Hubmy: el email lo gestiona Hubmy y puede no tener contraseña.
+  bool get isHubmyAccount => hubmyUserId != null && hubmyUserId!.isNotEmpty;
 
   // Validation for payment profile
   bool get hasCompletePaymentProfile =>
@@ -356,6 +362,7 @@ class Player implements ITargetable {
     String? stripeCustomerId,
     String? stripeConnectId,
     bool? stripeOnboardingCompleted,
+    String? hubmyUserId,
   }) {
     return Player(
       userId: userId ?? this.userId,
@@ -390,6 +397,7 @@ class Player implements ITargetable {
       stripeCustomerId: stripeCustomerId ?? this.stripeCustomerId,
       stripeConnectId: stripeConnectId ?? this.stripeConnectId,
       stripeOnboardingCompleted: stripeOnboardingCompleted ?? this.stripeOnboardingCompleted,
+      hubmyUserId: hubmyUserId ?? this.hubmyUserId,
     );
   }
 }

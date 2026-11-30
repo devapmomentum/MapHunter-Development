@@ -19,6 +19,7 @@ import '../../../core/utils/error_handler.dart';
 import '../../game/providers/connectivity_provider.dart';
 import '../../game/providers/game_provider.dart';
 import '../services/auth_service.dart';
+import '../services/hubmy_auth_service.dart';
 import 'dart:async'; // For TimeoutException
 import 'dart:math' as math;
 import '../../../shared/widgets/loading_overlay.dart';
@@ -30,7 +31,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  /// Error a mostrar al abrir (p. ej. si falló el "Login con Hubmy").
+  final String? initialError;
+
+  const LoginScreen({super.key, this.initialError});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -61,6 +65,42 @@ class _LoginScreenState extends State<LoginScreen>
     )..repeat();
 
     _loadSavedCredentials();
+
+    final initialError = widget.initialError;
+    if (initialError != null && initialError.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(initialError),
+            backgroundColor: AppTheme.dangerRed,
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+          ),
+        );
+      });
+    }
+  }
+
+  void _handleHubmyLogin() {
+    if (_isLoggingIn) return;
+    setState(() => _isLoggingIn = true);
+    try {
+      // Navega fuera de la app; al volver, SplashScreen completa el login.
+      HubmyAuthService.instance.startLogin();
+      // Si el navegador vuelve atrás desde Hubmy (bfcache), reactivar botones.
+      Future.delayed(const Duration(seconds: 10), () {
+        if (mounted) setState(() => _isLoggingIn = false);
+      });
+    } catch (e) {
+      setState(() => _isLoggingIn = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.toString()),
+          backgroundColor: AppTheme.dangerRed,
+        ),
+      );
+    }
   }
 
   Future<void> _loadSavedCredentials() async {
@@ -988,6 +1028,40 @@ class _LoginScreenState extends State<LoginScreen>
                                           ),
                                         ),
                                       ),
+                                      if (HubmyAuthService
+                                          .instance.isEnabled) ...[
+                                        const SizedBox(height: 14),
+                                        SizedBox(
+                                          width: double.infinity,
+                                          height: 52,
+                                          child: OutlinedButton.icon(
+                                            onPressed: _isLoggingIn
+                                                ? null
+                                                : _handleHubmyLogin,
+                                            icon: const Icon(
+                                                Icons.hub_outlined,
+                                                size: 20),
+                                            label: const Text(
+                                              'ENTRAR CON HUBMY',
+                                              style: TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w800,
+                                                letterSpacing: 1.2,
+                                              ),
+                                            ),
+                                            style: OutlinedButton.styleFrom(
+                                              foregroundColor: dGoldMain,
+                                              side: BorderSide(
+                                                  color: dGoldMain,
+                                                  width: 1.5),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                       const SizedBox(height: 20),
 
                                       // Register link

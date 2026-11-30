@@ -9,6 +9,8 @@ import '../../admin/screens/dashboard-screen.dart';
 import '../../game/providers/connectivity_provider.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
 import 'login_screen.dart';
+import 'avatar_selection_screen.dart';
+import '../services/hubmy_auth_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/version_check_service.dart';
 import '../../../shared/widgets/maintenance_screen.dart';
@@ -61,9 +63,35 @@ class _SplashScreenState extends State<SplashScreen>
     // Cambiar frases cada 800ms
     _cyclePhrases();
 
+    final hubmy = HubmyAuthService.instance;
+
+    // Dentro de Hubmy: quitar su pantalla de carga en cuanto se pinte la nuestra.
+    WidgetsBinding.instance.addPostFrameCallback((_) => hubmy.notifyReady());
+
+    // Dentro de Hubmy y sin sesión: entrar directo con Hubmy (SSO), sin esperar.
+    if (!hubmy.hasPendingCallback &&
+        Supabase.instance.client.auth.currentSession == null &&
+        hubmy.tryAutoLogin()) {
+      return;
+    }
+
     // Navegar después de un breve delay para mostrar la marca
     Future.delayed(const Duration(seconds: 4), () async {
       if (!mounted) return;
+
+      // Regreso del "Login con Hubmy": canjear el callback por una sesión.
+      String? hubmyError;
+      if (hubmy.hasPendingCallback) {
+        try {
+          await Provider.of<PlayerProvider>(context, listen: false)
+              .completeHubmyLogin();
+        } catch (e) {
+          hubmyError = e.toString();
+        }
+        if (!mounted) return;
+      } else {
+        unawaited(hubmy.resumeHeartbeatIfLoggedIn());
+      }
 
       final supabase = Supabase.instance.client;
       final session = supabase.auth.currentSession;
@@ -72,7 +100,8 @@ class _SplashScreenState extends State<SplashScreen>
         // No hay sesión -> Login
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const LoginScreen()),
+          MaterialPageRoute(
+              builder: (context) => LoginScreen(initialError: hubmyError)),
         );
       } else {
         // Hay sesión -> Intentar restaurar perfil y navegar
@@ -139,6 +168,14 @@ class _SplashScreenState extends State<SplashScreen>
               context,
               MaterialPageRoute(builder: (_) => const DashboardScreen()),
             );
+          } else if (!_hasValidAvatar(player.avatarId)) {
+            // Igual que LoginScreen: sin avatar válido -> elegirlo primero
+            // (p. ej. cuentas nuevas creadas con Hubmy).
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const AvatarSelectionScreen(eventId: null)),
+            );
           } else {
             // Para jugadores normales, vamos al selector de modo
             Navigator.pushReplacement(
@@ -158,6 +195,11 @@ class _SplashScreenState extends State<SplashScreen>
       }
     });
   }
+
+  bool _hasValidAvatar(String? avatarId) =>
+      avatarId != null &&
+      avatarId.isNotEmpty &&
+      AvatarSelectionScreen.validAvatarIds.contains(avatarId);
 
   void _cyclePhrases() async {
     for (int i = 0; i < 5; i++) {
