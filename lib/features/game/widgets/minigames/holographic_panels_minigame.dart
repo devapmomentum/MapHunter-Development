@@ -300,7 +300,7 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;
@@ -329,7 +329,7 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
                   borderRadius: BorderRadius.circular(15),
                   boxShadow: [
                     BoxShadow(
-                        color: color.withOpacity(0.3),
+                        color: color.withValues(alpha: 0.3),
                         blurRadius: 15,
                         spreadRadius: 2)
                   ]),
@@ -359,7 +359,7 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
       decoration: BoxDecoration(
         color: Colors.black45,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [

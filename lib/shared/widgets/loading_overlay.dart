@@ -7,8 +7,8 @@ class LoadingOverlay {
       context: context,
       barrierDismissible: false,
       builder: (context) {
-        return WillPopScope(
-          onWillPop: () async => false,
+        return PopScope(
+          canPop: false,
           child: LoadingIndicator(message: message),
         );
       },

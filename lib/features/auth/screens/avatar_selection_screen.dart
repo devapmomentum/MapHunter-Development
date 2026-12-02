@@ -6,10 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../providers/player_provider.dart';
 import '../../game/providers/game_provider.dart';
 import 'story_screen.dart';
-import '../../../core/services/video_preload_service.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
-import '../../game/screens/training_center_screen.dart';
 import '../widgets/avatar_card.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -377,7 +374,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
           // 4. Overlay oscuro constante
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
             ),
           ),
 
@@ -528,7 +525,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                          color: dGoldMain.withOpacity(0.4), width: 1),
+                          color: dGoldMain.withValues(alpha: 0.4), width: 1),
                     ),
                     child: Container(
                       width: double.infinity,
@@ -543,7 +540,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                         border: Border.all(color: dGoldMain, width: 1.5),
                         boxShadow: [
                           BoxShadow(
-                            color: dGoldMain.withOpacity(0.3),
+                            color: dGoldMain.withValues(alpha: 0.3),
                             blurRadius: 15,
                             offset: const Offset(0, 5),
                           ),
@@ -617,21 +614,21 @@ class CyberRingButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             width: 1.0,
           ),
         ),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             border: Border.all(
-              color: color.withOpacity(0.6),
+              color: color.withValues(alpha: 0.6),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 blurRadius: 8,
               ),
             ],
@@ -673,12 +670,12 @@ class ParticlePainter extends CustomPainter {
         AppTheme.secondaryPink,
         Colors.white,
       ];
-      paint.color = colors[i % colors.length].withOpacity(0.5);
+      paint.color = colors[i % colors.length].withValues(alpha: 0.5);
 
       canvas.drawCircle(Offset(x, y), radius, paint);
 
       // Efecto de brillo
-      paint.color = colors[i % colors.length].withOpacity(0.15);
+      paint.color = colors[i % colors.length].withValues(alpha: 0.15);
       canvas.drawCircle(Offset(x, y), radius * 2, paint);
     }
   }
@@ -695,7 +692,7 @@ extension GlowExtension on Widget {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: AppTheme.accentGold.withOpacity(0.2),
+            color: AppTheme.accentGold.withValues(alpha: 0.2),
             blurRadius: 15,
             spreadRadius: 2,
           ),

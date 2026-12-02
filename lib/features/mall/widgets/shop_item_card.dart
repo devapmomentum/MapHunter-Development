@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../models/power_item.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/widgets/coin_image.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ShopItemCard extends StatefulWidget {
@@ -61,15 +60,15 @@ class _ShopItemCardState extends State<ShopItemCard> {
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
-            color: const Color(0xFF0D0D0F).withOpacity(0.6),
+            color: const Color(0xFF0D0D0F).withValues(alpha: 0.6),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: atLimit ? Colors.white10 : accentColor.withOpacity(0.6),
+              color: atLimit ? Colors.white10 : accentColor.withValues(alpha: 0.6),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: accentColor.withOpacity(0.05),
+                color: accentColor.withValues(alpha: 0.05),
                 blurRadius: 20,
               ),
             ],
@@ -79,10 +78,10 @@ class _ShopItemCardState extends State<ShopItemCard> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: atLimit ? Colors.white10 : accentColor.withOpacity(0.2),
+                color: atLimit ? Colors.white10 : accentColor.withValues(alpha: 0.2),
                 width: 1.0,
               ),
-              color: accentColor.withOpacity(0.02),
+              color: accentColor.withValues(alpha: 0.02),
             ),
             child: Column(
               children: [
@@ -110,7 +109,7 @@ class _ShopItemCardState extends State<ShopItemCard> {
                             widget.item.getLocalizedDescription(context),
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.white.withOpacity(0.6),
+                              color: Colors.white.withValues(alpha: 0.6),
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -158,16 +157,16 @@ class _ShopItemCardState extends State<ShopItemCard> {
           height: 55,
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
-            color: accentColor.withOpacity(atLimit ? 0.05 : 0.1),
+            color: accentColor.withValues(alpha: atLimit ? 0.05 : 0.1),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: atLimit ? Colors.white12 : accentColor.withOpacity(0.5),
+              color: atLimit ? Colors.white12 : accentColor.withValues(alpha: 0.5),
               width: 1.5,
             ),
             boxShadow: [
               if (!atLimit)
                 BoxShadow(
-                  color: accentColor.withOpacity(0.2),
+                  color: accentColor.withValues(alpha: 0.2),
                   blurRadius: 10,
                   spreadRadius: 1,
                 ),
@@ -177,7 +176,7 @@ class _ShopItemCardState extends State<ShopItemCard> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(11),
               border: Border.all(
-                color: atLimit ? Colors.white10 : accentColor.withOpacity(0.15),
+                color: atLimit ? Colors.white10 : accentColor.withValues(alpha: 0.15),
                 width: 1,
               ),
             ),
@@ -198,9 +197,9 @@ class _ShopItemCardState extends State<ShopItemCard> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Text(
         atLimit
@@ -270,7 +269,7 @@ class _ShopItemCardState extends State<ShopItemCard> {
         backgroundColor: AppTheme.successGreen,
         disabledBackgroundColor: atLimit
             ? AppTheme.dangerRed
-            : AppTheme.successGreen.withOpacity(0.5),
+            : AppTheme.successGreen.withValues(alpha: 0.5),
         disabledForegroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

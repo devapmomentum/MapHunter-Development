@@ -76,6 +76,7 @@ class GameAccessService {
     UserRole role = UserRole.player,
     double? entryFee,
   }) async {
+    final l10n = AppLocalizations.of(context)!;
     
     // --- SPECTATOR FAST PATH ---
     // Spectators bypass most validation - they just want to watch
@@ -116,19 +117,21 @@ class GameAccessService {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
-          return GameAccessResult(AccessResultType.deniedPermissions, message: AppLocalizations.of(context)!.locationRequired);
+          return GameAccessResult(AccessResultType.deniedPermissions, message: l10n.locationRequired);
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
-        return GameAccessResult(AccessResultType.deniedForever, message: AppLocalizations.of(context)!.locationRequired);
+        return GameAccessResult(AccessResultType.deniedForever, message: l10n.locationRequired);
       }
 
       // Check for Fake GPS
       try {
-        final position = await Geolocator.getCurrentPosition(timeLimit: const Duration(seconds: 5));
+        final position = await Geolocator.getCurrentPosition(
+            locationSettings:
+                const LocationSettings(timeLimit: Duration(seconds: 5)));
         if (position.isMocked) {
-           return GameAccessResult(AccessResultType.fakeGps, message: AppLocalizations.of(context)!.fakeGpsDetected);
+           return GameAccessResult(AccessResultType.fakeGps, message: l10n.fakeGpsDetected);
         }
       } catch (e) {
         // Ignore location errors here for now, proceed
@@ -137,7 +140,7 @@ class GameAccessService {
 
     // 2. Auth Session Check
     if (playerProvider.currentPlayer == null) {
-       return GameAccessResult(AccessResultType.sessionInvalid, message: AppLocalizations.of(context)!.invalidSession);
+       return GameAccessResult(AccessResultType.sessionInvalid, message: l10n.invalidSession);
     }
     
     final String userId = playerProvider.currentPlayer!.userId;
@@ -156,7 +159,7 @@ class GameAccessService {
            // NEW: Allow banned users to spectate
            return GameAccessResult(
              AccessResultType.bannedSpectator,
-             message: AppLocalizations.of(context)!.suspendedMessage,
+             message: l10n.suspendedMessage,
              role: UserRole.spectator,
              isReadOnly: true,
            );
@@ -212,7 +215,7 @@ class GameAccessService {
     if (entryFee != null && entryFee > 0) {
       return GameAccessResult(
         AccessResultType.needsPayment,
-        message: AppLocalizations.of(context)!.entryFeeMessage(entryFee.toStringAsFixed(2)),
+        message: l10n.entryFeeMessage(entryFee.toStringAsFixed(2)),
         data: {'entryFee': entryFee},
       );
     }

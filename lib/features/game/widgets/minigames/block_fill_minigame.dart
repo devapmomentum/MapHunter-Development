@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../utils/minigame_logic_helper.dart';
@@ -236,15 +235,15 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
               width: MediaQuery.of(context).size.width * 0.85,
               padding: const EdgeInsets.all(4), // Space for double border
               decoration: BoxDecoration(
-                color: AppTheme.accentGold.withOpacity(0.15),
+                color: AppTheme.accentGold.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
-                  color: AppTheme.accentGold.withOpacity(0.4),
+                  color: AppTheme.accentGold.withValues(alpha: 0.4),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.accentGold.withOpacity(0.1),
+                    color: AppTheme.accentGold.withValues(alpha: 0.1),
                     blurRadius: 30,
                   )
                 ],
@@ -266,7 +265,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                       ),
                       child: const Icon(Icons.refresh_rounded, 
                         color: AppTheme.accentGold, size: 40),
@@ -314,7 +313,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppTheme.dangerRed.withOpacity(0.3),
+                                  color: AppTheme.dangerRed.withValues(alpha: 0.3),
                                   blurRadius: 8,
                                   offset: const Offset(0, 4),
                                 )
@@ -354,7 +353,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
     // Preguntar confirmación o avisar que cuesta una vida
     final bool? confirm = await _showCyberConfirmDialog();
 
-    if (confirm == true) {
+    if (confirm == true && mounted) {
       _timer?.cancel();
       _isGameOver = true;
 
@@ -385,10 +384,10 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
               content: Container(
                 padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
-                  color: AppTheme.warningOrange.withOpacity(0.15),
+                  color: AppTheme.warningOrange.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: AppTheme.warningOrange.withOpacity(0.4),
+                    color: AppTheme.warningOrange.withValues(alpha: 0.4),
                     width: 1,
                   ),
                 ),
@@ -403,7 +402,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.warningOrange.withOpacity(0.2),
+                        color: AppTheme.warningOrange.withValues(alpha: 0.2),
                         blurRadius: 8,
                         spreadRadius: 1,
                       )
@@ -414,7 +413,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: AppTheme.warningOrange.withOpacity(0.1),
+                          color: AppTheme.warningOrange.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.history_rounded, 
@@ -499,7 +498,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
       } else {
         _showOverlayState(
             title: AppLocalizations.of(context)!.failedTitle,
-            message: "$reason",
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -514,7 +513,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // GAME CONTENT
@@ -529,7 +528,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
                       color: isLowTime
-                          ? AppTheme.dangerRed.withOpacity(0.2)
+                          ? AppTheme.dangerRed.withValues(alpha: 0.2)
                           : Colors.black45,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
@@ -584,7 +583,9 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                           if (dx < 0 ||
                               dy < 0 ||
                               dx > size - 32 ||
-                              dy > size - 32) return;
+                              dy > size - 32) {
+                            return;
+                          }
 
                           final int targetCol = (dx / cellSize).floor();
                           final int targetRow = (dy / cellSize).floor();
@@ -622,13 +623,14 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                               final cellValue = _grid[r][c];
 
                               Color color = Colors.transparent;
-                              if (cellValue == -1)
+                              if (cellValue == -1) {
                                 color = Colors.grey[800]!; // Wall
-                              else if (cellValue == 1)
+                              } else if (cellValue == 1) {
                                 color = AppTheme.primaryPurple
-                                    .withOpacity(0.5); // Path
-                              else if (cellValue == 2)
-                                color = AppTheme.primaryPurple; // Player (Head)
+                                    .withValues(alpha: 0.5);
+                              } else if (cellValue == 2) {
+                                color = AppTheme.primaryPurple;
+                              }
 
                               return Container(
                                 decoration: BoxDecoration(
@@ -667,7 +669,7 @@ class _BlockFillMinigameState extends State<BlockFillMinigame> {
                     )),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.orangeAccent,
-                    side: BorderSide(color: Colors.orangeAccent.withOpacity(0.5), width: 1.5),
+                    side: BorderSide(color: Colors.orangeAccent.withValues(alpha: 0.5), width: 1.5),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),

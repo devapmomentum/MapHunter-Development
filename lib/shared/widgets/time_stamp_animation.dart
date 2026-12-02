@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 
 class TimeStampAnimation extends StatefulWidget {
@@ -171,7 +170,7 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: stamp.gradient[0].withOpacity(0.4 * _mainController.value),
+                        color: stamp.gradient[0].withValues(alpha: 0.4 * _mainController.value),
                         blurRadius: 40,
                         spreadRadius: 10,
                       ),
@@ -205,7 +204,7 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
                     border: Border.all(color: Colors.white, width: 3),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.3),
+                        color: Colors.black.withValues(alpha: 0.3),
                         blurRadius: 10,
                         offset: const Offset(0, 5),
                       ),

@@ -7,7 +7,6 @@ import 'package:map_hunter/core/theme/app_theme.dart';
 import '../widgets/leaderboard_card.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/models/player.dart';
-import '../../auth/providers/player_provider.dart';
 
 class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
@@ -38,11 +37,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   Widget build(BuildContext context) {
     final gameProvider = Provider.of<GameProvider>(context);
     final leaderboard = gameProvider.leaderboard;
-    final isDarkMode = true; // UI always dark-styled
-    const Color currentText = Colors.white;
     const Color currentTextSec = Colors.white70;
     const Color currentSurface = AppTheme.dSurface1;
-    final currentUserGameId = gameProvider.targetPlayerId; 
     
     // FILTER LOGIC FOR INVISIBILITY
     final activePowers = gameProvider.activePowerEffects;
@@ -93,7 +89,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [AppTheme.accentGold.withOpacity(0.2), Colors.transparent],
+                    colors: [AppTheme.accentGold.withValues(alpha: 0.2), Colors.transparent],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                   ),
@@ -168,7 +164,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: AppTheme.accentGold.withOpacity(0.3),
+                          color: AppTheme.accentGold.withValues(alpha: 0.3),
                           blurRadius: 15,
                           spreadRadius: 2,
                         ),
@@ -261,7 +257,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 }
   
   Widget _buildPodiumPosition(dynamic player, int position, double height, Color color) {
-    const bool isDarkMode = true;
     const Color currentText = Colors.white;
     const Color currentTextSec = Colors.white70;
 
@@ -278,7 +273,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                 border: Border.all(color: color, width: 3),
                 boxShadow: [
                   BoxShadow(
-                    color: color.withOpacity(0.4),
+                    color: color.withValues(alpha: 0.4),
                     blurRadius: 10,
                     spreadRadius: 2,
                   ),
@@ -362,7 +357,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           width: 80,
           height: height,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
             border: Border.all(color: color, width: 2),
           ),

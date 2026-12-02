@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -109,7 +108,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
               center: Alignment.center,
               radius: 1.2,
               colors: [
-                AppTheme.dangerRed.withOpacity(0.15 * _pulseAnim.value),
+                AppTheme.dangerRed.withValues(alpha: 0.15 * _pulseAnim.value),
                 Colors.black,
                 Colors.black,
               ],
@@ -145,7 +144,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                   boxShadow: [
                                     BoxShadow(
                                       color: AppTheme.dangerRed
-                                          .withOpacity(0.3 * _pulseAnim.value),
+                                          .withValues(alpha: 0.3 * _pulseAnim.value),
                                       blurRadius: 40,
                                       spreadRadius: 10,
                                     ),
@@ -160,7 +159,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                   shape: BoxShape.circle,
                                   border: Border.all(
                                     color: AppTheme.dangerRed
-                                        .withOpacity(0.3 * _pulseAnim.value),
+                                        .withValues(alpha: 0.3 * _pulseAnim.value),
                                     width: 2,
                                   ),
                                 ),
@@ -171,10 +170,10 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                 height: 90,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: AppTheme.dangerRed.withOpacity(0.1),
+                                  color: AppTheme.dangerRed.withValues(alpha: 0.1),
                                   border: Border.all(
                                     color: AppTheme.dangerRed
-                                        .withOpacity(0.6 * _pulseAnim.value),
+                                        .withValues(alpha: 0.6 * _pulseAnim.value),
                                     width: 2.5,
                                   ),
                                 ),
@@ -220,7 +219,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                   gradient: LinearGradient(
                                     colors: [
                                       Colors.transparent,
-                                      AppTheme.dangerRed.withOpacity(_pulseAnim.value),
+                                      AppTheme.dangerRed.withValues(alpha: _pulseAnim.value),
                                       Colors.transparent,
                                     ],
                                   ),
@@ -254,7 +253,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                             AppLocalizations.of(context)!.buyLivesToContinue,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.4),
+                              color: Colors.white.withValues(alpha: 0.4),
                               fontSize: 13,
                               decoration: TextDecoration.none,
                             ),
@@ -279,10 +278,10 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                       return Container(
                                         padding: const EdgeInsets.all(2.5),
                                         decoration: BoxDecoration(
-                                          color: AppTheme.accentGold.withOpacity(0.15),
+                                          color: AppTheme.accentGold.withValues(alpha: 0.15),
                                           borderRadius: BorderRadius.circular(18),
                                           border: Border.all(
-                                            color: AppTheme.accentGold.withOpacity(0.35),
+                                            color: AppTheme.accentGold.withValues(alpha: 0.35),
                                             width: 1,
                                           ),
                                         ),
@@ -292,7 +291,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                             borderRadius: BorderRadius.circular(15),
                                             gradient: LinearGradient(
                                               colors: [
-                                                AppTheme.accentGold.withOpacity(0.9),
+                                                AppTheme.accentGold.withValues(alpha: 0.9),
                                                 AppTheme.accentGold,
                                               ],
                                             ),
@@ -353,10 +352,10 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                     return Container(
                                       padding: const EdgeInsets.all(2.5),
                                       decoration: BoxDecoration(
-                                        color: AppTheme.accentGold.withOpacity(0.15),
+                                        color: AppTheme.accentGold.withValues(alpha: 0.15),
                                         borderRadius: BorderRadius.circular(18),
                                         border: Border.all(
-                                          color: AppTheme.accentGold.withOpacity(0.35),
+                                          color: AppTheme.accentGold.withValues(alpha: 0.35),
                                           width: 1,
                                         ),
                                       ),
@@ -366,7 +365,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                           borderRadius: BorderRadius.circular(15),
                                           gradient: LinearGradient(
                                             colors: [
-                                              AppTheme.accentGold.withOpacity(0.9),
+                                              AppTheme.accentGold.withValues(alpha: 0.9),
                                               AppTheme.accentGold,
                                             ],
                                           ),
@@ -422,10 +421,10 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                 Container(
                                   padding: const EdgeInsets.all(2.5),
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.05),
+                                    color: Colors.white.withValues(alpha: 0.05),
                                     borderRadius: BorderRadius.circular(18),
                                     border: Border.all(
-                                      color: Colors.white.withOpacity(0.1),
+                                      color: Colors.white.withValues(alpha: 0.1),
                                       width: 1,
                                     ),
                                   ),
@@ -435,7 +434,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                       color: const Color(0xFF1A1A1D),
                                       borderRadius: BorderRadius.circular(15),
                                       border: Border.all(
-                                        color: Colors.white.withOpacity(0.2),
+                                        color: Colors.white.withValues(alpha: 0.2),
                                         width: 1.5,
                                       ),
                                     ),
@@ -453,14 +452,14 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
                                             children: [
                                               Icon(Icons.exit_to_app,
                                                   color: Colors.white
-                                                      .withOpacity(0.5),
+                                                      .withValues(alpha: 0.5),
                                                   size: 18),
                                               const SizedBox(width: 8),
                                               Text(
                                                 AppLocalizations.of(context)!.exitButton,
                                                 style: TextStyle(
                                                   color: Colors.white
-                                                      .withOpacity(0.5),
+                                                      .withValues(alpha: 0.5),
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 14,
                                                   letterSpacing: 0.5,
@@ -493,7 +492,7 @@ class _NoLivesWidgetState extends State<NoLivesWidget>
     final random = Random(42);
     return List.generate(12, (i) {
       final startX = random.nextDouble();
-      final startY = random.nextDouble();
+      random.nextDouble();
       final size = 6.0 + random.nextDouble() * 10;
       final speed = 0.5 + random.nextDouble() * 0.5;
       final phase = random.nextDouble() * 2 * pi;

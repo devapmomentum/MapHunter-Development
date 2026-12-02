@@ -13,6 +13,30 @@ import 'cyber_surrender_button.dart';
 import '../../../mall/screens/mall_screen.dart';
 import '../../../../l10n/app_localizations.dart';
 
+bool isTicTacToeWinFor(List<String> board, String player) {
+  for (int i = 0; i < 9; i += 3) {
+    if (board[i] == player &&
+        board[i + 1] == player &&
+        board[i + 2] == player) {
+      return true;
+    }
+  }
+  for (int i = 0; i < 3; i++) {
+    if (board[i] == player &&
+        board[i + 3] == player &&
+        board[i + 6] == player) {
+      return true;
+    }
+  }
+  if (board[0] == player && board[4] == player && board[8] == player) {
+    return true;
+  }
+  if (board[2] == player && board[4] == player && board[6] == player) {
+    return true;
+  }
+  return false;
+}
+
 class TicTacToeMinigame extends StatefulWidget {
   final Clue clue;
   final VoidCallback onSuccess;
@@ -160,7 +184,9 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
     if (_isGameOver ||
         board[index].isNotEmpty ||
         !_isPlayerTurn ||
-        (player != null && player.isFrozen)) return;
+        (player != null && player.isFrozen)) {
+      return;
+    }
 
     setState(() {
       board[index] = 'X';
@@ -259,27 +285,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
     return null;
   }
 
-  bool _checkWin(String player) {
-    // Rows
-    for (int i = 0; i < 9; i += 3) {
-      if (board[i] == player &&
-          board[i + 1] == player &&
-          board[i + 2] == player) return true;
-    }
-    // Cols
-    for (int i = 0; i < 3; i++) {
-      if (board[i] == player &&
-          board[i + 3] == player &&
-          board[i + 6] == player) return true;
-    }
-    // Diagonals
-    if (board[0] == player && board[4] == player && board[8] == player)
-      return true;
-    if (board[2] == player && board[4] == player && board[6] == player)
-      return true;
-
-    return false;
-  }
+  bool _checkWin(String player) => isTicTacToeWinFor(board, player);
 
   @override
   void dispose() {
@@ -293,7 +299,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // GAME CONTENT
@@ -312,7 +318,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                           color: _secondsRemaining < 10
-                              ? AppTheme.dangerRed.withOpacity(0.2)
+                              ? AppTheme.dangerRed.withValues(alpha: 0.2)
                               : Colors.white10,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -363,7 +369,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                                color: Colors.black.withOpacity(0.5),
+                                color: Colors.black.withValues(alpha: 0.5),
                                 blurRadius: 15)
                           ]),
                       child: GridView.builder(
@@ -389,7 +395,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                                   borderRadius: BorderRadius.circular(12),
                                   boxShadow: [
                                     BoxShadow(
-                                        color: Colors.black.withOpacity(0.2),
+                                        color: Colors.black.withValues(alpha: 0.2),
                                         offset: const Offset(2, 2))
                                   ]),
                               child: Center(

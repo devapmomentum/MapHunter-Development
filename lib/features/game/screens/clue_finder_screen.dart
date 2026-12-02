@@ -1,5 +1,4 @@
 import 'dart:ui';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:map_hunter/l10n/app_localizations.dart';
@@ -9,7 +8,6 @@ import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../services/clue_navigator_service.dart';
 import '../../auth/providers/player_provider.dart';
-import '../widgets/sponsor_banner.dart';
 import '../models/clue.dart';
 import '../../../core/theme/app_theme.dart';
 import 'qr_scanner_screen.dart';
@@ -94,7 +92,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
 
     final prefs = await SharedPreferences.getInstance();
     final hasSeen = prefs.getBool('has_seen_tutorial_CLUE_SCANNER') ?? false;
-    if (hasSeen) return;
+    if (hasSeen || !mounted) return;
 
     // Evitar mostrar si está congelado
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
@@ -203,15 +201,14 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
 
   void _handleFakeGPS() {
     if (!mounted) return;
-    final isDarkMode = true /* always dark UI */;
 
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => WillPopScope(
-        onWillPop: () async => false,
+      builder: (context) => PopScope(
+        canPop: false,
         child: AlertDialog(
-          backgroundColor: isDarkMode ? AppTheme.dSurface1 : AppTheme.lSurface1,
+          backgroundColor: AppTheme.dSurface1,
           title: Row(
             children: [
               const Icon(Icons.warning_amber_rounded,
@@ -220,16 +217,14 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
               Expanded(
                   child: Text(AppLocalizations.of(context)!.fakeGpsDetectedTitle,
                       style: TextStyle(
-                          color: isDarkMode
-                              ? Colors.white
-                              : const Color(0xFF1A1A1D),
+                          color: Colors.white,
                           fontSize: 18))),
             ],
           ),
           content: Text(
             AppLocalizations.of(context)!.fakeGpsDetectedDesc,
             style: TextStyle(
-                color: isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A)),
+                color: Colors.white70),
           ),
           actions: [
             TextButton(
@@ -369,10 +364,10 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
             child: Container(
               padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
-                color: goldAccent.withOpacity(0.2),
+                color: goldAccent.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(22),
                 border:
-                    Border.all(color: goldAccent.withOpacity(0.3), width: 1),
+                    Border.all(color: goldAccent.withValues(alpha: 0.3), width: 1),
               ),
               child: Container(
                 padding: const EdgeInsets.all(24),
@@ -382,7 +377,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                   border: Border.all(color: goldAccent, width: 1.5),
                   boxShadow: [
                     BoxShadow(
-                      color: goldAccent.withOpacity(0.1),
+                      color: goldAccent.withValues(alpha: 0.1),
                       blurRadius: 15,
                       spreadRadius: 2,
                     ),
@@ -395,8 +390,8 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: goldAccent.withOpacity(0.1),
-                        border: Border.all(color: goldAccent.withOpacity(0.5)),
+                        color: goldAccent.withValues(alpha: 0.1),
+                        border: Border.all(color: goldAccent.withValues(alpha: 0.5)),
                       ),
                       child: const Icon(Icons.warning_amber_rounded,
                           color: goldAccent, size: 40),
@@ -448,7 +443,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                               foregroundColor: Colors.white,
                               elevation: 0,
                               side: BorderSide(
-                                  color: Colors.redAccent.withOpacity(0.5)),
+                                  color: Colors.redAccent.withValues(alpha: 0.5)),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -475,7 +470,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
     final status = _temperatureStatus(context);
     final l10n = AppLocalizations.of(context)!;
     IconData icon;
-    Color color = _temperatureColor.withOpacity(0.12); // Slightly more visible
+    Color color = _temperatureColor.withValues(alpha: 0.12); // Slightly more visible
 
     if (status == l10n.congelado || status == l10n.frio) {
       icon = Icons.ac_unit;
@@ -514,19 +509,15 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
   Widget build(BuildContext context) {
     final double currentDistance = _forceProximity ? 5.0 : _distanceToTarget;
     final bool showInput = currentDistance <= 25;
-    final bool isDarkMode = true /* always dark UI */;
+    const Color effectiveTextColor = Colors.white;
 
-    final bool shouldForceDark = isDarkMode ||
-        _temperatureStatus(context) == AppLocalizations.of(context)!.congelado ||
-        _temperatureStatus(context) == AppLocalizations.of(context)!.frio ||
-        _temperatureStatus(context) == AppLocalizations.of(context)!.aquiEsta;
-    final bool useDarkStyle = shouldForceDark;
-
-    final Color effectiveTextColor =
-        useDarkStyle ? Colors.white : const Color(0xFF1A1A1D);
-
-    return WillPopScope(
-      onWillPop: _onWillPop,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldLeave = await _onWillPop();
+        if (shouldLeave && context.mounted) Navigator.of(context).pop();
+      },
       child: Scaffold(
         extendBodyBehindAppBar: true,
         appBar: AppBar(
@@ -544,16 +535,16 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.3),
+                      color: AppTheme.accentGold.withValues(alpha: 0.3),
                       width: 1.0,
                     ),
                   ),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.black.withOpacity(0.4),
+                      color: Colors.black.withValues(alpha: 0.4),
                       border: Border.all(
-                        color: AppTheme.accentGold.withOpacity(0.5),
+                        color: AppTheme.accentGold.withValues(alpha: 0.5),
                         width: 1.5,
                       ),
                     ),
@@ -585,13 +576,11 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
             Positioned.fill(
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: shouldForceDark
-                      ? const LinearGradient(
+                  gradient: const LinearGradient(
                           colors: [AppTheme.dSurface0, AppTheme.dSurface1],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                        )
-                      : AppTheme.darkGradient,
+                        ),
                 ),
               ),
             ),
@@ -601,9 +590,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
               child: Opacity(
                 opacity: 0.8,
                 child: Image.asset(
-                  isDarkMode
-                      ? 'assets/images/hero.png'
-                      : 'assets/images/loginclaro.png',
+                  'assets/images/hero.png',
                   fit: BoxFit.cover,
                 ),
               ),
@@ -612,7 +599,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
             // Capa Filtro oscuridad
             Positioned.fill(
               child: Container(
-                color: Colors.black.withOpacity(isDarkMode ? 0.35 : 0.05),
+                color: Colors.black.withValues(alpha: 0.35),
               ),
             ),
 
@@ -630,7 +617,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                         colors: [
                           Colors.transparent,
                           _temperatureColor
-                              .withOpacity(showInput ? 0.45 : 0.20),
+                              .withValues(alpha: showInput ? 0.45 : 0.20),
                         ],
                       ),
                     ),
@@ -655,10 +642,10 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                               child: Container(
                                 padding: const EdgeInsets.all(4),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.accentGold.withOpacity(0.05),
+                                  color: AppTheme.accentGold.withValues(alpha: 0.05),
                                   borderRadius: BorderRadius.circular(22),
                                   border: Border.all(
-                                    color: AppTheme.accentGold.withOpacity(0.2),
+                                    color: AppTheme.accentGold.withValues(alpha: 0.2),
                                     width: 1,
                                   ),
                                 ),
@@ -671,11 +658,11 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                       padding: const EdgeInsets.all(20),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFF150826)
-                                            .withOpacity(0.4),
+                                            .withValues(alpha: 0.4),
                                         borderRadius: BorderRadius.circular(18),
                                         border: Border.all(
                                             color: AppTheme.accentGold
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                             width: 2),
                                       ),
                                       child: Column(
@@ -729,7 +716,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                       shadows: [
                                         Shadow(
                                             color: _temperatureColor
-                                                .withOpacity(0.9),
+                                                .withValues(alpha: 0.9),
                                             blurRadius: 40),
                                       ],
                                     ),
@@ -745,7 +732,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                     shadows: [
                                       Shadow(
                                           color: _temperatureColor
-                                              .withOpacity(0.9),
+                                              .withValues(alpha: 0.9),
                                           blurRadius: 25),
                                       const Shadow(
                                           color: Colors.black, blurRadius: 10),
@@ -764,51 +751,6 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                     ],
                                   ),
                                 ),
-                                if (_temperatureStatus == "CONGELADO")
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 80, left: 30, right: 30),
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                                      decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(0.4),
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(
-                                          color: Colors.cyanAccent.withOpacity(0.3),
-                                          width: 1,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.cyanAccent.withOpacity(0.05),
-                                            blurRadius: 10,
-                                          )
-                                        ],
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          SizedBox(
-                                            height: 16,
-                                            width: 16,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              valueColor: AlwaysStoppedAnimation<Color>(Colors.cyanAccent.withOpacity(0.8)),
-                                            ),
-                                          ),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Text(
-                                              AppLocalizations.of(context)!.searchingGps,
-                                              style: const TextStyle(
-                                                color: Colors.white70,
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                height: 1.3,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
                                 // NEW: Proximity Help Button for users with GPS issues
                                 if (!showInput)
                                   Padding(
@@ -868,11 +810,11 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                       padding: const EdgeInsets.all(4),
                                       decoration: BoxDecoration(
                                         color: AppTheme.successGreen
-                                            .withOpacity(0.05),
+                                            .withValues(alpha: 0.05),
                                         borderRadius: BorderRadius.circular(22),
                                         border: Border.all(
                                           color: AppTheme.successGreen
-                                              .withOpacity(0.2),
+                                              .withValues(alpha: 0.2),
                                           width: 1,
                                         ),
                                       ),
@@ -886,12 +828,12 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                                 vertical: 24, horizontal: 20),
                                             decoration: BoxDecoration(
                                               color: const Color(0xFF150826)
-                                                  .withOpacity(0.4),
+                                                  .withValues(alpha: 0.4),
                                               borderRadius:
                                                   BorderRadius.circular(18),
                                               border: Border.all(
                                                   color: AppTheme.successGreen
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha: 0.6),
                                                   width: 2),
                                             ),
                                             child: Column(
@@ -913,7 +855,7 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                                         Shadow(
                                                             color: AppTheme
                                                                 .successGreen
-                                                                .withOpacity(
+                                                                .withValues(alpha: 
                                                                     0.8),
                                                             blurRadius: 30),
                                                       ],
@@ -969,8 +911,9 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                               MaterialPageRoute(
                                                   builder: (_) =>
                                                       const QRScannerScreen()));
-                                          if (scanned != null)
+                                          if (scanned != null) {
                                             _handleScannedCode(scanned);
+                                          }
                                         },
                                         icon:
                                             const Icon(Icons.qr_code, size: 20),
@@ -999,8 +942,9 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                                               MaterialPageRoute(
                                                   builder: (_) =>
                                                       const QRScannerScreen()));
-                                          if (scanned != null)
+                                          if (scanned != null) {
                                             _handleScannedCode(scanned);
+                                          }
                                         },
                                         child: Text(AppLocalizations.of(context)!.verifyCode,
                                             style: TextStyle(

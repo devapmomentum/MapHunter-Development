@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../models/clue.dart';
-import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -258,12 +257,6 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
     });
   }
 
-  String _getColorName(Color color) {
-    if (color == Colors.red) return AppLocalizations.of(context)!.redColor;
-    if (color == Colors.green) return AppLocalizations.of(context)!.greenColor;
-    return AppLocalizations.of(context)!.blueColor;
-  }
-
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
@@ -477,7 +470,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                              color: bag.ballColor.withOpacity(0.4),
+                              color: bag.ballColor.withValues(alpha: 0.4),
                               blurRadius: 10)
                         ],
                       ),
@@ -501,7 +494,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
                   child: CustomPaint(
                     painter: BagPainter(
                       color: const Color(0xFF8B4513)
-                          .withOpacity(0.9), // Brown leather color
+                          .withValues(alpha: 0.9), // Brown leather color
                       borderColor: const Color(0xFF5D2E0A),
                     ),
                   ),
@@ -519,7 +512,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
       width: 60,
       height: 6,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(10),
       ),
     );
@@ -529,9 +522,9 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -604,7 +597,7 @@ class BagPainter extends CustomPainter {
     final rect = Offset.zero & size;
     final gradient = RadialGradient(
       center: const Alignment(-0.2, -0.3),
-      colors: [Colors.white.withOpacity(0.2), Colors.black.withOpacity(0.2)],
+      colors: [Colors.white.withValues(alpha: 0.2), Colors.black.withValues(alpha: 0.2)],
     ).createShader(rect);
 
     final gradientPaint = Paint()..shader = gradient;

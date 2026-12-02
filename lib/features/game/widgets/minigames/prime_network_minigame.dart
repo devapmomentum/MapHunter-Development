@@ -48,7 +48,7 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
   // State
   int _secondsRemaining = _gameDurationSeconds;
   bool _isGameOver = false;
-  List<Node> _nodes = [];
+  final List<Node> _nodes = [];
   int _primesToFind = 0;
   int _primesFound = 0;
 
@@ -306,8 +306,8 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
                                 boxShadow: [
                                   BoxShadow(
                                       color: node.isSecured
-                                          ? Colors.green.withOpacity(0.5)
-                                          : Colors.cyan.withOpacity(0.3),
+                                          ? Colors.green.withValues(alpha: 0.5)
+                                          : Colors.cyan.withValues(alpha: 0.3),
                                       blurRadius: 10)
                                 ]),
                             child: Center(
@@ -383,7 +383,7 @@ class _PrimeNetworkMinigameState extends State<PrimeNetworkMinigame> {
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;
@@ -406,7 +406,7 @@ class NetworkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyan.withOpacity(0.2)
+      ..color = Colors.cyan.withValues(alpha: 0.2)
       ..strokeWidth = 1.0;
 
     // Draw connection lines between nearest neighbors or all

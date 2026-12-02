@@ -4,7 +4,6 @@ import '../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/clue.dart';
-import '../screens/qr_scanner_screen.dart';
 import '../screens/puzzle_screen.dart';
 import '../screens/clue_finder_screen.dart';
 import '../../mall/screens/mall_screen.dart';
@@ -30,6 +29,7 @@ class ClueNavigatorService {
   /// 2. The clue type (OnlineClue vs PhysicalClue)
   static void navigateToClue(BuildContext context, Clue clue) async {
     final remaining = await _getMinigameCooldownRemainingSeconds();
+    if (!context.mounted) return;
     if (remaining > 0) {
       await _showMinigameCooldownDialog(context, remaining);
       return;

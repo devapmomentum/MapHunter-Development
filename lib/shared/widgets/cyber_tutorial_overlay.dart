@@ -48,11 +48,10 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
   Widget build(BuildContext context) {
     final step = widget.steps[_currentIndex];
     
-    final playerProvider = Provider.of<PlayerProvider>(context);
-    final isDarkMode = playerProvider.isDarkMode;
+    context.watch<PlayerProvider>();
     
     return Scaffold(
-      backgroundColor: Colors.black.withOpacity(0.85),
+      backgroundColor: Colors.black.withValues(alpha: 0.85),
       body: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Center(
@@ -71,10 +70,10 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
               decoration: BoxDecoration(
                 color: const Color(0xFF1A1A1D), // Siempre oscuro
                 borderRadius: BorderRadius.circular(32),
-                border: Border.all(color: AppTheme.accentGold.withOpacity(0.3), width: 1.5),
+                border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3), width: 1.5),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.accentGold.withOpacity(0.15),
+                    color: AppTheme.accentGold.withValues(alpha: 0.15),
                     blurRadius: 30,
                     spreadRadius: -10,
                   ),
@@ -95,7 +94,7 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                               height: 200,
                               width: double.infinity,
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.05),
+                                color: Colors.black.withValues(alpha: 0.05),
                                 border: Border.all(color: Colors.white10),
                               ),
                               child: step.visual,
@@ -107,7 +106,7 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                           Container(
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: AppTheme.accentGold.withOpacity(0.1),
+                              color: AppTheme.accentGold.withValues(alpha: 0.1),
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
@@ -157,7 +156,7 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                               decoration: BoxDecoration(
                                 color: index == _currentIndex 
                                     ? AppTheme.accentGold 
-                                    : AppTheme.accentGold.withOpacity(0.2),
+                                    : AppTheme.accentGold.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(3),
                               ),
                             ),
@@ -190,7 +189,7 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                                   borderRadius: BorderRadius.circular(16),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppTheme.accentGold.withOpacity(0.3),
+                                      color: AppTheme.accentGold.withValues(alpha: 0.3),
                                       blurRadius: 10,
                                       offset: const Offset(0, 4),
                                     ),
@@ -229,7 +228,7 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: AppTheme.accentGold.withOpacity(0.2),
+                                  color: AppTheme.accentGold.withValues(alpha: 0.2),
                                   width: 1,
                                 ),
                               ),
@@ -239,13 +238,13 @@ class _CyberTutorialOverlayState extends State<CyberTutorialOverlay> {
                                   Icon(
                                     Icons.keyboard_double_arrow_right_rounded,
                                     size: 14,
-                                    color: AppTheme.accentGold.withOpacity(0.5),
+                                    color: AppTheme.accentGold.withValues(alpha: 0.5),
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
                                     AppLocalizations.of(context)!.skipTutorial,
                                     style: TextStyle(
-                                      color: AppTheme.accentGold.withOpacity(0.5),
+                                      color: AppTheme.accentGold.withValues(alpha: 0.5),
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 1.5,

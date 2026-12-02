@@ -47,6 +47,12 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
     }
   }
 
+  @override
+  void dispose() {
+    if (_isWindows) _windowsController.dispose();
+    super.dispose();
+  }
+
   Future<void> _launchPaymentInBrowser() async {
     if (_webLaunchStarted) return;
     _webLaunchStarted = true;
@@ -135,7 +141,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                 final String path = request.url.startsWith('/') ? request.url : '/${request.url}';
                 final String fixedUrl = '$baseUrl$path';
 
-                debugPrint("Redireccionando ruta relativa detectada: $request.url -> $fixedUrl");
+                debugPrint("Redireccionando ruta relativa detectada en el checkout");
                 
                 // Cargamos manualmente la URL corregida
                 _controller.loadRequest(Uri.parse(fixedUrl));
@@ -166,7 +172,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                 border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 4,
                     offset: const Offset(0, 2),
                   ),
@@ -253,7 +259,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
               border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
                 ),
@@ -304,7 +310,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                 
                 if (_isLoading)
                   Container(
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withValues(alpha: 0.8),
                     child: const Center(
                       child: CircularProgressIndicator(
                         color: Colors.green,

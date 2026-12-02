@@ -371,7 +371,7 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppTheme.primaryPurple.withOpacity(0.3),
+                              color: AppTheme.primaryPurple.withValues(alpha: 0.3),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text("$_score/$_targetScore",
@@ -415,10 +415,10 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
                                 decoration: BoxDecoration(
                                   color: Colors.black45,
                                   borderRadius: BorderRadius.circular(15),
-                                  border: Border.all(color: AppTheme.accentGold.withOpacity(0.5)),
+                                  border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5)),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppTheme.accentGold.withOpacity(0.1),
+                                      color: AppTheme.accentGold.withValues(alpha: 0.1),
                                       blurRadius: 20,
                                     ),
                                   ],
@@ -486,7 +486,7 @@ class _CapitalCitiesMinigameState extends State<CapitalCitiesMinigame> {
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;

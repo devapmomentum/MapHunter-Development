@@ -203,7 +203,6 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
     _stopTimer();
     setState(() => _isGameOver = true);
 
-    final gameProvider = Provider.of<GameProvider>(context, listen: false);
     final playerProvider = Provider.of<PlayerProvider>(context, listen: false);
 
     final userId = playerProvider.currentPlayer?.userId;
@@ -233,7 +232,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // GAME CONTENT
@@ -254,7 +253,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                             color: _secondsRemaining <= 10
-                                ? AppTheme.dangerRed.withOpacity(0.2)
+                                ? AppTheme.dangerRed.withValues(alpha: 0.2)
                                 : Colors.white10,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
@@ -338,10 +337,10 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 8),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                            color: AppTheme.accentGold.withOpacity(0.3)),
+                            color: AppTheme.accentGold.withValues(alpha: 0.3)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -370,7 +369,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppTheme.cardBg.withOpacity(0.5),
+                    color: AppTheme.cardBg.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
@@ -404,8 +403,8 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                                     const EdgeInsets.symmetric(horizontal: 1.5),
                                 decoration: BoxDecoration(
                                   color: isGuessed
-                                      ? AppTheme.accentGold.withOpacity(0.15)
-                                      : Colors.white.withOpacity(0.05),
+                                      ? AppTheme.accentGold.withValues(alpha: 0.15)
+                                      : Colors.white.withValues(alpha: 0.05),
                                   borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
                                     color: isGuessed
@@ -417,7 +416,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                                       ? [
                                           BoxShadow(
                                             color: AppTheme.accentGold
-                                                .withOpacity(0.2),
+                                                .withValues(alpha: 0.2),
                                             blurRadius: 4,
                                           )
                                         ]
@@ -512,13 +511,13 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
       }
     }
 
-    Color bgColor = Colors.white.withOpacity(0.05);
-    Color borderColor = Colors.white.withOpacity(0.15);
+    Color bgColor = Colors.white.withValues(alpha: 0.05);
+    Color borderColor = Colors.white.withValues(alpha: 0.15);
     Color textColor = Colors.white;
 
     if (isGuessed) {
       if (isCorrect) {
-        bgColor = AppTheme.successGreen.withOpacity(0.9);
+        bgColor = AppTheme.successGreen.withValues(alpha: 0.9);
         borderColor = AppTheme.successGreen;
         textColor = Colors.black;
       } else {
@@ -545,7 +544,7 @@ class _HangmanMinigameState extends State<HangmanMinigame> {
                   ? []
                   : [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                         blurRadius: 4,
                         offset: const Offset(0, 3),
                       ),
@@ -590,26 +589,31 @@ class HangmanPainter extends CustomPainter {
     final double w = size.width;
     final double h = size.height;
 
-    if (wrongAttempts >= 1)
+    if (wrongAttempts >= 1) {
       canvas.drawLine(
           Offset(w * 0.15, h * 0.9), Offset(w * 0.85, h * 0.9), gallowsPaint);
-    if (wrongAttempts >= 2)
+    }
+    if (wrongAttempts >= 2) {
       canvas.drawLine(
           Offset(w * 0.25, h * 0.9), Offset(w * 0.25, h * 0.1), gallowsPaint);
+    }
     if (wrongAttempts >= 3) {
       canvas.drawLine(
           Offset(w * 0.25, h * 0.1), Offset(w * 0.65, h * 0.1), gallowsPaint);
       canvas.drawLine(
           Offset(w * 0.25, h * 0.2), Offset(w * 0.4, h * 0.1), gallowsPaint);
     }
-    if (wrongAttempts >= 4)
+    if (wrongAttempts >= 4) {
       canvas.drawLine(
           Offset(w * 0.65, h * 0.1), Offset(w * 0.65, h * 0.2), gallowsPaint);
-    if (wrongAttempts >= 5)
+    }
+    if (wrongAttempts >= 5) {
       canvas.drawCircle(Offset(w * 0.65, h * 0.3), h * 0.1, bodyPaint);
-    if (wrongAttempts >= 6)
+    }
+    if (wrongAttempts >= 6) {
       canvas.drawLine(
           Offset(w * 0.65, h * 0.4), Offset(w * 0.65, h * 0.7), bodyPaint);
+    }
     if (wrongAttempts >= 7) {
       canvas.drawLine(
           Offset(w * 0.65, h * 0.45), Offset(w * 0.55, h * 0.55), bodyPaint);

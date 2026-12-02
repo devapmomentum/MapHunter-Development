@@ -189,10 +189,10 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
                     if (stripeEnabled && !hasStripeMethod && !hasLinkedConnnect && index == 0) {
                       return Container(
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.04),
+                          color: Colors.white.withValues(alpha: 0.04),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: const Color(0xFF635BFF).withOpacity(0.4),
+                            color: const Color(0xFF635BFF).withValues(alpha: 0.4),
                           ),
                         ),
                         child: ListTile(
@@ -255,13 +255,13 @@ class _WithdrawalMethodSelectorState extends State<WithdrawalMethodSelector> {
                     return Container(
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppTheme.accentGold.withOpacity(0.1)
-                            : Colors.white.withOpacity(0.05),
+                            ? AppTheme.accentGold.withValues(alpha: 0.1)
+                            : Colors.white.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                           color: isSelected
                               ? AppTheme.accentGold
-                              : Colors.white.withOpacity(0.1),
+                              : Colors.white.withValues(alpha: 0.1),
                         ),
                       ),
                       child: ListTile(

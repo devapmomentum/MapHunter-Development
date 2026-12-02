@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
-import 'withdrawal_requests_management_screen.dart';
 import 'merchandise_redemptions_screen.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -37,10 +36,10 @@ class _OutflowManagementScreenState extends State<OutflowManagementScreen> with 
         preferredSize: const Size.fromHeight(60),
         child: Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).cardTheme.color?.withOpacity(0.5),
+            color: Theme.of(context).cardTheme.color?.withValues(alpha: 0.5),
             border: Border(
               bottom: BorderSide(
-                color: goldColor.withOpacity(0.1),
+                color: goldColor.withValues(alpha: 0.1),
                 width: 1,
               ),
             ),

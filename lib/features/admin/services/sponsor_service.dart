@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data'; // Add this for Uint8List
 import 'package:flutter/foundation.dart'; // For debugPrint
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/sponsor.dart';
@@ -64,7 +63,7 @@ class SponsorService {
       if (response == null) return null;
       return Sponsor.fromJson(response);
     } catch (e) {
-      print("Error fetching active sponsor: $e");
+      debugPrint("Error fetching active sponsor: $e");
       return null;
     }
   }

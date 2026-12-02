@@ -71,12 +71,12 @@ class _ReturnSuccessEffectState extends State<ReturnSuccessEffect> with SingleTi
               width: 280, // Ancho fijo para tarjeta compacta
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.9),
+                color: Colors.black.withValues(alpha: 0.9),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.cyanAccent.withOpacity(0.5), width: 1.2),
+                border: Border.all(color: Colors.cyanAccent.withValues(alpha: 0.5), width: 1.2),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.cyanAccent.withOpacity(0.15),
+                    color: Colors.cyanAccent.withValues(alpha: 0.15),
                     blurRadius: 12,
                     spreadRadius: 1,
                     offset: const Offset(0, 4),
@@ -92,7 +92,7 @@ class _ReturnSuccessEffectState extends State<ReturnSuccessEffect> with SingleTi
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: Colors.cyanAccent.withOpacity(0.1),
+                          color: Colors.cyanAccent.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.security_rounded, color: Colors.cyanAccent, size: 18),

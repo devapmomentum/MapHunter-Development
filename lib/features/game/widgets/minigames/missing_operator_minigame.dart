@@ -42,8 +42,6 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
   late int _operand1;
   late int _operand2;
   late int _result;
-  late String _correctOperator; // +, -, *, /
-  List<String> _options = ['+', '-', 'x', '/'];
 
   // Overlay
   bool _showOverlay = false;
@@ -101,25 +99,21 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
 
     switch (opIndex) {
       case 0: // +
-        _correctOperator = '+';
         _operand1 = _random.nextInt(50);
         _operand2 = _random.nextInt(50);
         _result = _operand1 + _operand2;
         break;
       case 1: // -
-        _correctOperator = '-';
         _operand1 = _random.nextInt(50) + 10;
         _operand2 = _random.nextInt(_operand1); // Result positive
         _result = _operand1 - _operand2;
         break;
       case 2: // x
-        _correctOperator = 'x';
         _operand1 = _random.nextInt(12) + 1;
         _operand2 = _random.nextInt(12) + 1;
         _result = _operand1 * _operand2;
         break;
       case 3: // /
-        _correctOperator = '/';
         _operand2 = _random.nextInt(10) + 1; // Divisor
         _result = _random.nextInt(10) + 1; // Quotient
         _operand1 = _operand2 * _result; // Dividend
@@ -269,11 +263,11 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
                     border:
-                        Border.all(color: AppTheme.accentGold.withOpacity(0.5)),
+                        Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5)),
                     borderRadius: BorderRadius.circular(4),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         blurRadius: 10,
                         spreadRadius: 1,
                       ),
@@ -325,12 +319,12 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(32),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.6),
+                    color: Colors.black.withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(28),
-                    border: Border.all(color: Colors.white.withOpacity(0.15)),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                         blurRadius: 30,
                         offset: const Offset(0, 10),
                       ),
@@ -355,7 +349,7 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
                                 Border.all(color: AppTheme.accentGold, width: 2),
                             boxShadow: [
                               BoxShadow(
-                                color: AppTheme.accentGold.withOpacity(0.2),
+                                color: AppTheme.accentGold.withValues(alpha: 0.2),
                                 blurRadius: 15,
                               ),
                             ],
@@ -428,7 +422,7 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;
@@ -463,21 +457,21 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: color.withOpacity(0.6), size: 14),
+              Icon(icon, color: color.withValues(alpha: 0.6), size: 14),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.4),
+                  color: Colors.white.withValues(alpha: 0.4),
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.2,
@@ -507,12 +501,12 @@ class _MissingOperatorMinigameState extends State<MissingOperatorMinigame> {
         width: 68,
         height: 68,
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.4),
+          color: Colors.black.withValues(alpha: 0.4),
           shape: BoxShape.circle,
-          border: Border.all(color: color.withOpacity(0.5), width: 2),
+          border: Border.all(color: color.withValues(alpha: 0.5), width: 2),
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               blurRadius: 15,
               spreadRadius: 1,
             ),

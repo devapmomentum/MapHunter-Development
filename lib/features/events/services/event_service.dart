@@ -313,7 +313,7 @@ class EventService {
               .eq('event_id', eid)
               .neq('status', 'spectator')
               .count(CountOption.exact);
-          countsMap[eid] = response.count ?? 0;
+          countsMap[eid] = response.count;
         } catch (e) {
           countsMap[eid] = 0;
         }
@@ -359,7 +359,7 @@ class EventService {
             .eq('event_id', map['id'])
             .neq('status', 'spectator')
             .count(CountOption.exact);
-        map['current_participants'] = countRes.count ?? 0;
+        map['current_participants'] = countRes.count;
       } catch (_) {
         map['current_participants'] = 0;
       }
@@ -392,7 +392,7 @@ class EventService {
             .eq('event_id', map['id'])
             .neq('status', 'spectator')
             .count(CountOption.exact);
-        map['current_participants'] = countRes.count ?? 0;
+        map['current_participants'] = countRes.count;
       } catch (_) {
         map['current_participants'] = 0;
       }
@@ -567,12 +567,6 @@ class EventService {
       debugPrint('Error al reiniciar competencia: $e');
       rethrow;
     }
-  }
-
-  /// @deprecated Use [safeResetEvent] instead. Kept for reference only.
-  Future<void> restartCompetition(String eventId) async {
-    // Redirect to the safe version
-    await safeResetEvent(eventId);
   }
 
   Future<void> deleteClue(String clueId) async {

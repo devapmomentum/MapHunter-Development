@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -82,7 +81,6 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
     if (_selectedType == 'stripe' || _selectedType == 'paypal') {
       final email = _emailController.text.trim();
       if (email.isEmpty) {
-        final label = _selectedType == 'stripe' ? 'Stripe' : 'PayPal';
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(AppLocalizations.of(context)!.enterPaypalEmail)),
         );
@@ -168,16 +166,16 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppTheme.accentGold.withOpacity(0.1),
+          color: AppTheme.accentGold.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1),
+          border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.2), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: const Color(0xFF151517),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.accentGold.withOpacity(0.5), width: 1.5),
+            border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5), width: 1.5),
           ),
           constraints: const BoxConstraints(maxWidth: 400),
           child: SingleChildScrollView(
@@ -226,9 +224,9 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: AppTheme.secondaryPink.withOpacity(0.1),
+                            color: AppTheme.secondaryPink.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AppTheme.secondaryPink.withOpacity(0.3)),
+                            border: Border.all(color: AppTheme.secondaryPink.withValues(alpha: 0.3)),
                           ),
                           child: Row(
                             children: [
@@ -256,7 +254,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                             style: const TextStyle(color: Colors.white60, fontSize: 14),
                           ),
                           decoration: _inputDecoration(AppLocalizations.of(context)!.issuingBank),
-                          value: _selectedBankCode,
+                          initialValue: _selectedBankCode,
                           isExpanded: true,
                           menuMaxHeight: 300,
                           selectedItemBuilder: (BuildContext context) {
@@ -307,10 +305,10 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: (_selectedType == 'stripe' ? const Color(0xFF635BFF) : const Color(0xFF0070BA)).withOpacity(0.1),
+                            color: (_selectedType == 'stripe' ? const Color(0xFF635BFF) : const Color(0xFF0070BA)).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: (_selectedType == 'stripe' ? const Color(0xFF635BFF) : const Color(0xFF0070BA)).withOpacity(0.3)
+                              color: (_selectedType == 'stripe' ? const Color(0xFF635BFF) : const Color(0xFF0070BA)).withValues(alpha: 0.3)
                             ),
                           ),
                           child: Text(
@@ -375,10 +373,10 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? color.withOpacity(0.15) : Colors.transparent,
+          color: isSelected ? color.withValues(alpha: 0.15) : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? color : Colors.white.withOpacity(0.1),
+            color: isSelected ? color : Colors.white.withValues(alpha: 0.1),
             width: 1.5,
           ),
         ),
@@ -435,7 +433,7 @@ class _AddWithdrawalMethodDialogState extends State<AddWithdrawalMethodDialog> {
       filled: true,
       fillColor: const Color(0xFF1C1C1E),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         borderRadius: BorderRadius.circular(10),
       ),
       focusedBorder: OutlineInputBorder(

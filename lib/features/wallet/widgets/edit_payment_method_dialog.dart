@@ -123,16 +123,16 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppTheme.accentGold.withOpacity(0.1),
+          color: AppTheme.accentGold.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1),
+          border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.2), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: const Color(0xFF151517),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.accentGold.withOpacity(0.5), width: 1.5),
+            border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5), width: 1.5),
           ),
           constraints: const BoxConstraints(maxWidth: 400),
           child: SingleChildScrollView(
@@ -145,9 +145,9 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+                        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
                       ),
                       child: const Icon(Icons.edit_note_rounded, color: AppTheme.accentGold, size: 20),
                     ),
@@ -182,7 +182,7 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
                         style: const TextStyle(color: Colors.white, fontSize: 14),
                         hint: Text(AppLocalizations.of(context)!.changeBank, style: const TextStyle(color: Colors.white60)),
                         decoration: _inputDecoration(AppLocalizations.of(context)!.selectBankLabel, Icons.account_balance),
-                        value: _selectedBankCode,
+                        initialValue: _selectedBankCode,
                         isExpanded: true,
                         menuMaxHeight: 300,
                         items: _banks.map((bank) {
@@ -238,7 +238,7 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
       filled: true,
       fillColor: const Color(0xFF1C1C1E),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         borderRadius: BorderRadius.circular(10),
       ),
       focusedBorder: OutlineInputBorder(

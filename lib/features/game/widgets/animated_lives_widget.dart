@@ -16,12 +16,12 @@ class AnimatedLivesWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: AppTheme.dangerRed.withOpacity(0.1),
+        color: AppTheme.dangerRed.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
           color: lives <= 1 
             ? AppTheme.dangerRed 
-            : AppTheme.dangerRed.withOpacity(0.5)
+            : AppTheme.dangerRed.withValues(alpha: 0.5)
         ),
       ),
       child: Row(

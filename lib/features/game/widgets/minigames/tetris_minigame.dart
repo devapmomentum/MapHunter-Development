@@ -42,7 +42,7 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
   // Estado del juego
   Timer? _timer;
   int _score = 0;
-  int _targetScore = 1000; // Puntos para ganar
+  final int _targetScore = 1000; // Puntos para ganar
   bool _isGameOver = false;
   bool _isPaused = false;
   int _level = 1;
@@ -227,9 +227,7 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
     final random = Random();
 
     // Si no hay próxima pieza (inicio), generamos una
-    if (_nextPieceIndex == null) {
-      _nextPieceIndex = random.nextInt(_tetrominoes.length);
-    }
+    _nextPieceIndex ??= random.nextInt(_tetrominoes.length);
 
     final index = _nextPieceIndex!;
     currentPiece = List.from(_tetrominoes[index]);
@@ -353,45 +351,10 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
     if (_isPaused || _isGameOver) return;
 
     // [FIX] Prevent interaction if offline
-    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline)
+    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline) {
       return;
-
-    // Simplest rotation: 90 degrees clockwise
-    // x' = -y
-    // y' = x
-    List<Point<int>> newPiece = [];
-    for (var point in currentPiece) {
-      // Rotate around the second block (usually center-ish)
-      // Or just standard rotation logic
-      // Simplificado: rotar alrededor de (1,1) de la pieza relativa
-      // Para hacerlo más robusto usamos pivote en 1,1 si es posible, o centro.
-      // Implementación simple de rotación
-      int x = point.y;
-      int y = -point.x;
-      // Ajuste para mantenerla positiva/cerca
-      // Mejor estrategia: transponer y reverse filas
-      // Pero dado que son puntos:
-      // x' = y
-      // y' = 3 - x (para matriz 4x4)
-      // Vamos a usar una rotación simple relativa al primer bloque
     }
 
-    // Mejor enfoque: rotar alrededor del centro relativo de la pieza
-    // Para 3x3 o 4x4.
-    // Usaremos una tabla predefinida o simplemente lógica de matriz
-
-    List<Point<int>> rotated = [];
-    // Centro de rotación aproximado (1.5, 1.5) no funciona bien con Points enteros.
-    // Usamos rotación básica: (x, y) -> (-y, x)
-
-    // Vamos a hardcodear algo simple: cambiar ancho por alto
-    // Realmente necesitamos rotar cada punto relativo al origen de la pieza
-
-    // Estrategia correcta:
-    // 1. Encontrar centro
-    // 2. Rotar
-
-    // Implementación simple:
     List<Point<int>> next = [];
     for (var p in currentPiece) {
       // Asumiendo matriz de 4x4 o 3x3.
@@ -452,7 +415,7 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
       } else {
         _showOverlayState(
             title: AppLocalizations.of(context)!.failedTitle,
-            message: "$reason",
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -469,8 +432,6 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
     super.dispose();
   }
 
-  @override
-  // --- GESTURE CONTROLS ---
   double _horizontalDragAccumulator = 0.0;
   double _verticalDragAccumulator = 0.0;
   static const double _sensitivity = 20.0; // Píxeles para detectar movimiento
@@ -479,8 +440,9 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
     if (_isPaused || _isGameOver) return;
 
     // [FIX] Prevent interaction if offline
-    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline)
+    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline) {
       return;
+    }
 
     _horizontalDragAccumulator += details.delta.dx;
 
@@ -498,8 +460,9 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
     if (_isPaused || _isGameOver) return;
 
     // [FIX] Prevent interaction if offline
-    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline)
+    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline) {
       return;
+    }
 
     _verticalDragAccumulator += details.delta.dy;
 
@@ -515,11 +478,11 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
 
   @override
   Widget build(BuildContext context) {
-    final player = Provider.of<PlayerProvider>(context).currentPlayer;
+    context.watch<PlayerProvider>();
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // Background/Game Layer
@@ -557,15 +520,15 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                               margin: const EdgeInsets.symmetric(
                                   horizontal: 0, vertical: 0),
                               decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.8),
+                                  color: Colors.black.withValues(alpha: 0.8),
                                   border: Border.all(
                                       color: AppTheme.primaryPurple
-                                          .withOpacity(0.5),
+                                          .withValues(alpha: 0.5),
                                       width: 1),
                                   boxShadow: [
                                     BoxShadow(
                                         color: AppTheme.primaryPurple
-                                            .withOpacity(0.1),
+                                            .withValues(alpha: 0.1),
                                         blurRadius: 10,
                                         spreadRadius: 2)
                                   ]),
@@ -596,7 +559,7 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                                               decoration: BoxDecoration(
                                                 border: Border.all(
                                                     color: Colors.white
-                                                        .withOpacity(0.03),
+                                                        .withValues(alpha: 0.03),
                                                     width: 0.5), // Subtle grid
                                               ),
                                             ),
@@ -612,14 +575,14 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                                                   begin: Alignment.topLeft,
                                                   end: Alignment.bottomRight,
                                                   colors: [
-                                                    color!.withOpacity(0.9),
-                                                    color!.withOpacity(0.7),
+                                                    color.withValues(alpha: 0.9),
+                                                    color.withValues(alpha: 0.7),
                                                   ]),
                                               boxShadow: isCurrentPiece
                                                   ? [
                                                       BoxShadow(
-                                                          color: color!
-                                                              .withOpacity(0.6),
+                                                          color: color
+                                                              .withValues(alpha: 0.6),
                                                           blurRadius: 4,
                                                           spreadRadius: 0)
                                                     ]
@@ -653,7 +616,7 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 8),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.05),
+                                  color: Colors.white.withValues(alpha: 0.05),
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(color: Colors.white10),
                                 ),
@@ -799,9 +762,9 @@ class _TetrisMinigameState extends State<TetrisMinigame> with WidgetsBindingObse
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.05),
+          color: Colors.white.withValues(alpha: 0.05),
           shape: BoxShape.circle,
-          border: Border.all(color: color.withOpacity(0.3)),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
         child: Icon(icon, color: color, size: iconSize),
       ),

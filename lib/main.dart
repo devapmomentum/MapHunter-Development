@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:provider/provider.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart'; // Importar dotenv
 import 'package:supabase_flutter/supabase_flutter.dart'; // Importar Supabase
 import 'dart:ui'; // For Helper -> PointerDeviceKind
 import 'dart:io' show Platform;
 import 'package:onesignal_flutter/onesignal_flutter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 import 'core/services/stripe_service.dart';
@@ -28,9 +26,7 @@ import 'core/theme/app_theme.dart';
 
 import 'features/game/providers/event_provider.dart';
 import 'features/game/providers/power_effect_provider.dart';
-import 'features/game/providers/power_interfaces.dart';
 import 'features/game/providers/connectivity_provider.dart';
-import 'features/admin/screens/admin_login_screen.dart';
 import 'shared/widgets/sabotage_overlay.dart';
 import 'shared/widgets/connectivity_monitor.dart';
 import 'shared/utils/global_keys.dart'; // Importar llaves globales
@@ -46,26 +42,21 @@ import 'features/events/services/event_service.dart';
 import 'shared/widgets/version_monitor.dart';
 
 // --- NEW: Phase 1 Refactoring Imports ---
-import 'core/repositories/lives_repository.dart';
-import 'core/repositories/mock_payment_repository.dart';
-import 'features/wallet/providers/wallet_provider.dart';
 import 'features/wallet/providers/payment_method_provider.dart';
 import 'features/wallet/repositories/payment_method_repository.dart';
 import 'features/auth/providers/player_inventory_provider.dart';
-import 'features/auth/providers/player_stats_provider.dart';
-import 'features/game/services/game_stream_service.dart';
-import 'features/wallet/services/payment_service.dart';
 import 'core/services/effect_timer_service.dart';
 import 'features/game/repositories/power_repository_impl.dart';
 import 'features/game/strategies/power_strategy_factory.dart';
 import 'features/game/repositories/game_request_repository.dart';
-import 'features/mall/providers/shop_provider.dart';
 import 'features/game/providers/game_flow_provider.dart';
 import 'core/providers/payment_methods_config_provider.dart';
 import 'features/mall/providers/merchandise_provider.dart';
 import 'features/admin/services/merchandise_service.dart';
 
 import 'core/storage/secure_local_storage.dart';
+import 'core/storage/supabase_project_guard.dart';
+import 'shared/widgets/retryable_error_view.dart';
 import 'package:flutter/foundation.dart';
 import 'core/services/app_config_service.dart'; // NEW
 import 'features/mall/models/power_item.dart'; // NEW
@@ -87,119 +78,23 @@ Future<void> main() async {
   };
 
   // 1. Pantalla de error amigable para el usuario
-  ErrorWidget.builder = (FlutterErrorDetails details) {
-    // Detectar idioma usando la variable global sincronizada
-    final isEn = globalLanguageCode == 'en';
-
-    final String title = isEn ? 'UPS! SOMETHING FAILED' : '¡UPS! ALGO FALLÓ';
-    final String subtitle = isEn ? 'ANOMALY DETECTED' : 'ANOMALÍA DETECTADA';
-    final String buttonText = isEn ? 'RETRY' : 'REINTENTAR';
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: const Color(0xFF0D0D0F),
-        body: Center(
-          child: Container(
-            padding: const EdgeInsets.all(32),
-            margin: const EdgeInsets.symmetric(horizontal: 24),
-            decoration: BoxDecoration(
-              color: const Color(0xFF151517),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFFFECB00), width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFFFECB00).withOpacity(0.15),
-                  blurRadius: 30,
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.bolt_rounded,
-                    color: Color(0xFFFECB00), size: 60),
-                const SizedBox(height: 24),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontFamily: 'Orbitron',
-                    fontSize: 22,
-                    color: Color(0xFFFECB00),
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.5,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 14,
-                    letterSpacing: 1.2,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 32),
-                ElevatedButton(
-                  onPressed: () {
-                    // Reiniciar app o volver a inicio
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFECB00),
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 32, vertical: 16),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
-                  ),
-                  child: Text(
-                    buttonText,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  };
+  ErrorWidget.builder = (FlutterErrorDetails details) =>
+      RetryableErrorView(isEnglish: globalLanguageCode == 'en');
 
   // Cargar variables de entorno
-  debugPrint('📍 [MAIN] Intentando cargar .env...');
+  debugPrint('[MAIN] Intentando cargar .env...');
   await dotenv.load(fileName: ".env");
-  debugPrint('📍 [MAIN] .env cargado correctamente.');
+  debugPrint('[MAIN] .env cargado correctamente.');
 
   final supabaseUrl = dotenv.env['SUPABASE_URL']!;
   final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY']!;
-  debugPrint('🚀 [DEBUG-V2] CONECTANDO A SUPABASE: $supabaseUrl');
+  debugPrint('[MAIN] Conectando a Supabase: $supabaseUrl');
 
-  // --- PROJECT CHANGE GUARD ---
-  // If the project URL changed, we MUST clear the local session to avoid 401 errors.
-  try {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String? lastUrl = prefs.getString('last_supabase_url');
-    if (lastUrl != null && lastUrl != supabaseUrl) {
-      debugPrint(
-          '⚠️ [GUARD] Project change detected! Clearing old session data...');
-      await SecureLocalStorage().removePersistedSession();
-      await prefs.clear(); // Clear all prefs for the new project
-    }
-    await prefs.setString('last_supabase_url', supabaseUrl);
-    debugPrint('📍 [MAIN] Guard de proyecto completado.');
-  } catch (e) {
-    debugPrint('⚠️ [GUARD] Failed to run project change guard: $e');
-  }
-
-  // Invalidate cached session if the Supabase project changed (e.g. dev→prod)
-  debugPrint('📍 [MAIN] Limpiando sesión si el proyecto cambió...');
-  await SecureLocalStorage.clearIfProjectChanged(supabaseUrl);
-  debugPrint('📍 [MAIN] Limpieza de sesión completada.');
+  debugPrint('[MAIN] Verificando cambio de proyecto Supabase...');
+  await SupabaseProjectGuard.clearSessionDataIfProjectChanged(supabaseUrl);
 
   // Inicializar Supabase
-  debugPrint('📍 [MAIN] Inicializando Supabase...');
+  debugPrint('[MAIN] Inicializando Supabase...');
   await Supabase.initialize(
     url: supabaseUrl,
     anonKey: supabaseAnonKey,
@@ -208,40 +103,40 @@ Future<void> main() async {
       authFlowType: AuthFlowType.pkce,
     ),
   );
-  debugPrint('📍 [MAIN] Supabase inicializado.');
+  debugPrint('[MAIN] Supabase inicializado.');
 
   // Load global default power costs
   try {
-    debugPrint('📍 [MAIN] Cargando costos de poderes...');
+    debugPrint('[MAIN] Cargando costos de poderes...');
     final appConfigService =
         AppConfigService(supabaseClient: Supabase.instance.client);
     final globalPowerCosts = await appConfigService.getPowerDefaultCosts();
     PowerItem.updateGlobalCosts(globalPowerCosts);
-    debugPrint('🛍️ [DEBUG] Power default costs loaded: $globalPowerCosts');
+    debugPrint('[DEBUG] Power default costs loaded: $globalPowerCosts');
   } catch (e) {
-    debugPrint('🛍️ [ERROR] Failed to load power default costs: $e');
+    debugPrint('[ERROR] Failed to load power default costs: $e');
   }
 
   // Initialize Stripe (Android/iOS only — guard is inside the service)
-  debugPrint('📍 [MAIN] Inicializando Stripe...');
+  debugPrint('[MAIN] Inicializando Stripe...');
   await StripeService.init();
-  debugPrint('📍 [MAIN] Stripe inicializado.');
+  debugPrint('[MAIN] Stripe inicializado.');
 
   // Initialize OneSignal
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
     final oneSignalAppId = dotenv.env['ONESIGNAL_APP_ID'];
     if (oneSignalAppId != null && oneSignalAppId.isNotEmpty) {
-      OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+      if (kDebugMode) OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
       OneSignal.initialize(oneSignalAppId);
       OneSignal.Notifications.requestPermission(true);
 
       // --- AUTO-TAGGING: Distinguir Dev/Prod sin crear dos apps ---
       final String envTag = kDebugMode ? 'dev' : 'prod';
       OneSignal.User.addTagWithKey("app_env", envTag);
-      debugPrint('🏷️ OneSignal user tagged as: $envTag');
+      debugPrint('OneSignal user tagged as: $envTag');
     } else {
       debugPrint(
-          '⚠️ [WARN] ONESIGNAL_APP_ID not found in .env. Push notifications disabled.');
+          '[WARN] ONESIGNAL_APP_ID not found in .env. Push notifications disabled.');
     }
   }
 
@@ -264,7 +159,7 @@ Future<void> main() async {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   }
 
-  debugPrint('🚀 [MAIN] ¡Lanzando aplicación (runApp)!');
+  debugPrint('[MAIN] ¡Lanzando aplicación (runApp)!');
   runApp(const MapHunterApp());
 }
 
@@ -320,14 +215,6 @@ class _MapHunterAppState extends State<MapHunterApp>
                   supabaseClient: Supabase.instance.client,
                   authService: Provider.of<AuthService>(context, listen: false),
                 )),
-
-        // --- NEW: Infrastructure Layer (DIP) ---
-        Provider<SupabaseLivesRepository>(
-          create: (_) => SupabaseLivesRepository(),
-        ),
-        Provider<MockPaymentRepository>(
-          create: (_) => MockPaymentRepository(),
-        ),
 
         // --- Existing Providers ---
         ChangeNotifierProvider(create: (_) => ProfileRegistrationProvider()),
@@ -439,24 +326,6 @@ class _MapHunterAppState extends State<MapHunterApp>
 
           return provider;
         }),
-        ChangeNotifierProvider(create: (context) {
-          final livesRepo =
-              Provider.of<SupabaseLivesRepository>(context, listen: false);
-          return PlayerStatsProvider(livesRepository: livesRepo);
-        }),
-        ChangeNotifierProvider(create: (context) {
-          final paymentRepo =
-              Provider.of<MockPaymentRepository>(context, listen: false);
-          // Create PaymentService here or perform specialized DI if needed.
-          // Since it's stateless (depends only on Supabase), we can create it here.
-          final supabase = Supabase.instance.client;
-          final paymentService = PaymentService(supabase);
-
-          return WalletProvider(
-            paymentRepository: paymentRepo,
-            paymentService: paymentService,
-          );
-        }),
 
         // --- NEW: Payment Method Management ---
         Provider<PaymentMethodRepository>(
@@ -469,24 +338,6 @@ class _MapHunterAppState extends State<MapHunterApp>
           final authService = Provider.of<AuthService>(context, listen: false);
 
           final provider = PaymentMethodProvider(repository: repo);
-
-          // Register cleanup for logout
-          authService.onLogout(() async => provider.resetState());
-
-          return provider;
-        }),
-
-        // --- NEW: Phase 2 - Shop Provider ---
-        ChangeNotifierProvider(create: (context) {
-          final supabase = Supabase.instance.client;
-          final powerService = PowerService(supabaseClient: supabase);
-          final inventoryService = InventoryService(supabaseClient: supabase);
-          final authService = Provider.of<AuthService>(context, listen: false);
-
-          final provider = ShopProvider(
-            powerService: powerService,
-            inventoryService: inventoryService,
-          );
 
           // Register cleanup for logout
           authService.onLogout(() async => provider.resetState());

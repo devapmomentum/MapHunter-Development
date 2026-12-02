@@ -85,30 +85,16 @@ class PaymentMethodsConfig {
 
 class PaymentMethodUiSpec {
   final String id;
-  final String label;
-  final String description;
 
-  const PaymentMethodUiSpec({
-    required this.id,
-    required this.label,
-    required this.description,
-  });
+  const PaymentMethodUiSpec({required this.id});
 }
 
 class PaymentMethodsCatalog {
   static const List<PaymentMethodUiSpec> purchase = [
-    PaymentMethodUiSpec(
-      id: 'stripe',
-      label: 'Tarjeta de Credito / Debito',
-      description: 'Visa, Mastercard, Amex — pago en USD',
-    ),
+    PaymentMethodUiSpec(id: 'stripe'),
   ];
 
   static const List<PaymentMethodUiSpec> withdrawal = [
-    PaymentMethodUiSpec(
-      id: 'stripe',
-      label: 'Stripe',
-      description: 'Transferencia internacional',
-    ),
+    PaymentMethodUiSpec(id: 'stripe'),
   ];
 }

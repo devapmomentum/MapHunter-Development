@@ -93,7 +93,7 @@ class _MyBetsModalState extends State<MyBetsModal> {
                           // Parse date if needed, or just show amount/racer
 
                           return Card(
-                            color: Colors.white.withOpacity(0.05),
+                            color: Colors.white.withValues(alpha: 0.05),
                             margin: const EdgeInsets.only(bottom: 12),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),

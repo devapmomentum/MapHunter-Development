@@ -9,10 +9,9 @@ import 'package:flutter/material.dart';
 class SmoothPageRoute<T> extends PageRouteBuilder<T> {
   SmoothPageRoute({
     required this.builder,
-    RouteSettings? settings,
+    super.settings,
     Duration duration = const Duration(milliseconds: 380),
   }) : super(
-          settings: settings,
           transitionDuration: duration,
           reverseTransitionDuration: duration,
           pageBuilder: (context, animation, secondaryAnimation) =>

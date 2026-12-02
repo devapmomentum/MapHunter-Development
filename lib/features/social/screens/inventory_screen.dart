@@ -18,8 +18,6 @@ import '../../../shared/utils/game_ui_utils.dart';
 import '../../game/providers/power_interfaces.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/widgets/loading_indicator.dart';
-import '../../../shared/widgets/coin_image.dart';
-// PowerSwipeAction se mantiene disponible pero no se usa en este flujo simplificado
 
 class InventoryScreen extends StatefulWidget {
   final String? eventId;
@@ -35,7 +33,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
   bool get isDarkMode =>
       Provider.of<PlayerProvider>(context, listen: false).isDarkMode;
   Color get currentCard =>
-      isDarkMode ? AppTheme.dSurface1 : Colors.white.withOpacity(0.9);
+      isDarkMode ? AppTheme.dSurface1 : Colors.white.withValues(alpha: 0.9);
   Color get currentText => isDarkMode ? Colors.white : AppTheme.dSurface0;
   Color get currentTextSec => isDarkMode ? Colors.white70 : Colors.black54;
 
@@ -75,13 +73,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = true; // FORCE DARK MODE for cyberpunk aesthetic
     final playerProvider = Provider.of<PlayerProvider>(context);
 
     // Dynamic colors
-    final Color currentSurface = const Color(0xFF151517);
     final Color currentText = Colors.white;
-    final Color currentTextSec = Colors.white70;
 
     final player = playerProvider.currentPlayer;
 
@@ -166,13 +161,13 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                                   BorderRadius.circular(20),
                                               border: Border.all(
                                                 color: AppTheme.accentGold
-                                                    .withOpacity(0.8),
+                                                    .withValues(alpha: 0.8),
                                                 width: 1.5,
                                               ),
                                               boxShadow: [
                                                 BoxShadow(
                                                   color: Colors.black
-                                                      .withOpacity(0.5),
+                                                      .withValues(alpha: 0.5),
                                                   blurRadius: 8,
                                                   spreadRadius: 2,
                                                 ),
@@ -210,11 +205,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                       padding: const EdgeInsets.all(3),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFF0D0D0F)
-                                            .withOpacity(0.85),
+                                            .withValues(alpha: 0.85),
                                         borderRadius: BorderRadius.circular(16),
                                         border: Border.all(
                                           color: AppTheme.secondaryPink
-                                              .withOpacity(0.6),
+                                              .withValues(alpha: 0.6),
                                           width: 1.5,
                                         ),
                                       ),
@@ -225,7 +220,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                               BorderRadius.circular(13),
                                           border: Border.all(
                                             color: AppTheme.secondaryPink
-                                                .withOpacity(0.2),
+                                                .withValues(alpha: 0.2),
                                             width: 1,
                                           ),
                                         ),
@@ -372,6 +367,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 final storeProvider =
                     Provider.of<StoreProvider>(context, listen: false);
                 await storeProvider.fetchStores(eventId);
+                if (!context.mounted) return;
 
                 // Use the first store found (likely "Tienda Global") or fallback to virtual
                 MallStore targetStore;
@@ -390,7 +386,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   );
                 }
 
-                if (mounted) {
+                if (context.mounted) {
                   Navigator.push(
                       context,
                       SmoothPageRoute(
@@ -398,7 +394,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               StoreDetailScreen(store: targetStore)));
                 }
               } catch (e) {
-                if (mounted) {
+                if (context.mounted) {
                   _showSnackBar('${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.errorLoadingStore}: $e', Colors.red);
                 }
               } finally {
@@ -432,8 +428,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
     final myGamePlayerId = playerProvider.currentPlayer?.gamePlayerId;
 
     debugPrint('InventoryScreen: _handleItemUse called for ${item.id}');
-    if (myGamePlayerId == null)
+    if (myGamePlayerId == null) {
       debugPrint('InventoryScreen: ⚠️ myGamePlayerId is NULL');
+    }
 
     // Lista de IDs considerados ofensivos/sabotaje
     // Lo ideal es mover esto a una propiedad `isOffensive` en tu modelo PowerItem
@@ -470,7 +467,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         );
       } catch (e) {
         debugPrint('Error enviando blur_screen a todos: $e');
-        if (!mounted) return; // Prevent context usage after dispose
+        if (!context.mounted) return; // Prevent context usage after dispose
         showGameSnackBar(
           context,
           title: AppLocalizations.of(context)!.errorTitle,
@@ -497,6 +494,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           // 'target_not_in_event' y el propio jugador aparece como víctima.
           gameProvider.ensureEventContext(eventId);
           await gameProvider.fetchLeaderboard();
+          if (!context.mounted) return;
         }
         candidates = gameProvider.leaderboard;
 
@@ -642,10 +640,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
         );
       } catch (e) {
         debugPrint("Error cargando rivales: $e");
-        showGameSnackBar(context,
-            title: AppLocalizations.of(context)!.errorTitle,
-            message: '${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.loadingRivalsError}: $e',
-            isError: true);
+        if (context.mounted) {
+          showGameSnackBar(context,
+              title: AppLocalizations.of(context)!.errorTitle,
+              message: '${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.loadingRivalsError}: $e',
+              isError: true);
+        }
       }
     } else {
       // --- MODO DEFENSA/BUFF: USAR EN MÍ MISMO ---
@@ -816,9 +816,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
 }
 
 class _AttackSuccessDialog extends StatefulWidget {
-  final PowerItem? item;
   final String targetName;
-  const _AttackSuccessDialog({this.item, required this.targetName});
+  const _AttackSuccessDialog({required this.targetName});
 
   @override
   State<_AttackSuccessDialog> createState() => _AttackSuccessDialogState();
@@ -880,17 +879,13 @@ class _AttackSuccessDialogState extends State<_AttackSuccessDialog>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(widget.item?.icon ?? '⚡',
-                      style: const TextStyle(fontSize: 80)),
+                  const Text('⚡',
+                      style: TextStyle(fontSize: 80)),
                   const SizedBox(height: 10),
                   Material(
                     color: Colors.transparent,
                     child: Text(
-                      widget.item == null
-                          ? AppLocalizations.of(context)!.attackSent
-                          : (widget.item!.id == "extra_life" || widget.item!.id == "shield" 
-                              ? AppLocalizations.of(context)!.usedLabel 
-                              : AppLocalizations.of(context)!.launchedLabel),
+                      AppLocalizations.of(context)!.attackSent,
                       style: const TextStyle(
                         color: AppTheme.accentGold,
                         fontSize: 20,

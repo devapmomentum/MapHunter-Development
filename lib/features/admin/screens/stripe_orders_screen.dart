@@ -84,9 +84,9 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.blue.withOpacity(0.08),
+                color: Colors.blue.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.blue.withOpacity(0.25)),
+                border: Border.all(color: Colors.blue.withValues(alpha: 0.25)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -263,9 +263,9 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.grey.withOpacity(0.1),
+                color: Colors.grey.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.withOpacity(0.3)),
+                border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
               ),
               child: SelectableText(
                 text,
@@ -342,10 +342,10 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: primaryColor.withOpacity(0.2)),
+        border: Border.all(color: primaryColor.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -358,7 +358,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
             runSpacing: 12,
             alignment: WrapAlignment.spaceAround,
             children: [
-              _statChip(AppLocalizations.of(context)!.adminTotalLabel, total.toString(), textColor?.withOpacity(0.7) ?? Colors.grey, isNarrow),
+              _statChip(AppLocalizations.of(context)!.adminTotalLabel, total.toString(), textColor?.withValues(alpha: 0.7) ?? Colors.grey, isNarrow),
               _statChip(AppLocalizations.of(context)!.adminSuccessfulLabel, success.toString(), AppTheme.successGreen, isNarrow),
               _statChip(AppLocalizations.of(context)!.adminPendingLabel, pending.toString(), Colors.orange, isNarrow),
               _statChip(AppLocalizations.of(context)!.adminExpiredLabel, expired.toString(), Colors.purple, isNarrow),
@@ -397,7 +397,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
           Text(
             label,
             style: TextStyle(
-              color: textColor?.withOpacity(0.5),
+              color: textColor?.withValues(alpha: 0.5),
               fontSize: isNarrow ? 9 : 10,
             ),
           ),
@@ -428,10 +428,10 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: statusColor.withOpacity(0.35)),
+        border: Border.all(color: statusColor.withValues(alpha: 0.35)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 5,
             offset: const Offset(0, 2),
           ),
@@ -442,7 +442,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: statusColor.withOpacity(0.15),
+            color: statusColor.withValues(alpha: 0.15),
             shape: BoxShape.circle,
           ),
           child: Icon(
@@ -467,7 +467,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
               createdAt != null
                   ? '${createdAt.day}/${createdAt.month}/${createdAt.year} ${createdAt.hour}:${createdAt.minute.toString().padLeft(2, '0')}'
                   : '—',
-              style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 11),
+              style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 11),
             ),
             // Order ID visible directly in collapsed header
             if (orderId.isNotEmpty)
@@ -478,14 +478,14 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                     Text(
                       '${orderId.substring(0, orderId.length > 8 ? 8 : orderId.length)}...',
                       style: TextStyle(
-                        color: textColor?.withOpacity(0.35),
+                        color: textColor?.withValues(alpha: 0.35),
                         fontSize: 10,
                         fontFamily: 'monospace',
                       ),
                     ),
                     const SizedBox(width: 4),
                     Icon(Icons.copy_rounded,
-                        size: 10, color: textColor?.withOpacity(0.3)),
+                        size: 10, color: textColor?.withValues(alpha: 0.3)),
                   ],
                 ),
               ),
@@ -504,26 +504,26 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
             ),
             Text(
               '$clovers 🍀',
-              style: TextStyle(color: textColor?.withOpacity(0.7), fontSize: 11),
+              style: TextStyle(color: textColor?.withValues(alpha: 0.7), fontSize: 11),
             ),
           ],
         ),
-        iconColor: textColor?.withOpacity(0.5),
-        collapsedIconColor: textColor?.withOpacity(0.5),
+        iconColor: textColor?.withValues(alpha: 0.5),
+        collapsedIconColor: textColor?.withValues(alpha: 0.5),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Divider(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                 _detailRow(AppLocalizations.of(context)!.adminStateLabel, _statusLabel(status), statusColor),
                 _detailRow(AppLocalizations.of(context)!.emailLabel, profile?['email'] ?? '—',
-                    textColor?.withOpacity(0.7) ?? Colors.grey),
+                    textColor?.withValues(alpha: 0.7) ?? Colors.grey),
                 _detailRow(
                     AppLocalizations.of(context)!.planTitle,
                     extraData?['plan_name'] ?? '—',
-                    textColor?.withOpacity(0.7) ?? Colors.grey),
+                    textColor?.withValues(alpha: 0.7) ?? Colors.grey),
                 // Full Order ID — tappable to copy
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
@@ -534,7 +534,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                         width: 110,
                         child: Text('Order ID',
                             style: TextStyle(
-                                color: textColor?.withOpacity(0.4),
+                                color: textColor?.withValues(alpha: 0.4),
                                 fontSize: 12)),
                       ),
                       Expanded(
@@ -546,7 +546,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                                 child: Text(
                                   orderId,
                                   style: TextStyle(
-                                    color: textColor?.withOpacity(0.7),
+                                    color: textColor?.withValues(alpha: 0.7),
                                     fontSize: 11,
                                     fontFamily: 'monospace',
                                   ),
@@ -555,7 +555,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                               const SizedBox(width: 4),
                               Icon(Icons.copy_rounded,
                                   size: 13,
-                                  color: textColor?.withOpacity(0.4)),
+                                  color: textColor?.withValues(alpha: 0.4)),
                             ],
                           ),
                         ),
@@ -574,7 +574,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                           width: 110,
                           child: Text('PaymentIntent',
                               style: TextStyle(
-                                  color: textColor?.withOpacity(0.4),
+                                  color: textColor?.withValues(alpha: 0.4),
                                   fontSize: 12)),
                         ),
                         Expanded(
@@ -586,7 +586,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                                   child: Text(
                                     piId,
                                     style: TextStyle(
-                                      color: textColor?.withOpacity(0.5),
+                                      color: textColor?.withValues(alpha: 0.5),
                                       fontSize: 11,
                                       fontFamily: 'monospace',
                                     ),
@@ -595,7 +595,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                                 const SizedBox(width: 4),
                                 Icon(Icons.copy_rounded,
                                     size: 13,
-                                    color: textColor?.withOpacity(0.4)),
+                                    color: textColor?.withValues(alpha: 0.4)),
                               ],
                             ),
                           ),
@@ -613,9 +613,9 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                         padding: const EdgeInsets.all(8),
                         margin: const EdgeInsets.only(bottom: 8),
                         decoration: BoxDecoration(
-                          color: Colors.purple.withOpacity(0.08),
+                          color: Colors.purple.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.purple.withOpacity(0.25)),
+                          border: Border.all(color: Colors.purple.withValues(alpha: 0.25)),
                         ),
                         child: Row(
                           children: [
@@ -636,10 +636,10 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                         onPressed: () => _markOrderComplete(
                             orderId, extraData ?? {}),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppTheme.successGreen.withOpacity(0.15),
+                          backgroundColor: AppTheme.successGreen.withValues(alpha: 0.15),
                           foregroundColor: AppTheme.successGreen,
                           side: BorderSide(
-                              color: AppTheme.successGreen.withOpacity(0.4)),
+                              color: AppTheme.successGreen.withValues(alpha: 0.4)),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10)),
@@ -670,7 +670,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                         },
                         style: OutlinedButton.styleFrom(
                           foregroundColor: Colors.blueAccent,
-                          side: BorderSide(color: Colors.blueAccent.withOpacity(0.5)),
+                          side: BorderSide(color: Colors.blueAccent.withValues(alpha: 0.5)),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           padding: const EdgeInsets.symmetric(vertical: 10),
                         ),
@@ -700,7 +700,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
           SizedBox(
             width: 110,
             child: Text(label,
-                style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12)),
+                style: TextStyle(color: textColor?.withValues(alpha: 0.4), fontSize: 12)),
           ),
           Expanded(
             child: Text(value,
@@ -730,7 +730,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
               label: Text(
                 s == 'all' ? AppLocalizations.of(context)!.adminStatusAll : _statusLabel(s),
                 style: TextStyle(
-                  color: isSelected ? Colors.black : textColor?.withOpacity(0.7),
+                  color: isSelected ? Colors.black : textColor?.withValues(alpha: 0.7),
                   fontSize: 12,
                 ),
               ),
@@ -740,7 +740,7 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
               side: BorderSide(
                 color: isSelected
                     ? primaryColor
-                    : Theme.of(context).dividerColor.withOpacity(0.15),
+                    : Theme.of(context).dividerColor.withValues(alpha: 0.15),
               ),
               onSelected: (_) {
                 setState(() => _filterStatus = s);
@@ -817,14 +817,14 @@ class _StripeOrdersScreenState extends State<StripeOrdersScreen>
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Icon(Icons.credit_card_off_outlined,
-                                        color: textColor?.withOpacity(0.2), size: 64),
+                                        color: textColor?.withValues(alpha: 0.2), size: 64),
                                     const SizedBox(height: 16),
                                     Text(
                                       _filterStatus != 'all'
                                           ? AppLocalizations.of(context)!.admNoOrdersWithStatus(_statusLabel(_filterStatus))
                                           : AppLocalizations.of(context)!.admNoOrders,
                                       style: TextStyle(
-                                          color: textColor?.withOpacity(0.5), fontSize: 14),
+                                          color: textColor?.withValues(alpha: 0.5), fontSize: 14),
                                     ),
                                   ],
                                 ),

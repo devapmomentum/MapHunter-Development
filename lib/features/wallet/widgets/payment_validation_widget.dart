@@ -6,7 +6,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/services/app_config_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/player_provider.dart';
-import '../providers/payment_method_provider.dart';
 import 'add_withdrawal_method_dialog.dart';
 
 /// Modal widget for manual Pago Móvil payment validation.
@@ -258,10 +257,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: AppTheme.accentGold.withOpacity(0.1),
+        color: AppTheme.accentGold.withValues(alpha: 0.1),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
         border: Border.all(
-          color: AppTheme.accentGold.withOpacity(0.2),
+          color: AppTheme.accentGold.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -271,7 +270,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
           color: const Color(0xFF151517),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           border: Border.all(
-            color: AppTheme.accentGold.withOpacity(0.5),
+            color: AppTheme.accentGold.withValues(alpha: 0.5),
             width: 1.5,
           ),
         ),
@@ -319,10 +318,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                     decoration: BoxDecoration(
-                      color: AppTheme.accentGold.withOpacity(0.08),
+                      color: AppTheme.accentGold.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: AppTheme.accentGold.withOpacity(0.4),
+                        color: AppTheme.accentGold.withValues(alpha: 0.4),
                         width: 1.2,
                       ),
                     ),
@@ -350,10 +349,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.04),
+                      color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.12),
+                        color: Colors.white.withValues(alpha: 0.12),
                         width: 1,
                       ),
                     ),
@@ -421,7 +420,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                             ),
                             style: OutlinedButton.styleFrom(
                               side: BorderSide(
-                                color: (_dataCopied ? AppTheme.successGreen : AppTheme.accentGold).withOpacity(0.5),
+                                color: (_dataCopied ? AppTheme.successGreen : AppTheme.accentGold).withValues(alpha: 0.5),
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
@@ -474,13 +473,13 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                       decoration: BoxDecoration(
                         color: _useCedulaMode
-                            ? AppTheme.accentGold.withOpacity(0.1)
-                            : Colors.orange.withOpacity(0.06),
+                            ? AppTheme.accentGold.withValues(alpha: 0.1)
+                            : Colors.orange.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: _useCedulaMode
-                              ? AppTheme.accentGold.withOpacity(0.5)
-                              : Colors.orange.withOpacity(0.3),
+                              ? AppTheme.accentGold.withValues(alpha: 0.5)
+                              : Colors.orange.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
@@ -529,10 +528,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.amber.withOpacity(0.1),
+                      color: Colors.amber.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: Colors.amber.withOpacity(0.4),
+                        color: Colors.amber.withValues(alpha: 0.4),
                       ),
                     ),
                     child: Row(
@@ -560,10 +559,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppTheme.dangerRed.withOpacity(0.1),
+                      color: AppTheme.dangerRed.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: AppTheme.dangerRed.withOpacity(0.4),
+                        color: AppTheme.dangerRed.withValues(alpha: 0.4),
                       ),
                     ),
                     child: Row(
@@ -711,10 +710,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.03),
+                color: Colors.white.withValues(alpha: 0.03),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppTheme.accentGold.withOpacity(0.3),
+                  color: AppTheme.accentGold.withValues(alpha: 0.3),
                   style: BorderStyle.solid,
                 ),
               ),
@@ -764,13 +763,13 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                       const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppTheme.accentGold.withOpacity(0.1)
-                        : Colors.white.withOpacity(0.03),
+                        ? AppTheme.accentGold.withValues(alpha: 0.1)
+                        : Colors.white.withValues(alpha: 0.03),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isSelected
                           ? AppTheme.accentGold
-                          : Colors.white.withOpacity(0.1),
+                          : Colors.white.withValues(alpha: 0.1),
                       width: isSelected ? 1.5 : 1,
                     ),
                   ),
@@ -781,8 +780,8 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                         height: 36,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AppTheme.accentGold.withOpacity(0.15)
-                              : Colors.white.withOpacity(0.05),
+                              ? AppTheme.accentGold.withValues(alpha: 0.15)
+                              : Colors.white.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Icon(
@@ -854,18 +853,18 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      prefixIcon: Icon(icon, color: AppTheme.accentGold.withOpacity(0.7)),
-      labelStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
-      hintStyle: TextStyle(color: Colors.white.withOpacity(0.2)),
+      prefixIcon: Icon(icon, color: AppTheme.accentGold.withValues(alpha: 0.7)),
+      labelStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+      hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.2)),
       filled: true,
       fillColor: const Color(0xFF1A1A1D),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),

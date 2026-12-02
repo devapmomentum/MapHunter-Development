@@ -135,8 +135,8 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        hintStyle: TextStyle(color: textColor.withOpacity(0.4), fontSize: 14),
-        labelStyle: TextStyle(color: textColor.withOpacity(0.7), fontSize: 14),
+        hintStyle: TextStyle(color: textColor.withValues(alpha: 0.4), fontSize: 14),
+        labelStyle: TextStyle(color: textColor.withValues(alpha: 0.7), fontSize: 14),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide:
@@ -168,17 +168,17 @@ class AppTheme {
       prefixIcon: icon != null
           ? Icon(icon, color: isDark ? dGoldMain : lGoldAction)
           : null,
-      labelStyle: TextStyle(color: textColor.withOpacity(0.6), fontSize: 14),
-      hintStyle: TextStyle(color: textColor.withOpacity(0.3), fontSize: 14),
+      labelStyle: TextStyle(color: textColor.withValues(alpha: 0.6), fontSize: 14),
+      hintStyle: TextStyle(color: textColor.withValues(alpha: 0.3), fontSize: 14),
       filled: true,
       fillColor: Theme.of(context).cardTheme.color,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: borderColor.withOpacity(0.5)),
+        borderSide: BorderSide(color: borderColor.withValues(alpha: 0.5)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: borderColor.withOpacity(0.5)),
+        borderSide: BorderSide(color: borderColor.withValues(alpha: 0.5)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),

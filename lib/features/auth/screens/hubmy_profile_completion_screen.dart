@@ -198,7 +198,7 @@ class _HubmyProfileCompletionScreenState
         data: Theme.of(context).copyWith(
           textSelectionTheme: TextSelectionThemeData(
             cursorColor: palette.accent,
-            selectionColor: palette.accent.withOpacity(0.25),
+            selectionColor: palette.accent.withValues(alpha: 0.25),
             selectionHandleColor: palette.accent,
           ),
         ),
@@ -395,7 +395,7 @@ class _HubmyProfileCompletionScreenState
       errorStyle: const TextStyle(color: AppTheme.dangerRed),
       errorMaxLines: 2,
       enabledBorder: outline(palette.fieldBorder, 1.5),
-      disabledBorder: outline(palette.fieldBorder.withOpacity(0.5), 1.5),
+      disabledBorder: outline(palette.fieldBorder.withValues(alpha: 0.5), 1.5),
       focusedBorder: outline(palette.accent, 2),
       errorBorder: outline(AppTheme.dangerRed, 1.5),
       focusedErrorBorder: outline(AppTheme.dangerRed, 2),
@@ -456,12 +456,12 @@ class _HubmyProfileCompletionScreenState
           padding: const EdgeInsets.fromLTRB(4, 6, 12, 6),
           decoration: BoxDecoration(
             color: _acceptedTerms
-                ? palette.accent.withOpacity(0.08)
+                ? palette.accent.withValues(alpha: 0.08)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(cornerRadius),
             border: Border.all(
               color: _acceptedTerms
-                  ? palette.accent.withOpacity(0.6)
+                  ? palette.accent.withValues(alpha: 0.6)
                   : palette.fieldBorder,
             ),
           ),
@@ -521,7 +521,7 @@ class _HubmyProfileCompletionScreenState
           borderRadius: BorderRadius.circular(cornerRadius),
           boxShadow: [
             BoxShadow(
-              color: AppTheme.dGoldMain.withOpacity(0.3),
+              color: AppTheme.dGoldMain.withValues(alpha: 0.3),
               blurRadius: 15,
               offset: const Offset(0, 5),
             ),
@@ -580,7 +580,7 @@ class _HubmyProfileCompletionScreenState
         ),
       ),
       style: TextButton.styleFrom(
-        foregroundColor: Colors.white.withOpacity(0.85),
+        foregroundColor: Colors.white.withValues(alpha: 0.85),
         disabledForegroundColor: Colors.white38,
       ),
     );
@@ -610,15 +610,15 @@ class _ProfileCompletionPalette {
   }
 
   static final dark = _ProfileCompletionPalette(
-    cardSurface: AppTheme.dSurface1.withOpacity(0.86),
-    cardBorder: AppTheme.dGoldMain.withOpacity(0.35),
-    cardShadow: Colors.black.withOpacity(0.45),
+    cardSurface: AppTheme.dSurface1.withValues(alpha: 0.86),
+    cardBorder: AppTheme.dGoldMain.withValues(alpha: 0.35),
+    cardShadow: Colors.black.withValues(alpha: 0.45),
     sheetSurface: AppTheme.dSurface1,
     fieldFill: const Color(0xFF2A2A2E),
     fieldBorder: AppTheme.dBorder,
     title: AppTheme.dGoldMain,
     titleGlow: [
-      Shadow(color: AppTheme.dGoldMain.withOpacity(0.6), blurRadius: 10),
+      Shadow(color: AppTheme.dGoldMain.withValues(alpha: 0.6), blurRadius: 10),
     ],
     textPrimary: Colors.white,
     textSecondary: Colors.white70,
@@ -629,9 +629,9 @@ class _ProfileCompletionPalette {
   );
 
   static final light = _ProfileCompletionPalette(
-    cardSurface: Colors.white.withOpacity(0.93),
-    cardBorder: AppTheme.lGoldAction.withOpacity(0.55),
-    cardShadow: Colors.black.withOpacity(0.18),
+    cardSurface: Colors.white.withValues(alpha: 0.93),
+    cardBorder: AppTheme.lGoldAction.withValues(alpha: 0.55),
+    cardShadow: Colors.black.withValues(alpha: 0.18),
     sheetSurface: Colors.white,
     fieldFill: AppTheme.lSurfaceAlt,
     fieldBorder: const Color(0xFFD1D1DB),
@@ -674,14 +674,14 @@ class _AuthBackground extends StatelessWidget {
           ? Image.asset(
               'assets/images/hero.png',
               fit: BoxFit.cover,
-              color: Colors.black.withOpacity(0.45),
+              color: Colors.black.withValues(alpha: 0.45),
               colorBlendMode: BlendMode.darken,
             )
           : Stack(
               fit: StackFit.expand,
               children: [
                 Image.asset('assets/images/loginclaro.png', fit: BoxFit.cover),
-                ColoredBox(color: Colors.black.withOpacity(0.2)),
+                ColoredBox(color: Colors.black.withValues(alpha: 0.2)),
               ],
             ),
     );

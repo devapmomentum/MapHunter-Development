@@ -39,10 +39,8 @@ serve(async (req: Request) => {
 
     try {
         const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-        const supabaseClient = createClient(
-            Deno.env.get('SUPABASE_URL') ?? '',
-            serviceRoleKey
-        );
+        const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+        const supabaseClient = createClient(supabaseUrl, serviceRoleKey);
 
         const callerAuthorization = await authorizeServiceRoleOrAdminCaller(req, supabaseClient, serviceRoleKey);
         if (!callerAuthorization.authorized) {
@@ -335,7 +333,7 @@ serve(async (req: Request) => {
                     es: '¡Demuestra tu habilidad!',
                     en: 'Show your skills!'
                 },
-                image_url: 'https://shxbfwdapwbizxspicai.supabase.co/storage/v1/object/public/logos/default_event_logo.png',
+                image_url: `${supabaseUrl}/storage/v1/object/public/logos/default_event_logo.png`,
                 location_name: 'Online',
                 latitude: 0,
                 longitude: 0,

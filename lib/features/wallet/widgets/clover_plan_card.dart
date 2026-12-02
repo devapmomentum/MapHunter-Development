@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../models/clover_plan.dart';
 import '../../../core/theme/app_theme.dart';
@@ -28,8 +27,11 @@ class CloverPlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     // Calculate clovers to show based on quantity for visual feedback
     int cloverIconCount = 1;
-    if (plan.cloversQuantity >= 500) cloverIconCount = 3;
-    else if (plan.cloversQuantity >= 150) cloverIconCount = 2;
+    if (plan.cloversQuantity >= 500) {
+      cloverIconCount = 3;
+    } else if (plan.cloversQuantity >= 150) {
+      cloverIconCount = 2;
+    }
 
     return GestureDetector(
       onTap: onTap,
@@ -39,13 +41,13 @@ class CloverPlanCard extends StatelessWidget {
           color: const Color(0xFF1A1A1D),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppTheme.accentGold : Colors.white.withOpacity(0.1),
+            color: isSelected ? AppTheme.accentGold : Colors.white.withValues(alpha: 0.1),
             width: isSelected ? 1.5 : 1,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: AppTheme.accentGold.withOpacity(0.15),
+                    color: AppTheme.accentGold.withValues(alpha: 0.15),
                     blurRadius: 10,
                     spreadRadius: 1,
                   ),
@@ -83,7 +85,7 @@ class CloverPlanCard extends StatelessWidget {
               Text(
                 '${plan.cloversQuantity} ${AppLocalizations.of(context)!.cloversLabel.toLowerCase()}',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.4),
+                  color: Colors.white.withValues(alpha: 0.4),
                   fontSize: 11,
                 ),
               ),
@@ -96,7 +98,7 @@ class CloverPlanCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFF0D0D0F),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.white.withOpacity(0.05)),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
                 ),
                 child: Text(
                   plan.formattedPrice,
@@ -114,7 +116,7 @@ class CloverPlanCard extends StatelessWidget {
                 Text(
                   '+${feePercentage!.toStringAsFixed(0)}% ${AppLocalizations.of(context)!.gatewayLabel.toLowerCase()}',
                   style: TextStyle(
-                    color: Colors.orangeAccent.withOpacity(0.6),
+                    color: Colors.orangeAccent.withValues(alpha: 0.6),
                     fontSize: 9,
                     fontWeight: FontWeight.w500,
                   ),
@@ -123,7 +125,7 @@ class CloverPlanCard extends StatelessWidget {
                 Text(
                   'Total: \$${(plan.priceUsd / (1 - feePercentage! / 100)).toStringAsFixed(2)}',
                   style: TextStyle(
-                    color: Colors.orangeAccent.withOpacity(0.9),
+                    color: Colors.orangeAccent.withValues(alpha: 0.9),
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),

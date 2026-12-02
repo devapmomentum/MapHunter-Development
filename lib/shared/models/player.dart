@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:map_hunter/l10n/app_localizations.dart';
 import '../../features/game/models/i_targetable.dart';
 
@@ -9,6 +8,7 @@ class Player implements ITargetable {
   final String email;
   final String _avatarUrl;
   final String role; // 'admin', 'user', or 'user_staff'
+  @override
   String? avatarId; // ID del sprite elegido
   String? gamePlayerId; // ID de inscripción al evento (game_players.id)
   String? currentEventId; // ID del evento actual en el que está jugando
@@ -83,15 +83,11 @@ class Player implements ITargetable {
             };
 
   factory Player.fromJson(Map<String, dynamic> json) {
-    debugPrint('DEBUG: Player.fromJson input: $json');
     String? avatar = json['avatar_url'];
     if (avatar != null && (avatar.contains('file:') || avatar.contains('C:/'))) {
        avatar = null; // Sanitize local paths
     }
 
-    // INSPECCIÓN DE LLAVES (Para diagnosticar por qué no se ve el avatar)
-    debugPrint('DEBUG: Player.fromJson Keys for ${json['name']}: ${json.keys.toList()}');
-    
     String? avatarUrlCol = json['avatar_url']?.toString();
     dynamic profilesData = json['profiles'];
     String? extractedAvatarId;
@@ -114,8 +110,7 @@ class Player implements ITargetable {
                      json['avatar_url_local'] ?? 
                      json['avatar'] ?? 
                      extractedAvatarId;
-                     
-    debugPrint('DEBUG: Player.fromJson final avatarId mapping result for ${json['name']}: $avatarId');
+
 
     // Parse document type from DNI if missing
     final String? dniVal = json['cedula']?.toString() ?? json['dni']?.toString();
@@ -222,8 +217,8 @@ class Player implements ITargetable {
   /// True only for 'admin' role.
   bool get isAdmin => role == 'admin';
 
-  /// True for 'staff' role.
-  bool get isStaff => role == 'staff';
+  /// True for 'user_staff' role.
+  bool get isStaff => role == 'user_staff';
 
   /// True for any role that can access the Admin Dashboard.
   bool get hasAdminAccess => isAdmin || isStaff;

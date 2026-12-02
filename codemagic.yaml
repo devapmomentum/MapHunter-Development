@@ -3,8 +3,8 @@ workflows:
     environment:
       groups:
         - my_project_secrets
-      flutter: stable
-      xcode: latest
+      flutter: 3.41.7
+      xcode: "26.0"
       java: 17
     signing:
       xcode_project: "ios/Runner.xcodeproj"
@@ -12,6 +12,19 @@ workflows:
       provisioning_profile_type: app_store
       entitlements: ios/Runner/Runner.entitlements
     scripts:
+      - name: Write public .env
+        script: |
+          : "${SUPABASE_URL:?SUPABASE_URL no está configurada en el grupo my_project_secrets}"
+          : "${SUPABASE_ANON_KEY:?SUPABASE_ANON_KEY no está configurada en el grupo my_project_secrets}"
+          cat > .env <<EOF
+          SUPABASE_URL=${SUPABASE_URL%/}
+          SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
+          STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY:-}
+          ONESIGNAL_APP_ID=${ONESIGNAL_APP_ID:-}
+          HUBMY_APP_ID=${HUBMY_APP_ID:-}
+          HUBMY_API_BASE=${HUBMY_API_BASE:-}
+          LOCATIONIQ_API_KEY=${LOCATIONIQ_API_KEY:-}
+          EOF
       - name: Clean Flutter and get dependencies
         script: |
           flutter clean

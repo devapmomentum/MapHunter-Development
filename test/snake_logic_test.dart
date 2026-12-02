@@ -161,7 +161,6 @@ void main() {
       } catch (e) {
         // TimeoutException → sponsor queda null, juego continúa
         sponsor = null;
-        print('✅ Sponsor timeout capturado: $e');
       }
 
       expect(gameStarted, isTrue,
@@ -198,7 +197,6 @@ void main() {
       // En el test, sí termina (delays cortos) pero demuestra el patrón bloqueante
       expect(gameStarted, isTrue,
           reason: 'Con delays cortos funciona, pero con red lenta se bloqueaba');
-      print('⚠️ Patrón antiguo: el juego solo arrancaba DESPUÉS de cargar el sponsor');
     });
   });
 }

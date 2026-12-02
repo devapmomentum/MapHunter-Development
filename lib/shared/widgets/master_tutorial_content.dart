@@ -230,7 +230,7 @@ class MasterTutorialContent {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.accentGold.withOpacity(0.2),
+                  color: AppTheme.accentGold.withValues(alpha: 0.2),
                   blurRadius: 40,
                   spreadRadius: 10,
                 ),
@@ -260,9 +260,9 @@ class MasterTutorialContent {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
-                color: AppTheme.accentGold.withOpacity(0.2),
+                color: AppTheme.accentGold.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+                border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
               ),
               child: Text(
                 AppLocalizations.of(context)!.identityConfirmed,
@@ -377,7 +377,7 @@ class MasterTutorialContent {
         decoration: BoxDecoration(
           border: Border.all(color: AppTheme.primaryPurple, width: 2),
           borderRadius: BorderRadius.circular(15),
-          boxShadow: [BoxShadow(color: AppTheme.primaryPurple.withOpacity(0.5), blurRadius: 10)],
+          boxShadow: [BoxShadow(color: AppTheme.primaryPurple.withValues(alpha: 0.5), blurRadius: 10)],
         ),
         child: const Icon(Icons.shield, color: Colors.blueAccent, size: 40),
       ),
@@ -425,7 +425,7 @@ class MasterTutorialContent {
               const SizedBox(width: 15),
               Container(width: 100, height: 10, decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(5))),
               const Spacer(),
-              Container(width: 30, height: 10, decoration: BoxDecoration(color: AppTheme.secondaryPink.withOpacity(0.3), borderRadius: BorderRadius.circular(5))),
+              Container(width: 30, height: 10, decoration: BoxDecoration(color: AppTheme.secondaryPink.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(5))),
             ],
           ),
         )),
@@ -463,7 +463,7 @@ class MasterTutorialContent {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: statusColor.withOpacity(0.2),
+              color: statusColor.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: statusColor, width: 1),
             ),
@@ -498,7 +498,7 @@ class MasterTutorialContent {
           height: 40,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
             border: Border.all(color: color, width: 2),
           ),
           child: Icon(Icons.circle, color: color, size: 12),
@@ -586,7 +586,7 @@ class MasterTutorialContent {
         ),
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
-          BoxShadow(color: AppTheme.primaryPurple.withOpacity(0.3), blurRadius: 10),
+          BoxShadow(color: AppTheme.primaryPurple.withValues(alpha: 0.3), blurRadius: 10),
         ],
       ),
       child: Column(
@@ -645,7 +645,7 @@ class MasterTutorialContent {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.orange.withOpacity(0.2),
+              color: Colors.orange.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.orange, width: 2),
             ),
@@ -727,7 +727,7 @@ class MasterTutorialContent {
             border: Border.all(color: AppTheme.accentGold, width: 2),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.accentGold.withOpacity(0.3),
+                color: AppTheme.accentGold.withValues(alpha: 0.3),
                 blurRadius: 15,
               ),
             ],
@@ -802,7 +802,7 @@ class MasterTutorialContent {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.7),
+            color: Colors.black.withValues(alpha: 0.7),
             borderRadius: BorderRadius.circular(4),
           ),
           child: Text(
@@ -838,7 +838,7 @@ class MasterTutorialContent {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.accentGold.withOpacity(0.4),
+                    color: AppTheme.accentGold.withValues(alpha: 0.4),
                     blurRadius: 15,
                   ),
                 ],
@@ -988,8 +988,8 @@ class MasterTutorialContent {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AppTheme.secondaryPink.withOpacity(0.1),
-        border: Border.all(color: AppTheme.secondaryPink.withOpacity(0.4)),
+        color: AppTheme.secondaryPink.withValues(alpha: 0.1),
+        border: Border.all(color: AppTheme.secondaryPink.withValues(alpha: 0.4)),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -1028,7 +1028,7 @@ class MasterTutorialContent {
           width: 40,
           height: height,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             border: Border.all(color: color, width: 2),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
           ),
@@ -1052,7 +1052,7 @@ class MasterTutorialContent {
 class GridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.white.withOpacity(0.05)..strokeWidth = 1;
+    final paint = Paint()..color = Colors.white.withValues(alpha: 0.05)..strokeWidth = 1;
     for (double i = 0; i < size.width; i += 20) { canvas.drawLine(Offset(i, 0), Offset(i, size.height), paint); }
     for (double i = 0; i < size.height; i += 20) { canvas.drawLine(Offset(0, i), Offset(size.width, i), paint); }
   }

@@ -78,15 +78,15 @@ class _MallScreenState extends State<MallScreen> {
             child: Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: AppTheme.accentGold.withOpacity(0.2),
+                color: AppTheme.accentGold.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
-                  color: AppTheme.accentGold.withOpacity(0.5),
+                  color: AppTheme.accentGold.withValues(alpha: 0.5),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.accentGold.withOpacity(0.15),
+                    color: AppTheme.accentGold.withValues(alpha: 0.15),
                     blurRadius: 30,
                   ),
                 ],
@@ -110,7 +110,7 @@ class _MallScreenState extends State<MallScreen> {
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              AppTheme.accentGold.withOpacity(0.2),
+                              AppTheme.accentGold.withValues(alpha: 0.2),
                               Colors.transparent,
                             ],
                           ),
@@ -141,9 +141,9 @@ class _MallScreenState extends State<MallScreen> {
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              AppTheme.accentGold.withOpacity(0.3),
+                              AppTheme.accentGold.withValues(alpha: 0.3),
                               AppTheme.accentGold,
-                              AppTheme.accentGold.withOpacity(0.3),
+                              AppTheme.accentGold.withValues(alpha: 0.3),
                             ],
                           ),
                           borderRadius: BorderRadius.circular(10),
@@ -196,7 +196,7 @@ class _MallScreenState extends State<MallScreen> {
                             borderRadius: BorderRadius.circular(14),
                             boxShadow: [
                               BoxShadow(
-                                color: AppTheme.dGoldMain.withOpacity(0.3),
+                                color: AppTheme.dGoldMain.withValues(alpha: 0.3),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
                               ),
@@ -241,10 +241,10 @@ class _MallScreenState extends State<MallScreen> {
                                       child: Container(
                                         padding: const EdgeInsets.all(3),
                                         decoration: BoxDecoration(
-                                          color: AppTheme.dangerRed.withOpacity(0.15),
+                                          color: AppTheme.dangerRed.withValues(alpha: 0.15),
                                           borderRadius: BorderRadius.circular(24),
                                           border: Border.all(
-                                            color: AppTheme.dangerRed.withOpacity(0.4),
+                                            color: AppTheme.dangerRed.withValues(alpha: 0.4),
                                             width: 1,
                                           ),
                                         ),
@@ -254,7 +254,7 @@ class _MallScreenState extends State<MallScreen> {
                                             color: const Color(0xFF1A1A1D),
                                             borderRadius: BorderRadius.circular(21),
                                             border: Border.all(
-                                              color: AppTheme.dangerRed.withOpacity(0.7),
+                                              color: AppTheme.dangerRed.withValues(alpha: 0.7),
                                               width: 1.5,
                                             ),
                                           ),
@@ -289,7 +289,7 @@ class _MallScreenState extends State<MallScreen> {
                                                 AppLocalizations.of(context)!.incorrectQrDetail,
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
-                                                  color: Colors.white.withOpacity(0.7),
+                                                  color: Colors.white.withValues(alpha: 0.7),
                                                   fontSize: 14,
                                                 ),
                                               ),
@@ -332,7 +332,7 @@ class _MallScreenState extends State<MallScreen> {
                         child: Text(
                           AppLocalizations.of(context)!.cancelButton,
                           style: TextStyle(
-                            color: Colors.white70.withOpacity(0.5),
+                            color: Colors.white70.withValues(alpha: 0.5),
                             fontSize: 13,
                           ),
                         ),
@@ -384,7 +384,7 @@ class _MallScreenState extends State<MallScreen> {
           // Capa oscura sutil
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(isDarkMode ? 0.35 : 0.05),
+              color: Colors.black.withValues(alpha: isDarkMode ? 0.35 : 0.05),
             ),
           ),
           // Contenido
@@ -408,11 +408,11 @@ class _MallScreenState extends State<MallScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0D0D0F).withOpacity(0.6),
+                        color: const Color(0xFF0D0D0F).withValues(alpha: 0.6),
                         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
-                        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3), width: 1),
+                        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3), width: 1),
                         boxShadow: [
-                          BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 10),
+                          BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 10),
                         ],
                       ),
                       child: Row(
@@ -455,7 +455,7 @@ class _MallScreenState extends State<MallScreen> {
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               shadows: [
-                                Shadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 10),
+                                Shadow(color: AppTheme.accentGold.withValues(alpha: 0.5), blurRadius: 10),
                               ],
                             ),
                           ),
@@ -481,12 +481,12 @@ class _MallScreenState extends State<MallScreen> {
                                   width: double.infinity,
                                   padding: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF0D0D0F).withOpacity(0.6),
+                                    color: const Color(0xFF0D0D0F).withValues(alpha: 0.6),
                                     borderRadius: BorderRadius.circular(20),
-                                    border: Border.all(color: AppTheme.accentGold.withOpacity(0.6), width: 1.5),
+                                    border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.6), width: 1.5),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: AppTheme.accentGold.withOpacity(0.05),
+                                        color: AppTheme.accentGold.withValues(alpha: 0.05),
                                         blurRadius: 20,
                                       ),
                                     ],
@@ -494,8 +494,8 @@ class _MallScreenState extends State<MallScreen> {
                                   child: Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1.0),
-                                      color: AppTheme.accentGold.withOpacity(0.02),
+                                      border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.2), width: 1.0),
+                                      color: AppTheme.accentGold.withValues(alpha: 0.02),
                                     ),
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -521,8 +521,8 @@ class _MallScreenState extends State<MallScreen> {
                                                 padding: const EdgeInsets.all(10),
                                                 decoration: BoxDecoration(
                                                   shape: BoxShape.circle,
-                                                  color: AppTheme.accentGold.withOpacity(0.1),
-                                                  border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1),
+                                                  color: AppTheme.accentGold.withValues(alpha: 0.1),
+                                                  border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.2), width: 1),
                                                 ),
                                                 child: Icon(
                                                   !Provider.of<AppModeProvider>(context).isStoreOnline
@@ -545,7 +545,7 @@ class _MallScreenState extends State<MallScreen> {
                                                         fontWeight: FontWeight.bold,
                                                         letterSpacing: 0.5,
                                                         shadows: [
-                                                          Shadow(color: AppTheme.accentGold.withOpacity(0.4), blurRadius: 6),
+                                                          Shadow(color: AppTheme.accentGold.withValues(alpha: 0.4), blurRadius: 6),
                                                         ],
                                                       ),
                                                     ),
@@ -557,7 +557,7 @@ class _MallScreenState extends State<MallScreen> {
                                                   ],
                                                 ),
                                               ),
-                                              Icon(Icons.arrow_forward_ios, color: AppTheme.accentGold.withOpacity(0.5), size: 14),
+                                              Icon(Icons.arrow_forward_ios, color: AppTheme.accentGold.withValues(alpha: 0.5), size: 14),
                                             ],
                                           ),
                                         ),
@@ -587,21 +587,21 @@ class _MallScreenState extends State<MallScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.3),
+                      color: AppTheme.accentGold.withValues(alpha: 0.3),
                       width: 1.0,
                     ),
                   ),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.black.withOpacity(0.4),
+                      color: Colors.black.withValues(alpha: 0.4),
                       border: Border.all(
-                        color: AppTheme.accentGold.withOpacity(0.6),
+                        color: AppTheme.accentGold.withValues(alpha: 0.6),
                         width: 1.5,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppTheme.accentGold.withOpacity(0.1),
+                          color: AppTheme.accentGold.withValues(alpha: 0.1),
                           blurRadius: 8,
                         ),
                       ],
@@ -633,7 +633,7 @@ class _MallScreenState extends State<MallScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.store_outlined, size: 80, color: AppTheme.accentGold.withOpacity(0.4)),
+          Icon(Icons.store_outlined, size: 80, color: AppTheme.accentGold.withValues(alpha: 0.4)),
           const SizedBox(height: 20),
           Text(
             AppLocalizations.of(context)!.noStoresAvailableTitle,
@@ -647,7 +647,7 @@ class _MallScreenState extends State<MallScreen> {
           Text(
             AppLocalizations.of(context)!.noStoresAvailableDetail,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               fontSize: 13,
             ),
             textAlign: TextAlign.center,

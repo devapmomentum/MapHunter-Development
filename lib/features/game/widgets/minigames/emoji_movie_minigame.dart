@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:async';
 import 'dart:math';
 import '../../models/clue.dart';
@@ -12,8 +11,6 @@ import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
 import '../../../../l10n/app_localizations.dart';
-import 'package:map_hunter/features/game/services/emoji_movie_service.dart';
-import 'package:map_hunter/features/game/models/emoji_movie_problem.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
 class EmojiMovieMinigame extends StatefulWidget {
@@ -54,7 +51,6 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
   List<String> _options = []; // The 4 options to display
 
   // Service
-  late EmojiMovieService _movieService;
   // Cache fetched movies
   final List<String> _usedEmojiSets = []; // Track used emojis to avoid repeats
 
@@ -125,8 +121,8 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
     String correctAnswer;
 
     if (hasCustomData) {
-      _displayEmojis = question!;
-      correctAnswer = answer!.trim();
+      _displayEmojis = question;
+      correctAnswer = answer.trim();
       _validAnswers = [correctAnswer.toLowerCase()];
       _generateOptions(correctAnswer, gameProvider.minigameEmojiMovies);
       setState(() => _isLoading = false);
@@ -362,7 +358,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
                     bottom: MediaQuery.of(context).size.height < 700 ? 5 : 15),
                 decoration: BoxDecoration(
                   color: isLowTime
-                      ? AppTheme.dangerRed.withOpacity(0.2)
+                      ? AppTheme.dangerRed.withValues(alpha: 0.2)
                       : Colors.black26,
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(
@@ -386,7 +382,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppTheme.primaryPurple.withOpacity(0.3),
+                        color: AppTheme.primaryPurple.withValues(alpha: 0.3),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text("$_moviesGuessed/$_targetMovies",

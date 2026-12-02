@@ -107,6 +107,10 @@ serve(async (req) => {
         );
       }
 
+      await markWithdrawalProcessing(supabaseAdmin, requestId);
+
+      let payoutBatchId: string;
+      let payoutBatchStatus: string;
       try {
         const accessToken = await getPayPalAccessToken(clientId, clientSecret, mode);
         const baseUrl = mode === "production" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com";
@@ -137,33 +141,14 @@ serve(async (req) => {
 
         const payoutData = await payoutResponse.json();
 
-        if (payoutResponse.ok) {
-          console.log(`[api_withdraw_funds] PayPal Payout Success: ${payoutData.batch_header.payout_batch_id}`);
-          
-          await supabaseAdmin.rpc("mark_withdrawal_completed", {
-            p_request_id: requestId,
-            p_provider_data: {
-              gateway: "paypal",
-              batch_id: payoutData.batch_header.payout_batch_id,
-              status: payoutData.batch_header.batch_status,
-              automated: true,
-            },
-          });
-
-          return new Response(
-            JSON.stringify({
-              success: true,
-              message: "Retiro procesado y enviado automáticamente vía PayPal.",
-              data: { type: "paypal", batch_id: payoutData.batch_header.payout_batch_id, amount_usd: amountUsd, transaction_id: requestId },
-              pending: false,
-            }),
-            { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
-          );
-        } else {
+        if (!payoutResponse.ok) {
           console.error(`[api_withdraw_funds] PayPal API Error:`, payoutData);
           throw new Error(payoutData.message || "Error en la API de PayPal Payouts");
         }
 
+        payoutBatchId = payoutData.batch_header.payout_batch_id;
+        payoutBatchStatus = payoutData.batch_header.batch_status;
+        console.log(`[api_withdraw_funds] PayPal Payout Success: ${payoutBatchId}`);
       } catch (paypalError) {
         console.error(`[api_withdraw_funds] PayPal Process Error:`, paypalError);
         
@@ -187,6 +172,23 @@ serve(async (req) => {
           { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
         );
       }
+
+      await recordWithdrawalCompleted(supabaseAdmin, requestId, {
+        gateway: "paypal",
+        batch_id: payoutBatchId,
+        status: payoutBatchStatus,
+        automated: true,
+      });
+
+      return new Response(
+        JSON.stringify({
+          success: true,
+          message: "Retiro procesado y enviado automáticamente vía PayPal.",
+          data: { type: "paypal", batch_id: payoutBatchId, amount_usd: amountUsd, transaction_id: requestId },
+          pending: false,
+        }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
+      );
 
     } else if (withdrawalType === "stripe") {
       // --- STRIPE WITHDRAWAL FLOW (AUTOMATED) ---
@@ -216,6 +218,7 @@ serve(async (req) => {
       let errorMessage = "";
 
       if (stripeAccountId && isOnboarded) {
+        await markWithdrawalProcessing(supabaseAdmin, requestId);
         try {
           console.log(`[api_withdraw_funds] Attempting automated transfer to ${stripeAccountId} for $${amountUsd}`);
           
@@ -246,15 +249,11 @@ serve(async (req) => {
       }
 
       if (transferSuccess) {
-        // Log SUCCESS
-        await supabaseAdmin.rpc("mark_withdrawal_completed", {
-          p_request_id: requestId,
-          p_provider_data: {
-            gateway: "stripe",
-            transfer_id: transferData.id,
-            destination: stripeAccountId,
-            automated: true,
-          },
+        await recordWithdrawalCompleted(supabaseAdmin, requestId, {
+          gateway: "stripe",
+          transfer_id: transferData.id,
+          destination: stripeAccountId,
+          automated: true,
         });
 
         return new Response(
@@ -390,6 +389,8 @@ serve(async (req) => {
     let apiPending = false;
     let apiResponseData: Record<string, unknown> | null = null;
 
+    await markWithdrawalProcessing(supabaseAdmin, requestId);
+
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -479,18 +480,13 @@ serve(async (req) => {
       );
     }
 
-    // 7. LOG SUCCESSFUL TRANSACTION
-    // Safe access to nested data properties
     const responseData = apiResponseData?.data as Record<string, unknown> | undefined;
     const detailsData = responseData?.details as Record<string, unknown> | undefined;
-    
-    await supabaseAdmin.rpc("mark_withdrawal_completed", {
-      p_request_id: requestId,
-      p_provider_data: {
-        ...apiResponseData,
-        transaction_id: responseData?.transaction_id,
-        reference: detailsData?.external_reference || responseData?.reference,
-      },
+
+    await recordWithdrawalCompleted(supabaseAdmin, requestId, {
+      ...apiResponseData,
+      transaction_id: responseData?.transaction_id,
+      reference: detailsData?.external_reference || responseData?.reference,
     });
 
     return new Response(
@@ -518,9 +514,38 @@ serve(async (req) => {
   }
 });
 
-/**
- * Get PayPal OAuth2 Access Token
- */
+async function markWithdrawalProcessing(
+  supabaseAdmin: ReturnType<typeof createClient>,
+  requestId: string,
+) {
+  const { data: movedToProcessing, error } = await supabaseAdmin.rpc("mark_withdrawal_processing", {
+    p_request_id: requestId,
+  });
+
+  if (error || movedToProcessing !== true) {
+    console.error(`[api_withdraw_funds] Request ${requestId} could not move to processing:`, error);
+    throw new Error("La solicitud de retiro ya no está pendiente; no se envió ningún pago.");
+  }
+}
+
+async function recordWithdrawalCompleted(
+  supabaseAdmin: ReturnType<typeof createClient>,
+  requestId: string,
+  providerData: Record<string, unknown>,
+) {
+  const { error } = await supabaseAdmin.rpc("mark_withdrawal_completed", {
+    p_request_id: requestId,
+    p_provider_data: providerData,
+  });
+
+  if (error) {
+    console.error(`[api_withdraw_funds] Payment sent but request ${requestId} could not be marked completed:`, error);
+    throw new Error(
+      `El pago se envió pero no se pudo registrar la solicitud ${requestId}. Soporte la revisará antes de cualquier reembolso.`,
+    );
+  }
+}
+
 async function getPayPalAccessToken(clientId: string, clientSecret: string, mode: string) {
   const credentials = btoa(`${clientId}:${clientSecret}`);
   const baseUrl = mode === "production" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com";

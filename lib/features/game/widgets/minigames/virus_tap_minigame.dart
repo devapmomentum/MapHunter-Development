@@ -347,7 +347,7 @@ class _VirusTapMinigameState extends State<VirusTapMinigame> {
                             context,
                             MaterialPageRoute(
                                 builder: (_) => const MallScreen()));
-                        if (mounted) {
+                        if (context.mounted) {
                           final player = Provider.of<PlayerProvider>(context,
                                   listen: false)
                               .currentPlayer;

@@ -388,7 +388,7 @@ class _ChronologicalOrderMinigameState
                         gradient: isSelected
                             ? LinearGradient(colors: [
                                 AppTheme.primaryPurple,
-                                AppTheme.primaryPurple.withOpacity(0.7)
+                                AppTheme.primaryPurple.withValues(alpha: 0.7)
                               ])
                             : const LinearGradient(colors: [
                                 Color(0xFF2C3E50),
@@ -398,7 +398,7 @@ class _ChronologicalOrderMinigameState
                         boxShadow: isSelected
                             ? [
                                 BoxShadow(
-                                    color: AppTheme.accentGold.withOpacity(0.3),
+                                    color: AppTheme.accentGold.withValues(alpha: 0.3),
                                     blurRadius: 10,
                                     spreadRadius: 2)
                               ]
@@ -456,7 +456,7 @@ class _ChronologicalOrderMinigameState
                   borderRadius: BorderRadius.circular(30),
                   boxShadow: [
                     BoxShadow(
-                      color: AppTheme.accentGold.withOpacity(0.2),
+                      color: AppTheme.accentGold.withValues(alpha: 0.2),
                       blurRadius: 15,
                       offset: const Offset(0, 5),
                     )
@@ -490,7 +490,7 @@ class _ChronologicalOrderMinigameState
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;

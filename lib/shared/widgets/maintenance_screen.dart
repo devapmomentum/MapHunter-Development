@@ -59,7 +59,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
   Future<void> _logout() async {
     try {
       await Provider.of<PlayerProvider>(context, listen: false).logout();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('MaintenanceScreen: logout failed: $e');
+    }
     if (!mounted) return;
     _navigateToLogin();
   }

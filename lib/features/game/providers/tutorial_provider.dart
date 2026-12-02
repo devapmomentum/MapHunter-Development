@@ -19,10 +19,11 @@ class TutorialStateProvider extends ChangeNotifier {
   TutorialStage _currentStage = TutorialStage.scenarioSelection;
   TutorialStage get currentStage => _currentStage;
 
-  int _currentClueIndex = 0;
+  final int _currentClueIndex = 0;
   int get currentClueIndex => _currentClueIndex;
 
   bool _isFrozen = false;
+  Timer? _sabotageThawTimer;
   bool get isFrozen => _isFrozen;
 
   bool _hasShield = false;
@@ -96,7 +97,8 @@ class TutorialStateProvider extends ChangeNotifier {
     _isFrozen = true;
     notifyListeners();
     
-    Timer(const Duration(seconds: 5), () {
+    _sabotageThawTimer?.cancel();
+    _sabotageThawTimer = Timer(const Duration(seconds: 5), () {
       _isFrozen = false;
       notifyListeners();
     });
@@ -114,4 +116,10 @@ class TutorialStateProvider extends ChangeNotifier {
   }
 
   Clue get currentClue => mockClues[_currentClueIndex];
+
+  @override
+  void dispose() {
+    _sabotageThawTimer?.cancel();
+    super.dispose();
+  }
 }

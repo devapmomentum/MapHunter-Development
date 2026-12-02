@@ -6,12 +6,12 @@ type: project
 
 Minigame Supabase tables needed English translation columns (Option A: add _en columns).
 
-Migration file created: supabase/migrations/20260524120000_add_english_columns_minigames.sql
+Migration: supabase/migrations/20260804162432_add_english_columns_minigames.sql
 Adds: statement_en/correction_en to minigame_true_false, event_name_en/description_en to minigame_chronological_order, valid_answers_en to minigame_emoji_movies.
 
 **Why:** Game UI was translated via l10n (.arb files) but minigame question/answer data was stored only in Spanish in Supabase. The `minigame_capitals` table likely uses flag emojis as keys so it may not need separate columns.
 
-**How to apply:** The migration SQL must still be run in the Supabase dashboard. After running it, populate the _en columns with English translations for all ~175 records (100 TF statements, 75 chronological events, plus emoji movie answers). Flutter code is done — it already reads the right column based on locale.
+**How to apply:** The English data is loaded by supabase/migrations/20260804164323_populate_english_minigame_data.sql. Both migrations are applied with the rest of `supabase/migrations` (see `supabase/README.md`). Flutter code is done — it already reads the right column based on locale.
 
 Flutter changes made:
 - game_service.dart: fetchMinigameTrueFalse/ChronologicalOrder/EmojiMovies now accept String locale, select both language columns, return the right one

@@ -71,7 +71,7 @@ class _LifeStealEffectState extends State<LifeStealEffect>
               children: [
                 // Capa de Flash Rojo
                 Container(
-                  color: Colors.red.withOpacity(_flashOpacity.value),
+                  color: Colors.red.withValues(alpha: _flashOpacity.value),
                 ),
                 
                 // Animación Central
@@ -91,12 +91,12 @@ class _LifeStealEffectState extends State<LifeStealEffect>
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.9),
+                              color: Colors.black.withValues(alpha: 0.9),
                               borderRadius: BorderRadius.circular(24),
-                              border: Border.all(color: Colors.redAccent.withOpacity(0.5), width: 2),
+                              border: Border.all(color: Colors.redAccent.withValues(alpha: 0.5), width: 2),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.redAccent.withOpacity(0.35),
+                                  color: Colors.redAccent.withValues(alpha: 0.35),
                                   blurRadius: 30,
                                   spreadRadius: 2,
                                 )

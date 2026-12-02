@@ -66,9 +66,9 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.05),
+                color: Colors.red.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.red.withOpacity(0.1)),
+                border: Border.all(color: Colors.red.withValues(alpha: 0.1)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,9 +93,9 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.05),
+                color: Colors.green.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.green.withOpacity(0.1)),
+                border: Border.all(color: Colors.green.withValues(alpha: 0.1)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,7 +117,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
             // Confirmation input
             Text(
               l10n.safeResetTypeToConfirm,
-              style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6), fontSize: 13),
+              style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6), fontSize: 13),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -133,9 +133,9 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
                         .textTheme
                         .displayLarge
                         ?.color
-                        ?.withOpacity(0.1)),
+                        ?.withValues(alpha: 0.1)),
                 filled: true,
-                fillColor: Theme.of(context).dividerColor.withOpacity(0.03),
+                fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.03),
                 prefixIcon: const Icon(Icons.security_rounded,
                     color: AppTheme.lGoldAction),
                 border: OutlineInputBorder(
@@ -143,7 +143,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
                   borderSide: BorderSide(
                     color: _canConfirm
                         ? Colors.green
-                        : Theme.of(context).dividerColor.withOpacity(0.1),
+                        : Theme.of(context).dividerColor.withValues(alpha: 0.1),
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
@@ -151,7 +151,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
                   borderSide: BorderSide(
                     color: _canConfirm
                         ? Colors.green
-                        : Theme.of(context).dividerColor.withOpacity(0.1),
+                        : Theme.of(context).dividerColor.withValues(alpha: 0.1),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
@@ -181,16 +181,16 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
                       .textTheme
                       .bodyMedium
                       ?.color
-                      ?.withOpacity(0.5))),
+                      ?.withValues(alpha: 0.5))),
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
             backgroundColor: _canConfirm
                 ? Colors.redAccent
-                : Theme.of(context).dividerColor.withOpacity(0.1),
+                : Theme.of(context).dividerColor.withValues(alpha: 0.1),
             foregroundColor: _canConfirm
                 ? Colors.white
-                : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.3),
+                : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.3),
             elevation: _canConfirm ? 4 : 0,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -213,7 +213,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
         children: [
           Icon(Icons.circle,
               size: 6,
-              color: (isRed ? Colors.red : Colors.green).withOpacity(0.5)),
+              color: (isRed ? Colors.red : Colors.green).withValues(alpha: 0.5)),
           const SizedBox(width: 8),
           Expanded(
             child: Text(text,
@@ -222,7 +222,7 @@ class _SafeResetConfirmDialogState extends State<SafeResetConfirmDialog> {
                         .textTheme
                         .bodyMedium
                         ?.color
-                        ?.withOpacity(0.7),
+                        ?.withValues(alpha: 0.7),
                     fontSize: 12)),
           ),
         ],

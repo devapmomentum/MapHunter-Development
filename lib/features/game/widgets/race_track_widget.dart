@@ -17,7 +17,6 @@ import '../../../l10n/app_localizations.dart';
 /// Implements tactical interactions following SOLID principles:
 /// - SRP: Widget only handles rendering, delegates logic to RaceLogicService
 /// - ISP: Power filtering based on target type (attack vs defense)
-/// - DIP: Uses PowerActionDispatcher for execution orchestration
 class RaceTrackWidget extends StatelessWidget {
   final List<Player> leaderboard;
   final String currentPlayerId;
@@ -42,13 +41,8 @@ class RaceTrackWidget extends StatelessWidget {
     final effectProvider = Provider.of<PowerEffectManager>(context);
     final gameProvider = Provider.of<GameProvider>(context);
 
-    final isDarkMode = true /* always dark UI */;
-    final Color currentText =
-        isDarkMode ? Colors.white : const Color(0xFF1A1A1D);
     final Color currentTextSec =
-        isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A);
-    final Color currentCard =
-        isDarkMode ? AppTheme.dSurface1 : AppTheme.lSurface1;
+        Colors.white70;
     final String? myGamePlayerId = playerProvider.currentPlayer?.gamePlayerId;
 
     // --- LOGIC LAYER (Service Use) ---
@@ -90,7 +84,7 @@ class RaceTrackWidget extends StatelessWidget {
           context: context,
           group: group,
         );
-        if (selected == null) return; // User dismissed
+        if (selected == null || !context.mounted) return;
         selectedRacer = selected;
       }
 
@@ -143,10 +137,10 @@ class RaceTrackWidget extends StatelessWidget {
       margin: EdgeInsets.symmetric(vertical: compact ? 4 : 8),
       padding: const EdgeInsets.all(4), // Espacio para el efecto de doble borde
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.03),
+        color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppTheme.secondaryPink.withOpacity(0.2),
+          color: AppTheme.secondaryPink.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -156,12 +150,12 @@ class RaceTrackWidget extends StatelessWidget {
           color: const Color(0xFF151517), // Solid Dark
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: AppTheme.secondaryPink.withOpacity(0.5),
+            color: AppTheme.secondaryPink.withValues(alpha: 0.5),
             width: 1.5,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -199,9 +193,9 @@ class RaceTrackWidget extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: AppTheme.dangerRed.withOpacity(0.1),
+                            color: AppTheme.dangerRed.withValues(alpha: 0.1),
                             border: Border.all(
-                                color: AppTheme.dangerRed.withOpacity(0.5)),
+                                color: AppTheme.dangerRed.withValues(alpha: 0.5)),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -298,7 +292,7 @@ class RaceTrackWidget extends StatelessWidget {
                               child: Text(AppLocalizations.of(context)!.startLine,
                                   style: TextStyle(
                                       fontSize: 8,
-                                      color: currentTextSec.withOpacity(0.5)))),
+                                      color: currentTextSec.withValues(alpha: 0.5)))),
 
                           // 3. Render View Models (Avatars)
                           ...raceView.racers.map((vm) => _RacerAvatarWidget(
@@ -342,7 +336,7 @@ class RaceTrackWidget extends StatelessWidget {
                       return Text(
                         translated,
                         style: TextStyle(
-                          color: currentTextSec.withOpacity(0.7),
+                          color: currentTextSec.withValues(alpha: 0.7),
                           fontSize: 10,
                           fontStyle: FontStyle.italic,
                         ),
@@ -359,7 +353,7 @@ class RaceTrackWidget extends StatelessWidget {
               Positioned.fill(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
+                    color: Colors.black.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Center(
@@ -476,7 +470,6 @@ class _RacerAvatarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = true /* always dark UI */;
     const Color currentText =
         Colors.white; // Explicitly white for that premium look
     const Color currentTextSec = Colors.white70; // Always white for consistency
@@ -533,8 +526,8 @@ class _RacerAvatarWidget extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: vm.isMe
-                              ? AppTheme.successGreen.withOpacity(0.5)
-                              : AppTheme.dangerRed.withOpacity(0.3),
+                              ? AppTheme.successGreen.withValues(alpha: 0.5)
+                              : AppTheme.dangerRed.withValues(alpha: 0.3),
                           width: 2,
                           strokeAlign: BorderSide.strokeAlignOutside,
                         ),
@@ -559,9 +552,9 @@ class _RacerAvatarWidget extends StatelessWidget {
                       boxShadow: [
                         BoxShadow(
                           color: isSelected
-                              ? Colors.red.withOpacity(0.5)
+                              ? Colors.red.withValues(alpha: 0.5)
                               : (vm.isMe
-                                  ? AppTheme.accentGold.withOpacity(0.3)
+                                  ? AppTheme.accentGold.withValues(alpha: 0.3)
                                   : Colors.black26),
                           blurRadius: (vm.isMe || isSelected) ? 8 : 4,
                           spreadRadius: 1,
@@ -573,9 +566,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                       child: Container(
                         color: vm.isMe
                             ? AppTheme.primaryPurple
-                            : (isDarkMode
-                                ? Colors.grey[800]
-                                : Colors.grey[200]),
+                            : (Colors.grey[800]),
                         child: Builder(
                           builder: (context) {
                             // 1. Prioridad: Avatar Local
@@ -613,9 +604,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                                         ? vm.data.label![0].toUpperCase()
                                         : '?',
                                     style: TextStyle(
-                                        color: isDarkMode
-                                            ? Colors.white
-                                            : const Color(0xFF1A1A1D),
+                                        color: Colors.white,
                                         fontSize: avatarSize * 0.4,
                                         fontWeight: FontWeight.bold),
                                   ),
@@ -630,9 +619,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                                     ? vm.data.label![0].toUpperCase()
                                     : '?',
                                 style: TextStyle(
-                                    color: isDarkMode
-                                        ? Colors.white
-                                        : const Color(0xFF1A1A1D),
+                                    color: Colors.white,
                                     fontSize: avatarSize * 0.4,
                                     fontWeight: FontWeight.bold),
                               ),
@@ -650,7 +637,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                       height: avatarSize,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.black.withOpacity(0.55),
+                        color: Colors.black.withValues(alpha: 0.55),
                       ),
                     ),
 
@@ -660,7 +647,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                       width: avatarSize,
                       height: avatarSize,
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
+                        color: Colors.black.withValues(alpha: 0.5),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(vm.statusIcon,
@@ -678,13 +665,13 @@ class _RacerAvatarWidget extends StatelessWidget {
                     ? Colors.red
                     : (vm.isMe
                         ? AppTheme.accentGold
-                        : Colors.black.withOpacity(
+                        : Colors.black.withValues(alpha: 
                             0.6)), // Semi-transparent black for others
                 border: Border.all(
                     color: isSelected || vm.isMe
                         ? Colors.transparent
                         : _getAvatarColor(vm.data.label ?? '')
-                            .withOpacity(0.5), // Match border with avatar ring
+                            .withValues(alpha: 0.5), // Match border with avatar ring
                     width: 1),
                 borderRadius: BorderRadius.circular(6),
               ),
@@ -783,7 +770,7 @@ class _LiveIndicatorState extends State<_LiveIndicator>
             borderRadius: BorderRadius.circular(8),
             boxShadow: [
               BoxShadow(
-                  color: const Color(0xFFE33E5D).withOpacity(0.4),
+                  color: const Color(0xFFE33E5D).withValues(alpha: 0.4),
                   blurRadius: 8)
             ]),
         child: Text(
@@ -803,14 +790,10 @@ class _LiveIndicatorState extends State<_LiveIndicator>
 class _PowerExecutedDialog extends StatefulWidget {
   final bool isAttack;
   final String targetName;
-  final String? customTitle;
-  final Color? customColor;
 
   const _PowerExecutedDialog({
     required this.isAttack,
     required this.targetName,
-    this.customTitle,
-    this.customColor,
   });
 
   @override
@@ -881,12 +864,11 @@ class _PowerExecutedDialogState extends State<_PowerExecutedDialog>
                   Material(
                     color: Colors.transparent,
                     child: Text(
-                      widget.customTitle ??
-                          (widget.isAttack
-                              ? AppLocalizations.of(context)!.attackSent
-                              : AppLocalizations.of(context)!.powerActivatedLabel),
-                      style: TextStyle(
-                        color: widget.customColor ?? AppTheme.accentGold,
+                      widget.isAttack
+                          ? AppLocalizations.of(context)!.attackSent
+                          : AppLocalizations.of(context)!.powerActivatedLabel,
+                      style: const TextStyle(
+                        color: AppTheme.accentGold,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2,

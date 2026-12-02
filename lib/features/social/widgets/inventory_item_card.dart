@@ -25,10 +25,7 @@ class InventoryItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = Provider.of<PlayerProvider>(context).isDarkMode;
-    const Color currentCard = AppTheme.dSurface1; // Reverted to dark theme
-    const Color currentText = Colors.white;
-    const Color currentTextSec = Colors.white70;
+    context.watch<PlayerProvider>();
 
     return Stack(
       children: [
@@ -36,10 +33,10 @@ class InventoryItemCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: AppTheme.primaryPurple.withOpacity(0.05),
+            color: AppTheme.primaryPurple.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: AppTheme.primaryPurple.withOpacity(0.2),
+              color: AppTheme.primaryPurple.withValues(alpha: 0.2),
               width: 1,
             ),
           ),
@@ -51,10 +48,10 @@ class InventoryItemCard extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF150826).withOpacity(0.7),
+                  color: const Color(0xFF150826).withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: AppTheme.primaryPurple.withOpacity(0.6),
+                    color: AppTheme.primaryPurple.withValues(alpha: 0.6),
                     width: 2,
                   ),
                 ),
@@ -70,15 +67,15 @@ class InventoryItemCard extends StatelessWidget {
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: AppTheme.primaryPurple.withOpacity(0.1),
+                            color: AppTheme.primaryPurple.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
-                              color: AppTheme.primaryPurple.withOpacity(0.4),
+                              color: AppTheme.primaryPurple.withValues(alpha: 0.4),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: AppTheme.primaryPurple.withOpacity(0.15),
+                                color: AppTheme.primaryPurple.withValues(alpha: 0.15),
                                 blurRadius: 8,
                               ),
                             ],
@@ -136,7 +133,7 @@ class InventoryItemCard extends StatelessWidget {
                         onPressed: (isActive || isDisabled) ? null : onUse,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: (isActive || isDisabled)
-                              ? Colors.grey.withOpacity(0.5) 
+                              ? Colors.grey.withValues(alpha: 0.5) 
                               : AppTheme.secondaryPink,
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -169,15 +166,15 @@ class InventoryItemCard extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0D0D0F).withOpacity(0.6),
+                    color: const Color(0xFF0D0D0F).withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.6),
+                      color: AppTheme.accentGold.withValues(alpha: 0.6),
                       width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.accentGold.withOpacity(0.2),
+                        color: AppTheme.accentGold.withValues(alpha: 0.2),
                         blurRadius: 6,
                       ),
                     ],

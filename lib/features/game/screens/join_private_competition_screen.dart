@@ -49,6 +49,9 @@ class _JoinPrivateCompetitionScreenState
     final value = raw.trim();
     if (value.toUpperCase().startsWith('EVENT:')) {
       final parts = value.split(':');
+      final isLegacyPinLabelFormat =
+          parts.length == 4 && parts[2].trim().toUpperCase() == 'PIN';
+      if (isLegacyPinLabelFormat) return parts[3].trim();
       if (parts.length >= 3) return parts[2].trim();
       if (parts.length == 2) return parts[1].trim();
     }
@@ -133,7 +136,7 @@ class _JoinPrivateCompetitionScreenState
         fit: StackFit.expand,
         children: [
           Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
-          Container(color: Colors.black.withOpacity(0.6)),
+          Container(color: Colors.black.withValues(alpha: 0.6)),
           SafeArea(
             child: Column(
               children: [
@@ -211,11 +214,11 @@ class _JoinPrivateCompetitionScreenState
                                   hintStyle:
                                       const TextStyle(color: Colors.white30),
                                   filled: true,
-                                  fillColor: Colors.black.withOpacity(0.3),
+                                  fillColor: Colors.black.withValues(alpha: 0.3),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
                                     borderSide: BorderSide(
-                                        color: Colors.white.withOpacity(0.2)),
+                                        color: Colors.white.withValues(alpha: 0.2)),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -268,7 +271,7 @@ class _JoinPrivateCompetitionScreenState
                           children: [
                             Expanded(
                                 child: Divider(
-                                    color: Colors.white.withOpacity(0.2))),
+                                    color: Colors.white.withValues(alpha: 0.2))),
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 12),
@@ -277,7 +280,7 @@ class _JoinPrivateCompetitionScreenState
                             ),
                             Expanded(
                                 child: Divider(
-                                    color: Colors.white.withOpacity(0.2))),
+                                    color: Colors.white.withValues(alpha: 0.2))),
                           ],
                         ),
                         const SizedBox(height: 18),
@@ -318,9 +321,9 @@ class _JoinPrivateCompetitionScreenState
           width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: const Color(0xFF0D0D0F).withOpacity(0.55),
+            color: const Color(0xFF0D0D0F).withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: _accent.withOpacity(0.35), width: 1.2),
+            border: Border.all(color: _accent.withValues(alpha: 0.35), width: 1.2),
           ),
           child: child,
         ),

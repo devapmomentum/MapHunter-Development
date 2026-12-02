@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../game/models/event.dart';
-import '../../../core/theme/app_theme.dart';
 import '../services/admin_service.dart';
 import '../../game/services/betting_service.dart';
 import 'package:provider/provider.dart';
@@ -12,8 +11,7 @@ import '../../../l10n/app_localizations.dart';
 class CompetitionFinancialsWidget extends StatefulWidget {
   final GameEvent event;
 
-  const CompetitionFinancialsWidget({Key? key, required this.event})
-      : super(key: key);
+  const CompetitionFinancialsWidget({super.key, required this.event});
 
   @override
   State<CompetitionFinancialsWidget> createState() =>
@@ -150,17 +148,17 @@ class _CompetitionFinancialsWidgetState
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      primaryColor.withOpacity(0.15),
+                      primaryColor.withValues(alpha: 0.15),
                       cardColor ?? Colors.white,
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: primaryColor.withOpacity(0.2)),
+                  border: Border.all(color: primaryColor.withValues(alpha: 0.2)),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -170,7 +168,7 @@ class _CompetitionFinancialsWidgetState
                   children: [
                     Text(
                       AppLocalizations.of(context)!.liveBetsPotTitle,
-                      style: TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12, letterSpacing: 1.5, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: textColor?.withValues(alpha: 0.6), fontSize: 12, letterSpacing: 1.5, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 10),
                     Row(
@@ -223,9 +221,9 @@ class _CompetitionFinancialsWidgetState
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.casino_outlined, color: textColor?.withOpacity(0.1), size: 48),
+                          Icon(Icons.casino_outlined, color: textColor?.withValues(alpha: 0.1), size: 48),
                           const SizedBox(height: 12),
-                          Text(AppLocalizations.of(context)!.noBetsYet, style: TextStyle(color: textColor?.withOpacity(0.3), fontSize: 16)),
+                          Text(AppLocalizations.of(context)!.noBetsYet, style: TextStyle(color: textColor?.withValues(alpha: 0.3), fontSize: 16)),
                         ],
                       ),
                     )
@@ -251,13 +249,13 @@ class _CompetitionFinancialsWidgetState
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: textColor?.withOpacity(0.4), size: 16),
+            Icon(icon, color: textColor?.withValues(alpha: 0.4), size: 16),
             const SizedBox(width: 4),
             Text(value, style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold)),
           ],
         ),
         const SizedBox(height: 2),
-        Text(label, style: TextStyle(color: textColor?.withOpacity(0.3), fontSize: 11)),
+        Text(label, style: TextStyle(color: textColor?.withValues(alpha: 0.3), fontSize: 11)),
       ],
     );
   }
@@ -275,7 +273,7 @@ class _CompetitionFinancialsWidgetState
       margin: const EdgeInsets.only(bottom: 8),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.05)),
+        side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
       ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -283,7 +281,7 @@ class _CompetitionFinancialsWidgetState
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
           leading: CircleAvatar(
-            backgroundColor: _getBettorColor(index).withOpacity(0.2),
+            backgroundColor: _getBettorColor(index).withValues(alpha: 0.2),
             radius: 20,
             child: Text(initial, style: TextStyle(color: _getBettorColor(index), fontWeight: FontWeight.bold)),
           ),
@@ -295,7 +293,7 @@ class _CompetitionFinancialsWidgetState
             children: [
               Text(
                 '${bettor.bets.length} ${AppLocalizations.of(context)!.betLabel}(s) · Total: ${bettor.totalBet} ',
-                style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12),
+                style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 12),
               ),
               const CoinImage(size: 12),
             ],
@@ -303,7 +301,7 @@ class _CompetitionFinancialsWidgetState
           trailing: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: primaryColor.withOpacity(0.1),
+              color: primaryColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -317,16 +315,16 @@ class _CompetitionFinancialsWidgetState
               ],
             ),
           ),
-          iconColor: textColor?.withOpacity(0.5),
-          collapsedIconColor: textColor?.withOpacity(0.3),
+          iconColor: textColor?.withValues(alpha: 0.5),
+          collapsedIconColor: textColor?.withValues(alpha: 0.3),
           children: [
-            Divider(color: Theme.of(context).dividerColor.withOpacity(0.1), height: 1),
+            Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.1), height: 1),
             const SizedBox(height: 8),
             Row(
               children: [
-                Icon(Icons.flag, color: textColor?.withOpacity(0.3), size: 14),
+                Icon(Icons.flag, color: textColor?.withValues(alpha: 0.3), size: 14),
                 const SizedBox(width: 6),
-                Text(AppLocalizations.of(context)!.betOnLabel, style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
+                Text(AppLocalizations.of(context)!.betOnLabel, style: TextStyle(color: textColor?.withValues(alpha: 0.4), fontSize: 12, fontWeight: FontWeight.w600)),
               ],
             ),
             const SizedBox(height: 8),
@@ -340,13 +338,13 @@ class _CompetitionFinancialsWidgetState
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor.withOpacity(0.03),
+                    color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.05)),
+                    border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.directions_run, color: primaryColor.withOpacity(0.7), size: 18),
+                      Icon(Icons.directions_run, color: primaryColor.withValues(alpha: 0.7), size: 18),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -359,7 +357,7 @@ class _CompetitionFinancialsWidgetState
                             if (createdAt != null)
                               Text(
                                 DateFormat('HH:mm:ss').format(createdAt),
-                                style: TextStyle(color: textColor?.withOpacity(0.3), fontSize: 11),
+                                style: TextStyle(color: textColor?.withValues(alpha: 0.3), fontSize: 11),
                               ),
                           ],
                         ),
@@ -468,21 +466,21 @@ class _CompetitionFinancialsWidgetState
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardTheme.color,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                      border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                     ),
                     child: Column(
                       children: [
-                        Icon(Icons.info_outline, color: primaryColor.withOpacity(0.5), size: 30),
+                        Icon(Icons.info_outline, color: primaryColor.withValues(alpha: 0.5), size: 30),
                         const SizedBox(height: 12),
                         Text(
                           AppLocalizations.of(context)!.distributionPendingDesc, 
-                          style: TextStyle(color: textColor?.withOpacity(0.8), fontWeight: FontWeight.bold),
+                          style: TextStyle(color: textColor?.withValues(alpha: 0.8), fontWeight: FontWeight.bold),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 8),
                         Text(
                           AppLocalizations.of(context)!.distributionInstructions,
-                          style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12),
+                          style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 12),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -495,12 +493,12 @@ class _CompetitionFinancialsWidgetState
                    final int totalEarned = prizeAmount + commission;
                    final bool isWinner = r['rank'] == 1;
                    return Card(
-                    color: isWinner ? const Color(0xFFD4AF37).withOpacity(0.08) : Theme.of(context).cardTheme.color,
+                    color: isWinner ? const Color(0xFFD4AF37).withValues(alpha: 0.08) : Theme.of(context).cardTheme.color,
                     elevation: 0,
                     margin: const EdgeInsets.only(bottom: 10),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
-                      side: BorderSide(color: isWinner ? const Color(0xFFD4AF37).withOpacity(0.3) : Theme.of(context).dividerColor.withOpacity(0.08)),
+                      side: BorderSide(color: isWinner ? const Color(0xFFD4AF37).withValues(alpha: 0.3) : Theme.of(context).dividerColor.withValues(alpha: 0.08)),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -517,7 +515,7 @@ class _CompetitionFinancialsWidgetState
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(r['name']?.toString() ?? AppLocalizations.of(context)!.unknownLabel, style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 15)),
-                                Text(AppLocalizations.of(context)!.positionLabel(r['rank'].toString()), style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
+                                Text(AppLocalizations.of(context)!.positionLabel(r['rank'].toString()), style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 12)),
                               ],
                             ),
                           ),
@@ -525,7 +523,7 @@ class _CompetitionFinancialsWidgetState
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               if (prizeAmount > 0) ...[
-                                Text(AppLocalizations.of(context)!.prizeLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                Text(AppLocalizations.of(context)!.prizeLabel, style: TextStyle(color: textColor?.withValues(alpha: 0.35), fontSize: 10)),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -536,7 +534,7 @@ class _CompetitionFinancialsWidgetState
                               ],
                               if (commission > 0) ...[
                                 const SizedBox(height: 4),
-                                Text(AppLocalizations.of(context)!.bettingCommissionLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                Text(AppLocalizations.of(context)!.bettingCommissionLabel, style: TextStyle(color: textColor?.withValues(alpha: 0.35), fontSize: 10)),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -546,17 +544,17 @@ class _CompetitionFinancialsWidgetState
                                 ),
                               ],
                               if (prizeAmount == 0 && commission == 0) ...[
-                                Text(AppLocalizations.of(context)!.prizeLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                Text(AppLocalizations.of(context)!.prizeLabel, style: TextStyle(color: textColor?.withValues(alpha: 0.35), fontSize: 10)),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text('0 ', style: TextStyle(color: textColor?.withOpacity(0.35), fontWeight: FontWeight.bold, fontSize: 15)),
+                                    Text('0 ', style: TextStyle(color: textColor?.withValues(alpha: 0.35), fontWeight: FontWeight.bold, fontSize: 15)),
                                     const CoinImage(size: 15),
                                   ],
                                 ),
                               ],
                               if (prizeAmount > 0 && commission > 0) ...[
-                                Divider(color: Theme.of(context).dividerColor.withOpacity(0.1), height: 8),
+                                Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.1), height: 8),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -571,10 +569,10 @@ class _CompetitionFinancialsWidgetState
                       ),
                     ),
                   );
-                  }).toList(),
+                  }),
                   
                const SizedBox(height: 30),
-               Divider(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+               Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                const SizedBox(height: 12),
                
                Text(AppLocalizations.of(context)!.bettingBreakdownTitle, style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold)),
@@ -586,7 +584,7 @@ class _CompetitionFinancialsWidgetState
                     child: Center(
                       child: Text(
                         AppLocalizations.of(context)!.noBetsInEvent,
-                        style: TextStyle(color: textColor?.withOpacity(0.35), fontStyle: FontStyle.italic),
+                        style: TextStyle(color: textColor?.withValues(alpha: 0.35), fontStyle: FontStyle.italic),
                       ),
                     ),
                   )
@@ -600,12 +598,12 @@ class _CompetitionFinancialsWidgetState
                     final String initial = bettorName.isNotEmpty ? bettorName[0].toUpperCase() : '?';
                     
                     return Card(
-                      color: isWinner ? Colors.green.withOpacity(0.05) : Theme.of(context).cardTheme.color,
+                      color: isWinner ? Colors.green.withValues(alpha: 0.05) : Theme.of(context).cardTheme.color,
                       elevation: 0,
                       margin: const EdgeInsets.only(bottom: 10),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: isWinner ? Colors.green.withOpacity(0.3) : Theme.of(context).dividerColor.withOpacity(0.08)),
+                        side: BorderSide(color: isWinner ? Colors.green.withValues(alpha: 0.3) : Theme.of(context).dividerColor.withValues(alpha: 0.08)),
                       ),
                       child: Theme(
                         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -613,8 +611,8 @@ class _CompetitionFinancialsWidgetState
                           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                           childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
                           leading: CircleAvatar(
-                            backgroundColor: isWinner ? Colors.green.withOpacity(0.2) : Theme.of(context).dividerColor.withOpacity(0.1),
-                            child: Text(initial, style: TextStyle(color: isWinner ? Colors.green : textColor?.withOpacity(0.6), fontWeight: FontWeight.bold)),
+                            backgroundColor: isWinner ? Colors.green.withValues(alpha: 0.2) : Theme.of(context).dividerColor.withValues(alpha: 0.1),
+                            child: Text(initial, style: TextStyle(color: isWinner ? Colors.green : textColor?.withValues(alpha: 0.6), fontWeight: FontWeight.bold)),
                           ),
                           title: Row(
                             children: [
@@ -625,7 +623,7 @@ class _CompetitionFinancialsWidgetState
                               ],
                             ],
                           ),
-                          subtitle: Text('${b['bets_count']} ${AppLocalizations.of(context)!.betLabel}(s)', style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
+                          subtitle: Text('${b['bets_count']} ${AppLocalizations.of(context)!.betLabel}(s)', style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 12)),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -633,11 +631,11 @@ class _CompetitionFinancialsWidgetState
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                    Text(AppLocalizations.of(context)!.betAmountLabelShort, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                    Text(AppLocalizations.of(context)!.betAmountLabelShort, style: TextStyle(color: textColor?.withValues(alpha: 0.35), fontSize: 10)),
                                      Row(
                                        mainAxisSize: MainAxisSize.min,
                                        children: [
-                                         Text('$totalBet ', style: TextStyle(color: textColor?.withOpacity(0.7), fontSize: 13)),
+                                         Text('$totalBet ', style: TextStyle(color: textColor?.withValues(alpha: 0.7), fontSize: 13)),
                                          const CoinImage(size: 12),
                                        ],
                                      ),
@@ -648,14 +646,14 @@ class _CompetitionFinancialsWidgetState
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                    Text(AppLocalizations.of(context)!.earningsLabel, style: TextStyle(color: textColor?.withOpacity(0.35), fontSize: 10)),
+                                    Text(AppLocalizations.of(context)!.earningsLabel, style: TextStyle(color: textColor?.withValues(alpha: 0.35), fontSize: 10)),
                                      Row(
                                        mainAxisSize: MainAxisSize.min,
                                        children: [
                                          Text(
                                            totalWon > 0 ? '+$totalWon ' : '0 ', 
                                            style: TextStyle(
-                                             color: totalWon > 0 ? Colors.green : textColor?.withOpacity(0.35), 
+                                             color: totalWon > 0 ? Colors.green : textColor?.withValues(alpha: 0.35), 
                                              fontWeight: FontWeight.bold,
                                              fontSize: 15
                                            )
@@ -667,16 +665,16 @@ class _CompetitionFinancialsWidgetState
                               ),
                             ],
                           ),
-                          iconColor: textColor?.withOpacity(0.5),
-                          collapsedIconColor: textColor?.withOpacity(0.3),
+                          iconColor: textColor?.withValues(alpha: 0.5),
+                          collapsedIconColor: textColor?.withValues(alpha: 0.3),
                           children: [
-                            Divider(color: Theme.of(context).dividerColor.withOpacity(0.1), height: 1),
+                            Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.1), height: 1),
                             const SizedBox(height: 8),
                             Row(
                               children: [
-                                Icon(Icons.flag, color: textColor?.withOpacity(0.3), size: 14),
+                                Icon(Icons.flag, color: textColor?.withValues(alpha: 0.3), size: 14),
                                 const SizedBox(width: 6),
-                                Text(AppLocalizations.of(context)!.betOnLabel, style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12, fontWeight: FontWeight.w600)),
+                                Text(AppLocalizations.of(context)!.betOnLabel, style: TextStyle(color: textColor?.withValues(alpha: 0.4), fontSize: 12, fontWeight: FontWeight.w600)),
                               ],
                             ),
                             const SizedBox(height: 8),
@@ -690,15 +688,15 @@ class _CompetitionFinancialsWidgetState
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                   decoration: BoxDecoration(
-                                    color: won ? Colors.green.withOpacity(0.05) : Theme.of(context).dividerColor.withOpacity(0.02),
+                                    color: won ? Colors.green.withValues(alpha: 0.05) : Theme.of(context).dividerColor.withValues(alpha: 0.02),
                                     borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(color: won ? Colors.green.withOpacity(0.2) : Theme.of(context).dividerColor.withOpacity(0.05)),
+                                    border: Border.all(color: won ? Colors.green.withValues(alpha: 0.2) : Theme.of(context).dividerColor.withValues(alpha: 0.05)),
                                   ),
                                   child: Row(
                                     children: [
                                       Icon(
                                         won ? Icons.emoji_events : Icons.directions_run,
-                                        color: won ? Colors.green : primaryColor.withOpacity(0.6),
+                                        color: won ? Colors.green : primaryColor.withValues(alpha: 0.6),
                                         size: 18,
                                       ),
                                       const SizedBox(width: 10),
@@ -722,7 +720,7 @@ class _CompetitionFinancialsWidgetState
                                       Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                         decoration: BoxDecoration(
-                                          color: won ? Colors.green.withOpacity(0.1) : Colors.red.withOpacity(0.1),
+                                          color: won ? Colors.green.withValues(alpha: 0.1) : Colors.red.withValues(alpha: 0.1),
                                           borderRadius: BorderRadius.circular(10),
                                         ),
                                           child: Text(
@@ -743,7 +741,7 @@ class _CompetitionFinancialsWidgetState
                         ),
                       ),
                     );
-                 }).toList(),
+                 }),
                  
                const SizedBox(height: 50),
              ],
@@ -762,10 +760,10 @@ class _CompetitionFinancialsWidgetState
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -777,13 +775,13 @@ class _CompetitionFinancialsWidgetState
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: color, size: 22),
           ),
           const SizedBox(height: 14),
-          Text(title, style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 0.5)),
+          Text(title, style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 0.5)),
           const SizedBox(height: 6),
           Row(
             children: [
@@ -806,14 +804,13 @@ class _BettorGroup {
   final String userId;
   final String name;
   final String? avatarId;
-  int totalBet;
+  int totalBet = 0;
   final List<Map<String, dynamic>> bets;
 
   _BettorGroup({
     required this.userId,
     required this.name,
     this.avatarId,
-    this.totalBet = 0,
     List<Map<String, dynamic>>? bets,
   }) : bets = bets ?? [];
 }

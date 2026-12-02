@@ -1,19 +1,15 @@
 import 'dart:ui';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/page_transitions.dart';
 import '../../../shared/models/player.dart';
 import '../../auth/providers/player_provider.dart';
-import '../models/clue.dart';
 import '../models/scenario.dart';
 import '../providers/tutorial_provider.dart';
 import 'puzzle_screen.dart';
 import 'game_mode_selector_screen.dart';
-import '../../../shared/widgets/sabotage_overlay.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../social/widgets/leaderboard_card.dart';
 import '../widgets/effects/freeze_effect.dart';
 import '../widgets/effects/shield_badge.dart';
@@ -51,6 +47,13 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
   }
 
   @override
+  void dispose() {
+    _pageController.dispose();
+    _scenarioPageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => TutorialStateProvider(),
@@ -77,7 +80,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   child: Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
                 ),
                 Positioned.fill(
-                  child: Container(color: Colors.black.withOpacity(0.7)),
+                  child: Container(color: Colors.black.withValues(alpha: 0.7)),
                 ),
                 // Animación de nebulosa eliminada por solicitud
 
@@ -125,7 +128,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
             child: Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
           ),
           Positioned.fill(
-            child: Container(color: Colors.black.withOpacity(0.6)),
+            child: Container(color: Colors.black.withValues(alpha: 0.6)),
           ),
 
           // Fondo Animado Cyberpunk eliminado
@@ -241,7 +244,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: isActive ? activeColor : Colors.white.withOpacity(0.1),
+        color: isActive ? activeColor : Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: isActive ? activeColor : Colors.white24),
       ),
@@ -265,7 +268,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.5),
+              color: Colors.black.withValues(alpha: 0.5),
               blurRadius: 20,
               spreadRadius: 5,
             )
@@ -294,7 +297,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, Colors.black.withOpacity(0.9)],
+                      colors: [Colors.transparent, Colors.black.withValues(alpha: 0.9)],
                     ),
                   ),
                 ),
@@ -309,7 +312,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppTheme.accentGold.withOpacity(0.9), // Gold color for training
+                      color: AppTheme.accentGold.withValues(alpha: 0.9), // Gold color for training
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
@@ -395,7 +398,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.6),
+        color: Colors.black.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white10),
       ),
@@ -447,7 +450,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
       padding: EdgeInsets.fromLTRB(65, MediaQuery.of(context).padding.top + 12, 20, 20),
       decoration: BoxDecoration(
         color: const Color(0xFF151517),
-        border: Border(bottom: BorderSide(color: AppTheme.accentGold.withOpacity(0.3))),
+        border: Border(bottom: BorderSide(color: AppTheme.accentGold.withValues(alpha: 0.3))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -478,9 +481,9 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.05),
+              color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.accentGold.withOpacity(0.5)),
+              border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -555,12 +558,12 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.3), width: 1.5),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.05),
+            color: color.withValues(alpha: 0.05),
             blurRadius: 10,
             spreadRadius: 2,
           ),
@@ -580,7 +583,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                     width: 50,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.2),
+                      color: color.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Center(
@@ -618,9 +621,9 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.3),
+                      color: color.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: color.withOpacity(0.5)),
+                      border: Border.all(color: color.withValues(alpha: 0.5)),
                     ),
                     child: Text(
                       AppLocalizations.of(context)!.use,
@@ -656,7 +659,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                 margin: const EdgeInsets.only(top: 20, bottom: 24),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: Colors.white10),
                 ),
@@ -778,12 +781,12 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [color.withOpacity(0.45), color.withOpacity(0.12)],
+              colors: [color.withValues(alpha: 0.45), color.withValues(alpha: 0.12)],
             ),
             border: Border(
               top: BorderSide(color: color, width: 2),
-              left: BorderSide(color: color.withOpacity(0.3), width: 0.5),
-              right: BorderSide(color: color.withOpacity(0.3), width: 0.5),
+              left: BorderSide(color: color.withValues(alpha: 0.3), width: 0.5),
+              right: BorderSide(color: color.withValues(alpha: 0.3), width: 0.5),
             ),
           ),
           child: Align(
@@ -796,8 +799,8 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   fontSize: 56,
                   fontWeight: FontWeight.w900,
                   height: 0.8,
-                  color: color.withOpacity(0.7),
-                  shadows: [Shadow(color: Colors.black.withOpacity(0.5), blurRadius: 4)],
+                  color: color.withValues(alpha: 0.7),
+                  shadows: [Shadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 4)],
                 ),
               ),
             ),
@@ -895,12 +898,12 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.8),
+              color: Colors.black.withValues(alpha: 0.8),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.accentGold.withOpacity(0.6), width: 2),
+              border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.6), width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.accentGold.withOpacity(0.2),
+                  color: AppTheme.accentGold.withValues(alpha: 0.2),
                   blurRadius: 15,
                   spreadRadius: 2,
                 ),
@@ -931,7 +934,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                     Expanded(
                       child: Container(
                         height: 1,
-                        color: AppTheme.accentGold.withOpacity(0.3),
+                        color: AppTheme.accentGold.withValues(alpha: 0.3),
                       ),
                     ),
                   ],
@@ -1011,12 +1014,12 @@ class _LaurelWreathPainter extends CustomPainter {
     final radius = (size.width / 2) - 2;
 
     final stemPaint = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.8;
 
     final leafPaint = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.fill;
 
     final rect = Rect.fromCircle(center: center, radius: radius * 0.68);
@@ -1080,21 +1083,21 @@ class CyberRingButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             width: 1.0,
           ),
         ),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             border: Border.all(
-              color: color.withOpacity(0.6),
+              color: color.withValues(alpha: 0.6),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 blurRadius: 8,
               ),
             ],

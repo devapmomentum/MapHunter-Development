@@ -54,7 +54,7 @@ class _MerchandiseStoreScreenState extends State<MerchandiseStoreScreen> {
           ),
           // Consistent 0.6 opacity overlay (same as scenarios screen)
           Positioned.fill(
-            child: Container(color: Colors.black.withOpacity(0.6)),
+            child: Container(color: Colors.black.withValues(alpha: 0.6)),
           ),
           Scaffold(
             backgroundColor: Colors.transparent,
@@ -104,7 +104,7 @@ class _MerchandiseStoreScreenState extends State<MerchandiseStoreScreen> {
   Widget _buildSidebarContent(BuildContext context, MerchandiseProvider provider) {
     return Container(
       width: 260,
-      color: const Color(0xFF151517).withOpacity(0.95),
+      color: const Color(0xFF151517).withValues(alpha: 0.95),
       child: Column(
         children: [
           const SizedBox(height: 60),
@@ -135,11 +135,11 @@ class _MerchandiseStoreScreenState extends State<MerchandiseStoreScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                     decoration: BoxDecoration(
                       gradient: isSelected ? LinearGradient(
-                        colors: [AppTheme.accentGold.withOpacity(0.2), Colors.transparent],
+                        colors: [AppTheme.accentGold.withValues(alpha: 0.2), Colors.transparent],
                       ) : null,
-                      color: isSelected ? Colors.white.withOpacity(0.02) : Colors.transparent,
+                      color: isSelected ? Colors.white.withValues(alpha: 0.02) : Colors.transparent,
                       borderRadius: BorderRadius.circular(12),
-                      border: isSelected ? Border.all(color: AppTheme.accentGold.withOpacity(0.3)) : null,
+                      border: isSelected ? Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)) : null,
                     ),
                     child: Text(
                       cat == 'Todos' || cat == 'All' ? AppLocalizations.of(context)!.merchandiseAllCategory.toUpperCase() : cat.toUpperCase(),
@@ -164,9 +164,9 @@ class _MerchandiseStoreScreenState extends State<MerchandiseStoreScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -262,10 +262,10 @@ class _StoreItemCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: AppTheme.primaryPurple.withOpacity(0.05),
+            color: AppTheme.primaryPurple.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: AppTheme.primaryPurple.withOpacity(0.2),
+              color: AppTheme.primaryPurple.withValues(alpha: 0.2),
               width: 1,
             ),
           ),
@@ -276,10 +276,10 @@ class _StoreItemCard extends StatelessWidget {
               filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFF150826).withOpacity(0.7),
+                  color: const Color(0xFF150826).withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: AppTheme.primaryPurple.withOpacity(0.6),
+                    color: AppTheme.primaryPurple.withValues(alpha: 0.6),
                     width: 2,
                   ),
                 ),
@@ -292,7 +292,7 @@ class _StoreItemCard extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
                         child: Container(
-                          color: Colors.black.withOpacity(0.3),
+                          color: Colors.black.withValues(alpha: 0.3),
                           child: item.imageUrl != null
                               ? Image.network(
                                   item.imageUrl!,
@@ -323,9 +323,9 @@ class _StoreItemCard extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: AppTheme.accentGold.withOpacity(0.15),
+                                color: AppTheme.accentGold.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: AppTheme.accentGold.withOpacity(0.4), width: 0.5),
+                                border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.4), width: 0.5),
                               ),
                               child: Text(
                                 item.category.toUpperCase(),
@@ -413,7 +413,7 @@ class _StoreItemCard extends StatelessWidget {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: canAfford
                                       ? AppTheme.accentGold
-                                      : Colors.grey.withOpacity(0.3),
+                                      : Colors.grey.withValues(alpha: 0.3),
                                   foregroundColor: Colors.black,
                                   padding: EdgeInsets.zero,
                                   shape: RoundedRectangleBorder(
@@ -462,10 +462,10 @@ class _StoreItemCard extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0D0D0F).withOpacity(0.6),
+                  color: const Color(0xFF0D0D0F).withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: AppTheme.accentGold.withOpacity(0.6),
+                    color: AppTheme.accentGold.withValues(alpha: 0.6),
                     width: 1,
                   ),
                 ),
@@ -507,7 +507,7 @@ class _StoreItemCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.05),
+                color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -548,6 +548,7 @@ class _StoreItemCard extends StatelessWidget {
 
     if (confirmed == true && context.mounted) {
       final messenger = ScaffoldMessenger.of(context);
+      final l10n = AppLocalizations.of(context)!;
       final success = await context.read<MerchandiseProvider>().redeemItem(item.id);
       
       if (success) {
@@ -557,7 +558,7 @@ class _StoreItemCard extends StatelessWidget {
             backgroundColor: Colors.green,
             duration: Duration(seconds: 4),
             content: Text(
-              AppLocalizations.of(context)!.redemptionSentMessage,
+              l10n.redemptionSentMessage,
               style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             ),
           ),

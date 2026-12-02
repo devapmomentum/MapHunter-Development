@@ -72,7 +72,7 @@ class _GlitchTextState extends State<GlitchText> with SingleTickerProviderStateM
                 style: TextStyle(
                   fontSize: widget.fontSize,
                   fontWeight: FontWeight.w900,
-                  color: const Color(0xFF00FFFF).withOpacity(0.6),
+                  color: const Color(0xFF00FFFF).withValues(alpha: 0.6),
                   letterSpacing: 1,
                   height: 1.0,
                 ),
@@ -86,7 +86,7 @@ class _GlitchTextState extends State<GlitchText> with SingleTickerProviderStateM
                 style: TextStyle(
                   fontSize: widget.fontSize,
                   fontWeight: FontWeight.w900,
-                  color: const Color(0xFFFF00FF).withOpacity(0.6),
+                  color: const Color(0xFFFF00FF).withValues(alpha: 0.6),
                   letterSpacing: 1,
                   height: 1.0,
                 ),

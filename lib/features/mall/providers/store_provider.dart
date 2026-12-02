@@ -45,7 +45,7 @@ class StoreProvider extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Error creating store: $e');
-      throw e;
+      rethrow;
     } finally {
       _isLoading = false;
       notifyListeners();

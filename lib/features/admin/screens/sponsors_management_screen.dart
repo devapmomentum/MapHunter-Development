@@ -54,11 +54,11 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
             style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
         content: Text(
           AppLocalizations.of(context)!.adminDeleteSponsorConfirm(sponsor.name),
-          style: TextStyle(color: textColor?.withOpacity(0.7))),
+          style: TextStyle(color: textColor?.withValues(alpha: 0.7))),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(AppLocalizations.of(context)!.cancelLabel, style: TextStyle(color: textColor?.withOpacity(0.6))),
+            child: Text(AppLocalizations.of(context)!.cancelLabel, style: TextStyle(color: textColor?.withValues(alpha: 0.6))),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -92,7 +92,6 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
   @override
   Widget build(BuildContext context) {
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
-    final primaryColor = Theme.of(context).primaryColor;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -150,12 +149,12 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
                             children: [
                               Icon(Icons.business_center_outlined,
                                   size: 64,
-                                  color: textColor?.withOpacity(0.2)),
+                                  color: textColor?.withValues(alpha: 0.2)),
                               const SizedBox(height: 16),
                               Text(
                                 AppLocalizations.of(context)!.noSponsorsRegistered,
                                 style: TextStyle(
-                                    color: textColor?.withOpacity(0.5), fontSize: 18),
+                                    color: textColor?.withValues(alpha: 0.5), fontSize: 18),
                               ),
                             ],
                           ),
@@ -179,7 +178,6 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
 
   Widget _buildSponsorCard(Sponsor sponsor) {
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
-    final primaryColor = Theme.of(context).primaryColor;
     final cardColor = Theme.of(context).cardTheme.color;
 
     Color planColor;
@@ -204,8 +202,8 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
             color: sponsor.isActive
-                ? AppTheme.lGoldAction.withOpacity(0.3)
-                : Theme.of(context).dividerColor.withOpacity(0.05)),
+                ? AppTheme.lGoldAction.withValues(alpha: 0.3)
+                : Theme.of(context).dividerColor.withValues(alpha: 0.05)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -217,7 +215,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
               width: 50,
               height: 50,
               decoration: BoxDecoration(
-                color: Theme.of(context).dividerColor.withOpacity(0.05),
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(10),
                 image: sponsor.logoUrl != null
                     ? DecorationImage(
@@ -225,7 +223,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
                     : null,
               ),
               child: sponsor.logoUrl == null
-                  ? Icon(Icons.business, color: textColor?.withOpacity(0.25))
+                  ? Icon(Icons.business, color: textColor?.withValues(alpha: 0.25))
                   : null,
             ),
             const SizedBox(width: 12),
@@ -254,7 +252,7 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                           decoration: BoxDecoration(
-                            color: AppTheme.successGreen.withOpacity(0.1),
+                            color: AppTheme.successGreen.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(AppLocalizations.of(context)!.activeLabel,
@@ -270,9 +268,9 @@ class _SponsorsManagementScreenState extends State<SponsorsManagementScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                     decoration: BoxDecoration(
-                      color: planColor.withOpacity(0.1),
+                      color: planColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: planColor.withOpacity(0.3)),
+                      border: Border.all(color: planColor.withValues(alpha: 0.3)),
                     ),
                     child: Text(
                       sponsor.planType.toUpperCase(),

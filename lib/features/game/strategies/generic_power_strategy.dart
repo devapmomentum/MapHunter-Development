@@ -4,8 +4,6 @@ import '../providers/power_effect_provider.dart';
 import 'power_strategy.dart';
 import 'power_response.dart';
 
-import 'spectator_helper.dart';
-
 class GenericPowerStrategy implements PowerStrategy {
   final SupabaseClient _supabase;
   final String _slug;

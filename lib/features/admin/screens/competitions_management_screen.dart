@@ -210,7 +210,7 @@ class _CompetitionsManagementScreenState
                         : double.infinity,
                   ),
                   child: DropdownButtonFormField<String>(
-                    value: _selectedTypeFilter,
+                    initialValue: _selectedTypeFilter,
                     dropdownColor: Theme.of(context).cardTheme.color,
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyLarge?.color),
@@ -221,7 +221,7 @@ class _CompetitionsManagementScreenState
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.7)),
+                              ?.withValues(alpha: 0.7)),
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                     ),
@@ -264,13 +264,13 @@ class _CompetitionsManagementScreenState
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.5)),
+                              ?.withValues(alpha: 0.5)),
                       prefixIcon: Icon(Icons.search,
                           color: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.5)),
+                              ?.withValues(alpha: 0.5)),
                       filled: true,
                       fillColor: Theme.of(context).cardTheme.color,
                       contentPadding: const EdgeInsets.symmetric(
@@ -282,7 +282,7 @@ class _CompetitionsManagementScreenState
                                       .textTheme
                                       .bodyMedium
                                       ?.color
-                                      ?.withOpacity(0.5)),
+                                      ?.withValues(alpha: 0.5)),
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() => _searchQuery = '');
@@ -310,7 +310,7 @@ class _CompetitionsManagementScreenState
                                     .textTheme
                                     .bodyMedium
                                     ?.color
-                                    ?.withOpacity(0.3)),
+                                    ?.withValues(alpha: 0.3)),
                             const SizedBox(height: 16),
                             Text(
                               AppLocalizations.of(context)!.adminNoCompetitionsFound,
@@ -319,7 +319,7 @@ class _CompetitionsManagementScreenState
                                       .textTheme
                                       .bodyMedium
                                       ?.color
-                                      ?.withOpacity(0.7),
+                                      ?.withValues(alpha: 0.7),
                                   fontSize: 18),
                             ),
                           ],
@@ -342,7 +342,7 @@ class _CompetitionsManagementScreenState
                                 ListTile(
                                   contentPadding: const EdgeInsets.all(20),
                                   leading: Hero(
-                                    tag: 'event_${event.id}_${index}',
+                                    tag: 'event_${event.id}_$index',
                                     child: Container(
                                       width: 60,
                                       height: 60,
@@ -356,7 +356,7 @@ class _CompetitionsManagementScreenState
                                               )
                                             : null,
                                         color: AppTheme.lGoldAction
-                                            .withOpacity(0.12),
+                                            .withValues(alpha: 0.12),
                                       ),
                                       child: event.imageUrl.isEmpty
                                           ? const Icon(
@@ -394,18 +394,17 @@ class _CompetitionsManagementScreenState
                                                     .textTheme
                                                     .bodyMedium
                                                     ?.color
-                                                    ?.withOpacity(0.6)),
+                                                    ?.withValues(alpha: 0.6)),
                                             const SizedBox(width: 4),
                                             Expanded(
                                               child: Text(
-                                                event.locationName ??
-                                                    AppLocalizations.of(context)!.adminNoLocation,
+                                                event.locationName,
                                                   style: TextStyle(
                                                       color: Theme.of(context)
                                                           .textTheme
                                                           .bodyMedium
                                                           ?.color
-                                                          ?.withOpacity(0.6)),
+                                                          ?.withValues(alpha: 0.6)),
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -428,7 +427,7 @@ class _CompetitionsManagementScreenState
                                                         .textTheme
                                                         .bodyMedium
                                                         ?.color
-                                                        ?.withOpacity(0.6)),
+                                                        ?.withValues(alpha: 0.6)),
                                                 const SizedBox(width: 4),
                                                 Text(
                                                   event.date
@@ -439,22 +438,20 @@ class _CompetitionsManagementScreenState
                                                           .textTheme
                                                           .bodyMedium
                                                           ?.color
-                                                          ?.withOpacity(0.6)),
+                                                          ?.withValues(alpha: 0.6)),
                                                 ),
                                               ],
                                             ),
-                                            if (event.latitude != null &&
-                                                event.longitude != null)
-                                              Text(
-                                                '(${event.latitude.toStringAsFixed(4)}, ${event.longitude.toStringAsFixed(4)})',
-                                                  style: TextStyle(
-                                                      color: Theme.of(context)
-                                                          .textTheme
-                                                          .bodyMedium
-                                                          ?.color
-                                                          ?.withOpacity(0.4),
-                                                      fontSize: 12),
-                                              ),
+                                            Text(
+                                              '(${event.latitude.toStringAsFixed(4)}, ${event.longitude.toStringAsFixed(4)})',
+                                                style: TextStyle(
+                                                    color: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyMedium
+                                                        ?.color
+                                                        ?.withValues(alpha: 0.4),
+                                                    fontSize: 12),
+                                            ),
                                           ],
                                         ),
                                       ],
@@ -475,7 +472,7 @@ class _CompetitionsManagementScreenState
                                         .textTheme
                                         .bodyMedium
                                         ?.color
-                                        ?.withOpacity(0.04),
+                                        ?.withValues(alpha: 0.04),
                                     borderRadius: const BorderRadius.vertical(
                                         bottom: Radius.circular(16)),
                                   ),
@@ -504,7 +501,7 @@ class _CompetitionsManagementScreenState
                                       foregroundColor: AppTheme.lGoldAction,
                                       side: BorderSide(
                                           color: AppTheme.lGoldAction
-                                              .withOpacity(0.5),
+                                              .withValues(alpha: 0.5),
                                           width: 1),
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 12),
@@ -532,10 +529,10 @@ class _CompetitionsManagementScreenState
     final backgroundColor =
         isActive ? activeColor : Theme.of(context).cardTheme.color;
     final borderColor =
-        isActive ? activeColor : Theme.of(context).dividerColor.withOpacity(0.1);
+        isActive ? activeColor : Theme.of(context).dividerColor.withValues(alpha: 0.1);
     final labelColor = isActive
         ? textColor
-        : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7);
+        : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7);
     final fontWeight = isActive ? FontWeight.bold : FontWeight.normal;
 
     return GestureDetector(

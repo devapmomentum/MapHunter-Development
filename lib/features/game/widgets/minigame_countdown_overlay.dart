@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -155,7 +154,7 @@ class _MinigameCountdownOverlayState extends State<MinigameCountdownOverlay>
                                 color: (_counter == 0
                                         ? AppTheme.successGreen
                                         : AppTheme.accentGold)
-                                    .withOpacity(0.5),
+                                    .withValues(alpha: 0.5),
                                 blurRadius: 30,
                               ),
                             ],

@@ -9,13 +9,11 @@ import 'event_creation_screen.dart';
 import '../providers/event_creation_provider.dart';
 import 'competitions_management_screen.dart';
 import 'user_management_screen.dart';
-import 'admin_login_screen.dart';
 import 'clover_plans_management_screen.dart';
 import 'withdrawal_plans_management_screen.dart';
 import 'global_game_requests_screen.dart';
 import 'global_config_screen.dart';
 import '../../auth/screens/login_screen.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
 import 'minigames/sequence_config_screen.dart';
 import 'minigames/drink_mixer_config_screen.dart';
 import 'audit_logs_screen.dart';
@@ -245,7 +243,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     color: Theme.of(context).cardTheme.color,
                     border: Border(
                       bottom: BorderSide(
-                        color: goldActionColor.withOpacity(isDark ? 0.2 : 0.12),
+                        color: goldActionColor.withValues(alpha: isDark ? 0.2 : 0.12),
                         width: 1,
                       ),
                     ),
@@ -258,7 +256,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: goldActionColor.withOpacity(isDark ? 0.22 : 0.12),
+                              color: goldActionColor.withValues(alpha: isDark ? 0.22 : 0.12),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(Icons.admin_panel_settings,
@@ -310,9 +308,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     onChanged: (value) {
                                       playerProvider.toggleDarkMode(value);
                                     },
-                                    activeColor: goldActionColor,
+                                    activeThumbColor: const {
+                                      TargetPlatform.iOS,
+                                      TargetPlatform.macOS,
+                                    }.contains(Theme.of(context).platform)
+                                        ? null
+                                        : goldActionColor,
                                     activeTrackColor:
-                                        goldActionColor.withOpacity(0.35),
+                                        goldActionColor.withValues(alpha: 0.35),
                                   ),
                                 ],
                               ),
@@ -393,13 +396,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     color: Theme.of(context).cardTheme.color,
                     border: Border(
                       bottom: BorderSide(
-                        color: goldActionColor.withOpacity(isDark ? 0.22 : 0.15),
+                        color: goldActionColor.withValues(alpha: isDark ? 0.22 : 0.15),
                         width: 1,
                       ),
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(isDark ? 0.3 : 0.04),
+                        color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.04),
                         offset: const Offset(0, 2),
                         blurRadius: 4,
                       ),
@@ -425,12 +428,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? goldActionColor.withOpacity(0.12)
+                                ? goldActionColor.withValues(alpha: 0.12)
                                 : Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
                                 color: isSelected
-                                    ? goldActionColor.withOpacity(0.4)
+                                    ? goldActionColor.withValues(alpha: 0.4)
                                     : Colors.transparent),
                           ),
                           child: Row(
@@ -440,7 +443,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 size: 18,
                                 color: isSelected
                                     ? goldActionColor
-                                    : goldTextColor.withOpacity(0.6),
+                                    : goldTextColor.withValues(alpha: 0.6),
                               ),
                               const SizedBox(width: 8),
                               Text(
@@ -448,7 +451,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 style: TextStyle(
                                   color: isSelected
                                       ? goldTextColor
-                                      : goldTextColor.withOpacity(0.7),
+                                      : goldTextColor.withValues(alpha: 0.7),
                                   fontWeight: isSelected
                                       ? FontWeight.bold
                                       : FontWeight.w500,
@@ -671,14 +674,14 @@ class _MinigamesListView extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.05)),
+                    side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
                   ),
                   child: ListTile(
                     contentPadding: const EdgeInsets.all(20),
                     leading: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: (mg['color'] as Color).withOpacity(0.1),
+                        color: (mg['color'] as Color).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(mg['icon'], color: mg['color']),
@@ -734,7 +737,7 @@ class _SummaryCard extends StatelessWidget {
             border: Border(left: BorderSide(color: color, width: 4)),
             boxShadow: [
               BoxShadow(
-                  color: color.withOpacity(isDark ? 0.2 : 0.08),
+                  color: color.withValues(alpha: isDark ? 0.2 : 0.08),
                   blurRadius: 15,
                   offset: const Offset(0, 5))
             ]),

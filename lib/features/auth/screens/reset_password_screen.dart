@@ -4,7 +4,6 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/error_handler.dart';
 import '../providers/player_provider.dart';
 import 'login_screen.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/loading_overlay.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -79,12 +78,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final playerProvider = context.watch<PlayerProvider>();
-    final isDarkMode = playerProvider.isDarkMode;
+    context.watch<PlayerProvider>();
 
     const Color dGoldMain = Color(0xFFFECB00);
     const Color dGoldLight = Color(0xFFFFF176);
-    const Color dBorderGray = Color(0xFF3D3D4D);
 
     return Scaffold(
       backgroundColor: const Color(0xFF0D0D0F),
@@ -110,8 +107,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.3),
-                    const Color(0xFF0D0D0F).withOpacity(0.9),
+                    Colors.black.withValues(alpha: 0.3),
+                    const Color(0xFF0D0D0F).withValues(alpha: 0.9),
                     const Color(0xFF0D0D0F),
                   ],
                 ),
@@ -160,15 +157,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     Container(
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1A1A1D).withOpacity(0.8),
+                        color: const Color(0xFF1A1A1D).withValues(alpha: 0.8),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: dGoldMain.withOpacity(0.3),
+                          color: dGoldMain.withValues(alpha: 0.3),
                           width: 1.5,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: dGoldMain.withOpacity(0.05),
+                            color: dGoldMain.withValues(alpha: 0.05),
                             blurRadius: 20,
                             spreadRadius: 5,
                           ),
@@ -231,7 +228,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                   borderRadius: BorderRadius.circular(12),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: dGoldMain.withOpacity(0.3),
+                                      color: dGoldMain.withValues(alpha: 0.3),
                                       blurRadius: 12,
                                       offset: const Offset(0, 4),
                                     ),
@@ -272,7 +269,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       child: Text(
                         AppLocalizations.of(context)!.cancelAndBackToLogin,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.0,
@@ -318,7 +315,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         onPressed: () => setState(() => _isPasswordVisible = !_isPasswordVisible),
       ) : null,
       filled: true,
-      fillColor: const Color(0xFF0D0D0F).withOpacity(0.5),
+      fillColor: const Color(0xFF0D0D0F).withValues(alpha: 0.5),
       hintStyle: const TextStyle(color: Colors.white24, fontSize: 14),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       enabledBorder: OutlineInputBorder(

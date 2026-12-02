@@ -52,7 +52,7 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
       decoration: BoxDecoration(
         color: const Color(0xFF151517),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-        border: Border(top: BorderSide(color: AppTheme.accentGold.withOpacity(0.3))),
+        border: Border(top: BorderSide(color: AppTheme.accentGold.withValues(alpha: 0.3))),
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -104,7 +104,7 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
                   description: method.description,
                 );
                 yield const SizedBox(height: 12);
-              }).toList(),
+              }),
             
             const SizedBox(height: 32),
           ],
@@ -150,17 +150,17 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               border: Border.all(
-                color: enabled ? color.withOpacity(0.3) : (isDarkMode ? Colors.white10 : Colors.black12),
+                color: enabled ? color.withValues(alpha: 0.3) : (isDarkMode ? Colors.white10 : Colors.black12),
               ),
               borderRadius: BorderRadius.circular(15),
-              color: enabled ? color.withOpacity(0.05) : Colors.transparent,
+              color: enabled ? color.withValues(alpha: 0.05) : Colors.transparent,
             ),
             child: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: enabled ? color.withOpacity(0.2) : Colors.white10,
+                    color: enabled ? color.withValues(alpha: 0.2) : Colors.white10,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(icon, color: enabled ? color : Colors.white24, size: 24),
@@ -190,7 +190,7 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
                   ),
                 ),
                 if (enabled)
-                  Icon(Icons.arrow_forward_ios, color: color.withOpacity(0.5), size: 16),
+                  Icon(Icons.arrow_forward_ios, color: color.withValues(alpha: 0.5), size: 16),
               ],
             ),
           ),

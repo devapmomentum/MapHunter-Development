@@ -172,8 +172,9 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
         Provider.of<ConnectivityProvider>(context, listen: false);
     if (!connectivity.isOnline) return;
 
-    if (_grid[r][c].isRevealed)
+    if (_grid[r][c].isRevealed) {
       return; // FIX: No interactuar si ya está revelada
+    }
     if (_grid[r][c].isFlagged) return; // No abrir si tiene bandera
 
     if (_isFirstMove) {
@@ -220,7 +221,9 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
         c < 0 ||
         c >= cols ||
         _grid[r][c].isRevealed ||
-        _grid[r][c].isFlagged) return;
+        _grid[r][c].isFlagged) {
+      return;
+    }
 
     setState(() {
       _grid[r][c].isRevealed = true;
@@ -326,7 +329,7 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // GAME CONTENT
@@ -545,7 +548,7 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
                 color: _getNumberColor(cell.adjacentMines),
                 shadows: [
                   Shadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withValues(alpha: 0.2),
                       offset: const Offset(1, 1),
                       blurRadius: 1)
                 ]),
@@ -565,7 +568,7 @@ class _MinesweeperMinigameState extends State<MinesweeperMinigame> {
             boxShadow: !cell.isRevealed
                 ? [
                     BoxShadow(
-                        color: Colors.black.withOpacity(0.3),
+                        color: Colors.black.withValues(alpha: 0.3),
                         offset: const Offset(1, 1),
                         blurRadius: 1)
                   ]

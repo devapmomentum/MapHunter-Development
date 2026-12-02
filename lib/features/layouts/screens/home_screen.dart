@@ -13,10 +13,8 @@ import 'package:map_hunter/features/game/providers/event_provider.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import '../../game/screens/winner_celebration_screen.dart';
 import '../../game/providers/spectator_feed_provider.dart'; // NEW
-import '../../game/screens/live_feed_screen.dart'; // NEW
 import '../../social/screens/inventory_screen.dart';
 import '../../social/screens/leaderboard_screen.dart';
-import '../../social/screens/profile_screen.dart';
 import '../../../shared/widgets/sabotage_overlay.dart';
 import '../../game/providers/power_interfaces.dart';
 import '../../game/screens/spectator_mode_screen.dart'; // ADDED
@@ -194,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final String tutorialKey = 'has_seen_tutorial_$section';
     final hasSeen = prefs.getBool(tutorialKey) ?? false;
 
-    if (!force && hasSeen) return;
+    if ((!force && hasSeen) || !mounted) return;
 
     final steps = MasterTutorialContent.getStepsForSection(section, context);
     if (steps.isEmpty) return;
@@ -314,9 +312,9 @@ class _HomeScreenState extends State<HomeScreen> {
           padding:
               const EdgeInsets.all(4), // Espacio para el efecto de doble borde
           decoration: BoxDecoration(
-            color: currentRed.withOpacity(0.2),
+            color: currentRed.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: currentRed.withOpacity(0.5), width: 1),
+            border: Border.all(color: currentRed.withValues(alpha: 0.5), width: 1),
           ),
           child: Container(
             padding: const EdgeInsets.all(24),
@@ -326,7 +324,7 @@ class _HomeScreenState extends State<HomeScreen> {
               border: Border.all(color: currentRed, width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: currentRed.withOpacity(0.1),
+                  color: currentRed.withValues(alpha: 0.1),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -410,7 +408,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final player = Provider.of<PlayerProvider>(context).currentPlayer;
     final eventProvider = Provider.of<EventProvider>(context);
-    final isDarkMode = Provider.of<PlayerProvider>(context).isDarkMode;
+    context.watch<PlayerProvider>();
 
     try {
       final currentEvent =
@@ -499,7 +497,7 @@ class _HomeScreenState extends State<HomeScreen> {
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.3),
+                color: Colors.black.withValues(alpha: 0.3),
                 blurRadius: 20,
                 offset: const Offset(0, -5),
               ),

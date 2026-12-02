@@ -33,7 +33,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
   late String _description;
   XFile? _imageFile;
   Uint8List? _imageBytes; // For preview (Cross-platform)
-  Map<String, int> _customCosts = {}; // Track custom costs
+  final Map<String, int> _customCosts = {}; // Track custom costs
 
   final Set<String> _selectedProductIds = {};
 
@@ -149,9 +149,9 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                       height: 180,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: Theme.of(context).dividerColor.withOpacity(0.05),
+                        color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                         image: _imageBytes != null
                             ? DecorationImage(
                                 image: MemoryImage(_imageBytes!),
@@ -169,11 +169,11 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(Icons.add_a_photo_rounded,
-                                    size: 48, color: AppTheme.lGoldAction.withOpacity(0.5)),
+                                    size: 48, color: AppTheme.lGoldAction.withValues(alpha: 0.5)),
                                 const SizedBox(height: 12),
                                 Text(l10n.storeImageLabel,
                                     style: TextStyle(
-                                        color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5), 
+                                        color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5), 
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600))
                               ],
@@ -187,10 +187,10 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                     style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color, fontWeight: FontWeight.bold),
                     decoration: InputDecoration(
                         labelText: l10n.storeNameLabel,
-                        labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6)),
+                        labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6)),
                         prefixIcon: const Icon(Icons.store_rounded, color: AppTheme.lGoldAction),
                         filled: true,
-                        fillColor: Theme.of(context).dividerColor.withOpacity(0.03),
+                        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.03),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                     ),
                     validator: (v) => v!.isEmpty ? l10n.storeEnterName : null,
@@ -203,10 +203,10 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                     maxLines: 2,
                     decoration: InputDecoration(
                         labelText: l10n.storeDescriptionOptional,
-                        labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6)),
+                        labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6)),
                         prefixIcon: const Icon(Icons.description_rounded, color: AppTheme.lGoldAction),
                         filled: true,
-                        fillColor: Theme.of(context).dividerColor.withOpacity(0.03),
+                        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.03),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                     ),
                     onSaved: (v) => _description = v!,
@@ -222,7 +222,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                             ? l10n.storeDefaultPrices
                             : l10n.storeAvailableProducts,
                         style: TextStyle(
-                            color: Theme.of(context).textTheme.displayLarge?.color?.withOpacity(0.8), 
+                            color: Theme.of(context).textTheme.displayLarge?.color?.withValues(alpha: 0.8), 
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.2)),
@@ -237,10 +237,10 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                   return Container(
                     margin: const EdgeInsets.only(bottom: 8),
                     decoration: BoxDecoration(
-                      color: isSelected ? AppTheme.lGoldAction.withOpacity(0.05) : Colors.transparent,
+                      color: isSelected ? AppTheme.lGoldAction.withValues(alpha: 0.05) : Colors.transparent,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: isSelected ? AppTheme.lGoldAction.withOpacity(0.2) : Colors.transparent,
+                        color: isSelected ? AppTheme.lGoldAction.withValues(alpha: 0.2) : Colors.transparent,
                       ),
                     ),
                     child: Column(
@@ -253,11 +253,11 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                               )),
                           subtitle: Text(
                               l10n.storeCurrentPrice(_customCosts[item.id] ?? item.cost, item.cost),
-                              style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6), fontSize: 12)),
+                              style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6), fontSize: 12)),
                           secondary: Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: AppTheme.lGoldAction.withOpacity(0.1),
+                              color: AppTheme.lGoldAction.withValues(alpha: 0.1),
                               shape: BoxShape.circle,
                             ),
                             child: Text(item.icon,
@@ -289,13 +289,13 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                               style: const TextStyle(color: AppTheme.lGoldAction, fontWeight: FontWeight.bold, fontSize: 16),
                               decoration: InputDecoration(
                                 labelText: widget.isSpectator ? l10n.storeCostClovers : l10n.storeCostCoins,
-                                labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5), fontSize: 12),
+                                labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5), fontSize: 12),
                                 isDense: true,
                                 prefixIcon: const Icon(Icons.monetization_on_rounded, color: AppTheme.lGoldAction, size: 18),
                                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                                 enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8),
-                                    borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2))),
+                                    borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2))),
                                 focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8),
                                     borderSide: const BorderSide(color: AppTheme.lGoldAction, width: 2)),
@@ -311,7 +311,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
                       ],
                     ),
                   );
-                }).toList(),
+                }),
               ],
             ),
           ),
@@ -320,7 +320,7 @@ class _StoreEditDialogState extends State<StoreEditDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6), fontWeight: FontWeight.bold))),
+            child: Text(l10n.cancel, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6), fontWeight: FontWeight.bold))),
         ElevatedButton(
           onPressed: _submit,
           style: ElevatedButton.styleFrom(

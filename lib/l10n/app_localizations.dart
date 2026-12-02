@@ -13717,6 +13717,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Mínimo {count} dígitos'**
   String phoneMinDigits(int count);
+
+  /// No description provided for @hubmyErrorUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'El login con Hubmy no está disponible.'**
+  String get hubmyErrorUnavailable;
+
+  /// No description provided for @hubmyErrorInvalidResponse.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuesta de Hubmy inválida. Intenta de nuevo.'**
+  String get hubmyErrorInvalidResponse;
+
+  /// No description provided for @hubmyErrorStateMismatch.
+  ///
+  /// In es, this message translates to:
+  /// **'La respuesta de Hubmy no corresponde a este intento de login. Intenta de nuevo.'**
+  String get hubmyErrorStateMismatch;
+
+  /// No description provided for @hubmyErrorMissingSession.
+  ///
+  /// In es, this message translates to:
+  /// **'Hubmy no devolvió una sesión válida.'**
+  String get hubmyErrorMissingSession;
+
+  /// No description provided for @hubmyErrorAccessExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'El acceso de Hubmy expiró o ya fue usado. Intenta de nuevo.'**
+  String get hubmyErrorAccessExpired;
+
+  /// No description provided for @hubmyErrorSignInFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar sesión con Hubmy.'**
+  String get hubmyErrorSignInFailed;
+
+  /// No description provided for @hubmyErrorNotBetaTester.
+  ///
+  /// In es, this message translates to:
+  /// **'MapHunter está en revisión en Hubmy y tu cuenta no está habilitada como beta tester.'**
+  String get hubmyErrorNotBetaTester;
+
+  /// No description provided for @hubmyErrorSessionInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'La sesión de Hubmy expiró o no es válida. Intenta de nuevo.'**
+  String get hubmyErrorSessionInvalid;
+
+  /// No description provided for @hubmyErrorEmailMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta de Hubmy no tiene un correo asociado.'**
+  String get hubmyErrorEmailMissing;
+
+  /// No description provided for @hubmyErrorEmailNotVerified.
+  ///
+  /// In es, this message translates to:
+  /// **'Verifica tu correo en Hubmy para poder entrar a MapHunter.'**
+  String get hubmyErrorEmailNotVerified;
+
+  /// No description provided for @hubmyErrorAccountLinkedElsewhere.
+  ///
+  /// In es, this message translates to:
+  /// **'Este correo ya está vinculado a otra cuenta de Hubmy.'**
+  String get hubmyErrorAccountLinkedElsewhere;
+
+  /// No description provided for @hubmyErrorBanned.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta ha sido suspendida permanentemente.'**
+  String get hubmyErrorBanned;
+
+  /// No description provided for @hubmyErrorUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar sesión con Hubmy ({code}). Intenta de nuevo.'**
+  String hubmyErrorUnknown(String code);
+
+  /// No description provided for @svcNotEnoughCloversDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes suficientes tréboles (tienes: {available}, necesitas: {required})'**
+  String svcNotEnoughCloversDetail(String available, String required);
+
+  /// No description provided for @svcNoServerResponse.
+  ///
+  /// In es, this message translates to:
+  /// **'No se recibió respuesta del servidor'**
+  String get svcNoServerResponse;
+
+  /// No description provided for @svcInvalidServerJson.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuesta inválida del servidor: se esperaba JSON'**
+  String get svcInvalidServerJson;
+
+  /// No description provided for @svcMissingRefreshToken.
+  ///
+  /// In es, this message translates to:
+  /// **'La sesión no contiene un token de actualización válido'**
+  String get svcMissingRefreshToken;
+
+  /// No description provided for @svcNoUserInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'No se recibió información del usuario'**
+  String get svcNoUserInfo;
+
+  /// No description provided for @svcNoValidSession.
+  ///
+  /// In es, this message translates to:
+  /// **'No se recibió una sesión válida'**
+  String get svcNoValidSession;
+
+  /// No description provided for @svcAccessDeniedInsufficientPermissions.
+  ///
+  /// In es, this message translates to:
+  /// **'Acceso denegado: permisos insuficientes.'**
+  String get svcAccessDeniedInsufficientPermissions;
+
+  /// No description provided for @reasonWithNoLivesLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{reason} - Sin vidas.'**
+  String reasonWithNoLivesLeft(String reason);
+
+  /// No description provided for @minigameLockedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Minijuego bloqueado'**
+  String get minigameLockedTitle;
+
+  /// No description provided for @minigameNotEnabledInPrivateCompetition.
+  ///
+  /// In es, this message translates to:
+  /// **'Este minijuego no está habilitado en esta competencia privada.'**
+  String get minigameNotEnabledInPrivateCompetition;
+
+  /// No description provided for @understoodSentenceCase.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get understoodSentenceCase;
 }
 
 class _AppLocalizationsDelegate

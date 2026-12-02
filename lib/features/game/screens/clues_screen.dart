@@ -12,8 +12,6 @@ import '../widgets/clue_card.dart';
 import '../../../shared/widgets/progress_header.dart';
 import '../widgets/race_track_widget.dart';
 import '../widgets/no_lives_widget.dart';
-import '../../game/models/clue.dart'; // Import para usar tipo Clue
-import 'qr_scanner_screen.dart'; // Needed for _showUnlockClueDialog
 import 'winner_celebration_screen.dart'; // Import for celebration screen
 
 // Duplicate import removed (animated_cyber_background already imported above)
@@ -175,7 +173,7 @@ class _CluesScreenState extends State<CluesScreen> {
     int? prizeWon = prizeAmount ?? gameProvider.currentPrizeWon;
 
     // If still null, try loading from persistence
-    if (prizeWon == null && widget.eventId != null) {
+    if (prizeWon == null) {
       final prefs = await SharedPreferences.getInstance();
       prizeWon = prefs.getInt('prize_won_${widget.eventId}');
       debugPrint("🏆 Prize loaded from persistence: $prizeWon");
@@ -293,8 +291,6 @@ class _CluesScreenState extends State<CluesScreen> {
     );
   }
 
-  // REMOVED: _handleClueAction - Now using ClueActionHandler.handle() or ClueNavigatorService
-  // The executeAction method was removed from Clue model to comply with SRP.
 
   // Estado local para recordar qué pistas ya se escanearon en esta sesión
   final Set<String> _scannedClues = {};
@@ -365,7 +361,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                     shadows: [
-                                      Shadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 10),
+                                      Shadow(color: AppTheme.accentGold.withValues(alpha: 0.5), blurRadius: 10),
                                     ],
                                   ),
                                 ),
@@ -413,7 +409,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                         Icon(
                                           Icons.explore_off,
                                           size: 80,
-                                          color: currentText.withOpacity(0.2),
+                                          color: currentText.withValues(alpha: 0.2),
                                         ),
                                         const SizedBox(height: 20),
                                         Text(
@@ -527,104 +523,4 @@ class _CluesScreenState extends State<CluesScreen> {
     );
   }
 
-  // --- NUEVO DIÁLOGO DE DESBLOQUEO ---
-  void _showUnlockClueDialog(BuildContext context, Clue clue) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A1D),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: AppTheme.secondaryPink, width: 1.5),
-        ),
-        title: Row(
-          children: [
-            const Icon(Icons.lock_open_rounded, color: AppTheme.secondaryPink),
-            const SizedBox(width: 12),
-            Text(
-              AppLocalizations.of(context)!.unlock,
-              style: const TextStyle(
-                color: Colors.white,
-                fontFamily: 'Orbitron',
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.scanQrToUnlockDesc,
-              style: const TextStyle(color: Colors.white70, fontSize: 13),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.secondaryPink,
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  elevation: 0,
-                ),
-                onPressed: () async {
-                  final isAutoUnlocked = await clue.checkUnlockRequirements();
-                  if (isAutoUnlocked) {
-                    Navigator.pop(context);
-                    _unlockAndProceed(clue);
-                    return;
-                  }
-                  Navigator.pop(context);
-                  final scannedCode = await Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const QRScannerScreen()),
-                  );
-                  if (scannedCode != null) {
-                    final currentEventId =
-                        Provider.of<GameProvider>(context, listen: false)
-                            .currentEventId;
-                    if (ClueNavigatorService.isScannedCodeForClue(
-                      scannedCode.toString(),
-                      clueId: clue.id,
-                      eventId: currentEventId,
-                    )) {
-                      _unlockAndProceed(clue);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(AppLocalizations.of(context)!.incorrectQrCode),
-                        ),
-                      );
-                    }
-                  }
-                },
-                icon: const Icon(Icons.qr_code_scanner),
-                label: Text(
-                  AppLocalizations.of(context)!.scanQr,
-                  style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.0),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _unlockAndProceed(Clue clue) {
-    setState(() {
-      _scannedClues.add(clue.id);
-    });
-
-    final gameProvider = Provider.of<GameProvider>(context, listen: false);
-    gameProvider.unlockClue(clue.id);
-
-    // Navegar al minijuego correspondiente
-    ClueNavigatorService.navigateToClue(context, clue);
-  }
 }

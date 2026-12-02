@@ -74,7 +74,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
         if (pending.isEmpty && participants.isEmpty) {
           return Center(
               child: Text(AppLocalizations.of(context)!.noParticipantsOrRequests,
-                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))));
+                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5))));
         }
 
         // --- SORT: banned/suspended go to bottom ---
@@ -104,10 +104,10 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
               decoration: BoxDecoration(
                 color: Theme.of(context).cardTheme.color,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                 boxShadow: [
                   BoxShadow(
-                    color: Theme.of(context).dividerColor.withOpacity(0.05),
+                    color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -118,11 +118,11 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                 style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
                 decoration: InputDecoration(
                   hintText: AppLocalizations.of(context)!.searchByNameOrEmailHint,
-                  hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
-                  prefixIcon: Icon(Icons.search, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                  hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
+                  prefixIcon: Icon(Icons.search, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
-                          icon: Icon(Icons.clear, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                          icon: Icon(Icons.clear, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                           onPressed: () {
                             _searchController.clear();
                             setState(() => _searchQuery = '');
@@ -188,7 +188,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
             if (participants.isEmpty)
               Text(
                   AppLocalizations.of(context)!.noEnrolledYet,
-                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)))
+                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)))
             else
               ...participants.map((player) {
                 final userId = player['user_id'] as String;
@@ -220,7 +220,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                   eventId: widget.event.id,
                   onStatsUpdated: () => widget.onFetchLeaderboard(),
                 );
-              }).toList(),
+              }),
           ],
         );
       },

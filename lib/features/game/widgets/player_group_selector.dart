@@ -47,10 +47,10 @@ class PlayerGroupSelector extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppTheme.cardBg,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppTheme.primaryPurple.withOpacity(0.4)),
+          border: Border.all(color: AppTheme.primaryPurple.withValues(alpha: 0.4)),
           boxShadow: [
             BoxShadow(
-              color: AppTheme.primaryPurple.withOpacity(0.2),
+              color: AppTheme.primaryPurple.withValues(alpha: 0.2),
               blurRadius: 20,
               spreadRadius: 2,
             ),
@@ -65,7 +65,7 @@ class PlayerGroupSelector extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryPurple.withOpacity(0.1),
+                  color: AppTheme.primaryPurple.withValues(alpha: 0.1),
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                 ),
                 child: Row(
@@ -73,7 +73,7 @@ class PlayerGroupSelector extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentGold.withOpacity(0.2),
+                        color: AppTheme.accentGold.withValues(alpha: 0.2),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -161,8 +161,6 @@ class _PlayerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final avatarUrl = racer.data.avatarUrl;
-    final hasValidAvatar = avatarUrl != null && avatarUrl.startsWith('http');
     final label = racer.data.label ?? AppLocalizations.of(context)!.playerLabel;
     
     return InkWell(
@@ -243,7 +241,7 @@ class _PlayerTile extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: Colors.amber.withOpacity(0.2),
+                            color: Colors.amber.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
@@ -261,7 +259,7 @@ class _PlayerTile extends StatelessWidget {
                   Text(
                     AppLocalizations.of(context)!.progressLabel(racer.data.progress.toInt().toString()),
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.5),
+                      color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11,
                     ),
                   ),
@@ -274,7 +272,7 @@ class _PlayerTile extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: (racer.statusColor ?? Colors.white).withOpacity(0.1),
+                  color: (racer.statusColor ?? Colors.white).withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -286,7 +284,7 @@ class _PlayerTile extends StatelessWidget {
             else
               Icon(
                 Icons.chevron_right,
-                color: Colors.white.withOpacity(0.3),
+                color: Colors.white.withValues(alpha: 0.3),
               ),
           ],
         ),

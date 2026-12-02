@@ -6,7 +6,6 @@ import '../../../core/theme/app_theme.dart';
 import '../providers/game_provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../services/betting_service.dart';
-import '../../../shared/models/player.dart';
 import '../../../shared/widgets/coin_image.dart';
 
 class BettingModal extends StatefulWidget {
@@ -24,7 +23,7 @@ class BettingModal extends StatefulWidget {
 class _BettingModalState extends State<BettingModal> {
   late BettingService _bettingService;
   List<String> _myBetRacerIds = [];
-  Set<String> _selectedRacerIds = {};
+  final Set<String> _selectedRacerIds = {};
   int _ticketPrice = 100; // Default fallback
   bool _isLoading = true;
   bool _isSubmitting = false;
@@ -126,6 +125,7 @@ class _BettingModalState extends State<BettingModal> {
         }
         
         await _loadData(); // Refresh bets
+        if (!mounted) return;
         
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -199,7 +199,7 @@ class _BettingModalState extends State<BettingModal> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppTheme.accentGreen.withOpacity(0.2),
+                    color: AppTheme.accentGreen.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppTheme.accentGreen),
                   ),
@@ -244,8 +244,8 @@ class _BettingModalState extends State<BettingModal> {
                       
                       return Card(
                         color: isSelected 
-                            ? AppTheme.primaryPurple.withOpacity(0.2) 
-                            : Colors.white.withOpacity(0.05),
+                            ? AppTheme.primaryPurple.withValues(alpha: 0.2) 
+                            : Colors.white.withValues(alpha: 0.05),
                         margin: EdgeInsets.only(bottom: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -330,7 +330,7 @@ class _BettingModalState extends State<BettingModal> {
                                   Container(
                                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: Colors.green.withOpacity(0.2),
+                                      color: Colors.green.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(color: Colors.green),
                                     ),

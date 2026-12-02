@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
-import '../../auth/services/auth_service.dart';
 import '../../auth/models/country_code.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 
 enum PaymentMethodType { pagoMovil, paypal }
 
@@ -120,16 +117,16 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppTheme.accentGold.withOpacity(0.1),
+          color: AppTheme.accentGold.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1),
+          border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.2), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: const Color(0xFF151517),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.accentGold.withOpacity(0.5), width: 1.5),
+            border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5), width: 1.5),
           ),
           constraints: const BoxConstraints(maxWidth: 400),
           child: SingleChildScrollView(
@@ -142,9 +139,9 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+                        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
                       ),
                       child: Icon(
                         _selectedType == PaymentMethodType.pagoMovil 
@@ -217,7 +214,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                             style: const TextStyle(color: Colors.white60, fontSize: 14),
                           ),
                           decoration: _inputDecoration(AppLocalizations.of(context)!.issuingBank, true),
-                          value: _selectedBankCode,
+                          initialValue: _selectedBankCode,
                           isExpanded: true,
                           menuMaxHeight: 300,
                           selectedItemBuilder: (BuildContext context) {
@@ -326,10 +323,10 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.accentGold.withOpacity(0.1) : Colors.transparent,
+          color: isSelected ? AppTheme.accentGold.withValues(alpha: 0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? AppTheme.accentGold.withOpacity(0.5) : Colors.white12,
+            color: isSelected ? AppTheme.accentGold.withValues(alpha: 0.5) : Colors.white12,
           ),
         ),
         child: Column(
@@ -358,7 +355,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       decoration: BoxDecoration(
-        color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.05),
+        color: isDarkMode ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: isDarkMode ? Colors.white10 : Colors.black12),
       ),
@@ -385,7 +382,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
       filled: true,
       fillColor: const Color(0xFF1C1C1E),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         borderRadius: BorderRadius.circular(10),
       ),
       focusedBorder: OutlineInputBorder(

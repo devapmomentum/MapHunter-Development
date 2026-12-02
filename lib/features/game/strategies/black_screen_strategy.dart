@@ -3,7 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../providers/power_effect_provider.dart';
 import 'power_strategy.dart';
 import 'power_response.dart';
-import 'spectator_helper.dart';
 
 class BlackScreenStrategy implements PowerStrategy {
   final SupabaseClient _supabase;

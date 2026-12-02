@@ -13,7 +13,6 @@ class ReturnRejectionEffect extends StatefulWidget {
 class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scale;
-  late Animation<double> _shake;
 
   @override
   void initState() {
@@ -25,7 +24,6 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
       TweenSequenceItem(tween: Tween(begin: 1.1, end: 1.0), weight: 60),
     ]).animate(_controller);
 
-    _shake = Tween<double>(begin: -6.0, end: 6.0).chain(CurveTween(curve: Curves.elasticIn)).animate(_controller);
 
     _controller.forward();
   }
@@ -56,13 +54,13 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                 border: Border.all(color: Colors.white, width: 8),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.6),
+                    color: Colors.black.withValues(alpha: 0.6),
                     blurRadius: 25,
                     spreadRadius: 5,
                     offset: const Offset(0, 10),
                   ),
                   BoxShadow(
-                    color: Colors.cyanAccent.withOpacity(0.3),
+                    color: Colors.cyanAccent.withValues(alpha: 0.3),
                     blurRadius: 40,
                   )
                 ],
@@ -131,7 +129,7 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                       margin: const EdgeInsets.only(bottom: 60),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.7),
+                        color: Colors.black.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(

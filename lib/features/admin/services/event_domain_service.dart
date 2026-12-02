@@ -68,7 +68,7 @@ class EventDomainService {
       name: storeName,
       description: storeDescription,
       imageUrl: '',
-      qrCodeData: 'STORE:${eventId}:online',
+      qrCodeData: 'STORE:$eventId:online',
       products: products,
     );
   }

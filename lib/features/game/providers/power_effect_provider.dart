@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import 'package:map_hunter/core/providers/language_provider.dart';
 
 import 'power_interfaces.dart';
+import '../../../core/utils/realtime_channels.dart';
 
 // EXPORT TO MAINTAIN BACKWARD COMPATIBILITY
 export 'power_interfaces.dart';
@@ -76,7 +77,6 @@ class PowerEffectProvider extends ChangeNotifier
   bool _isManualCasting = false;
   bool _isProtected = false;
   String? _activeDefenseSlug; // 'shield', 'return', or 'invisibility'
-  DateTime? _shieldLastArmedAt; // Grace period for optimistic UI
 
   DateTime? _sessionStartTime;
 
@@ -93,27 +93,32 @@ class PowerEffectProvider extends ChangeNotifier
   bool _isProcessingCombatQueue = false;
 
   String? _returnedByPlayerName;
+  @override
   String? get returnedByPlayerName => _returnedByPlayerName;
 
   String? _returnedAgainstCasterId;
+  @override
   String? get returnedAgainstCasterId => _returnedAgainstCasterId;
 
   String? _returnedPowerSlug;
+  @override
   String? get returnedPowerSlug => _returnedPowerSlug;
 
   // --- MUTUAL EXCLUSIVITY FOR DEFENSE POWERS ---
   // FIX: Single source of truth from game_players.is_protected
+  @override
   bool get isDefenseActive => _isProtected;
 
+  @override
   String? get activeDefensePower => _isProtected ? _activeDefenseSlug : null;
 
+  @override
   bool canActivateDefensePower(String powerSlug) {
     // STRICT EXCLUSIVITY: If any defense is active, NO defense power can be used.
     if (_isProtected) return false;
     return true;
   }
 
-  String? _cachedShieldPowerId;
   DateTime? _ignoreShieldUntil;
 
   /// Cola de feedback con garantía de entrega.
@@ -126,27 +131,34 @@ class PowerEffectProvider extends ChangeNotifier
   Stream<PowerFeedbackEvent> get feedbackStream => _feedbackQueue.stream;
 
   // --- DELEGATED TO EffectTimerService ---
+  @override
   String? get activePowerSlug => _timerService.activeEffectSlugs.isNotEmpty
       ? _timerService.activeEffectSlugs.last
       : null;
+  @override
   String? get activeEffectId => activePowerSlug != null
       ? _timerService.getEffectId(activePowerSlug!)
       : null;
+  @override
   String? get activeEffectCasterId => activePowerSlug != null
       ? _timerService.getCasterId(activePowerSlug!)
       : null;
+  @override
   DateTime? get activePowerExpiresAt => activePowerSlug != null
       ? _timerService.getExpiration(activePowerSlug!)
       : null;
 
+  @override
   bool isEffectActive(String slug) {
     if (slug == 'shield') return _isProtected && _activeDefenseSlug == 'shield';
     if (slug == 'return') return _isProtected && _activeDefenseSlug == 'return';
-    if (slug == 'invisibility')
+    if (slug == 'invisibility') {
       return _isProtected && _activeDefenseSlug == 'invisibility';
+    }
     return _timerService.isActive(slug);
   }
 
+  @override
   bool isPowerActive(PowerType type) {
     switch (type) {
       case PowerType.blind:
@@ -166,14 +178,18 @@ class PowerEffectProvider extends ChangeNotifier
     }
   }
 
+  @override
   DateTime? getPowerExpiration(String slug) {
-    if (slug == 'shield' && _isProtected && _activeDefenseSlug == 'shield')
+    if (slug == 'shield' && _isProtected && _activeDefenseSlug == 'shield') {
       return null; // Infinite until broken
-    if (slug == 'return' && _isProtected && _activeDefenseSlug == 'return')
+    }
+    if (slug == 'return' && _isProtected && _activeDefenseSlug == 'return') {
       return null; // Infinite until triggered
+    }
     return _timerService.getExpiration(slug);
   }
 
+  @override
   DateTime? getPowerExpirationByType(PowerType type) {
     switch (type) {
       case PowerType.blind:
@@ -201,7 +217,9 @@ class PowerEffectProvider extends ChangeNotifier
   Future<void> Function(String, String?, String)? get lifeStealVictimHandler =>
       _lifeStealVictimHandler;
 
+  @override
   DefenseAction? get lastDefenseAction => _lastDefenseAction;
+  @override
   DateTime? get lastDefenseActionAt => _lastDefenseActionAt;
 
   void setPendingEffectContext(String? effectId, String? casterId) {
@@ -216,36 +234,42 @@ class PowerEffectProvider extends ChangeNotifier
 
   // REMOVED: _supabaseClient getter - now using injected _supabase (DIP compliance)
 
+  @override
   bool get isReturnArmed => _isProtected && _activeDefenseSlug == 'return';
+  @override
   bool get isShieldArmed =>
       _isProtected &&
       (_activeDefenseSlug == 'shield' || _activeDefenseSlug == 'return');
 
+  @override
   void setManualCasting(bool value) => _isManualCasting = value;
 
+  @override
   void setShielded(bool value, {String? sourceSlug}) {
-    if (value)
+    if (value) {
       armShield();
-    else {
+    } else {
       _isProtected = false;
       _activeDefenseSlug = null;
       notifyListeners();
     }
   }
 
+  @override
   void armReturn() {
     _activeDefenseSlug = 'return';
     notifyListeners();
   }
 
+  @override
   Future<void> armShield() async {
     // FIX: Do NOT set _isProtected = true here.
     // Rely on game_players stream as Source of Truth.
     _activeDefenseSlug = 'shield';
-    _shieldLastArmedAt = DateTime.now();
     notifyListeners();
   }
 
+  @override
   void armInvisibility() {
     _activeDefenseSlug = 'invisibility';
     notifyListeners();
@@ -264,6 +288,7 @@ class PowerEffectProvider extends ChangeNotifier
     await _repository.deactivateDefense(gamePlayerId: _listeningForId!);
   }
 
+  @override
   void configureLifeStealVictimHandler(
       Future<void> Function(String effectId, String? casterGamePlayerId,
               String targetGamePlayerId)
@@ -274,6 +299,7 @@ class PowerEffectProvider extends ChangeNotifier
   String? _listeningForEventId;
   String? get listeningForEventId => _listeningForEventId;
 
+  @override
   void startListening(String? myGamePlayerId,
       {String? eventId, bool forceRestart = false}) {
     debugPrint('[DEBUG] 📡 PowerEffectProvider.startListening() CALLED');
@@ -287,7 +313,7 @@ class PowerEffectProvider extends ChangeNotifier
       _combatEventsSubscription?.cancel();
       _gamePlayerSubscription?.cancel();
       _gamePlayerSubscription = null;
-      _broadcastChannel?.unsubscribe();
+      removeRealtimeChannel(_broadcastChannel);
       _broadcastChannel = null;
       return;
     }
@@ -391,17 +417,17 @@ class PowerEffectProvider extends ChangeNotifier
     // [PERFORMANCE] Debounce: Con 50+ jugadores atacando, el stream puede
     // disparar muchos eventos en ráfaga. Agrupamos en ventana de 150ms
     // y procesamos solo el estado más reciente.
-    List<Map<String, dynamic>>? _pendingEffectsData;
+    List<Map<String, dynamic>>? pendingEffectsData;
     _subscription = _repository
         .getActivePowersStream(targetId: myGamePlayerId)
         .listen((List<Map<String, dynamic>> data) async {
-      _pendingEffectsData = data;
+      pendingEffectsData = data;
       _effectsDebounceTimer?.cancel();
       _effectsDebounceTimer =
           Timer(const Duration(milliseconds: 150), () async {
-        if (_pendingEffectsData != null) {
-          await _processEffects(_pendingEffectsData!);
-          _pendingEffectsData = null;
+        if (pendingEffectsData != null) {
+          await _processEffects(pendingEffectsData!);
+          pendingEffectsData = null;
         }
       });
     }, onError: (e) {
@@ -435,7 +461,7 @@ class PowerEffectProvider extends ChangeNotifier
     // 3b. Canal de Broadcast (fast-path ~50ms) para combat_events y power_applied.
     // Los triggers DB alimentan este canal. Si llega aquí primero, marcamos el ID
     // como procesado para que el Postgres Changes (3a) lo ignore.
-    _broadcastChannel?.unsubscribe();
+    removeRealtimeChannel(_broadcastChannel);
     _broadcastChannel = _repository
         .getCombatBroadcastChannel(gamePlayerId: myGamePlayerId)
         .onBroadcast(
@@ -520,8 +546,9 @@ class PowerEffectProvider extends ChangeNotifier
     }
 
     final createdAt = DateTime.parse(createdAtStr);
-    if (_sessionStartTime != null && createdAt.isBefore(_sessionStartTime!))
+    if (_sessionStartTime != null && createdAt.isBefore(_sessionStartTime!)) {
       return;
+    }
 
     // Idempotency check for events (using ID)
     final eventId = event['id']?.toString();
@@ -597,14 +624,6 @@ class PowerEffectProvider extends ChangeNotifier
       debugPrint(
           '[COMBAT] 🎁 GIFT RECEIVED! Power: $giftPowerSlug from $attackerId');
 
-      String gifterName = 'A spectator';
-      if (attackerId != null) {
-        final name = await _repository.getGifterName(gamePlayerId: attackerId);
-        if (name != null && name.isNotEmpty) {
-          gifterName = name;
-        }
-      }
-
       _feedbackQueue.add(PowerFeedbackEvent(
         PowerFeedbackType.giftReceived,
         relatedPlayerName: attackerId,
@@ -638,28 +657,6 @@ class PowerEffectProvider extends ChangeNotifier
   void _purgeBroadcastIds() {
     final cutoff = DateTime.now().subtract(const Duration(seconds: 5));
     _broadcastProcessedIds.removeWhere((_, ts) => ts.isBefore(cutoff));
-  }
-
-  /// Resolves a gifter's display name from their game_player_id.
-  /// For spectators this may not resolve via leaderboard, so we fall back gracefully.
-  String _resolveGifterName(String? gamePlayerId) {
-    if (gamePlayerId == null || gamePlayerId.isEmpty) return 'A spectator';
-    // The name resolution will be done by SabotageOverlay's leaderboard lookup
-    // or by the relatedPlayerName field. We return the ID for now.
-    return gamePlayerId;
-  }
-
-  String _getPowerDisplayName(String? slug) {
-    switch (slug) {
-      case 'shield':
-        return 'Shield';
-      case 'return':
-        return 'Reflect';
-      case 'invisibility':
-        return 'Invisibility';
-      default:
-        return slug ?? 'power';
-    }
   }
 
   Future<void> _processOutgoingEffects(List<Map<String, dynamic>> data) async {
@@ -697,6 +694,7 @@ class PowerEffectProvider extends ChangeNotifier
   /// Aplica un efecto y gestiona su temporizador.
   ///
   /// DELEGATED to EffectTimerService (SRP compliance).
+  @override
   Future<void> applyEffect({
     required String slug,
     required Duration duration,
@@ -821,8 +819,6 @@ class PowerEffectProvider extends ChangeNotifier
 
     final now = DateTime.now().toUtc();
 
-    bool shieldBrokenInBatch = false;
-
     for (final effect in filtered) {
       final slug = await _resolveEffectSlug(effect);
       if (slug == null) continue;
@@ -846,13 +842,7 @@ class PowerEffectProvider extends ChangeNotifier
       if (isExpired && !isLifeSteal && !isTimelessDefense) continue;
 
       // --- 0. PREVENT RE-APPLYING BROKEN SHIELD ---
-      // Check if broken in this batch OR explicitly ignored due to recent break
       if (slug == 'shield') {
-        if (shieldBrokenInBatch) {
-          debugPrint(
-              '[SHIELD] 🛑 Skipping shield application because it was broken in this batch.');
-          continue;
-        }
         if (_ignoreShieldUntil != null && _ignoreShieldUntil!.isAfter(now)) {
           debugPrint(
               '[SHIELD] 🛑 Skipping shield application (Ignored until $_ignoreShieldUntil)');
@@ -871,12 +861,6 @@ class PowerEffectProvider extends ChangeNotifier
       // We DO NOT disable shield here based on active_powers presence.
       // The is_protected flag is the source of truth.
 
-      /* 
-       if (_shieldArmed && !shieldBrokenInBatch && isEffectActive('shield')) {
-           // ... (Legacy logic removed) ...
-       }
-       */
-
       // --- INTERCEPTION LOGIC ---
       // Shield interception is now handled Server-Side (execute_combat_power.sql).
       // The attack is blocked at the DB level and never reaches active_powers.
@@ -894,9 +878,6 @@ class PowerEffectProvider extends ChangeNotifier
       // --- 5. STANDARD EFFECT APPLICATION ---
       // isTimelessDefense (shield/return) se aplican incluso si isExpired, los demás no.
       if (isExpired && !isTimelessDefense) continue;
-
-      // Special check: If this is shield, and we broke it this batch, skip.
-      if (slug == 'shield' && shieldBrokenInBatch) continue;
 
       if (!isEffectActive(slug)) {
         final strategy = _powerStrategyFactory.get(slug);
@@ -922,10 +903,7 @@ class PowerEffectProvider extends ChangeNotifier
     return _repository.resolveEffectSlug(effect);
   }
 
-  Future<Duration> _getPowerDurationFromDb({required String powerSlug}) async {
-    return _repository.getPowerDuration(powerSlug: powerSlug);
-  }
-
+  @override
   void clearActiveEffect() {
     _clearAllEffects();
   }
@@ -966,6 +944,7 @@ class PowerEffectProvider extends ChangeNotifier
     });
   }
 
+  @override
   void notifyPowerReturned(String byPlayerName) {
     _returnedByPlayerName = byPlayerName;
     _registerDefenseAction(DefenseAction.returned);
@@ -976,6 +955,7 @@ class PowerEffectProvider extends ChangeNotifier
     notifyListeners();
   }
 
+  @override
   void notifyAttackBlocked() {
     _registerDefenseAction(DefenseAction.attackBlockedByEnemy);
     _feedbackQueue.add(PowerFeedbackEvent(
@@ -984,6 +964,7 @@ class PowerEffectProvider extends ChangeNotifier
     notifyListeners();
   }
 
+  @override
   void notifyStealFailed() {
     _registerDefenseAction(DefenseAction.stealFailed);
     _feedbackQueue.add(PowerFeedbackEvent(
@@ -1021,7 +1002,7 @@ class PowerEffectProvider extends ChangeNotifier
     _gamePlayerSubscription?.cancel(); // Fix 3.1: prevent zombie listeners
     _timerEventSubscription?.cancel();
     _defenseFeedbackTimer?.cancel();
-    _broadcastChannel?.unsubscribe();
+    removeRealtimeChannel(_broadcastChannel);
     _broadcastChannel = null;
     _clearAllEffects();
     _feedbackQueue.dispose(); // Cleanup feedback queue

@@ -131,7 +131,7 @@ class StripeService {
       final String? returnedCustomerId = paymentData['stripe_customer_id'] as String?;
       final String? ephemeralKeySecret = paymentData['ephemeral_key_secret'] as String?;
 
-      debugPrint('[StripeService] PaymentIntent created: ${paymentData['payment_intent_id'] ?? 'N/A'}, Customer: ${returnedCustomerId ?? 'none'}');
+      debugPrint('[StripeService] PaymentIntent created: ${paymentData['payment_intent_id'] ?? 'N/A'}, plan: $planName, amount: $amountCents, Customer: ${returnedCustomerId ?? 'none'}');
 
       if (kIsWeb) {
         if (checkoutUrl.isEmpty) {

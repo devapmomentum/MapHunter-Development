@@ -48,11 +48,8 @@ class AdminService {
           .count(CountOption.exact);
 
       // 4. Fetch Platform Earnings (Treasury account)
-      final treasuryData = await _supabase
-          .from('profiles')
-          .select('clovers')
-          .eq('email', 'tesoreria@maphunter.com')
-          .maybeSingle();
+      final treasuryClovers =
+          await _supabase.rpc('get_platform_treasury_clovers');
 
       // 5. Fetch Total Gross Income (from clover_orders)
       final ordersResponse = await _supabase
@@ -68,7 +65,7 @@ class AdminService {
         activeUsers: usersCount,
         createdEvents: eventsCount,
         pendingRequests: requestsCount.count,
-        platformEarnings: (treasuryData?['clovers'] as num?)?.toInt() ?? 0,
+        platformEarnings: (treasuryClovers as num?)?.toInt() ?? 0,
         totalGrossIncome: totalGross,
       );
     } catch (e) {
@@ -176,126 +173,10 @@ class AdminService {
   /// [userId] - ID del usuario a eliminar.
   Future<void> deleteUser(String userId) async {
     try {
-      await _supabase.rpc('delete_user', params: {'user_id': userId});
+      await _authService.adminDeleteUser(userId);
     } catch (e) {
       debugPrint('AdminService: Error deleting user: $e');
       rethrow;
-    }
-  }
-
-  /// Distribuye los premios del bote acumulado a los ganadores.
-  ///
-  /// Retorna un mapa con los resultados de la distribución.
-  /// Distribuye los premios del bote acumulado a los ganadores (Server-Side RPC).
-  ///
-  /// Retorna un mapa con los resultados de la distribución.
-  Future<Map<String, dynamic>> distributeCompetitionPrizes(
-      String eventId) async {
-    try {
-      debugPrint(
-          'AdminService: Distributing prizes via RPC for event $eventId');
-
-      final response = await _supabase.rpc(
-        'distribute_event_prizes',
-        params: {'p_event_id': eventId},
-      );
-
-      debugPrint('AdminService: RPC Response: $response');
-
-      final data = response as Map<String, dynamic>;
-      final bool success = data['success'] ?? false;
-
-      final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
-      List<Map<String, dynamic>> mappedResults = [];
-
-      // Si fue exitoso, mapeamos los campos y buscamos nombres reales de usuarios
-      if (success && data['results'] != null) {
-        final List rawResults = data['results'] as List;
-        final List<String> userIds =
-            rawResults.map((r) => r['user_id'] as String).toList();
-
-        // 1. Buscar nombres de los perfiles para mostrar algo legible en el Admin
-        final profiles = await _supabase
-            .from('profiles')
-            .select('id, name')
-            .inFilter('id', userIds);
-
-        final Map<String, String> namesMap = {
-          for (var p in profiles) p['id'] as String: p['name'] as String
-        };
-
-        // 2. Mapear de [rank, user_id] a [place, user] que espera la UI
-        for (var res in rawResults) {
-          final uid = res['user_id'] as String;
-          mappedResults.add({
-            'place': res['rank'] ?? 0,
-            'user': namesMap[uid] ?? l10n.svcUnknownUser,
-            'amount': res['amount'] ?? 0,
-          });
-        }
-      }
-
-      return {
-        'success': success,
-        'message': data['message'] ??
-            (success ? l10n.svcDistributionCompleted : l10n.svcUnknownError),
-        'pot': data['distributable_pot'] ?? 0.0,
-        'results': mappedResults,
-        'winners_count': data['winners_count'] ?? 0,
-      };
-    } catch (e) {
-      debugPrint('AdminService: Error distributing prizes via RPC: $e');
-      return {
-        'success': false,
-        'message': lookupAppLocalizations(Locale(globalLanguageCode))
-            .svcConnectionOrRpcError(e.toString()),
-        'pot': 0.0,
-        'results': [],
-      };
-    }
-  }
-
-
-  // Helper para obtener ranking (reutiliza lógica similar a GameService pero simplificada)
-  Future<List<dynamic>> _gameLeaderboard(String eventId) async {
-    return await _supabase
-        .from('event_leaderboard')
-        .select()
-        .eq('event_id', eventId)
-        .order('completed_clues', ascending: false, nullsFirst: false)
-        .order('last_completion_time', ascending: true)
-        .limit(3);
-  }
-
-  Future<void> _addToWallet(String userId, int amount) async {
-    if (amount <= 0) return;
-    // Fetch current
-    final res = await _supabase
-        .from('profiles')
-        .select('clovers')
-        .eq('id', userId)
-        .single();
-    final int current = res['clovers'] ?? 0;
-    // Update
-    await _supabase.rpc('admin_credit_clovers', params: {
-      'p_user_id': userId,
-      'p_amount': amount,
-      'p_reason': 'admin_credit',
-    });
-  }
-
-  Future<bool> checkPrizeDistributionStatus(String eventId) async {
-    try {
-      final count = await _supabase
-          .from('prize_distributions')
-          .count(CountOption.exact)
-          .eq('event_id', eventId)
-          .eq('rpc_success', true);
-
-      return count > 0;
-    } catch (e) {
-      debugPrint('AdminService: Error checking prize distribution status: $e');
-      return false; // Assume false on error to not block UI
     }
   }
 
@@ -409,13 +290,7 @@ class AdminService {
             }).toList()
           : [];
 
-      debugPrint('💰 Podium: ${podium.length} entries, Bettors: ${bettors.length} entries');
-      for (var p in podium) {
-        debugPrint('  🏆 #${p['rank']} ${p['name']}: premio=${p['amount']}, comision=${p['commission']}');
-      }
-      for (var b in bettors) {
-        debugPrint('  🎲 ${b['name']}: apostado=${b['total_bet']}, ganado=${b['total_won']}, bets=${(b['individual_bets'] as List?)?.length ?? 0}');
-      }
+      debugPrint('Podium: ${podium.length} entries, Bettors: ${bettors.length} entries');
 
       return {
         'status': 'completed',
@@ -551,18 +426,22 @@ class AdminService {
 
       // 5. Collect User IDs to fetch profiles (bettors + racers)
       final Set<String> userIds = {};
-      for (var p in prizeDistributions) userIds.add(p['user_id'] as String);
+      for (var p in prizeDistributions) {
+        userIds.add(p['user_id'] as String);
+      }
       for (var b in bets) {
         userIds.add(b['user_id'] as String);
         userIds.add(b['racer_id'] as String); // racer profiles needed for bet details
       }
-      for (var p in allBetLedgerEntries) userIds.add(p['user_id'] as String);
+      for (var p in allBetLedgerEntries) {
+        userIds.add(p['user_id'] as String);
+      }
 
       // 6. Fetch Profiles
       Map<String, Map<String, dynamic>> profilesMap = {};
       if (userIds.isNotEmpty) {
         final profiles = await _supabase
-            .from('profiles')
+            .from('profiles_public')
             .select('id, name, avatar_id')
             .inFilter('id', userIds.toList());
 
@@ -615,7 +494,7 @@ class AdminService {
               topPlayers.map((p) => p['user_id'] as String).toList();
           if (podiumUserIds.isNotEmpty) {
             final podiumProfiles = await _supabase
-                .from('profiles')
+                .from('profiles_public')
                 .select('id, name, avatar_id')
                 .inFilter('id', podiumUserIds);
             for (var p in podiumProfiles) {
@@ -745,26 +624,12 @@ class AdminService {
     assert(
         field == 'coins' || field == 'lives', 'Field must be coins or lives');
     try {
-      // 1. Read current value
-      final row = await _supabase
-          .from('game_players')
-          .select(field)
-          .eq('event_id', eventId)
-          .eq('user_id', userId)
-          .single();
-
-      final int current = (row[field] as num?)?.toInt() ?? 0;
-      int newValue = current + delta;
-      if (newValue < 0) newValue = 0;
-      // lives has a CHECK constraint <= 3 in the DB
-      if (field == 'lives' && newValue > 3) newValue = 3;
-
-      // 2. Update
-      await _supabase
-          .from('game_players')
-          .update({field: newValue})
-          .eq('event_id', eventId)
-          .eq('user_id', userId);
+      final newValue = await _supabase.rpc('admin_adjust_game_player_stat', params: {
+        'p_user_id': userId,
+        'p_event_id': eventId,
+        'p_stat': field,
+        'p_delta': delta,
+      });
 
       debugPrint(
           'AdminService: adjustPlayerStats $field $delta → $newValue for user $userId in event $eventId');
@@ -783,14 +648,13 @@ class AdminService {
   }) async {
     assert(
         field == 'coins' || field == 'lives', 'Field must be coins or lives');
-    int safeValue = value < 0 ? 0 : value;
-    if (field == 'lives' && safeValue > 3) safeValue = 3;
     try {
-      await _supabase
-          .from('game_players')
-          .update({field: safeValue})
-          .eq('event_id', eventId)
-          .eq('user_id', userId);
+      final safeValue = await _supabase.rpc('admin_set_game_player_stat', params: {
+        'p_user_id': userId,
+        'p_event_id': eventId,
+        'p_stat': field,
+        'p_value': value,
+      });
 
       debugPrint(
           'AdminService: setPlayerStat $field = $safeValue for user $userId in event $eventId');
@@ -819,33 +683,13 @@ class AdminService {
         throw lookupAppLocalizations(Locale(globalLanguageCode))
             .svcPlayerNotFoundInEvent;
       }
-      final String gpId = gp['id'];
 
-      final power = await _supabase
-          .from('powers')
-          .select('id')
-          .eq('slug', powerSlug)
-          .single();
-      final String powerId = power['id'];
-
-      final existingPower = await _supabase
-          .from('player_powers')
-          .select('id, quantity')
-          .eq('game_player_id', gpId)
-          .eq('power_id', powerId)
-          .maybeSingle();
-
-      if (existingPower != null) {
-        await _supabase.from('player_powers').update({
-          'quantity': (existingPower['quantity'] ?? 0) + quantity
-        }).eq('id', existingPower['id']);
-      } else {
-        await _supabase.from('player_powers').insert({
-          'game_player_id': gpId,
-          'power_id': powerId,
-          'quantity': quantity,
-        });
-      }
+      await _supabase.rpc('admin_gift_power', params: {
+        'p_user_id': userId,
+        'p_event_id': eventId,
+        'p_power_slug': powerSlug,
+        'p_quantity': quantity,
+      });
 
       debugPrint(
           'AdminService: adminGiftPowerToPlayer $powerSlug x$quantity to user $userId');
@@ -865,127 +709,25 @@ class AdminService {
       debugPrint(
           'AdminService: Force applying $powerSlug to user $userId in event $eventId');
 
-      // 1. Intentar usar el RPC (más atómico y seguro)
-      try {
-        final response =
-            await _supabase.rpc('admin_force_apply_power', params: {
-          'p_event_id': eventId,
-          'p_target_userid': userId,
-          'p_power_slug': powerSlug,
-        });
-
-        if (response != null && response['success'] == true) {
-          debugPrint('AdminService: admin_force_apply_power SUCCESS');
-          return;
-        }
-      } catch (e) {
-        debugPrint(
-            'AdminService: RPC admin_force_apply_power failed/missing, trying manual fallback: $e');
-      }
-
-      // 2. Fallback Manual (si el RPC no está instalado)
-      // Nota: Requiere que el admin tenga permisos de insert en active_powers
-
-      // A. Asegurar que el admin tiene un game_player_id en este evento
-      final adminUserId = _supabase.auth.currentUser?.id;
-      if (adminUserId == null) {
-        throw lookupAppLocalizations(Locale(globalLanguageCode))
-            .svcNoAuthenticatedAdmin;
-      }
-
-      var adminGp = await _supabase
-          .from('game_players')
-          .select('id')
-          .eq('user_id', adminUserId)
-          .eq('event_id', eventId)
-          .maybeSingle();
-
-      if (adminGp == null) {
-        try {
-          adminGp = await _supabase
-              .from('game_players')
-              .insert({
-                'event_id': eventId,
-                'user_id': adminUserId,
-                'status': 'spectator',
-                'lives': 0
-              })
-              .select('id')
-              .maybeSingle();
-
-          if (adminGp == null)
-            throw AdminServiceException(AdminErrorCode.adminRegistrationFailed);
-        } catch (e) {
-          debugPrint('AdminService: Failed to insert admin as spectator: $e');
-          if (e is AdminServiceException) rethrow;
-          throw AdminServiceException(AdminErrorCode.adminRegistrationFailed, '$e');
-        }
-      }
-      final String adminGpId = adminGp['id'];
-
-      // B. Obtener Target GamePlayer
-      final targetGp = await _supabase
-          .from('game_players')
-          .select('id')
-          .eq('user_id', userId)
-          .eq('event_id', eventId)
-          .maybeSingle();
-
-      if (targetGp == null) {
-        throw AdminServiceException(AdminErrorCode.targetPlayerNotFound);
-      }
-
-      final String targetGpId = targetGp['id'];
-
-      // C. Obtener Detalles del Poder
-      final power = await _supabase
-          .from('powers')
-          .select('id, duration')
-          .eq('slug', powerSlug)
-          .maybeSingle();
-
-      if (power == null) {
-        throw lookupAppLocalizations(Locale(globalLanguageCode))
-            .svcPowerNotFoundInDb(powerSlug);
-      }
-
-      final String powerId = power['id'];
-      final int duration = power['duration'] ?? 20;
-
-      // D. Insertar Efecto Activo
-      await _supabase.from('active_powers').insert({
-        'event_id': eventId,
-        'caster_id': adminGpId,
-        'target_id': targetGpId,
-        'power_id': powerId,
-        'power_slug': powerSlug,
-        'expires_at': DateTime.now()
-            .add(Duration(seconds: duration))
-            .toUtc()
-            .toIso8601String(),
+      final response = await _supabase.rpc('admin_force_apply_power', params: {
+        'p_event_id': eventId,
+        'p_target_userid': userId,
+        'p_power_slug': powerSlug,
       });
 
-      // E. Caso especial: Robo de Vida (quitar vida)
-      if (powerSlug == 'life_steal') {
-        try {
-          await _supabase
-              .rpc('lose_life', params: {'p_game_player_id': targetGpId});
-        } catch (e) {
-          debugPrint('AdminService: Manual lose_life fallback failed: $e');
+      if (response == null || response['success'] != true) {
+        final errorCode = response?['error'];
+        if (errorCode == 'target_not_in_event') {
+          throw AdminServiceException(AdminErrorCode.targetPlayerNotFound);
         }
+        if (errorCode == 'power_not_found') {
+          throw lookupAppLocalizations(Locale(globalLanguageCode))
+              .svcPowerNotFoundInDb(powerSlug);
+        }
+        throw 'admin_force_apply_power failed: $errorCode';
       }
 
-      // F. Registrar Evento de Combate
-      await _supabase.from('combat_events').insert({
-        'event_id': eventId,
-        'attacker_id': adminGpId,
-        'target_id': targetGpId,
-        'power_id': powerId,
-        'power_slug': powerSlug,
-        'result_type': 'admin_force',
-      });
-
-      debugPrint('AdminService: Manual adminApplyPowerToPlayer SUCCESS');
+      debugPrint('AdminService: admin_force_apply_power SUCCESS');
     } catch (e) {
       debugPrint('AdminService: Error applying power effect: $e');
       rethrow;
@@ -996,10 +738,10 @@ class AdminService {
   Future<void> updateUserRole(String userId, String newRole) async {
     try {
       debugPrint('AdminService: Updating user $userId to role $newRole');
-      await _supabase
-          .from('profiles')
-          .update({'role': newRole})
-          .eq('id', userId);
+      await _supabase.rpc('admin_set_user_role', params: {
+        'p_user_id': userId,
+        'p_role': newRole,
+      });
     } catch (e) {
       debugPrint('AdminService: Error updating user role: $e');
       rethrow;

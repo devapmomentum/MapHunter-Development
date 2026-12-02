@@ -80,7 +80,7 @@ class _ClueFormDialogState extends State<ClueFormDialog> {
       label: label,
       icon: icon,
     ).copyWith(
-      fillColor: Theme.of(context).dividerColor.withOpacity(0.03),
+      fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.03),
     );
   }
 
@@ -98,7 +98,7 @@ class _ClueFormDialogState extends State<ClueFormDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(AppLocalizations.of(context)!.cancel, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))),
+            child: Text(AppLocalizations.of(context)!.cancel, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -235,7 +235,8 @@ class _ClueFormDialogState extends State<ClueFormDialog> {
       }
 
       Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.best);
+          locationSettings:
+              const LocationSettings(accuracy: LocationAccuracy.best));
       setState(() {
         _latitude = position.latitude;
         _longitude = position.longitude;
@@ -290,7 +291,7 @@ class _ClueFormDialogState extends State<ClueFormDialog> {
                     letterSpacing: 1)),
             const SizedBox(height: 12),
             DropdownButtonFormField<PuzzleType>(
-              value: _selectedType,
+              initialValue: _selectedType,
               dropdownColor: Theme.of(context).cardTheme.color,
               isExpanded: true,
               decoration: _buildInputDecoration(context, AppLocalizations.of(context)!.minigameType, icon: Icons.games_rounded),
@@ -419,7 +420,7 @@ class _ClueFormDialogState extends State<ClueFormDialog> {
         TextButton(
           onPressed: () => Navigator.pop(context),
           child: Text(AppLocalizations.of(context)!.cancel.toUpperCase(), 
-            style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))),
+            style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5))),
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(

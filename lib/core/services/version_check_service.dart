@@ -43,16 +43,20 @@ class VersionCheckService {
 
       // 3. Selección de URL según plataforma:
       //    iOS              → ios_store_url  (App Store)
-      //    Android en Store → android_store_url (Play Store)
-      //    Android APK      → apk_download_url  (descarga directa)
+      //    Android          → android_store_url (Play Store); apk_download_url solo si falta
       //    Web              → no aplica actualización forzada
       String? downloadUrl;
       if (defaultTargetPlatform == TargetPlatform.iOS) {
         final iosUrl = data['ios_store_url'] as String?;
         downloadUrl = (iosUrl != null && iosUrl.isNotEmpty) ? iosUrl : null;
       } else if (defaultTargetPlatform == TargetPlatform.android) {
+        final playStoreUrl = data['android_store_url'] as String?;
         final apkUrl = data['apk_download_url'] as String?;
-        downloadUrl = (apkUrl != null && apkUrl.isNotEmpty) ? apkUrl : null;
+        if (playStoreUrl != null && playStoreUrl.isNotEmpty) {
+          downloadUrl = playStoreUrl;
+        } else if (apkUrl != null && apkUrl.isNotEmpty) {
+          downloadUrl = apkUrl;
+        }
       }
       // En web no forzamos descarga
 

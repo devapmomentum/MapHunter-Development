@@ -25,10 +25,6 @@ class SponsorBanner extends StatefulWidget {
 
 class _SponsorBannerState extends State<SponsorBanner> {
   bool _impressionTracked = false;
-  ImageStream? _imageStream;
-  ImageStreamListener? _imageStreamListener;
-  ImageInfo? _imageInfo;
-  ImageProvider? _lastProvider;
 
   void _handleVisibilityChanged(VisibilityInfo info) {
     if (_impressionTracked) return;
@@ -65,8 +61,6 @@ class _SponsorBannerState extends State<SponsorBanner> {
       return const SizedBox.shrink();
     }
 
-    _resolveImageInfo(imageProvider, context);
-
     return VisibilityDetector(
       key: Key('sponsor_banner_${sponsor!.id}'),
       onVisibilityChanged: _handleVisibilityChanged,
@@ -79,7 +73,7 @@ class _SponsorBannerState extends State<SponsorBanner> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black.withValues(alpha: 0.4),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -91,15 +85,15 @@ class _SponsorBannerState extends State<SponsorBanner> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.black.withOpacity(0.9),
-                    Colors.black.withOpacity(0.6),
+                    Colors.black.withValues(alpha: 0.9),
+                    Colors.black.withValues(alpha: 0.6),
                     const Color(0xFF1A1A1A),
                   ],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.12),
+                  color: Colors.white.withValues(alpha: 0.12),
                   width: 1,
                 ),
               ),
@@ -122,10 +116,10 @@ class _SponsorBannerState extends State<SponsorBanner> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 10),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.03),
+                            color: Colors.white.withValues(alpha: 0.03),
                             border: Border(
                               right: BorderSide(
-                                color: Colors.white.withOpacity(0.1),
+                                color: Colors.white.withValues(alpha: 0.1),
                                 width: 1,
                               ),
                             ),
@@ -137,7 +131,7 @@ class _SponsorBannerState extends State<SponsorBanner> {
                               Text(
                                 "PATROCINADO POR",
                                 style: TextStyle(
-                                  color: Colors.white.withOpacity(0.4),
+                                  color: Colors.white.withValues(alpha: 0.4),
                                   fontSize: 8,
                                   fontWeight: FontWeight.bold,
                                   letterSpacing: 0.8,
@@ -182,9 +176,9 @@ class _SponsorBannerState extends State<SponsorBanner> {
                                   decoration: BoxDecoration(
                                     gradient: LinearGradient(
                                       colors: [
-                                        Colors.black.withOpacity(0.4),
+                                        Colors.black.withValues(alpha: 0.4),
                                         Colors.transparent,
-                                        Colors.black.withOpacity(0.2),
+                                        Colors.black.withValues(alpha: 0.2),
                                       ],
                                       begin: Alignment.centerLeft,
                                       end: Alignment.centerRight,
@@ -205,30 +199,6 @@ class _SponsorBannerState extends State<SponsorBanner> {
         ),
       ),
     );
-  }
-
-  void _resolveImageInfo(ImageProvider provider, BuildContext context) {
-    if (_lastProvider == provider) return;
-    _lastProvider = provider;
-
-    if (_imageStreamListener != null) {
-      _imageStream?.removeListener(_imageStreamListener!);
-    }
-    final config = createLocalImageConfiguration(context);
-    _imageStream = provider.resolve(config);
-    _imageStreamListener = ImageStreamListener((info, _) {
-      if (!mounted) return;
-      setState(() => _imageInfo = info);
-    }, onError: (_, __) {});
-    _imageStream?.addListener(_imageStreamListener!);
-  }
-
-  @override
-  void dispose() {
-    if (_imageStreamListener != null) {
-      _imageStream?.removeListener(_imageStreamListener!);
-    }
-    super.dispose();
   }
 
   Sponsor? get sponsor => widget.sponsor;

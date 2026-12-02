@@ -5,18 +5,11 @@ import 'package:provider/provider.dart';
 import '../providers/player_provider.dart';
 import '../providers/profile_registration_provider.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../../shared/widgets/cyber_tutorial_overlay.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../shared/widgets/loading_overlay.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'login_screen.dart';
-import '../../admin/screens/dashboard-screen.dart';
-import '../../game/providers/connectivity_provider.dart';
-import '../../game/screens/game_mode_selector_screen.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import '../../../core/services/terms_service.dart';
 import '../widgets/phone_input_field.dart';
 import '../../../l10n/app_localizations.dart';
@@ -159,9 +152,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final emailToSend = _emailController.text.trim().toLowerCase();
       final nameToSend = _nameController.text.trim();
 
-      debugPrint(
-          'REGISTER PAYLOAD: Cedula: $cedulaToSend, Phone(E.164): $phoneToSend, Email: $emailToSend');
-
       await playerProvider.register(
         nameToSend,
         emailToSend,
@@ -215,6 +205,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (playerProvider.isLoggedIn) {
         await playerProvider.logout();
       }
+      if (!mounted) return;
 
       // Always return to LoginScreen to fulfill the "verification flow"
       Navigator.of(context).pushAndRemoveUntil(
@@ -313,27 +304,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     // Definición local de la paleta de colores del "Sistema Cromático"
     const Color dSurface0 = Color(0xFF0D0D0F);
-    const Color dSurface1 = Color(0xFF1A1A1D);
-    const Color dMysticPurple = Color(0xFF7B2CBF);
-    const Color dMysticPurpleDeep = Color(0xFF150826);
     const Color dGoldMain = Color(0xFFFECB00);
     const Color dGoldLight = Color(0xFFFFF176);
     const Color dBorderGray = Color(0xFF3D3D4D);
 
-    const Color lSurface0 = Color(0xFFF2F2F7);
-    const Color lSurface1 = Color(0xFFFFFFFF);
     const Color lMysticPurple = Color(0xFF5A189A);
-    const Color lMysticPurpleDeep = Color(0xFFE9D5FF);
-    const Color lBorderGray = Color(0xFFD1D1DB);
-    const Color lTextPrimary = Color(0xFF1A1A1D);
-    const Color lTextSecondary = Color(0xFF4A4A5A);
 
-    final Color currentSurface0 = isDarkMode ? dSurface0 : lSurface0;
-    final Color currentSurface1 = isDarkMode ? dSurface1 : lSurface1;
-    final Color currentBrand = isDarkMode ? dMysticPurple : lMysticPurple;
-    final Color currentBorder = isDarkMode ? dBorderGray : lBorderGray;
-    final Color currentText = isDarkMode ? Colors.white : lTextPrimary;
-    final Color currentTextSec = isDarkMode ? Colors.white70 : lTextSecondary;
 
     return Theme(
       data: Theme.of(context).copyWith(
@@ -346,7 +322,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor:
-              const Color(0xFF2A2A2E).withOpacity(0.8), // Force dark background
+              const Color(0xFF2A2A2E).withValues(alpha: 0.8), // Force dark background
           labelStyle: const TextStyle(
               color: Colors.white70, fontSize: 14, fontWeight: FontWeight.w600),
           hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
@@ -378,7 +354,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       'assets/images/hero.png',
                       fit: BoxFit.cover,
                       alignment: Alignment.center,
-                      color: Colors.black.withOpacity(0.3),
+                      color: Colors.black.withValues(alpha: 0.3),
                       colorBlendMode: BlendMode.darken,
                     )
                   : Stack(
@@ -390,7 +366,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           width: double.infinity,
                           height: double.infinity,
                         ),
-                        Container(color: Colors.black.withOpacity(0.2)),
+                        Container(color: Colors.black.withValues(alpha: 0.2)),
                       ],
                     ),
             ),
@@ -463,7 +439,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   AppLocalizations.of(context)!.joinAdventure,
                                   style: TextStyle(
                                     fontSize: 14,
-                                    color: Colors.white.withOpacity(0.9),
+                                    color: Colors.white.withValues(alpha: 0.9),
                                     fontWeight: FontWeight.w400,
                                     letterSpacing: 2.0,
                                   ),
@@ -477,7 +453,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     SizedBox(
                                       width: 80,
                                       child: DropdownButtonFormField<String>(
-                                        value: _selectedNationalityType,
+                                        initialValue: _selectedNationalityType,
                                         items: _nationalityTypes.map((type) {
                                           return DropdownMenuItem(
                                             value: type,
@@ -502,7 +478,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                                   horizontal: 12, vertical: 16),
                                           filled: true,
                                           fillColor: const Color(0xFF2A2A2E)
-                                              .withOpacity(0.8),
+                                              .withValues(alpha: 0.8),
                                         ),
                                         dropdownColor: const Color(0xFF1A1A1D),
                                         style: const TextStyle(
@@ -528,10 +504,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           hintText: '12345678',
                                         ),
                                         validator: (value) {
-                                           if (value == null || value.isEmpty)
+                                           if (value == null || value.isEmpty) {
                                              return AppLocalizations.of(context)!.idHint;
-                                           if (value.length < 5)
+                                           }
+                                           if (value.length < 5) {
                                              return AppLocalizations.of(context)!.idTooShort;
+                                           }
                                            return null;
                                         },
                                       ),
@@ -568,8 +546,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     }
                                     final lowerName = value.toLowerCase();
                                     for (final word in _bannedWords) {
-                                      if (lowerName.contains(word))
+                                      if (lowerName.contains(word)) {
                                         return AppLocalizations.of(context)!.nameBannedWords;
+                                      }
                                     }
                                     return null;
                                   },
@@ -591,12 +570,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       ),
                                       onChanged: (value) => setState(() {}),
                                       validator: (value) {
-                                        if (value == null || value.isEmpty)
+                                        if (value == null || value.isEmpty) {
                                           return AppLocalizations.of(context)!.emailHint;
+                                        }
                                         final emailRegex = RegExp(
                                             r'^[\w\.\-]+@[\w\.\-]+\.[a-zA-Z]{2,}$');
-                                        if (!emailRegex.hasMatch(value.trim()))
+                                        if (!emailRegex.hasMatch(value.trim())) {
                                           return AppLocalizations.of(context)!.emailInvalid;
+                                        }
                                         return null;
                                       },
                                     ),
@@ -625,16 +606,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                             domainData.keys.toList();
                                         final showSuggestions = hasAt &&
                                             !domains.any((d) => afterAt == d);
-                                        if (!showSuggestions)
+                                        if (!showSuggestions) {
                                           return const SizedBox.shrink();
+                                        }
                                         final prefix = text.split('@').first;
                                         final filtered = domains
                                             .where((d) =>
                                                 afterAt.isEmpty ||
                                                 d.startsWith(afterAt))
                                             .toList();
-                                        if (filtered.isEmpty)
+                                        if (filtered.isEmpty) {
                                           return const SizedBox.shrink();
+                                        }
                                         return Padding(
                                           padding:
                                               const EdgeInsets.only(top: 10),
@@ -708,10 +691,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     ),
                                   ),
                                   validator: (value) {
-                                    if (value == null || value.isEmpty)
+                                    if (value == null || value.isEmpty) {
                                       return AppLocalizations.of(context)!.passwordHint;
-                                    if (value.length < 6)
+                                    }
+                                    if (value.length < 6) {
                                       return AppLocalizations.of(context)!.passwordTooShort;
+                                    }
                                     return null;
                                   },
                                 ),
@@ -735,10 +720,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     ),
                                   ),
                                   validator: (value) {
-                                    if (value == null || value.isEmpty)
+                                    if (value == null || value.isEmpty) {
                                       return AppLocalizations.of(context)!.confirmPasswordHint;
-                                    if (value != _passwordController.text)
+                                    }
+                                    if (value != _passwordController.text) {
                                       return AppLocalizations.of(context)!.passwordsDoNotMatch;
+                                    }
                                     return null;
                                   },
                                 ),
@@ -808,7 +795,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       borderRadius: BorderRadius.circular(12),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: dGoldMain.withOpacity(0.3),
+                                          color: dGoldMain.withValues(alpha: 0.3),
                                           blurRadius: 15,
                                           offset: const Offset(0, 5),
                                         ),

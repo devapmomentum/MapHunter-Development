@@ -82,7 +82,7 @@ class _StealFailedEffectState extends State<StealFailedEffect>
         builder: (context, _) {
           return Stack(
             children: [
-              Container(color: Colors.red.withOpacity(_flashOpacity.value)),
+              Container(color: Colors.red.withValues(alpha: _flashOpacity.value)),
               Center(
                 child: Opacity(
                   opacity: _iconOpacity.value,
@@ -98,7 +98,7 @@ class _StealFailedEffectState extends State<StealFailedEffect>
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.8),
+                              color: Colors.black.withValues(alpha: 0.8),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: Colors.redAccent, width: 2),
                             ),

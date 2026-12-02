@@ -57,9 +57,7 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Esta aplicación necesita acceder a tu ubicación para crear competiciones y mostrar el mapa.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Esta aplicación necesita acceder a tu ubicación incluso cuando está en segundo plano para funcionalidades de geolocalización.</string>
+	<string>Necesitamos tu ubicación para mostrarte los tesoros cercanos en el mapa y para crear competiciones.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Esta aplicación necesita acceder a tu cámara para escanear códigos QR de eventos y pistas.</string>
 	<key>LSApplicationQueriesSchemes</key>
@@ -69,11 +67,5 @@
 	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Necesitamos acceso a tu galería para que puedas subir fotos de los lugares encontrados.</string>
-
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Necesitamos tu ubicación para mostrarte los tesoros cercanos en el mapa.</string>
-
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Necesitamos tu ubicación para mostrarte los tesoros cercanos en el mapa.</string>
 </dict>
 </plist>

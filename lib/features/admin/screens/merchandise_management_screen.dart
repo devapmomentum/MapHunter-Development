@@ -15,7 +15,6 @@ class MerchandiseManagementScreen extends StatefulWidget {
 
 class _MerchandiseManagementScreenState extends State<MerchandiseManagementScreen> {
   late Color goldColor;
-  bool _colorsInitialized = false;
 
   @override
   void initState() {
@@ -30,7 +29,6 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
     final provider = context.watch<MerchandiseProvider>();
     final isDark = Theme.of(context).brightness == Brightness.dark;
     goldColor = isDark ? AppTheme.dGoldMain : AppTheme.lGoldAction;
-    _colorsInitialized = true;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -94,7 +92,7 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.storefront, size: 64, color: Colors.grey.withOpacity(0.5)),
+          Icon(Icons.storefront, size: 64, color: Colors.grey.withValues(alpha: 0.5)),
           const SizedBox(height: 16),
           Text(AppLocalizations.of(context)!.noProductsConfigured),
         ],
@@ -124,7 +122,7 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
                       ? Image.network(item.imageUrl!, width: 60, height: 60, fit: BoxFit.cover, 
                           errorBuilder: (_, __, ___) => const Icon(Icons.broken_image))
                       : Container(
-                          width: 60, height: 60, color: Colors.grey.withOpacity(0.2),
+                          width: 60, height: 60, color: Colors.grey.withValues(alpha: 0.2),
                           child: const Icon(Icons.image, color: Colors.grey)),
                 ),
                 const SizedBox(width: 12),
@@ -169,7 +167,7 @@ class _MerchandiseManagementScreenState extends State<MerchandiseManagementScree
                           scale: 0.65,
                           child: Switch(
                             value: item.isAvailable,
-                            activeColor: goldColor,
+                            activeThumbColor: goldColor,
                             onChanged: (val) {
                               provider.saveItem(item.copyWith(isAvailable: val));
                             },
@@ -268,6 +266,18 @@ class _MerchandiseItemFormState extends State<MerchandiseItemForm> {
     _descCtrl = TextEditingController(text: widget.item?.description ?? '');
     _stockCtrl = TextEditingController(text: widget.item?.stock.toString() ?? '10');
     _isAvailable = widget.item?.isAvailable ?? true;
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _subtitleCtrl.dispose();
+    _priceCtrl.dispose();
+    _categoryCtrl.dispose();
+    _imageCtrl.dispose();
+    _descCtrl.dispose();
+    _stockCtrl.dispose();
+    super.dispose();
   }
 
   @override

@@ -6,16 +6,13 @@ import '../../auth/providers/player_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/widgets/cyber_tutorial_overlay.dart';
 import '../../../shared/widgets/master_tutorial_content.dart';
 import 'scenarios_screen.dart';
-import 'game_request_screen.dart'; // Mantener import por si se usa en futuro
 import '../../../core/providers/app_mode_provider.dart'; // IMPORT AGREGADO
 import '../../../core/utils/page_transitions.dart';
-import '../../game/providers/power_effect_provider.dart';
-import 'training_center_screen.dart';
 import 'local_competition_hub_screen.dart';
+import '../../auth/screens/login_screen.dart';
 
 class GameModeSelectorScreen extends StatefulWidget {
   const GameModeSelectorScreen({super.key});
@@ -94,7 +91,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
 
           // OVERLAY OSCURO PARA LEGIBILIDAD
           Container(
-            color: Colors.black.withOpacity(0.5),
+            color: Colors.black.withValues(alpha: 0.5),
           ),
 
           // CONTENIDO SIN SAFE_AREA (Manualmente espaciado)
@@ -129,7 +126,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                                 shadows: [
                                   BoxShadow(
                                       color:
-                                          AppTheme.dGoldMain.withOpacity(0.5),
+                                          AppTheme.dGoldMain.withValues(alpha: 0.5),
                                       blurRadius: 10,
                                       spreadRadius: 2)
                                 ]),
@@ -256,15 +253,15 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                               padding: const EdgeInsets.all(
                                   4), // Espacio para el efecto de doble borde
                               decoration: BoxDecoration(
-                                  color: const Color(0xFF9D4EDD).withOpacity(0.1),
+                                  color: const Color(0xFF9D4EDD).withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(34),
                                   border: Border.all(
-                                    color: const Color(0xFF9D4EDD).withOpacity(0.4),
+                                    color: const Color(0xFF9D4EDD).withValues(alpha: 0.4),
                                     width: 1,
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFF9D4EDD).withOpacity(0.1),
+                                      color: const Color(0xFF9D4EDD).withValues(alpha: 0.1),
                                       blurRadius: 15,
                                       spreadRadius: 1,
                                     )
@@ -282,7 +279,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                                     )),
                                 style: TextButton.styleFrom(
                                   backgroundColor: const Color(0xFF0D0D0F)
-                                      .withOpacity(0.6), // Glassy background
+                                      .withValues(alpha: 0.6), // Glassy background
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 32, vertical: 16),
@@ -322,20 +319,20 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
         child: Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: purpleAccent.withOpacity(0.15),
+            color: purpleAccent.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: purpleAccent.withOpacity(0.4), width: 1),
+            border: Border.all(color: purpleAccent.withValues(alpha: 0.4), width: 1),
           ),
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: cardBg.withOpacity(0.95),
+              color: cardBg.withValues(alpha: 0.95),
               borderRadius: BorderRadius.circular(24),
               border:
-                  Border.all(color: purpleAccent.withOpacity(0.8), width: 1.5),
+                  Border.all(color: purpleAccent.withValues(alpha: 0.8), width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: purpleAccent.withOpacity(0.1),
+                  color: purpleAccent.withValues(alpha: 0.1),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -350,8 +347,8 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                        color: dangerRed.withOpacity(0.5), width: 1.5),
-                    color: dangerRed.withOpacity(0.1),
+                        color: dangerRed.withValues(alpha: 0.5), width: 1.5),
+                    color: dangerRed.withValues(alpha: 0.1),
                   ),
                   child: const Icon(Icons.logout_rounded,
                       color: dangerRed, size: 30),
@@ -392,7 +389,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                             side: BorderSide(
-                                color: Colors.white.withOpacity(0.2)),
+                                color: Colors.white.withValues(alpha: 0.2)),
                           ),
                         ),
                         child: Text(
@@ -413,9 +410,12 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                         onPressed: () async {
                           Navigator.pop(ctx);
                           await context.read<PlayerProvider>().logout();
-                          if (context.mounted) {
-                            Navigator.of(context).pushNamedAndRemoveUntil(
-                                '/login', (route) => false);
+                          if (mounted) {
+                            Navigator.of(context).pushAndRemoveUntil(
+                              MaterialPageRoute(
+                                  builder: (_) => const LoginScreen()),
+                              (route) => false,
+                            );
                           }
                         },
                         style: ElevatedButton.styleFrom(
@@ -448,98 +448,6 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
     );
   }
 
-  void _showComingSoonDialog(String featureName) {
-    const Color purpleAccent = Color(0xFF9D4EDD);
-    const Color cardBg = Color(0xFF151517);
-
-    showDialog(
-      context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 40),
-        child: Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: purpleAccent.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: purpleAccent.withOpacity(0.5), width: 1),
-          ),
-          child: Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: cardBg,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: purpleAccent, width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: purpleAccent.withOpacity(0.1),
-                  blurRadius: 20,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: purpleAccent, width: 2),
-                    color: purpleAccent.withOpacity(0.1),
-                  ),
-                  child: const Icon(Icons.construction,
-                      color: purpleAccent, size: 32),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  AppLocalizations.of(context)!.comingSoon,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'Orbitron',
-                    letterSpacing: 1.5,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  AppLocalizations.of(context)!.featureComingSoon(featureName),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white70, fontSize: 14),
-                ),
-                const SizedBox(height: 32),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.pop(ctx),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: purpleAccent,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      elevation: 0,
-                    ),
-                    child: Text(
-                      AppLocalizations.of(context)!.understood,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Orbitron',
-                        letterSpacing: 1.2,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildModeCard({
     required String title,
     required String description,
@@ -562,13 +470,13 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
             padding: const EdgeInsets.all(5), // Espacio para el borde interno
             decoration: BoxDecoration(
               color: const Color(0xFF0D0D0F)
-                  .withOpacity(0.6), // Fondo oscuro semi-transparente
+                  .withValues(alpha: 0.6), // Fondo oscuro semi-transparente
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: color.withOpacity(0.6), width: 1.5),
+              border: Border.all(color: color.withValues(alpha: 0.6), width: 1.5),
 
               boxShadow: [
                 BoxShadow(
-                  color: color.withOpacity(0.05),
+                  color: color.withValues(alpha: 0.05),
                   blurRadius: 20,
                   spreadRadius: 0,
                 ),
@@ -579,10 +487,10 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: color.withOpacity(0.2), // Trazado "tech" interno
+                  color: color.withValues(alpha: 0.2), // Trazado "tech" interno
                   width: 1.0,
                 ),
-                color: color.withOpacity(0.02), // Sutil tinte interno
+                color: color.withValues(alpha: 0.02), // Sutil tinte interno
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment
@@ -593,12 +501,12 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: color.withOpacity(0.1),
+                        color: color.withValues(alpha: 0.1),
                         border:
-                            Border.all(color: color.withOpacity(0.2), width: 1),
+                            Border.all(color: color.withValues(alpha: 0.2), width: 1),
                         boxShadow: [
                           BoxShadow(
-                              color: color.withOpacity(0.2),
+                              color: color.withValues(alpha: 0.2),
                               blurRadius: 10,
                               spreadRadius: 1)
                         ]),
@@ -621,7 +529,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                               letterSpacing: 1.0,
                               shadows: [
                                 Shadow(
-                                    color: color.withOpacity(0.6),
+                                    color: color.withValues(alpha: 0.6),
                                     blurRadius: 8)
                               ]),
                         ),
@@ -644,7 +552,7 @@ class _GameModeSelectorScreenState extends State<GameModeSelectorScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: 14),
                     child: Icon(Icons.arrow_forward_ios,
-                        color: color.withOpacity(0.5), size: 14),
+                        color: color.withValues(alpha: 0.5), size: 14),
                   ),
                 ],
               ),

@@ -90,7 +90,7 @@ class _StoryScreenState extends State<StoryScreen> with TickerProviderStateMixin
                           debugPrint('Error refreshing profile in StoryScreen: $e');
                         }
                         
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(

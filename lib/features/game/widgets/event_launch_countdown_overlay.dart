@@ -151,7 +151,7 @@ class _EventLaunchCountdownOverlayState
                       letterSpacing: _showGo ? 2 : 0,
                       shadows: [
                         Shadow(
-                          color: color.withOpacity(0.7),
+                          color: color.withValues(alpha: 0.7),
                           blurRadius: 40,
                         ),
                       ],

@@ -151,7 +151,7 @@ class PowerRepositoryImpl implements PowerRepository {
     try {
       final res = await _supabase
           .from('game_players')
-          .select('user_id, profiles(name)')
+          .select('user_id, profiles:profiles_public(name)')
           .eq('id', gamePlayerId)
           .maybeSingle();
       

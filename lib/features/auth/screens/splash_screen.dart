@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'dart:math' as math;
 import 'dart:async';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../providers/player_provider.dart';
-import '../../admin/screens/dashboard-screen.dart';
+import '../../admin/screens/dashboard_screen.dart';
 import '../../game/providers/connectivity_provider.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
 import 'login_screen.dart';
@@ -13,8 +12,6 @@ import 'avatar_selection_screen.dart';
 import 'hubmy_profile_completion_screen.dart';
 import '../services/hubmy_auth_service.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/services/version_check_service.dart';
-import '../../../shared/widgets/maintenance_screen.dart';
 import '../../../l10n/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -82,9 +79,12 @@ class _SplashScreenState extends State<SplashScreen>
       // Regreso del "Login con Hubmy": canjear el callback por una sesión.
       String? hubmyError;
       if (hubmy.hasPendingCallback) {
+        final l10n = AppLocalizations.of(context)!;
         try {
           await Provider.of<PlayerProvider>(context, listen: false)
               .completeHubmyLogin();
+        } on HubmyLoginException catch (e) {
+          hubmyError = e.localizedMessage(l10n);
         } catch (e) {
           hubmyError = e.toString();
         }
@@ -207,7 +207,7 @@ class _SplashScreenState extends State<SplashScreen>
           
           // Overlay oscuro sutil para legibilidad
           Container(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
           ),
 
           // Fondo de partículas o radar (opcional, lo mantenemos sobre la imagen)
@@ -296,7 +296,7 @@ class RadarPainter extends CustomPainter {
           (1.0 - ((animationValue + i * 0.33) % 1.0)).clamp(0.0, 1.0);
       final double radius = maxRadius * ((animationValue + i * 0.33) % 1.0);
 
-      paint.color = AppTheme.primaryPurple.withOpacity(opacity * 0.3);
+      paint.color = AppTheme.primaryPurple.withValues(alpha: opacity * 0.3);
       canvas.drawCircle(center, radius, paint);
     }
   }
@@ -386,7 +386,7 @@ class _GlitchTextState extends State<_GlitchText> with SingleTickerProviderState
                 offset: Offset(offsetX + 2, offsetY),
                 child: Text(
                   _displayText,
-                  style: widget.style.copyWith(color: Colors.red.withOpacity(0.8)),
+                  style: widget.style.copyWith(color: Colors.red.withValues(alpha: 0.8)),
                 ),
               ),
             // Blue Channel
@@ -395,7 +395,7 @@ class _GlitchTextState extends State<_GlitchText> with SingleTickerProviderState
                 offset: Offset(offsetX - 2, offsetY),
                 child: Text(
                   _displayText,
-                  style: widget.style.copyWith(color: Colors.blue.withOpacity(0.8)),
+                  style: widget.style.copyWith(color: Colors.blue.withValues(alpha: 0.8)),
                 ),
               ),
             // Main Text

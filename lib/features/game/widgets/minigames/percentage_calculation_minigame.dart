@@ -275,44 +275,41 @@ class _PercentageCalculationMinigameState
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Container(
-          // [FIX] Removed outer horizontal padding to prevent double-padding (parent adds 16px)
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment
-                .start, // [FIX] Align to start for scrollability
-            children: [
-              const SizedBox(height: 12),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment
+              .start, // [FIX] Align to start for scrollability
+          children: [
+            const SizedBox(height: 12),
 
-              // 1. Header: Info and Progress (More compact)
-              _buildTopBar(),
+            // 1. Header: Info and Progress (More compact)
+            _buildTopBar(),
 
-              const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
-              // 2. Question Card: Premium Glassmorphism (Compact)
-              _buildQuestionCard(),
+            // 2. Question Card: Premium Glassmorphism (Compact)
+            _buildQuestionCard(),
 
-              const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-              // 3. Instructions (Mini)
-              Text(
-                AppLocalizations.of(context)!.chooseResult,
-                style: const TextStyle(
-                  color: Colors.white38,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.5,
-                ),
+            // 3. Instructions (Mini)
+            Text(
+              AppLocalizations.of(context)!.chooseResult,
+              style: const TextStyle(
+                color: Colors.white38,
+                fontSize: 10,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.5,
               ),
+            ),
 
-              const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
-              // 4. Options Grid (More compact)
-              _buildOptionsGrid(),
+            // 4. Options Grid (More compact)
+            _buildOptionsGrid(),
 
-              const SizedBox(height: 20),
-            ],
-          ),
+            const SizedBox(height: 20),
+          ],
         ),
         if (_showOverlay)
           GameOverOverlay(
@@ -323,7 +320,7 @@ class _PercentageCalculationMinigameState
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;
@@ -341,9 +338,9 @@ class _PercentageCalculationMinigameState
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
+        color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -411,7 +408,7 @@ class _PercentageCalculationMinigameState
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4834D4).withOpacity(0.2),
+            color: const Color(0xFF4834D4).withValues(alpha: 0.2),
             blurRadius: 15,
             offset: const Offset(0, 8),
           ),
@@ -437,7 +434,7 @@ class _PercentageCalculationMinigameState
               Text(
                 AppLocalizations.of(context)!.howMuchIs,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 2.5,
@@ -520,15 +517,15 @@ class _PercentageCalculationMinigameState
 
         // Improved visibility for better contrast against background
         Color cardColor =
-            Colors.black.withOpacity(0.5); // Darker, more solid background
+            Colors.black.withValues(alpha: 0.5); // Darker, more solid background
         Color borderColor =
-            Colors.white.withOpacity(0.25); // More visible border
+            Colors.white.withValues(alpha: 0.25); // More visible border
         Color textColor = Colors.white;
 
         if (isSelected && _wasCorrect != null) {
           cardColor = _wasCorrect!
-              ? AppTheme.successGreen.withOpacity(0.3)
-              : AppTheme.dangerRed.withOpacity(0.3);
+              ? AppTheme.successGreen.withValues(alpha: 0.3)
+              : AppTheme.dangerRed.withValues(alpha: 0.3);
           borderColor =
               _wasCorrect! ? AppTheme.successGreen : AppTheme.dangerRed;
           textColor = _wasCorrect! ? AppTheme.successGreen : AppTheme.dangerRed;
@@ -562,7 +559,7 @@ class _PercentageCalculationMinigameState
                   boxShadow: isSelected && _wasCorrect == true
                       ? [
                           BoxShadow(
-                            color: AppTheme.successGreen.withOpacity(0.2),
+                            color: AppTheme.successGreen.withValues(alpha: 0.2),
                             blurRadius: 10,
                           )
                         ]

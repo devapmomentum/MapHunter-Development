@@ -72,13 +72,7 @@ class GameRequestProvider extends ChangeNotifier {
 
       if (participation['isParticipant'] == true) {
         final status = participation['status'];
-        final gamePlayerId = participation['gamePlayerId'];
-        if (status == 'spectator' && gamePlayerId != null) {
-          debugPrint(
-              '[REQUEST_SUBMIT] ⚠️ User is spectator. Deleting spectator record to allow player upgrade...');
-          await _repository.deleteGamePlayer(gamePlayerId);
-          // Proceed to create request
-        } else {
+        if (status != 'spectator') {
           debugPrint(
               '[REQUEST_SUBMIT] ⚠️ RESULT: User is already a game_player (Status: $status). Aborting.');
           return SubmitRequestResult.alreadyPlayer;
@@ -98,7 +92,15 @@ class GameRequestProvider extends ChangeNotifier {
 
       // PASO 3: Crear nueva solicitud
       debugPrint('[REQUEST_SUBMIT] ✏️ Step 3: Inserting new request...');
-      await _repository.createRequest(userId, eventId);
+      final submissionOutcome = await _repository.submitRequest(eventId);
+      switch (submissionOutcome) {
+        case 'already_player':
+          return SubmitRequestResult.alreadyPlayer;
+        case 'already_requested':
+          return SubmitRequestResult.alreadyRequested;
+        case 'event_full':
+          return SubmitRequestResult.eventFull;
+      }
 
       debugPrint('[REQUEST_SUBMIT] ✅ SUCCESS: Request submitted successfully');
       notifyListeners();
@@ -302,22 +304,6 @@ class GameRequestProvider extends ChangeNotifier {
     debugPrint('[FREE_ONLINE] 🎮 Joining free online event...');
 
     try {
-      // [SPECTATOR UPGRADE CHECK]
-      final participation =
-          await _repository.getPlayerParticipation(userId, eventId);
-
-      if (participation['isParticipant'] == true &&
-          participation['status'] == 'spectator') {
-        final gamePlayerId = participation['gamePlayerId'];
-        if (gamePlayerId != null) {
-          debugPrint('[FREE_ONLINE] 🔄 Upgrading spectator to player...');
-          await _repository.upgradeSpectatorToPlayer(gamePlayerId);
-          debugPrint('[FREE_ONLINE] ✅ Spectator Upgrade Success');
-          return;
-        }
-      }
-
-      // Try RPC first (Now using specific join_online_free_event which handles requests too)
       final joinResult =
           await _repository.joinOnlineFreeEventRPC(userId, eventId);
       if (joinResult['success'] != true) {
@@ -331,45 +317,7 @@ class GameRequestProvider extends ChangeNotifier {
       rethrow;
     } catch (e) {
       debugPrint('[FREE_ONLINE] ⚠️ RPC failed or error: $e');
-
-      // Fallback: Direct insert (Old way, but adding request creation to be safe)
-      try {
-        debugPrint('[FREE_ONLINE] 🔄 Trying fallback direct insert...');
-
-        // 1. Create Player
-        await _repository.createGamePlayer(
-          userId: userId,
-          eventId: eventId,
-          status: 'active',
-          lives: 3,
-          role: 'player',
-        );
-
-        // 2. Create Request (Approved) - To ensure visibility in Dashboard
-        // We use createRequest (which sets pending) then update?
-        // Or just assume createRequest defaults pending.
-        // Repository doesn't have "createApprovedRequest".
-        // Let's just try to create pending.
-        try {
-          await _repository.createRequest(userId, eventId);
-          // Then update to approved? We don't have the ID easily unless we query.
-          // Ideally validation team approves it?
-          // No, online events should be auto-approved.
-          // Since fallback is rare, if this happens, user is IN game_players (so can play)
-          // but might not show in dashboard immediately depending on query.
-          // Given the RPC should work 99%, we accept this minor inconsistency in fallback
-          // or we could fetch and update.
-          // For now, simpler fallback.
-        } catch (reqErr) {
-          // Ignore if request already exists
-        }
-
-        debugPrint('[FREE_ONLINE] ✅ Direct Insert Success');
-      } catch (fallbackErr) {
-        debugPrint('[FREE_ONLINE] ❌ Fallback also failed: $fallbackErr');
-        rethrow; // Throw original or fallback error? Throw generic.
-        throw e;
-      }
+      rethrow;
     }
   }
 }

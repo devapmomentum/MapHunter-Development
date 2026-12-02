@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 import '../../../../shared/widgets/coin_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -103,7 +102,7 @@ class _DetailsTabState extends State<DetailsTab> {
     labelStyle: const TextStyle(fontWeight: FontWeight.w500),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide(color: Colors.black.withOpacity(0.1)),
+      borderSide: BorderSide(color: Colors.black.withValues(alpha: 0.1)),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
@@ -119,14 +118,14 @@ class _DetailsTabState extends State<DetailsTab> {
   InputDecoration _buildInputDecoration(String label, {IconData? icon}) {
     return inputDecoration.copyWith(
       labelText: label,
-      labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6)),
+      labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6)),
       prefixIcon: icon != null ? Icon(icon, color: AppTheme.lGoldAction, size: 20) : null,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final _eventType = widget.event.type;
+    final eventType = widget.event.type;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -144,12 +143,12 @@ class _DetailsTabState extends State<DetailsTab> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: _eventType == 'online'
-                        ? Colors.blueAccent.withOpacity(0.2)
-                        : Colors.orangeAccent.withOpacity(0.2),
+                    color: eventType == 'online'
+                        ? Colors.blueAccent.withValues(alpha: 0.2)
+                        : Colors.orangeAccent.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: _eventType == 'online'
+                      color: eventType == 'online'
                           ? Colors.blueAccent
                           : Colors.orangeAccent,
                     ),
@@ -158,17 +157,17 @@ class _DetailsTabState extends State<DetailsTab> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        _eventType == 'online' ? Icons.public : Icons.location_on,
+                        eventType == 'online' ? Icons.public : Icons.location_on,
                         size: 16,
-                        color: _eventType == 'online'
+                        color: eventType == 'online'
                             ? Colors.blueAccent
                             : Colors.orangeAccent,
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        _eventType == 'online' ? AppLocalizations.of(context)!.onlineEventLabel : AppLocalizations.of(context)!.onSiteEventLabel,
+                        eventType == 'online' ? AppLocalizations.of(context)!.onlineEventLabel : AppLocalizations.of(context)!.onSiteEventLabel,
                         style: TextStyle(
-                          color: _eventType == 'online'
+                          color: eventType == 'online'
                               ? Colors.blueAccent
                               : Colors.orangeAccent,
                           fontWeight: FontWeight.bold,
@@ -182,9 +181,9 @@ class _DetailsTabState extends State<DetailsTab> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: AppTheme.lGoldAction.withOpacity(0.12),
+                      color: AppTheme.lGoldAction.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.3)),
+                      border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
                     ),
                     child: Text(
                       AppLocalizations.of(context)!.automatedLabel,
@@ -204,7 +203,7 @@ class _DetailsTabState extends State<DetailsTab> {
               readOnly: widget.isEventActive,
               style: TextStyle(
                   color: widget.isEventActive 
-                      ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                      ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                       : Theme.of(context).textTheme.displayLarge?.color,
                   fontWeight: FontWeight.bold),
               decoration: _buildInputDecoration(AppLocalizations.of(context)!.titleLabel),
@@ -218,7 +217,7 @@ class _DetailsTabState extends State<DetailsTab> {
               maxLines: 3,
               style: TextStyle(
                   color: widget.isEventActive 
-                      ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                      ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                       : Theme.of(context).textTheme.bodyMedium?.color),
               decoration: _buildInputDecoration(AppLocalizations.of(context)!.descriptionLabel),
               validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
@@ -250,7 +249,7 @@ class _DetailsTabState extends State<DetailsTab> {
                     : Theme.of(context).textTheme.bodyMedium?.color,
               ),
               value: widget.sponsorsEnabled,
-              activeColor: AppTheme.lGoldAction,
+              activeThumbColor: AppTheme.lGoldAction,
               onChanged: widget.isEventActive
                   ? null
                   : widget.onSponsorsEnabledChanged,
@@ -280,7 +279,7 @@ class _DetailsTabState extends State<DetailsTab> {
                     : Theme.of(context).textTheme.bodyMedium?.color,
               ),
               value: widget.sponsorsSelective,
-              activeColor: AppTheme.lGoldAction,
+              activeThumbColor: AppTheme.lGoldAction,
               onChanged: (widget.isEventActive || !widget.sponsorsEnabled)
                   ? null
                   : widget.onSponsorsSelectiveChanged,
@@ -339,7 +338,7 @@ class _DetailsTabState extends State<DetailsTab> {
                         readOnly: widget.isEventActive,
                         style: TextStyle(
                             color: widget.isEventActive 
-                                ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                 : Theme.of(context).textTheme.bodyMedium?.color),
                         decoration:
                             _buildInputDecoration(AppLocalizations.of(context)!.pinLabel),
@@ -360,7 +359,7 @@ class _DetailsTabState extends State<DetailsTab> {
                               child: OutlinedButton.icon(
                                 onPressed: widget.onShowQR,
                                 icon: const Icon(Icons.qr_code_rounded),
-                                label: const Text("Ver QR"),
+                                label: Text(AppLocalizations.of(context)!.viewQR),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: AppTheme.lGoldAction,
                                     side: const BorderSide(color: AppTheme.lGoldAction),
@@ -389,7 +388,7 @@ class _DetailsTabState extends State<DetailsTab> {
                         readOnly: widget.isEventActive,
                         style: TextStyle(
                             color: widget.isEventActive 
-                                ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                 : Theme.of(context).textTheme.bodyMedium?.color),
                         decoration:
                             _buildInputDecoration('Max. Jugadores'),
@@ -407,7 +406,7 @@ class _DetailsTabState extends State<DetailsTab> {
                           readOnly: widget.isEventActive,
                           style: TextStyle(
                               color: widget.isEventActive 
-                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
                           decoration:
                               _buildInputDecoration(AppLocalizations.of(context)!.pinLabel),
@@ -427,10 +426,10 @@ class _DetailsTabState extends State<DetailsTab> {
                           height: 56,
                           width: 56,
                           decoration: BoxDecoration(
-                            color: AppTheme.lGoldAction.withOpacity(0.12),
+                            color: AppTheme.lGoldAction.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: AppTheme.lGoldAction.withOpacity(0.3)),
+                                color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
                           ),
                           child: IconButton(
                             icon:
@@ -445,10 +444,10 @@ class _DetailsTabState extends State<DetailsTab> {
                           height: 56,
                           width: 56,
                           decoration: BoxDecoration(
-                            color: Colors.blueAccent.withOpacity(0.1),
+                            color: Colors.blueAccent.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                             border:
-                                Border.all(color: Colors.blueAccent.withOpacity(0.3)),
+                                Border.all(color: Colors.blueAccent.withValues(alpha: 0.3)),
                           ),
                           child: IconButton(
                             icon: const Icon(Icons.picture_as_pdf_rounded,
@@ -464,7 +463,7 @@ class _DetailsTabState extends State<DetailsTab> {
                           readOnly: widget.isEventActive,
                           style: TextStyle(
                               color: widget.isEventActive 
-                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
                           decoration:
                               _buildInputDecoration(AppLocalizations.of(context)!.maxPlayersLabel),
@@ -485,12 +484,12 @@ class _DetailsTabState extends State<DetailsTab> {
                         readOnly: widget.isEventActive,
                         style: TextStyle(
                             color: widget.isEventActive 
-                                ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                 : Theme.of(context).textTheme.bodyMedium?.color),
                         decoration: _buildInputDecoration(AppLocalizations.of(context)!.entryFeeLabel).copyWith(
                           suffix: const CoinImage(size: 16),
                           helperText: AppLocalizations.of(context)!.zeroForFreeDesc,
-                          helperStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                          helperStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                         ),
                         keyboardType: TextInputType.number,
                         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -503,7 +502,7 @@ class _DetailsTabState extends State<DetailsTab> {
                         readOnly: widget.isEventActive,
                         style: TextStyle(
                             color: widget.isEventActive 
-                                ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                 : Theme.of(context).textTheme.bodyMedium?.color),
                         decoration: _buildInputDecoration(AppLocalizations.of(context)!.betPriceLabel).copyWith(
                           suffix: const CoinImage(size: 16),
@@ -523,12 +522,12 @@ class _DetailsTabState extends State<DetailsTab> {
                           readOnly: widget.isEventActive,
                           style: TextStyle(
                               color: widget.isEventActive 
-                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
                           decoration: _buildInputDecoration(AppLocalizations.of(context)!.entryFeeLabel).copyWith(
                             suffix: const CoinImage(size: 16),
                             helperText: AppLocalizations.of(context)!.zeroForFreeDesc,
-                            helperStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                            helperStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                           ),
                           keyboardType: TextInputType.number,
                           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -543,7 +542,7 @@ class _DetailsTabState extends State<DetailsTab> {
                           readOnly: widget.isEventActive,
                           style: TextStyle(
                               color: widget.isEventActive 
-                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                                  ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                                   : Theme.of(context).textTheme.bodyMedium?.color),
                           decoration: _buildInputDecoration(AppLocalizations.of(context)!.betPriceLabel).copyWith(
                             suffix: const CoinImage(size: 16),
@@ -570,7 +569,7 @@ class _DetailsTabState extends State<DetailsTab> {
               decoration: BoxDecoration(
                 color: Theme.of(context).cardTheme.color,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
               ),
               child: MediaQuery.of(context).size.width < 600
                   ? Column(
@@ -596,7 +595,7 @@ class _DetailsTabState extends State<DetailsTab> {
                             style: SegmentedButton.styleFrom(
                               selectedBackgroundColor: AppTheme.lGoldAction,
                               selectedForegroundColor: Colors.white,
-                              foregroundColor: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4),
+                              foregroundColor: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4),
                               backgroundColor: Colors.transparent,
                             ),
                           ),
@@ -621,20 +620,20 @@ class _DetailsTabState extends State<DetailsTab> {
                                   widget.onWinnersChanged(newSelection.first);
                                 },
                           style: ButtonStyle(
-                            backgroundColor: MaterialStateProperty.resolveWith<Color>(
-                              (Set<MaterialState> states) {
-                                if (states.contains(MaterialState.selected)) {
+                            backgroundColor: WidgetStateProperty.resolveWith<Color>(
+                              (Set<WidgetState> states) {
+                                if (states.contains(WidgetState.selected)) {
                                   return AppTheme.lGoldAction;
                                 }
                                 return Colors.transparent;
                               },
                             ),
-                            foregroundColor: MaterialStateProperty.resolveWith<Color>(
-                                (Set<MaterialState> states) {
-                              if (states.contains(MaterialState.selected)) {
+                            foregroundColor: WidgetStateProperty.resolveWith<Color>(
+                                (Set<WidgetState> states) {
+                              if (states.contains(WidgetState.selected)) {
                                 return Colors.white;
                               }
-                              return Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) ?? Colors.grey;
+                              return Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) ?? Colors.grey;
                             }),
                           ),
                         ),
@@ -655,7 +654,7 @@ class _DetailsTabState extends State<DetailsTab> {
               decoration: BoxDecoration(
                 color: Theme.of(context).cardTheme.color,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
               ),
               child: Column(
                 children: [
@@ -671,7 +670,7 @@ class _DetailsTabState extends State<DetailsTab> {
                                 label: Text(AppLocalizations.of(context)!.playerPricesLabel),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: Theme.of(context).textTheme.bodyMedium?.color,
-                                    side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+                                    side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 12),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -708,7 +707,7 @@ class _DetailsTabState extends State<DetailsTab> {
                                 label: Text(AppLocalizations.of(context)!.playerPricesLabel),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: Theme.of(context).textTheme.bodyMedium?.color,
-                                  side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+                                  side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
                                   padding: const EdgeInsets.symmetric(vertical: 12),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
@@ -735,7 +734,7 @@ class _DetailsTabState extends State<DetailsTab> {
                   const SizedBox(height: 12),
                   Text(
                     AppLocalizations.of(context)!.pricesOverrideDesc,
-                    style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4), fontSize: 12),
+                    style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4), fontSize: 12),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -748,7 +747,7 @@ class _DetailsTabState extends State<DetailsTab> {
               readOnly: widget.isEventActive,
                style: TextStyle(
                    color: widget.isEventActive 
-                       ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                       ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                        : Theme.of(context).textTheme.bodyMedium?.color),
               decoration: _buildInputDecoration(AppLocalizations.of(context)!.victoryClueLabel),
               onSaved: (v) => widget.onClueSaved(v!),
@@ -762,7 +761,7 @@ class _DetailsTabState extends State<DetailsTab> {
                     readOnly: widget.isEventActive,
                      style: TextStyle(
                          color: widget.isEventActive 
-                             ? Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4) 
+                             ? Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4) 
                              : Theme.of(context).textTheme.bodyMedium?.color),
                     decoration: _buildInputDecoration(AppLocalizations.of(context)!.locationNameLabel),
                     validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
@@ -775,10 +774,10 @@ class _DetailsTabState extends State<DetailsTab> {
                     height: 56,
                     width: 56,
                      decoration: BoxDecoration(
-                       color: AppTheme.lGoldAction.withOpacity(0.12),
+                       color: AppTheme.lGoldAction.withValues(alpha: 0.12),
                        borderRadius: BorderRadius.circular(12),
                        border: Border.all(
-                           color: AppTheme.lGoldAction.withOpacity(0.3)),
+                           color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
                      ),
                      child: IconButton(
                        icon:
@@ -939,7 +938,9 @@ class _StationAccessCodeWidgetState extends State<_StationAccessCodeWidget> {
         setState(
             () => _code = response['station_access_code'] as String?);
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('DetailsTab: station access code load failed: $e');
+    }
   }
 
   Future<void> _generateCode() async {
@@ -976,7 +977,7 @@ class _StationAccessCodeWidgetState extends State<_StationAccessCodeWidget> {
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(12),
         border:
-            Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+            Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       child: Column(
         children: [
@@ -1027,7 +1028,7 @@ class _StationAccessCodeWidgetState extends State<_StationAccessCodeWidget> {
                       .textTheme
                       .bodyMedium
                       ?.color
-                      ?.withOpacity(0.5),
+                      ?.withValues(alpha: 0.5),
                   fontSize: 12),
             ),
             const SizedBox(height: 12),

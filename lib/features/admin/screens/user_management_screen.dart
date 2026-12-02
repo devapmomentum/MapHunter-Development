@@ -108,7 +108,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                         borderRadius: BorderRadius.circular(30),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -120,7 +120,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                         decoration: InputDecoration(
                           hintText: AppLocalizations.of(context)!.adminSearchUserHint,
                           hintStyle:
-                              TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.5)),
+                              TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.5)),
                           prefixIcon: const Icon(Icons.search,
                               color: AppTheme.lGoldAction),
                           border: InputBorder.none,
@@ -142,7 +142,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                       borderRadius: BorderRadius.circular(30),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                          color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -229,7 +229,7 @@ class _UserCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: isBanned ? Colors.red.withOpacity(0.5) : Theme.of(context).dividerColor.withOpacity(0.1),
+          color: isBanned ? Colors.red.withValues(alpha: 0.5) : Theme.of(context).dividerColor.withValues(alpha: 0.1),
         ),
       ),
       child: Padding(
@@ -274,11 +274,11 @@ class _UserCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
                             color: isBanned
-                                ? Colors.red.withOpacity(0.12)
-                                : AppTheme.lGoldAction.withOpacity(0.12),
+                                ? Colors.red.withValues(alpha: 0.12)
+                                : AppTheme.lGoldAction.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
-                              color: isBanned ? Colors.red.withOpacity(0.5) : AppTheme.lGoldAction.withOpacity(0.5)
+                              color: isBanned ? Colors.red.withValues(alpha: 0.5) : AppTheme.lGoldAction.withValues(alpha: 0.5)
                             )
                           ),
                           child: Text(
@@ -294,17 +294,17 @@ class _UserCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
                             color: player.isAdmin 
-                                ? Colors.purple.withOpacity(0.12)
+                                ? Colors.purple.withValues(alpha: 0.12)
                                 : player.isStaff
-                                    ? Colors.blue.withOpacity(0.12)
-                                    : Colors.grey.withOpacity(0.12),
+                                    ? Colors.blue.withValues(alpha: 0.12)
+                                    : Colors.grey.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
                               color: player.isAdmin 
-                                  ? Colors.purple.withOpacity(0.5)
+                                  ? Colors.purple.withValues(alpha: 0.5)
                                   : player.isStaff
-                                      ? Colors.blue.withOpacity(0.5)
-                                      : Colors.grey.withOpacity(0.5)
+                                      ? Colors.blue.withValues(alpha: 0.5)
+                                      : Colors.grey.withValues(alpha: 0.5)
                             )
                           ),
                           child: Text(
@@ -340,7 +340,7 @@ class _UserCard extends StatelessWidget {
                 onSelected: (newRole) => _confirmChangeRole(context, player, newRole),
                 itemBuilder: (context) => [
                   PopupMenuItem(value: 'user', child: Text(AppLocalizations.of(context)!.adminRoleUser)),
-                  PopupMenuItem(value: 'staff', child: Text(AppLocalizations.of(context)!.adminRoleStaffShort)),
+                  PopupMenuItem(value: 'user_staff', child: Text(AppLocalizations.of(context)!.adminRoleStaffShort)),
                   PopupMenuItem(value: 'admin', child: Text(AppLocalizations.of(context)!.adminRoleAdminShort)),
                 ],
               ),
@@ -454,6 +454,8 @@ class _UserCard extends StatelessWidget {
     );
   }
 
+  String _panelRoleName(String role) => role == 'user_staff' ? 'staff' : role;
+
   void _confirmChangeRole(BuildContext context, Player player, String newRole) {
     if (player.role == newRole) return;
 
@@ -464,7 +466,7 @@ class _UserCard extends StatelessWidget {
         title: Text(AppLocalizations.of(context)!.adminChangeRoleTitle,
             style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
         content: Text(
-          AppLocalizations.of(context)!.adminChangeRoleConfirm(player.name, newRole),
+          AppLocalizations.of(context)!.adminChangeRoleConfirm(player.name, _panelRoleName(newRole)),
           style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color),
         ),
         actions: [
@@ -481,7 +483,7 @@ class _UserCard extends StatelessWidget {
 
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(AppLocalizations.of(context)!.adminChangeRoleSuccess(newRole))),
+                    SnackBar(content: Text(AppLocalizations.of(context)!.adminChangeRoleSuccess(_panelRoleName(newRole)))),
                   );
                 }
               } catch (e) {

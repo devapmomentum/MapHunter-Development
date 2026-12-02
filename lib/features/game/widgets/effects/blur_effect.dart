@@ -63,7 +63,7 @@ class _BlurScreenEffectState extends State<BlurScreenEffect>
                 filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
                 child: Container(
                   color:
-                      Colors.black.withOpacity(_opacityAnimation.value * 0.6),
+                      Colors.black.withValues(alpha: _opacityAnimation.value * 0.6),
                 ),
               );
             },

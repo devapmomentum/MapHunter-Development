@@ -60,7 +60,7 @@ class LocalCompetitionHubScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
-          Container(color: Colors.black.withOpacity(0.55)),
+          Container(color: Colors.black.withValues(alpha: 0.55)),
           SafeArea(
             child: Padding(
               padding: EdgeInsets.only(
@@ -148,12 +148,12 @@ class LocalCompetitionHubScreen extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
             decoration: BoxDecoration(
-              color: const Color(0xFF0D0D0F).withOpacity(0.6),
+              color: const Color(0xFF0D0D0F).withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: color.withOpacity(0.6), width: 1.5),
+              border: Border.all(color: color.withValues(alpha: 0.6), width: 1.5),
               boxShadow: [
                 BoxShadow(
-                    color: color.withOpacity(0.08),
+                    color: color.withValues(alpha: 0.08),
                     blurRadius: 20,
                     spreadRadius: 0),
               ],
@@ -165,8 +165,8 @@ class LocalCompetitionHubScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: color.withOpacity(0.1),
-                    border: Border.all(color: color.withOpacity(0.3)),
+                    color: color.withValues(alpha: 0.1),
+                    border: Border.all(color: color.withValues(alpha: 0.3)),
                   ),
                   child: Icon(icon, color: color, size: 24),
                 ),
@@ -197,7 +197,7 @@ class LocalCompetitionHubScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 14),
                   child: Icon(Icons.arrow_forward_ios,
-                      color: color.withOpacity(0.5), size: 14),
+                      color: color.withValues(alpha: 0.5), size: 14),
                 ),
               ],
             ),

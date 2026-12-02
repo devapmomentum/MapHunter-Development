@@ -141,7 +141,6 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
 
   // Feedback State
   Offset? _foundPosition; // Stores the relative position of the found target
-  bool _foundInTop = false;
 
   void _handleTap(bool isTop, TapDownDetails? details, double panelWidth,
       double panelHeight) {
@@ -196,7 +195,6 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
     // Show visual feedback
     setState(() {
       _foundPosition = pixelPosition;
-      _foundInTop = isTop;
     });
 
     // Wait so user sees the box
@@ -243,7 +241,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
       } else {
         _showOverlayState(
             title: AppLocalizations.of(context)!.failedTitle,
-            message: "$reason",
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -254,7 +252,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           Container(
@@ -360,9 +358,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
+        color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -399,7 +397,6 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
 
   Widget _buildModernPanel({required bool isTop, required double maxHeight}) {
     bool hasTarget = isTop == _targetInTopImage;
-    bool showHighlight = _foundPosition != null && _foundInTop == isTop;
 
     return Container(
       height: maxHeight,
@@ -417,24 +414,24 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
         border: Border.all(
           color: (_foundPosition != null && isTop == _targetInTopImage) 
                  ? AppTheme.accentGold 
-                 : (isTop ? AppTheme.accentGold.withOpacity(0.5) : Colors.white.withOpacity(0.4)), 
+                 : (isTop ? AppTheme.accentGold.withValues(alpha: 0.5) : Colors.white.withValues(alpha: 0.4)), 
           width: (_foundPosition != null && isTop == _targetInTopImage) ? 3.5 : 2.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             blurRadius: 15,
             offset: const Offset(0, 5),
           ),
           // Persistent Subtle Glow to identify sensors
           BoxShadow(
-            color: (isTop ? AppTheme.accentGold : Colors.white).withOpacity(0.1),
+            color: (isTop ? AppTheme.accentGold : Colors.white).withValues(alpha: 0.1),
             blurRadius: 12,
             spreadRadius: 1,
           ),
           if (_foundPosition != null && isTop == _targetInTopImage)
             BoxShadow(
-              color: AppTheme.accentGold.withOpacity(0.4),
+              color: AppTheme.accentGold.withValues(alpha: 0.4),
               blurRadius: 25,
               spreadRadius: 3,
             )
@@ -447,7 +444,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 500),
             color: (_foundPosition != null && isTop == _targetInTopImage) 
-                   ? AppTheme.accentGold.withOpacity(0.08) 
+                   ? AppTheme.accentGold.withValues(alpha: 0.08) 
                    : Colors.transparent,
             child: Stack(
               children: [
@@ -495,7 +492,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
                           color: AppTheme.accentGold,
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
-                            BoxShadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 30)
+                            BoxShadow(color: AppTheme.accentGold.withValues(alpha: 0.5), blurRadius: 30)
                           ],
                         ),
                         child: Text(
@@ -527,9 +524,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.12),
+          color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: color.withOpacity(0.2)),
+          border: Border.all(color: color.withValues(alpha: 0.2)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -557,11 +554,11 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
       width: 44,
       height: 44,
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
+        color: color.withValues(alpha: 0.2),
         border: Border.all(color: color, width: 2.5),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: color.withOpacity(0.3), blurRadius: 15)
+          BoxShadow(color: color.withValues(alpha: 0.3), blurRadius: 15)
         ],
       ),
       child: Center(
@@ -587,7 +584,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
           decoration: BoxDecoration(
             color: isActive ? AppTheme.accentGold : Colors.white10,
             borderRadius: BorderRadius.circular(10),
-            boxShadow: isActive ? [BoxShadow(color: AppTheme.accentGold.withOpacity(0.4), blurRadius: 8)] : [],
+            boxShadow: isActive ? [BoxShadow(color: AppTheme.accentGold.withValues(alpha: 0.4), blurRadius: 8)] : [],
           ),
         );
       }),

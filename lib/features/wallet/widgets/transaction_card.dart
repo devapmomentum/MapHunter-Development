@@ -1,10 +1,8 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/transaction_item.dart';
-import '../../../shared/widgets/coin_image.dart';
 import '../../../l10n/app_localizations.dart';
 
 class TransactionCard extends StatelessWidget {
@@ -40,6 +38,10 @@ class TransactionCard extends StatelessWidget {
        case 'pending':
          statusText = l10n.filterPending;
          icon = Icons.access_time_rounded;
+         break;
+       case 'processing':
+         statusText = l10n.processingLabel;
+         icon = Icons.hourglass_top_rounded;
          break;
        case 'cancelled':
        case 'canceled':
@@ -116,7 +118,7 @@ class TransactionCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      color: Colors.white.withOpacity(0.05), // Always subtle cyber glass
+      color: Colors.white.withValues(alpha: 0.05), // Always subtle cyber glass
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -126,7 +128,7 @@ class TransactionCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(icon, color: color, size: 24),
@@ -191,9 +193,9 @@ class TransactionCard extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.05),
+                        color: color.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: color.withOpacity(0.2)),
+                        border: Border.all(color: color.withValues(alpha: 0.2)),
                       ),
                       child: Text(
                         statusText.toUpperCase(),
@@ -279,9 +281,9 @@ class TransactionCard extends StatelessWidget {
                           icon: const Icon(Icons.receipt_long_rounded, size: 18),
                           label: Text(l10n.viewInvoice),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blueAccent.withOpacity(0.2),
+                            backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
                             foregroundColor: Colors.blueAccent,
-                            side: BorderSide(color: Colors.blueAccent.withOpacity(0.5)),
+                            side: BorderSide(color: Colors.blueAccent.withValues(alpha: 0.5)),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),

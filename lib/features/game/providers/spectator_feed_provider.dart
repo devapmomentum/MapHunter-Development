@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/utils/realtime_channels.dart';
 
 class GameFeedEvent {
   final String id;
@@ -50,7 +51,7 @@ class SpectatorFeedProvider extends ChangeNotifier {
       final powers = await _supabase
           .from('active_powers')
           .select(
-              'id, power_slug, caster_id, target_id, expires_at, created_at, caster:caster_id(profiles(name)), target:target_id(profiles(name))')
+              'id, power_slug, caster_id, target_id, expires_at, created_at, caster:caster_id(profiles:profiles_public(name)), target:target_id(profiles:profiles_public(name))')
           .eq('event_id', _eventId)
           .order('created_at', ascending: false)
           .limit(10);
@@ -228,8 +229,7 @@ class SpectatorFeedProvider extends ChangeNotifier {
             final oldRecord = payload.oldRecord;
 
             final newQty = record['quantity'] as int? ?? 0;
-            final oldQty =
-                (oldRecord != null) ? (oldRecord['quantity'] as int? ?? 0) : 0;
+            final oldQty = oldRecord['quantity'] as int? ?? 0;
 
             if (newQty > oldQty) {
               final gamePlayerId = record['game_player_id']?.toString();
@@ -261,8 +261,9 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   final Map<String, String> _gpEventCache = {};
   Future<String?> _getEventOfPlayer(String gamePlayerId) async {
-    if (_gpEventCache.containsKey(gamePlayerId))
+    if (_gpEventCache.containsKey(gamePlayerId)) {
       return _gpEventCache[gamePlayerId];
+    }
     try {
       final res = await _supabase
           .from('game_players')
@@ -279,8 +280,9 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   final Map<String, String?> _gpUserCache = {};
   Future<String?> _getUserIdOfPlayer(String gamePlayerId) async {
-    if (_gpUserCache.containsKey(gamePlayerId))
+    if (_gpUserCache.containsKey(gamePlayerId)) {
       return _gpUserCache[gamePlayerId];
+    }
     try {
       final res = await _supabase
           .from('game_players')
@@ -339,7 +341,7 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
     try {
       final res = await _supabase
-          .from('profiles')
+          .from('profiles_public')
           .select('name')
           .eq('id', userId)
           .maybeSingle();
@@ -406,9 +408,9 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   @override
   void dispose() {
-    _powersSubscription?.unsubscribe();
-    _playersSubscription?.unsubscribe();
-    _purchasesSubscription?.unsubscribe();
+    removeRealtimeChannel(_powersSubscription, client: _supabase);
+    removeRealtimeChannel(_playersSubscription, client: _supabase);
+    removeRealtimeChannel(_purchasesSubscription, client: _supabase);
     super.dispose();
   }
 }

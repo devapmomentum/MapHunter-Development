@@ -1,6 +1,5 @@
 import 'dart:async'; // Importar Timer
 import 'dart:ui'; // Para FontFeature
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/repositories/game_repository.dart'; // DIP: Repository instead of Supabase
@@ -40,8 +39,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
   late Animation<Offset> _slideAnimation;
   GameRepository?
       _gameRepository; // DIP: Using repository instead of direct channels
-  String? _requestChannelId;
-  String? _playerChannelId;
   Timer? _pollingTimer;
 
   GameRequest? _gameRequest;
@@ -103,7 +100,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     _gameRepository = GameRepository();
 
     // 1. Escuchar cambios en la solicitud (status update)
-    _requestChannelId = _gameRepository!.subscribeToGameRequests(
+    _gameRepository!.subscribeToGameRequests(
       userId: userId,
       onRequestChange: (payload) {
         debugPrint('[REALTIME] Request Change Detected: ${payload.eventType}');
@@ -113,7 +110,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     );
 
     // 2. Escuchar INSERCIONES en game_players (Aprobación definitiva)
-    _playerChannelId = _gameRepository!.subscribeToGamePlayerInserts(
+    _gameRepository!.subscribeToGamePlayerInserts(
       userId: userId,
       eventId: eventId,
       onPlayerInsert: (payload) {
@@ -166,6 +163,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
 
           // 🔥 FETCH PARTICIPANT COUNT
           final count = await requestProvider.getParticipantCount(eventId);
+          if (!mounted) return;
 
           // FETCH MAX PARTICIPANTS
           final eventProvider =
@@ -237,8 +235,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
       return; // Event still not found
     }
 
-    if (event == null) return;
-
     // PRIORIDAD AL ESTADO: Si el evento ya está activo o completado, omitir cuenta regresiva
     if (event.status == 'active' || event.status == 'completed') {
       if (mounted) {
@@ -251,9 +247,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     }
 
     final now = DateTime.now();
-
-    // Debug info
-    print("Countdown Debug: Event Date: ${event.date} vs Now: $now");
 
     if (event.date.isAfter(now)) {
       if (mounted) {
@@ -614,8 +607,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
           ),
         );
       } finally {
-        if (mounted)
+        if (mounted) {
           setState(() => _isSubmitting = false); // Desactivar loading
+        }
       }
     }
   }
@@ -641,7 +635,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
   }
 
   void _showRequestStatusDialog(GameRequest request) {
-    final isDarkMode = true /* always dark UI */;
     final Color currentOrange =
         const Color(0xFFFF9800); // Naranja de conexión perdida
     final Color cardBg = const Color(0xFF151517); // Fondo muy oscuro
@@ -656,9 +649,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
               const EdgeInsets.all(4), // Espacio para el efecto de doble borde
           decoration: BoxDecoration(
             color:
-                currentOrange.withOpacity(0.2), // Tono naranja suave exterior
+                currentOrange.withValues(alpha: 0.2), // Tono naranja suave exterior
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: currentOrange.withOpacity(0.5), width: 1),
+            border: Border.all(color: currentOrange.withValues(alpha: 0.5), width: 1),
           ),
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 24),
@@ -668,7 +661,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
               border: Border.all(color: currentOrange, width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: currentOrange.withOpacity(0.1),
+                  color: currentOrange.withValues(alpha: 0.1),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -709,7 +702,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.05),
+                    color: Colors.white.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
@@ -788,7 +781,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                     child: Text(
                       AppLocalizations.of(context)!.understood,
                       style: TextStyle(
-                        color: isDarkMode ? currentOrange : AppTheme.lBrandMain,
+                        color: currentOrange,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -810,18 +803,8 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     final isDarkMode = playerProvider.isDarkMode;
 
     // Paleta del Login
-    final Color currentSurface0 =
-        isDarkMode ? AppTheme.dSurface0 : AppTheme.lSurface0;
-    final Color currentBrandDeep =
-        isDarkMode ? AppTheme.dBrandDeep : AppTheme.lBrandSurface;
-    final Color currentText =
-        isDarkMode ? Colors.white : const Color(0xFF1A1A1D);
     final Color currentTextSec =
         isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A);
-    final Color currentCard =
-        isDarkMode ? AppTheme.dSurface1 : AppTheme.lSurface1;
-    final Color currentBrand =
-        isDarkMode ? AppTheme.dBrandMain : AppTheme.lBrandMain;
     final Color currentAccent =
         isDarkMode ? AppTheme.dGoldMain : AppTheme.lBrandMain;
 
@@ -849,21 +832,21 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: AppTheme.accentGold.withOpacity(0.3),
+                    color: AppTheme.accentGold.withValues(alpha: 0.3),
                     width: 1.0,
                   ),
                 ),
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.black.withOpacity(0.4),
+                    color: Colors.black.withValues(alpha: 0.4),
                     border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.6),
+                      color: AppTheme.accentGold.withValues(alpha: 0.6),
                       width: 1.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         blurRadius: 8,
                       ),
                     ],
@@ -902,7 +885,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                         height: double.infinity,
                       ),
                       Container(
-                        color: Colors.black.withOpacity(0.2),
+                        color: Colors.black.withValues(alpha: 0.2),
                       ),
                     ],
                   ),
@@ -957,7 +940,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceEvenly,
                                       children: [
-                                        Container(
+                                        SizedBox(
                                           width: 85,
                                           height: 85,
                                           child: ClipRRect(
@@ -966,10 +949,10 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                               filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                                               child: Container(
                                                 decoration: BoxDecoration(
-                                                  color: Colors.black.withOpacity(0.35),
+                                                  color: Colors.black.withValues(alpha: 0.35),
                                                   shape: BoxShape.circle,
                                                   border: Border.all(
-                                                    color: Colors.white.withOpacity(0.2),
+                                                    color: Colors.white.withValues(alpha: 0.2),
                                                     width: 1.5,
                                                   ),
                                                 ),
@@ -986,9 +969,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                             color: Colors.white),
                                                       );
                                                     }
-                                                    if (player?.avatarUrl != null && player!.avatarUrl!.startsWith('http')) {
+                                                    if (player?.avatarUrl != null && player!.avatarUrl.startsWith('http')) {
                                                       return Image.network(
-                                                        player.avatarUrl!,
+                                                        player.avatarUrl,
                                                         fit: BoxFit.cover,
                                                         errorBuilder: (_, __, ___) => const Icon(
                                                             Icons.person,
@@ -1025,12 +1008,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                             padding: const EdgeInsets.all(4),
                                             decoration: BoxDecoration(
                                               color: currentAccent
-                                                  .withOpacity(0.15),
+                                                  .withValues(alpha: 0.15),
                                               borderRadius:
                                                   BorderRadius.circular(19),
                                               border: Border.all(
                                                   color: currentAccent
-                                                      .withOpacity(0.35),
+                                                      .withValues(alpha: 0.35),
                                                   width: 1),
                                             ),
                                             child: ClipRRect(
@@ -1046,7 +1029,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                   decoration: BoxDecoration(
                                                     color:
                                                         const Color(0xFF0D0D0F)
-                                                            .withOpacity(0.6),
+                                                            .withValues(alpha: 0.6),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             15),
@@ -1091,12 +1074,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                             padding: const EdgeInsets.all(4),
                                             decoration: BoxDecoration(
                                               color: const Color(0xFF00F0FF)
-                                                  .withOpacity(0.15),
+                                                  .withValues(alpha: 0.15),
                                               borderRadius:
                                                   BorderRadius.circular(19),
                                               border: Border.all(
                                                   color: const Color(0xFF00F0FF)
-                                                      .withOpacity(0.35),
+                                                      .withValues(alpha: 0.35),
                                                   width: 1),
                                             ),
                                             child: ClipRRect(
@@ -1112,7 +1095,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                   decoration: BoxDecoration(
                                                     color:
                                                         const Color(0xFF0D0D0F)
-                                                            .withOpacity(0.6),
+                                                            .withValues(alpha: 0.6),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             15),
@@ -1164,12 +1147,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                           padding: const EdgeInsets.all(4),
                                           decoration: BoxDecoration(
                                             color: const Color(0xFF9D4EDD)
-                                                .withOpacity(0.15),
+                                                .withValues(alpha: 0.15),
                                             borderRadius:
                                                 BorderRadius.circular(19),
                                             border: Border.all(
                                                 color: const Color(0xFF9D4EDD)
-                                                    .withOpacity(0.35),
+                                                    .withValues(alpha: 0.35),
                                                 width: 1),
                                           ),
                                           child: ClipRRect(
@@ -1186,7 +1169,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                         vertical: 16),
                                                 decoration: BoxDecoration(
                                                   color: const Color(0xFF0D0D0F)
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha: 0.6),
                                                   borderRadius:
                                                       BorderRadius.circular(15),
                                                   border: Border.all(
@@ -1271,12 +1254,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                             padding: const EdgeInsets.all(4),
                                             decoration: BoxDecoration(
                                               color: const Color(0xFFFF9800)
-                                                  .withOpacity(0.15),
+                                                  .withValues(alpha: 0.15),
                                               borderRadius:
                                                   BorderRadius.circular(19),
                                               border: Border.all(
                                                   color: const Color(0xFFFF9800)
-                                                      .withOpacity(0.35),
+                                                      .withValues(alpha: 0.35),
                                                   width: 1),
                                             ),
                                             child: ClipRRect(
@@ -1291,7 +1274,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                   decoration: BoxDecoration(
                                                     color:
                                                         const Color(0xFF0D0D0F)
-                                                            .withOpacity(0.6),
+                                                            .withValues(alpha: 0.6),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             15),
@@ -1372,7 +1355,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                               color: (isDarkMode
                                                       ? const Color(0xFFFECB00)
                                                       : const Color(0xFF5A189A))
-                                                  .withOpacity(0.4),
+                                                  .withValues(alpha: 0.4),
                                               blurRadius: 15,
                                               offset: const Offset(0, 5),
                                             ),
@@ -1425,7 +1408,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                         style: OutlinedButton.styleFrom(
                                           backgroundColor:
                                               const Color(0xFF0D0D0F)
-                                                  .withOpacity(0.5),
+                                                  .withValues(alpha: 0.5),
                                           side: const BorderSide(
                                             color: Color(0xFFFF9800),
                                             width: 2,

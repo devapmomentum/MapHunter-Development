@@ -86,7 +86,7 @@ class _ShieldBreakEffectState extends State<ShieldBreakEffect>
                                 shape: BoxShape.circle,
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.cyanAccent.withOpacity(0.5),
+                                    color: Colors.cyanAccent.withValues(alpha: 0.5),
                                     blurRadius: 40,
                                     spreadRadius: 10,
                                   )
@@ -111,7 +111,7 @@ class _ShieldBreakEffectState extends State<ShieldBreakEffect>
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                         decoration: BoxDecoration(
-                          color: Colors.redAccent.withOpacity(0.8),
+                          color: Colors.redAccent.withValues(alpha: 0.8),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: Colors.red, width: 2),
                         ),

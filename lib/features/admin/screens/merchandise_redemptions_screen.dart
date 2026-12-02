@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../mall/providers/merchandise_provider.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import 'package:intl/intl.dart';
 import '../../../l10n/app_localizations.dart';
@@ -31,8 +30,6 @@ class _MerchandiseRedemptionsScreenState
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<MerchandiseProvider>();
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color goldColor = isDark ? AppTheme.dGoldMain : AppTheme.lGoldAction;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

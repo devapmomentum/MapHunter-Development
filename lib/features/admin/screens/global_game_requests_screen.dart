@@ -32,7 +32,6 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
   }
 
   Future<void> _handleAction(GameRequest request, bool approve) async {
-    final actionName = approve ? "Aprobar" : "Rechazar";
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -64,7 +63,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
       ),
     );
 
-    if (confirmed != true) return;
+    if (confirmed != true || !mounted) return;
 
     setState(() => _isLoading = true);
     try {
@@ -113,8 +112,8 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
     }).toList();
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondaryTextColor = isDark ? Colors.white.withOpacity(0.5) : Colors.black54;
-    final hintTextColor = isDark ? Colors.white.withOpacity(0.2) : Colors.black26;
+    final secondaryTextColor = isDark ? Colors.white.withValues(alpha: 0.5) : Colors.black54;
+    final hintTextColor = isDark ? Colors.white.withValues(alpha: 0.2) : Colors.black26;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -198,7 +197,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
         color: isSelected ? Colors.black : (isDark ? Colors.white70 : Colors.black87),
         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
       ),
-      backgroundColor: isDark ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.05),
+      backgroundColor: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.05),
     );
   }
 
@@ -216,7 +215,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
             Row(
               children: [
                 CircleAvatar(
-                  backgroundColor: AppTheme.lGoldAction.withOpacity(0.1),
+                  backgroundColor: AppTheme.lGoldAction.withValues(alpha: 0.1),
                   child: const Icon(Icons.person, color: AppTheme.lGoldAction),
                 ),
                 const SizedBox(width: 12),
@@ -234,7 +233,7 @@ class _GlobalGameRequestsScreenState extends State<GlobalGameRequestsScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: request.statusColor.withOpacity(0.1),
+                    color: request.statusColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(

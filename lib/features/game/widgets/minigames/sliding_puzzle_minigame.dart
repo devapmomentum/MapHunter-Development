@@ -10,7 +10,6 @@ import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../l10n/app_localizations.dart';
 
 import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
@@ -268,7 +267,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
       } else {
         _showOverlayState(
             title: AppLocalizations.of(context)!.failedTitle,
-            message: "$reason",
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -289,7 +288,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // GAME CONTENT
@@ -316,7 +315,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                           color: _secondsRemaining < 30
-                              ? AppTheme.dangerRed.withOpacity(0.2)
+                              ? AppTheme.dangerRed.withValues(alpha: 0.2)
                               : Colors.white10,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -360,15 +359,15 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                           child: Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.08),
+                                color: Colors.white.withValues(alpha: 0.08),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
-                                  color: Colors.white.withOpacity(0.15),
+                                  color: Colors.white.withValues(alpha: 0.15),
                                   width: 1.5,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                      color: Colors.black.withOpacity(0.2),
+                                      color: Colors.black.withValues(alpha: 0.2),
                                       blurRadius: 10)
                                 ]),
                             child: GridView.builder(
@@ -382,9 +381,10 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                               itemCount: tiles.length,
                               itemBuilder: (context, index) {
                                 final number = tiles[index];
-                                if (number == 0)
+                                if (number == 0) {
                                   return const SizedBox
                                       .shrink(); // Espacio vacío
+                                }
 
                                 return GestureDetector(
                                   onTap: () => _onTileTap(index),
@@ -403,7 +403,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                                         boxShadow: [
                                           BoxShadow(
                                               color:
-                                                  Colors.black.withOpacity(0.2),
+                                                  Colors.black.withValues(alpha: 0.2),
                                               offset: const Offset(2, 2))
                                         ]),
                                     child: Center(
@@ -465,6 +465,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                       // Force Sync
                       await Provider.of<PlayerProvider>(context, listen: false)
                           .refreshProfile();
+                      if (!context.mounted) return;
 
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)

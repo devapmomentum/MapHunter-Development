@@ -13,7 +13,7 @@ abstract class PowerRepository {
 
   /// Canal de Broadcast de Supabase para recibir combat_events y active_powers
   /// con latencia reducida (~50ms). Complementa getCombatEventsStream.
-  /// El cliente es responsable de llamar .subscribe() y .unsubscribe().
+  /// El cliente es responsable de llamar .subscribe() y de liberarlo con removeChannel().
   RealtimeChannel getCombatBroadcastChannel({required String gamePlayerId});
 
   /// Stream of specific game player updates (for is_protected sync)

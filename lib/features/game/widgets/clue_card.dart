@@ -23,7 +23,7 @@ class ClueCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isOnline = Provider.of<AppModeProvider>(context).isOnlineMode;
-    final isDarkMode = Provider.of<PlayerProvider>(context).isDarkMode;
+    context.watch<PlayerProvider>();
 
     // Color de acento según estado
     final Color accentColor = clue.isCompleted
@@ -42,10 +42,10 @@ class ClueCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: accentColor.withOpacity(0.05),
+              color: accentColor.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(
-                color: accentColor.withOpacity(0.2),
+                color: accentColor.withValues(alpha: 0.2),
                 width: 1,
               ),
             ),
@@ -57,11 +57,11 @@ class ClueCard extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: clue.isCompleted
-                        ? const Color(0xFF0A3D2A).withOpacity(0.6)
-                        : const Color(0xFF150826).withOpacity(isLocked ? 0.3 : 0.7),
+                        ? const Color(0xFF0A3D2A).withValues(alpha: 0.6)
+                        : const Color(0xFF150826).withValues(alpha: isLocked ? 0.3 : 0.7),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: accentColor.withOpacity(0.6),
+                      color: accentColor.withValues(alpha: 0.6),
                       width: 2,
                     ),
                   ),

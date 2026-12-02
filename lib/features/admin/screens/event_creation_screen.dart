@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:provider/provider.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:flutter/services.dart';
-import 'dart:math';
 import 'dart:io';
 
 import 'package:latlong2/latlong.dart' as latlng;
@@ -172,7 +170,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(
-            color: Theme.of(context).dividerColor.withOpacity(0.1)),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -181,7 +179,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
       labelStyle:
           TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
       hintStyle: TextStyle(
-          color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+          color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
     );
 
     return Container(
@@ -219,7 +217,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Theme.of(context).dividerColor.withOpacity(0.05),
+                            color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           )
@@ -276,18 +274,18 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             },
                             style: ButtonStyle(
                               backgroundColor:
-                                  MaterialStateProperty.resolveWith<Color>(
-                                (Set<MaterialState> states) {
-                                  if (states.contains(MaterialState.selected)) {
+                                  WidgetStateProperty.resolveWith<Color>(
+                                (Set<WidgetState> states) {
+                                  if (states.contains(WidgetState.selected)) {
                                     return AppTheme.lGoldAction;
                                   }
                                   return Colors.transparent;
                                 },
                               ),
                               foregroundColor:
-                                  MaterialStateProperty.resolveWith<Color>(
-                                      (Set<MaterialState> states) {
-                                if (states.contains(MaterialState.selected)) {
+                                  WidgetStateProperty.resolveWith<Color>(
+                                      (Set<WidgetState> states) {
+                                if (states.contains(WidgetState.selected)) {
                                 return Colors.white;
                                 }
                                 return Theme.of(context)
@@ -295,7 +293,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     .bodyMedium!
                                     .color!;
                               }),
-                              side: MaterialStateProperty.all(BorderSide(
+                              side: WidgetStateProperty.all(BorderSide(
                                   color: Theme.of(context).dividerColor)),
                             ),
                           ),
@@ -377,7 +375,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     ?.color,
                           ),
                           value: provider.sponsorsEnabled,
-                          activeColor: AppTheme.lGoldAction,
+                          activeThumbColor: AppTheme.lGoldAction,
                           onChanged: (value) =>
                               provider.setSponsorsEnabled(value),
                           contentPadding: EdgeInsets.zero,
@@ -415,7 +413,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     ?.color,
                           ),
                           value: provider.sponsorsSelective,
-                          activeColor: AppTheme.lGoldAction,
+                          activeThumbColor: AppTheme.lGoldAction,
                           onChanged: provider.sponsorsEnabled
                               ? (value) =>
                                   provider.setSponsorsSelective(value)
@@ -600,7 +598,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 border: Border.all(
                                     color: Theme.of(context)
                                         .dividerColor
-                                        .withOpacity(0.1),
+                                        .withValues(alpha: 0.1),
                                     style: BorderStyle.solid)),
                             child: Stack(
                               children: [
@@ -650,7 +648,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                 .textTheme
                                                 .bodyMedium
                                                 ?.color
-                                                ?.withOpacity(0.2),
+                                                ?.withValues(alpha: 0.2),
                                       ),
                                       const SizedBox(height: 10),
                                       Text(
@@ -668,7 +666,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                     .textTheme
                                                     .bodyMedium
                                                     ?.color
-                                                    ?.withOpacity(0.4)),
+                                                    ?.withValues(alpha: 0.4)),
                                       ),
                                     ],
                                   ),
@@ -733,9 +731,10 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 return null;
                               },
                               onChanged: (v) {
-                                if (v.isNotEmpty)
+                                if (v.isNotEmpty) {
                                   provider
                                       .setMaxParticipants(int.tryParse(v) ?? 0);
+                                }
                               },
                             );
 
@@ -760,9 +759,10 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 return null;
                               },
                               onChanged: (v) {
-                                if (v.isNotEmpty)
+                                if (v.isNotEmpty) {
                                   provider.setBetTicketPrice(
                                       int.tryParse(v) ?? 100);
+                                }
                               },
                             );
 
@@ -871,7 +871,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     .textTheme
                                     .displayLarge
                                     ?.color
-                                    ?.withOpacity(0.8))),
+                                    ?.withValues(alpha: 0.8))),
                         const SizedBox(height: 10),
 
                         Container(
@@ -880,7 +880,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             color: Theme.of(context).cardTheme.color,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                                color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -921,21 +921,21 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                           newSelection.first);
                                     },
                                     style: ButtonStyle(
-                                      backgroundColor: MaterialStateProperty
+                                      backgroundColor: WidgetStateProperty
                                           .resolveWith<Color>(
-                                        (Set<MaterialState> states) {
+                                        (Set<WidgetState> states) {
                                           if (states.contains(
-                                              MaterialState.selected)) {
+                                              WidgetState.selected)) {
                                             return AppTheme.lGoldAction;
                                           }
                                           return Colors.transparent;
                                         },
                                       ),
-                                      foregroundColor: MaterialStateProperty
+                                      foregroundColor: WidgetStateProperty
                                           .resolveWith<Color>(
-                                              (Set<MaterialState> states) {
+                                              (Set<WidgetState> states) {
                                         if (states
-                                            .contains(MaterialState.selected)) {
+                                            .contains(WidgetState.selected)) {
                                           return Colors.white;
                                         }
                                         return Theme.of(context)
@@ -950,12 +950,13 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                               const SizedBox(height: 10),
                               Builder(builder: (context) {
                                 int rec = 1;
-                                if (provider.maxParticipants <= 5)
+                                if (provider.maxParticipants <= 5) {
                                   rec = 1;
-                                else if (provider.maxParticipants <= 10)
+                                } else if (provider.maxParticipants <= 10) {
                                   rec = 2;
-                                else
+                                } else {
                                   rec = 3;
+                                }
 
                                   return Text(
                                     AppLocalizations.of(context)!.adminWinnerRecommendation(rec, provider.maxParticipants),
@@ -964,7 +965,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                             .textTheme
                                             .bodyMedium
                                             ?.color
-                                            ?.withOpacity(0.5),
+                                            ?.withValues(alpha: 0.5),
                                         fontSize: 13,
                                         fontStyle: FontStyle.italic),
                                   );
@@ -1013,10 +1014,12 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                 .displayLarge
                                                 ?.color),
                                     validator: (v) {
-                                      if (provider.eventType == 'online')
+                                      if (provider.eventType == 'online') {
                                         return null; // No validation in UI if hidden, although logic skips it too
-                                      if (v == null || v.isEmpty)
+                                      }
+                                      if (v == null || v.isEmpty) {
                                         return AppLocalizations.of(context)!.adminRequiredField;
+                                      }
                                       if (v.length != 6) return AppLocalizations.of(context)!.pinMustBeSixDigits;
                                       return null;
                                     },
@@ -1028,11 +1031,11 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   height: 56,
                                   width: 56,
                                   decoration: BoxDecoration(
-                                    color: AppTheme.lGoldAction.withOpacity(0.1),
+                                    color: AppTheme.lGoldAction.withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                         color: AppTheme.lGoldAction
-                                            .withOpacity(0.3)),
+                                            .withValues(alpha: 0.3)),
                                   ),
                                   child: IconButton(
                                     icon: const Icon(Icons.qr_code,
@@ -1109,7 +1112,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         Container(
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                              border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                              border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                               borderRadius: BorderRadius.circular(12)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1276,7 +1279,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       children: [
                                         // Dropdown Type
                                         DropdownButtonFormField<String>(
-                                          value: provider.clueForms[
+                                          initialValue: provider.clueForms[
                                                       provider.currentClueIndex]
                                                   ['puzzle_type'] ??
                                               PuzzleType.slidingPuzzle.dbValue,
@@ -1593,11 +1596,11 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                               decoration: BoxDecoration(
                                   color: Theme.of(context).cardTheme.color,
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1))),
+                                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1))),
                               child: Center(
                                   child: Column(children: [
                                 Icon(Icons.store_mall_directory_outlined,
-                                    size: 40, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.2)),
+                                    size: 40, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.2)),
                                 SizedBox(height: 10),
                                 Text(AppLocalizations.of(context)!.adminNoStoresAdded,
                                     style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color))
@@ -1711,7 +1714,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   decoration: BoxDecoration(
                                     color: Theme.of(context).cardTheme.color,
                                     borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                                    border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                                   ),
                                   padding: const EdgeInsets.all(12),
                                   child: Row(
@@ -1720,7 +1723,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                         height: 48,
                                         width: 48,
                                         decoration: BoxDecoration(
-                                          color: power.color.withOpacity(0.2),
+                                          color: power.color.withValues(alpha: 0.2),
                                           borderRadius:
                                               BorderRadius.circular(8),
                                         ),
@@ -1744,7 +1747,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                         FontWeight.bold)),
                                             Text(AppLocalizations.of(context)!.adminDefaultPrice(power.cost),
                                                 style: TextStyle(
-                                                    color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4),
+                                                    color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4),
                                                     fontSize: 12)),
                                           ],
                                         ),
@@ -1826,7 +1829,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).cardTheme.color,
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                                 ),
                                 padding: const EdgeInsets.all(12),
                                 child: Row(
@@ -1835,7 +1838,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       height: 48,
                                       width: 48,
                                       decoration: BoxDecoration(
-                                        color: power.color.withOpacity(0.2),
+                                        color: power.color.withValues(alpha: 0.2),
                                         borderRadius:
                                             BorderRadius.circular(8),
                                       ),
@@ -1859,7 +1862,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                       FontWeight.bold)),
                                           Text(AppLocalizations.of(context)!.adminDefaultPrice(power.cost),
                                               style: TextStyle(
-                                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4),
+                                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4),
                                                   fontSize: 12)),
                                         ],
                                       ),
@@ -1914,7 +1917,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             style: ElevatedButton.styleFrom(
                                 backgroundColor: AppTheme.lGoldAction,
                                 disabledBackgroundColor:
-                                    Theme.of(context).dividerColor.withOpacity(0.1),
+                                    Theme.of(context).dividerColor.withValues(alpha: 0.1),
                                 disabledForegroundColor: Theme.of(context).hintColor,
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12))),

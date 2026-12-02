@@ -53,6 +53,7 @@ class _WithdrawalRequestsManagementScreenState
   }
 
   Future<void> _processRequest(AdminWithdrawalRequest request, bool approve) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -88,11 +89,11 @@ class _WithdrawalRequestsManagementScreenState
     final WithdrawalActionResult result = approve
         ? await _repository.markAsCompleted(request.id, {
             'processed_at': DateTime.now().toIso8601String(),
-            'notes': AppLocalizations.of(context)!.adminProcessedManuallyNote,
+            'notes': l10n.adminProcessedManuallyNote,
           })
         : await _repository.markAsFailed(request.id, {
             'processed_at': DateTime.now().toIso8601String(),
-            'reason': AppLocalizations.of(context)!.adminRejectedByAdminReason,
+            'reason': l10n.adminRejectedByAdminReason,
           }, refund: true);
 
     if (mounted) {
@@ -184,10 +185,10 @@ class _WithdrawalRequestsManagementScreenState
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.lGoldAction : Colors.white.withOpacity(0.05),
+          color: isSelected ? AppTheme.lGoldAction : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppTheme.lGoldAction : Colors.white.withOpacity(0.1),
+            color: isSelected ? AppTheme.lGoldAction : Colors.white.withValues(alpha: 0.1),
           ),
         ),
         child: Text(
@@ -213,10 +214,10 @@ class _WithdrawalRequestsManagementScreenState
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -232,7 +233,7 @@ class _WithdrawalRequestsManagementScreenState
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
@@ -269,7 +270,7 @@ class _WithdrawalRequestsManagementScreenState
                   ),
                   Text(
                     AppLocalizations.of(context)!.adminCloversLabelCount(request.cloversCost),
-                    style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.6), fontSize: 11),
+                    style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6), fontSize: 11),
                   ),
                 ],
               ),
@@ -305,7 +306,20 @@ class _WithdrawalRequestsManagementScreenState
               ),
             ],
           ),
-          if (request.isPending) ...[
+          if (request.awaitsAdminResolution) ...[
+            if (request.isProcessing) ...[
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  const Icon(Icons.hourglass_top_rounded, size: 14, color: Colors.orangeAccent),
+                  const SizedBox(width: 6),
+                  Text(
+                    AppLocalizations.of(context)!.processingLabel,
+                    style: const TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: 16),
             Row(
               children: [
@@ -339,7 +353,7 @@ class _WithdrawalRequestsManagementScreenState
              Container(
                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                decoration: BoxDecoration(
-                 color: request.isCompleted ? AppTheme.successGreen.withOpacity(0.1) : AppTheme.dangerRed.withOpacity(0.1),
+                 color: request.isCompleted ? AppTheme.successGreen.withValues(alpha: 0.1) : AppTheme.dangerRed.withValues(alpha: 0.1),
                  borderRadius: BorderRadius.circular(8),
                ),
                child: Row(

@@ -337,11 +337,11 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                           horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: AppTheme.accentGold.withOpacity(0.5)),
+                            color: AppTheme.accentGold.withValues(alpha: 0.5)),
                         borderRadius: BorderRadius.circular(4),
                         boxShadow: [
                           BoxShadow(
-                            color: AppTheme.accentGold.withOpacity(0.1),
+                            color: AppTheme.accentGold.withValues(alpha: 0.1),
                             blurRadius: 10,
                             spreadRadius: 1,
                           ),
@@ -398,13 +398,13 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                       padding: EdgeInsets.all(
                           MediaQuery.of(context).size.height < 700 ? 16 : 28),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.6),
+                        color: Colors.black.withValues(alpha: 0.6),
                         borderRadius: BorderRadius.circular(28),
                         border:
-                            Border.all(color: Colors.white.withOpacity(0.15)),
+                            Border.all(color: Colors.white.withValues(alpha: 0.15)),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.4),
+                            color: Colors.black.withValues(alpha: 0.4),
                             blurRadius: 30,
                             offset: const Offset(0, 10),
                           ),
@@ -425,7 +425,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                                     ? 12
                                     : 24),
                             decoration: BoxDecoration(
-                              color: AppTheme.accentGold.withOpacity(0.1),
+                              color: AppTheme.accentGold.withValues(alpha: 0.1),
                               shape: BoxShape.circle,
                             ),
                             child: Icon(Icons.psychology_outlined,
@@ -490,7 +490,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;
@@ -527,21 +527,21 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: color.withOpacity(0.6), size: 14),
+              Icon(icon, color: color.withValues(alpha: 0.6), size: 14),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.4),
+                  color: Colors.white.withValues(alpha: 0.4),
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.2,
@@ -576,7 +576,7 @@ class _TrueFalseMinigameState extends State<TrueFalseMinigame> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.25),
+            color: color.withValues(alpha: 0.25),
             blurRadius: 15,
             offset: const Offset(0, 5),
           ),

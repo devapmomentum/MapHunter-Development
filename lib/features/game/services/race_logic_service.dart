@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../shared/models/player.dart';
-import '../../../../shared/extensions/player_extensions.dart';
 import '../models/race_view_data.dart';
 import '../models/power_effect.dart';
-import '../models/i_targetable.dart';
 import '../models/progress_group.dart';
 
 /// Maximum number of participants to display in the race track
@@ -58,13 +56,12 @@ class RaceLogicService {
     });
 
     // Re-find me in sorted list
-    final meSortedIndex = sortedPlayers
-        .indexWhere((p) => _normalizeId(p.userId) == normalizedCurrentUserId);
 
     // 3. Helper to check visibility
     bool isVisible(Player p) {
-      if (_normalizeId(p.userId) == normalizedCurrentUserId)
+      if (_normalizeId(p.userId) == normalizedCurrentUserId) {
         return true; // I always see myself
+      }
 
       // Check active powers for invisibility
       // FIX: Check against BOTH userId and gamePlayerId to ensure we catch all cases
@@ -104,7 +101,6 @@ class RaceLogicService {
 
     // 9. Assign lanes using the distribution logic
     final List<RacerViewModel> viewModels = [];
-    final Set<String> addedIds = {};
 
     for (final group in progressGroups) {
       // Members are sorted by leaderboard rank in the group
@@ -163,9 +159,13 @@ class RaceLogicService {
           final myOriginalIdx = sortedPlayers.indexWhere((m) => _normalizeId(m.userId) == normalizedCurrentUserId);
           final playerIdx = sortedPlayers.indexWhere((m) => _normalizeId(m.userId) == normalizedUserId);
           
-          if (isMe) laneIndex = 0;
-          else if (playerIdx < myOriginalIdx || myOriginalIdx == -1) laneIndex = -1;
-          else laneIndex = 1;
+          if (isMe) {
+            laneIndex = 0;
+          } else if (playerIdx < myOriginalIdx || myOriginalIdx == -1) {
+            laneIndex = -1;
+          } else {
+            laneIndex = 1;
+          }
         }
 
         // Clamp laneIndex to avoid going too far out of bounds (max +/- 3 lanes)
@@ -218,15 +218,16 @@ class RaceLogicService {
     // 11. Motivation Text
     String motivation = "";
     if (me != null) {
-      if (me.completedCluesCount == 0)
+      if (me.completedCluesCount == 0) {
         motivation = "raceStart";
-      else if (me.completedCluesCount >= totalClues && totalClues > 0)
+      } else if (me.completedCluesCount >= totalClues && totalClues > 0) {
         motivation = "raceFinish";
-      else if (leader != null && _normalizeId(me.id) == _normalizeId(leader.id))
+      } else if (leader != null && _normalizeId(me.id) == _normalizeId(leader.id)) {
         motivation = "raceLeader";
-      else
+      } else {
         motivation =
             "raceProgress|${me.completedCluesCount}|$totalClues";
+      }
     }
 
     return RaceViewData(

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Overlay visual que se muestra cuando hay señal baja.
@@ -43,7 +42,7 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
     const Color cardBg = Color(0xFF151517);
 
     return Material(
-      color: Colors.black.withOpacity(0.85),
+      color: Colors.black.withValues(alpha: 0.85),
       child: SafeArea(
         child: Center(
           child: Container(
@@ -52,10 +51,10 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                 4), // Espacio para el efecto de doble borde
             decoration: BoxDecoration(
               color:
-                  currentOrange.withOpacity(0.2), // Tono naranja suave exterior
+                  currentOrange.withValues(alpha: 0.2), // Tono naranja suave exterior
               borderRadius: BorderRadius.circular(28),
               border:
-                  Border.all(color: currentOrange.withOpacity(0.5), width: 1),
+                  Border.all(color: currentOrange.withValues(alpha: 0.5), width: 1),
             ),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -68,7 +67,7 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: currentOrange.withOpacity(0.1),
+                    color: currentOrange.withValues(alpha: 0.1),
                     blurRadius: 20,
                     spreadRadius: 2,
                   ),
@@ -126,7 +125,7 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                   Text(
                     AppLocalizations.of(context)!.reconnectingLabel,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.4),
+                      color: Colors.white.withValues(alpha: 0.4),
                       fontSize: 14,
                       fontWeight: FontWeight.w300,
                     ),
@@ -139,7 +138,7 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                     width: 60,
                     height: 60,
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.3),
+                      color: Colors.black.withValues(alpha: 0.3),
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
@@ -163,7 +162,7 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                       child: LinearProgressIndicator(
                         value: widget.secondsRemaining / 25.0,
                         minHeight: 10,
-                        backgroundColor: Colors.white.withOpacity(0.1),
+                        backgroundColor: Colors.white.withValues(alpha: 0.1),
                         valueColor: const AlwaysStoppedAnimation<Color>(
                           Color(0xFFFF9800),
                         ),
@@ -180,10 +179,10 @@ class _LowSignalOverlayState extends State<LowSignalOverlay>
                       vertical: 16,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF721C24).withOpacity(0.2),
+                      color: const Color(0xFF721C24).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: const Color(0xFFE33E5D).withOpacity(0.4),
+                        color: const Color(0xFFE33E5D).withValues(alpha: 0.4),
                       ),
                     ),
                     child: Column(

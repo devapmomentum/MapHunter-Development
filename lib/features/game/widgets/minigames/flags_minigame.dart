@@ -304,7 +304,7 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false, // Prevent back button
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
       },
       child: Stack(
@@ -322,7 +322,7 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
                       color: (_secondsRemaining <= 10)
-                          ? AppTheme.dangerRed.withOpacity(0.2)
+                          ? AppTheme.dangerRed.withValues(alpha: 0.2)
                           : Colors.black45,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
@@ -399,7 +399,7 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
                         border: Border.all(color: Colors.white, width: 2),
                         boxShadow: [
                           BoxShadow(
-                              color: Colors.black.withOpacity(0.5),
+                              color: Colors.black.withValues(alpha: 0.5),
                               blurRadius: 10,
                               offset: const Offset(0, 5))
                         ],
@@ -510,6 +510,7 @@ class _FlagsMinigameState extends State<FlagsMinigame> {
                       // Force sync
                       await Provider.of<PlayerProvider>(context, listen: false)
                           .refreshProfile();
+                      if (!context.mounted) return;
 
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)

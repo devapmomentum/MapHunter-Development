@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../events/services/event_service.dart';
 import '../../game/models/event.dart';
 import '../../../l10n/app_localizations.dart';
@@ -185,10 +184,10 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.05)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -208,7 +207,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
             _timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday
                 ? AppLocalizations.of(context)!.adminHourlyChartTapTooltip
                 : AppLocalizations.of(context)!.adminHourlyChartAvgTooltip,
-            style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12),
+            style: TextStyle(color: textColor?.withValues(alpha: 0.4), fontSize: 12),
           ),
           const SizedBox(height: 20),
           SizedBox(
@@ -239,7 +238,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                               style: TextStyle(
                                   color: isSelected
                                       ? primaryColor
-                                      : textColor?.withOpacity(0.3),
+                                      : textColor?.withValues(alpha: 0.3),
                                   fontSize: 8,
                                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                             ),
@@ -251,8 +250,8 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                                   color: isSelected
                                       ? primaryColor
                                       : (isPeak
-                                          ? Colors.orangeAccent.withOpacity(0.8)
-                                          : primaryColor.withOpacity(
+                                          ? Colors.orangeAccent.withValues(alpha: 0.8)
+                                          : primaryColor.withValues(alpha: 
                                               0.2 + (heightFactor * 0.4))),
                                   borderRadius: const BorderRadius.vertical(
                                       top: Radius.circular(4)),
@@ -262,11 +261,11 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              "${index.toString().padLeft(2, '0')}",
+                              index.toString().padLeft(2, '0'),
                               style: TextStyle(
                                   color: isSelected
                                       ? textColor
-                                      : textColor?.withOpacity(0.4),
+                                      : textColor?.withValues(alpha: 0.4),
                                   fontSize: 9,
                                   fontWeight: isSelected
                                       ? FontWeight.bold
@@ -304,7 +303,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
             ),
             Text(
               AppLocalizations.of(context)!.adminFlowAnalysis,
-              style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 14),
+              style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 14),
             ),
           ],
         ),
@@ -355,7 +354,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
@@ -386,7 +385,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           padding: const EdgeInsets.symmetric(vertical: 40),
           child: Text(
             AppLocalizations.of(context)!.adminNoEventsForFilter,
-            style: TextStyle(color: textColor?.withOpacity(0.4)),
+            style: TextStyle(color: textColor?.withValues(alpha: 0.4)),
           ),
         ),
       );
@@ -407,7 +406,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           margin: const EdgeInsets.only(bottom: 10),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.08)),
+            side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.08)),
           ),
           child: ListTile(
             dense: true,
@@ -417,7 +416,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: primaryColor.withOpacity(0.1),
+                color: primaryColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(Icons.flash_on,
@@ -444,7 +443,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                 const SizedBox(width: 8),
                 Text(
                   "Vzla: ${_formatToVenezuelaTime(event.date)}",
-                  style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 10),
+                  style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 10),
                 ),
               ],
             ),
@@ -460,7 +459,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(Icons.person, color: textColor?.withOpacity(0.25), size: 14),
+                Icon(Icons.person, color: textColor?.withValues(alpha: 0.25), size: 14),
               ],
             ),
           ),
@@ -506,10 +505,10 @@ class _MetricCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -527,7 +526,7 @@ class _MetricCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 11),
+                  style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 11),
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(

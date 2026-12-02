@@ -62,6 +62,22 @@
       console.warn('Hubmy: no se pudo leer el callback', e);
     }
 
+    var HUBMY_WEB_SHELL_ORIGINS = ['https://app.hubmy.app'];
+
+    function isHubmyWebShellOrigin(origin) {
+      try {
+        return HUBMY_WEB_SHELL_ORIGINS.indexOf(new URL(origin).origin) !== -1;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function embeddingParentOrigin() {
+      var ancestors = window.location.ancestorOrigins;
+      if (ancestors && ancestors.length > 0) return ancestors[0];
+      return document.referrer || '';
+    }
+
     window.mhHubmy = {
       sessionGet: function (key) {
         var s = store();
@@ -76,7 +92,9 @@
         if (s) s.removeItem(key);
       },
       isInsideHubmy: function () {
-        try { return !!window.hubmy || window.self !== window.top; } catch (e) { return true; }
+        if (window.hubmy) return true;
+        if (window.self === window.top) return false;
+        return isHubmyWebShellOrigin(embeddingParentOrigin());
       },
       // Quita la pantalla de carga de Hubmy (app y web), aunque window.hubmy aún no exista.
       ready: function () {
@@ -93,26 +111,5 @@
   })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
-  <script>
-  function intentarAbrirApp() {
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    
-    if (isAndroid) {
-      // Fallback: si la app no está instalada, redirige a la página de descarga
-      const fallbackUrl = "https://prueba.maphunter.online/";
-
-      // Intent:
-      // - Si la app está instalada: la abre apuntando al dominio actual
-      // - Si NO está instalada: redirige a la página de descarga del APK
-      const host = window.location.hostname;
-      const intentUrl = `intent://${host}#Intent;scheme=https;package=com.map.hunter;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
-
-      window.location.href = intentUrl;
-    }
-  }
-
-  // Se ejecuta automáticamente al cargar la página de juego
-  // window.onload = intentarAbrirApp; 
-</script>
 </body>
 </html>

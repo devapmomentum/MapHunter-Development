@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
 import '../../../l10n/app_localizations.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -10,8 +9,6 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../game/models/event.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
-import '../../admin/services/sponsor_service.dart'; // NEW
 import '../../admin/models/sponsor.dart'; // NEW
 import '../widgets/sponsor_banner.dart'; // NEW
 import '../services/sponsor_rotation_manager.dart'; // Sponsor Pool
@@ -23,6 +20,7 @@ import '../providers/event_provider.dart';
 import '../models/clue.dart';
 import '../../events/services/event_service.dart';
 import '../widgets/event_launch_countdown_overlay.dart'; // NEW: 5-second launch overlay
+import '../../../core/utils/realtime_channels.dart';
 
 class EventWaitingScreen extends StatefulWidget {
   final GameEvent event;
@@ -191,7 +189,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       }
 
       final profiles = await supabase
-          .from('profiles')
+          .from('profiles_public')
           .select('id, name')
           .inFilter('id', ids);
 
@@ -374,7 +372,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           .not('status', 'in', '(spectator,banned)')
           .count();
       if (mounted) {
-        setState(() => _participantCount = resp.count ?? 0);
+        setState(() => _participantCount = resp.count);
       }
       if (_isPrivateOwner) _fetchParticipantNames();
     } catch (e) {
@@ -429,7 +427,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         backgroundColor: const Color(0xFF15131A),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.4)),
+          side: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.4)),
         ),
         title: Row(
           children: [
@@ -487,7 +485,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         backgroundColor: const Color(0xFF15131A),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: AppTheme.warningOrange.withOpacity(0.5)),
+          side: BorderSide(color: AppTheme.warningOrange.withValues(alpha: 0.5)),
         ),
         title: Row(
           children: [
@@ -687,7 +685,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           .neq('status', 'spectator')
           .neq('status', 'banned')
           .count();
-      final count = countResp.count ?? 0;
+      final count = countResp.count;
       if (mounted) setState(() => _playerCount = count);
 
       // Attempt activation via RPC
@@ -768,8 +766,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
 
   @override
   void dispose() {
-    _eventChannel?.unsubscribe();
-    _playersChannel?.unsubscribe();
+    removeRealtimeChannel(_eventChannel);
+    removeRealtimeChannel(_playersChannel);
     _timer?.cancel();
     _statusPollingTimer?.cancel();
     _autoStartTimer?.cancel();
@@ -789,9 +787,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 18),
           decoration: BoxDecoration(
-            color: const Color(0xFF0D0D0F).withOpacity(0.55),
+            color: const Color(0xFF0D0D0F).withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: accent.withOpacity(0.4), width: 1.2),
+            border: Border.all(color: accent.withValues(alpha: 0.4), width: 1.2),
           ),
           child: child,
         ),
@@ -897,9 +895,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(
-                            color: accent.withOpacity(0.12),
+                            color: accent.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: accent.withOpacity(0.4)),
+                            border: Border.all(color: accent.withValues(alpha: 0.4)),
                           ),
                           child: Text(name,
                               style: const TextStyle(
@@ -910,10 +908,10 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 6),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.08),
+                          color: Colors.white.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(20),
                           border:
-                              Border.all(color: Colors.white.withOpacity(0.25)),
+                              Border.all(color: Colors.white.withValues(alpha: 0.25)),
                         ),
                         child: Text(AppLocalizations.of(context)!.gmMoreCount((_participantNames.length - 10).toString()),
                             style: const TextStyle(
@@ -990,8 +988,6 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     final bool isOnlineEvent = widget.event.type == 'online';
     // Automated online events auto-start; manual online events require admin
     final bool isAutomatedOnline = isOnlineEvent && widget.event.isAutomated;
-    final bool isWaitingPlayers = _waitingForAdmin && isAutomatedOnline;
-    final bool isWaitingAdmin = _waitingForAdmin && !isAutomatedOnline;
 
     // Competencia privada: el creador inicia manualmente; el resto espera a él.
     final bool isPrivate = widget.event.isPrivate;
@@ -1037,8 +1033,6 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     // LOGIN CLARO STYLE COLORS
     final Color dGoldMain = const Color(0xFFFECB00);
     final Color lBrandMain = const Color(0xFF5A189A);
-    final Color lTextPrimary = const Color(0xFF1A1A1D);
-    final Color lTextSecondary = const Color(0xFF4A4A5A);
 
     final Color primaryAccent = isDarkMode ? AppTheme.accentGold : lBrandMain;
     final Color secondaryAccent =
@@ -1049,19 +1043,16 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     final Color headerColor =
         _waitingForAdmin ? Colors.orangeAccent : primaryAccent;
     final Color glowColor = _waitingForAdmin
-        ? Colors.orangeAccent.withOpacity(0.2)
-        : secondaryAccent.withOpacity(0.2);
+        ? Colors.orangeAccent.withValues(alpha: 0.2)
+        : secondaryAccent.withValues(alpha: 0.2);
     final Color borderColor = _waitingForAdmin
-        ? Colors.orangeAccent.withOpacity(0.5)
-        : primaryAccent.withOpacity(0.5);
+        ? Colors.orangeAccent.withValues(alpha: 0.5)
+        : primaryAccent.withValues(alpha: 0.5);
 
-    final Color currentCardBg = isDarkMode
-        ? Colors.white.withOpacity(0.05)
-        : Colors.white.withOpacity(0.9);
     final Color currentTitleColor = Colors.white;
     final Color currentSubtitleColor = Colors.white70;
     final Color currentBorderColor =
-        (isDarkMode ? secondaryAccent : primaryAccent).withOpacity(0.3);
+        (isDarkMode ? secondaryAccent : primaryAccent).withValues(alpha: 0.3);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -1082,7 +1073,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           // Subtle Overlay
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(isDarkMode ? 0.4 : 0.2),
+              color: Colors.black.withValues(alpha: isDarkMode ? 0.4 : 0.2),
             ),
           ),
 
@@ -1105,7 +1096,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                               padding: EdgeInsets.all(isCompact ? 16 : 30),
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: primaryAccent.withOpacity(0.1),
+                                color: primaryAccent.withValues(alpha: 0.1),
                                 border:
                                     Border.all(color: borderColor, width: 2),
                                 boxShadow: [
@@ -1176,16 +1167,16 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                   padding: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF0D0D0F)
-                                        .withOpacity(0.6),
+                                        .withValues(alpha: 0.6),
                                     borderRadius: BorderRadius.circular(24),
                                     border: Border.all(
                                         color: Colors.orangeAccent
-                                            .withOpacity(0.6),
+                                            .withValues(alpha: 0.6),
                                         width: 1.5),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.orangeAccent
-                                            .withOpacity(0.05),
+                                            .withValues(alpha: 0.05),
                                         blurRadius: 20,
                                       ),
                                     ],
@@ -1197,11 +1188,11 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
                                         color: Colors.orangeAccent
-                                            .withOpacity(0.2),
+                                            .withValues(alpha: 0.2),
                                         width: 1.0,
                                       ),
                                       color:
-                                          Colors.orangeAccent.withOpacity(0.02),
+                                          Colors.orangeAccent.withValues(alpha: 0.02),
                                     ),
                                     child: Column(
                                       children: [
@@ -1315,7 +1306,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                   padding: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF0D0D0F)
-                                        .withOpacity(0.6),
+                                        .withValues(alpha: 0.6),
                                     borderRadius: BorderRadius.circular(24),
                                     border: Border.all(
                                         color: currentBorderColor, width: 1.5),
@@ -1324,7 +1315,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         color: (isDarkMode
                                                 ? secondaryAccent
                                                 : primaryAccent)
-                                            .withOpacity(0.05),
+                                            .withValues(alpha: 0.05),
                                         blurRadius: 20,
                                       ),
                                     ],
@@ -1338,13 +1329,13 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         color: (isDarkMode
                                                 ? secondaryAccent
                                                 : primaryAccent)
-                                            .withOpacity(0.2),
+                                            .withValues(alpha: 0.2),
                                         width: 1.0,
                                       ),
                                       color: (isDarkMode
                                               ? secondaryAccent
                                               : primaryAccent)
-                                          .withOpacity(0.02),
+                                          .withValues(alpha: 0.02),
                                     ),
                                     child: Column(
                                       children: [
@@ -1377,7 +1368,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         Text(
                                           AppLocalizations.of(context)!.participantsCount(_participantCount.toString(), _maxParticipants.toString()),
                                           style: TextStyle(
-                                            color: (isDarkMode ? secondaryAccent : primaryAccent).withOpacity(0.8),
+                                            color: (isDarkMode ? secondaryAccent : primaryAccent).withValues(alpha: 0.8),
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
                                             fontFamily: 'Orbitron',
@@ -1472,8 +1463,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                       Consumer<PlayerProvider>(
                         builder: (context, playerProv, _) {
                           final player = playerProv.currentPlayer;
-                          if (player == null || !player.isAdmin)
+                          if (player == null || !player.isAdmin) {
                             return const SizedBox.shrink();
+                          }
                           return Container(
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 40, vertical: 4),

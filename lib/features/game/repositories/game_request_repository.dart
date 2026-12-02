@@ -10,17 +10,8 @@ abstract class IGameRequestRepository {
   Future<List<Map<String, dynamic>>> getAllUserParticipations(String playerId);
   Future<String?> getPlayerStatus(String playerId, String eventId);
   Future<int> getParticipantCount(String eventId);
-  Future<void> createRequest(String userId, String eventId);
+  Future<String> submitRequest(String eventId);
   Future<void> updateRequestStatus(String requestId, String status);
-  Future<void> deleteGamePlayer(String gamePlayerId);
-  Future<void> createGamePlayer({
-    required String userId,
-    required String eventId,
-    String status = 'active',
-    int lives = 3,
-    String role = 'player',
-  });
-  Future<void> upgradeSpectatorToPlayer(String gamePlayerId);
 
   /// Calls the atomic RPC approve_and_pay_event_entry (admin approval + payment).
   Future<Map<String, dynamic>> approveAndPayEntry(String requestId);
@@ -135,7 +126,7 @@ class GameRequestRepository implements IGameRequestRepository {
           .neq('status', 'spectator')
           .count(CountOption.exact);
 
-      return response.count ?? 0;
+      return response.count;
     } catch (e) {
       debugPrint('GameRequestRepository: Error counting participants: $e');
       rethrow;
@@ -143,13 +134,12 @@ class GameRequestRepository implements IGameRequestRepository {
   }
 
   @override
-  Future<void> createRequest(String userId, String eventId) async {
+  Future<String> submitRequest(String eventId) async {
     try {
-      await _supabase.from('game_requests').insert({
-        'user_id': userId,
-        'event_id': eventId,
-        'status': 'pending',
+      final submissionOutcome = await _supabase.rpc('submit_game_request', params: {
+        'p_event_id': eventId,
       });
+      return submissionOutcome as String;
     } catch (e) {
       debugPrint('GameRequestRepository: Error creating request: $e');
       rethrow;
@@ -164,54 +154,6 @@ class GameRequestRepository implements IGameRequestRepository {
           .update({'status': status}).eq('id', requestId);
     } catch (e) {
       debugPrint('GameRequestRepository: Error updating request: $e');
-      rethrow;
-    }
-  }
-
-  @override
-  Future<void> deleteGamePlayer(String gamePlayerId) async {
-    try {
-      await _supabase.from('game_players').delete().eq('id', gamePlayerId);
-    } catch (e) {
-      debugPrint('GameRequestRepository: Error deleting game player: $e');
-      rethrow;
-    }
-  }
-
-  @override
-  Future<void> createGamePlayer({
-    required String userId,
-    required String eventId,
-    String status = 'active',
-    int lives = 3,
-    String role = 'player',
-  }) async {
-    try {
-      await _supabase.from('game_players').insert({
-        'user_id': userId,
-        'event_id': eventId,
-        'status': status,
-        'lives': lives,
-        'role': role,
-        'joined_at': DateTime.now().toIso8601String(),
-      });
-    } catch (e) {
-      debugPrint('GameRequestRepository: Error creating game player: $e');
-      rethrow;
-    }
-  }
-
-  @override
-  Future<void> upgradeSpectatorToPlayer(String gamePlayerId) async {
-    try {
-      await _supabase.from('game_players').update({
-        'status': 'active',
-        'lives': 3,
-        'role': 'player',
-        'joined_at': DateTime.now().toIso8601String(),
-      }).eq('id', gamePlayerId);
-    } catch (e) {
-      debugPrint('GameRequestRepository: Error upgrading spectator: $e');
       rethrow;
     }
   }

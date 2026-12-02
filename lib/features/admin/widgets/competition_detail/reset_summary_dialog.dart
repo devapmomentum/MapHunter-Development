@@ -37,9 +37,9 @@ class ResetSummaryDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.05),
+                color: Colors.green.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.green.withOpacity(0.1)),
+                border: Border.all(color: Colors.green.withValues(alpha: 0.1)),
               ),
               child: Row(
                 children: [
@@ -103,13 +103,13 @@ class ResetSummaryDialog extends StatelessWidget {
         children: [
           Text(label,
               style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6),
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
                   fontSize: 13,
                   fontWeight: FontWeight.w500)),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: AppTheme.lGoldAction.withOpacity(0.1),
+              color: AppTheme.lGoldAction.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text("${count ?? 0}",

@@ -323,7 +323,9 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
             if (_isGameOver) return;
             // [FIX] Block movement if offline
             if (!Provider.of<ConnectivityProvider>(context, listen: false)
-                .isOnline) return;
+                .isOnline) {
+              return;
+            }
 
             setState(() {
               _playerX += details.delta.dx / width;
@@ -355,13 +357,13 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.red.withOpacity(0.6),
+                            color: Colors.red.withValues(alpha: 0.6),
                             blurRadius: 10,
                             spreadRadius: 2,
                           ),
                         ],
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           width: 1,
                         ),
                       ),
@@ -371,7 +373,7 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                           Icon(
                             Icons
                                 .vaping_rooms_rounded, // Looks like a drone/engine
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             size: height * 0.05,
                           ),
                           Icon(
@@ -396,7 +398,7 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.cyanAccent.withOpacity(0.5),
+                          color: Colors.cyanAccent.withValues(alpha: 0.5),
                           blurRadius: 20,
                           spreadRadius: 5,
                         ),
@@ -457,7 +459,7 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                                 context,
                                 MaterialPageRoute(
                                     builder: (_) => const MallScreen()));
-                            if (mounted) {
+                            if (context.mounted) {
                               final player = Provider.of<PlayerProvider>(
                                       context,
                                       listen: false)

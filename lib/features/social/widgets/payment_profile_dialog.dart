@@ -5,7 +5,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../auth/providers/profile_registration_provider.dart';
 import '../../auth/widgets/phone_input_field.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../../core/theme/app_theme.dart';
 
 class PaymentProfileDialog extends StatefulWidget {
@@ -90,8 +89,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final playerProvider = Provider.of<PlayerProvider>(context);
-    final isDarkMode = playerProvider.isDarkMode;
+    context.watch<PlayerProvider>();
     
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -99,9 +97,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppTheme.accentGold.withOpacity(0.2),
+          color: AppTheme.accentGold.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.accentGold.withOpacity(0.35), width: 1),
+          border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.35), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
@@ -111,7 +109,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
             border: Border.all(color: AppTheme.accentGold, width: 1.5),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.accentGold.withOpacity(0.1),
+                color: AppTheme.accentGold.withValues(alpha: 0.1),
                 blurRadius: 15,
                 spreadRadius: 2,
               ),
@@ -127,8 +125,8 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppTheme.accentGold.withOpacity(0.1),
-                      border: Border.all(color: AppTheme.accentGold.withOpacity(0.5)),
+                      color: AppTheme.accentGold.withValues(alpha: 0.1),
+                      border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5)),
                     ),
                     child: const Icon(Icons.person_pin, color: AppTheme.accentGold, size: 24),
                   ),
@@ -166,7 +164,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                           width: 85,
                           margin: const EdgeInsets.only(right: 12),
                           child: DropdownButtonFormField<String>(
-                            value: _documentType,
+                            initialValue: _documentType,
                             dropdownColor: const Color(0xFF1C1C1E),
                             style: const TextStyle(color: Colors.white),
                             decoration: _inputDecoration(AppLocalizations.of(context)!.typeLabel, true),
@@ -266,7 +264,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
       filled: true,
       fillColor: const Color(0xFF1C1C1E),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         borderRadius: BorderRadius.circular(10),
       ),
       focusedBorder: OutlineInputBorder(

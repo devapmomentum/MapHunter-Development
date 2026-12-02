@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'dart:async';
 
 // --- MOCK DE SISTEMA INTEGRADO (JUGADORES + APUESTAS) ---
 
@@ -28,8 +27,6 @@ class MockUnifiedSystem {
     int winnersInvestment = winningBetsCount * betTicketPrice;
     int netProfit = totalBettingPool - winnersInvestment;
     int houseCommission = (netProfit * 0.10).floor(); // 10% del beneficio neto
-    int distributableBettingPot = totalBettingPool - houseCommission;
-    int payoutPerTicket = (distributableBettingPot / winningBetsCount).floor();
 
     return {
       'entry': {
@@ -56,10 +53,6 @@ void main() {
   group('🚀 TEST FINAL UNIFICADO: Misión Cumplida (REPARTO INTEGRAL)', () {
     
     test('Verificar integridad de la distribución 10p / 50c / 15a', () {
-      print('\n======================================================');
-      print('🌟 INICIANDO TEST FINAL DE MISIÓN');
-      print('   Simulando Evento Online Completo');
-      print('======================================================');
 
       // Ejecutar modelo matemático coincidente con el SQL
       final flow = MockUnifiedSystem.runFullDistribution(
@@ -71,21 +64,10 @@ void main() {
         podiumNames: ['Alpha_Champion', 'Beta_RunnerUp', 'Gamma_Third'],
       );
 
-      print('\n💎 SECCIÓN 1: PREMIOS DE COMPETENCIA');
-      print('   Recaudado Entradas: ${flow['entry']['total_collected']} Tréboles');
-      print('   Bote a repartir (70%): ${flow['entry']['distributable']} Tréboles');
-      print('------------------------------------------------------');
       
       flow['entry']['prizes'].forEach((name, prize) {
-          print('   👤 $name -> Recibe: $prize Tréboles');
       });
 
-      print('\n🎰 SECCIÓN 2: PREMIOS DE APUESTAS');
-      print('   Bote de Espectadores: ${flow['betting']['total_pool']} Tréboles');
-      print('   Comisión de la Casa: ${flow['betting']['commission']} Tréboles');
-      print('   Tickets Ganadores: 3');
-      print('------------------------------------------------------');
-      print('   💰 PAGO POR TICKET: ${flow['betting']['payout_per_ticket']} Tréboles');
 
       // Validaciones finales de consistencia
       expect(flow['entry']['prizes']['Alpha_Champion'], 175);
@@ -93,11 +75,6 @@ void main() {
       expect(flow['entry']['prizes']['Gamma_Third'], 70);
       expect(flow['betting']['payout_per_ticket'], 460);
 
-      print('\n✅ VALIDACIÓN EXITOSA:');
-      print('   1. Los jugadores se llevaron el 70% del bote de entrada.');
-      print('   2. Los apostadores ganadores recibieron su pago proporcional.');
-      print('   3. El sistema retuvo las comisiones esperadas (30% entrada / 10% apuestas).');
-      print('======================================================\n');
     });
   });
 }

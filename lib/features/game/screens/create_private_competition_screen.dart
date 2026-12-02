@@ -427,6 +427,7 @@ class _CreatePrivateCompetitionScreenState
 
     setState(() => _submitting = true);
     final eventProvider = context.read<EventProvider>();
+    final l10n = AppLocalizations.of(context)!;
 
     try {
       final isOnline = _type == 'online';
@@ -489,7 +490,7 @@ class _CreatePrivateCompetitionScreenState
 
       final createdId = await eventProvider.createEvent(event, null);
       if (createdId == null) {
-        throw Exception(AppLocalizations.of(context)!.lcErrorCouldNotCreate);
+        throw Exception(l10n.lcErrorCouldNotCreate);
       }
 
       await eventProvider.createCluesBatch(createdId, _buildClues());
@@ -544,7 +545,7 @@ class _CreatePrivateCompetitionScreenState
         fit: StackFit.expand,
         children: [
           Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
-          Container(color: Colors.black.withOpacity(0.6)),
+          Container(color: Colors.black.withValues(alpha: 0.6)),
           SafeArea(
             child: Column(
               children: [
@@ -828,9 +829,9 @@ class _CreatePrivateCompetitionScreenState
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF0D0D0F).withOpacity(0.55),
+            color: const Color(0xFF0D0D0F).withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: _accent.withOpacity(0.25), width: 1.2),
+            border: Border.all(color: _accent.withValues(alpha: 0.25), width: 1.2),
           ),
           child: child,
         ),
@@ -866,10 +867,10 @@ class _CreatePrivateCompetitionScreenState
         labelStyle: const TextStyle(color: Colors.white70),
         prefixIcon: Icon(icon, color: _accent),
         filled: true,
-        fillColor: Colors.black.withOpacity(0.25),
+        fillColor: Colors.black.withValues(alpha: 0.25),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -921,7 +922,7 @@ class _CreatePrivateCompetitionScreenState
               ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _accent,
-                side: BorderSide(color: _accent.withOpacity(0.6)),
+                side: BorderSide(color: _accent.withValues(alpha: 0.6)),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
@@ -943,9 +944,9 @@ class _CreatePrivateCompetitionScreenState
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withOpacity(0.12)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -957,9 +958,9 @@ class _CreatePrivateCompetitionScreenState
                 height: 24,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: _accent.withOpacity(0.18),
+                  color: _accent.withValues(alpha: 0.18),
                   shape: BoxShape.circle,
-                  border: Border.all(color: _accent.withOpacity(0.5)),
+                  border: Border.all(color: _accent.withValues(alpha: 0.5)),
                 ),
                 child: Text(
                   '${index + 1}',
@@ -996,9 +997,9 @@ class _CreatePrivateCompetitionScreenState
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.25),
+              color: Colors.black.withValues(alpha: 0.25),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.white.withOpacity(0.2)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
@@ -1041,11 +1042,11 @@ class _CreatePrivateCompetitionScreenState
               prefixIcon:
                   const Icon(Icons.lightbulb_outline, color: _accent),
               filled: true,
-              fillColor: Colors.black.withOpacity(0.25),
+              fillColor: Colors.black.withValues(alpha: 0.25),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide:
-                    BorderSide(color: Colors.white.withOpacity(0.2)),
+                    BorderSide(color: Colors.white.withValues(alpha: 0.2)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -1069,13 +1070,13 @@ class _CreatePrivateCompetitionScreenState
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
               color: selected
-                  ? _accent.withOpacity(0.18)
-                  : Colors.white.withOpacity(0.04),
+                  ? _accent.withValues(alpha: 0.18)
+                  : Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: selected
                     ? _accent
-                    : Colors.white.withOpacity(0.15),
+                    : Colors.white.withValues(alpha: 0.15),
                 width: selected ? 1.6 : 1,
               ),
             ),
@@ -1122,11 +1123,11 @@ class _CreatePrivateCompetitionScreenState
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
           decoration: BoxDecoration(
             color: selected
-                ? _accent.withOpacity(0.18)
-                : Colors.white.withOpacity(0.04),
+                ? _accent.withValues(alpha: 0.18)
+                : Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? _accent : Colors.white.withOpacity(0.15),
+              color: selected ? _accent : Colors.white.withValues(alpha: 0.15),
               width: selected ? 1.6 : 1,
             ),
           ),
@@ -1193,11 +1194,11 @@ class _CreatePrivateCompetitionScreenState
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
         decoration: BoxDecoration(
           color: _randomMinigames
-              ? _accent.withOpacity(0.18)
-              : Colors.white.withOpacity(0.04),
+              ? _accent.withValues(alpha: 0.18)
+              : Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: _randomMinigames ? _accent : Colors.white.withOpacity(0.15),
+            color: _randomMinigames ? _accent : Colors.white.withValues(alpha: 0.15),
             width: _randomMinigames ? 1.6 : 1,
           ),
         ),
@@ -1232,7 +1233,7 @@ class _CreatePrivateCompetitionScreenState
             const SizedBox(width: 8),
             Switch(
               value: _randomMinigames,
-              activeColor: _accent,
+              activeThumbColor: _accent,
               onChanged: _setRandomMinigames,
             ),
           ],
@@ -1246,9 +1247,9 @@ class _CreatePrivateCompetitionScreenState
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: _accent.withOpacity(0.08),
+        color: _accent.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _accent.withOpacity(0.3)),
+        border: Border.all(color: _accent.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -1296,9 +1297,9 @@ class _CreatePrivateCompetitionScreenState
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.04),
+            color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white.withOpacity(0.12)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1329,11 +1330,11 @@ class _CreatePrivateCompetitionScreenState
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: isSelected
-                ? _accent.withOpacity(0.22)
-                : Colors.white.withOpacity(0.06),
+                ? _accent.withValues(alpha: 0.22)
+                : Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: isSelected ? _accent : Colors.white.withOpacity(0.2),
+              color: isSelected ? _accent : Colors.white.withValues(alpha: 0.2),
               width: isSelected ? 1.5 : 1,
             ),
           ),

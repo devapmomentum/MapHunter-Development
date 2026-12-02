@@ -44,7 +44,6 @@ class PowerUseResponse {
       );
 
   static PowerUseResponse fromRpcResponse(dynamic response) {
-    print("DEBUG: PowerUseResponse raw: $response");
     if (response is Map) {
       // 1. Check for explicit error
       if (response['success'] == false) {

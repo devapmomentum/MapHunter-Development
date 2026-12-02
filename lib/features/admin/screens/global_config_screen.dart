@@ -15,13 +15,12 @@ class _ConfigSection {
   String title;
   final IconData icon;
   final GlobalKey sectionKey;
-  bool isExpanded;
+  bool isExpanded = false;
 
   _ConfigSection({
     required this.id,
     required this.title,
     required this.icon,
-    this.isExpanded = false,
   }) : sectionKey = GlobalKey();
 }
 
@@ -507,7 +506,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                         Text(
                           AppLocalizations.of(context)!.adminGlobalConfigSubtitle,
                           style: TextStyle(
-                            color: secondaryTextColor?.withOpacity(0.6),
+                            color: secondaryTextColor?.withValues(alpha: 0.6),
                             fontSize: 13,
                           ),
                         ),
@@ -517,7 +516,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                   // Expand / collapse all
                   IconButton(
                     tooltip: AppLocalizations.of(context)!.adminExpandAll,
-                    icon: Icon(Icons.unfold_more, color: secondaryTextColor?.withOpacity(0.5)),
+                    icon: Icon(Icons.unfold_more, color: secondaryTextColor?.withValues(alpha: 0.5)),
                     onPressed: () {
                       setState(() {
                         for (final s in _sections) {
@@ -528,7 +527,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                   ),
                   IconButton(
                     tooltip: AppLocalizations.of(context)!.adminCollapseAll,
-                    icon: Icon(Icons.unfold_less, color: secondaryTextColor?.withOpacity(0.5)),
+                    icon: Icon(Icons.unfold_less, color: secondaryTextColor?.withValues(alpha: 0.5)),
                     onPressed: () {
                       setState(() {
                         for (final s in _sections) {
@@ -549,11 +548,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                 style: TextStyle(color: textColor, fontSize: 14),
                 decoration: InputDecoration(
                   hintText: AppLocalizations.of(context)!.adminSearchSectionHint,
-                  hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.35)),
-                  prefixIcon: Icon(Icons.search, color: secondaryTextColor?.withOpacity(0.4), size: 20),
+                  hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.35)),
+                  prefixIcon: Icon(Icons.search, color: secondaryTextColor?.withValues(alpha: 0.4), size: 20),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
-                          icon: Icon(Icons.clear, color: secondaryTextColor?.withOpacity(0.4), size: 18),
+                          icon: Icon(Icons.clear, color: secondaryTextColor?.withValues(alpha: 0.4), size: 18),
                           onPressed: () {
                             _searchController.clear();
                             setState(() => _searchQuery = '');
@@ -561,7 +560,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                         )
                       : null,
                   filled: true,
-                  fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                  fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                   contentPadding: const EdgeInsets.symmetric(vertical: 12),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -569,7 +568,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                    borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -600,7 +599,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                         ),
                       ),
                       backgroundColor: Theme.of(context).cardTheme.color,
-                      side: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.3)),
+                      side: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       onPressed: () => _scrollToSection(section),
                     );
@@ -654,12 +653,12 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.lGoldAction,
                         foregroundColor: Colors.white,
-                        disabledBackgroundColor: Theme.of(context).dividerColor.withOpacity(0.1),
+                        disabledBackgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.1),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                         elevation: 5,
-                        shadowColor: AppTheme.lGoldAction.withOpacity(0.2),
+                        shadowColor: AppTheme.lGoldAction.withValues(alpha: 0.2),
                       ),
                       child: _isSaving
                           ? const SizedBox(
@@ -707,13 +706,13 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: section.isExpanded
-                ? AppTheme.lGoldAction.withOpacity(0.25)
-                : Theme.of(context).dividerColor.withOpacity(0.1),
+                ? AppTheme.lGoldAction.withValues(alpha: 0.25)
+                : Theme.of(context).dividerColor.withValues(alpha: 0.1),
           ),
           boxShadow: [
             if (section.isExpanded)
               BoxShadow(
-                color: AppTheme.lGoldAction.withOpacity(0.05),
+                color: AppTheme.lGoldAction.withValues(alpha: 0.05),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -732,7 +731,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: AppTheme.lGoldAction.withOpacity(section.isExpanded ? 0.2 : 0.1),
+                        color: AppTheme.lGoldAction.withValues(alpha: section.isExpanded ? 0.2 : 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
@@ -757,7 +756,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                       duration: const Duration(milliseconds: 200),
                       child: Icon(
                         Icons.keyboard_arrow_down,
-                        color: secondaryTextColor?.withOpacity(0.4),
+                        color: secondaryTextColor?.withValues(alpha: 0.4),
                       ),
                     ),
                   ],
@@ -792,25 +791,25 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
     final secondaryTextColor = Theme.of(context).textTheme.bodyMedium?.color;
     return InputDecoration(
       filled: true,
-      fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+      fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: AppTheme.lGoldAction, width: 2),
       ),
       hintText: hint,
-      hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.3)),
+      hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.3)),
       prefixText: prefix,
       prefixStyle: const TextStyle(color: AppTheme.lGoldAction),
       suffixText: suffix,
-      suffixStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.5)),
+      suffixStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5)),
     );
   }
 
@@ -823,7 +822,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       children: [
         Text(
           AppLocalizations.of(context)!.adminExchangeRateDesc,
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 12),
         TextFormField(
@@ -853,15 +852,15 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       children: [
         Text(
           AppLocalizations.of(context)!.adminGatewayFeeDesc,
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: Colors.amber.withOpacity(0.08),
+            color: Colors.amber.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.amber.withOpacity(0.25)),
+            border: Border.all(color: Colors.amber.withValues(alpha: 0.25)),
           ),
           child: Row(
             children: [
@@ -870,7 +869,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               Expanded(
                 child: Text(
                   AppLocalizations.of(context)!.adminGatewayFeeWarning,
-                  style: TextStyle(color: Colors.amber.withOpacity(0.9), fontSize: 11),
+                  style: TextStyle(color: Colors.amber.withValues(alpha: 0.9), fontSize: 11),
                 ),
               ),
             ],
@@ -899,7 +898,6 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
   }
 
   Widget _buildRechargeContent() {
-    final textColor = Theme.of(context).textTheme.displayLarge?.color;
 
     return Row(
       children: [
@@ -934,9 +932,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             : Switch(
                 value: _rechargeEnabled,
                 onChanged: _toggleRecharge,
-                activeColor: AppTheme.lGoldAction,
+                activeThumbColor: AppTheme.lGoldAction,
                 inactiveThumbColor: Colors.orange,
-                inactiveTrackColor: Colors.orange.withOpacity(0.3),
+                inactiveTrackColor: Colors.orange.withValues(alpha: 0.3),
               ),
       ],
     );
@@ -964,7 +962,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               Text(
                 AppLocalizations.of(context)!.adminStoreVisibilityControl,
                 style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5),
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
                   fontSize: 11,
                 ),
               ),
@@ -984,9 +982,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             : Switch(
                 value: _merchandiseStoreEnabled,
                 onChanged: _toggleMerchandiseStore,
-                activeColor: AppTheme.lGoldAction,
+                activeThumbColor: AppTheme.lGoldAction,
                 inactiveThumbColor: Colors.orange,
-                inactiveTrackColor: Colors.orange.withOpacity(0.3),
+                inactiveTrackColor: Colors.orange.withValues(alpha: 0.3),
               ),
       ],
     );
@@ -1004,7 +1002,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           children: [
             Text(
               AppLocalizations.of(context)!.adminEnableDisableMethods,
-              style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+              style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
             ),
             const Spacer(),
             if (_isSavingPaymentMethods)
@@ -1021,7 +1019,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         const SizedBox(height: 12),
         Text(
           AppLocalizations.of(context)!.adminPurchaseFlow,
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.7), fontSize: 12),
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.7), fontSize: 12),
         ),
         const SizedBox(height: 6),
         ...PaymentMethodsCatalog.purchase.map((method) {
@@ -1029,12 +1027,12 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             flow: 'purchase',
             methodId: method.id,
           );
-          final String label = method.id == 'stripe' 
-              ? AppLocalizations.of(context)!.creditDebitCard 
-              : method.label;
+          final String label = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.creditDebitCard
+              : method.id;
           final String description = method.id == 'stripe'
               ? AppLocalizations.of(context)!.cardDescription
-              : method.description;
+              : '';
 
           return SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -1042,10 +1040,10 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                 style: TextStyle(color: textColor)),
             subtitle: Text(
               description,
-              style: TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
+              style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.4), fontSize: 11),
             ),
             value: enabled,
-            activeColor: primaryColor,
+            activeThumbColor: primaryColor,
             onChanged: _isSavingPaymentMethods
                 ? null
                 : (value) =>
@@ -1055,7 +1053,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         const SizedBox(height: 12),
         Text(
           AppLocalizations.of(context)!.adminWithdrawalFlow,
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.7), fontSize: 12),
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.7), fontSize: 12),
         ),
         const SizedBox(height: 6),
         ...PaymentMethodsCatalog.withdrawal.map((method) {
@@ -1065,10 +1063,10 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           );
           final String label = method.id == 'stripe'
               ? AppLocalizations.of(context)!.stripe
-              : method.label;
+              : method.id;
           final String description = method.id == 'stripe'
               ? AppLocalizations.of(context)!.internationalTransfer
-              : method.description;
+              : '';
 
           return SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -1076,10 +1074,10 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                 style: TextStyle(color: textColor)),
             subtitle: Text(
               description,
-              style: TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
+              style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.4), fontSize: 11),
             ),
             value: enabled,
-            activeColor: primaryColor,
+            activeThumbColor: primaryColor,
             onChanged: _isSavingPaymentMethods
                 ? null
                 : (value) =>
@@ -1100,7 +1098,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       children: [
         Text(
           AppLocalizations.of(context)!.adminPagoMovilDataDesc,
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 12),
         TextFormField(
@@ -1109,20 +1107,20 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context)!.adminBankCodeLabel,
-            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
             hintText: AppLocalizations.of(context)!.admBankCodeHint,
-            hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
-            prefixIcon: Icon(Icons.account_balance, color: primaryColor.withOpacity(0.7), size: 20),
+            hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
+            prefixIcon: Icon(Icons.account_balance, color: primaryColor.withValues(alpha: 0.7), size: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+              borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppTheme.lGoldAction),
             ),
             filled: true,
-            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
           ),
         ),
         const SizedBox(height: 16),
@@ -1132,20 +1130,20 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context)!.adminIdCardLabel,
-            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
             hintText: AppLocalizations.of(context)!.admIdCardHint,
-            hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
-            prefixIcon: Icon(Icons.badge_outlined, color: primaryColor.withOpacity(0.7), size: 20),
+            hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
+            prefixIcon: Icon(Icons.badge_outlined, color: primaryColor.withValues(alpha: 0.7), size: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+              borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppTheme.lGoldAction),
             ),
             filled: true,
-            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
           ),
         ),
         const SizedBox(height: 16),
@@ -1155,20 +1153,20 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context)!.adminPhoneLabel,
-            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
             hintText: AppLocalizations.of(context)!.admPhoneHint,
-            hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
-            prefixIcon: Icon(Icons.phone_rounded, color: primaryColor.withOpacity(0.7), size: 20),
+            hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
+            prefixIcon: Icon(Icons.phone_rounded, color: primaryColor.withValues(alpha: 0.7), size: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+              borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppTheme.lGoldAction),
             ),
             filled: true,
-            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
           ),
         ),
       ],
@@ -1185,9 +1183,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.blue.withOpacity(0.08),
+            color: Colors.blue.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.blue.withOpacity(0.25)),
+            border: Border.all(color: Colors.blue.withValues(alpha: 0.25)),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1230,21 +1228,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Theme.of(context).dividerColor.withOpacity(0.03),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.08)),
+            border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.08)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.store_rounded, color: textColor?.withOpacity(0.38), size: 16),
+                  Icon(Icons.store_rounded, color: textColor?.withValues(alpha: 0.38), size: 16),
                   const SizedBox(width: 8),
                   Text(
                     AppLocalizations.of(context)!.adminOfficialStoreUrls,
                     style: TextStyle(
-                      color: textColor?.withOpacity(0.5),
+                      color: textColor?.withValues(alpha: 0.5),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1254,13 +1252,13 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               const SizedBox(height: 4),
               Text(
                 AppLocalizations.of(context)!.adminStoreUrlsDesc,
-                style: TextStyle(color: textColor?.withOpacity(0.3), fontSize: 11),
+                style: TextStyle(color: textColor?.withValues(alpha: 0.3), fontSize: 11),
               ),
               const SizedBox(height: 14),
               _buildUrlField(
                 controller: _androidStoreUrlController,
                 label: AppLocalizations.of(context)!.adminPlayStoreUrl,
-                hint: 'https://play.google.com/store/apps/details?id=com.map.hunter',
+                hint: 'https://play.google.com/store/apps/details?id=com.morna.maphunter',
                 icon: Icons.shop_rounded,
                 iconColor: Colors.green.shade700,
               ),
@@ -1270,7 +1268,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                 label: AppLocalizations.of(context)!.adminAppStoreUrl,
                 hint: 'https://apps.apple.com/app/idXXXXXXXXX',
                 icon: Icons.apple_rounded,
-                iconColor: textColor?.withOpacity(0.7) ?? Colors.grey,
+                iconColor: textColor?.withValues(alpha: 0.7) ?? Colors.grey,
               ),
             ],
           ),
@@ -1282,20 +1280,20 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: _maintenanceMode
-                ? Colors.orange.withOpacity(0.08)
-                : Theme.of(context).dividerColor.withOpacity(0.03),
+                ? Colors.orange.withValues(alpha: 0.08)
+                : Theme.of(context).dividerColor.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: _maintenanceMode
-                  ? Colors.orange.withOpacity(0.4)
-                  : Theme.of(context).dividerColor.withOpacity(0.1),
+                  ? Colors.orange.withValues(alpha: 0.4)
+                  : Theme.of(context).dividerColor.withValues(alpha: 0.1),
             ),
           ),
           child: Row(
             children: [
               Icon(
                 Icons.construction_rounded,
-                color: _maintenanceMode ? Colors.orange : secondaryTextColor?.withOpacity(0.38),
+                color: _maintenanceMode ? Colors.orange : secondaryTextColor?.withValues(alpha: 0.38),
                 size: 22,
               ),
               const SizedBox(width: 14),
@@ -1318,7 +1316,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                       style: TextStyle(
                         color: _maintenanceMode
                             ? Colors.orange.shade700
-                            : secondaryTextColor?.withOpacity(0.38),
+                            : secondaryTextColor?.withValues(alpha: 0.38),
                         fontSize: 11,
                       ),
                     ),
@@ -1328,8 +1326,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               Switch(
                 value: _maintenanceMode,
                 onChanged: (v) => setState(() => _maintenanceMode = v),
-                activeColor: AppTheme.lGoldAction,
-                inactiveThumbColor: secondaryTextColor?.withOpacity(0.38),
+                activeThumbColor: AppTheme.lGoldAction,
+                inactiveThumbColor: secondaryTextColor?.withValues(alpha: 0.38),
               ),
             ],
           ),
@@ -1354,7 +1352,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.lGoldAction,
               foregroundColor: Colors.white,
-              disabledBackgroundColor: Theme.of(context).dividerColor.withOpacity(0.1),
+              disabledBackgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.1),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
             ),
@@ -1373,7 +1371,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       children: [
         Text(
           AppLocalizations.of(context)!.adminPowerPricesDesc,
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 16),
         LayoutBuilder(builder: (context, constraints) {
@@ -1393,9 +1391,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
 
               return Container(
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor.withOpacity(0.03),
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.08)),
+                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.08)),
                 ),
                 padding: const EdgeInsets.all(8),
                 child: Row(
@@ -1429,7 +1427,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                             borderSide: BorderSide(
-                                color: Theme.of(context).dividerColor.withOpacity(0.2)),
+                                color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -1437,7 +1435,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                                  const BorderSide(color: AppTheme.lGoldAction),
                           ),
                           filled: true,
-                          fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                          fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                         ),
                         onChanged: (val) {
                           final parsed = int.tryParse(val);
@@ -1472,14 +1470,14 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         style: TextStyle(color: textColor, fontSize: 16),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+          labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
           hintText: AppLocalizations.of(context)!.adminSecondsHint,
-          hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
+          hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
           suffixText: 's',
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(
-              color: Theme.of(context).dividerColor.withOpacity(0.2),
+              color: Theme.of(context).dividerColor.withValues(alpha: 0.2),
             ),
           ),
           focusedBorder: OutlineInputBorder(
@@ -1487,7 +1485,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             borderSide: const BorderSide(color: AppTheme.lGoldAction),
           ),
           filled: true,
-          fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+          fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
         ),
         validator: (value) {
           if (value == null || value.isEmpty) return AppLocalizations.of(context)!.adminRequiredField;
@@ -1503,16 +1501,16 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       children: [
         Text(
           AppLocalizations.of(context)!.adminMinigameTimingDesc,
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: Theme.of(context).dividerColor.withOpacity(0.03),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Theme.of(context).dividerColor.withOpacity(0.1),
+              color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
             ),
           ),
           child: Row(
@@ -1534,7 +1532,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                           ? AppLocalizations.of(context)!.adminValidationActive
                           : AppLocalizations.of(context)!.adminValidationInactive,
                       style: TextStyle(
-                        color: secondaryTextColor?.withOpacity(0.6),
+                        color: secondaryTextColor?.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -1546,7 +1544,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                 onChanged: (value) {
                   setState(() => _minigameMinDurationEnabled = value);
                 },
-                activeColor: AppTheme.lGoldAction,
+                activeThumbColor: AppTheme.lGoldAction,
               ),
             ],
           ),
@@ -1594,7 +1592,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         Text(
           AppLocalizations.of(context)!.admPrivateMinigamesDesc,
           style:
-              TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+              TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 16),
 
@@ -1605,20 +1603,20 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context)!.admMaxCluesLabel,
-            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
             prefixIcon: Icon(Icons.tag,
-                color: secondaryTextColor?.withOpacity(0.38), size: 20),
+                color: secondaryTextColor?.withValues(alpha: 0.38), size: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                  color: Theme.of(context).dividerColor.withOpacity(0.2)),
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppTheme.lGoldAction),
             ),
             filled: true,
-            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
           ),
           validator: (value) {
             final parsed = int.tryParse(value ?? '');
@@ -1639,7 +1637,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             Text(
               AppLocalizations.of(context)!.admSelectedCount(_privateAllowedMinigames.length),
               style: TextStyle(
-                  color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+                  color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
             ),
           ],
         ),
@@ -1654,15 +1652,15 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               selected: selected,
               showCheckmark: true,
               checkmarkColor: AppTheme.lGoldAction,
-              selectedColor: AppTheme.lGoldAction.withOpacity(0.22),
-              backgroundColor: Theme.of(context).dividerColor.withOpacity(0.05),
+              selectedColor: AppTheme.lGoldAction.withValues(alpha: 0.22),
+              backgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
               side: BorderSide(
                 color: selected
                     ? AppTheme.lGoldAction
-                    : Theme.of(context).dividerColor.withOpacity(0.2),
+                    : Theme.of(context).dividerColor.withValues(alpha: 0.2),
               ),
               labelStyle: TextStyle(
-                color: selected ? textColor : secondaryTextColor?.withOpacity(0.8),
+                color: selected ? textColor : secondaryTextColor?.withValues(alpha: 0.8),
                 fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
               ),
               onSelected: (value) {
@@ -1700,21 +1698,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       style: TextStyle(color: textColor, fontSize: 13),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+        labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
         hintText: hint,
         hintStyle:
-            TextStyle(color: secondaryTextColor?.withOpacity(0.2), fontSize: 12),
-        prefixIcon: Icon(icon, color: iconColor ?? secondaryTextColor?.withOpacity(0.38), size: 20),
+            TextStyle(color: secondaryTextColor?.withValues(alpha: 0.2), fontSize: 12),
+        prefixIcon: Icon(icon, color: iconColor ?? secondaryTextColor?.withValues(alpha: 0.38), size: 20),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.15)),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.15)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppTheme.lGoldAction),
         ),
         filled: true,
-        fillColor: Theme.of(context).dividerColor.withOpacity(0.04),
+        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.04),
       ),
     );
   }
@@ -1735,24 +1733,24 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       style: TextStyle(color: textColor, fontSize: 16),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+        labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
         hintText: hint,
-        hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
+        hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
         helperText: helper,
         helperStyle:
-            TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
+            TextStyle(color: secondaryTextColor?.withValues(alpha: 0.4), fontSize: 11),
         prefixIcon:
-            Icon(Icons.tag_rounded, color: color.withOpacity(0.7), size: 20),
+            Icon(Icons.tag_rounded, color: color.withValues(alpha: 0.7), size: 20),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: color),
         ),
         filled: true,
-        fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
       ),
     );
   }

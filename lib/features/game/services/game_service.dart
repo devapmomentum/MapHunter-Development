@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/clue.dart';
@@ -73,52 +72,16 @@ class GameService {
       debugPrint(
           '[LIVES_DEBUG] GameServiceRPC: lose_life params -> p_user_id: $userId, p_event_id: $eventId');
 
-      // 1. Intentar por RPC
       final response = await _supabase.rpc('lose_life', params: {
         'p_user_id': userId,
         'p_event_id': eventId,
-      }).timeout(const Duration(seconds: 10)).catchError((e) {
-        debugPrint(
-            '[LIVES_DEBUG] RPC Error caught: $e. Switching to Fallback.');
-        return null;
-      });
+      }).timeout(const Duration(seconds: 10));
 
-      if (response != null) {
-        debugPrint(
-            '[LIVES_DEBUG] GameServiceRPC: Success. Response: $response');
-        return response as int;
-      }
-
-      // 2. FALLBACK: Actualización Directa (Si RPC falla o da null)
-      debugPrint('[LIVES_DEBUG] Executing DIRECT UPDATE Fallback...');
-
-      // Obtener vidas actuales para calcular nuevo valor
-      final row = await _supabase
-          .from('game_players')
-          .select('lives')
-          .eq('user_id', userId)
-          .eq('event_id', eventId)
-          .single()
-          .timeout(const Duration(seconds: 10));
-
-      final int currentLives = row['lives'] as int;
-      final int newLives = currentLives > 0 ? currentLives - 1 : 0;
-
-      // Forzar update directo
-      await _supabase
-          .from('game_players')
-          .update({'lives': newLives})
-          .eq('user_id', userId)
-          .eq('event_id', eventId)
-          .timeout(const Duration(seconds: 10));
-
-      debugPrint('[LIVES_DEBUG] Direct Update Success. New Lives: $newLives');
-      return newLives;
+      debugPrint('[LIVES_DEBUG] GameServiceRPC: Success. Response: $response');
+      return response as int;
     } catch (e) {
-      debugPrint(
-          '[LIVES_DEBUG] CRITICAL ERROR deleting life (both RPC and Direct failed): $e');
-      // No rethrow, try to return something sensible or let provider handle it
-      return 0; 
+      debugPrint('[LIVES_DEBUG] lose_life RPC failed, reading server lives: $e');
+      return await fetchLives(eventId, userId) ?? 0;
     }
   }
 
@@ -232,7 +195,7 @@ class GameService {
       Map<String, Map<String, dynamic>> profilesMap = {};
       if (userIds.isNotEmpty) {
         final List<dynamic> profilesData = await _supabase
-            .from('profiles')
+            .from('profiles_public')
             .select('id, avatar_id, avatar_url, name')
             .inFilter('id', userIds);
 
@@ -762,7 +725,7 @@ class GameService {
         return {
           'emojis': e['emojis'].toString(),
           'validAnswers': useEn
-              ? List<String>.from(enAnswers!)
+              ? List<String>.from(enAnswers)
               : List<String>.from(e['valid_answers'] as List),
         };
       }).toList();
@@ -808,7 +771,7 @@ class GameService {
 
       // 2. Get name from profiles
       final profile = await _supabase
-          .from('profiles')
+          .from('profiles_public')
           .select('name')
           .eq('id', userId)
           .maybeSingle();

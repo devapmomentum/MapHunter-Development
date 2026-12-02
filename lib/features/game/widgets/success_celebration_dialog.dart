@@ -3,7 +3,6 @@ import 'package:confetti/confetti.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../models/clue.dart';
-import '../../../../shared/widgets/coin_image.dart';
 
 class SuccessCelebrationDialog extends StatefulWidget {
   final Clue clue;
@@ -88,7 +87,7 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                         border: Border.all(color: AppTheme.primaryPurple, width: 2),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.black.withValues(alpha: 0.5),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           ),
@@ -117,7 +116,7 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                             ),
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.white.withOpacity(0.7),
+                              color: Colors.white.withValues(alpha: 0.7),
                               fontStyle: FontStyle.italic,
                             ),
                           ),
@@ -126,9 +125,9 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                             padding: const EdgeInsets.all(12),
                             margin: const EdgeInsets.symmetric(vertical: 10),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.05),
+                              color: Colors.white.withValues(alpha: 0.05),
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+                              border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
                             ),
                             child: Column(
                               children: [
@@ -179,7 +178,7 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                             Text(
                               AppLocalizations.of(context)!.missionUnlocked,
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.7),
+                                color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 12,
                                 fontStyle: FontStyle.italic,
                               ),
@@ -231,7 +230,7 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
                                 border: Border.all(color: AppTheme.cardBg, width: 4),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: _getStampGradient(widget.clue.sequenceIndex)[0].withOpacity(0.5),
+                                    color: _getStampGradient(widget.clue.sequenceIndex)[0].withValues(alpha: 0.5),
                                     blurRadius: 15,
                                     offset: const Offset(0, 5),
                                   ),
@@ -274,9 +273,9 @@ class _SuccessCelebrationDialogState extends State<SuccessCelebrationDialog> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [

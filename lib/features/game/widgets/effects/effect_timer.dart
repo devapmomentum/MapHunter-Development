@@ -74,20 +74,20 @@ class _EffectTimerState extends State<EffectTimer> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              widget.backgroundColor ?? Colors.black.withOpacity(0.85),
-              widget.backgroundColor?.withOpacity(0.7) ?? Colors.black.withOpacity(0.65),
+              widget.backgroundColor ?? Colors.black.withValues(alpha: 0.85),
+              widget.backgroundColor?.withValues(alpha: 0.7) ?? Colors.black.withValues(alpha: 0.65),
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: widget.borderColor ?? Colors.white.withOpacity(0.2),
+            color: widget.borderColor ?? Colors.white.withValues(alpha: 0.2),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -99,7 +99,7 @@ class _EffectTimerState extends State<EffectTimer> {
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: (widget.iconColor ?? Colors.white70).withOpacity(0.15),
+                color: (widget.iconColor ?? Colors.white70).withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
               child: Icon(

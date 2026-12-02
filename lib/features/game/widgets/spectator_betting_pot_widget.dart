@@ -82,10 +82,10 @@ class _SpectatorBettingPotWidgetState extends State<SpectatorBettingPotWidget> {
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         padding: const EdgeInsets.all(4), // Espacio para el efecto de doble borde
         decoration: BoxDecoration(
-          color: AppTheme.dGoldMain.withOpacity(0.05),
+          color: AppTheme.dGoldMain.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: AppTheme.dGoldMain.withOpacity(0.2),
+            color: AppTheme.dGoldMain.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -96,10 +96,10 @@ class _SpectatorBettingPotWidgetState extends State<SpectatorBettingPotWidget> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: AppTheme.dGoldMain.withOpacity(0.5),
+                  color: AppTheme.dGoldMain.withValues(alpha: 0.5),
                   width: 2, // Borde sólido interno tipo "Profile"
                 ),
               ),
@@ -139,7 +139,7 @@ class _SpectatorBettingPotWidgetState extends State<SpectatorBettingPotWidget> {
                                     fontFamily: 'Orbitron',
                                     shadows: [
                                       Shadow(
-                                        color: AppTheme.dGoldMain.withOpacity(0.8),
+                                        color: AppTheme.dGoldMain.withValues(alpha: 0.8),
                                         blurRadius: 12,
                                       )
                                     ],

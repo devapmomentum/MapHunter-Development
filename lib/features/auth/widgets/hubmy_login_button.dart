@@ -37,8 +37,8 @@ class HubmyLoginButton extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onPressed,
-              splashColor: hubmyCyan.withOpacity(0.15),
-              highlightColor: hubmyMagenta.withOpacity(0.10),
+              splashColor: hubmyCyan.withValues(alpha: 0.15),
+              highlightColor: hubmyMagenta.withValues(alpha: 0.10),
               child: Center(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

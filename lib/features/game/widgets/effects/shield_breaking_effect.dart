@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -58,7 +57,7 @@ class _ShieldBreakingEffectState extends State<ShieldBreakingEffect>
       builder: (context, child) {
         return Container(
           // Background flash: Blue tint
-          color: Colors.blueAccent.withOpacity(0.15 * _opacityAnimation.value),
+          color: Colors.blueAccent.withValues(alpha: 0.15 * _opacityAnimation.value),
           child: Stack(
             children: [
               // Destello central
@@ -74,9 +73,9 @@ class _ShieldBreakingEffectState extends State<ShieldBreakingEffect>
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            Colors.white.withOpacity(0.9),
-                            Colors.cyanAccent.withOpacity(0.7), 
-                            Colors.blueAccent.withOpacity(0.4),    
+                            Colors.white.withValues(alpha: 0.9),
+                            Colors.cyanAccent.withValues(alpha: 0.7), 
+                            Colors.blueAccent.withValues(alpha: 0.4),    
                             Colors.transparent,
                           ],
                           stops: const [0.0, 0.3, 0.6, 1.0],
@@ -84,12 +83,12 @@ class _ShieldBreakingEffectState extends State<ShieldBreakingEffect>
                         boxShadow: [
                            // Strong blue glow
                           BoxShadow(
-                            color: Colors.cyanAccent.withOpacity(0.6),
+                            color: Colors.cyanAccent.withValues(alpha: 0.6),
                             blurRadius: 50,
                             spreadRadius: 20,
                           ),
                           BoxShadow(
-                            color: Colors.blue.withOpacity(0.4),
+                            color: Colors.blue.withValues(alpha: 0.4),
                             blurRadius: 80,
                             spreadRadius: 30,
                           ),
@@ -98,7 +97,7 @@ class _ShieldBreakingEffectState extends State<ShieldBreakingEffect>
                       child: Icon(
                         Icons.shield, 
                         size: 60,
-                        color: Colors.white.withOpacity(_opacityAnimation.value),
+                        color: Colors.white.withValues(alpha: _opacityAnimation.value),
                       ),
                     ),
                   ),
@@ -123,7 +122,7 @@ class _ShieldBreakingEffectState extends State<ShieldBreakingEffect>
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.cyanAccent.withOpacity(0.5),
+                                color: Colors.cyanAccent.withValues(alpha: 0.5),
                                 blurRadius: 30,
                                 spreadRadius: 10,
                               ),

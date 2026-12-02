@@ -7521,4 +7521,95 @@ class AppLocalizationsEs extends AppLocalizations {
   String phoneMinDigits(int count) {
     return 'Mínimo $count dígitos';
   }
+
+  @override
+  String get hubmyErrorUnavailable => 'El login con Hubmy no está disponible.';
+
+  @override
+  String get hubmyErrorInvalidResponse =>
+      'Respuesta de Hubmy inválida. Intenta de nuevo.';
+
+  @override
+  String get hubmyErrorStateMismatch =>
+      'La respuesta de Hubmy no corresponde a este intento de login. Intenta de nuevo.';
+
+  @override
+  String get hubmyErrorMissingSession => 'Hubmy no devolvió una sesión válida.';
+
+  @override
+  String get hubmyErrorAccessExpired =>
+      'El acceso de Hubmy expiró o ya fue usado. Intenta de nuevo.';
+
+  @override
+  String get hubmyErrorSignInFailed => 'No se pudo iniciar sesión con Hubmy.';
+
+  @override
+  String get hubmyErrorNotBetaTester =>
+      'MapHunter está en revisión en Hubmy y tu cuenta no está habilitada como beta tester.';
+
+  @override
+  String get hubmyErrorSessionInvalid =>
+      'La sesión de Hubmy expiró o no es válida. Intenta de nuevo.';
+
+  @override
+  String get hubmyErrorEmailMissing =>
+      'Tu cuenta de Hubmy no tiene un correo asociado.';
+
+  @override
+  String get hubmyErrorEmailNotVerified =>
+      'Verifica tu correo en Hubmy para poder entrar a MapHunter.';
+
+  @override
+  String get hubmyErrorAccountLinkedElsewhere =>
+      'Este correo ya está vinculado a otra cuenta de Hubmy.';
+
+  @override
+  String get hubmyErrorBanned =>
+      'Tu cuenta ha sido suspendida permanentemente.';
+
+  @override
+  String hubmyErrorUnknown(String code) {
+    return 'No se pudo iniciar sesión con Hubmy ($code). Intenta de nuevo.';
+  }
+
+  @override
+  String svcNotEnoughCloversDetail(String available, String required) {
+    return 'No tienes suficientes tréboles (tienes: $available, necesitas: $required)';
+  }
+
+  @override
+  String get svcNoServerResponse => 'No se recibió respuesta del servidor';
+
+  @override
+  String get svcInvalidServerJson =>
+      'Respuesta inválida del servidor: se esperaba JSON';
+
+  @override
+  String get svcMissingRefreshToken =>
+      'La sesión no contiene un token de actualización válido';
+
+  @override
+  String get svcNoUserInfo => 'No se recibió información del usuario';
+
+  @override
+  String get svcNoValidSession => 'No se recibió una sesión válida';
+
+  @override
+  String get svcAccessDeniedInsufficientPermissions =>
+      'Acceso denegado: permisos insuficientes.';
+
+  @override
+  String reasonWithNoLivesLeft(String reason) {
+    return '$reason - Sin vidas.';
+  }
+
+  @override
+  String get minigameLockedTitle => 'Minijuego bloqueado';
+
+  @override
+  String get minigameNotEnabledInPrivateCompetition =>
+      'Este minijuego no está habilitado en esta competencia privada.';
+
+  @override
+  String get understoodSentenceCase => 'Entendido';
 }

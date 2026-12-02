@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/app_config_service.dart';
 import '../../../shared/widgets/coin_image.dart';
 import '../../mall/models/power_item.dart';
-import '../../game/providers/online_schedule_provider.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/providers/player_provider.dart';
 
 class OnlineAutomationScreen extends StatefulWidget {
   const OnlineAutomationScreen({super.key});
@@ -188,7 +188,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -196,7 +196,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
             border: Border.all(
                 color: isEnabled
                     ? AppTheme.lGoldAction
-                    : Theme.of(context).dividerColor.withOpacity(0.1)),
+                    : Theme.of(context).dividerColor.withValues(alpha: 0.1)),
           ),
           child: isNarrow
               ? Column(
@@ -210,7 +210,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                                     .textTheme
                                     .bodyMedium
                                     ?.color
-                                    ?.withOpacity(0.2),
+                                    ?.withValues(alpha: 0.2),
                             size: 28),
                         const SizedBox(width: 12),
                         Expanded(
@@ -237,7 +237,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             setState(() => _config['enabled'] = val);
                             _saveConfig();
                           },
-                          activeColor: AppTheme.lGoldAction,
+                          activeThumbColor: AppTheme.lGoldAction,
                         ),
                       ],
                     ),
@@ -249,7 +249,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.6),
+                              ?.withValues(alpha: 0.6),
                           fontSize: 13),
                       textAlign: TextAlign.center,
                     ),
@@ -264,7 +264,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                                 .textTheme
                                 .bodyMedium
                                 ?.color
-                                ?.withOpacity(0.2),
+                                ?.withValues(alpha: 0.2),
                         size: 32),
                     const SizedBox(width: 16),
                     Expanded(
@@ -293,7 +293,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                                     .textTheme
                                     .bodyMedium
                                     ?.color
-                                    ?.withOpacity(0.6),
+                                    ?.withValues(alpha: 0.6),
                                 fontSize: 14),
                           ),
                         ],
@@ -305,7 +305,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                         setState(() => _config['enabled'] = val);
                         _saveConfig();
                       },
-                      activeColor: AppTheme.lGoldAction,
+                      activeThumbColor: AppTheme.lGoldAction,
                     ),
                   ],
                 ),
@@ -325,10 +325,10 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -350,7 +350,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                     .textTheme
                     .bodyMedium
                     ?.color
-                    ?.withOpacity(0.6),
+                    ?.withValues(alpha: 0.6),
                 fontSize: 13),
           ),
           const SizedBox(height: 16),
@@ -423,7 +423,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             .textTheme
                             .bodyMedium
                             ?.color
-                            ?.withOpacity(0.8),
+                            ?.withValues(alpha: 0.8),
                         fontSize: 14,
                         fontWeight: FontWeight.bold),
                   ),
@@ -446,7 +446,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                           .textTheme
                           .bodyMedium
                           ?.color
-                          ?.withOpacity(0.4),
+                          ?.withValues(alpha: 0.4),
                       fontSize: 13),
                 ),
               ),
@@ -463,7 +463,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                         .textTheme
                         .bodyMedium
                         ?.color
-                        ?.withOpacity(0.04),
+                        ?.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -583,9 +583,9 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.lGoldAction.withOpacity(0.1),
+        color: AppTheme.lGoldAction.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -613,10 +613,10 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -647,18 +647,23 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
           _buildSlider(AppLocalizations.of(context)!.adminMaxCupPlayersLabel, 'max_players', 20, 60, 1),
           _buildSlider(AppLocalizations.of(context)!.adminMinMinigamesLabel, 'min_games', 2, 6, 1),
           _buildSlider(AppLocalizations.of(context)!.adminMaxMinigamesLabel, 'max_games', 6, 15, 1),
-          _buildSlider('${AppLocalizations.of(context)!.adminMinEntryFeeLabel} [COIN]', 'min_fee', 0, 50, 5),
-          _buildSlider('${AppLocalizations.of(context)!.adminMaxEntryFeeLabel} [COIN]', 'max_fee', 0, 300, 5),
-          Padding(
-            padding: const EdgeInsets.only(left: 16.0, bottom: 20.0),
-            child: Text(
-              AppLocalizations.of(context)!.adminRandomFeeHint,
-              style: const TextStyle(
-                  color: AppTheme.lGoldText,
-                  fontSize: 12,
-                  fontStyle: FontStyle.italic),
+          if (Provider.of<PlayerProvider>(context, listen: false)
+                  .currentPlayer
+                  ?.isAdmin ==
+              true) ...[
+            _buildSlider('${AppLocalizations.of(context)!.adminMinEntryFeeLabel} [COIN]', 'min_fee', 0, 50, 5),
+            _buildSlider('${AppLocalizations.of(context)!.adminMaxEntryFeeLabel} [COIN]', 'max_fee', 0, 300, 5),
+            Padding(
+              padding: const EdgeInsets.only(left: 16.0, bottom: 20.0),
+              child: Text(
+                AppLocalizations.of(context)!.adminRandomFeeHint,
+                style: const TextStyle(
+                    color: AppTheme.lGoldText,
+                    fontSize: 12,
+                    fontStyle: FontStyle.italic),
+              ),
             ),
-          ),
+          ],
           const Divider(height: 32),
           Text(
             AppLocalizations.of(context)!.adminRoomStartTitle,
@@ -667,7 +672,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                     .textTheme
                     .bodyMedium
                     ?.color
-                    ?.withOpacity(0.8),
+                    ?.withValues(alpha: 0.8),
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.5),
@@ -683,11 +688,11 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
             '🎮 ${AppLocalizations.of(context)!.adminPlayerStorePrices}',
             AppTheme.lGoldAction,
           ),
-          Divider(color: Theme.of(context).dividerColor.withOpacity(0.2), height: 32),
+          Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.2), height: 32),
           _buildPriceSection(
             'spectator_prices',
             '👁 ${AppLocalizations.of(context)!.adminSpectatorPrices}',
-            AppTheme.lGoldAction.withOpacity(0.8),
+            AppTheme.lGoldAction.withValues(alpha: 0.8),
           ),
         ],
       ),
@@ -727,7 +732,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                                 .textTheme
                                 .bodyMedium
                                 ?.color
-                                ?.withOpacity(0.8),
+                                ?.withValues(alpha: 0.8),
                             fontSize: 13))),
                 SizedBox(
                   width: 80,
@@ -747,11 +752,11 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(
-                              color: color.withOpacity(0.3))),
+                              color: color.withValues(alpha: 0.3))),
                       enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(
-                              color: color.withOpacity(0.1))),
+                              color: color.withValues(alpha: 0.1))),
                     ),
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     onChanged: (val) {
@@ -792,7 +797,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             .textTheme
                             .bodyMedium
                             ?.color
-                            ?.withOpacity(0.7),
+                            ?.withValues(alpha: 0.7),
                         fontSize: 14)),
                 if (label.contains('[COIN]')) ...[
                   const SizedBox(width: 4),
@@ -812,7 +817,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
           max: max,
           divisions: ((max - min) / (divisions)).toInt(),
           activeColor: AppTheme.lGoldAction,
-          inactiveColor: Theme.of(context).dividerColor.withOpacity(0.1),
+          inactiveColor: Theme.of(context).dividerColor.withValues(alpha: 0.1),
           onChanged: (val) => setState(() => _config[key] = val.toInt()),
         ),
         const SizedBox(height: 8),
@@ -843,13 +848,13 @@ class _ModeButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
           color: selected
-              ? AppTheme.lGoldAction.withOpacity(0.15)
+              ? AppTheme.lGoldAction.withValues(alpha: 0.15)
               : Theme.of(context).cardTheme.color,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected
                 ? AppTheme.lGoldAction
-                : Theme.of(context).dividerColor.withOpacity(0.1),
+                : Theme.of(context).dividerColor.withValues(alpha: 0.1),
             width: selected ? 2 : 1,
           ),
         ),
@@ -862,7 +867,7 @@ class _ModeButton extends StatelessWidget {
                         .textTheme
                         .bodyMedium
                         ?.color
-                        ?.withOpacity(0.3),
+                        ?.withValues(alpha: 0.3),
                 size: 28),
             const SizedBox(height: 6),
             Text(
@@ -874,7 +879,7 @@ class _ModeButton extends StatelessWidget {
                         .textTheme
                         .bodyMedium
                         ?.color
-                        ?.withOpacity(0.5),
+                        ?.withValues(alpha: 0.5),
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                 fontSize: 14,
               ),

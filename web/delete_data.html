@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="supabase-url" content="__SUPABASE_URL__">
     <title>MapHunter | Eliminación de Datos</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -272,9 +273,16 @@
         const deleteForm = document.getElementById('delete-form');
         const deleteBtn = deleteForm.querySelector('.btn-delete');
         const originalBtnText = deleteBtn.innerText;
+        const supabaseUrl = document.querySelector('meta[name="supabase-url"]').content;
+        const isSupabaseUrlConfigured = /^https?:\/\//.test(supabaseUrl);
 
         deleteForm.addEventListener('submit', async function(e) {
             e.preventDefault();
+
+            if (!isSupabaseUrlConfigured) {
+                alert('ERROR: El servicio de eliminación de cuentas no está configurado en este entorno.');
+                return;
+            }
             
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
@@ -290,7 +298,7 @@
 
             try {
                 // 1. INICIAR SESIÓN PARA OBTENER TOKEN
-                const loginRes = await fetch('https://dpgcterrszryrvywbnqo.supabase.co/functions/v1/auth-service/login', {
+                const loginRes = await fetch(`${supabaseUrl}/functions/v1/auth-service/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password })
@@ -309,7 +317,7 @@
                 const accessToken = loginData.session.access_token;
 
                 // 2. SOLICITAR ELIMINACIÓN DE CUENTA
-                const deleteRes = await fetch('https://dpgcterrszryrvywbnqo.supabase.co/functions/v1/auth-service/delete-account', {
+                const deleteRes = await fetch(`${supabaseUrl}/functions/v1/auth-service/delete-account`, {
                     method: 'DELETE',
                     headers: { 
                         'Content-Type': 'application/json',

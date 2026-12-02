@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:printing/printing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -20,7 +19,7 @@ class TermsServiceImpl implements TermsService {
         try {
           debugPrint('Intentando descargar con SDK (Mobile): $name');
           fileBytes = await storage.download(name);
-          if (fileBytes != null && fileBytes.isNotEmpty) break;
+          if (fileBytes.isNotEmpty) break;
         } catch (e) {
           debugPrint('Fallo descarga SDK Mobile para $name: $e');
         }

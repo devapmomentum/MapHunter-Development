@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -7,6 +6,7 @@ import '../models/clue.dart';
 import '../../events/services/event_service.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:map_hunter/core/providers/language_provider.dart';
+import '../../../core/utils/realtime_channels.dart';
 
 class EventProvider with ChangeNotifier {
   final EventService _eventService;
@@ -356,18 +356,6 @@ class EventProvider with ChangeNotifier {
     }
   }
 
-  /// @deprecated Use [safeResetEvent] instead.
-  Future<void> restartCompetition(String eventId) async {
-    try {
-      await _eventService.restartCompetition(eventId);
-      await fetchEvents();
-      notifyListeners();
-    } catch (e) {
-      debugPrint('Error al reiniciar competencia: $e');
-      rethrow;
-    }
-  }
-
   Future<void> deleteClue(String clueId) async {
     try {
       await _eventService.deleteClue(clueId);
@@ -401,7 +389,7 @@ class EventProvider with ChangeNotifier {
       }
     }
 
-    _eventsChannel?.unsubscribe();
+    removeRealtimeChannel(_eventsChannel);
     _eventsChannel = Supabase.instance.client
         .channel('event_status_changes:$eventId')
         .onPostgresChanges(
@@ -456,7 +444,7 @@ class EventProvider with ChangeNotifier {
 
   /// Cancela la suscripción Realtime activa.
   void unsubscribeFromEventUpdates() {
-    _eventsChannel?.unsubscribe();
+    removeRealtimeChannel(_eventsChannel);
     _eventsChannel = null;
     debugPrint('[EventProvider] 🛑 Unsubscribed from event Realtime updates');
   }

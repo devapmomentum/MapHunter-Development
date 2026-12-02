@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/screens/splash_screen.dart';
-import 'dashboard-screen.dart';
+import 'dashboard_screen.dart';
 import 'package:provider/provider.dart';
 import '../../auth/services/auth_service.dart';
 import '../../../shared/widgets/loading_indicator.dart';
-import '../../auth/providers/player_provider.dart';
 import '../../../l10n/app_localizations.dart';
 
 class AdminLoginScreen extends StatefulWidget {
@@ -129,17 +128,17 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   color: Colors.white,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppTheme.lGoldAction.withOpacity(0.15),
+                                      color: AppTheme.lGoldAction.withValues(alpha: 0.15),
                                       blurRadius: 40,
                                       spreadRadius: 2,
                                     ),
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.02),
+                                      color: Colors.black.withValues(alpha: 0.02),
                                       blurRadius: 10,
                                       offset: const Offset(0, 5),
                                     ),
                                   ],
-                                  border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.1), width: 1),
+                                  border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.1), width: 1),
                                 ),
                                 child: const Icon(
                                   Icons.admin_panel_settings_rounded,
@@ -162,7 +161,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                 AppLocalizations.of(context)!.adminControlPanelAccess,
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.black.withOpacity(0.5),
+                                  color: Colors.black.withValues(alpha: 0.5),
                                   letterSpacing: 0.5,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -178,7 +177,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   prefixIcon: const Icon(Icons.alternate_email_rounded, color: AppTheme.lGoldAction, size: 20),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.1)),
+                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.1)),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
@@ -214,7 +213,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.1)),
+                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.1)),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
@@ -240,7 +239,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                                     elevation: 4,
-                                    shadowColor: AppTheme.lGoldAction.withOpacity(0.4),
+                                    shadowColor: AppTheme.lGoldAction.withValues(alpha: 0.4),
                                   ),
                                     child: _isLoading
                                         ? const LoadingIndicator(fontSize: 14, color: Colors.white)

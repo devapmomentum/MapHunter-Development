@@ -35,18 +35,17 @@ serve(async (req) => {
         { auth: { persistSession: false } }
       );
 
-      const { data, error } = await serviceClient
-        .from("profiles")
-        .select("id")
-        .eq("email", email.trim().toLowerCase())
-        .maybeSingle();
+      const { data: existingAuthUserId, error } = await serviceClient.rpc(
+        "find_auth_user_id_by_email",
+        { p_email: email },
+      );
 
       if (error) {
         console.error("Error checking email:", error);
         throw error;
       }
 
-      return new Response(JSON.stringify({ registered: !!data }), {
+      return new Response(JSON.stringify({ registered: !!existingAuthUserId }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -239,23 +238,19 @@ serve(async (req) => {
           })
         : null;
 
-      // Note: We avoid serviceClient.auth.admin.getUserByEmail due to environment issues.
-      // We will check for existence in the profiles table first.
-      let existingProfile = null;
+      let existingAccountId: string | null = null;
       if (serviceClient) {
-        const { data } = await serviceClient
-          .from("profiles")
-          .select("id, email")
-          .eq("email", email)
-          .maybeSingle();
-        existingProfile = data;
+        const { data } = await serviceClient.rpc("find_auth_user_id_by_email", {
+          p_email: email,
+        });
+        existingAccountId = data ?? null;
       }
 
       // ── PRE-FLIGHT UNIQUENESS CHECKS ────────────────────────────────
       if (serviceClient) {
         if (sanitizedCedula) {
           const query = serviceClient.from("profiles").select("id").eq("dni", sanitizedCedula);
-          if (existingProfile) query.neq("id", existingProfile.id);
+          if (existingAccountId) query.neq("id", existingAccountId);
           const { data: existingCedula } = await query.maybeSingle();
 
           if (existingCedula) {
@@ -268,7 +263,7 @@ serve(async (req) => {
 
         if (sanitizedPhone) {
           const query = serviceClient.from("profiles").select("id").eq("phone", sanitizedPhone);
-          if (existingProfile) query.neq("id", existingProfile.id);
+          if (existingAccountId) query.neq("id", existingAccountId);
           const { data: existingPhone } = await query.maybeSingle();
 
           if (existingPhone) {
@@ -280,10 +275,7 @@ serve(async (req) => {
         }
       }
 
-      // ── HANDLE PENDING VERIFICATION (Smart Resend) ──────────────────
-      // If profile exists, we assume user exists in auth.users.
-      // We try to resend to check confirmation status and trigger email.
-      if (existingProfile) {
+      if (existingAccountId) {
         return new Response(
           JSON.stringify({ error: "Este correo ya está registrado. Intenta iniciar sesión o recupera tu contraseña." }),
           { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } },
@@ -437,6 +429,12 @@ serve(async (req) => {
         throw new Error("Invalid or expired session");
       }
 
+      const profileUniquenessClient = createClient(
+        Deno.env.get("SUPABASE_URL") ?? "",
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+        { auth: { persistSession: false } },
+      );
+
       // --- VALIDATIONS (mirror registration rules) ---
 
       // Banned words for name
@@ -498,7 +496,7 @@ serve(async (req) => {
         }
 
         // Check uniqueness (excluding current user)
-        const { data: existingPhone } = await userSupabase
+        const { data: existingPhone } = await profileUniquenessClient
           .from("profiles")
           .select("id")
           .eq("phone", phoneValue)
@@ -522,7 +520,7 @@ serve(async (req) => {
         }
 
         // Check uniqueness (excluding current user by joining with auth id)
-        const { data: existingCedula } = await userSupabase
+        const { data: existingCedula } = await profileUniquenessClient
           .from("profiles")
           .select("id")
           .eq("dni", cleanCedula)
@@ -614,10 +612,7 @@ serve(async (req) => {
           // Mark email as unverified in profiles
           await userSupabase
             .from("profiles")
-            .update({
-              email: trimmedEmail,
-              email_verified: false,
-            })
+            .update({ email_verified: false })
             .eq("id", user.id);
 
           emailChanged = true;

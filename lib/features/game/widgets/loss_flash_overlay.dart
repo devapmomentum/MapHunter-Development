@@ -57,7 +57,7 @@ class _LossFlashOverlayState extends State<LossFlashOverlay>
         return Positioned.fill(
           child: IgnorePointer(
             child: Container(
-              color: Colors.red.withOpacity(_opacityAnimation.value),
+              color: Colors.red.withValues(alpha: _opacityAnimation.value),
             ),
           ),
         );

@@ -12,7 +12,6 @@ import '../widgets/race_track_widget.dart';
 import '../../../shared/widgets/sabotage_overlay.dart';
 import '../../../shared/models/player.dart'; // Import Player model
 import '../providers/connectivity_provider.dart';
-import 'package:flutter/foundation.dart' show kDebugMode; // NEW IMPORT
 
 // --- Imports de Minijuegos Existentes ---
 import '../widgets/minigames/sliding_puzzle_minigame.dart';
@@ -47,7 +46,6 @@ import 'scenarios_screen.dart';
 import '../../game/providers/game_request_provider.dart';
 
 // --- Import del Servicio de Penalización ---
-import '../../mall/screens/mall_screen.dart';
 import '../utils/minigame_logic_helper.dart';
 import 'winner_celebration_screen.dart';
 import '../widgets/animated_lives_widget.dart';
@@ -55,7 +53,6 @@ import '../widgets/loss_flash_overlay.dart';
 import '../widgets/success_celebration_dialog.dart';
 import '../../../shared/widgets/time_stamp_animation.dart';
 
-import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../widgets/no_lives_widget.dart';
 import 'waiting_room_screen.dart'; // NEW IMPORT
@@ -66,6 +63,8 @@ import '../../../core/services/app_config_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../l10n/app_localizations.dart';
 import '../utils/practice_mode_resolver.dart';
+
+const Duration clueCompletionTimeout = Duration(seconds: 15);
 
 class PuzzleScreen extends StatefulWidget {
   final Clue clue;
@@ -85,7 +84,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   // PenaltyService removed as requested
   bool _legalExit = false;
   bool _isNavigatingToWinner = false; // Flag to prevent double navigation
-  bool _showBriefing = false; // Deshabilitado como se solicitó
   Timer?
       _raceStatusPollingTimer; // Fallback: polling de recuperación si Realtime falla
 
@@ -108,10 +106,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     'medium': 8,
     'hard': 12,
   };
-  static const String _minigameCooldownKey =
-      'minigame_cooldown_until_ms';
-  static const int _minCooldownSeconds = 5;
-  static const int _maxCooldownSeconds = 30;
 
   @override
   void initState() {
@@ -197,7 +191,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         return _minDurationByDifficulty['hard'] ??
             _minDurationDefaults['hard']!;
     }
-    return 8;
   }
 
   Future<void> _loadMinigameMinDurationConfig() async {
@@ -252,18 +245,18 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             borderRadius: BorderRadius.circular(16),
             side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
           ),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.lock, color: AppTheme.dangerRed),
-              SizedBox(width: 8),
-              Text('Minijuego bloqueado',
-                  style: TextStyle(
+              const Icon(Icons.lock, color: AppTheme.dangerRed),
+              const SizedBox(width: 8),
+              Text(AppLocalizations.of(ctx)!.minigameLockedTitle,
+                  style: const TextStyle(
                       color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
             ],
           ),
-          content: const Text(
-            'Este minijuego no está habilitado en esta competencia privada.',
-            style: TextStyle(color: Colors.white70),
+          content: Text(
+            AppLocalizations.of(ctx)!.minigameNotEnabledInPrivateCompetition,
+            style: const TextStyle(color: Colors.white70),
           ),
           actions: [
             TextButton(
@@ -271,7 +264,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 Navigator.of(ctx).pop();
                 if (mounted) Navigator.of(context).pop();
               },
-              child: const Text('Entendido'),
+              child: Text(AppLocalizations.of(ctx)!.understoodSentenceCase),
             ),
           ],
         ),
@@ -281,6 +274,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     if (!_minDurationConfigLoaded) {
       await _loadMinigameMinDurationConfig();
+      if (!mounted) return;
     }
 
     final gameProvider = context.read<GameProvider>();
@@ -389,7 +383,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     final prefs = await SharedPreferences.getInstance();
     final hasSeen = prefs.getBool('has_seen_tutorial_PUZZLE') ?? false;
-    if (hasSeen) return;
+    if (hasSeen || !mounted) return;
 
     // 3. No mostrar si está congelado (evitar que aparezca 'detrás' del overlay de congelado)
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
@@ -403,6 +397,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     // Add a transition delay before showing the tutorial
     await Future.delayed(const Duration(milliseconds: 500)); // Transition delay
+    if (!mounted) return;
 
     final steps = MasterTutorialContent.getStepsForSection('PUZZLE', context);
     if (steps.isEmpty) return;
@@ -575,6 +570,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     if (playerProvider.currentPlayer != null) {
       await playerProvider.refreshProfile(eventId: _gameProvider.currentEventId);
     }
+    if (!mounted) return;
 
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
 
@@ -659,7 +655,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     setState(() => _isSuccessFlowActive = true);
 
     if (widget.isPractice) {
-      debugPrint('[Practice] 🏆 Minigame completed successfully!');
+      debugPrint('[Practice] Minigame completed successfully!');
       _showSuccessDialog(context, clue, isPractice: true);
       return;
     }
@@ -833,8 +829,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         gameWidget =
             TrueFalseWrapper(clue: widget.clue, onSuccess: _handleSuccess);
         break;
-      default:
-        gameWidget = Center(child: Text(AppLocalizations.of(context)!.minigameNotImplemented));
     }
 
     // WRAPPER DE SEGURIDAD: Evitar salir sin penalización
@@ -842,7 +836,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       isPractice: widget.isPractice,
       child: PopScope(
         canPop: _legalExit || isSpectator || widget.isPractice,
-        onPopInvoked: (didPop) async {
+        onPopInvokedWithResult: (didPop, result) async {
           if (didPop || _legalExit || isSpectator || widget.isPractice) return;
   
           // Si intenta salir con Back, mostramos el diálogo de rendición (que cobra vida)
@@ -859,7 +853,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               if (isSpectator)
                 Positioned.fill(
                   child: Container(
-                    color: Colors.black.withOpacity(0.1), // Sutil oscurecimiento
+                    color: Colors.black.withValues(alpha: 0.1), // Sutil oscurecimiento
                   ),
                 ),
               if (widget.isPractice)
@@ -881,11 +875,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: AppTheme.accentGold.withOpacity(0.9),
+              color: AppTheme.accentGold.withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.accentGold.withOpacity(0.3),
+                  color: AppTheme.accentGold.withValues(alpha: 0.3),
                   blurRadius: 10,
                   spreadRadius: 2,
                 )
@@ -1023,10 +1017,10 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
       child: Container(
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
-          color: AppTheme.dangerRed.withOpacity(0.15),
+          color: AppTheme.dangerRed.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: AppTheme.dangerRed.withOpacity(0.4),
+            color: AppTheme.dangerRed.withValues(alpha: 0.4),
             width: 1,
           ),
         ),
@@ -1036,7 +1030,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
             color: const Color(0xFF1A1A1D),
             borderRadius: BorderRadius.circular(21),
             border: Border.all(
-              color: AppTheme.dangerRed.withOpacity(0.7),
+              color: AppTheme.dangerRed.withValues(alpha: 0.7),
               width: 1.5,
             ),
           ),
@@ -1071,7 +1065,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                 AppLocalizations.of(context)!.surrenderDesc,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 14,
                   height: 1.4,
                 ),
@@ -1091,7 +1085,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                       child: Text(
                         AppLocalizations.of(context)!.cancel,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0.5,
                         ),
@@ -1105,10 +1099,9 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                         // 1. CAPTURAR TODO LO NECESARIO ANTES DE NAVEGAR
                         final playerProvider =
                             Provider.of<PlayerProvider>(context, listen: false);
-                        final gameProvider =
-                            Provider.of<GameProvider>(context, listen: false);
                         final messenger = ScaffoldMessenger.of(context);
                         final navigator = Navigator.of(context);
+                        final l10n = AppLocalizations.of(context)!;
 
                         if (onLegalExit != null) {
                           onLegalExit();
@@ -1146,19 +1139,19 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                 gradient: LinearGradient(
                                   colors: [
                                     AppTheme.warningOrange,
-                                    AppTheme.warningOrange.withOpacity(0.8),
+                                    AppTheme.warningOrange.withValues(alpha: 0.8),
                                   ],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                 ),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: Colors.white.withOpacity(0.2),
+                                  color: Colors.white.withValues(alpha: 0.2),
                                   width: 1.5,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.4),
+                                    color: Colors.black.withValues(alpha: 0.4),
                                     blurRadius: 12,
                                     offset: const Offset(0, 6),
                                   ),
@@ -1169,7 +1162,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                   Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.2),
+                                      color: Colors.white.withValues(alpha: 0.2),
                                       shape: BoxShape.circle,
                                     ),
                                     child: const Icon(
@@ -1186,7 +1179,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!.missionCanceled,
+                                          l10n.missionCanceled,
                                           style: const TextStyle(
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold,
@@ -1195,7 +1188,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                           ),
                                         ),
                                         Text(
-                                          AppLocalizations.of(context)!.lostLifeDesc,
+                                          l10n.lostLifeDesc,
                                           style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 12,
@@ -1303,7 +1296,7 @@ void _showSuccessDialog(
       showGeneralDialog(
         context: navigator.context,
         barrierDismissible: false,
-        barrierColor: Colors.black.withOpacity(0.9),
+        barrierColor: Colors.black.withValues(alpha: 0.9),
         transitionDuration: const Duration(milliseconds: 200),
         pageBuilder: (dialogContext, _, __) => Scaffold(
           backgroundColor: Colors.black,
@@ -1319,7 +1312,7 @@ void _showSuccessDialog(
   try {
     // FIX: Increased from 6s to 15s. The full chain (Edge Function → verify_and_complete_minigame
     // → submit_clue_answer → potentially register_race_finisher) can exceed 6s on slow mobile networks.
-    result = await clueCompletionFuture.timeout(const Duration(seconds: 15));
+    result = await clueCompletionFuture.timeout(clueCompletionTimeout);
     coinsEarned = result?['coins_earned'] ?? 0;
     debugPrint('--- CLUE RPC RESULT: $result, Coins Earned: $coinsEarned ---');
   } catch (e) {
@@ -1714,6 +1707,7 @@ void _showSuccessDialog(
 
   // 2. Mostrar la Animación del Trébol Dorado
   onValidationSuccess?.call();
+  if (!navigator.mounted) return;
   bool sealCompleted = false;
   try {
     await showGeneralDialog(
@@ -1759,49 +1753,47 @@ void _showSuccessDialog(
   if (!navigator.mounted) return;
 
   // 3. Manejar fin de carrera o navegación a sala de espera
-  if (result != null) {
-    if (gameProvider.isRaceCompleted || gameProvider.hasCompletedAllClues) {
-      int playerPosition = 0;
-      final currentPlayerId = playerProvider.currentPlayer?.id ?? '';
+  if (gameProvider.isRaceCompleted || gameProvider.hasCompletedAllClues) {
+    int playerPosition = 0;
+    final currentPlayerId = playerProvider.currentPlayer?.id ?? '';
 
-      if (gameProvider.leaderboard.isNotEmpty) {
-        final index =
-            gameProvider.leaderboard.indexWhere((p) => p.id == currentPlayerId);
-        playerPosition =
-            index >= 0 ? index + 1 : gameProvider.leaderboard.length + 1;
-      } else {
-        playerPosition = 999;
-      }
+    if (gameProvider.leaderboard.isNotEmpty) {
+      final index =
+          gameProvider.leaderboard.indexWhere((p) => p.id == currentPlayerId);
+      playerPosition =
+          index >= 0 ? index + 1 : gameProvider.leaderboard.length + 1;
+    } else {
+      playerPosition = 999;
+    }
 
-      if (!gameProvider.isRaceCompleted && gameProvider.hasCompletedAllClues) {
-        debugPrint("🏆 User finished, Race still ACTIVE → Waiting Room");
-        if (navigator.mounted) {
-          navigator.pushReplacement(
-            MaterialPageRoute(
-              builder: (_) => WaitingRoomScreen(
-                eventId: gameProvider.currentEventId ?? '',
-              ),
-            ),
-          );
-        }
-        return;
-      }
-
+    if (!gameProvider.isRaceCompleted && gameProvider.hasCompletedAllClues) {
+      debugPrint("User finished, Race still ACTIVE -> Waiting Room");
       if (navigator.mounted) {
-        navigator.pushAndRemoveUntil(
+        navigator.pushReplacement(
           MaterialPageRoute(
-            settings: const RouteSettings(name: 'WinnerCelebrationScreen'),
-            builder: (_) => WinnerCelebrationScreen(
+            builder: (_) => WaitingRoomScreen(
               eventId: gameProvider.currentEventId ?? '',
-              playerPosition: playerPosition,
-              totalCluesCompleted: gameProvider.completedClues,
             ),
           ),
-          (route) => route.isFirst,
         );
       }
       return;
     }
+
+    if (navigator.mounted) {
+      navigator.pushAndRemoveUntil(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: 'WinnerCelebrationScreen'),
+          builder: (_) => WinnerCelebrationScreen(
+            eventId: gameProvider.currentEventId ?? '',
+            playerPosition: playerPosition,
+            totalCluesCompleted: gameProvider.completedClues,
+          ),
+        ),
+        (route) => route.isFirst,
+      );
+    }
+    return;
   }
 
   if (!navigator.mounted) return;
@@ -1835,7 +1827,7 @@ void _showSuccessDialog(
   await showDialog(
     context: navigator.context,
     barrierDismissible: false,
-    barrierColor: Colors.black.withOpacity(0.85), // [FIX] Darker barrier to prevent bleed-through
+    barrierColor: Colors.black.withValues(alpha: 0.85), // [FIX] Darker barrier to prevent bleed-through
     builder: (dialogContext) => SuccessCelebrationDialog(
       clue: clue,
       showNextStep: showNextStep,
@@ -2160,13 +2152,6 @@ String _getMinigameInstruction(BuildContext context, Clue clue) {
       return l10n.instrCapitalCities;
     case PuzzleType.trueFalse:
       return l10n.instrTrueFalse;
-    default:
-      // Si es un tipo estándar, verificamos por el título o descripción
-      if (clue.riddleQuestion?.contains("código") ?? false)
-        return l10n.decipherCode;
-      if (clue.minigameUrl != null && clue.minigameUrl!.isNotEmpty)
-        return l10n.guessImage;
-      return l10n.solveChallenge;
   }
 }
 
@@ -2198,7 +2183,7 @@ Widget _buildMinigameScaffold(
           // Dark overlay for readability
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(isDarkMode ? 0.5 : 0.3),
+              color: Colors.black.withValues(alpha: isDarkMode ? 0.5 : 0.3),
             ),
           ),
           // Content wrapped in Countdown
@@ -2240,7 +2225,7 @@ Widget _buildMinigameScaffold(
                                         horizontal: 8, vertical: 4),
                                     decoration: BoxDecoration(
                                       color:
-                                          AppTheme.accentGold.withOpacity(0.2),
+                                          AppTheme.accentGold.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(15),
                                       border: Border.all(
                                           color: AppTheme.accentGold),
@@ -2269,11 +2254,11 @@ Widget _buildMinigameScaffold(
                                       padding: const EdgeInsets.all(6),
                                       decoration: BoxDecoration(
                                         color: showQuickShop
-                                            ? AppTheme.accentGold.withOpacity(0.3)
-                                            : AppTheme.accentGold.withOpacity(0.15),
+                                            ? AppTheme.accentGold.withValues(alpha: 0.3)
+                                            : AppTheme.accentGold.withValues(alpha: 0.15),
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                          color: AppTheme.accentGold.withOpacity(showQuickShop ? 0.8 : 0.4),
+                                          color: AppTheme.accentGold.withValues(alpha: showQuickShop ? 0.8 : 0.4),
                                         ),
                                       ),
                                       child: Icon(
@@ -2296,7 +2281,7 @@ Widget _buildMinigameScaffold(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12, vertical: 6),
                                     decoration: BoxDecoration(
-                                      color: Colors.blue.withOpacity(0.2),
+                                      color: Colors.blue.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(20),
                                       border:
                                           Border.all(color: Colors.blueAccent),

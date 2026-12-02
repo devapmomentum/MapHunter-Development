@@ -571,7 +571,7 @@ class AppConfigService {
         'updated_at': DateTime.now().toIso8601String(),
         'updated_by': userId,
       }, onConflict: 'key');
-      debugPrint('[AppConfigService] pago_movil_recipient updated: $data');
+      debugPrint('[AppConfigService] pago_movil_recipient updated');
       return true;
     } catch (e) {
       debugPrint('[AppConfigService] Error updating pago_movil_recipient: $e');

@@ -13,8 +13,6 @@ import '../../../../l10n/app_localizations.dart';
 import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
 import '../../../mall/screens/mall_screen.dart';
-import '../../../../shared/widgets/animated_cyber_background.dart';
-import '../race_track_widget.dart';
 
 class MemorySequenceMinigame extends StatefulWidget {
   final Clue clue;
@@ -32,7 +30,7 @@ class MemorySequenceMinigame extends StatefulWidget {
 
 class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
   // ConfiguraciÃ³n
-  int _currentDifficulty = 6;
+  final int _currentDifficulty = 6;
   int _lastRandom = -1; // To avoid immediate repeats if possible
   List<int> _sequence = [];
   List<int> _playerInput = [];
@@ -257,7 +255,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
       } else {
         _showOverlayState(
             title: AppLocalizations.of(context)!.failedTitle,
-            message: "$reason",
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -283,7 +281,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
                     Text(
                       "${AppLocalizations.of(context)!.levelLabelShort} ${_sequence.length}/$_currentDifficulty",
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 10,
                           letterSpacing: 2,
                           decoration: TextDecoration.none),
@@ -398,7 +396,7 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         decoration: BoxDecoration(
-          color: isActive ? color : color.withOpacity(0.8),
+          color: isActive ? color : color.withValues(alpha: 0.8),
           borderRadius: BorderRadius.circular(25),
           border: Border.all(
             color: isActive ? Colors.white : Colors.white10,
@@ -407,14 +405,14 @@ class _MemorySequenceMinigameState extends State<MemorySequenceMinigame> {
           boxShadow: isActive
               ? [
                   BoxShadow(
-                    color: color.withOpacity(0.8),
+                    color: color.withValues(alpha: 0.8),
                     blurRadius: 30,
                     spreadRadius: 5,
                   )
                 ]
               : [
                   BoxShadow(
-                      color: color.withOpacity(0.2),
+                      color: color.withValues(alpha: 0.2),
                       offset: const Offset(0, 4),
                       blurRadius: 8)
                 ],

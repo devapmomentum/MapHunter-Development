@@ -141,7 +141,7 @@ class _MyPrivateCompetitionsScreenState
         backgroundColor: const Color(0xFF15131A),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: AppTheme.dangerRed.withOpacity(0.4)),
+          side: BorderSide(color: AppTheme.dangerRed.withValues(alpha: 0.4)),
         ),
         title: Row(
           children: [
@@ -219,7 +219,7 @@ class _MyPrivateCompetitionsScreenState
         fit: StackFit.expand,
         children: [
           Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
-          Container(color: Colors.black.withOpacity(0.6)),
+          Container(color: Colors.black.withValues(alpha: 0.6)),
           SafeArea(
             child: Column(
               children: [
@@ -299,7 +299,7 @@ class _MyPrivateCompetitionsScreenState
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.groups_outlined,
-                      size: 64, color: _accent.withOpacity(0.7)),
+                      size: 64, color: _accent.withValues(alpha: 0.7)),
                   const SizedBox(height: 16),
                   Text(
                     AppLocalizations.of(context)!.lcEmptyStateTitle,
@@ -356,10 +356,10 @@ class _MyPrivateCompetitionsScreenState
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF0D0D0F).withOpacity(0.55),
+              color: const Color(0xFF0D0D0F).withValues(alpha: 0.55),
               borderRadius: BorderRadius.circular(18),
               border:
-                  Border.all(color: statusColor.withOpacity(0.5), width: 1.2),
+                  Border.all(color: statusColor.withValues(alpha: 0.5), width: 1.2),
             ),
             child: Row(
               children: [
@@ -373,10 +373,10 @@ class _MyPrivateCompetitionsScreenState
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: statusColor.withOpacity(0.15),
+                              color: statusColor.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                  color: statusColor.withOpacity(0.6)),
+                                  color: statusColor.withValues(alpha: 0.6)),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -490,7 +490,7 @@ class _MyPrivateCompetitionsScreenState
                         isCompleted
                             ? Icons.visibility
                             : Icons.arrow_forward_ios,
-                        color: statusColor.withOpacity(0.7),
+                        color: statusColor.withValues(alpha: 0.7),
                         size: isCompleted ? 18 : 14,
                       ),
               ],

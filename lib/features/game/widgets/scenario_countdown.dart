@@ -2,7 +2,6 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ScenarioCountdown extends StatefulWidget {
@@ -72,12 +71,12 @@ class _ScenarioCountdownState extends State<ScenarioCountdown> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: badgeColor.withOpacity(0.1),
+              color: badgeColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: badgeColor.withOpacity(0.5), width: 1.5),
+              border: Border.all(color: badgeColor.withValues(alpha: 0.5), width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: badgeColor.withOpacity(0.1),
+                  color: badgeColor.withValues(alpha: 0.1),
                   blurRadius: 10,
                   spreadRadius: 2,
                 )
@@ -124,7 +123,7 @@ class _ScenarioCountdownState extends State<ScenarioCountdown> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.8),
+        color: Colors.black.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(

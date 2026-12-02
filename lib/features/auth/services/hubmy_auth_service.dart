@@ -10,14 +10,88 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/services/hubmy/hubmy_bridge.dart';
+import '../../../core/providers/language_provider.dart';
 import '../../../core/services/session_service.dart';
+import '../../../l10n/app_localizations.dart';
+
+enum HubmyLoginFailure {
+  unavailable,
+  invalidResponse,
+  stateMismatch,
+  missingSession,
+  accessExpired,
+  signInFailed,
+  notBetaTester,
+  sessionInvalid,
+  emailMissing,
+  emailNotVerified,
+  accountLinkedElsewhere,
+  banned,
+  unknown,
+}
 
 class HubmyLoginException implements Exception {
-  final String message;
-  HubmyLoginException(this.message);
+  final HubmyLoginFailure failure;
+  final String? errorCode;
+  HubmyLoginException(this.failure, {this.errorCode});
+
+  factory HubmyLoginException.fromHubmyErrorCode(String code) {
+    switch (code) {
+      case 'ERR_APP_NOT_PUBLISHED':
+      case 'ERR_APP_NOT_BETA_TESTER':
+        return HubmyLoginException(HubmyLoginFailure.notBetaTester);
+      case 'ERR_SESSION_EXPIRED':
+      case 'ERR_SESSION_ENDED':
+      case 'ERR_SESSION_INVALID':
+      case 'ERR_MISSING_TOKEN':
+        return HubmyLoginException(HubmyLoginFailure.sessionInvalid);
+      case 'email_missing':
+        return HubmyLoginException(HubmyLoginFailure.emailMissing);
+      case 'email_not_verified':
+        return HubmyLoginException(HubmyLoginFailure.emailNotVerified);
+      case 'account_linked_elsewhere':
+        return HubmyLoginException(HubmyLoginFailure.accountLinkedElsewhere);
+      case 'banned':
+        return HubmyLoginException(HubmyLoginFailure.banned);
+      default:
+        return HubmyLoginException(HubmyLoginFailure.unknown, errorCode: code);
+    }
+  }
+
+  String localizedMessage(AppLocalizations l10n) {
+    switch (failure) {
+      case HubmyLoginFailure.unavailable:
+        return l10n.hubmyErrorUnavailable;
+      case HubmyLoginFailure.invalidResponse:
+        return l10n.hubmyErrorInvalidResponse;
+      case HubmyLoginFailure.stateMismatch:
+        return l10n.hubmyErrorStateMismatch;
+      case HubmyLoginFailure.missingSession:
+        return l10n.hubmyErrorMissingSession;
+      case HubmyLoginFailure.accessExpired:
+        return l10n.hubmyErrorAccessExpired;
+      case HubmyLoginFailure.signInFailed:
+        return l10n.hubmyErrorSignInFailed;
+      case HubmyLoginFailure.notBetaTester:
+        return l10n.hubmyErrorNotBetaTester;
+      case HubmyLoginFailure.sessionInvalid:
+        return l10n.hubmyErrorSessionInvalid;
+      case HubmyLoginFailure.emailMissing:
+        return l10n.hubmyErrorEmailMissing;
+      case HubmyLoginFailure.emailNotVerified:
+        return l10n.hubmyErrorEmailNotVerified;
+      case HubmyLoginFailure.accountLinkedElsewhere:
+        return l10n.hubmyErrorAccountLinkedElsewhere;
+      case HubmyLoginFailure.banned:
+        return l10n.hubmyErrorBanned;
+      case HubmyLoginFailure.unknown:
+        return l10n.hubmyErrorUnknown(errorCode ?? '');
+    }
+  }
 
   @override
-  String toString() => message;
+  String toString() =>
+      localizedMessage(lookupAppLocalizations(Locale(globalLanguageCode)));
 }
 
 /// "Login con Hubmy" (SDK Auth) para la versión web.
@@ -44,13 +118,12 @@ class HubmyAuthService {
   Timer? _heartbeatTimer;
 
   String get _appId => (dotenv.env['HUBMY_APP_ID'] ?? '').trim();
-  String get _apiBase =>
-      (dotenv.env['HUBMY_API_BASE'] ?? 'https://apidev.hubmy.app')
-          .trim()
-          .replaceAll(RegExp(r'/+$'), '');
+  String get _apiBase => (dotenv.env['HUBMY_API_BASE'] ?? '')
+      .trim()
+      .replaceAll(RegExp(r'/+$'), '');
 
-  /// Solo web y con HUBMY_APP_ID configurado.
-  bool get isEnabled => kIsWeb && _appId.isNotEmpty;
+  /// Solo web y con HUBMY_APP_ID y HUBMY_API_BASE configurados.
+  bool get isEnabled => kIsWeb && _appId.isNotEmpty && _apiBase.isNotEmpty;
 
   bool get isInsideHubmy => isEnabled && HubmyBridge.isInsideHubmy;
 
@@ -65,7 +138,7 @@ class HubmyAuthService {
   /// Redirige al usuario a Hubmy para autorizar el login.
   void startLogin() {
     if (!isEnabled) {
-      throw HubmyLoginException('El login con Hubmy no está disponible.');
+      throw HubmyLoginException(HubmyLoginFailure.unavailable);
     }
     final state = const Uuid().v4();
     HubmyBridge.sessionSet(_stateKey, state);
@@ -100,23 +173,22 @@ class HubmyAuthService {
     try {
       data = Map<String, dynamic>.from(jsonDecode(raw) as Map);
     } catch (_) {
-      throw HubmyLoginException('Respuesta de Hubmy inválida. Intenta de nuevo.');
+      throw HubmyLoginException(HubmyLoginFailure.invalidResponse);
     }
 
     final error = data['hubmy_error'] as String?;
     if (error != null && error.isNotEmpty) {
-      throw HubmyLoginException(_messageForError(error));
+      throw HubmyLoginException.fromHubmyErrorCode(error);
     }
 
     final state = data['hubmy_st'] as String? ?? '';
     if (expectedState == null || state != expectedState) {
-      throw HubmyLoginException(
-          'La respuesta de Hubmy no corresponde a este intento de login. Intenta de nuevo.');
+      throw HubmyLoginException(HubmyLoginFailure.stateMismatch);
     }
 
     final tokenHash = data['hubmy_th'] as String?;
     if (tokenHash == null || tokenHash.isEmpty) {
-      throw HubmyLoginException('Hubmy no devolvió una sesión válida.');
+      throw HubmyLoginException(HubmyLoginFailure.missingSession);
     }
 
     final supabase = Supabase.instance.client;
@@ -128,13 +200,12 @@ class HubmyAuthService {
       );
     } on AuthException catch (e) {
       debugPrint('HubmyAuthService: verifyOTP failed: ${e.message}');
-      throw HubmyLoginException(
-          'El acceso de Hubmy expiró o ya fue usado. Intenta de nuevo.');
+      throw HubmyLoginException(HubmyLoginFailure.accessExpired);
     }
 
     final user = response.user ?? response.session?.user;
     if (user == null) {
-      throw HubmyLoginException('No se pudo iniciar sesión con Hubmy.');
+      throw HubmyLoginException(HubmyLoginFailure.signInFailed);
     }
 
     // Misma política que auth-service/login: una sola sesión activa.
@@ -247,28 +318,5 @@ class HubmyAuthService {
     try {
       await _storage.delete(key: _jwtKey);
     } catch (_) {}
-  }
-
-  String _messageForError(String code) {
-    switch (code) {
-      case 'ERR_APP_NOT_PUBLISHED':
-      case 'ERR_APP_NOT_BETA_TESTER':
-        return 'MapHunter está en revisión en Hubmy y tu cuenta no está habilitada como beta tester.';
-      case 'ERR_SESSION_EXPIRED':
-      case 'ERR_SESSION_ENDED':
-      case 'ERR_SESSION_INVALID':
-      case 'ERR_MISSING_TOKEN':
-        return 'La sesión de Hubmy expiró o no es válida. Intenta de nuevo.';
-      case 'email_missing':
-        return 'Tu cuenta de Hubmy no tiene un correo asociado.';
-      case 'email_not_verified':
-        return 'Verifica tu correo en Hubmy para poder entrar a MapHunter.';
-      case 'account_linked_elsewhere':
-        return 'Este correo ya está vinculado a otra cuenta de Hubmy.';
-      case 'banned':
-        return 'Tu cuenta ha sido suspendida permanentemente.';
-      default:
-        return 'No se pudo iniciar sesión con Hubmy ($code). Intenta de nuevo.';
-    }
   }
 }

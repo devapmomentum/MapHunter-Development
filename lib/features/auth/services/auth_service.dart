@@ -30,6 +30,9 @@ class AuthService {
   AuthService({required SupabaseClient supabaseClient})
       : _supabase = supabaseClient;
 
+  AppLocalizations get _serviceL10n =>
+      lookupAppLocalizations(Locale(globalLanguageCode));
+
   /// Registra un callback que se ejecutará al cerrar sesión.
   void onLogout(Future<void> Function() callback) {
     _logoutCallbacks.add(callback);
@@ -41,7 +44,7 @@ class AuthService {
   /// Lanza una excepción con mensaje legible si falla.
   Future<String> login(String email, String password) async {
     try {
-      debugPrint('AuthService: Iniciando login para $email');
+      debugPrint('AuthService: Iniciando login');
       
       final response = await _supabase.functions.invoke(
         'auth-service/login',
@@ -67,14 +70,14 @@ class AuthService {
         throw _handleAuthError(error);
       }
 
-      if (data == null) throw 'No response received from the server';
+      if (data == null) throw _serviceL10n.svcNoServerResponse;
 
       // Manejar el caso donde la respuesta no sea un Map directo (ej. si el SDK no decodifica automáticamente)
       final Map<String, dynamic> payload;
       if (data is Map) {
         payload = Map<String, dynamic>.from(data);
       } else {
-        throw 'Invalid server response: expected JSON';
+        throw _serviceL10n.svcInvalidServerJson;
       }
 
       if (payload['session'] != null) {
@@ -82,7 +85,7 @@ class AuthService {
 
         // En Supabase 2.x, setSession requiere el refresh_token string
         final String? refreshToken = sessionData['refresh_token'];
-        if (refreshToken == null) throw 'The session does not contain a valid refresh token';
+        if (refreshToken == null) throw _serviceL10n.svcMissingRefreshToken;
         
         await _supabase.auth.setSession(refreshToken);
         
@@ -114,9 +117,9 @@ class AuthService {
 
           return userId;
         }
-        throw 'No user information received';
+        throw _serviceL10n.svcNoUserInfo;
       } else {
-        throw 'No valid session received';
+        throw _serviceL10n.svcNoValidSession;
       }
     } catch (e) {
       if (e is AuthUserException) rethrow;
@@ -156,10 +159,10 @@ class AuthService {
 
       final role = profile['role'] as String?;
 
-      if (role != 'admin' && role != 'staff') {
-        debugPrint('AuthService: Access denied for $email (Role: $role)');
+      if (role != 'admin' && role != 'user_staff') {
+        debugPrint('AuthService: Access denied for non-admin account (Role: $role)');
         await logout(); // Limpiar sesión inmediatamente
-        throw 'Access denied: Insufficient permissions.';
+        throw _serviceL10n.svcAccessDeniedInsufficientPermissions;
       }
 
       return userId;
@@ -209,7 +212,6 @@ class AuthService {
           await _supabase.auth.setSession(data['session']['refresh_token']);
           
           // SINGLE DEVICE POLICY: Create new session token for the newly registered user
-          final userId = data['user']['id'] as String;
           try {
             final sessionService = SessionService();
             final sessionToken = await sessionService.generateAndSaveSessionToken();
@@ -223,7 +225,7 @@ class AuthService {
 
         return data['user']['id'] as String;
       }
-      throw 'No user information received';
+      throw _serviceL10n.svcNoUserInfo;
     } catch (e) {
       debugPrint('AuthService: Error registering: $e');
       throw _handleAuthError(e);

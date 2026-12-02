@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 
 class ExitProtectionWrapper extends StatelessWidget {
@@ -45,9 +44,9 @@ class ExitProtectionWrapper extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(4), // Espacio para el efecto de doble borde
                 decoration: BoxDecoration(
-                  color: currentRed.withOpacity(0.2),
+                  color: currentRed.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(28),
-                  border: Border.all(color: currentRed.withOpacity(0.5), width: 1),
+                  border: Border.all(color: currentRed.withValues(alpha: 0.5), width: 1),
                 ),
                 child: Container(
                   padding: const EdgeInsets.all(24),
@@ -57,7 +56,7 @@ class ExitProtectionWrapper extends StatelessWidget {
                     border: Border.all(color: currentRed, width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: currentRed.withOpacity(0.1),
+                        color: currentRed.withValues(alpha: 0.1),
                         blurRadius: 20,
                         spreadRadius: 2,
                       ),

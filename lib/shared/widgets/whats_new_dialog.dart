@@ -25,13 +25,13 @@ class WhatsNewDialog extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                AppTheme.accentGold.withOpacity(0.8),
-                AppTheme.primaryPurple.withOpacity(0.5),
+                AppTheme.accentGold.withValues(alpha: 0.8),
+                AppTheme.primaryPurple.withValues(alpha: 0.5),
               ],
             ),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.accentGold.withOpacity(0.2),
+                color: AppTheme.accentGold.withValues(alpha: 0.2),
                 blurRadius: 30,
                 spreadRadius: 5,
               )
@@ -40,7 +40,7 @@ class WhatsNewDialog extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: const Color(0xFF0D0D0F).withOpacity(0.9),
+              color: const Color(0xFF0D0D0F).withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(26),
             ),
             child: Material(
@@ -78,7 +78,7 @@ class WhatsNewDialog extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.1),
+                        color: Colors.white.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: Colors.white24),
                       ),
@@ -122,7 +122,7 @@ class WhatsNewDialog extends StatelessWidget {
                                   padding: const EdgeInsets.only(top: 4),
                                   child: Icon(
                                     Icons.chevron_right_rounded,
-                                    color: AppTheme.accentGold.withOpacity(0.7),
+                                    color: AppTheme.accentGold.withValues(alpha: 0.7),
                                     size: 18,
                                   ),
                                 ),
@@ -169,7 +169,7 @@ class WhatsNewDialog extends StatelessWidget {
                         borderRadius: BorderRadius.circular(15),
                       ),
                       elevation: 10,
-                      shadowColor: AppTheme.accentGold.withOpacity(0.5),
+                      shadowColor: AppTheme.accentGold.withValues(alpha: 0.5),
                     ),
                     child: Text(
                       AppLocalizations.of(context)!.receivedAndUnderstood,

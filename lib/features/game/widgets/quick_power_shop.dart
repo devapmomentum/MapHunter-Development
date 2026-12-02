@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/widgets/coin_image.dart';
 import '../../mall/models/power_item.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/game_provider.dart';
@@ -143,16 +142,16 @@ class _QuickPowerShopState extends State<QuickPowerShop>
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: AppTheme.dSurface1.withOpacity(0.92),
+              color: AppTheme.dSurface1.withValues(alpha: 0.92),
               borderRadius:
                   const BorderRadius.vertical(bottom: Radius.circular(16)),
               border: Border.all(
-                color: AppTheme.accentGold.withOpacity(0.3),
+                color: AppTheme.accentGold.withValues(alpha: 0.3),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -185,10 +184,10 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: AppTheme.accentGold.withOpacity(0.15),
+                          color: AppTheme.accentGold.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: AppTheme.accentGold.withOpacity(0.4),
+                            color: AppTheme.accentGold.withValues(alpha: 0.4),
                           ),
                         ),
                         child: Row(
@@ -214,7 +213,7 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                         child: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(Icons.close,
@@ -227,7 +226,7 @@ class _QuickPowerShopState extends State<QuickPowerShop>
                 // Divider
                 Container(
                   height: 1,
-                  color: AppTheme.accentGold.withOpacity(0.15),
+                  color: AppTheme.accentGold.withValues(alpha: 0.15),
                 ),
                 // Items horizontal list
                 SizedBox(
@@ -301,10 +300,10 @@ class _QuickShopItem extends StatelessWidget {
           width: 76,
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
           decoration: BoxDecoration(
-            color: item.color.withOpacity(0.12),
+            color: item.color.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: disabled ? Colors.white12 : item.color.withOpacity(0.5),
+              color: disabled ? Colors.white12 : item.color.withValues(alpha: 0.5),
               width: 1,
             ),
           ),
@@ -371,7 +370,7 @@ class _QuickShopItem extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 3, vertical: 1),
                       decoration: BoxDecoration(
-                        color: AppTheme.successGreen.withOpacity(0.2),
+                        color: AppTheme.successGreen.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(

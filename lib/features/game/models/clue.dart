@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 enum ClueType {
   qrScan,
@@ -70,9 +69,6 @@ enum PuzzleType {
       case PuzzleType.drinkMixer:
       case PuzzleType.findDifference:
         return MinigameDifficulty.hard;
-
-      default:
-        return MinigameDifficulty.medium;
     }
   }
 

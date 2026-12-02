@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data'; // For Uint8List
 import 'package:flutter/foundation.dart'; // For kIsWeb
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -185,21 +184,21 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
   Widget build(BuildContext context) {
     final inputDecoration = InputDecoration(
       filled: true,
-      fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+      fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: AppTheme.lGoldAction, width: 2),
       ),
-      labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7)),
-      hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+      labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+      hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
     );
 
     return Scaffold(
@@ -242,7 +241,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                       const SizedBox(height: 16),
 
                       DropdownButtonFormField<String>(
-                        value: _selectedPlan,
+                        initialValue: _selectedPlan,
                         dropdownColor: Theme.of(context).cardTheme.color,
                         style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color),
                         decoration: inputDecoration.copyWith(
@@ -269,7 +268,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                           Switch(
                             value: _isActive,
                             onChanged: (val) => setState(() => _isActive = val),
-                            activeColor: AppTheme.lGoldAction,
+                            activeThumbColor: AppTheme.lGoldAction,
                           ),
                           const SizedBox(width: 8),
                           Text(
@@ -330,7 +329,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: AppTheme.warningOrange.withOpacity(0.1),
+                          color: AppTheme.warningOrange.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                               color: AppTheme.warningOrange, width: 1),
@@ -356,7 +355,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                                   Text(
                                     AppLocalizations.of(context)!.adminMinigamePngRequirement,
                                     style: TextStyle(
-                                      color: Colors.white.withOpacity(0.9),
+                                      color: Colors.white.withValues(alpha: 0.9),
                                       fontSize: 11,
                                     ),
                                   ),
@@ -417,7 +416,7 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        Divider(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ],
     );
   }
@@ -447,10 +446,10 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
             height: 150,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Theme.of(context).dividerColor.withOpacity(0.02),
+              color: Theme.of(context).dividerColor.withValues(alpha: 0.02),
               borderRadius: BorderRadius.circular(12),
               border:
-                  Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1), style: BorderStyle.solid),
+                  Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1), style: BorderStyle.solid),
             ),
             child: bytes != null
                 ? ClipRRect(
@@ -474,11 +473,11 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(Icons.add_photo_alternate,
-                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.3), size: 40),
+                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.3), size: 40),
                               const SizedBox(height: 8),
                               Text(AppLocalizations.of(context)!.adminTapToUpload,
                                   style: TextStyle(
-                                      color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))),
+                                      color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5))),
                             ],
                           ),
           ),
@@ -491,9 +490,9 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppTheme.lGoldAction.withOpacity(0.08),
+        color: AppTheme.lGoldAction.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.4)),
+        border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -558,12 +557,12 @@ class _SponsorDetailScreenState extends State<SponsorDetailScreen> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+              border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
               color: Theme.of(context).cardTheme.color,
             ),
             child: Text(
               AppLocalizations.of(context)!.adminUploadBannerToPreview,
-              style: TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12),
+              style: TextStyle(color: textColor?.withValues(alpha: 0.6), fontSize: 12),
               textAlign: TextAlign.center,
             ),
           ),

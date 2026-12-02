@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../l10n/app_localizations.dart';
@@ -92,7 +91,7 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
       decoration: BoxDecoration(
         color: const Color(0xFF151517),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3), width: 1.5),
+        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3), width: 1.5),
       ),
       padding: const EdgeInsets.only(top: 12, left: 24, right: 24, bottom: 32),
       child: SingleChildScrollView(
@@ -116,7 +115,7 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppTheme.accentGold.withOpacity(0.15),
+                  color: AppTheme.accentGold.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.currency_exchange_rounded, color: AppTheme.accentGold, size: 28),
@@ -151,9 +150,9 @@ class _BuyCoinsWithCloversModalState extends State<BuyCoinsWithCloversModal> {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             decoration: BoxDecoration(
-              color: const Color(0xFF10B981).withOpacity(0.1),
+              color: const Color(0xFF10B981).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF10B981).withOpacity(0.3)),
+              border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
