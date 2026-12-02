@@ -7,6 +7,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
+import '../services/clue_navigator_service.dart';
 import '../../auth/providers/player_provider.dart';
 import '../widgets/sponsor_banner.dart';
 import '../models/clue.dart';
@@ -297,27 +298,26 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
 
   // --- LOGIC ---
 
-  void _handleScannedCode(String scannedCode) async {
-    // Expected format: Simple ID match, specific prefix, or station token (hex)
-    
-    bool isValid = false;
+  void _completeClueSearch() {
+    Navigator.pop(context, true);
+  }
 
-    // DEV: Simulated scan bypasses validation
-    if (scannedCode == "DEV_SKIP_CODE") {
-      isValid = true;
-    }
-    // Legacy: Check if it matches clue ID explicitly
-    else if (scannedCode.contains(widget.clue.id)) {
-      isValid = true;
-    }
-    // Legacy: Check if it matches the stored expected QR code (if any)
-    else if (widget.clue.qrCode != null && widget.clue.qrCode!.isNotEmpty) {
-      if (scannedCode == widget.clue.qrCode) isValid = true;
-    }
+  void _handleScannedCode(String scannedCode) async {
+    final currentEventId =
+        Provider.of<GameProvider>(context, listen: false).currentEventId;
+    final storedClueQrCode = widget.clue.qrCode;
+
+    final isValid = ClueNavigatorService.isScannedCodeForClue(
+          scannedCode,
+          clueId: widget.clue.id,
+          eventId: currentEventId,
+        ) ||
+        (storedClueQrCode != null &&
+            storedClueQrCode.isNotEmpty &&
+            scannedCode == storedClueQrCode);
 
     if (isValid) {
-      // Direct navigation as requested
-      Navigator.pop(context, true);
+      _completeClueSearch();
     } else {
       _shakeController.forward(from: 0.0);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1013,10 +1013,8 @@ class _ClueFinderScreenState extends State<ClueFinderScreen>
                               ),
                             ),
 
-                            // DEV BYPASS
                             DevelopmentBypassButton(
-                              onBypass: () =>
-                                  _handleScannedCode("DEV_SKIP_CODE"),
+                              onBypass: _completeClueSearch,
                             ),
                           ],
                         ),

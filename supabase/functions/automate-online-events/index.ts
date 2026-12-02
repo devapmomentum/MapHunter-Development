@@ -7,21 +7,51 @@ const corsHeaders = {
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// @ts-ignore: Deno is global in Supabase Edge Functions
+async function authorizeServiceRoleOrAdminCaller(req: Request, supabaseAdmin: any, serviceRoleKey: string) {
+    const bearerToken = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+    if (!bearerToken) {
+        return { authorized: false, status: 401, error: 'Unauthorized' };
+    }
+
+    if (serviceRoleKey && bearerToken === serviceRoleKey) {
+        return { authorized: true };
+    }
+
+    const { data: { user }, error: userError } = await supabaseAdmin.auth.getUser(bearerToken);
+    if (userError || !user) {
+        return { authorized: false, status: 401, error: 'Unauthorized' };
+    }
+
+    const { data: isAdmin, error: isAdminError } = await supabaseAdmin
+        .rpc('is_admin', { p_user_id: user.id });
+
+    if (isAdminError || isAdmin !== true) {
+        return { authorized: false, status: 403, error: 'Forbidden: Admin role required' };
+    }
+
+    return { authorized: true };
+}
+
 serve(async (req: Request) => {
     if (req.method === 'OPTIONS') {
         return new Response('ok', { headers: corsHeaders });
     }
 
     try {
+        const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
         const supabaseClient = createClient(
-            // @ts-ignore
             Deno.env.get('SUPABASE_URL') ?? '',
-            // @ts-ignore
-            Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+            serviceRoleKey
         );
 
-        // 0. Parse optional body for manual trigger
+        const callerAuthorization = await authorizeServiceRoleOrAdminCaller(req, supabaseClient, serviceRoleKey);
+        if (!callerAuthorization.authorized) {
+            return new Response(JSON.stringify({ error: callerAuthorization.error }), {
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+                status: callerAuthorization.status
+            });
+        }
+
         let isManualAction = false;
         try {
             const body = await req.json();

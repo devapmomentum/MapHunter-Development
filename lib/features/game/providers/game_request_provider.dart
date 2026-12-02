@@ -22,6 +22,15 @@ enum SubmitRequestResult {
   error,
 }
 
+class OnlineEventJoinRejectedException implements Exception {
+  final String errorCode;
+
+  const OnlineEventJoinRejectedException(this.errorCode);
+
+  @override
+  String toString() => errorCode;
+}
+
 class GameRequestProvider extends ChangeNotifier {
   final GameRequestRepository _repository;
   List<GameRequest> _requests = [];
@@ -309,9 +318,17 @@ class GameRequestProvider extends ChangeNotifier {
       }
 
       // Try RPC first (Now using specific join_online_free_event which handles requests too)
-      await _repository.joinOnlineFreeEventRPC(userId, eventId);
+      final joinResult =
+          await _repository.joinOnlineFreeEventRPC(userId, eventId);
+      if (joinResult['success'] != true) {
+        throw OnlineEventJoinRejectedException(
+            joinResult['error']?.toString() ?? 'JOIN_REJECTED');
+      }
       debugPrint('[FREE_ONLINE] ✅ RPC Join Success (Player + Request Created)');
       return;
+    } on OnlineEventJoinRejectedException catch (rejection) {
+      debugPrint('[FREE_ONLINE] Join rejected: ${rejection.errorCode}');
+      rethrow;
     } catch (e) {
       debugPrint('[FREE_ONLINE] ⚠️ RPC failed or error: $e');
 

@@ -9,14 +9,6 @@ import '../../l10n/app_localizations.dart';
 /// This widget renders a bypass button that allows admin users to skip
 /// QR scanning validation during testing. It is completely invisible to
 /// regular 'user' roles.
-///
-/// Usage:
-/// ```dart
-/// DevelopmentBypassButton(
-///   onBypass: () => _handleScannedCode("DEV_SKIP_CODE"),
-///   label: "Saltar Escaneo QR",
-/// )
-/// ```
 class DevelopmentBypassButton extends StatelessWidget {
   /// Callback executed when the bypass button is pressed.
   final VoidCallback onBypass;

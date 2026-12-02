@@ -1207,8 +1207,11 @@ class _ScenariosScreenState extends State<ScenariosScreen>
                 if (mounted)
                   LoadingOverlay.hide(
                       context); // Close loading despite error so we can show snackbar
-                ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(AppLocalizations.of(context)!.unexpectedError(e.toString()))));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text(e is OnlineEventJoinRejectedException
+                        ? AppLocalizations.of(context)!.errorJoiningEvent
+                        : AppLocalizations.of(context)!
+                            .unexpectedError(e.toString()))));
               }
             }
           } else {

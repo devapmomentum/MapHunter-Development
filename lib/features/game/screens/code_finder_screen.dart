@@ -229,12 +229,6 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
   }
 
   void _handleScannedCode(String scannedCode) {
-    // DEV: Simulated scan bypasses verification
-    if (scannedCode == "DEV_SKIP_CODE") {
-      _showSuccessDialog();
-      return;
-    }
-
     String pin = scannedCode;
     if (pin.startsWith("EVENT:")) {
       final parts = pin.split(':');
@@ -1127,10 +1121,8 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                           ),
                                         ),
                                         const SizedBox(height: 12),
-                                        // DEV BYPASS: Only visible for admin role
                                         DevelopmentBypassButton(
-                                          onBypass: () => _handleScannedCode(
-                                              "DEV_SKIP_CODE"),
+                                          onBypass: _showSuccessDialog,
                                           label: 'DEV: Skip Code',
                                         ),
                                       ],
@@ -1138,10 +1130,8 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                   : Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        // DEV BYPASS: Also available when not in zone (admin only)
                                         DevelopmentBypassButton(
-                                          onBypass: () => _handleScannedCode(
-                                              "DEV_SKIP_CODE"),
+                                          onBypass: _showSuccessDialog,
                                           label: 'DEV: Skip Code',
                                         ),
                                       ],

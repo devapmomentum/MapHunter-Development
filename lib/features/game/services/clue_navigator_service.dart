@@ -269,33 +269,16 @@ class ClueNavigatorService {
     }
   }
   
-  /// Validate QR code against expected clue ID.
-  static bool _validateQRCode(String scannedCode, String clueId) {
-    // Developer bypass
-    if (scannedCode == 'DEV_SKIP_CODE') {
-      debugPrint('[ClueNavigator] Developer bypass accepted');
-      return true;
+  static bool isScannedCodeForClue(
+    String scannedCode, {
+    required String clueId,
+    required String? eventId,
+  }) {
+    final parts = scannedCode.trim().split(':');
+    if (parts.length != 3 || parts[0] != 'CLUE' || parts[2] != clueId) {
+      return false;
     }
-    
-    // Direct match with CLUE: prefix
-    if (scannedCode.startsWith('CLUE:')) {
-      final parts = scannedCode.split(':');
-      if (parts.length >= 2) {
-        return parts[1] == clueId || scannedCode.contains(clueId);
-      }
-    }
-    
-    // Direct ID match
-    if (scannedCode == clueId) {
-      return true;
-    }
-    
-    // Contains the clue ID somewhere
-    if (scannedCode.contains(clueId)) {
-      return true;
-    }
-    
-    return false;
+    return eventId == null || parts[1] == eventId;
   }
 }
 

@@ -225,7 +225,7 @@ class _MallScreenState extends State<MallScreen> {
                                 SmoothPageRoute(builder: (_) => const QRScannerScreen()),
                               );
                               if (scannedCode != null && context.mounted) {
-                                if (scannedCode == store.qrCodeData || scannedCode == "DEV_SKIP_CODE") {
+                                if (store.qrCodeData.isNotEmpty && scannedCode == store.qrCodeData) {
                                   // Código correcto - navegar a tienda
                                   Navigator.push(
                                     context,

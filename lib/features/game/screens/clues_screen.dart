@@ -585,9 +585,14 @@ class _CluesScreenState extends State<CluesScreen> {
                     MaterialPageRoute(builder: (_) => const QRScannerScreen()),
                   );
                   if (scannedCode != null) {
-                    if (scannedCode.toString().contains(clue.id) ||
-                        scannedCode.toString().startsWith("CLUE:") ||
-                        scannedCode.toString() == "DEV_SKIP_CODE") {
+                    final currentEventId =
+                        Provider.of<GameProvider>(context, listen: false)
+                            .currentEventId;
+                    if (ClueNavigatorService.isScannedCodeForClue(
+                      scannedCode.toString(),
+                      clueId: clue.id,
+                      eventId: currentEventId,
+                    )) {
                       _unlockAndProceed(clue);
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
