@@ -120,7 +120,7 @@ class _AnimatedCyberBackgroundState extends State<AnimatedCyberBackground>
                   radius: 1.2,
                   colors: [
                     Colors.transparent,
-                    (widget.vignetteColor ?? Colors.black).withOpacity(0.4),
+                    (widget.vignetteColor ?? Colors.black).withValues(alpha: 0.4),
                   ],
                 ),
               ),
@@ -168,7 +168,7 @@ class _CyberPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // 1. Draw Grid
     final gridPaint = Paint()
-      ..color = color.withOpacity(0.04)
+      ..color = color.withValues(alpha: 0.04)
       ..strokeWidth = 1.0;
 
     const double spacing = 40.0;
@@ -192,7 +192,7 @@ class _CyberPainter extends CustomPainter {
     // 2. Draw Particles
     for (var p in particles) {
       final particlePaint = Paint()
-        ..color = color.withOpacity(p.opacity)
+        ..color = color.withValues(alpha: p.opacity)
         ..style = PaintingStyle.fill;
 
       final x = (p.x / 100) * size.width;
@@ -205,7 +205,7 @@ class _CyberPainter extends CustomPainter {
       // or just skip the MaskFilter.blur if it's too much.
       // For now we keep it but only in a single painter pass.
       final glowPaint = Paint()
-        ..color = color.withOpacity(p.opacity * 0.5)
+        ..color = color.withValues(alpha: p.opacity * 0.5)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
       canvas.drawCircle(Offset(x, y), p.size * 1.5, glowPaint);
     }

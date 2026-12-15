@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/utils/realtime_channels.dart';
 
 class GameFeedEvent {
   final String id;
@@ -50,25 +51,25 @@ class SpectatorFeedProvider extends ChangeNotifier {
       final powers = await _supabase
           .from('active_powers')
           .select(
-              'id, power_slug, caster_id, target_id, expires_at, created_at, caster:caster_id(profiles(name)), target:target_id(profiles(name))')
+              'id, power_slug, caster_id, target_id, expires_at, created_at, caster:caster_id(profiles:profiles_public(name)), target:target_id(profiles:profiles_public(name))')
           .eq('event_id', _eventId)
           .order('created_at', ascending: false)
           .limit(10);
 
       for (var p in powers) {
         final casterName =
-            (p['caster']?['profiles'] as Map?)?['name'] ?? 'Alguien';
+            (p['caster']?['profiles'] as Map?)?['name'] ?? 'Someone';
         final targetName =
-            (p['target']?['profiles'] as Map?)?['name'] ?? 'Alguien';
+            (p['target']?['profiles'] as Map?)?['name'] ?? 'Someone';
         final slug = p['power_slug'] as String;
 
         _addEvent(
             GameFeedEvent(
               id: p['id'].toString(),
               playerName: casterName,
-              action: 'USÓ UN PODER',
+              action: 'USED A POWER',
               detail:
-                  '$casterName lanzó ${_getTranslatedPowerName(slug)} contra $targetName',
+                  '$casterName used ${_getTranslatedPowerName(slug)} on $targetName',
               timestamp: DateTime.parse(p['created_at']),
               type: 'power',
               icon: _getPowerIcon(slug),
@@ -97,7 +98,7 @@ class SpectatorFeedProvider extends ChangeNotifier {
             final record = payload.newRecord;
             final casterId = record['caster_id']?.toString();
             final targetId = record['target_id']?.toString();
-            final slug = record['power_slug']?.toString() ?? 'Poder';
+            final slug = record['power_slug']?.toString() ?? 'Power';
 
             // caster_id and target_id are game_player_ids, not user_ids
             final casterName = await _getPlayerNameFromGamePlayerId(casterId);
@@ -106,9 +107,9 @@ class SpectatorFeedProvider extends ChangeNotifier {
             _addEvent(GameFeedEvent(
               id: record['id'].toString(),
               playerName: casterName,
-              action: 'USÓ UN PODER',
+              action: 'USED A POWER',
               detail:
-                  '$casterName activó ${_getTranslatedPowerName(slug)} sobre $targetName',
+                  '$casterName activated ${_getTranslatedPowerName(slug)} on $targetName',
               timestamp: DateTime.now(),
               type: 'power',
               icon: _getPowerIcon(slug),
@@ -185,13 +186,13 @@ class SpectatorFeedProvider extends ChangeNotifier {
                 newClues,
                 userId: newRecord['user_id']?.toString(),
               );
-              final rankStr = rank > 0 ? ' (Va $rankº)' : '';
+              final rankStr = rank > 0 ? ' (Rank #$rank)' : '';
 
               _addEvent(GameFeedEvent(
                 id: 'clue_${newRecord['id']}_$newClues',
                 playerName: playerName,
-                action: '¡AVANCE DE CARRERA!',
-                detail: '$playerName completó la pista #$newClues$rankStr',
+                action: 'CLUE COMPLETED!',
+                detail: '$playerName completed clue #$newClues$rankStr',
                 timestamp: DateTime.now(),
                 type: 'clue',
                 icon: '🚀',
@@ -204,8 +205,8 @@ class SpectatorFeedProvider extends ChangeNotifier {
               _addEvent(GameFeedEvent(
                 id: 'life_${newRecord['id']}_$newLives',
                 playerName: playerName,
-                action: '¡DAÑO RECIBIDO!',
-                detail: '$playerName perdió una vida (Le quedan $newLives)',
+                action: 'DAMAGE RECEIVED!',
+                detail: '$playerName lost a life ($newLives remaining)',
                 timestamp: DateTime.now(),
                 type: 'life',
                 icon: '💔',
@@ -228,8 +229,7 @@ class SpectatorFeedProvider extends ChangeNotifier {
             final oldRecord = payload.oldRecord;
 
             final newQty = record['quantity'] as int? ?? 0;
-            final oldQty =
-                (oldRecord != null) ? (oldRecord['quantity'] as int? ?? 0) : 0;
+            final oldQty = oldRecord['quantity'] as int? ?? 0;
 
             if (newQty > oldQty) {
               final gamePlayerId = record['game_player_id']?.toString();
@@ -247,8 +247,8 @@ class SpectatorFeedProvider extends ChangeNotifier {
               _addEvent(GameFeedEvent(
                 id: 'buy_${record['id']}_${DateTime.now().millisecondsSinceEpoch}',
                 playerName: playerName,
-                action: 'ADQUIRIÓ UN ITEM',
-                detail: '$playerName ha comprado $powerName',
+                action: 'PURCHASED AN ITEM',
+                detail: '$playerName bought $powerName',
                 timestamp: DateTime.now(),
                 type: 'shop',
                 icon: '🛍️',
@@ -261,8 +261,9 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   final Map<String, String> _gpEventCache = {};
   Future<String?> _getEventOfPlayer(String gamePlayerId) async {
-    if (_gpEventCache.containsKey(gamePlayerId))
+    if (_gpEventCache.containsKey(gamePlayerId)) {
       return _gpEventCache[gamePlayerId];
+    }
     try {
       final res = await _supabase
           .from('game_players')
@@ -279,8 +280,9 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   final Map<String, String?> _gpUserCache = {};
   Future<String?> _getUserIdOfPlayer(String gamePlayerId) async {
-    if (_gpUserCache.containsKey(gamePlayerId))
+    if (_gpUserCache.containsKey(gamePlayerId)) {
       return _gpUserCache[gamePlayerId];
+    }
     try {
       final res = await _supabase
           .from('game_players')
@@ -297,7 +299,7 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   final Map<String, String> _powerNameCache = {};
   Future<String> _getPowerNameTranslatedFromId(String? powerId) async {
-    if (powerId == null) return 'un objeto';
+    if (powerId == null) return 'an item';
     if (_powerNameCache.containsKey(powerId)) return _powerNameCache[powerId]!;
     try {
       final res = await _supabase
@@ -305,10 +307,10 @@ class SpectatorFeedProvider extends ChangeNotifier {
           .select('slug, name')
           .eq('id', powerId)
           .maybeSingle();
-      if (res == null) return 'un objeto';
+      if (res == null) return 'an item';
 
       final slug = res['slug']?.toString();
-      final dbName = res['name']?.toString() ?? 'un objeto';
+      final dbName = res['name']?.toString() ?? 'an item';
 
       String finalName = dbName;
       if (slug != null) {
@@ -334,26 +336,26 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   final Map<String, String> _nameCache = {};
   Future<String> _getPlayerName(String? userId) async {
-    if (userId == null) return 'Alguien';
+    if (userId == null) return 'Someone';
     if (_nameCache.containsKey(userId)) return _nameCache[userId]!;
 
     try {
       final res = await _supabase
-          .from('profiles')
+          .from('profiles_public')
           .select('name')
           .eq('id', userId)
           .maybeSingle();
-      final name = res?['name'] ?? 'Jugador';
+      final name = res?['name'] ?? 'Player';
       _nameCache[userId] = name;
       return name;
     } catch (e) {
-      return 'Jugador';
+      return 'Player';
     }
   }
 
   /// Gets player name from game_player_id by first resolving to user_id
   Future<String> _getPlayerNameFromGamePlayerId(String? gamePlayerId) async {
-    if (gamePlayerId == null) return 'Alguien';
+    if (gamePlayerId == null) return 'Someone';
 
     // First get user_id from game_player_id
     final userId = await _getUserIdOfPlayer(gamePlayerId);
@@ -386,19 +388,19 @@ class SpectatorFeedProvider extends ChangeNotifier {
   String _getTranslatedPowerName(String slug) {
     switch (slug) {
       case 'freeze':
-        return 'Congelar';
+        return 'Freeze';
       case 'shield':
-        return 'Escudo';
+        return 'Shield';
       case 'invisibility':
-        return 'Invisible';
+        return 'Invisibility';
       case 'life_steal':
-        return 'Robar Vida';
+        return 'Life Steal';
       case 'blur_screen':
-        return 'Difuminar';
+        return 'Blur Screen';
       case 'return':
-        return 'Retornar';
+        return 'Return';
       case 'black_screen':
-        return 'Pantalla Negra';
+        return 'Black Screen';
       default:
         return slug.toUpperCase();
     }
@@ -406,9 +408,9 @@ class SpectatorFeedProvider extends ChangeNotifier {
 
   @override
   void dispose() {
-    _powersSubscription?.unsubscribe();
-    _playersSubscription?.unsubscribe();
-    _purchasesSubscription?.unsubscribe();
+    removeRealtimeChannel(_powersSubscription, client: _supabase);
+    removeRealtimeChannel(_playersSubscription, client: _supabase);
+    removeRealtimeChannel(_purchasesSubscription, client: _supabase);
     super.dispose();
   }
 }

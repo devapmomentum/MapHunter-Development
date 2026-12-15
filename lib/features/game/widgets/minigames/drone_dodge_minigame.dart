@@ -10,6 +10,7 @@ import 'game_over_overlay.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class DroneObstacle {
   final String id;
@@ -116,10 +117,10 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
 
             // Visual hint of speed up
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                  content: Text("¡VELOCIDAD AUMENTADA!"),
+              SnackBar(
+                  content: Text(AppLocalizations.of(context)!.speedIncreased),
                   backgroundColor: Colors.orange,
-                  duration: Duration(milliseconds: 1000)),
+                  duration: const Duration(milliseconds: 1000)),
             );
           } else if (_secondsRemaining > 15 && _secondsRemaining % 5 == 0) {
             // Mild ramp up before 15s
@@ -234,14 +235,14 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
       // 2. Check Game Over
       if (newLives <= 0) {
         _endGame(
-            win: false, reason: "¡Te estrellaste! Sin vidas.", lives: newLives);
+            win: false, reason: AppLocalizations.of(context)!.droneCrashNoLives, lives: newLives);
       } else {
         // 3. Reset & Continue
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text("¡CRASH! -1 Vida. Tiempo reiniciado."),
+          SnackBar(
+              content: Text(AppLocalizations.of(context)!.droneCrash),
               backgroundColor: AppTheme.dangerRed,
-              duration: Duration(milliseconds: 1000)),
+              duration: const Duration(milliseconds: 1000)),
         );
 
         setState(() {
@@ -286,8 +287,8 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = "GAME OVER";
-        _overlayMessage = reason ?? "Perdiste";
+        _overlayTitle = AppLocalizations.of(context)!.gameOverTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.youLost;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -322,7 +323,9 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
             if (_isGameOver) return;
             // [FIX] Block movement if offline
             if (!Provider.of<ConnectivityProvider>(context, listen: false)
-                .isOnline) return;
+                .isOnline) {
+              return;
+            }
 
             setState(() {
               _playerX += details.delta.dx / width;
@@ -354,13 +357,13 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.red.withOpacity(0.6),
+                            color: Colors.red.withValues(alpha: 0.6),
                             blurRadius: 10,
                             spreadRadius: 2,
                           ),
                         ],
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           width: 1,
                         ),
                       ),
@@ -370,7 +373,7 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                           Icon(
                             Icons
                                 .vaping_rooms_rounded, // Looks like a drone/engine
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             size: height * 0.05,
                           ),
                           Icon(
@@ -395,7 +398,7 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.cyanAccent.withOpacity(0.5),
+                          color: Colors.cyanAccent.withValues(alpha: 0.5),
                           blurRadius: 20,
                           spreadRadius: 5,
                         ),
@@ -435,8 +438,8 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                           _secondsRemaining <= 10
                               ? AppTheme.dangerRed
                               : Colors.white),
-                      const Text("SOBREVIVE",
-                          style: TextStyle(
+                      Text(AppLocalizations.of(context)!.surviveLabel,
+                          style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               letterSpacing: 2,
                               color: Colors.white54)),
@@ -456,7 +459,7 @@ class _DroneDodgeMinigameState extends State<DroneDodgeMinigame> {
                                 context,
                                 MaterialPageRoute(
                                     builder: (_) => const MallScreen()));
-                            if (mounted) {
+                            if (context.mounted) {
                               final player = Provider.of<PlayerProvider>(
                                       context,
                                       listen: false)

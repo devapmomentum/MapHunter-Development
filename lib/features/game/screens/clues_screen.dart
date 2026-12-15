@@ -6,13 +6,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import '../widgets/clue_card.dart';
 import '../../../shared/widgets/progress_header.dart';
 import '../widgets/race_track_widget.dart';
 import '../widgets/no_lives_widget.dart';
-import '../../game/models/clue.dart'; // Import para usar tipo Clue
-import 'qr_scanner_screen.dart'; // Needed for _showUnlockClueDialog
 import 'winner_celebration_screen.dart'; // Import for celebration screen
 
 // Duplicate import removed (animated_cyber_background already imported above)
@@ -21,6 +20,7 @@ import '../services/clue_navigator_service.dart'; // New Service
 import 'puzzle_screen.dart';
 import 'waiting_room_screen.dart'; // NEW IMPORT
 import '../providers/power_effect_provider.dart'; // SHIELD FIX
+import '../../../l10n/app_localizations.dart';
 
 class CluesScreen extends StatefulWidget {
   // 1. Recibimos el ID del evento obligatorio
@@ -103,8 +103,13 @@ class _CluesScreenState extends State<CluesScreen> {
           powerEffectProvider.startListening(gamePlayerId, eventId: widget.eventId);
         } else {
            debugPrint("⚠️ CluesScreen: gamePlayerId is NULL. Attempting to sync inventory to recover it...");
-           // Intento de recuperación: Sync de inventario trae el ID
-           await playerProvider.syncRealInventory(effectProvider: powerEffectProvider);
+           // Intento de recuperación: Sync de inventario trae el ID.
+           // Anclamos a widget.eventId para resolver el gamePlayerId del evento
+           // actual (evita mezclar game_players de otras competencias).
+           await playerProvider.syncRealInventory(
+             effectProvider: powerEffectProvider,
+             eventIdOverride: widget.eventId,
+           );
         }
       }
     });
@@ -168,7 +173,7 @@ class _CluesScreenState extends State<CluesScreen> {
     int? prizeWon = prizeAmount ?? gameProvider.currentPrizeWon;
 
     // If still null, try loading from persistence
-    if (prizeWon == null && widget.eventId != null) {
+    if (prizeWon == null) {
       final prefs = await SharedPreferences.getInstance();
       prizeWon = prefs.getInt('prize_won_${widget.eventId}');
       debugPrint("🏆 Prize loaded from persistence: $prizeWon");
@@ -251,19 +256,19 @@ class _CluesScreenState extends State<CluesScreen> {
           borderRadius: BorderRadius.circular(24),
           side: const BorderSide(color: AppTheme.secondaryPink, width: 1.5),
         ),
-        title: Text(clue.title ?? 'Pista Completada', 
+        title: Text(clue.getLocalizedTitle(Localizations.localeOf(context).languageCode), 
           style: const TextStyle(color: Colors.white, fontFamily: 'Orbitron', fontWeight: FontWeight.bold, fontSize: 18)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "¡Ya completaste este desafío!",
-                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green, fontSize: 14),
+              Text(
+                AppLocalizations.of(context)!.clueAlreadyCompleted,
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green, fontSize: 14),
               ),
               const SizedBox(height: 12),
-              Text(clue.hint.isNotEmpty ? clue.hint : 'Misión completada', 
+              Text(clue.hint.isNotEmpty ? clue.hint : AppLocalizations.of(context)!.missionCompleted, 
                 style: const TextStyle(color: Colors.white70, fontSize: 13)),
             ],
           ),
@@ -279,15 +284,13 @@ class _CluesScreenState extends State<CluesScreen> {
             ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text("CERRAR", style: TextStyle(color: AppTheme.secondaryPink, fontWeight: FontWeight.bold)),
+            child: Text(AppLocalizations.of(context)!.close.toUpperCase(), style: const TextStyle(color: AppTheme.secondaryPink, fontWeight: FontWeight.bold)),
           )
         ],
       ),
     );
   }
 
-  // REMOVED: _handleClueAction - Now using ClueActionHandler.handle() or ClueNavigatorService
-  // The executeAction method was removed from Clue model to comply with SRP.
 
   // Estado local para recordar qué pistas ya se escanearon en esta sesión
   final Set<String> _scannedClues = {};
@@ -352,13 +355,13 @@ class _CluesScreenState extends State<CluesScreen> {
                                 const CircularProgressIndicator(color: AppTheme.accentGold),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'Cargando...',
+                                  AppLocalizations.of(context)!.loading,
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                     shadows: [
-                                      Shadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 10),
+                                      Shadow(color: AppTheme.accentGold.withValues(alpha: 0.5), blurRadius: 10),
                                     ],
                                   ),
                                 ),
@@ -375,7 +378,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                           size: 60, color: Colors.red),
                                       const SizedBox(height: 16),
                                       Text(
-                                        'Error al cargar pistas',
+                                        AppLocalizations.of(context)!.clueLoadError,
                                         style: Theme.of(context).textTheme.titleLarge,
                                       ),
                                       const SizedBox(height: 8),
@@ -392,7 +395,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                       ElevatedButton(
                                         onPressed: () => gameProvider.fetchClues(
                                             eventId: widget.eventId),
-                                        child: const Text('Reintentar'),
+                                        child: Text(AppLocalizations.of(context)!.retry),
                                       ),
                                     ],
                                   ),
@@ -406,11 +409,11 @@ class _CluesScreenState extends State<CluesScreen> {
                                         Icon(
                                           Icons.explore_off,
                                           size: 80,
-                                          color: currentText.withOpacity(0.2),
+                                          color: currentText.withValues(alpha: 0.2),
                                         ),
                                         const SizedBox(height: 20),
                                         Text(
-                                          'No hay pistas disponibles',
+                                          AppLocalizations.of(context)!.noCluesAvailable,
                                           style: Theme.of(context)
                                               .textTheme
                                               .headlineMedium
@@ -424,7 +427,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                             gameProvider.fetchClues(
                                                 eventId: widget.eventId);
                                           },
-                                          child: const Text('Recargar'),
+                                          child: Text(AppLocalizations.of(context)!.reload),
                                         ),
                                       ],
                                     ),
@@ -459,9 +462,9 @@ class _CluesScreenState extends State<CluesScreen> {
                                             if (isFuture) {
                                               ScaffoldMessenger.of(context)
                                                   .showSnackBar(
-                                                const SnackBar(
+                                                SnackBar(
                                                     content: Text(
-                                                        "Debes completar la pista anterior primero.")),
+                                                        AppLocalizations.of(context)!.completePreviousClueFirst)),
                                               );
                                               return;
                                             }
@@ -483,7 +486,7 @@ class _CluesScreenState extends State<CluesScreen> {
                                               if (player?.role == 'spectator') {
                                                 Navigator.push(
                                                   context,
-                                                  MaterialPageRoute(
+                                                  SmoothPageRoute(
                                                       builder: (_) =>
                                                           PuzzleScreen(clue: clue)),
                                                 );
@@ -520,99 +523,4 @@ class _CluesScreenState extends State<CluesScreen> {
     );
   }
 
-  // --- NUEVO DIÁLOGO DE DESBLOQUEO ---
-  void _showUnlockClueDialog(BuildContext context, Clue clue) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A1D),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: AppTheme.secondaryPink, width: 1.5),
-        ),
-        title: const Row(
-          children: [
-            Icon(Icons.lock_open_rounded, color: AppTheme.secondaryPink),
-            SizedBox(width: 12),
-            Text(
-              "DESBLOQUEAR",
-              style: TextStyle(
-                color: Colors.white,
-                fontFamily: 'Orbitron',
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              "Para acceder a esta misión, debes encontrar el código QR en la ubicación real.",
-              style: TextStyle(color: Colors.white70, fontSize: 13),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.secondaryPink,
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  elevation: 0,
-                ),
-                onPressed: () async {
-                  final isAutoUnlocked = await clue.checkUnlockRequirements();
-                  if (isAutoUnlocked) {
-                    Navigator.pop(context);
-                    _unlockAndProceed(clue);
-                    return;
-                  }
-                  Navigator.pop(context);
-                  final scannedCode = await Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const QRScannerScreen()),
-                  );
-                  if (scannedCode != null) {
-                    if (scannedCode.toString().contains(clue.id) ||
-                        scannedCode.toString().startsWith("CLUE:") ||
-                        scannedCode.toString() == "DEV_SKIP_CODE") {
-                      _unlockAndProceed(clue);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Código QR incorrecto para esta misión."),
-                        ),
-                      );
-                    }
-                  }
-                },
-                icon: const Icon(Icons.qr_code_scanner),
-                label: const Text(
-                  "ESCANEAR QR",
-                  style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.0),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _unlockAndProceed(Clue clue) {
-    setState(() {
-      _scannedClues.add(clue.id);
-    });
-
-    final gameProvider = Provider.of<GameProvider>(context, listen: false);
-    gameProvider.unlockClue(clue.id);
-
-    // Navegar al minijuego correspondiente
-    ClueNavigatorService.navigateToClue(context, clue);
-  }
 }

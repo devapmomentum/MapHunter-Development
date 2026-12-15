@@ -3,8 +3,8 @@ workflows:
     environment:
       groups:
         - my_project_secrets
-      flutter: stable
-      xcode: latest
+      flutter: 3.41.7
+      xcode: "26.0"
       java: 17
     signing:
       xcode_project: "ios/Runner.xcodeproj"
@@ -12,17 +12,38 @@ workflows:
       provisioning_profile_type: app_store
       entitlements: ios/Runner/Runner.entitlements
     scripts:
+      - name: Write public .env
+        script: |
+          : "${SUPABASE_URL:?SUPABASE_URL no está configurada en el grupo my_project_secrets}"
+          : "${SUPABASE_ANON_KEY:?SUPABASE_ANON_KEY no está configurada en el grupo my_project_secrets}"
+          cat > .env <<EOF
+          SUPABASE_URL=${SUPABASE_URL%/}
+          SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
+          STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY:-}
+          ONESIGNAL_APP_ID=${ONESIGNAL_APP_ID:-}
+          HUBMY_APP_ID=${HUBMY_APP_ID:-}
+          HUBMY_API_BASE=${HUBMY_API_BASE:-}
+          LOCATIONIQ_API_KEY=${LOCATIONIQ_API_KEY:-}
+          EOF
       - name: Clean Flutter and get dependencies
         script: |
           flutter clean
           flutter pub get
-      - name: Clean and install CocoaPods
+      - name: Install CocoaPods
         script: |
           cd ios
           rm -rf Pods Podfile.lock
-          rm -rf ~/Library/Caches/CocoaPods
-          rm -rf ~/.cocoapods/repos
-          pod install --repo-update --verbose
-      - name: Build iOS
+          pod install --repo-update
+      - name: Build iOS IPA (Release Mode)
         script: |
-          flutter build ios --release --no-codesign
+          # Usamos +100 para asegurarnos de superar cualquier build previo (3, 4, etc.)
+          # El flag --release es vital para evitar el error de la pantalla negra
+          flutter build ipa --release \
+            --build-number=$(($BUILD_NUMBER + 100)) \
+            --export-method app-store
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

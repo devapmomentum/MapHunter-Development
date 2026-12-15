@@ -19,10 +19,11 @@ class TutorialStateProvider extends ChangeNotifier {
   TutorialStage _currentStage = TutorialStage.scenarioSelection;
   TutorialStage get currentStage => _currentStage;
 
-  int _currentClueIndex = 0;
+  final int _currentClueIndex = 0;
   int get currentClueIndex => _currentClueIndex;
 
   bool _isFrozen = false;
+  Timer? _sabotageThawTimer;
   bool get isFrozen => _isFrozen;
 
   bool _hasShield = false;
@@ -35,8 +36,8 @@ class TutorialStateProvider extends ChangeNotifier {
   final List<Clue> mockClues = [
     PhysicalClue(
       id: 'tut_1',
-      title: 'El Inicio del Hacker',
-      hint: 'Busca el nodo central donde la red respira. El código está en la entrada.',
+      title: {'es': 'El Inicio del Hacker', 'en': "The Hacker's Beginning"},
+      hint: 'Find the central node where the network breathes. The code is at the entrance.',
       type: ClueType.qrScan,
       xpReward: 50,
       sequenceIndex: 1,
@@ -46,14 +47,14 @@ class TutorialStateProvider extends ChangeNotifier {
   final List<Player> mockLeaderboard = [
     Player(userId: 'bot_1', name: 'Cyber_Rex', email: '', completedCluesCount: 1, totalXP: 150, avatarId: 'bot_1'),
     Player(userId: 'bot_2', name: 'Neon_Ghost', email: '', completedCluesCount: 0, totalXP: 80, avatarId: 'bot_2'),
-    Player(userId: 'player_id', name: 'Tú (Recluta)', email: '', completedCluesCount: 0, totalXP: 0, avatarId: 'player'),
+    Player(userId: 'player_id', name: 'You (Recruit)', email: '', completedCluesCount: 0, totalXP: 0, avatarId: 'player'),
   ];
 
   final mockScenario = const Scenario(
     id: 'tut_scenario',
-    name: 'Misión de Iniciación',
-    description: 'Aprende los fundamentos de la red y el espionaje corporativo en este tutorial guiado.',
-    location: 'Santuario Digital',
+    name: 'Initiation Mission',
+    description: 'Learn the fundamentals of network navigation and corporate espionage in this guided tutorial.',
+    location: 'Digital Sanctuary',
     imageUrl: 'assets/images/mision_iniciacion.jpg',
     state: 'Active',
     maxPlayers: 100,
@@ -96,7 +97,8 @@ class TutorialStateProvider extends ChangeNotifier {
     _isFrozen = true;
     notifyListeners();
     
-    Timer(const Duration(seconds: 5), () {
+    _sabotageThawTimer?.cancel();
+    _sabotageThawTimer = Timer(const Duration(seconds: 5), () {
       _isFrozen = false;
       notifyListeners();
     });
@@ -114,4 +116,10 @@ class TutorialStateProvider extends ChangeNotifier {
   }
 
   Clue get currentClue => mockClues[_currentClueIndex];
+
+  @override
+  void dispose() {
+    _sabotageThawTimer?.cancel();
+    super.dispose();
+  }
 }

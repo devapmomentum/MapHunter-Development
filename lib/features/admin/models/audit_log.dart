@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 
 class AuditLog {
   final String id;

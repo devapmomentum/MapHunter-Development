@@ -1,36 +1,35 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:geolocator/geolocator.dart';
 import '../providers/player_provider.dart';
-import '../../../shared/models/player.dart';
+import '../../../core/providers/language_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
 import 'register_screen.dart';
 import 'avatar_selection_screen.dart';
-import '../../game/screens/scenarios_screen.dart';
-import '../../game/screens/game_request_screen.dart';
+import 'hubmy_profile_completion_screen.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
-import '../../game/screens/training_center_screen.dart';
-import '../../layouts/screens/home_screen.dart';
-import '../../admin/screens/dashboard-screen.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
+import '../../admin/screens/dashboard_screen.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../game/providers/connectivity_provider.dart';
 import '../../game/providers/game_provider.dart';
 import '../services/auth_service.dart';
+import '../services/hubmy_auth_service.dart';
+import '../widgets/hubmy_login_button.dart';
 import 'dart:async'; // For TimeoutException
 import 'dart:math' as math;
 import '../../../shared/widgets/loading_overlay.dart';
-import '../../../shared/widgets/loading_indicator.dart';
-import '../../../shared/widgets/development_bypass_button.dart';
 import '../../../core/services/version_check_service.dart';
 import '../../../shared/widgets/maintenance_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  /// Error a mostrar al abrir (p. ej. si falló el "Login con Hubmy").
+  final String? initialError;
+
+  const LoginScreen({super.key, this.initialError});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -61,6 +60,44 @@ class _LoginScreenState extends State<LoginScreen>
     )..repeat();
 
     _loadSavedCredentials();
+
+    final initialError = widget.initialError;
+    if (initialError != null && initialError.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(initialError),
+            backgroundColor: AppTheme.dangerRed,
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+          ),
+        );
+      });
+    }
+  }
+
+  void _handleHubmyLogin() {
+    if (_isLoggingIn) return;
+    setState(() => _isLoggingIn = true);
+    try {
+      // Navega fuera de la app; al volver, SplashScreen completa el login.
+      HubmyAuthService.instance.startLogin();
+      // Si el navegador vuelve atrás desde Hubmy (bfcache), reactivar botones.
+      Future.delayed(const Duration(seconds: 10), () {
+        if (mounted) setState(() => _isLoggingIn = false);
+      });
+    } catch (e) {
+      setState(() => _isLoggingIn = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e is HubmyLoginException
+              ? e.localizedMessage(AppLocalizations.of(context)!)
+              : e.toString()),
+          backgroundColor: AppTheme.dangerRed,
+        ),
+      );
+    }
   }
 
   Future<void> _loadSavedCredentials() async {
@@ -140,7 +177,6 @@ class _LoginScreenState extends State<LoginScreen>
       final playerProvider =
           Provider.of<PlayerProvider>(context, listen: false);
       final gameProvider = Provider.of<GameProvider>(context, listen: false);
-      final isDarkMode = playerProvider.isDarkMode;
 
       // Show loading indicator
       LoadingOverlay.show(context);
@@ -220,6 +256,14 @@ class _LoginScreenState extends State<LoginScreen>
         return;
       }
 
+      if (player.needsHubmyProfileCompletion) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+              builder: (_) => const HubmyProfileCompletionScreen()),
+        );
+        return;
+      }
+
       // === NUEVO CHEQUEO DE AVATAR ===
       // Si el usuario no tiene avatar O tiene uno inválido, lo mandamos a seleccionarlo
       final currentAvatar = player.avatarId;
@@ -247,7 +291,7 @@ class _LoginScreenState extends State<LoginScreen>
       final statusResult = await gameProvider
           .checkUserEventStatus(player.userId)
           .timeout(const Duration(seconds: 10), onTimeout: () {
-        throw TimeoutException('La verificación de estado tardó demasiado');
+        throw TimeoutException('Status verification timed out');
       });
       debugPrint('LoginScreen: User status is ${statusResult.status}');
 
@@ -260,8 +304,8 @@ class _LoginScreenState extends State<LoginScreen>
           await playerProvider.logout();
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Tu cuenta ha sido suspendida.'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.accountSuspended),
               backgroundColor: Colors.red,
             ),
           );
@@ -299,7 +343,7 @@ class _LoginScreenState extends State<LoginScreen>
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  ErrorHandler.getFriendlyErrorMessage(e),
+                  ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!),
                   style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
@@ -309,7 +353,7 @@ class _LoginScreenState extends State<LoginScreen>
           behavior: SnackBarBehavior.floating,
           action: isUnverified 
             ? SnackBarAction(
-                label: 'REENVIAR',
+                label: AppLocalizations.of(context)!.authxResend,
                 textColor: Colors.white,
                 onPressed: () => _resendVerification(_emailController.text.trim().toLowerCase()),
               )
@@ -335,8 +379,8 @@ class _LoginScreenState extends State<LoginScreen>
       LoadingOverlay.hide(context);
       
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Correo de verificación reenviado. Revisa tu bandeja de entrada.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.verificationEmailResent),
           backgroundColor: AppTheme.successGreen,
           behavior: SnackBarBehavior.floating,
         ),
@@ -346,7 +390,7 @@ class _LoginScreenState extends State<LoginScreen>
       LoadingOverlay.hide(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(ErrorHandler.getFriendlyErrorMessage(e)),
+          content: Text(ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!)),
           backgroundColor: AppTheme.dangerRed,
           behavior: SnackBarBehavior.floating,
         ),
@@ -357,30 +401,19 @@ class _LoginScreenState extends State<LoginScreen>
   Future<void> _showForgotPasswordDialog() async {
     final emailController = TextEditingController(text: _emailController.text);
     final formKey = GlobalKey<FormState>();
-    bool isSending = false;
 
     // Colores definidos localmente para asegurar consistencia
-    const Color dSurface1 = Color(0xFF1A1A1D);
     const Color dGoldMain = Color(0xFFFECB00);
     const Color dGoldLight = Color(0xFFFFF176);
-    const Color lSurface1 = Color(0xFFFFFFFF);
-    const Color lTextPrimary = Color(0xFF1A1A1D);
-    const Color lTextSecondary = Color(0xFF4A4A5A);
-    const Color lMysticPurple = Color(0xFF5A189A);
 
     await showDialog(
       context: context,
       builder: (context) {
-        final isDarkMode = context.read<PlayerProvider>().isDarkMode;
         bool isSending = false;
 
         return StatefulBuilder(
           builder: (context, setDialogState) {
             // Forzar colores de modo oscuro para el modal
-            const Color currentSurface = dSurface1;
-            const Color currentText = Colors.white;
-            const Color currentTextSec = Colors.white70;
-            const Color currentBrand = dGoldMain;
 
             return AlertDialog(
               backgroundColor: const Color(0xFF1A1A1D),
@@ -389,9 +422,9 @@ class _LoginScreenState extends State<LoginScreen>
                 borderRadius: BorderRadius.circular(24),
                 side: const BorderSide(color: dGoldMain, width: 2),
               ),
-              title: const Text(
-                'RECUPERAR ACCESO',
-                style: TextStyle(
+              title: Text(
+                AppLocalizations.of(context)!.recoverAccess,
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontFamily: 'Orbitron',
@@ -405,22 +438,22 @@ class _LoginScreenState extends State<LoginScreen>
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Ingresa tu email de cazador y recibirás el enlace de restauración:',
-                      style: TextStyle(color: Colors.white70, fontSize: 13),
+                    Text(
+                      AppLocalizations.of(context)!.recoverAccessDesc,
+                      style: const TextStyle(color: Colors.white70, fontSize: 13),
                     ),
                     const SizedBox(height: 20),
                     TextFormField(
                       controller: emailController,
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
-                        labelText: 'EMAIL DEL GREMIO',
+                        labelText: AppLocalizations.of(context)!.guildEmail,
                         labelStyle: const TextStyle(
                             color: Colors.white54, fontSize: 12),
                         prefixIcon:
                             const Icon(Icons.alternate_email, color: dGoldMain),
                         filled: true,
-                        fillColor: const Color(0xFF2A2A2E).withOpacity(0.8),
+                        fillColor: const Color(0xFF2A2A2E).withValues(alpha: 0.8),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide:
@@ -429,13 +462,14 @@ class _LoginScreenState extends State<LoginScreen>
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide:
-                              BorderSide(color: Colors.white.withOpacity(0.1)),
+                              BorderSide(color: Colors.white.withValues(alpha: 0.1)),
                         ),
                       ),
                       validator: (value) {
-                        if (value == null || value.isEmpty)
-                          return 'Ingresa tu email';
-                        if (!value.contains('@')) return 'Email inválido';
+                        if (value == null || value.isEmpty) {
+                          return AppLocalizations.of(context)!.emailHint;
+                        }
+                        if (!value.contains('@')) return AppLocalizations.of(context)!.emailInvalid;
                         return null;
                       },
                     ),
@@ -447,9 +481,9 @@ class _LoginScreenState extends State<LoginScreen>
               actions: [
                 TextButton(
                   onPressed: isSending ? null : () => Navigator.pop(context),
-                  child: const Text('CANCELAR',
+                  child: Text(AppLocalizations.of(context)!.cancel,
                       style:
-                          TextStyle(color: Colors.white54, letterSpacing: 1)),
+                          const TextStyle(color: Colors.white54, letterSpacing: 1)),
                 ),
                 const SizedBox(width: 8),
                 Container(
@@ -462,7 +496,7 @@ class _LoginScreenState extends State<LoginScreen>
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
-                        color: dGoldMain.withOpacity(0.2),
+                        color: dGoldMain.withValues(alpha: 0.2),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -487,12 +521,12 @@ class _LoginScreenState extends State<LoginScreen>
                                 await context
                                     .read<PlayerProvider>()
                                     .resetPassword(emailController.text.trim());
-                                if (!mounted) return;
+                                if (!context.mounted) return;
                                 Navigator.pop(context);
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content: Text(
-                                        'Transmisión enviada. Revisa tu correo.'),
+                                        AppLocalizations.of(context)!.resetEmailSent),
                                     backgroundColor: AppTheme.accentGold,
                                   ),
                                 );
@@ -502,7 +536,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   SnackBar(
                                     content: Text(
                                         ErrorHandler.getFriendlyErrorMessage(
-                                            e)),
+                                            e, AppLocalizations.of(context)!)),
                                     backgroundColor: AppTheme.dangerRed,
                                   ),
                                 );
@@ -519,8 +553,8 @@ class _LoginScreenState extends State<LoginScreen>
                                   AlwaysStoppedAnimation<Color>(Colors.black),
                             ),
                           )
-                        : const Text('ENVIAR ENLACE',
-                            style: TextStyle(
+                        : Text(AppLocalizations.of(context)!.sendLink,
+                            style: const TextStyle(
                                 fontWeight: FontWeight.w900, fontSize: 13)),
                   ),
                 ),
@@ -535,6 +569,7 @@ class _LoginScreenState extends State<LoginScreen>
   Future<void> _checkPermissions() async {
     LocationPermission permission = await Geolocator.checkPermission();
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!mounted) return;
     final isDarkMode = context.read<PlayerProvider>().isDarkMode;
 
     // Colores dinámicos
@@ -570,7 +605,7 @@ class _LoginScreenState extends State<LoginScreen>
                 Icon(Icons.location_on_outlined, size: 60, color: currentBrand),
                 const SizedBox(height: 16),
                 Text(
-                  'Ubicación Necesaria',
+                  AppLocalizations.of(context)!.locationRequired,
                   style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -578,9 +613,9 @@ class _LoginScreenState extends State<LoginScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Para encontrar los tesoros ocultos, necesitamos acceder a tu ubicación.',
+                  AppLocalizations.of(context)!.locationRequiredDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: currentText.withOpacity(0.7)),
+                  style: TextStyle(color: currentText.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: 24),
                 Container(
@@ -609,8 +644,8 @@ class _LoginScreenState extends State<LoginScreen>
                       Navigator.pop(context);
                       await _requestNativePermissions();
                     },
-                    child: const Text('ACTIVAR UBICACIÓN',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(AppLocalizations.of(context)!.activateLocation,
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ),
                 // === BOTÓN DE DESARROLLADOR ===
@@ -619,8 +654,8 @@ class _LoginScreenState extends State<LoginScreen>
                   width: double.infinity,
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: currentText.withOpacity(0.5),
-                      side: BorderSide(color: currentText.withOpacity(0.2)),
+                      foregroundColor: currentText.withValues(alpha: 0.5),
+                      side: BorderSide(color: currentText.withValues(alpha: 0.2)),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -629,7 +664,7 @@ class _LoginScreenState extends State<LoginScreen>
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    child: const Text('SALTAR POR AHORA'),
+                    child: Text(AppLocalizations.of(context)!.skipForNow),
                   ),
                 ),
               ],
@@ -653,7 +688,8 @@ class _LoginScreenState extends State<LoginScreen>
     if (!serviceEnabled) {
       try {
         await Geolocator.getCurrentPosition(
-            timeLimit: const Duration(seconds: 2));
+            locationSettings:
+                const LocationSettings(timeLimit: Duration(seconds: 2)));
       } catch (_) {}
     }
   }
@@ -667,31 +703,16 @@ class _LoginScreenState extends State<LoginScreen>
 
     // Definición local de la paleta de colores del "Sistema Cromático"
     const Color dSurface0 = Color(0xFF0D0D0F);
-    const Color dSurface1 = Color(0xFF1A1A1D);
     const Color dMysticPurple = Color(0xFF7B2CBF);
-    const Color dMysticPurpleDeep = Color(0xFF150826);
     const Color dGoldMain = Color(0xFFFECB00);
     const Color dGoldLight = Color(0xFFFFF176);
     const Color dBorderGray = Color(0xFF3D3D4D);
 
-    const Color lSurface0 = Color(0xFFF2F2F7);
-    const Color lSurface1 = Color(0xFFFFFFFF);
     const Color lMysticPurple = Color(0xFF5A189A);
-    const Color lMysticPurpleDeep = Color(0xFFE9D5FF);
     const Color lBorderGray = Color(0xFFD1D1DB);
-    const Color lTextPrimary = Color(0xFF1A1A1D);
-    const Color lTextSecondary = Color(0xFF4A4A5A);
 
-    final Color currentSurface0 = isDarkMode ? dSurface0 : lSurface0;
-    final Color currentSurface1 = isDarkMode ? dSurface1 : lSurface1;
     final Color currentBrand = isDarkMode ? dMysticPurple : lMysticPurple;
-    final Color currentBrandDeep =
-        isDarkMode ? dMysticPurpleDeep : lMysticPurpleDeep;
     final Color currentBorder = isDarkMode ? dBorderGray : lBorderGray;
-    final Color currentText =
-        isDarkMode ? Colors.white : const Color(0xFF1A1A1D);
-    final Color currentTextSec =
-        isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A);
 
     return Theme(
       data: Theme.of(context).copyWith(
@@ -704,7 +725,7 @@ class _LoginScreenState extends State<LoginScreen>
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: const Color(0xFF2A2A2E)
-              .withOpacity(0.8), // Force dark background for inputs
+              .withValues(alpha: 0.8), // Force dark background for inputs
           labelStyle: const TextStyle(
             color: Colors.white70,
             fontSize: 14,
@@ -745,7 +766,7 @@ class _LoginScreenState extends State<LoginScreen>
                       'assets/images/hero.png',
                       fit: BoxFit.cover,
                       alignment: Alignment.center,
-                      color: Colors.black.withOpacity(0.4),
+                      color: Colors.black.withValues(alpha: 0.4),
                       colorBlendMode: BlendMode.darken,
                     )
                   : Stack(
@@ -757,7 +778,7 @@ class _LoginScreenState extends State<LoginScreen>
                           width: double.infinity,
                           height: double.infinity,
                         ),
-                        Container(color: Colors.black.withOpacity(0.2)),
+                        Container(color: Colors.black.withValues(alpha: 0.2)),
                       ],
                     ),
             ),
@@ -793,21 +814,64 @@ class _LoginScreenState extends State<LoginScreen>
                                     children: [
                                       Align(
                                         alignment: Alignment.topRight,
-                                        child: IconButton(
-                                          icon: Icon(
-                                            isDarkMode
-                                                ? Icons.wb_sunny_outlined
-                                                : Icons
-                                                    .nightlight_round_outlined,
-                                            color: Colors.white,
-                                            size: 28,
-                                          ),
-                                          onPressed: () {
-                                            debugPrint(
-                                                "Toggle presionado: actual=$isDarkMode");
-                                            playerProvider
-                                                .toggleDarkMode(!isDarkMode);
-                                          },
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Consumer<LanguageProvider>(
+                                              builder: (context, langProvider, child) {
+                                                return GestureDetector(
+                                                  onTap: () {
+                                                    langProvider.toggleLanguage();
+                                                  },
+                                                  child: Container(
+                                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.white.withValues(alpha: 0.05),
+                                                      borderRadius: BorderRadius.circular(15),
+                                                      border: Border.all(
+                                                        color: AppTheme.accentGold.withValues(alpha: 0.3),
+                                                        width: 1,
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisSize: MainAxisSize.min,
+                                                      children: [
+                                                        Text(
+                                                          langProvider.isSpanish ? '🇪🇸' : '🇺🇸',
+                                                          style: const TextStyle(fontSize: 18),
+                                                        ),
+                                                        const SizedBox(width: 6),
+                                                        Text(
+                                                          langProvider.isSpanish ? 'ES' : 'EN',
+                                                          style: const TextStyle(
+                                                            color: Colors.white,
+                                                            fontWeight: FontWeight.bold,
+                                                            fontSize: 10,
+                                                            fontFamily: 'Orbitron',
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                            IconButton(
+                                              icon: Icon(
+                                                isDarkMode
+                                                    ? Icons.wb_sunny_outlined
+                                                    : Icons.nightlight_round_outlined,
+                                                color: Colors.white,
+                                                size: 28,
+                                              ),
+                                              onPressed: () {
+                                                debugPrint(
+                                                    "Toggle presionado: actual=$isDarkMode");
+                                                playerProvider
+                                                    .toggleDarkMode(!isDarkMode);
+                                              },
+                                            ),
+                                          ],
                                         ),
                                       ),
                                       const SizedBox(height: 10),
@@ -818,11 +882,11 @@ class _LoginScreenState extends State<LoginScreen>
                                         fit: BoxFit.contain,
                                       ),
                                       const SizedBox(height: 10),
-                                      Text(
-                                        "Búsqueda del tesoro ☘️",
+                                        Text(
+                                          AppLocalizations.of(context)!.treasureHunt,
                                         style: TextStyle(
                                           fontSize: 14,
-                                          color: Colors.white.withOpacity(0.9),
+                                          color: Colors.white.withValues(alpha: 0.9),
                                           fontWeight: FontWeight.w400,
                                           letterSpacing: 2.0,
                                         ),
@@ -830,7 +894,7 @@ class _LoginScreenState extends State<LoginScreen>
                                       const SizedBox(height: 40),
 
                                       Text(
-                                        'INICIA TU AVENTURA',
+                                        AppLocalizations.of(context)!.loginTitle,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyLarge
@@ -854,16 +918,18 @@ class _LoginScreenState extends State<LoginScreen>
                                         ],
                                         style: const TextStyle(
                                             color: Colors.white),
-                                        decoration: const InputDecoration(
-                                          labelText: 'EMAIL',
+                                        decoration: InputDecoration(
+                                          labelText: AppLocalizations.of(context)!.emailLabel,
                                           prefixIcon:
                                               Icon(Icons.email_outlined),
                                         ),
                                         validator: (value) {
-                                          if (value == null || value.isEmpty)
-                                            return 'Ingresa tu email';
-                                          if (!value.contains('@'))
-                                            return 'Email inválido';
+                                          if (value == null || value.isEmpty) {
+                                            return AppLocalizations.of(context)!.emailHint;
+                                          }
+                                          if (!value.contains('@')) {
+                                            return AppLocalizations.of(context)!.emailInvalid;
+                                          }
                                           return null;
                                         },
                                       ),
@@ -881,7 +947,7 @@ class _LoginScreenState extends State<LoginScreen>
                                         style: const TextStyle(
                                             color: Colors.white),
                                         decoration: InputDecoration(
-                                          labelText: 'CONTRASEÑA',
+                                          labelText: AppLocalizations.of(context)!.passwordLabel,
                                           prefixIcon:
                                               const Icon(Icons.lock_outline),
                                           suffixIcon: IconButton(
@@ -899,10 +965,12 @@ class _LoginScreenState extends State<LoginScreen>
                                           ),
                                         ),
                                         validator: (value) {
-                                          if (value == null || value.isEmpty)
-                                            return 'Ingresa tu contraseña';
-                                          if (value.length < 6)
-                                            return 'Mínimo 6 caracteres';
+                                          if (value == null || value.isEmpty) {
+                                            return AppLocalizations.of(context)!.passwordHint;
+                                          }
+                                          if (value.length < 6) {
+                                            return AppLocalizations.of(context)!.passwordTooShort;
+                                          }
                                           return null;
                                         },
                                       ),
@@ -911,10 +979,10 @@ class _LoginScreenState extends State<LoginScreen>
                                         child: TextButton(
                                           onPressed: _showForgotPasswordDialog,
                                           child: Text(
-                                            '¿Olvidaste tu contraseña?',
+                                            AppLocalizations.of(context)!.forgotPassword,
                                             style: TextStyle(
                                               color:
-                                                  Colors.white.withOpacity(0.8),
+                                                  Colors.white.withValues(alpha: 0.8),
                                               fontWeight: FontWeight.normal,
                                               fontSize: 13,
                                             ),
@@ -939,7 +1007,7 @@ class _LoginScreenState extends State<LoginScreen>
                                             boxShadow: [
                                               BoxShadow(
                                                 color:
-                                                    dGoldMain.withOpacity(0.3),
+                                                    dGoldMain.withValues(alpha: 0.3),
                                                 blurRadius: 15,
                                                 offset: const Offset(0, 5),
                                               ),
@@ -976,8 +1044,8 @@ class _LoginScreenState extends State<LoginScreen>
                                                               Colors.black54),
                                                     ),
                                                   )
-                                                : const Text(
-                                                    'INICIAR SESIÓN',
+                                                : Text(
+                                                    AppLocalizations.of(context)!.loginButton,
                                                     style: TextStyle(
                                                       fontSize: 16,
                                                       fontWeight:
@@ -988,6 +1056,21 @@ class _LoginScreenState extends State<LoginScreen>
                                           ),
                                         ),
                                       ),
+                                      if (HubmyAuthService
+                                          .instance.isEnabled) ...[
+                                        const SizedBox(height: 14),
+                                        SizedBox(
+                                          width: double.infinity,
+                                          height: 52,
+                                          child: HubmyLoginButton(
+                                            label: AppLocalizations.of(context)!
+                                                .hubmyLoginButton,
+                                            onPressed: _isLoggingIn
+                                                ? null
+                                                : _handleHubmyLogin,
+                                          ),
+                                        ),
+                                      ],
                                       const SizedBox(height: 20),
 
                                       // Register link
@@ -996,10 +1079,10 @@ class _LoginScreenState extends State<LoginScreen>
                                             MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            '¿No tienes cuenta? ',
+                                            AppLocalizations.of(context)!.dontHaveAccount,
                                             style: TextStyle(
                                                 color: Colors.white
-                                                    .withOpacity(0.8)),
+                                                    .withValues(alpha: 0.8)),
                                           ),
                                           TextButton(
                                             onPressed: () {
@@ -1010,7 +1093,7 @@ class _LoginScreenState extends State<LoginScreen>
                                               );
                                             },
                                             child: Text(
-                                              'Regístrate',
+                                              AppLocalizations.of(context)!.register,
                                               style: TextStyle(
                                                 color: dGoldMain,
                                                 fontWeight: FontWeight.bold,
@@ -1045,9 +1128,9 @@ class _LoginScreenState extends State<LoginScreen>
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text(
-          'BY',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context)!.by,
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 13,
             fontWeight: FontWeight.bold,
@@ -1064,12 +1147,6 @@ class _LoginScreenState extends State<LoginScreen>
         Image.asset(
           'assets/images/jd.PNG',
           height: 30,
-        ),
-        const SizedBox(width: 12),
-        // Logo Naza (NEW)
-        Image.asset(
-          'assets/images/naza_logo.png',
-          height: 45,
         ),
       ],
     );
@@ -1168,7 +1245,7 @@ class _GlitchTextState extends State<_GlitchText>
               child: Text(
                 _displayText,
                 style: widget.style.copyWith(
-                  color: const Color(0xFF00FFFF).withOpacity(0.6), // Cyan
+                  color: const Color(0xFF00FFFF).withValues(alpha: 0.6), // Cyan
                 ),
               ),
             ),
@@ -1177,7 +1254,7 @@ class _GlitchTextState extends State<_GlitchText>
               child: Text(
                 _displayText,
                 style: widget.style.copyWith(
-                  color: const Color(0xFFFF00FF).withOpacity(0.6), // Magenta
+                  color: const Color(0xFFFF00FF).withValues(alpha: 0.6), // Magenta
                 ),
               ),
             ),

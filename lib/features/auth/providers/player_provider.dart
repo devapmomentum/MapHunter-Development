@@ -9,11 +9,14 @@ import '../../game/providers/power_effect_provider.dart';
 import '../../game/providers/power_interfaces.dart';
 import '../../game/providers/game_provider.dart';
 import '../services/auth_service.dart';
+import '../services/hubmy_auth_service.dart';
 import '../services/inventory_service.dart';
 import '../services/power_service.dart';
 import '../../admin/services/admin_service.dart';
 import '../../game/strategies/power_response.dart';
 import '../../../core/services/session_service.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 enum PowerUseResult {
   success,
@@ -29,7 +32,6 @@ enum PowerUseResult {
 ///
 /// After SRP refactoring:
 /// - Inventory operations are handled by [PlayerInventoryProvider]
-/// - Stats/Lives operations are handled by [PlayerStatsProvider]
 /// - This provider focuses on: Auth, Profile, Avatar, Session management
 ///
 /// Public API remains unchanged for backward compatibility.
@@ -187,7 +189,6 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   }
 
   // Flag to prevent auto-reconnection after explicit exit
-  bool _suppressAutoJoin = false;
 
   /// Set current event context for profile sync.
   Future<void> setCurrentEventContext(String eventId) async {
@@ -289,6 +290,26 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
     }
   }
 
+  /// Completa el "Login con Hubmy" si la app volvió del callback.
+  /// Devuelve false si no había un login de Hubmy pendiente.
+  Future<bool> completeHubmyLogin() async {
+    try {
+      _isNewlyRegistered = false;
+      _lastLoginTime = DateTime.now(); // Guard: same as login
+      final userId = await HubmyAuthService.instance.completePendingLogin();
+      if (userId == null) {
+        _lastLoginTime = null;
+        return false;
+      }
+      await restoreSession(userId);
+      return true;
+    } catch (e) {
+      _lastLoginTime = null;
+      debugPrint('Error completing Hubmy login: $e');
+      rethrow;
+    }
+  }
+
   Future<void> register(String name, String email, String password,
       {String? cedula, String? phone}) async {
     try {
@@ -371,7 +392,7 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
       // Actualizar localmente
       _currentPlayer = _currentPlayer!.copyWith(
         name: name,
-        email: email,
+        email: emailChanged ? null : email,
         phone: phone,
         cedula: cedula,
         emailVerified: emailChanged ? false : null,
@@ -428,13 +449,13 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   }
 
   /// Elimina la cuenta del usuario permanentemente.
-  Future<void> deleteAccount(String password) async {
+  Future<void> deleteAccount(String password, {String? confirmText}) async {
     if (_isProcessing) return;
     _isProcessing = true;
     notifyListeners();
 
     try {
-      await _authService.deleteAccount(password);
+      await _authService.deleteAccount(password, confirmText: confirmText);
       // El logout se maneja dentro del servicio, pero limpiamos estado local por si acaso
       resetState();
     } catch (e) {
@@ -451,6 +472,7 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   @override
   void resetState() {
     _pollingTimer?.cancel();
+    _pollingTimer = null;
     _profileSubscription?.cancel();
     _profileSubscription = null;
     _gamePlayersSubscription?.cancel();
@@ -510,73 +532,14 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
     }
   }
 
-  /// Registra al espectador en el evento como 'ghost player' con status spectator.
-  /// Esto le permite tener un game_player_id para comprar y sabotear.
   Future<void> joinAsSpectator(String eventId) async {
     if (_currentPlayer == null) return;
     try {
-      final userId = _currentPlayer!.userId;
+      final spectatorResult = await _supabase.rpc('join_event_as_spectator',
+          params: {'p_event_id': eventId});
+      debugPrint(
+          'PlayerProvider: Spectator access for ${_currentPlayer!.userId}: $spectatorResult');
 
-      // 1. Verificar si ya tiene un record en este evento
-      final existing = await _supabase
-          .from('game_players')
-          .select('id, status')
-          .eq('user_id', userId)
-          .eq('event_id', eventId)
-          .maybeSingle();
-
-      if (existing == null) {
-        // 2. Crear un ghost player
-        await _supabase.from('game_players').insert({
-          'user_id': userId,
-          'event_id': eventId,
-          'status': 'spectator',
-          'lives': 0, // No juega, no tiene vidas
-        });
-        debugPrint(
-            'PlayerProvider: Ghost player created for spectator $userId');
-      } else if (existing['status'] == 'pending' ||
-          existing['status'] == 'rejected') {
-        // Si el usuario tenía una solicitud pendiente o rechazada, le permitimos ser espectador
-        await _supabase.from('game_players').update(
-            {'status': 'spectator', 'lives': 0}).eq('id', existing['id']);
-        debugPrint(
-            'PlayerProvider: Updated ${existing['status']} to spectator for user $userId');
-      } else if (existing['status'] == 'banned' ||
-          existing['status'] == 'suspended') {
-        // CRITICAL: Banned/suspended users KEEP their status but can VIEW as spectators
-        // We only clear their power effects so they can see the game without visual interference
-        debugPrint(
-            'PlayerProvider: Clearing power effects for ${existing['status']} user (status preserved)');
-        try {
-          await _supabase
-              .from('active_power_effects')
-              .delete()
-              .eq('target_game_player_id', existing['id']);
-          debugPrint(
-              'PlayerProvider: ✅ Power effects cleared for ${existing['status']} user');
-        } catch (e) {
-          debugPrint('PlayerProvider: ⚠️ Error clearing power effects: $e');
-        }
-        debugPrint(
-            'PlayerProvider: ${existing['status']} user can now view as spectator (status unchanged)');
-      }
-
-      // 3. Eliminar cualquier solicitud pendiente en game_requests
-      try {
-        await _supabase
-            .from('game_requests')
-            .delete()
-            .eq('user_id', userId)
-            .eq('event_id', eventId);
-        debugPrint('PlayerProvider: Removed pending game_requests for spectator $userId');
-      } catch (e) {
-        debugPrint('PlayerProvider: ⚠️ Error removing game_requests: $e');
-      }
-
-      // Refrescar perfil para cargar el gamePlayerId actualizado
-      // NOTE: No llamamos clearGameContext() aquí porque causaría un bucle de rebuilds.
-      // refreshProfile() se encargará de actualizar el estado correctamente.
       await refreshProfile(eventId: eventId);
     } catch (e) {
       debugPrint('PlayerProvider: Error joining as spectator: $e');
@@ -673,7 +636,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   /// Developer Method: Purchase all powers up to max limit (3)
   /// Returns a summary string of what was bought or if failed.
   Future<String> purchaseFullStock(String eventId) async {
-    if (_currentPlayer == null) return "No player";
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+    if (_currentPlayer == null) return l10n.svcNoPlayer;
 
     int totalCost = 0;
     Map<PowerItem, int> toBuy = {};
@@ -683,7 +647,6 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
     for (final item in _shopItems) {
       // Skip utility/non-powers if needed, but user said "all powers"
       // Assuming 'extra_life' is also desirable, or filter if strictly powers.
-      // Based on ShopScreen logic: bool isPower = item.type != PowerType.utility && item.id != 'extra_life';
       // But let's buy EVERYTHING that is displayed in the shop.
 
       // Get current count
@@ -705,12 +668,12 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
     }
 
     if (toBuy.isEmpty) {
-      return "¡Ya tienes todo al máximo!";
+      return l10n.svcEverythingAtMax;
     }
 
     // 2. Check funds
     if ((_currentPlayer!.coins) < totalCost) {
-      return "Faltan monedas. Costo: $totalCost, Tienes: ${_currentPlayer!.coins}";
+      return l10n.svcNotEnoughCoins(totalCost, _currentPlayer!.coins);
     }
 
     // 3. Execute purchases
@@ -732,9 +695,9 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
         }
       }
 
-      return "Compra masiva completada. Items comprados: $successCount por $totalCost monedas.";
+      return l10n.svcBulkPurchaseComplete(successCount, totalCost);
     } catch (e) {
-      return "Error durante la compra masiva: $e";
+      return l10n.svcBulkPurchaseError(e.toString());
     }
   }
 
@@ -760,14 +723,27 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   }
 
   /// Sync real inventory from backend.
-  Future<void> syncRealInventory({PowerEffectManager? effectProvider}) async {
+  ///
+  /// [eventId] : evento al que pertenece la sesión de juego actual. DEBE
+  /// pasarse explícitamente (p.ej. `widget.eventId` de HomeScreen) para evitar
+  /// usar un `currentEventId` obsoleto cuando el usuario participa en varias
+  /// competencias (privadas/locales). Si se omite, cae al `currentEventId`.
+  ///
+  /// Bug que corrige: con el usuario inscrito en >1 evento, resolver el
+  /// gamePlayerId del caster contra un evento equivocado provocaba que el
+  /// ataque se registrara en un evento y el target escuchara en otro
+  /// (se gastaba el poder pero el target nunca lo recibía).
+  Future<void> syncRealInventory(
+      {PowerEffectManager? effectProvider, String? eventIdOverride}) async {
     if (_currentPlayer == null) {
       debugPrint('[DEBUG] ❌ syncRealInventory: _currentPlayer is NULL');
       return;
     }
 
     try {
-      final eventId = _currentPlayer!.currentEventId;
+      final eventId = (eventIdOverride != null && eventIdOverride.isNotEmpty)
+          ? eventIdOverride
+          : _currentPlayer!.currentEventId;
       debugPrint('[DEBUG] 🔄 syncRealInventory START');
       debugPrint('[DEBUG]    userId: ${_currentPlayer!.userId}');
       debugPrint('[DEBUG]    eventId: $eventId');
@@ -919,7 +895,9 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
         if (eventId != null && gameProvider.leaderboard.isEmpty) {
           try {
             await gameProvider.fetchLeaderboard();
-          } catch (_) {}
+          } catch (e) {
+            debugPrint('PlayerProvider: leaderboard refresh before blur failed: $e');
+          }
         }
         rivals = gameProvider.leaderboard
             .where((p) => p.gamePlayerId != null && p.gamePlayerId!.isNotEmpty)
@@ -954,8 +932,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
       switch (response.result) {
         case PowerUseResultType.reflected:
           if (powerSlug != 'return' && !effectProvider.isReturnArmed) {
-            effectProvider
-                .notifyPowerReturned(response.returnedByName ?? 'Un rival');
+            effectProvider.notifyPowerReturned(response.returnedByName ??
+                lookupAppLocalizations(Locale(globalLanguageCode)).svcARival);
           }
           await refreshProfile();
           return PowerUseResult.reflected;
@@ -978,15 +956,15 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
           return PowerUseResult.success;
 
         case PowerUseResultType.error:
-        default:
-          _lastPowerError =
-              response.errorMessage ?? "Error desconocido tras ejecución";
+          _lastPowerError = response.errorMessage ??
+              lookupAppLocalizations(Locale(globalLanguageCode))
+                  .svcUnknownExecutionError;
           debugPrint(
               "PlayerProvider: ❌ Power Execution Error: $_lastPowerError");
           return PowerUseResult.error;
       }
     } catch (e) {
-      _lastPowerError = "Excepción al usar poder: $e";
+      _lastPowerError = "Exception using power: $e";
       debugPrint('Error using power: $e');
       rethrow;
     } finally {
@@ -1061,7 +1039,6 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
         debugPrint('PlayerProvider: ⚠️ Profile not found for $userId (transient RLS/auth issue?). Skipping refresh.');
         return;
       }
-      debugPrint('PlayerProvider: Raw profile data from DB: $profileData');
 
       // 2. Determine which GamePlayer context to fetch (if any)
       //    We do NOT auto-guess unless restoreSessionContext is true
@@ -1136,7 +1113,7 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
         final List<dynamic> powersData = await _supabase
             .from('player_powers')
             .select('quantity, powers!inner(slug)')
-            .eq('game_player_id', gamePlayerId!)
+            .eq('game_player_id', gamePlayerId)
             .gt('quantity', 0);
 
         for (var item in powersData) {
@@ -1183,7 +1160,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
       // Check ban BEFORE notifying a "valid" state
       if (finalPlayer.status == PlayerStatus.banned) {
         debugPrint("BANNED user detected in realtime. Logging out...");
-        _banMessage = 'Has sido baneado por un administrador.';
+        _banMessage = lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcBannedByAdmin;
         await logout(clearBanMessage: false);
         return;
       }
@@ -1230,6 +1208,7 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   }
 
   void _startPolling(String userId) {
+    _pollingTimer?.cancel();
     _pollingTimer = Timer.periodic(const Duration(seconds: 5), (timer) async {
       if (_currentPlayer != null && _currentPlayer!.userId == userId) {
         try {
@@ -1297,7 +1276,7 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
             final String? role = profile['role'];
             
             // Allow admins and staff to use multiple devices (dashboard + app)
-            if (role == 'admin' || role == 'staff') {
+            if (role == 'admin' || role == 'user_staff') {
               _fetchProfile(userId);
               return;
             }
@@ -1336,7 +1315,8 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
               }
 
               debugPrint('PlayerProvider: 🚨 Session conflict confirmed! Logging out...');
-              _banMessage = 'Tu sesión se inició en otro dispositivo.';
+              _banMessage = lookupAppLocalizations(Locale(globalLanguageCode))
+                  .svcSessionOnAnotherDevice;
               await logout(clearBanMessage: false);
               return;
             }
@@ -1352,8 +1332,11 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
           _profileSubscription = null;
           // Re-intentar después de un delay si seguimos logueados
           if (_currentPlayer != null) {
-            Timer(
-                const Duration(seconds: 5), () => _subscribeToProfile(userId));
+            Timer(const Duration(seconds: 5), () {
+              if (!_isDisposed && _currentPlayer != null) {
+                _subscribeToProfile(userId);
+              }
+            });
           }
         });
   }
@@ -1417,8 +1400,11 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
           _gamePlayersSubscription = null;
           // Re-intentar después de un delay si seguimos logueados
           if (_currentPlayer != null) {
-            Timer(const Duration(seconds: 5),
-                () => _subscribeToGamePlayers(userId));
+            Timer(const Duration(seconds: 5), () {
+              if (!_isDisposed && _currentPlayer != null) {
+                _subscribeToGamePlayers(userId);
+              }
+            });
           }
         });
   }
@@ -1521,212 +1507,6 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
   // DEBUG FUNCTIONS
   // ============================================================
 
-  Future<void> debugAddPower(String powerSlug) async {
-    if (_currentPlayer == null) return;
-    try {
-      final gp = await _supabase
-          .from('game_players')
-          .select('id')
-          .eq('user_id', _currentPlayer!.userId)
-          .order('joined_at', ascending: false)
-          .limit(1)
-          .maybeSingle();
-      if (gp == null) return;
-      final String gpId = gp['id'];
-      final power = await _supabase
-          .from('powers')
-          .select('id')
-          .eq('slug', powerSlug)
-          .single();
-      final String powerUuid = power['id'];
-      final existing = await _supabase
-          .from('player_powers')
-          .select('id, quantity')
-          .eq('game_player_id', gpId)
-          .eq('power_id', powerUuid)
-          .maybeSingle();
-
-      /// Load shop items configuration from service.
-      Future<void> loadShopItems() async {
-        try {
-          final configs = await _powerService.getPowerConfigs();
-
-          _shopItems = _shopItems.map((item) {
-            final matches = configs.where((d) => d['slug'] == item.id);
-            final config = matches.isNotEmpty ? matches.first : null;
-
-            if (config != null) {
-              final int duration = (config['duration'] as num?)?.toInt() ?? 0;
-
-              String newDesc = item.description;
-              if (duration > 0) {
-                newDesc =
-                    newDesc.replaceAll(RegExp(r'\b\d+\s*s\b'), '${duration}s');
-              }
-
-              return item.copyWith(
-                durationSeconds: duration,
-                description: newDesc,
-              );
-            }
-            return item;
-          }).toList();
-
-          notifyListeners();
-        } catch (e) {
-          debugPrint("PlayerProvider: Error loading shop items: $e");
-        }
-      }
-
-      // ============================================================
-      // AUTHENTICATION (delegated to AuthService)
-      // ============================================================
-
-      Future<void> login(String email, String password) async {
-        try {
-          final userId = await _authService.login(email, password);
-          await _fetchProfile(userId);
-        } catch (e) {
-          debugPrint('Error logging in: $e');
-          rethrow;
-        }
-      }
-
-      Future<void> register(String name, String email, String password,
-          {String? cedula, String? phone}) async {
-        try {
-          final userId = await _authService.register(name, email, password,
-              cedula: cedula, phone: phone);
-          await _fetchProfile(userId);
-        } catch (e) {
-          debugPrint('Error registering: $e');
-          rethrow;
-        }
-      }
-
-      Future<void> resetPassword(String email) async {
-        try {
-          await _authService.resetPassword(email);
-        } catch (e) {
-          debugPrint('Error resetting password: $e');
-          rethrow;
-        }
-      }
-
-      Future<void> updatePassword(String newPassword) async {
-        try {
-          await _authService.updatePassword(newPassword);
-        } catch (e) {
-          debugPrint('Error updating password: $e');
-          rethrow;
-        }
-      }
-
-      Future<void> updateAvatar(String avatarId) async {
-        if (_currentPlayer == null) return;
-        try {
-          // 1. Cache locally for immediate and offline access
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setString(
-              'cached_avatar_${_currentPlayer!.userId}', avatarId);
-          debugPrint('PlayerProvider: Avatar $avatarId cached locally');
-
-          // 2. Update DB
-          await _authService.updateAvatar(_currentPlayer!.userId, avatarId);
-
-          // 3. Update memory and notify
-          _currentPlayer = _currentPlayer!.copyWith(avatarId: avatarId);
-          notifyListeners();
-        } catch (e) {
-          debugPrint('Error updating avatar: $e');
-          rethrow;
-        }
-      }
-
-      Future<void> updateProfile({String? name, String? email}) async {
-        if (_currentPlayer == null) return;
-        try {
-          await _authService.updateProfile(_currentPlayer!.userId,
-              name: name, email: email);
-
-          // Actualizar localmente
-          if (name != null) {
-            _currentPlayer = _currentPlayer!.copyWith(name: name);
-          }
-          if (email != null) {
-            _currentPlayer = _currentPlayer!.copyWith(email: email);
-          }
-
-          notifyListeners();
-        } catch (e) {
-          debugPrint('Error updating profile in provider: $e');
-          rethrow;
-        }
-      }
-
-      Future<void> logout({bool clearBanMessage = true}) async {
-        if (_isLoggingOut) return;
-        _isLoggingOut = true;
-
-        // Use centralized AuthService logout which triggers callbacks
-        await _authService.logout();
-
-        // Note: Local reset() will be called via callback registered in main.dart
-        // But we keep basic cleanup locally for safety if not registered
-
-        if (clearBanMessage) {
-          _banMessage = null;
-        }
-
-        _isLoggingOut = false;
-      }
-
-      /// Global Reset: Clears all user session data
-      /// Implementación de IResettable
-      @override
-      void resetState() {
-        _pollingTimer?.cancel();
-        _profileSubscription?.cancel();
-        _profileSubscription = null;
-        _gamePlayersSubscription?.cancel();
-        _gamePlayersSubscription = null;
-
-        _currentPlayer = null;
-        _eventInventories.clear();
-        // _banMessage is optional to clear depending on UX, usually yes on logout
-        // But we might want to show WHY they were logged out.
-        // For now, clear it.
-        _banMessage = null;
-
-        notifyListeners();
-      }
-
-      /// Clears the current player's inventory list explicitly.
-      /// Used to prevent ghost data when switching events.
-      void clearCurrentInventory() {
-        if (_currentPlayer != null) {
-          _currentPlayer!.inventory = [];
-          debugPrint('PlayerProvider: Inventory cleared for context switch.');
-          notifyListeners();
-        }
-      }
-
-      if (existing != null) {
-        await _supabase
-            .from('player_powers')
-            .update({'quantity': (existing['quantity'] ?? 0) + 1}).eq(
-                'id', existing['id']);
-      } else {
-        await _supabase.from('player_powers').insert(
-            {'game_player_id': gpId, 'power_id': powerUuid, 'quantity': 1});
-      }
-      await refreshProfile();
-      debugPrint("DEBUG: Power $powerSlug added.");
-    } catch (e) {
-      debugPrint("Error in debugAddPower: $e");
-    }
-  }
-
   Future<void> debugToggleStatus(String status) async {
     if (_currentPlayer == null) return;
     try {
@@ -1741,22 +1521,6 @@ class PlayerProvider extends ChangeNotifier implements IResettable {
       debugPrint("DEBUG: Status changed to $newStatus");
     } catch (e) {
       debugPrint("Error in debugToggleStatus: $e");
-    }
-  }
-
-  Future<void> debugAddAllPowers() async {
-    final slugs = [
-      'freeze',
-      'black_screen',
-      'life_steal',
-      'blur_screen',
-      'return',
-      'shield',
-      'invisibility',
-      'extra_life'
-    ];
-    for (var slug in slugs) {
-      await debugAddPower(slug);
     }
   }
 

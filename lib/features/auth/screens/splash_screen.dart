@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'dart:math' as math;
 import 'dart:async';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../providers/player_provider.dart';
-import '../../admin/screens/dashboard-screen.dart';
+import '../../admin/screens/dashboard_screen.dart';
 import '../../game/providers/connectivity_provider.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
 import 'login_screen.dart';
+import 'avatar_selection_screen.dart';
+import 'hubmy_profile_completion_screen.dart';
+import '../services/hubmy_auth_service.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/services/version_check_service.dart';
-import '../../../shared/widgets/maintenance_screen.dart';
+import '../../../l10n/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -26,13 +27,11 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _pulseController;
   late AnimationController _shimmerTitleController;
 
-  final List<String> _loadingPhrases = [
-    "Calibrando brújula...",
-    "Descifrando mapas antiguos...",
-    "Escondiendo tesoros...",
-    "Convocando a los espíritus...",
-    "Afilando espadas...",
-  ];
+  List<String> _getTranslatedPhrases(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) return ["Loading..."];
+    return l10n.loadingPhrases.split(',');
+  }
 
   int _phraseIndex = 0;
 
@@ -61,9 +60,38 @@ class _SplashScreenState extends State<SplashScreen>
     // Cambiar frases cada 800ms
     _cyclePhrases();
 
+    final hubmy = HubmyAuthService.instance;
+
+    // Dentro de Hubmy: quitar su pantalla de carga en cuanto se pinte la nuestra.
+    WidgetsBinding.instance.addPostFrameCallback((_) => hubmy.notifyReady());
+
+    // Dentro de Hubmy y sin sesión: entrar directo con Hubmy (SSO), sin esperar.
+    if (!hubmy.hasPendingCallback &&
+        Supabase.instance.client.auth.currentSession == null &&
+        hubmy.tryAutoLogin()) {
+      return;
+    }
+
     // Navegar después de un breve delay para mostrar la marca
     Future.delayed(const Duration(seconds: 4), () async {
       if (!mounted) return;
+
+      // Regreso del "Login con Hubmy": canjear el callback por una sesión.
+      String? hubmyError;
+      if (hubmy.hasPendingCallback) {
+        final l10n = AppLocalizations.of(context)!;
+        try {
+          await Provider.of<PlayerProvider>(context, listen: false)
+              .completeHubmyLogin();
+        } on HubmyLoginException catch (e) {
+          hubmyError = e.localizedMessage(l10n);
+        } catch (e) {
+          hubmyError = e.toString();
+        }
+        if (!mounted) return;
+      } else {
+        unawaited(hubmy.resumeHeartbeatIfLoggedIn());
+      }
 
       final supabase = Supabase.instance.client;
       final session = supabase.auth.currentSession;
@@ -72,7 +100,8 @@ class _SplashScreenState extends State<SplashScreen>
         // No hay sesión -> Login
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const LoginScreen()),
+          MaterialPageRoute(
+              builder: (context) => LoginScreen(initialError: hubmyError)),
         );
       } else {
         // Hay sesión -> Intentar restaurar perfil y navegar
@@ -100,44 +129,25 @@ class _SplashScreenState extends State<SplashScreen>
           if (!mounted) return;
           context.read<ConnectivityProvider>().startMonitoring();
 
-          // 2.5 Check maintenance mode
-          final versionService = VersionCheckService(Supabase.instance.client);
-          final versionStatus = await versionService.checkVersion();
-          if (!mounted) return;
-
-          if (versionStatus.maintenanceMode) {
-            if (player.hasAdminAccess) {
-              final shouldContinue = await Navigator.of(context).push<bool>(
-                MaterialPageRoute(
-                  builder: (_) => MaintenanceScreen(
-                    isAdmin: true,
-                    onContinueAsAdmin: () => Navigator.of(context).pop(true),
-                  ),
-                ),
-              );
-              if (!mounted) return;
-              if (shouldContinue != true) return;
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (_) => const DashboardScreen()),
-              );
-              return;
-            } else {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const MaintenanceScreen(isAdmin: false),
-                ),
-              );
-              return;
-            }
-          }
-
           // 3. Resolver destino (Lógica similar a LoginScreen)
           if (player.hasAdminAccess) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (_) => const DashboardScreen()),
+            );
+          } else if (player.needsHubmyProfileCompletion) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const HubmyProfileCompletionScreen()),
+            );
+          } else if (!_hasValidAvatar(player.avatarId)) {
+            // Igual que LoginScreen: sin avatar válido -> elegirlo primero
+            // (p. ej. cuentas nuevas creadas con Hubmy).
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const AvatarSelectionScreen(eventId: null)),
             );
           } else {
             // Para jugadores normales, vamos al selector de modo
@@ -159,12 +169,17 @@ class _SplashScreenState extends State<SplashScreen>
     });
   }
 
+  bool _hasValidAvatar(String? avatarId) =>
+      avatarId != null &&
+      avatarId.isNotEmpty &&
+      AvatarSelectionScreen.validAvatarIds.contains(avatarId);
+
   void _cyclePhrases() async {
     for (int i = 0; i < 5; i++) {
       await Future.delayed(const Duration(milliseconds: 800));
       if (mounted) {
         setState(() {
-          _phraseIndex = (i + 1) % _loadingPhrases.length;
+          _phraseIndex = (i + 1) % _getTranslatedPhrases(context).length;
         });
       }
     }
@@ -192,7 +207,7 @@ class _SplashScreenState extends State<SplashScreen>
           
           // Overlay oscuro sutil para legibilidad
           Container(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
           ),
 
           // Fondo de partículas o radar (opcional, lo mantenemos sobre la imagen)
@@ -228,7 +243,7 @@ class _SplashScreenState extends State<SplashScreen>
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     child: Text(
-                      _loadingPhrases[_phraseIndex],
+                      _getTranslatedPhrases(context)[_phraseIndex],
                       key: ValueKey<int>(_phraseIndex),
                       style: const TextStyle(
                         color: Colors.white70,
@@ -281,7 +296,7 @@ class RadarPainter extends CustomPainter {
           (1.0 - ((animationValue + i * 0.33) % 1.0)).clamp(0.0, 1.0);
       final double radius = maxRadius * ((animationValue + i * 0.33) % 1.0);
 
-      paint.color = AppTheme.primaryPurple.withOpacity(opacity * 0.3);
+      paint.color = AppTheme.primaryPurple.withValues(alpha: opacity * 0.3);
       canvas.drawCircle(center, radius, paint);
     }
   }
@@ -371,7 +386,7 @@ class _GlitchTextState extends State<_GlitchText> with SingleTickerProviderState
                 offset: Offset(offsetX + 2, offsetY),
                 child: Text(
                   _displayText,
-                  style: widget.style.copyWith(color: Colors.red.withOpacity(0.8)),
+                  style: widget.style.copyWith(color: Colors.red.withValues(alpha: 0.8)),
                 ),
               ),
             // Blue Channel
@@ -380,7 +395,7 @@ class _GlitchTextState extends State<_GlitchText> with SingleTickerProviderState
                 offset: Offset(offsetX - 2, offsetY),
                 child: Text(
                   _displayText,
-                  style: widget.style.copyWith(color: Colors.blue.withOpacity(0.8)),
+                  style: widget.style.copyWith(color: Colors.blue.withValues(alpha: 0.8)),
                 ),
               ),
             // Main Text

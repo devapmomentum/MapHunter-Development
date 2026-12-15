@@ -1,21 +1,17 @@
 import 'dart:ui';
+import '../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_request_provider.dart';
 import '../providers/game_provider.dart';
 import '../../auth/providers/player_provider.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'dart:async';
-import 'dart:math' as math;
 import '../models/scenario.dart';
 import '../../../core/theme/app_theme.dart';
 import 'game_request_screen.dart';
 import 'qr_scanner_screen.dart';
-import 'event_waiting_screen.dart';
 import 'winner_celebration_screen.dart';
-import '../models/event.dart';
 import '../../../shared/widgets/cyber_tutorial_overlay.dart';
 import '../../../shared/widgets/master_tutorial_content.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -87,7 +83,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
 
     final prefs = await SharedPreferences.getInstance();
     final hasSeen = prefs.getBool('has_seen_tutorial_CODE_FINDER') ?? false;
-    if (hasSeen) return;
+    if (hasSeen || !mounted) return;
 
     final steps =
         MasterTutorialContent.getStepsForSection('CODE_FINDER', context);
@@ -110,8 +106,9 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
   }
 
   Future<void> _startLocationUpdates() async {
-    if (widget.scenario.latitude == null || widget.scenario.longitude == null)
+    if (widget.scenario.latitude == null || widget.scenario.longitude == null) {
       return;
+    }
 
     const LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.high,
@@ -143,35 +140,32 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
 
   void _handleFakeGPS() {
     if (!mounted) return;
-    final isDarkMode = true /* always dark UI */;
 
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => WillPopScope(
-        onWillPop: () async => false,
+      builder: (context) => PopScope(
+        canPop: false,
         child: AlertDialog(
-          backgroundColor: isDarkMode ? AppTheme.dSurface1 : AppTheme.lSurface1,
-          title: const Row(
+          backgroundColor: AppTheme.dSurface1,
+          title: Row(
             children: [
-              Icon(Icons.warning_amber_rounded, color: Colors.red, size: 40),
-              SizedBox(width: 10),
+              const Icon(Icons.warning_amber_rounded, color: Colors.red, size: 40),
+              const SizedBox(width: 10),
               Expanded(
-                  child: Text("Ubicación Falsa Detectada",
-                      style: TextStyle(fontSize: 18))),
+                  child: Text(AppLocalizations.of(context)!.fakeGpsDetectedTitle,
+                       style: const TextStyle(fontSize: 18))),
             ],
           ),
-          content: const Text(
-            "Para jugar limpio, debes desactivar las aplicaciones de ubicación falsa (Fake GPS).\n\nEl juego se detendrá hasta que uses tu ubicación real.",
-          ),
+          content: Text(AppLocalizations.of(context)!.fakeGpsDetectedDesc),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
                 Navigator.of(context).pop();
               },
-              child: const Text("SALIR DEL JUEGO",
-                  style: TextStyle(color: Colors.red)),
+              child: Text(AppLocalizations.of(context)!.exitGame,
+                  style: const TextStyle(color: Colors.red)),
             ),
           ],
         ),
@@ -230,16 +224,15 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
   }
 
   void _handleScannedCode(String scannedCode) {
-    // DEV: Simulated scan bypasses verification
-    if (scannedCode == "DEV_SKIP_CODE") {
-      _showSuccessDialog();
-      return;
-    }
-
     String pin = scannedCode;
     if (pin.startsWith("EVENT:")) {
       final parts = pin.split(':');
-      if (parts.length >= 3) pin = parts[2];
+      final isLegacyPinLabelFormat = parts.length == 4 && parts[2] == 'PIN';
+      if (isLegacyPinLabelFormat) {
+        if (parts[1] == widget.scenario.id) pin = parts[3];
+      } else if (parts.length >= 3) {
+        pin = parts[2];
+      }
     }
     _codeController.text = pin;
     // Verify directly without showing PIN dialog (code came from scanner)
@@ -249,7 +242,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
       _shakeController.forward(from: 0.0);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text("El código escaneado no coincide."),
+          content: Text(AppLocalizations.of(context)!.scannedCodeNotMatch),
           backgroundColor: AppTheme.dangerRed,
           behavior: SnackBarBehavior.floating,
         ),
@@ -259,11 +252,11 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
 
   String get _temperatureStatus {
     double dist = _forceProximity ? 5.0 : _distanceToTarget;
-    if (dist > 500) return "CONGELADO";
-    if (dist > 200) return "FRÍO";
-    if (dist > 50) return "TIBIO";
-    if (dist > 10) return "CALIENTE";
-    return "¡AQUÍ ESTÁ!";
+    if (dist > 500) return AppLocalizations.of(context)!.tempFrozen;
+    if (dist > 200) return AppLocalizations.of(context)!.tempCold;
+    if (dist > 50) return AppLocalizations.of(context)!.tempWarm;
+    if (dist > 10) return AppLocalizations.of(context)!.tempHot;
+    return AppLocalizations.of(context)!.tempFound;
   }
 
   Color get _temperatureColor {
@@ -281,88 +274,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
     return Icons.local_fire_department;
   }
 
-  void _verifyCode() {
-    _showPinDialog();
-  }
-
-  void _showPinDialog() {
-    final List<TextEditingController> pinControllers =
-        List.generate(6, (_) => TextEditingController());
-    final List<FocusNode> focusNodes = List.generate(6, (_) => FocusNode());
-    String? errorText;
-
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (ctx) {
-        // Auto-focus first field
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          focusNodes[0].requestFocus();
-        });
-
-        return StatefulBuilder(
-          builder: (ctx, setDialogState) {
-            void submitPin() {
-              final pin = pinControllers.map((c) => c.text).join();
-              if (pin.length < 6) {
-                setDialogState(() => errorText = 'Ingresa los 6 dígitos');
-                return;
-              }
-              _codeController.text = pin;
-              Navigator.pop(ctx);
-              if (_codeController.text == widget.scenario.secretCode) {
-                _showSuccessDialog();
-              } else {
-                _shakeController.forward(from: 0.0);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: const Text("El código no coincide."),
-                    backgroundColor: AppTheme.dangerRed,
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-              }
-            }
-
-            return Dialog(
-              backgroundColor: Colors.transparent,
-              insetPadding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-              child: Container(
-                padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  color: AppTheme.accentGold.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                    color: AppTheme.accentGold.withOpacity(0.2),
-                    width: 1,
-                  ),
-                ),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1A1A1D),
-                    borderRadius: BorderRadius.circular(21),
-                    border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.6),
-                      width: 1.5,
-                    ),
-                  ),
-                ),
-              ),
-            );
-          },
-        );
-      },
-    ).then((_) {
-      for (final c in pinControllers) c.dispose();
-      for (final f in focusNodes) f.dispose();
-    });
-  }
-
   void _showSuccessDialog() {
-    final isDarkMode = true /* always dark UI */;
     const Color successColor = AppTheme.successGreen;
     const Color cardBg = Color(0xFF151517);
 
@@ -375,9 +287,9 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
         child: Container(
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
-            color: successColor.withOpacity(0.2),
+            color: successColor.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: successColor.withOpacity(0.3), width: 1),
+            border: Border.all(color: successColor.withValues(alpha: 0.3), width: 1),
           ),
           child: Container(
             padding: const EdgeInsets.all(24),
@@ -387,7 +299,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
               border: Border.all(color: successColor, width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: successColor.withOpacity(0.15),
+                  color: successColor.withValues(alpha: 0.15),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -400,17 +312,17 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: successColor.withOpacity(0.1),
-                    border: Border.all(color: successColor.withOpacity(0.5)),
+                    color: successColor.withValues(alpha: 0.1),
+                    border: Border.all(color: successColor.withValues(alpha: 0.5)),
                   ),
                   child: const Icon(Icons.check_circle_outline_rounded,
                       color: successColor, size: 50),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  "¡CÓDIGO ENCONTRADO!",
+                Text(
+                  AppLocalizations.of(context)!.codeFoundTitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.w900,
@@ -419,10 +331,10 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  "Has desbloqueado el acceso al escenario.",
+                Text(
+                  AppLocalizations.of(context)!.unlockedScenarioDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 15,
                     height: 1.4,
@@ -445,15 +357,13 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                         final confirm = await showDialog<bool>(
                           context: context,
                           builder: (ctx) => AlertDialog(
-                            backgroundColor: isDarkMode
-                                ? AppTheme.dSurface1
-                                : AppTheme.lSurface1,
-                            title: const Text('Confirmar Solicitud'),
+                            backgroundColor: AppTheme.dSurface1,
+                            title: Text(AppLocalizations.of(context)!.confirmRequestTitle),
                             content: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                    'Este evento tiene un costo de ${widget.scenario.entryFee} ',
+                                    '${AppLocalizations.of(context)!.eventCostPrefix}${widget.scenario.entryFee} ',
                                     style:
                                         const TextStyle(color: Colors.white70)),
                                 const CoinImage(size: 16),
@@ -464,15 +374,16 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                             actions: [
                               TextButton(
                                   onPressed: () => Navigator.pop(ctx, false),
-                                  child: const Text('CANCELAR')),
+                                  child: Text(AppLocalizations.of(context)!.cancel)),
                               ElevatedButton(
                                   onPressed: () => Navigator.pop(ctx, true),
-                                  child: const Text("SOLICITAR")),
+                                  child: Text(AppLocalizations.of(context)!.requestButton)),
                             ],
                           ),
                         );
                         if (confirm != true) return;
                       }
+                      if (!context.mounted) return;
 
                       final requestProvider = Provider.of<GameRequestProvider>(
                           context,
@@ -498,7 +409,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                         );
                       }
                     },
-                    child: const Text("SOLICITAR ACCESO"),
+                    child: Text(AppLocalizations.of(context)!.requestAccess),
                   ),
                 ),
               ],
@@ -521,10 +432,10 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
             child: Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: goldAccent.withOpacity(0.2),
+                color: goldAccent.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(28),
                 border:
-                    Border.all(color: goldAccent.withOpacity(0.5), width: 1),
+                    Border.all(color: goldAccent.withValues(alpha: 0.5), width: 1),
               ),
               child: Container(
                 padding: const EdgeInsets.all(24),
@@ -534,7 +445,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                   border: Border.all(color: goldAccent, width: 2),
                   boxShadow: [
                     BoxShadow(
-                      color: goldAccent.withOpacity(0.1),
+                      color: goldAccent.withValues(alpha: 0.1),
                       blurRadius: 20,
                       spreadRadius: 2,
                     ),
@@ -556,20 +467,20 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      '¿DETENER BÚSQUEDA?',
+                    Text(
+                      AppLocalizations.of(context)!.stopSearchTitle,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      'Si sales ahora, podrías perder el progreso de tu búsqueda actual.',
+                    Text(
+                      AppLocalizations.of(context)!.stopSearchDesc,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                      style: const TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                     const SizedBox(height: 24),
                     Row(
@@ -577,9 +488,9 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                         Expanded(
                           child: TextButton(
                             onPressed: () => Navigator.of(context).pop(false),
-                            child: const Text(
-                              'CANCELAR',
-                              style: TextStyle(
+                            child: Text(
+                              AppLocalizations.of(context)!.cancel,
+                              style: const TextStyle(
                                   color: Colors.white54,
                                   fontWeight: FontWeight.bold),
                             ),
@@ -596,9 +507,9 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            child: const Text(
-                              'SALIR',
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                            child: Text(
+                              AppLocalizations.of(context)!.exit,
+                              style: const TextStyle(fontWeight: FontWeight.bold),
                             ),
                           ),
                         ),
@@ -615,15 +526,16 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
 
   List<Widget> _buildBackgroundElements() {
     if (widget.scenario.type == 'online') return [];
-    final status = _temperatureStatus;
+    final double dist = _forceProximity ? 5.0 : _distanceToTarget;
     IconData icon;
-    Color color = _temperatureColor.withOpacity(0.12);
-    if (status == "CONGELADO" || status == "FRÍO")
+    Color color = _temperatureColor.withValues(alpha: 0.12);
+    if (dist > 50) {
       icon = Icons.ac_unit;
-    else if (status == "CALIENTE" || status == "TIBIO")
+    } else if (dist > 10) {
       icon = Icons.local_fire_department;
-    else
+    } else {
       return [];
+    }
 
     return [
       Positioned(
@@ -646,18 +558,15 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
     final double currentDistance = _forceProximity ? 5.0 : _distanceToTarget;
     final bool showInput =
         currentDistance <= 25 || widget.scenario.type == 'online';
-    final bool isDarkMode = true /* always dark UI */;
+    const Color effectiveTextColor = Colors.white;
 
-    final bool shouldForceDark = isDarkMode ||
-        _temperatureStatus == "CONGELADO" ||
-        _temperatureStatus == "FRÍO" ||
-        _temperatureStatus == "¡AQUÍ ESTÁ!";
-
-    final Color effectiveTextColor =
-        shouldForceDark ? Colors.white : const Color(0xFF1A1A1D);
-
-    return WillPopScope(
-      onWillPop: _onWillPop,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldLeave = await _onWillPop();
+        if (shouldLeave && context.mounted) Navigator.of(context).pop();
+      },
       child: Scaffold(
         extendBodyBehindAppBar: true,
         appBar: AppBar(
@@ -674,18 +583,18 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppTheme.accentGold.withOpacity(0.05),
+                    color: AppTheme.accentGold.withValues(alpha: 0.05),
                     border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.2),
+                      color: AppTheme.accentGold.withValues(alpha: 0.2),
                       width: 1,
                     ),
                   ),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFF150826).withOpacity(0.4),
+                      color: const Color(0xFF150826).withValues(alpha: 0.4),
                       border: Border.all(
-                          color: AppTheme.accentGold.withOpacity(0.6),
+                          color: AppTheme.accentGold.withValues(alpha: 0.6),
                           width: 2),
                     ),
                     child: const Icon(Icons.arrow_back,
@@ -713,13 +622,11 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
             Positioned.fill(
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: shouldForceDark
-                      ? const LinearGradient(
+                  gradient: const LinearGradient(
                           colors: [AppTheme.dSurface0, AppTheme.dSurface1],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                        )
-                      : AppTheme.darkGradient,
+                        ),
                 ),
               ),
             ),
@@ -734,10 +641,9 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                 ),
               ),
             ),
-            if (shouldForceDark)
-              Positioned.fill(
+            Positioned.fill(
                 child: Container(
-                  color: Colors.black.withOpacity(0.35),
+                  color: Colors.black.withValues(alpha: 0.35),
                 ),
               ),
             Positioned.fill(
@@ -753,7 +659,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                         colors: [
                           Colors.transparent,
                           _temperatureColor
-                              .withOpacity(showInput ? 0.45 : 0.30),
+                              .withValues(alpha: showInput ? 0.45 : 0.30),
                         ],
                       ),
                     ),
@@ -777,10 +683,10 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                               child: Container(
                                 padding: const EdgeInsets.all(4),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.accentGold.withOpacity(0.05),
+                                  color: AppTheme.accentGold.withValues(alpha: 0.05),
                                   borderRadius: BorderRadius.circular(22),
                                   border: Border.all(
-                                    color: AppTheme.accentGold.withOpacity(0.2),
+                                    color: AppTheme.accentGold.withValues(alpha: 0.2),
                                     width: 1,
                                   ),
                                 ),
@@ -793,11 +699,11 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                       padding: const EdgeInsets.all(20),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFF150826)
-                                            .withOpacity(0.4),
+                                            .withValues(alpha: 0.4),
                                         borderRadius: BorderRadius.circular(18),
                                         border: Border.all(
                                             color: AppTheme.accentGold
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                             width: 2),
                                       ),
                                       child: Column(
@@ -808,9 +714,9 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                                   color: AppTheme.accentGold,
                                                   size: 20),
                                               const SizedBox(width: 8),
-                                              const Text(
-                                                "PISTA INICIAL",
-                                                style: TextStyle(
+                                              Text(
+                                                AppLocalizations.of(context)!.initialClueTitle,
+                                                style: const TextStyle(
                                                   color: AppTheme.accentGold,
                                                   fontWeight: FontWeight.bold,
                                                   letterSpacing: 1.2,
@@ -850,7 +756,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                       shadows: [
                                         Shadow(
                                             color: _temperatureColor
-                                                .withOpacity(0.9),
+                                                .withValues(alpha: 0.9),
                                             blurRadius: 40),
                                       ],
                                     ),
@@ -866,7 +772,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                     shadows: [
                                       Shadow(
                                           color: _temperatureColor
-                                              .withOpacity(0.9),
+                                              .withValues(alpha: 0.9),
                                           blurRadius: 25),
                                       Shadow(
                                           color: Colors.black, blurRadius: 10),
@@ -876,7 +782,7 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                 const SizedBox(height: 8),
                                 if (widget.scenario.type != 'online')
                                   Text(
-                                    "${currentDistance.toInt()}m del objetivo",
+                                    AppLocalizations.of(context)!.metersFromTarget(currentDistance.toInt().toString()),
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w900,
@@ -907,8 +813,8 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                       ),
                                       label: Text(
                                         _forceProximity
-                                            ? "RESTAURAR GPS REAL"
-                                            : "¿PROBLEMAS CON EL GPS? ESTOY AQUÍ",
+                                            ? AppLocalizations.of(context)!.restoreRealGps
+                                            : AppLocalizations.of(context)!.gpsIssuesPrompt,
                                         style: const TextStyle(
                                           color: Colors.white54,
                                           fontSize: 12,
@@ -927,9 +833,9 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                   ? Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        const Text(
-                                          "¡ESTÁS EN LA ZONA!",
-                                          style: TextStyle(
+                                        Text(
+                                          AppLocalizations.of(context)!.youAreInZone,
+                                          style: const TextStyle(
                                             color: AppTheme.successGreen,
                                             fontWeight: FontWeight.bold,
                                             fontSize: 22,
@@ -946,12 +852,12 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                           padding: const EdgeInsets.all(4),
                                           decoration: BoxDecoration(
                                             color: AppTheme.successGreen
-                                                .withOpacity(0.05),
+                                                .withValues(alpha: 0.05),
                                             borderRadius:
                                                 BorderRadius.circular(22),
                                             border: Border.all(
                                               color: AppTheme.successGreen
-                                                  .withOpacity(0.2),
+                                                  .withValues(alpha: 0.2),
                                               width: 1,
                                             ),
                                           ),
@@ -968,25 +874,25 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                                         horizontal: 20),
                                                 decoration: BoxDecoration(
                                                   color: const Color(0xFF150826)
-                                                      .withOpacity(0.4),
+                                                      .withValues(alpha: 0.4),
                                                   borderRadius:
                                                       BorderRadius.circular(18),
                                                   border: Border.all(
                                                       color: AppTheme
                                                           .successGreen
-                                                          .withOpacity(0.6),
+                                                          .withValues(alpha: 0.6),
                                                       width: 2),
                                                 ),
-                                                child: const Column(
+                                                child: Column(
                                                   children: [
-                                                    Icon(Icons.qr_code_scanner,
+                                                    const Icon(Icons.qr_code_scanner,
                                                         color: AppTheme
                                                             .successGreen,
                                                         size: 60),
-                                                    SizedBox(height: 10),
+                                                    const SizedBox(height: 10),
                                                     Text(
-                                                      "Escanea el QR del evento",
-                                                      style: TextStyle(
+                                                      AppLocalizations.of(context)!.scanEventQr,
+                                                      style: const TextStyle(
                                                           color: Colors.white,
                                                           fontSize: 14,
                                                           fontWeight:
@@ -1023,33 +929,30 @@ class _CodeFinderScreenState extends State<CodeFinderScreen>
                                                     builder: (_) =>
                                                         const QRScannerScreen()),
                                               );
-                                              if (scanned != null)
+                                              if (scanned != null) {
                                                 _handleScannedCode(scanned);
+                                              }
                                             },
                                             icon: const Icon(Icons.qr_code),
-                                            label: const Text("ESCANEAR AHORA",
+                                            label: Text(AppLocalizations.of(context)!.escanearAhora,
                                                 style: TextStyle(
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: 16)),
                                           ),
                                         ),
                                         const SizedBox(height: 12),
-                                        // DEV BYPASS: Only visible for admin role
                                         DevelopmentBypassButton(
-                                          onBypass: () => _handleScannedCode(
-                                              "DEV_SKIP_CODE"),
-                                          label: 'DEV: Saltar Código',
+                                          onBypass: _showSuccessDialog,
+                                          label: 'DEV: Skip Code',
                                         ),
                                       ],
                                     )
                                   : Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        // DEV BYPASS: Also available when not in zone (admin only)
                                         DevelopmentBypassButton(
-                                          onBypass: () => _handleScannedCode(
-                                              "DEV_SKIP_CODE"),
-                                          label: 'DEV: Saltar Código',
+                                          onBypass: _showSuccessDialog,
+                                          label: 'DEV: Skip Code',
                                         ),
                                       ],
                                     ),

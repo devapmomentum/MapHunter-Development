@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'effect_timer.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class FreezeEffect extends StatefulWidget {
   final DateTime? expiresAt;
@@ -31,7 +32,6 @@ class _FreezeEffectState extends State<FreezeEffect>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final isDarkMode = true /* always dark UI */;
     
     return Material(
       color: Colors.transparent,
@@ -41,8 +41,8 @@ class _FreezeEffectState extends State<FreezeEffect>
           decoration: BoxDecoration(
             gradient: RadialGradient(
               colors: [
-                Colors.blue.withOpacity(0.3),
-                Colors.blue.shade900.withOpacity(0.8)
+                Colors.blue.withValues(alpha: 0.3),
+                Colors.blue.shade900.withValues(alpha: 0.8)
               ],
               radius: 1.5,
             ),
@@ -65,11 +65,11 @@ class _FreezeEffectState extends State<FreezeEffect>
                         width: 2 + (index % 3).toDouble(),
                         height: 2 + (index % 3).toDouble(),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                                color: Colors.white.withOpacity(0.8),
+                                color: Colors.white.withValues(alpha: 0.8),
                                 blurRadius: 4),
                           ],
                         ),
@@ -127,12 +127,12 @@ class _FreezeEffectState extends State<FreezeEffect>
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.2),
+                          color: Colors.white.withValues(alpha: 0.2),
                           width: 2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.blueAccent.withOpacity(0.2),
+                            color: Colors.blueAccent.withValues(alpha: 0.2),
                             blurRadius: 20,
                             spreadRadius: 5,
                           ),
@@ -159,23 +159,23 @@ class _FreezeEffectState extends State<FreezeEffect>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 32, vertical: 16),
                       decoration: BoxDecoration(
-                        color: Colors.blue.shade900.withOpacity(0.5),
+                        color: Colors.blue.shade900.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                            color: Colors.blueAccent.withOpacity(0.3),
+                            color: Colors.blueAccent.withValues(alpha: 0.3),
                             width: 1.5),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.blue.withOpacity(0.3),
+                            color: Colors.blue.withValues(alpha: 0.3),
                             blurRadius: 20,
                             spreadRadius: 2,
                           ),
                         ],
                       ),
                       child: Text(
-                        "¡CONGELADO!",
+                        AppLocalizations.of(context)?.frozenEffectTitle.toUpperCase() ?? 'FROZEN!',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 34,
                           fontWeight: FontWeight.w900,
@@ -191,8 +191,8 @@ class _FreezeEffectState extends State<FreezeEffect>
                       const SizedBox(height: 48),
                       EffectTimer(
                         expiresAt: widget.expiresAt!,
-                        backgroundColor: Colors.blue.shade900.withOpacity(0.6),
-                        borderColor: Colors.blueAccent.withOpacity(0.5),
+                        backgroundColor: Colors.blue.shade900.withValues(alpha: 0.6),
+                        borderColor: Colors.blueAccent.withValues(alpha: 0.5),
                         iconColor: Colors.cyanAccent,
                         textColor: Colors.white,
                       ),
@@ -231,7 +231,7 @@ class _StaticSnowflake extends StatelessWidget {
       right: right,
       child: Icon(
         Icons.ac_unit_rounded,
-        color: Colors.white.withOpacity(opacity),
+        color: Colors.white.withValues(alpha: opacity),
         size: size,
       ),
     );

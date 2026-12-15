@@ -7,27 +7,19 @@ import '../../../core/theme/app_theme.dart';
 import '../providers/spectator_feed_provider.dart';
 import '../providers/game_provider.dart';
 import '../../auth/providers/player_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../providers/game_request_provider.dart'; // ADDED
 import '../../layouts/screens/home_screen.dart'; // ADDED
-import '../../auth/services/power_service.dart';
 import '../widgets/race_track_widget.dart';
-import '../models/race_view_data.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../mall/models/power_item.dart';
 import '../models/event.dart';
 import '../providers/power_effect_provider.dart';
 import '../../events/services/event_service.dart';
-import '../widgets/betting_modal.dart';
-import '../widgets/my_bets_modal.dart';
 import '../../../shared/widgets/coin_image.dart';
-import '../../auth/screens/avatar_selection_screen.dart';
-import '../widgets/spectator_participants_list.dart';
 import '../../../shared/models/player.dart';
 import '../../social/widgets/leaderboard_card.dart';
-import '../widgets/spectator_betting_pot_widget.dart'; // ADDED
-import '../widgets/my_bets_modal.dart';
-import '../services/betting_service.dart'; // ADDED
 import 'winner_celebration_screen.dart'; // ADDED: Podio redirect
 import '../../../shared/widgets/cyber_tutorial_overlay.dart';
 import '../../../shared/widgets/master_tutorial_content.dart';
@@ -87,10 +79,10 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           if (!mounted) return;
           debugPrint(
               '🚫 SpectatorMode: User is active player. Redirecting to HomeScreen...');
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('⚠️ Redirigiendo al modo Jugador...'),
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(AppLocalizations.of(context)!.redirectingToPlayerMode),
             backgroundColor: AppTheme.primaryPurple,
-            duration: Duration(seconds: 2),
+            duration: const Duration(seconds: 2),
           ));
 
           playerProvider.setSpectatorRole(false);
@@ -111,6 +103,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           });
 
           await Future.delayed(const Duration(milliseconds: 400));
+          if (!mounted) return;
 
           playerProvider.setSpectatorRole(false);
           Navigator.of(context).pushReplacement(MaterialPageRoute(
@@ -129,6 +122,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
 
       // Registrarse como espectador para habilitar compras/sabotajes
       await playerProvider.joinAsSpectator(widget.eventId);
+      if (!mounted) return;
 
       // Polling: detectar aprobaciones mientras está en modo espectador
       _approvalPollingTimer?.cancel();
@@ -163,6 +157,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
       final hasSeen = prefs.getBool('has_seen_tutorial_SPECTATOR') ?? false;
       if (hasSeen) return;
     }
+    if (!mounted) return;
 
     final steps =
         MasterTutorialContent.getStepsForSection('SPECTATOR', context);
@@ -203,6 +198,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           _isRedirectingToGame = true;
         });
         await Future.delayed(const Duration(milliseconds: 400));
+        if (!mounted) return;
 
         playerProvider.setSpectatorRole(false);
         Navigator.of(context).pushReplacement(
@@ -241,15 +237,15 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
             child: Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: accentColor.withOpacity(0.2),
+                color: accentColor.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
-                  color: accentColor.withOpacity(0.5),
+                  color: accentColor.withValues(alpha: 0.5),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: accentColor.withOpacity(0.15),
+                    color: accentColor.withValues(alpha: 0.15),
                     blurRadius: 30,
                   ),
                 ],
@@ -273,7 +269,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              accentColor.withOpacity(0.2),
+                              accentColor.withValues(alpha: 0.2),
                               Colors.transparent,
                             ],
                           ),
@@ -285,8 +281,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      const Text(
-                        '¿Salir del modo espectador?',
+                        Text(
+                          AppLocalizations.of(context)!.exitSpectatorTitle,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 20,
@@ -302,18 +298,18 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              accentColor.withOpacity(0.3),
+                              accentColor.withValues(alpha: 0.3),
                               accentColor,
-                              accentColor.withOpacity(0.3),
+                              accentColor.withValues(alpha: 0.3),
                             ],
                           ),
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        'Perderás la vista en tiempo real de la carrera.',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.exitSpectatorDesc,
+                        style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 14,
                           height: 1.4,
@@ -333,7 +329,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                             borderRadius: BorderRadius.circular(14),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFE33E5D).withOpacity(0.3),
+                                color: const Color(0xFFE33E5D).withValues(alpha: 0.3),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
                               ),
@@ -342,9 +338,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                           child: ElevatedButton.icon(
                             icon:
                                 const Icon(Icons.exit_to_app_rounded, size: 20),
-                            label: const Text(
-                              'SALIR',
-                              style: TextStyle(
+                            label: Text(
+                              AppLocalizations.of(context)!.exit,
+                              style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
                                 letterSpacing: 1,
@@ -370,9 +366,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                       TextButton(
                         onPressed: () => Navigator.pop(context),
                         child: Text(
-                          'Cancelar',
+                          AppLocalizations.of(context)!.cancel,
                           style: TextStyle(
-                            color: Colors.white70.withOpacity(0.5),
+                            color: Colors.white70.withValues(alpha: 0.5),
                             fontSize: 13,
                           ),
                         ),
@@ -425,18 +421,6 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
   void dispose() {
     _completionPollingTimer?.cancel();
     _approvalPollingTimer?.cancel();
-    // Restaurar rol de espectador al salir
-    // Usamos microtask para asegurar que se ejecute sin erores de contexto
-    Future.microtask(() {
-      try {
-        // Nota: Esto asume que el provider sigue vivo.
-        // Si se desmonta todo el árbol, el provider se limpia solo.
-        // Pero es buena práctica intentar limpiar el flag.
-        // Sin embargo, acceder a context en dispose es riesgoso.
-        // Lo dejamos así, ya que al logout o cambiar de pantalla el provider debería resetearse o no importar.
-        // Pero para seguridad, si Provider está arriba, lo intentamos.
-      } catch (_) {}
-    });
 
     // Fix 3.7: No llamar dispose() aqui. El PowerEffectManager global es gestionado
     // por el MultiProvider en main.dart y sobrevive la navegación.
@@ -449,7 +433,6 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
     final playerProvider = Provider.of<PlayerProvider>(context);
     final actualDarkMode = playerProvider.isDarkMode;
     // FORCED DARK: All UI elements always use dark cyberpunk styling
-    final isDarkMode = true;
 
     return ChangeNotifierProvider(
       create: (_) => SpectatorFeedProvider(widget.eventId),
@@ -470,13 +453,13 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
             // Semi-transparent overlay to ensure legibility of content
             Positioned.fill(
               child: Container(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
               ),
             ),
             if (_isRedirectingToGame)
               Positioned.fill(
                 child: Container(
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black.withValues(alpha: 0.6),
                   child: Center(
                     child: TweenAnimationBuilder<double>(
                       tween: Tween(begin: 0.92, end: 1.0),
@@ -502,14 +485,14 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.primaryPurple.withOpacity(0.25),
+                              color: AppTheme.primaryPurple.withValues(alpha: 0.25),
                               blurRadius: 18,
                             ),
                           ],
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: const [
+                          children: [
                             SizedBox(
                               width: 22,
                               height: 22,
@@ -521,7 +504,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                             SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                'Redirigiendo a la competencia: solicitud aprobada...',
+                                AppLocalizations.of(context)!.redirectingToGameApproved,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
@@ -548,14 +531,14 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
 
                 if (snapshot.hasError) {
                   return Center(
-                      child: Text('Error: ${snapshot.error}',
+                      child: Text('${AppLocalizations.of(context)!.serverError}: ${snapshot.error}',
                           style: const TextStyle(color: Colors.white)));
                 }
 
                 if (!snapshot.hasData) {
-                  return const Center(
-                      child: Text('Evento no encontrado',
-                          style: TextStyle(color: Colors.white)));
+                  return Center(
+                      child: Text(AppLocalizations.of(context)!.eventNotFound,
+                          style: const TextStyle(color: Colors.white)));
                 }
 
                 final event = snapshot.data!;
@@ -579,7 +562,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                       ),
                     );
                   });
-                  return const Scaffold(
+                  return Scaffold(
                     backgroundColor: Colors
                         .transparent, // Background visible during redirect
                     body: Center(
@@ -589,7 +572,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                           CircularProgressIndicator(color: Color(0xFFFFD700)),
                           SizedBox(height: 20),
                           Text(
-                            '🏆 Redirigiendo al podio...',
+                            '🏆 ${AppLocalizations.of(context)!.podiumSyncWait}',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,
@@ -678,13 +661,13 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                               flex: 4,
                               child: Container(
                                 decoration: BoxDecoration(
-                                  color: AppTheme.cardBg.withOpacity(0.9),
+                                  color: AppTheme.cardBg.withValues(alpha: 0.9),
                                   borderRadius: const BorderRadius.vertical(
                                     top: Radius.circular(30),
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.4),
+                                      color: Colors.black.withValues(alpha: 0.4),
                                       blurRadius: 20,
                                       offset: const Offset(0, -5),
                                     ),
@@ -729,113 +712,6 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
     );
   }
 
-  void _confirmExit() {
-    const Color currentRed = Color(0xFFE33E5D);
-    const Color cardBg = Color(0xFF151517);
-
-    showDialog<bool>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 40),
-        child: Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: currentRed.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: currentRed.withOpacity(0.5), width: 1),
-          ),
-          child: Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: cardBg,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: currentRed, width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: currentRed.withOpacity(0.1),
-                  blurRadius: 20,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: currentRed, width: 2),
-                  ),
-                  child: const Icon(
-                    Icons.warning_amber_rounded,
-                    color: currentRed,
-                    size: 32,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                const Text(
-                  '¿Salir del Modo Espectador?',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Si tienes apuestas activas, seguirán vigentes. '
-                  'Podrás volver a entrar en cualquier momento.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () => Navigator.pop(context, false),
-                        child: const Text(
-                          'CANCELAR',
-                          style: TextStyle(
-                              color: Colors.white54,
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () => Navigator.pop(context, true),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: currentRed,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text(
-                          'SALIR',
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ).then((shouldExit) {
-      if (shouldExit == true && mounted) {
-        Navigator.pop(context);
-      }
-    });
-  }
-
   Widget _buildVictoryBanner() {
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
@@ -852,7 +728,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.amber.withOpacity(0.5),
+                color: Colors.amber.withValues(alpha: 0.5),
                 blurRadius: 10,
                 offset: const Offset(0, 5),
               ),
@@ -863,9 +739,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
             children: [
               const Icon(Icons.emoji_events, color: Colors.white, size: 28),
               const SizedBox(width: 12),
-              const Text(
-                '¡JUEGO FINALIZADO!',
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.gameFinished,
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -895,14 +771,14 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
             Provider.of<PlayerProvider>(context, listen: false);
 
         if (gameProvider.isLoading) {
-          return const Center(
+          return Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 CircularProgressIndicator(color: AppTheme.accentGold),
                 SizedBox(height: 16),
                 Text(
-                  'Cargando...',
+                  AppLocalizations.of(context)!.loading,
                   style: TextStyle(color: Colors.white70, fontSize: 14),
                 ),
               ],
@@ -922,13 +798,13 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                 Icon(
                   Icons.hourglass_empty,
                   size: 60,
-                  color: Colors.white.withOpacity(0.3),
+                  color: Colors.white.withValues(alpha: 0.3),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Esperando que comience la carrera...',
+                  AppLocalizations.of(context)!.waitingRaceStart,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 16,
                   ),
                 ),
@@ -950,150 +826,11 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
     );
   }
 
-  void _showTutorialDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        child: Container(
-          padding: const EdgeInsets.all(2),
-          decoration: BoxDecoration(
-            color: AppTheme.secondaryPink.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AppTheme.secondaryPink.withOpacity(0.2)),
-          ),
-          child: Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: const Color(0xFF0D0D14),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                  color: AppTheme.secondaryPink.withOpacity(0.5), width: 1.5),
-            ),
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: AppTheme.secondaryPink.withOpacity(0.15),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: AppTheme.secondaryPink.withOpacity(0.3)),
-                        ),
-                        child: const Icon(Icons.visibility,
-                            color: AppTheme.secondaryPink, size: 20),
-                      ),
-                      const SizedBox(width: 12),
-                      const Text(
-                        'MODO ESPECTADOR',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w900,
-                          fontFamily: 'Orbitron',
-                          fontSize: 14,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  _buildTutorialSection(
-                    '👁️ ¿Qué es el Modo Espectador?',
-                    'Observa la carrera en tiempo real sin participar. '
-                        'Podrás ver el progreso de cada jugador, las pistas resueltas '
-                        'y los eventos que ocurren durante el juego.',
-                  ),
-                  const SizedBox(height: 16),
-                  _buildTutorialSection(
-                    '⚡ Poderes y Sabotajes',
-                    'Compra poderes en la Tienda usando tréboles. '
-                        'Usa tus poderes para sabotear jugadores (congelar, difuminar, etc.) '
-                        'o enviar ayuda (escudos, invisibilidad). '
-                        'Toca un poder de tu inventario para usarlo.',
-                  ),
-                  const SizedBox(height: 16),
-                  /* 🎰 Apuestas (OCULTO TEMPORALMENTE)
-                  _buildTutorialSection(
-                    '🎰 Apuestas',
-                    'Apuesta 100 tréboles por el jugador que crees que ganará la carrera. '
-                        'Si tu jugador gana, ¡recibirás el doble de tu apuesta! '
-                        'Las apuestas se realizan con tréboles (moneda premium).',
-                  ),
-                  const SizedBox(height: 16),
-                  */
-                  _buildTutorialSection(
-                    '💰 Moneda del Juego',
-                    'Los tréboles son la moneda del juego. '
-                        'Puedes recargarlos desde la Wallet. '
-                        'Úsalos para comprar poderes y apostar.',
-                  ),
-                  const SizedBox(height: 24),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () => Navigator.pop(context),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppTheme.secondaryPink,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                      child: const Text(
-                        'ENTENDIDO',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'Orbitron',
-                          letterSpacing: 1.0,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTutorialSection(String title, String description) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            color: AppTheme.secondaryPink,
-            fontWeight: FontWeight.bold,
-            fontSize: 13,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          description,
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 12,
-            height: 1.4,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildTabSelector() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.3),
+        color: Colors.black.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(15),
       ),
       child: Row(
@@ -1101,7 +838,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           Expanded(
             child: _buildTab(
               icon: Icons.notifications_active,
-              label: 'Actividad',
+              label: AppLocalizations.of(context)!.activityTab,
               isSelected: _selectedTab == 0,
               onTap: () => setState(() => _selectedTab = 0),
             ),
@@ -1109,7 +846,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           Expanded(
             child: _buildTab(
               icon: Icons.list_alt,
-              label: 'Ranking',
+              label: AppLocalizations.of(context)!.rankingTab,
               isSelected: _selectedTab == 1,
               onTap: () => setState(() => _selectedTab = 1),
             ),
@@ -1117,7 +854,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           Expanded(
             child: _buildTab(
               icon: Icons.shopping_bag,
-              label: 'Tienda',
+              label: AppLocalizations.of(context)!.storeTab,
               isSelected: _selectedTab == 2,
               onTap: () => setState(() => _selectedTab = 2),
             ),
@@ -1180,8 +917,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
         // Excluir blur_screen del inventario de espectador (AoE no permitido)
         final inventoryMap = <String, int>{};
         for (var slug in inventoryList) {
-          if (slug == 'blur_screen')
+          if (slug == 'blur_screen') {
             continue; // Espectadores no pueden usar blur_screen
+          }
           inventoryMap[slug] = (inventoryMap[slug] ?? 0) + 1;
         }
         if (inventoryMap.isEmpty) return const SizedBox.shrink();
@@ -1189,11 +927,11 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.only(left: 20, top: 10),
+            Padding(
+              padding: const EdgeInsets.only(left: 20, top: 10),
               child: Text(
-                'MIS PODERES (Toca para usar)',
-                style: TextStyle(
+                AppLocalizations.of(context)!.myPowersTitle,
+                style: const TextStyle(
                   color: AppTheme.accentGold,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -1219,13 +957,13 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                       margin: const EdgeInsets.only(right: 8),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
-                        color: AppTheme.secondaryPink.withOpacity(0.2),
+                        color: AppTheme.secondaryPink.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                            color: AppTheme.secondaryPink.withOpacity(0.4)),
+                            color: AppTheme.secondaryPink.withValues(alpha: 0.4)),
                         boxShadow: [
                           BoxShadow(
-                            color: AppTheme.secondaryPink.withOpacity(0.1),
+                            color: AppTheme.secondaryPink.withValues(alpha: 0.1),
                             blurRadius: 4,
                             offset: const Offset(0, 2),
                           ),
@@ -1282,8 +1020,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           builder: (context, gameProvider, child) {
             final activePowers = gameProvider.activePowerEffects;
             final players = gameProvider.leaderboard.where((p) {
-              if (p.gamePlayerId == null || p.gamePlayerId!.isEmpty)
+              if (p.gamePlayerId == null || p.gamePlayerId!.isEmpty) {
                 return false;
+              }
 
               // Invisibility Check - Don't show invisible targets for ATTACKS
               if (!isDefense && p.isInvisible) return false;
@@ -1327,8 +1066,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                       color: isDefense
-                          ? Colors.greenAccent.withOpacity(0.5)
-                          : Colors.redAccent.withOpacity(0.5),
+                          ? Colors.greenAccent.withValues(alpha: 0.5)
+                          : Colors.redAccent.withValues(alpha: 0.5),
                       width: 2),
                 ),
                 child: Column(
@@ -1340,7 +1079,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      isDefense ? 'ENVIAR AYUDA' : 'SABOTEAR JUGADOR',
+                      isDefense ? AppLocalizations.of(context)!.sendHelpTitle : AppLocalizations.of(context)!.sabotagePlayerTitle,
                       style: TextStyle(
                         color:
                             isDefense ? Colors.greenAccent : Colors.redAccent,
@@ -1353,8 +1092,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                     const SizedBox(height: 8),
                     Text(
                       isDefense
-                          ? 'Elige un aliado para enviar ${_getPowerName(powerSlug)}'
-                          : 'Elige una víctima para ${_getPowerName(powerSlug)}',
+                          ? AppLocalizations.of(context)!.chooseAllyToHelp(_getPowerName(powerSlug))
+                          : AppLocalizations.of(context)!.chooseVictimToSabotage(_getPowerName(powerSlug)),
                       style:
                           const TextStyle(color: Colors.white70, fontSize: 14),
                       textAlign: TextAlign.center,
@@ -1363,10 +1102,10 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                     SizedBox(
                       height: 250,
                       child: players.isEmpty
-                          ? const Center(
+                          ? Center(
                               child: Text(
-                                'No hay jugadores disponibles',
-                                style: TextStyle(color: Colors.white54),
+                                AppLocalizations.of(context)!.noPlayersAvailable,
+                                style: const TextStyle(color: Colors.white54),
                               ),
                             )
                           : ListView.builder(
@@ -1376,15 +1115,15 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                                 return Container(
                                   margin: const EdgeInsets.only(bottom: 8),
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.05),
+                                    color: Colors.white.withValues(alpha: 0.05),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
-                                        color: Colors.white.withOpacity(0.1)),
+                                        color: Colors.white.withValues(alpha: 0.1)),
                                   ),
                                   child: ListTile(
                                     leading: CircleAvatar(
                                       backgroundColor:
-                                          Colors.redAccent.withOpacity(0.2),
+                                          Colors.redAccent.withValues(alpha: 0.2),
                                       backgroundImage:
                                           player.avatarUrl.isNotEmpty
                                               ? NetworkImage(player.avatarUrl)
@@ -1417,8 +1156,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                     const SizedBox(height: 16),
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Cancelar',
-                          style: TextStyle(color: Colors.white54)),
+                      child: Text(
+                        AppLocalizations.of(context)!.cancel,
+                      ),
                     ),
                   ],
                 ),
@@ -1446,14 +1186,14 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
         if (result == PowerUseResult.gifted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('🎁 ¡Regalo enviado a $targetName!'),
+              content: Text(AppLocalizations.of(context)!.giftSentTo(targetName)),
               backgroundColor: Colors.green,
             ),
           );
         } else if (result == PowerUseResult.blocked) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('🛡️ ¡Ataque bloqueado por escudo!'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.attackBlockedByShield),
               backgroundColor: Colors.orange,
             ),
           );
@@ -1461,20 +1201,20 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                  '¡Has saboteado a $targetName con ${_getPowerName(powerSlug)}!'),
+                  AppLocalizations.of(context)!.sabotagedPlayerWith(targetName, _getPowerName(powerSlug))),
               backgroundColor: Colors.green,
             ),
           );
         } else if (result == PowerUseResult.reflected) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('¡El ataque a $targetName fue reflejado!'),
+              content: Text(AppLocalizations.of(context)!.attackReflected(targetName)),
               backgroundColor: Colors.orange,
             ),
           );
         } else {
           final errorMsg =
-              playerProvider.lastPowerError ?? 'Error al usar el poder';
+              playerProvider.lastPowerError ?? AppLocalizations.of(context)!.powerError;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(errorMsg),
@@ -1487,7 +1227,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
+            content: Text(AppLocalizations.of(context)!.unexpectedError(e.toString())),
             backgroundColor: Colors.red,
           ),
         );
@@ -1501,9 +1241,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'ACTIVIDAD EN VIVO',
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.liveActivity,
+            style: const TextStyle(
               color: AppTheme.accentGold,
               fontWeight: FontWeight.bold,
               fontSize: 12,
@@ -1522,12 +1262,12 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         Icon(
                           Icons.history,
                           size: 40,
-                          color: Colors.white.withOpacity(0.1),
+                          color: Colors.white.withValues(alpha: 0.1),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
-                          'Esperando actividad...',
-                          style: TextStyle(color: Colors.white24, fontSize: 12),
+                        Text(
+                          AppLocalizations.of(context)!.waitingActivity,
+                          style: const TextStyle(color: Colors.white24, fontSize: 12),
                         ),
                       ],
                     ),
@@ -1556,9 +1296,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -1566,7 +1306,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
             width: 32,
             height: 32,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.2),
+              color: color.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
             child: Center(
@@ -1673,8 +1413,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                             const Icon(Icons.leaderboard,
                                 color: AppTheme.accentGold, size: 18),
                             const SizedBox(width: 6),
-                            const Text(
-                              'RANKING',
+                            Text(
+                              AppLocalizations.of(context)!.rankingHeader,
                               style: TextStyle(
                                 color: AppTheme.accentGold,
                                 fontWeight: FontWeight.bold,
@@ -1700,7 +1440,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                                       horizontal: 12, vertical: 0),
                                   minimumSize: const Size(0, 32),
                                 ),
-                                child: const Text('Apostar',
+                                child: Text(AppLocalizations.of(context)!.bet,
                                     style: TextStyle(fontSize: 11)),
                               )
                             else
@@ -1714,8 +1454,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                                 ),
                                 child: Text(
                                   event.status == 'active'
-                                      ? 'En Curso'
-                                      : event.status == 'pending' ? 'Pendiente' : 'Finalizado',
+                                      ? AppLocalizations.of(context)!.inProgress
+                                      : event.status == 'pending' ? AppLocalizations.of(context)!.pending : AppLocalizations.of(context)!.finished,
                                   style: const TextStyle(
                                       color: Colors.white54, fontSize: 11),
                                 ),
@@ -1734,7 +1474,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                                     horizontal: 10, vertical: 0),
                                 minimumSize: const Size(0, 32),
                               ),
-                              child: const Text('Mis Apuestas',
+                              child: Text(AppLocalizations.of(context)!.myBets,
                                   style: TextStyle(fontSize: 11)),
                             ),
                             */
@@ -1779,7 +1519,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         margin: const EdgeInsets.only(bottom: 24),
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.05),
+                          color: Colors.white.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: SizedBox(
@@ -1828,8 +1568,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   hasScrollBody: false,
                   child: Center(
                     child: Text(
-                      'No hay jugadores activos',
-                      style: TextStyle(color: Colors.white.withOpacity(0.5)),
+                      AppLocalizations.of(context)!.noActivePlayers,
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                     ),
                   ),
                 )
@@ -1857,104 +1597,6 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
     );
   }
 
-  void _showBetDialog() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => BettingModal(
-        eventId: widget.eventId,
-      ),
-    );
-  }
-
-  void _showMyBetsDialog(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => MyBetsModal(eventId: widget.eventId),
-    );
-  }
-
-  Widget _buildUserWinningsSection(String eventId) {
-    return FutureBuilder<Map<String, dynamic>>(
-      future: _getUserWinnings(eventId),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) return const SizedBox();
-        final data = snapshot.data!;
-        final won = data['won'] as bool;
-        final amount = data['amount'] as int;
-
-        if (amount == 0 && !won)
-          return const SizedBox(); // No bets or lost without specific message? Or show lost?
-
-        return Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: won
-                ? AppTheme.dGoldMain.withOpacity(0.2)
-                : Colors.red.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-                color: won ? AppTheme.dGoldMain : Colors.red.withOpacity(0.5)),
-          ),
-          child: Column(
-            children: [
-              Text(
-                won ? "¡FELICIDADES!" : "Resultados",
-                style: TextStyle(
-                  color: won ? AppTheme.dGoldMain : Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  fontFamily: 'Orbitron',
-                ),
-              ),
-              const SizedBox(height: 8),
-              if (won)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      "Has ganado ",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      "$amount ",
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const CoinImage(size: 24),
-                  ],
-                )
-              else
-                const Text(
-                  "No obtuviste premios en este evento.",
-                  style: TextStyle(color: Colors.white70),
-                ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Future<Map<String, dynamic>> _getUserWinnings(String eventId) async {
-    final playerProvider = Provider.of<PlayerProvider>(context, listen: false);
-    final userId = playerProvider.currentPlayer?.userId;
-    if (userId == null) return {'won': false, 'amount': 0};
-    final bettingService = BettingService(Supabase.instance.client);
-    return bettingService.getUserEventWinnings(eventId, userId);
-  }
-
   Widget _buildStoreView() {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -1966,8 +1608,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
               const Icon(Icons.shopping_bag,
                   color: AppTheme.accentGold, size: 20),
               const SizedBox(width: 8),
-              const Text(
-                'TIENDA DE PODERES',
+              Text(
+                AppLocalizations.of(context)!.powerStore,
                 style: TextStyle(
                   color: AppTheme.accentGold,
                   fontWeight: FontWeight.bold,
@@ -2021,8 +1663,8 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                 if (powers.isEmpty) {
                   return Center(
                     child: Text(
-                      'No hay poderes disponibles',
-                      style: TextStyle(color: Colors.white.withOpacity(0.5)),
+                      AppLocalizations.of(context)!.noPowersAvailable,
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                     ),
                   );
                 }
@@ -2071,15 +1713,15 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
     final bool isMaxed = owned >= _maxPowerQuantity;
     final Color borderColor = isMaxed
         ? Colors.grey.shade700
-        : AppTheme.secondaryPink.withOpacity(0.4);
+        : AppTheme.secondaryPink.withValues(alpha: 0.4);
     final List<Color> gradientColors = isMaxed
         ? [
-            Colors.grey.shade900.withOpacity(0.4),
-            const Color(0xFF0D0D14).withOpacity(0.8)
+            Colors.grey.shade900.withValues(alpha: 0.4),
+            const Color(0xFF0D0D14).withValues(alpha: 0.8)
           ]
         : [
-            AppTheme.secondaryPink.withOpacity(0.2),
-            const Color(0xFF0D0D14).withOpacity(0.6)
+            AppTheme.secondaryPink.withValues(alpha: 0.2),
+            const Color(0xFF0D0D14).withValues(alpha: 0.6)
           ];
 
     return Container(
@@ -2112,7 +1754,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                     decoration: BoxDecoration(
                       color: isMaxed
                           ? Colors.grey.shade700
-                          : AppTheme.primaryPurple.withOpacity(0.85),
+                          : AppTheme.primaryPurple.withValues(alpha: 0.85),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -2163,9 +1805,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: Colors.grey.shade600),
                         ),
-                        child: const Text(
-                          'MÁXIMO',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.maxLimitReached,
+                          style: const TextStyle(
                             color: Colors.white38,
                             fontWeight: FontWeight.bold,
                             fontSize: 11,
@@ -2177,7 +1819,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
-                          color: AppTheme.accentGold.withOpacity(0.2),
+                          color: AppTheme.accentGold.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: AppTheme.accentGold),
                         ),
@@ -2187,7 +1829,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                             const CoinImage(size: 14),
                             const SizedBox(width: 4),
                             Text(
-                              '${power.cost}',
+                              AppLocalizations.of(context)!.cloversPrice(power.cost),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -2227,7 +1869,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
             ),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-                color: AppTheme.accentGold.withOpacity(0.5), width: 2),
+                color: AppTheme.accentGold.withValues(alpha: 0.5), width: 2),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -2238,7 +1880,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                '¿Comprar ${power.name}?',
+                AppLocalizations.of(context)!.buyPowerConfirm(power.name),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -2253,7 +1895,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   const CoinImage(size: 18),
                   const SizedBox(width: 6),
                   Text(
-                    '${power.cost} tréboles',
+                    AppLocalizations.of(context)!.cloversPrice(power.cost),
                     style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 18,
@@ -2268,7 +1910,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Tu saldo: $currentClovers ',
+                    AppLocalizations.of(context)!.yourBalanceLabel(currentClovers),
                     style: TextStyle(
                       color: canAfford ? Colors.white54 : Colors.redAccent,
                       fontSize: 13,
@@ -2283,28 +1925,27 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.amber.withOpacity(0.1),
+                  color: Colors.amber.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.amber.withOpacity(0.3)),
+                  border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.info_outline, color: Colors.amber, size: 14),
                     SizedBox(width: 6),
                     Text(
-                      'Los tréboles son moneda premium',
-                      style: TextStyle(color: Colors.amber, fontSize: 11),
+                      AppLocalizations.of(context)!.premiumCurrencyDisclaimer,
+                      style: const TextStyle(color: Colors.amber, fontSize: 11),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
               if (!canAfford)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(
-                    'Tréboles insuficientes. Recarga en la tienda.',
+                    AppLocalizations.of(context)!.insufficientCloversStoreMsg,
                     style: TextStyle(
                         color: Colors.redAccent.shade100, fontSize: 12),
                     textAlign: TextAlign.center,
@@ -2319,7 +1960,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         side: const BorderSide(color: Colors.white54),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
-                      child: const Text('Cancelar'),
+                      child: Text(AppLocalizations.of(context)!.cancelButton),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -2339,7 +1980,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
                       child: Text(
-                        canAfford ? 'Confirmar Compra' : 'Sin Saldo',
+                        canAfford
+                            ? AppLocalizations.of(context)!.confirmPurchaseButton
+                            : AppLocalizations.of(context)!.noBalanceButton,
                         style: TextStyle(
                           color: canAfford ? Colors.black : Colors.white38,
                           fontWeight: FontWeight.bold,
@@ -2369,7 +2012,7 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                'Límite alcanzado: máximo $_maxPowerQuantity $powerName por evento.'),
+                AppLocalizations.of(context)!.limitReachedMsg(_maxPowerQuantity.toString(), powerName)),
             backgroundColor: Colors.orange.shade800,
           ),
         );
@@ -2379,9 +2022,9 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
 
     if (currentClovers < price) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content:
-              Text('No tienes tréboles suficientes. Recarga en la tienda.'),
+              Text(AppLocalizations.of(context)!.notEnoughCloves),
           backgroundColor: Colors.red,
         ),
       );
@@ -2403,20 +2046,20 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
               children: [
                 const CoinImage(size: 16),
                 const SizedBox(width: 8),
-                Text('¡$powerName comprado con $price tréboles!'),
+                Text(AppLocalizations.of(context)!.purchaseSuccessMsg(powerName, price.toString())),
               ],
             ),
             backgroundColor: Colors.green,
           ),
         );
       } else if (mounted) {
-        throw 'La transacción no pudo completarse';
+        throw AppLocalizations.of(context)!.transactionFailedError;
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error al comprar: $e'),
+            content: Text(AppLocalizations.of(context)!.unexpectedError(e.toString())),
             backgroundColor: Colors.red,
           ),
         );
@@ -2463,23 +2106,24 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
   }
 
   String _getPowerName(String slug) {
+    final l10n = AppLocalizations.of(context)!;
     switch (slug) {
       case 'freeze':
-        return 'Congelar';
+        return l10n.powerFreeze;
       case 'shield':
-        return 'Escudo';
+        return l10n.powerShield;
       case 'invisibility':
-        return 'Invisible';
+        return l10n.powerInvisibility;
       case 'life_steal':
-        return 'Robar Vida';
+        return l10n.powerLifeSteal;
       case 'blur_screen':
-        return 'Difuminar';
+        return l10n.powerBlurScreen;
       case 'return':
-        return 'Retornar';
+        return l10n.powerReturn;
       case 'black_screen':
-        return 'Pantalla Negra';
+        return l10n.powerBlackScreen;
       case 'extra_life':
-        return 'Vida Extra';
+        return l10n.powerExtraLife;
       default:
         return slug;
     }
@@ -2566,14 +2210,14 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                color.withOpacity(0.45),
-                color.withOpacity(0.12),
+                color.withValues(alpha: 0.45),
+                color.withValues(alpha: 0.12),
               ],
             ),
             border: Border(
               top: BorderSide(color: color, width: 2),
-              left: BorderSide(color: color.withOpacity(0.3), width: 0.5),
-              right: BorderSide(color: color.withOpacity(0.3), width: 0.5),
+              left: BorderSide(color: color.withValues(alpha: 0.3), width: 0.5),
+              right: BorderSide(color: color.withValues(alpha: 0.3), width: 0.5),
             ),
           ),
           child: Align(
@@ -2586,10 +2230,10 @@ class _SpectatorModeScreenState extends State<SpectatorModeScreen> {
                   fontSize: 56,
                   fontWeight: FontWeight.w900,
                   height: 0.8,
-                  color: color.withOpacity(0.7),
+                  color: color.withValues(alpha: 0.7),
                   shadows: [
                     Shadow(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: 0.5),
                       blurRadius: 4,
                     ),
                   ],
@@ -2615,12 +2259,12 @@ class _LaurelWreathPainter extends CustomPainter {
     final radius = (size.width / 2) - 2;
 
     final stemPaint = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.8;
 
     final leafPaint = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.fill;
 
     // Draw U-shaped stem arc (open at the top) - brought closer to avatar
@@ -2706,21 +2350,21 @@ class CyberRingButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             width: 1.0,
           ),
         ),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             border: Border.all(
-              color: color.withOpacity(0.6),
+              color: color.withValues(alpha: 0.6),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 blurRadius: 8,
               ),
             ],

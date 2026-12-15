@@ -10,6 +10,7 @@ import 'game_over_overlay.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ChronologicalOrderMinigame extends StatefulWidget {
   final Clue clue;
@@ -41,7 +42,11 @@ class HistoricalEvent {
     );
   }
 
-  String get yearLabel => year < 0 ? '${year.abs()} a.C.' : '$year d.C.';
+  String get yearLabel => year < 0 
+    ? AppLocalizations.of(_staticContext!)!.ancientLabel(year.abs().toString()) 
+    : AppLocalizations.of(_staticContext!)!.currentEraLabel(year.toString());
+    
+  static BuildContext? _staticContext; // Global context hack for model getter localization (not ideal but works for this simple case)
 }
 
 class _ChronologicalOrderMinigameState
@@ -65,28 +70,54 @@ class _ChronologicalOrderMinigameState
   Timer? _gameTimer;
 
   // Rich Fallback Repository
-  final List<HistoricalEvent> _fallbackEvents = [
-    HistoricalEvent("Invención de la Rueda", -3500, "Mesopotamia"),
-    HistoricalEvent("Pirámides de Giza", -2560, "Egipto"),
-    HistoricalEvent("Caída de Constantinopla", 1453, "Fin del Imperio Bizantino"),
-    HistoricalEvent("Descubrimiento de América", 1492, "Cristóbal Colón"),
-    HistoricalEvent("Invención de la Imprenta", 1440, "Johannes Gutenberg"),
-    HistoricalEvent("Revolución Francesa", 1789, "París"),
-    HistoricalEvent("Primer Vuelo Wright", 1903, "Kitty Hawk"),
-    HistoricalEvent("Llegada a la Luna", 1969, "Apolo 11"),
-    HistoricalEvent("Primer iPhone", 2007, "Apple"),
-    HistoricalEvent("Caída Muro de Berlín", 1989, "Alemania"),
-    HistoricalEvent("Hundimiento del Titanic", 1912, "Atlántico Norte"),
-    HistoricalEvent("Fin 2da Guerra Mundial", 1945, "Rendición de Japón"),
-    HistoricalEvent("Transplante Corazón", 1967, "Christian Barnard"),
-    HistoricalEvent("Windows 95", 1995, "Microsoft"),
-    HistoricalEvent("Ataques 11 de Septiembre", 2001, "Torres Gemelas"),
-    HistoricalEvent("Guerra Civil EE.UU.", 1861, "Conflicto Norte-Sur"),
-    HistoricalEvent("Publicación Evolución", 1859, "Charles Darwin"),
-    HistoricalEvent("Invención Teléfono", 1876, "Graham Bell"),
-    HistoricalEvent("Bombilla Eléctrica", 1879, "Thomas Edison"),
-    HistoricalEvent("Sputnik 1", 1957, "Era Espacial"),
-  ];
+  List<HistoricalEvent> _getFallbackEvents(String locale) {
+    if (locale == 'en') {
+      return [
+        HistoricalEvent("Invention of the Wheel", -3500, "Mesopotamia"),
+        HistoricalEvent("Pyramids of Giza", -2560, "Egypt"),
+        HistoricalEvent("Fall of Constantinople", 1453, "End of Byzantine Empire"),
+        HistoricalEvent("Discovery of America", 1492, "Christopher Columbus"),
+        HistoricalEvent("Invention of the Printing Press", 1440, "Johannes Gutenberg"),
+        HistoricalEvent("French Revolution", 1789, "Paris"),
+        HistoricalEvent("Wright Brothers First Flight", 1903, "Kitty Hawk"),
+        HistoricalEvent("Moon Landing", 1969, "Apollo 11"),
+        HistoricalEvent("First iPhone", 2007, "Apple"),
+        HistoricalEvent("Fall of the Berlin Wall", 1989, "Germany"),
+        HistoricalEvent("Sinking of the Titanic", 1912, "North Atlantic"),
+        HistoricalEvent("End of World War II", 1945, "Japan's Surrender"),
+        HistoricalEvent("First Heart Transplant", 1967, "Christiaan Barnard"),
+        HistoricalEvent("Windows 95", 1995, "Microsoft"),
+        HistoricalEvent("September 11 Attacks", 2001, "Twin Towers"),
+        HistoricalEvent("U.S. Civil War", 1861, "North-South Conflict"),
+        HistoricalEvent("Publication of Evolution", 1859, "Charles Darwin"),
+        HistoricalEvent("Invention of the Telephone", 1876, "Alexander Graham Bell"),
+        HistoricalEvent("Electric Light Bulb", 1879, "Thomas Edison"),
+        HistoricalEvent("Sputnik 1", 1957, "Space Age"),
+      ];
+    }
+    return [
+      HistoricalEvent("Invención de la Rueda", -3500, "Mesopotamia"),
+      HistoricalEvent("Pirámides de Giza", -2560, "Egipto"),
+      HistoricalEvent("Caída de Constantinopla", 1453, "Fin del Imperio Bizantino"),
+      HistoricalEvent("Descubrimiento de América", 1492, "Cristóbal Colón"),
+      HistoricalEvent("Invención de la Imprenta", 1440, "Johannes Gutenberg"),
+      HistoricalEvent("Revolución Francesa", 1789, "París"),
+      HistoricalEvent("Primer Vuelo Wright", 1903, "Kitty Hawk"),
+      HistoricalEvent("Llegada a la Luna", 1969, "Apolo 11"),
+      HistoricalEvent("Primer iPhone", 2007, "Apple"),
+      HistoricalEvent("Caída Muro de Berlín", 1989, "Alemania"),
+      HistoricalEvent("Hundimiento del Titanic", 1912, "Atlántico Norte"),
+      HistoricalEvent("Fin 2da Guerra Mundial", 1945, "Rendición de Japón"),
+      HistoricalEvent("Transplante Corazón", 1967, "Christian Barnard"),
+      HistoricalEvent("Windows 95", 1995, "Microsoft"),
+      HistoricalEvent("Ataques 11 de Septiembre", 2001, "Torres Gemelas"),
+      HistoricalEvent("Guerra Civil EE.UU.", 1861, "Conflicto Norte-Sur"),
+      HistoricalEvent("Publicación Evolución", 1859, "Charles Darwin"),
+      HistoricalEvent("Invención Teléfono", 1876, "Graham Bell"),
+      HistoricalEvent("Bombilla Eléctrica", 1879, "Thomas Edison"),
+      HistoricalEvent("Sputnik 1", 1957, "Era Espacial"),
+    ];
+  }
 
   @override
   void initState() {
@@ -97,10 +128,8 @@ class _ChronologicalOrderMinigameState
   Future<void> _loadDataAndStart() async {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     
-    // Fetch data if not loaded
-    if (gameProvider.minigameChronologicalEvents.isEmpty) {
-      await gameProvider.loadMinigameData();
-    }
+    final locale = Localizations.localeOf(context).languageCode;
+    await gameProvider.loadMinigameData(locale: locale);
     
     if (mounted) {
       _startGame();
@@ -132,7 +161,7 @@ class _ChronologicalOrderMinigameState
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "Se acabó el tiempo.");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -147,7 +176,7 @@ class _ChronologicalOrderMinigameState
           .map((m) => HistoricalEvent.fromMap(m))
           .toList();
     } else {
-      source = List.from(_fallbackEvents);
+      source = _getFallbackEvents(Localizations.localeOf(context).languageCode);
     }
 
     source.shuffle();
@@ -215,7 +244,7 @@ class _ChronologicalOrderMinigameState
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "Orden incorrecto.\n\n$correctionText",
+            reason: "${AppLocalizations.of(context)!.wrongOrder}\n\n$correctionText",
             lives: newLives);
       } else {
         showDialog(
@@ -223,13 +252,13 @@ class _ChronologicalOrderMinigameState
           barrierDismissible: false,
           builder: (context) => AlertDialog(
             backgroundColor: AppTheme.surfaceDark,
-            title: const Text("ORDEN INCORRECTO",
-                style: TextStyle(color: AppTheme.dangerRed)),
+            title: Text(AppLocalizations.of(context)!.wrongOrder,
+                style: const TextStyle(color: AppTheme.dangerRed)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("El orden correcto era:",
-                    style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.correctOrderWas,
+                    style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 12),
                 Text(correctionText,
                     textAlign: TextAlign.center,
@@ -246,8 +275,8 @@ class _ChronologicalOrderMinigameState
                   _generateRound();
                   _startTimer();
                 },
-                child: const Text("REINTENTAR",
-                    style: TextStyle(color: AppTheme.accentGold)),
+                child: Text(AppLocalizations.of(context)!.tryAgainTitle,
+                    style: const TextStyle(color: AppTheme.accentGold)),
               ),
             ],
           ),
@@ -273,8 +302,8 @@ class _ChronologicalOrderMinigameState
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = currentLives <= 0 ? "GAME OVER" : "INTENTA DE NUEVO";
-        _overlayMessage = reason ?? "Orden incorrecto";
+        _overlayTitle = currentLives <= 0 ? AppLocalizations.of(context)!.gameOverTitle : AppLocalizations.of(context)!.tryAgainTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.wrongOrder;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -293,6 +322,7 @@ class _ChronologicalOrderMinigameState
 
   @override
   Widget build(BuildContext context) {
+    HistoricalEvent._staticContext = context;
     return Stack(
       children: [
         Column(
@@ -321,7 +351,7 @@ class _ChronologicalOrderMinigameState
                               fontWeight: FontWeight.bold)),
                     ],
                   ),
-                  const Text("ORDENA LOS EVENTOS",
+                  Text(AppLocalizations.of(context)!.orderEventsTitle,
                       style: TextStyle(
                           color: Colors.white70,
                           fontSize: 12,
@@ -331,13 +361,10 @@ class _ChronologicalOrderMinigameState
             ),
 
             const SizedBox(height: 5),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Text(
-                "Selecciona dos tarjetas para intercambiar su posición.\nEl más antiguo debe ir arriba.",
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white60, fontSize: 13),
-              ),
+            Text(
+              AppLocalizations.of(context)!.orderEventsInstructions,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white60, fontSize: 13),
             ),
 
             const SizedBox(height: 15),
@@ -361,7 +388,7 @@ class _ChronologicalOrderMinigameState
                         gradient: isSelected
                             ? LinearGradient(colors: [
                                 AppTheme.primaryPurple,
-                                AppTheme.primaryPurple.withOpacity(0.7)
+                                AppTheme.primaryPurple.withValues(alpha: 0.7)
                               ])
                             : const LinearGradient(colors: [
                                 Color(0xFF2C3E50),
@@ -371,7 +398,7 @@ class _ChronologicalOrderMinigameState
                         boxShadow: isSelected
                             ? [
                                 BoxShadow(
-                                    color: AppTheme.accentGold.withOpacity(0.3),
+                                    color: AppTheme.accentGold.withValues(alpha: 0.3),
                                     blurRadius: 10,
                                     spreadRadius: 2)
                               ]
@@ -429,7 +456,7 @@ class _ChronologicalOrderMinigameState
                   borderRadius: BorderRadius.circular(30),
                   boxShadow: [
                     BoxShadow(
-                      color: AppTheme.accentGold.withOpacity(0.2),
+                      color: AppTheme.accentGold.withValues(alpha: 0.2),
                       blurRadius: 15,
                       offset: const Offset(0, 5),
                     )
@@ -443,8 +470,8 @@ class _ChronologicalOrderMinigameState
                         borderRadius: BorderRadius.circular(30)),
                   ),
                   onPressed: _checkOrder,
-                  child: const Text("VERIFICAR ORDEN",
-                      style: TextStyle(
+                  child: Text(AppLocalizations.of(context)!.checkOrderButton,
+                      style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.1)),
@@ -463,7 +490,7 @@ class _ChronologicalOrderMinigameState
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;

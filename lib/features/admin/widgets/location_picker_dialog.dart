@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' as latlng;
-import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:convert';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../core/config/location_iq_config.dart';
 
 class LocationPickerDialog extends StatefulWidget {
   final double? initialLatitude;
@@ -53,7 +54,7 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
       return;
     }
 
-    final apiKey = 'pk.45e576837f12504a63c6d1893820f1cf';
+    final apiKey = LocationIqConfig.apiKey;
     final url = Uri.parse(
         'https://us1.locationiq.com/v1/search.php?key=$apiKey&q=$query&format=json&limit=5&countrycodes=ve');
 
@@ -105,16 +106,16 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
             Container(
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
-                color: Theme.of(context).dividerColor.withOpacity(0.05),
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
               ),
               child: TextField(
                 controller: searchController,
                 style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color, fontWeight: FontWeight.bold),
                 decoration: InputDecoration(
-                  hintText: 'Buscar dirección...',
-                  hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                  hintText: AppLocalizations.of(context)!.searchAddressHint,
+                  hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                   border: InputBorder.none,
                   prefixIcon: const Icon(Icons.location_searching_rounded, color: AppTheme.lGoldAction, size: 20),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
@@ -189,18 +190,18 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
                                 bottom: Radius.circular(16)),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.08),
+                                color: Colors.black.withValues(alpha: 0.08),
                                 blurRadius: 15,
                                 offset: const Offset(0, 10),
                               ),
                             ],
-                            border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                            border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                           ),
                           child: ListView.separated(
                             padding: EdgeInsets.zero,
                             itemCount: suggestions.length,
                             separatorBuilder: (_, __) => Divider(
-                                height: 1, color: Theme.of(context).dividerColor.withOpacity(0.05)),
+                                height: 1, color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
                             itemBuilder: (context, index) {
                               final item = suggestions[index];
                               return ListTile(
@@ -231,9 +232,9 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
                                 temp.longitude < -73.5 ||
                                 temp.longitude > -59.5) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
-                                      '⚠️ Por favor selecciona una ubicación dentro de Venezuela'),
+                                      AppLocalizations.of(context)!.selectLocationWithinCountryError),
                                   backgroundColor: Colors.red,
                                 ),
                               );
@@ -243,15 +244,15 @@ class _LocationPickerDialogState extends State<LocationPickerDialog> {
                             Navigator.of(context).pop(picked);
                           },
                           icon: const Icon(Icons.check_circle_rounded, color: Colors.white),
-                          label: const Text('SELECCIONAR ESTA UBICACIÓN', 
-                            style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
+                          label: Text(AppLocalizations.of(context)!.selectThisLocationButton, 
+                            style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppTheme.lGoldAction,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             elevation: 8,
-                            shadowColor: AppTheme.lGoldAction.withOpacity(0.4),
+                            shadowColor: AppTheme.lGoldAction.withValues(alpha: 0.4),
                           ),
                         ),
                       ),

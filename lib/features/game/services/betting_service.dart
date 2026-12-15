@@ -1,5 +1,7 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 class BettingService {
   final SupabaseClient _supabase;
@@ -23,7 +25,11 @@ class BettingService {
       return Map<String, dynamic>.from(response);
     } catch (e) {
       debugPrint('BettingService: Error placing bets: $e');
-      return {'success': false, 'message': 'Error de conexión: $e'};
+      return {
+        'success': false,
+        'message': lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcConnectionError(e.toString())
+      };
     }
   }
 
@@ -33,7 +39,7 @@ class BettingService {
     try {
       final response = await _supabase
           .from('bets')
-          .select('id, racer_id, amount, created_at, profiles:racer_id(name)')
+          .select('id, racer_id, amount, created_at, profiles:profiles_public!racer_id(name)')
           .eq('event_id', eventId)
           .eq('user_id', userId);
 
@@ -80,25 +86,6 @@ class BettingService {
     }
   }
 
-  /// Realtime subscription to bets table to update pot.
-  RealtimeChannel subscribeToBets(String eventId, Function() callback) {
-    return _supabase
-        .channel('bets_updates:$eventId')
-        .onPostgresChanges(
-          event: PostgresChangeEvent.all,
-          schema: 'public',
-          table: 'bets',
-          filter: PostgresChangeFilter(
-            type: PostgresChangeFilterType.eq,
-            column: 'event_id',
-            value: eventId,
-          ),
-          callback: (payload) => callback(),
-        )
-        .subscribe();
-  }
-
-
   /// Obtiene las ganancias del usuario en un evento.
   /// Retorna un mapa con {won: bool, amount: int}.
   Future<Map<String, dynamic>> getUserEventWinnings(String eventId, String userId) async {
@@ -125,7 +112,11 @@ class BettingService {
       return Map<String, dynamic>.from(response);
     } catch (e) {
       debugPrint('BettingService: Error getting bet outcome: $e');
-      return {'success': false, 'message': 'Error de conexión: $e'};
+      return {
+        'success': false,
+        'message': lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcConnectionError(e.toString())
+      };
     }
   }
 

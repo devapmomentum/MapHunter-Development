@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'effect_timer.dart';
 
 class InvisibilityEffect extends StatelessWidget {
@@ -9,8 +10,8 @@ class InvisibilityEffect extends StatelessWidget {
   Widget build(BuildContext context) {
     final primary = Theme.of(context).colorScheme.primary;
     final overlay = Color.alphaBlend(
-      Colors.black.withOpacity(0.22),
-      primary.withOpacity(0.16),
+      Colors.black.withValues(alpha: 0.22),
+      primary.withValues(alpha: 0.16),
     );
 
     // [FIX] IgnorePointer debe envolver TODO el widget para que los toques pasen
@@ -34,7 +35,7 @@ class InvisibilityEffect extends StatelessWidget {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.35),
+                        color: Colors.black.withValues(alpha: 0.35),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: Colors.white10),
                       ),
@@ -44,13 +45,13 @@ class InvisibilityEffect extends StatelessWidget {
                           Icon(
                             Icons.visibility_off_outlined,
                             size: 14,
-                            color: Colors.white.withOpacity(0.8),
+                            color: Colors.white.withValues(alpha: 0.8),
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            'MODO INVISIBLE',
+                            AppLocalizations.of(context)!.invisibilityMode,
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.9),
+                              color: Colors.white.withValues(alpha: 0.9),
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.2,

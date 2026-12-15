@@ -1,14 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import '../providers/player_provider.dart';
 import '../../../shared/utils/global_keys.dart';
 import '../screens/login_screen.dart';
-import '../../admin/screens/admin_login_screen.dart';
 import '../../game/providers/game_provider.dart';
-import '../../game/screens/game_request_screen.dart';
-import '../../game/screens/scenarios_screen.dart';
-import '../../layouts/screens/home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../screens/reset_password_screen.dart';
 import 'dart:async';
@@ -224,24 +219,6 @@ class _AuthMonitorState extends State<AuthMonitor> {
           });
         }
       });
-    }
-  }
-
-  void _navigateToHome(String eventId) {
-    if (rootNavigatorKey.currentState != null) {
-      rootNavigatorKey.currentState!.pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => HomeScreen(eventId: eventId)),
-        (route) => false,
-      );
-    }
-  }
-
-  void _navigateToGameRequest(String eventId) {
-    if (rootNavigatorKey.currentState != null) {
-      rootNavigatorKey.currentState!.pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => GameRequestScreen(eventId: eventId)),
-        (route) => false,
-      );
     }
   }
 

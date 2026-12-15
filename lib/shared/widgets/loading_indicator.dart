@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 
 class LoadingIndicator extends StatelessWidget {
   final String message;
@@ -8,7 +9,7 @@ class LoadingIndicator extends StatelessWidget {
 
   const LoadingIndicator({
     super.key,
-    this.message = 'Cargando...',
+    this.message = '',
     this.showMessage = true,
     this.color = const Color(0xFFFECB00), // Legendary Gold
     this.fontSize = 18,
@@ -16,6 +17,10 @@ class LoadingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final displayMessage = message.isEmpty 
+        ? (AppLocalizations.of(context)?.loading ?? 'Loading...') 
+        : message;
+
     return Center(
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -27,7 +32,7 @@ class LoadingIndicator extends StatelessWidget {
               children: [
                 if (showMessage && !isVerySmall) ...[
                   Text(
-                    message,
+                    displayMessage,
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w900,

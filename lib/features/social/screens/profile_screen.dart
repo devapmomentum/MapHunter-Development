@@ -3,28 +3,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../auth/providers/player_provider.dart';
+import '../../../core/providers/language_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/profile_registration_provider.dart';
 import '../../auth/widgets/phone_input_field.dart';
 import '../../game/providers/game_provider.dart';
 import '../../game/providers/power_effect_provider.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import '../../../core/services/terms_service.dart';
 
 import '../../game/models/clue.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../auth/screens/login_screen.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import 'wallet_screen.dart';
 import '../../game/screens/scenarios_screen.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
-import '../../../core/utils/input_sanitizer.dart';
 import '../../../shared/widgets/loading_indicator.dart';
-import '../../../shared/utils/global_keys.dart';
-import '../../../shared/widgets/cyber_tutorial_overlay.dart';
-import '../../../shared/widgets/master_tutorial_content.dart';
-import 'package:url_launcher/url_launcher.dart';
-import '../../admin/screens/dashboard-screen.dart';
+import '../../admin/screens/dashboard_screen.dart';
 import '../../../shared/widgets/coin_image.dart';
 import '../../auth/screens/avatar_selection_screen.dart';
 
@@ -37,6 +32,29 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  String _getLocalizedRank(String profession) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (profession.toLowerCase()) {
+      case 'novice':
+      case 'novato':
+        return l10n.rankNovice;
+      case 'speedrunner':
+      case 'velocista':
+        return l10n.rankSpeedrunner;
+      case 'warrior':
+      case 'guerrero':
+        return l10n.rankWarrior;
+      case 'strategist':
+      case 'estratega':
+        return l10n.rankStrategist;
+      case 'balanced':
+      case 'equilibrado':
+        return l10n.rankBalanced;
+      default:
+        return profession;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final playerProvider = Provider.of<PlayerProvider>(context);
@@ -65,10 +83,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             expandedHeight: 0,
             floating: true,
             pinned: true,
-            backgroundColor: Colors.black.withOpacity(0.5),
+            backgroundColor: Colors.black.withValues(alpha: 0.5),
             elevation: 0,
-            title: const Text('ID DE JUGADOR',
-                style: TextStyle(
+            title: Text(AppLocalizations.of(context)!.playerID,
+                style: const TextStyle(
                     letterSpacing: 4,
                     fontWeight: FontWeight.w900,
                     fontSize: 16,
@@ -108,8 +126,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _buildGoldenCloversSection(gameProvider, isDarkMode),
 
                 const SizedBox(height: 40),
-                const Text("ASTHORIA PROTOCOL v1.0.5",
-                    style: TextStyle(
+                Text(AppLocalizations.of(context)!.protocolVersion,
+                    style: const TextStyle(
                         color: Colors.white10, fontSize: 10, letterSpacing: 4)),
                 const SizedBox(height: 20),
               ],
@@ -150,7 +168,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0.6), // Always Dark Cyberpunk
+              color: Colors.black.withValues(alpha: 0.6), // Always Dark Cyberpunk
             ),
           ),
           // ANIMATED CYBER BACKGROUND (Optimized version)
@@ -179,15 +197,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _showLogoutDialog(PlayerProvider playerProvider) {
-    final isDarkMode = playerProvider.isDarkMode;
     // FORCED DARK: Always use dark cyberpunk styling
-    final Color surfaceColor = const Color(0xFF151517).withOpacity(0.95);
+    final Color surfaceColor = const Color(0xFF151517).withValues(alpha: 0.95);
     final Color textColor = Colors.white;
     final Color textSecColor = Colors.white70;
     final Color accentColor = AppTheme.dGoldMain;
 
-    const Color currentRed = Color(0xFFE33E5D);
-    const Color cardBg = Color(0xFF151517);
 
     showGeneralDialog(
       context: context,
@@ -217,12 +232,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     color: surfaceColor,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
-                      color: accentColor.withOpacity(0.4),
+                      color: accentColor.withValues(alpha: 0.4),
                       width: 1.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: accentColor.withOpacity(0.15),
+                        color: accentColor.withValues(alpha: 0.15),
                         blurRadius: 30,
                       ),
                     ],
@@ -241,7 +256,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               shape: BoxShape.circle,
                               gradient: RadialGradient(
                                 colors: [
-                                  accentColor.withOpacity(0.2),
+                                  accentColor.withValues(alpha: 0.2),
                                   Colors.transparent,
                                 ],
                               ),
@@ -251,7 +266,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            '¿Qué deseas hacer?',
+                            AppLocalizations.of(context)!.whatDoYouWantToDo,
                             style: TextStyle(
                                 color: textColor,
                                 fontSize: 20,
@@ -265,16 +280,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             height: 3,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(colors: [
-                                accentColor.withOpacity(0.3),
+                                accentColor.withValues(alpha: 0.3),
                                 accentColor,
-                                accentColor.withOpacity(0.3)
+                                accentColor.withValues(alpha: 0.3)
                               ]),
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            'Puedes cambiar de modo de juego o cerrar tu sesión.',
+                            AppLocalizations.of(context)!.logoutOptionsDesc,
                             style: TextStyle(
                                 color: textSecColor, fontSize: 14, height: 1.4),
                             textAlign: TextAlign.center,
@@ -283,7 +298,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           // CAMBIAR MODO
                           _buildGradientButton(
                             icon: Icons.swap_horiz_rounded,
-                            label: 'CAMBIAR MODO',
+                            label: AppLocalizations.of(context)!.changeMode,
                             gradientColors: [
                               AppTheme.dGoldMain,
                               const Color(0xFFE5A700)
@@ -303,7 +318,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           // CERRAR SESIÓN
                           _buildGradientButton(
                             icon: Icons.logout_rounded,
-                            label: 'CERRAR SESIÓN',
+                            label: AppLocalizations.of(context)!.logout,
                             gradientColors: [
                               AppTheme.dangerRed,
                               const Color(0xFFB71C1C)
@@ -318,9 +333,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           const SizedBox(height: 4),
                           TextButton(
                             onPressed: () => Navigator.pop(context),
-                            child: Text('Cancelar',
+                            child: Text(AppLocalizations.of(context)!.cancel,
                                 style: TextStyle(
-                                    color: textSecColor.withOpacity(0.5),
+                                    color: textSecColor.withValues(alpha: 0.5),
                                     fontSize: 13)),
                           ),
                         ],
@@ -352,7 +367,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: gradientColors.first.withOpacity(0.3),
+              color: gradientColors.first.withValues(alpha: 0.3),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -384,25 +399,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(6), // Espacio para el efecto de doble borde
       decoration: BoxDecoration(
-        color: AppTheme.primaryPurple.withOpacity(0.1),
+        color: AppTheme.primaryPurple.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(36),
         border: Border.all(
-          color: AppTheme.primaryPurple.withOpacity(0.2),
+          color: AppTheme.primaryPurple.withValues(alpha: 0.2),
           width: 1.5,
         ),
       ),
       child: Container(
         decoration: BoxDecoration(
           color:
-              const Color(0xFF150826).withOpacity(0.4), // Low opacity for blur
+              const Color(0xFF150826).withValues(alpha: 0.4), // Low opacity for blur
           borderRadius: BorderRadius.circular(30),
           border: Border.all(
-            color: AppTheme.primaryPurple.withOpacity(0.5),
+            color: AppTheme.primaryPurple.withValues(alpha: 0.5),
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppTheme.primaryPurple.withOpacity(0.2),
+              color: AppTheme.primaryPurple.withValues(alpha: 0.2),
               blurRadius: 20,
               spreadRadius: 2,
             ),
@@ -452,7 +467,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 boxShadow: [
                                   BoxShadow(
                                     color:
-                                        AppTheme.primaryPurple.withOpacity(0.6),
+                                        AppTheme.primaryPurple.withValues(alpha: 0.6),
                                     blurRadius: 50,
                                     spreadRadius: 10,
                                   ),
@@ -554,10 +569,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        player.localizedProfession.toString().toUpperCase(),
+                        _getLocalizedRank(player.profession).toUpperCase(),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: AppTheme.accentGold.withOpacity(0.8),
+                          color: AppTheme.accentGold.withValues(alpha: 0.8),
                           fontSize: 12,
                           letterSpacing: 5,
                           fontWeight: FontWeight.bold,
@@ -573,8 +588,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                "EXPERIENCIA (XP)",
+                              Text(
+                                AppLocalizations.of(context)!.experienceXP,
                                 style: TextStyle(
                                   color: Colors.white54,
                                   fontSize: 10,
@@ -600,7 +615,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 Container(
                                   height: 6,
                                   width: double.infinity,
-                                  color: Colors.white.withOpacity(0.05),
+                                  color: Colors.white.withValues(alpha: 0.05),
                                 ),
                                 AnimatedContainer(
                                   duration: const Duration(seconds: 1),
@@ -618,7 +633,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     boxShadow: [
                                       BoxShadow(
                                         color: AppTheme.secondaryPink
-                                            .withOpacity(0.5),
+                                            .withValues(alpha: 0.5),
                                         blurRadius: 4,
                                         spreadRadius: 1,
                                       ),
@@ -641,16 +656,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const Icon(Icons.stars,
                                   color: AppTheme.secondaryPink, size: 28),
                               "${player.totalXP}",
-                              "XP Total"),
+                              AppLocalizations.of(context)!.totalXPLabel),
                           _buildStatWidget(
                               const CoinImage(size: 24),
                               "${player.clovers}",
-                              "Tréboles"),
+                              AppLocalizations.of(context)!.cloversLabel),
                           _buildStatWidget(
                               const Icon(Icons.bolt,
                                   color: AppTheme.accentGold, size: 28),
                               "${player.wonEventsCount}",
-                              "Ganados"),
+                              AppLocalizations.of(context)!.wonEventsLabel),
                         ],
                       ),
                     ],
@@ -666,20 +681,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildThemeSettings(PlayerProvider provider) {
     return _buildSectionCard(
-      title: "VISUALIZACIÓN",
+      title: AppLocalizations.of(context)!.visualization,
       icon: Icons.palette_outlined,
       child: Column(
         children: [
           _buildSettingRow(
-            title: "Tema Automático",
-            subtitle: "Cambia según la hora del día",
+            title: AppLocalizations.of(context)!.autoTheme,
+            subtitle: AppLocalizations.of(context)!.autoThemeDesc,
             icon: Icons.auto_mode_rounded,
             iconWidget: const Icon(Icons.auto_mode_rounded,
                 color: AppTheme.primaryPurple, size: 20),
             trailing: Switch(
               value: provider.isAutoTheme,
-              activeColor: AppTheme.accentGold,
-              activeTrackColor: AppTheme.accentGold.withOpacity(0.4),
+              activeThumbColor: AppTheme.accentGold,
+              activeTrackColor: AppTheme.accentGold.withValues(alpha: 0.4),
               inactiveThumbColor: Colors.white24,
               inactiveTrackColor: Colors.white12,
               onChanged: (val) {
@@ -694,8 +709,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           if (!provider.isAutoTheme) ...[
             const Divider(color: Colors.white10, height: 20),
             _buildSettingRow(
-              title: "Modo Oscuro",
-              subtitle: provider.isDarkMode ? "Activado" : "Desactivado",
+              title: AppLocalizations.of(context)!.darkMode,
+              subtitle: provider.isDarkMode 
+                  ? AppLocalizations.of(context)!.activated 
+                  : AppLocalizations.of(context)!.disabled,
               icon: provider.isDarkMode
 ? Icons.dark_mode_rounded
 : Icons.light_mode_rounded,
@@ -707,14 +724,59 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   size: 20),
               trailing: Switch(
                 value: provider.isDarkMode,
-                activeColor: AppTheme.accentGold,
-                activeTrackColor: AppTheme.accentGold.withOpacity(0.4),
+                activeThumbColor: AppTheme.accentGold,
+                activeTrackColor: AppTheme.accentGold.withValues(alpha: 0.4),
                 inactiveThumbColor: Colors.white24,
                 inactiveTrackColor: Colors.white12,
                 onChanged: (val) => provider.toggleDarkMode(val),
               ),
             ),
           ],
+          const Divider(color: Colors.white10, height: 20),
+          Consumer<LanguageProvider>(
+            builder: (context, langProvider, child) {
+              return _buildSettingRow(
+                title: AppLocalizations.of(context)!.language,
+                subtitle: langProvider.isSpanish ? AppLocalizations.of(context)!.spanish : AppLocalizations.of(context)!.english,
+                icon: Icons.language_rounded,
+                iconWidget: const Icon(Icons.language_rounded,
+                    color: AppTheme.primaryPurple, size: 20),
+                trailing: GestureDetector(
+                  onTap: () => langProvider.toggleLanguage(),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(
+                        color: AppTheme.accentGold.withValues(alpha: 0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          langProvider.isSpanish ? '🇪🇸' : '🇺🇸',
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          langProvider.isSpanish ? 'ES' : 'EN',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            fontFamily: 'Orbitron',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -724,7 +786,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Column(
       children: [
         _buildSectionCard(
-          title: "GESTIÓN DE PERFIL",
+          title: AppLocalizations.of(context)!.profileManagement,
           icon: Icons.manage_accounts_outlined,
           child: Column(
             children: [
@@ -732,7 +794,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 iconWidget: const Icon(Icons.face_retouching_natural,
                     color: AppTheme.accentGold, size: 22),
                  icon: Icons.face_retouching_natural,
-                label: "Cambiar Personaje / Avatar",
+                label: AppLocalizations.of(context)!.changeAvatar,
                 color: AppTheme.accentGold,
                 onTap: () {
                   Navigator.push(
@@ -749,7 +811,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 iconWidget: const Icon(Icons.edit_outlined,
                     color: AppTheme.primaryPurple, size: 22),
                  icon: Icons.edit_outlined,
-                label: "Editar Información",
+                label: AppLocalizations.of(context)!.editInfo,
                 color: AppTheme.primaryPurple,
                 onTap: () => _showEditProfileSheet(player),
               ),
@@ -757,7 +819,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const Divider(color: Colors.white10, height: 1),
                 _buildActionTile(
                   icon: Icons.admin_panel_settings_outlined,
-                  label: "Panel de Administración",
+                  label: AppLocalizations.of(context)!.adminPanel,
                   color: AppTheme.secondaryPink,
                   onTap: () {
                     Navigator.push(
@@ -774,13 +836,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 16),
         _buildSectionCard(
-          title: "SOPORTE Y CUENTA",
+          title: AppLocalizations.of(context)!.supportAndAccount,
           icon: Icons.settings_outlined,
           child: Column(
             children: [
               _buildActionTile(
                 icon: Icons.support_agent_rounded,
-                label: "Centro de Soporte",
+                label: AppLocalizations.of(context)!.supportCenter,
                 color: AppTheme.accentGold,
                 onTap: _showSupportDialog,
               ),
@@ -789,7 +851,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 iconWidget: const Icon(Icons.logout_rounded,
                     color: Colors.orangeAccent, size: 22),
                  icon: Icons.logout_rounded,
-                label: "Cerrar Sesión",
+                label: AppLocalizations.of(context)!.logout,
                 color: Colors.orangeAccent,
                 onTap: () => _showLogoutDialog(playerProvider),
               ),
@@ -798,7 +860,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 iconWidget: const Icon(Icons.delete_forever_rounded,
                       color: AppTheme.dangerRed, size: 22),
                  icon: Icons.delete_forever_rounded,
-                label: "Eliminar Cuenta",
+                label: AppLocalizations.of(context)!.deleteAccount,
                 color: AppTheme.dangerRed,
                 onTap: () => _showDeleteConfirmation(),
                 isDestructive: true,
@@ -822,10 +884,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: const Color(0xFF150826).withOpacity(0.85),
+            color: const Color(0xFF150826).withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: AppTheme.primaryPurple.withOpacity(0.3),
+              color: AppTheme.primaryPurple.withValues(alpha: 0.3),
               width: 1.5,
             ),
           ),
@@ -855,10 +917,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   width: 1,
                 ),
               ),
@@ -886,7 +948,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppTheme.primaryPurple.withOpacity(0.1),
+              color: AppTheme.primaryPurple.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: iconWidget ?? _OptionPulseAnimation(
@@ -908,7 +970,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Text(
                   subtitle,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 12,
                   ),
                 ),
@@ -952,54 +1014,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               Icon(
                 Icons.chevron_right_rounded,
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 size: 20,
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildProfileButton({
-    required IconData icon,
-    required String label,
-    required Color color,
-    required VoidCallback onTap,
-    bool isRed = false,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: color.withOpacity(0.5),
-            width: 1.5,
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 16),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: isRed ? color : Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 11,
-                ),
-              ),
-            ),
-          ],
         ),
       ),
     );
@@ -1032,21 +1051,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'mierda',
     ];
 
-    InputDecoration _fieldDecoration(String label, IconData icon) {
+    InputDecoration fieldDecoration(String label, IconData icon) {
       return InputDecoration(
         labelText: label,
         labelStyle: const TextStyle(
             color: Colors.white54, fontSize: 12, fontWeight: FontWeight.bold),
         prefixIcon: Icon(icon, color: AppTheme.accentGold, size: 20),
         filled: true,
-        fillColor: Colors.white.withOpacity(0.05),
+        fillColor: Colors.white.withValues(alpha: 0.05),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -1082,9 +1101,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
-                    "EDITAR PERFIL",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.editProfile,
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 20,
                       fontWeight: FontWeight.w900,
@@ -1103,16 +1122,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       FilteringTextInputFormatter.allow(
                           RegExp(r'[a-zA-ZñÑáéíóúÁÉÍÓÚ0-9\s]')),
                     ],
-                    decoration: _fieldDecoration(
-                        'NOMBRE COMPLETO', Icons.person_outline),
+                    decoration: fieldDecoration(
+                        AppLocalizations.of(context)!.fullName, Icons.person_outline),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Ingresa tu nombre';
+                        return AppLocalizations.of(context)!.enterName;
                       }
                       final lowerName = value.toLowerCase();
                       for (final word in bannedWords) {
                         if (lowerName.contains(word)) {
-                          return 'El nombre contiene palabras no permitidas';
+                          return AppLocalizations.of(context)!.bannedWordsError;
                         }
                       }
                       return null;
@@ -1123,18 +1142,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   // Correo
                   TextFormField(
                     controller: emailController,
-                    style: const TextStyle(color: Colors.white),
+                    // Cuentas de Hubmy: el correo se gestiona en Hubmy
+                    readOnly: player.isHubmyAccount == true,
+                    style: TextStyle(
+                        color: player.isHubmyAccount == true
+                            ? Colors.white54
+                            : Colors.white),
                     keyboardType: TextInputType.emailAddress,
-                    decoration: _fieldDecoration(
-                        'CORREO ELECTRÓNICO', Icons.email_outlined),
+                    decoration: fieldDecoration(
+                            AppLocalizations.of(context)!.emailLabel,
+                            Icons.email_outlined)
+                        .copyWith(
+                      helperText: player.isHubmyAccount == true
+                          ? AppLocalizations.of(context)!.hubmyManagedEmail
+                          : null,
+                      helperStyle: const TextStyle(color: Colors.white54),
+                    ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Ingresa tu email';
+                        return AppLocalizations.of(context)!.enterEmail;
                       }
                       final emailRegex =
                           RegExp(r'^[\w.\-]+@[\w.\-]+\.[a-zA-Z]{2,}$');
                       if (!emailRegex.hasMatch(value.trim())) {
-                        return 'Formato de email inválido';
+                        return AppLocalizations.of(context)!.invalidEmailFormat;
                       }
                       return null;
                     },
@@ -1153,6 +1184,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ? null
                         : () async {
                             if (!formKey.currentState!.validate()) return;
+                            final messenger = ScaffoldMessenger.of(this.context);
+                            final playerProvider =
+                                Provider.of<PlayerProvider>(context,
+                                    listen: false);
 
                             final newName = nameController.text.trim();
                             final newEmail =
@@ -1184,35 +1219,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     borderRadius: BorderRadius.circular(20),
                                     side: BorderSide(
                                       color:
-                                          AppTheme.accentGold.withOpacity(0.5),
+                                          AppTheme.accentGold.withValues(alpha: 0.5),
                                       width: 1,
                                     ),
                                   ),
-                                  title: const Row(
+                                  title: Row(
                                     children: [
-                                      Icon(Icons.warning_amber_rounded,
+                                      const Icon(Icons.warning_amber_rounded,
                                           color: AppTheme.accentGold),
-                                      SizedBox(width: 8),
-                                      Text("Cambio de Email",
-                                          style: TextStyle(
+                                      const SizedBox(width: 8),
+                                      Text(AppLocalizations.of(context)!.emailChangeTitle,
+                                          style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 16)),
                                     ],
                                   ),
-                                  content: const Text(
-                                    "Al cambiar tu correo, se enviará un email de verificación. "
-                                    "No podrás participar en eventos hasta que lo verifiques.\n\n"
-                                    "¿Deseas continuar?",
-                                    style: TextStyle(
+                                  content: Text(
+                                    AppLocalizations.of(context)!.emailChangeDesc,
+                                    style: const TextStyle(
                                         color: Colors.white70, fontSize: 14),
                                   ),
                                   actions: [
                                     TextButton(
                                       onPressed: () =>
                                           Navigator.pop(dialogCtx, false),
-                                      child: const Text("CANCELAR",
-                                          style:
-                                              TextStyle(color: Colors.white54)),
+                                      child: Text(AppLocalizations.of(context)!.cancel.toUpperCase(),
+                                          style: const TextStyle(color: Colors.white54)),
                                     ),
                                     ElevatedButton(
                                       onPressed: () =>
@@ -1221,7 +1253,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         backgroundColor: AppTheme.accentGold,
                                         foregroundColor: Colors.black,
                                       ),
-                                      child: const Text("SÍ, CAMBIAR"),
+                                      child: Text(AppLocalizations.of(context)!.yesChange.toUpperCase()),
                                     ),
                                   ],
                                 ),
@@ -1232,9 +1264,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             setModalState(() => isSaving = true);
 
                             try {
-                              final playerProvider =
-                                  Provider.of<PlayerProvider>(context,
-                                      listen: false);
                               final emailChanged =
                                   await playerProvider.updateProfile(
                                 name: newName != player.name ? newName : null,
@@ -1242,23 +1271,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 phone: phoneIsChanging ? newPhone : null,
                               );
 
-                              if (mounted) {
+                              if (ctx.mounted) {
                                 Navigator.pop(ctx);
 
                                 if (emailChanged) {
-                                  ScaffoldMessenger.of(this.context)
-                                      .showSnackBar(
+                                  messenger.showSnackBar(
                                     SnackBar(
-                                      content: const Row(
+                                      content: Row(
                                         children: [
-                                          Icon(Icons.mark_email_read_outlined,
+                                          const Icon(Icons.mark_email_read_outlined,
                                               color: Colors.white),
-                                          SizedBox(width: 12),
+                                          const SizedBox(width: 12),
                                           Expanded(
                                             child: Text(
-                                              "Se envió un email de verificación a tu nuevo correo. "
-                                              "Verifícalo para continuar jugando.",
-                                              style: TextStyle(fontSize: 13),
+                                              AppLocalizations.of(context)!.emailVerificationSent,
+                                              style: const TextStyle(fontSize: 13),
                                             ),
                                           ),
                                         ],
@@ -1273,22 +1300,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ),
                                   );
                                 } else {
-                                  ScaffoldMessenger.of(this.context)
-                                      .showSnackBar(
-                                    const SnackBar(
+                                  messenger.showSnackBar(
+                                    SnackBar(
                                       content: Text(
-                                          "Perfil actualizado correctamente"),
+                                          AppLocalizations.of(context)!.profileUpdated),
                                       backgroundColor: AppTheme.successGreen,
                                     ),
                                   );
                                 }
                               }
                             } catch (e) {
-                              if (mounted) {
+                              if (context.mounted) {
                                 setModalState(() => isSaving = false);
-                                ScaffoldMessenger.of(this.context).showSnackBar(
+                                messenger.showSnackBar(
                                   SnackBar(
-                                      content: Text("Error: $e"),
+                                      content: Text(AppLocalizations.of(context)!.errorGeneral(e.toString())),
                                       backgroundColor: AppTheme.dangerRed),
                                 );
                               }
@@ -1304,16 +1330,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: isSaving
                         ? const LoadingIndicator(
                             fontSize: 14, color: Colors.black)
-                        : const Text("GUARDAR CAMBIOS",
-                            style: TextStyle(fontWeight: FontWeight.bold)),
+                        : Text(AppLocalizations.of(context)!.saveChanges,
+                            style: const TextStyle(fontWeight: FontWeight.bold)),
                   ),
 
                   const SizedBox(height: 12),
 
                   TextButton(
                     onPressed: () => Navigator.pop(ctx),
-                    child: const Text("CANCELAR",
-                        style: TextStyle(color: Colors.white54)),
+                    child: Text(AppLocalizations.of(context)!.cancel.toUpperCase(),
+                        style: const TextStyle(color: Colors.white54)),
                   ),
 
                   const SizedBox(height: 24),
@@ -1346,8 +1372,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text("SELLOS TEMPORALES",
-                style: TextStyle(
+            Text(AppLocalizations.of(context)!.temporaryStamps,
+                style: const TextStyle(
                     color: AppTheme.accentGold,
                     letterSpacing: 2,
                     fontSize: 16,
@@ -1362,21 +1388,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
           height: 140,
           padding: const EdgeInsets.all(4), // Efecto de doble borde
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.05),
+            color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: Colors.white.withOpacity(0.1), width: 1),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.1), width: 1),
           ),
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: Colors.white.withOpacity(0.2), width: 2),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.2), width: 2),
             ),
             child: clues.isEmpty
-                ? const Center(
-                    child: Text("Inicia una visión recolectar sellos",
-                        style: TextStyle(color: Colors.white24, fontSize: 13)),
+                ? Center(
+                    child: Text(AppLocalizations.of(context)!.collectStampsHint,
+                        style: const TextStyle(color: Colors.white24, fontSize: 13)),
                   )
                 : SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -1422,7 +1448,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               boxShadow: isCollected
                   ? [
                       BoxShadow(
-                          color: gradient[0].withOpacity(0.5),
+                          color: gradient[0].withValues(alpha: 0.5),
                           blurRadius: 10,
                           spreadRadius: 1)
                     ]
@@ -1445,41 +1471,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildAttributeBar(String label, int value, Color color) {
-    double progress = (value / 100).clamp(0.0, 1.0);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 15.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(label,
-                  style: const TextStyle(
-                      color: Colors.white60,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold)),
-              Text("$value%",
-                  style: TextStyle(
-                      color: color, fontSize: 10, fontWeight: FontWeight.bold)),
-            ],
-          ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: LinearProgressIndicator(
-              value: progress,
-              backgroundColor: Colors.white.withOpacity(0.05),
-              valueColor: AlwaysStoppedAnimation(color),
-              minHeight: 6,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildStatWidget(Widget icon, String value, String label) {
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -1494,37 +1485,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 4),
         Text(label,
             style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 11,
                 letterSpacing: 1)),
       ],
     );
-  }
-
-  Widget _buildVerticalDivider() {
-    return Container(
-        width: 1,
-        height: 35,
-        color: Provider.of<PlayerProvider>(context, listen: false).isDarkMode
-            ? Colors.white.withOpacity(0.05)
-            : Colors.black.withOpacity(0.05));
-  }
-
-  IconData _getAvatarIcon(String profession) {
-    switch (profession.toLowerCase()) {
-      case 'speedrunner':
-        return Icons.flash_on;
-      case 'strategist':
-        return Icons.psychology;
-      case 'warrior':
-        return Icons.shield;
-      case 'balanced':
-        return Icons.stars;
-      case 'novice':
-        return Icons.explore;
-      default:
-        return Icons.person;
-    }
   }
 
   IconData _getStampIcon(int index) {
@@ -1547,10 +1512,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(0, Icons.weekend, 'Local'),
-            _buildNavItem(1, Icons.explore, 'Escenarios'),
-            _buildNavItem(2, Icons.account_balance_wallet, 'Recargas'),
-            _buildNavItem(3, Icons.person, 'Perfil'),
+            _buildNavItem(0, Icons.weekend, AppLocalizations.of(context)!.local),
+            _buildNavItem(1, Icons.explore, AppLocalizations.of(context)!.scenarios),
+            _buildNavItem(2, Icons.account_balance_wallet, AppLocalizations.of(context)!.wallet),
+            _buildNavItem(3, Icons.person, AppLocalizations.of(context)!.profile),
           ],
         ),
       ),
@@ -1633,9 +1598,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: currentGold.withOpacity(0.2),
+            color: currentGold.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: currentGold.withOpacity(0.5), width: 1),
+            border: Border.all(color: currentGold.withValues(alpha: 0.5), width: 1),
           ),
           child: Container(
             padding: const EdgeInsets.all(24),
@@ -1645,7 +1610,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               border: Border.all(color: currentGold, width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: currentGold.withOpacity(0.1),
+                  color: currentGold.withValues(alpha: 0.1),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -1660,9 +1625,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     children: [
                       const Icon(Icons.help_outline, color: currentGold),
                       const SizedBox(width: 12),
-                      const Expanded(
-                        child: Text("Centro de Ayuda",
-                            style: TextStyle(
+                      Expanded(
+                        child: Text(AppLocalizations.of(context)!.helpCenter,
+                            style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18)),
@@ -1675,20 +1640,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    "¿Necesitas ayuda con el protocolo Asthoria?",
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                  Text(
+                    AppLocalizations.of(context)!.needHelp,
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                   const SizedBox(height: 24),
                   _buildSupportOption(
                     icon: Icons.chat_bubble_outline,
-                    label: "Contactar Soporte Técnico",
+                    label: AppLocalizations.of(context)!.contactSupport,
                     onTap: () {
                       Navigator.pop(ctx);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                        SnackBar(
                             content:
-                                Text("Contactando con el sistema central..."),
+                                Text(AppLocalizations.of(context)!.contactingSystem),
                             backgroundColor: AppTheme.primaryPurple),
                       );
                     },
@@ -1696,7 +1661,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 12),
                   _buildSupportOption(
                     icon: Icons.description_outlined,
-                    label: "Términos y Condiciones",
+                    label: AppLocalizations.of(context)!.termsAndConditions,
                     onTap: () {
                       Navigator.pop(ctx);
                       _showTermsDialog();
@@ -1721,7 +1686,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.05),
+          color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white10),
         ),
@@ -1768,29 +1733,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
         backgroundColor: AppTheme.cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: AppTheme.accentGold.withOpacity(0.3)),
+          side: BorderSide(color: AppTheme.accentGold.withValues(alpha: 0.3)),
         ),
         title: Row(
           children: [
             Icon(Icons.construction, color: AppTheme.accentGold),
             const SizedBox(width: 12),
-            const Text(
-              'Próximamente',
+            Text(
+              AppLocalizations.of(context)!.comingSoon,
               style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             ),
           ],
         ),
         content: Text(
-          'La sección "$featureName" estará disponible muy pronto. ¡Mantente atento a las actualizaciones!',
+          AppLocalizations.of(context)!.featureComingSoon(featureName),
           style: const TextStyle(color: Colors.white70),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text(
-              'Entendido',
-              style: TextStyle(color: AppTheme.accentGold),
+              AppLocalizations.of(context)!.understood,
+              style: const TextStyle(color: AppTheme.accentGold),
             ),
           ),
         ],
@@ -1800,7 +1765,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 class _DeleteAccountDialog extends StatefulWidget {
-  const _DeleteAccountDialog({super.key});
+  const _DeleteAccountDialog();
 
   @override
   State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
@@ -1820,17 +1785,25 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
     super.dispose();
   }
 
+  /// Las cuentas de Hubmy pueden no tener contraseña: confirman escribiendo ELIMINAR.
+  bool get _isHubmyAccount =>
+      Provider.of<PlayerProvider>(context, listen: false)
+          .currentPlayer
+          ?.isHubmyAccount ==
+      true;
+
   @override
   Widget build(BuildContext context) {
+    final isHubmy = _isHubmyAccount;
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 40),
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: currentRed.withOpacity(0.2),
+          color: currentRed.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: currentRed.withOpacity(0.5), width: 1),
+          border: Border.all(color: currentRed.withValues(alpha: 0.5), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
@@ -1840,7 +1813,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
             border: Border.all(color: currentRed, width: 2),
             boxShadow: [
               BoxShadow(
-                color: currentRed.withOpacity(0.1),
+                color: currentRed.withValues(alpha: 0.1),
                 blurRadius: 20,
                 spreadRadius: 2,
               ),
@@ -1856,10 +1829,10 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                     const Icon(Icons.warning_amber_rounded,
                         color: currentRed, size: 28),
                     const SizedBox(width: 12),
-                    const Flexible(
+                    Flexible(
                       child: Text(
-                        "Borrar Cuenta",
-                        style: TextStyle(
+                        AppLocalizations.of(context)!.deleteAccountConfirmTitle,
+                        style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                             fontSize: 18),
@@ -1868,24 +1841,23 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  "Esta acción ELIMINARÁ permanentemente:",
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.deleteAccountWarning,
+                  style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       fontSize: 14),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  "• Todo tu progreso\n"
-                  "• Tus items y monedas\n"
-                  "• Tu historial de eventos\n"
-                  "• Todos tus datos",
-                  style: TextStyle(color: Colors.white70, fontSize: 13),
+                Text(
+                  AppLocalizations.of(context)!.deleteAccountItems,
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  "Ingresa tu contraseña:",
+                Text(
+                  isHubmy
+                      ? AppLocalizations.of(context)!.hubmyDeletePrompt
+                      : AppLocalizations.of(context)!.enterPasswordToDelete,
                   style: TextStyle(
                       color: currentRed,
                       fontWeight: FontWeight.bold,
@@ -1894,36 +1866,44 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                 const SizedBox(height: 12),
                 TextField(
                   controller: _passwordController,
-                  obscureText: _obscurePassword,
+                  obscureText: !isHubmy && _obscurePassword,
+                  textCapitalization: isHubmy
+                      ? TextCapitalization.characters
+                      : TextCapitalization.none,
                   enabled: !_isDeleting,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: "Contraseña",
-                    hintStyle: TextStyle(color: Colors.white.withOpacity(0.3)),
+                    // "ELIMINAR" no se traduce: auth-service lo compara literal.
+                    hintText: isHubmy
+                        ? 'ELIMINAR'
+                        : AppLocalizations.of(context)!.passwordHintDelete,
+                    hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
                     filled: true,
-                    fillColor: Colors.white.withOpacity(0.05),
+                    fillColor: Colors.white.withValues(alpha: 0.05),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide:
-                          BorderSide(color: currentRed.withOpacity(0.3)),
+                          BorderSide(color: currentRed.withValues(alpha: 0.3)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide:
-                          BorderSide(color: Colors.white.withOpacity(0.1)),
+                          BorderSide(color: Colors.white.withValues(alpha: 0.1)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(color: currentRed),
                     ),
-                    prefixIcon:
-                        const Icon(Icons.lock, color: currentRed, size: 20),
-                    suffixIcon: IconButton(
+                    prefixIcon: Icon(
+                        isHubmy ? Icons.delete_forever : Icons.lock,
+                        color: currentRed,
+                        size: 20),
+                    suffixIcon: isHubmy ? null : IconButton(
                       icon: Icon(
                         _obscurePassword
                             ? Icons.visibility_off
                             : Icons.visibility,
-                        color: Colors.white.withOpacity(0.5),
+                        color: Colors.white.withValues(alpha: 0.5),
                         size: 20,
                       ),
                       onPressed: () {
@@ -1939,8 +1919,8 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                       child: TextButton(
                         onPressed:
                             _isDeleting ? null : () => Navigator.pop(context),
-                        child: const Text("Cancelar",
-                            style: TextStyle(color: Colors.white54)),
+                        child: Text(AppLocalizations.of(context)!.cancel,
+                            style: const TextStyle(color: Colors.white54)),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -1959,8 +1939,8 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                                 width: 16,
                                 child: CircularProgressIndicator(
                                     strokeWidth: 2, color: Colors.white))
-                            : const Text("Borrar",
-                                style: TextStyle(fontWeight: FontWeight.bold)),
+                            : Text(AppLocalizations.of(context)!.delete,
+                                style: const TextStyle(fontWeight: FontWeight.bold)),
                       ),
                     ),
                   ],
@@ -1974,11 +1954,21 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   }
 
   Future<void> _handleDelete() async {
+    final isHubmy = _isHubmyAccount;
     final password = _passwordController.text.trim();
+    if (isHubmy && password.toUpperCase() != 'ELIMINAR') {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(
+                AppLocalizations.of(context)!.hubmyDeleteConfirmError),
+            backgroundColor: currentRed),
+      );
+      return;
+    }
     if (password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text("Debes ingresar tu contraseña"),
+        SnackBar(
+            content: Text(AppLocalizations.of(context)!.enterPassword),
             backgroundColor: currentRed),
       );
       return;
@@ -2002,15 +1992,19 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
 
       // 2. Ejecutar borrado permanente
       // El servicio invocará el logout global, lo que disparará el AuthMonitor
-      await playerProvider.deleteAccount(password);
+      if (isHubmy) {
+        await playerProvider.deleteAccount('', confirmText: 'ELIMINAR');
+      } else {
+        await playerProvider.deleteAccount(password);
+      }
 
       // 3. No navegamos manualmente aquí. AuthMonitor detectará el Logout
       // y nos llevará al Login de forma limpia, evitando el problema de pantalla negra.
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Tu cuenta ha sido eliminada permanentemente."),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.accountDeletedSuccess),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -2025,8 +2019,8 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
         SnackBar(
             content: Text(
                 errorMsg.contains('password') || errorMsg.contains('contraseña')
-                    ? "Contraseña incorrecta"
-                    : "Error: $e"),
+                    ? AppLocalizations.of(context)!.wrongPassword
+                    : AppLocalizations.of(context)!.authxErrorWithDetail(e.toString())),
             backgroundColor: currentRed),
       );
     }
@@ -2037,7 +2031,7 @@ class _ScanlinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.05)
+      ..color = Colors.white.withValues(alpha: 0.05)
       ..strokeWidth = 1.0;
 
     for (double y = 0; y < size.height; y += 4) {

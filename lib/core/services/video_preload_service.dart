@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPreloadService {
@@ -21,7 +22,7 @@ class VideoPreloadService {
       _preloadedController!.setLooping(true);
       _preloadedController!.setVolume(0.0);
     } catch (e) {
-      print("Error preloading video: $e");
+      debugPrint("Error preloading video: $e");
     }
   }
 

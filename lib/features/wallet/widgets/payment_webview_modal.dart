@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart'; // For defaultTargetPlatform
 import 'package:flutter/gestures.dart'; // For EagerGestureRecognizer
 import 'package:url_launcher/url_launcher.dart';
 import 'url_helper.dart'; // Web: direct window.open() bypass for iOS Safari
+import '../../../l10n/app_localizations.dart';
 
 class PaymentWebViewModal extends StatefulWidget {
   final String paymentUrl;
@@ -46,6 +47,12 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
     }
   }
 
+  @override
+  void dispose() {
+    if (_isWindows) _windowsController.dispose();
+    super.dispose();
+  }
+
   Future<void> _launchPaymentInBrowser() async {
     if (_webLaunchStarted) return;
     _webLaunchStarted = true;
@@ -67,7 +74,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
         if (!fallbackLaunched && mounted) {
           setState(() {
             _webLaunchError =
-                'No se pudo abrir automáticamente la pasarela. Usa el botón para reintentar.';
+                AppLocalizations.of(context)!.webviewLaunchErrorManual;
           });
         }
       }
@@ -75,7 +82,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
       if (mounted) {
         setState(() {
           _webLaunchError =
-              'No se pudo abrir la pasarela en una nueva pestaña. Usa el botón para reintentar.';
+              AppLocalizations.of(context)!.webviewLaunchErrorTabs;
         });
       }
       debugPrint('Web launch error: $e');
@@ -134,7 +141,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                 final String path = request.url.startsWith('/') ? request.url : '/${request.url}';
                 final String fixedUrl = '$baseUrl$path';
 
-                debugPrint("Redireccionando ruta relativa detectada: $request.url -> $fixedUrl");
+                debugPrint("Redireccionando ruta relativa detectada en el checkout");
                 
                 // Cargamos manualmente la URL corregida
                 _controller.loadRequest(Uri.parse(fixedUrl));
@@ -165,7 +172,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                 border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 4,
                     offset: const Offset(0, 2),
                   ),
@@ -174,12 +181,12 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Row(
+                  Row(
                     children: [
                       Icon(Icons.lock_outline, color: Colors.green, size: 20),
                       SizedBox(width: 8),
                       Text(
-                        'Pago Seguro',
+                        AppLocalizations.of(context)!.securePayment,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -202,10 +209,10 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
-                      'La pasarela de pagos se abre en una pestaña nueva por seguridad del navegador.',
+                    Text(
+                      AppLocalizations.of(context)!.webviewWebNotice,
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 15, color: Colors.black87),
+                      style: const TextStyle(fontSize: 15, color: Colors.black87),
                     ),
                     const SizedBox(height: 16),
                     if (_webLaunchError != null) ...[
@@ -223,12 +230,12 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                       // which breaks the gesture context and causes Safari to silently
                       // block the popup. openUrlInNewTab() has no awaits before the call.
                       onPressed: () => openUrlInNewTab(widget.paymentUrl),
-                      child: const Text('Abrir pasarela de pago'),
+                      child: Text(AppLocalizations.of(context)!.openPaymentGateway),
                     ),
                     const SizedBox(height: 12),
                     OutlinedButton(
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Ya completé mi pago'),
+                      child: Text(AppLocalizations.of(context)!.iAlreadyCompletedPayment),
                     ),
                   ],
                 ),
@@ -252,7 +259,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
               border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
                 ),
@@ -261,12 +268,12 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Row(
+                Row(
                   children: [
                     Icon(Icons.lock_outline, color: Colors.green, size: 20),
                     SizedBox(width: 8),
                     Text(
-                      "Pago Seguro",
+                      AppLocalizations.of(context)!.securePayment,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -291,7 +298,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                 _isWindows 
                   ? (_windowsController.value.isInitialized
                       ? webview_windows.Webview(_windowsController)
-                      : const Center(child: Text("Inicializando motor de pagos...")))
+                      : Center(child: Text(AppLocalizations.of(context)!.initializingPaymentEngine)))
                   : WebViewWidget(
                       controller: _controller,
                       gestureRecognizers: {
@@ -303,7 +310,7 @@ class _PaymentWebViewModalState extends State<PaymentWebViewModal> {
                 
                 if (_isLoading)
                   Container(
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withValues(alpha: 0.8),
                     child: const Center(
                       child: CircularProgressIndicator(
                         color: Colors.green,

@@ -5,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../wallet/models/clover_plan.dart';
 import '../../wallet/services/clover_plan_service.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CloverPlansManagementScreen extends StatefulWidget {
   const CloverPlansManagementScreen({super.key});
@@ -61,7 +62,7 @@ class _CloverPlansManagementScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Plan "${plan.name}" actualizado'),
+            content: Text(AppLocalizations.of(context)!.adminPlanUpdated(plan.name)),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -71,7 +72,7 @@ class _CloverPlansManagementScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
+            content: Text('${AppLocalizations.of(context)!.errorLabel}: $e'),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -80,164 +81,16 @@ class _CloverPlansManagementScreenState
   }
 
   void _showEditDialog(CloverPlan plan) {
-    final priceController =
-        TextEditingController(text: plan.priceUsd.toStringAsFixed(2));
-    final cloversController =
-        TextEditingController(text: plan.cloversQuantity.toString());
-    bool isActive = plan.isActive;
-
     showDialog(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setState) {
-          final textColor = Theme.of(context).textTheme.bodyLarge?.color;
-          return AlertDialog(
-            backgroundColor: Theme.of(context).cardTheme.color,
-            surfaceTintColor: Colors.transparent,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-              side: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.1)),
-            ),
-            title: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppTheme.lGoldAction.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const CoinImage(size: 22),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Text(
-                    'Editar ${plan.name}',
-                    style: TextStyle(
-                        color: textColor, fontWeight: FontWeight.bold, fontSize: 18),
-                  ),
-                ),
-              ],
-            ),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Precio (USD)',
-                      style: TextStyle(color: textColor?.withOpacity(0.7))),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: priceController,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
-                    style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.attach_money, color: AppTheme.lGoldAction, size: 20),
-                      filled: true,
-                      fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide:
-                            BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide:
-                             const BorderSide(color: AppTheme.lGoldAction, width: 2),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text('Cantidad de Tréboles',
-                      style: TextStyle(color: textColor?.withOpacity(0.7))),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: cloversController,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
-                    decoration: InputDecoration(
-                      suffixIcon: const Padding(
-                        padding: EdgeInsets.all(12.0),
-                        child: CoinImage(size: 20),
-                      ),
-                      filled: true,
-                      fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide:
-                            BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide:
-                             const BorderSide(color: AppTheme.lGoldAction, width: 2),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  SwitchListTile(
-                    title: Text('Plan Activo',
-                        style: TextStyle(color: textColor)),
-                    subtitle: Text(
-                      isActive
-                          ? 'Visible para usuarios'
-                          : 'Oculto para usuarios',
-                      style:
-                           TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12),
-                    ),
-                    value: isActive,
-                    activeColor: Theme.of(context).primaryColor,
-                    onChanged: (value) => setState(() => isActive = value),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: Text('Cancelar',
-                    style: TextStyle(color: textColor?.withOpacity(0.6))),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  final newPrice = double.tryParse(priceController.text);
-                  final newClovers = int.tryParse(cloversController.text);
-
-                  if (newPrice == null || newPrice <= 0) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Precio inválido')),
-                    );
-                    return;
-                  }
-
-                  if (newClovers == null || newClovers <= 0) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Cantidad inválida')),
-                    );
-                    return;
-                  }
-
-                  Navigator.pop(ctx);
-                  _updatePlan(
-                    plan,
-                    priceUsd: newPrice,
-                    cloversQuantity: newClovers,
-                    isActive: isActive,
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.lGoldAction,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  elevation: 0,
-                ),
-                child: const Text('Guardar'),
-              ),
-            ],
-          );
-        },
+      builder: (ctx) => _CloverPlanEditDialog(
+        plan: plan,
+        onSave: (priceUsd, cloversQuantity, isActive) => _updatePlan(
+          plan,
+          priceUsd: priceUsd,
+          cloversQuantity: cloversQuantity,
+          isActive: isActive,
+        ),
       ),
     );
   }
@@ -253,7 +106,7 @@ class _CloverPlansManagementScreenState
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          'Gestión de Planes',
+          AppLocalizations.of(context)!.adminPlansManagementTitle,
           style: TextStyle(color: textColor, fontWeight: FontWeight.bold, letterSpacing: 0.5),
         ),
         leading: IconButton(
@@ -264,7 +117,7 @@ class _CloverPlansManagementScreenState
           IconButton(
             icon: const Icon(Icons.refresh_rounded, color: AppTheme.lGoldAction),
             onPressed: _loadPlans,
-            tooltip: 'Recargar',
+            tooltip: AppLocalizations.of(context)!.reloadLabel,
           ),
         ],
       ),
@@ -283,7 +136,7 @@ class _CloverPlansManagementScreenState
                         const SizedBox(height: 16),
                         ElevatedButton(
                           onPressed: _loadPlans,
-                          child: const Text('Reintentar'),
+                          child: Text(AppLocalizations.of(context)!.retryLabel),
                         ),
                       ],
                     ),
@@ -292,7 +145,7 @@ class _CloverPlansManagementScreenState
                     padding: const EdgeInsets.all(16),
                     children: [
                       Text(
-                        'Planes de Tréboles',
+                        AppLocalizations.of(context)!.adminCloverPlansTitle,
                         style: TextStyle(
                           color: textColor,
                           fontSize: 18,
@@ -308,7 +161,6 @@ class _CloverPlansManagementScreenState
   }
 
   Widget _buildPlanCard(CloverPlan plan) {
-    final primaryColor = Theme.of(context).primaryColor;
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
 
     return Container(
@@ -319,12 +171,12 @@ class _CloverPlansManagementScreenState
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: plan.isActive
-              ? AppTheme.lGoldAction.withOpacity(0.15)
-              : Theme.of(context).dividerColor.withOpacity(0.1),
+              ? AppTheme.lGoldAction.withValues(alpha: 0.15)
+              : Theme.of(context).dividerColor.withValues(alpha: 0.1),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -340,8 +192,8 @@ class _CloverPlansManagementScreenState
                 height: isNarrow ? 48 : 60,
                 decoration: BoxDecoration(
                   color: plan.isActive
-                      ? AppTheme.lGoldAction.withOpacity(0.12)
-                      : Theme.of(context).dividerColor.withOpacity(0.05),
+                      ? AppTheme.lGoldAction.withValues(alpha: 0.12)
+                      : Theme.of(context).dividerColor.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Center(
@@ -371,21 +223,21 @@ class _CloverPlansManagementScreenState
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).dividerColor.withOpacity(0.1),
+                              color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              'INACTIVO',
-                              style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 9, fontWeight: FontWeight.bold),
+                              AppLocalizations.of(context)!.adminInactiveStatus,
+                              style: TextStyle(color: textColor?.withValues(alpha: 0.4), fontSize: 9, fontWeight: FontWeight.bold),
                             ),
                           ),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${plan.cloversQuantity} Tréboles',
+                      AppLocalizations.of(context)!.adminCloversLabelCount(plan.cloversQuantity),
                       style: TextStyle(
-                        color: plan.isActive ? textColor?.withOpacity(0.5) : Colors.grey.withOpacity(0.5),
+                        color: plan.isActive ? textColor?.withValues(alpha: 0.5) : Colors.grey.withValues(alpha: 0.5),
                         fontSize: isNarrow ? 12 : 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -414,7 +266,7 @@ class _CloverPlansManagementScreenState
                     Text(
                       'USD',
                       style: TextStyle(
-                          color: plan.isActive ? AppTheme.lGoldAction.withOpacity(0.5) : Colors.grey, 
+                          color: plan.isActive ? AppTheme.lGoldAction.withValues(alpha: 0.5) : Colors.grey, 
                           fontSize: isNarrow ? 8 : 10,
                           fontWeight: FontWeight.bold),
                     ),
@@ -424,14 +276,186 @@ class _CloverPlansManagementScreenState
               const SizedBox(width: 4),
               IconButton(
                 icon: Icon(Icons.edit_rounded,
-                    color: AppTheme.lGoldAction.withOpacity(0.7), size: isNarrow ? 18 : 24),
+                    color: AppTheme.lGoldAction.withValues(alpha: 0.7), size: isNarrow ? 18 : 24),
                 onPressed: () => _showEditDialog(plan),
-                tooltip: 'Editar',
+                tooltip: AppLocalizations.of(context)!.editLabel,
               ),
             ],
           );
         },
       ),
+    );
+  }
+}
+
+class _CloverPlanEditDialog extends StatefulWidget {
+  final CloverPlan plan;
+  final void Function(double priceUsd, int cloversQuantity, bool isActive)
+      onSave;
+
+  const _CloverPlanEditDialog({required this.plan, required this.onSave});
+
+  @override
+  State<_CloverPlanEditDialog> createState() => _CloverPlanEditDialogState();
+}
+
+class _CloverPlanEditDialogState extends State<_CloverPlanEditDialog> {
+  late final TextEditingController _priceController =
+      TextEditingController(text: widget.plan.priceUsd.toStringAsFixed(2));
+  late final TextEditingController _cloversController =
+      TextEditingController(text: widget.plan.cloversQuantity.toString());
+  late bool _isActive = widget.plan.isActive;
+
+  @override
+  void dispose() {
+    _priceController.dispose();
+    _cloversController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textColor = Theme.of(context).textTheme.bodyLarge?.color;
+    return AlertDialog(
+      backgroundColor: Theme.of(context).cardTheme.color,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.1)),
+      ),
+      title: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: AppTheme.lGoldAction.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const CoinImage(size: 22),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              AppLocalizations.of(context)!.adminEditCloverPlan(widget.plan.name),
+              style: TextStyle(
+                  color: textColor, fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+          ),
+        ],
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(AppLocalizations.of(context)!.adminPriceLabel,
+                style: TextStyle(color: textColor?.withValues(alpha: 0.7))),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _priceController,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.attach_money, color: AppTheme.lGoldAction, size: 20),
+                filled: true,
+                fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
+                enabledBorder: OutlineInputBorder(
+                  borderSide:
+                      BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide:
+                       const BorderSide(color: AppTheme.lGoldAction, width: 2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(AppLocalizations.of(context)!.adminCloversQuantityLabel,
+                style: TextStyle(color: textColor?.withValues(alpha: 0.7))),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _cloversController,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
+              decoration: InputDecoration(
+                suffixIcon: const Padding(
+                  padding: EdgeInsets.all(12.0),
+                  child: CoinImage(size: 20),
+                ),
+                filled: true,
+                fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
+                enabledBorder: OutlineInputBorder(
+                  borderSide:
+                      BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide:
+                       const BorderSide(color: AppTheme.lGoldAction, width: 2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SwitchListTile(
+              title: Text(AppLocalizations.of(context)!.adminActivePlan,
+                  style: TextStyle(color: textColor)),
+              subtitle: Text(
+                _isActive
+                    ? AppLocalizations.of(context)!.adminVisibleToUsers
+                    : AppLocalizations.of(context)!.adminHiddenFromUsers,
+                style:
+                     TextStyle(color: textColor?.withValues(alpha: 0.6), fontSize: 12),
+              ),
+              value: _isActive,
+              activeThumbColor: Theme.of(context).primaryColor,
+              onChanged: (value) => setState(() => _isActive = value),
+              contentPadding: EdgeInsets.zero,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(AppLocalizations.of(context)!.cancelLabel,
+              style: TextStyle(color: textColor?.withValues(alpha: 0.6))),
+        ),
+        ElevatedButton(
+          onPressed: () {
+            final newPrice = double.tryParse(_priceController.text);
+            final newClovers = int.tryParse(_cloversController.text);
+
+            if (newPrice == null || newPrice <= 0) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(AppLocalizations.of(context)!.adminInvalidPrice)),
+              );
+              return;
+            }
+
+            if (newClovers == null || newClovers <= 0) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(AppLocalizations.of(context)!.adminInvalidQuantity)),
+              );
+              return;
+            }
+
+            Navigator.pop(context);
+            widget.onSave(newPrice, newClovers, _isActive);
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppTheme.lGoldAction,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            elevation: 0,
+          ),
+          child: Text(AppLocalizations.of(context)!.saveLabel),
+        ),
+      ],
     );
   }
 }

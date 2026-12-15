@@ -1,21 +1,19 @@
 import 'dart:ui';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../shared/models/player.dart';
 import '../../auth/providers/player_provider.dart';
-import '../models/clue.dart';
 import '../models/scenario.dart';
 import '../providers/tutorial_provider.dart';
 import 'puzzle_screen.dart';
 import 'game_mode_selector_screen.dart';
-import '../../../shared/widgets/sabotage_overlay.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../social/widgets/leaderboard_card.dart';
 import '../widgets/effects/freeze_effect.dart';
 import '../widgets/effects/shield_badge.dart';
+import '../../../l10n/app_localizations.dart';
 
 class TrainingCenterScreen extends StatefulWidget {
   const TrainingCenterScreen({super.key});
@@ -49,6 +47,13 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
   }
 
   @override
+  void dispose() {
+    _pageController.dispose();
+    _scenarioPageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => TutorialStateProvider(),
@@ -75,7 +80,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   child: Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
                 ),
                 Positioned.fill(
-                  child: Container(color: Colors.black.withOpacity(0.7)),
+                  child: Container(color: Colors.black.withValues(alpha: 0.7)),
                 ),
                 // Animación de nebulosa eliminada por solicitud
 
@@ -123,7 +128,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
             child: Image.asset(bgImage, fit: BoxFit.cover, alignment: Alignment.center),
           ),
           Positioned.fill(
-            child: Container(color: Colors.black.withOpacity(0.6)),
+            child: Container(color: Colors.black.withValues(alpha: 0.6)),
           ),
 
           // Fondo Animado Cyberpunk eliminado
@@ -157,7 +162,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                 const SizedBox(height: 4),
                 Center(
                   child: Text(
-                    "Búsqueda del tesoro ☘️",
+                    AppLocalizations.of(context)!.treasureHuntEmoji,
                     style: TextStyle(
                       fontSize: 14,
                       color: currentTextSec,
@@ -170,7 +175,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 30),
                   child: Text(
-                    '¡Embárcate en una emocionante búsqueda del tesoro resolviendo pistas intrigantes para descubrir el gran premio oculto!',
+                    AppLocalizations.of(context)!.treasureHuntDesc,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         color: currentText,
@@ -184,7 +189,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   padding: const EdgeInsets.symmetric(horizontal: 24.0),
                   child: Center(
                     child: Text(
-                      "ELIGE TU AVENTURA",
+                      AppLocalizations.of(context)!.chooseYourAdventure,
                       style: TextStyle(
                           color: currentAction,
                           fontSize: 18,
@@ -201,11 +206,11 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _buildFilterChip("En Curso", true, AppTheme.dGoldMain, Colors.black),
+                      _buildFilterChip(AppLocalizations.of(context)!.inProgress, true, AppTheme.dGoldMain, Colors.black),
                       const SizedBox(width: 12),
-                      _buildFilterChip("Próximos", false, Colors.blueAccent, Colors.white),
+                      _buildFilterChip(AppLocalizations.of(context)!.upcoming, false, Colors.blueAccent, Colors.white),
                       const SizedBox(width: 12),
-                      _buildFilterChip("Finalizados", false, Colors.grey.shade700, Colors.white),
+                      _buildFilterChip(AppLocalizations.of(context)!.finished, false, Colors.grey.shade700, Colors.white),
                     ],
                   ),
                 ),
@@ -239,7 +244,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: isActive ? activeColor : Colors.white.withOpacity(0.1),
+        color: isActive ? activeColor : Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: isActive ? activeColor : Colors.white24),
       ),
@@ -263,7 +268,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.5),
+              color: Colors.black.withValues(alpha: 0.5),
               blurRadius: 20,
               spreadRadius: 5,
             )
@@ -292,7 +297,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, Colors.black.withOpacity(0.9)],
+                      colors: [Colors.transparent, Colors.black.withValues(alpha: 0.9)],
                     ),
                   ),
                 ),
@@ -307,7 +312,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppTheme.accentGold.withOpacity(0.9), // Gold color for training
+                      color: AppTheme.accentGold.withValues(alpha: 0.9), // Gold color for training
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
@@ -317,14 +322,14 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                         )
                       ],
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.model_training, color: Colors.black, size: 18),
-                        SizedBox(width: 8),
+                        const Icon(Icons.model_training, color: Colors.black, size: 18),
+                        const SizedBox(width: 8),
                         Text(
-                          "MODO ENTRENAMIENTO",
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.trainingMode,
+                          style: const TextStyle(
                             color: Colors.black,
                             fontWeight: FontWeight.w900,
                             fontSize: 12,
@@ -360,9 +365,9 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                     const SizedBox(height: 15),
                     Row(
                       children: [
-                        _buildStatBadge(Icons.people, "MÁX: ${scenario.maxPlayers}"),
+                        _buildStatBadge(Icons.people, "${AppLocalizations.of(context)!.maxPlayersLabel}: ${scenario.maxPlayers}"),
                         const SizedBox(width: 10),
-                        _buildStatBadge(Icons.monetization_on, "BOTÍN: 1000"),
+                        _buildStatBadge(Icons.monetization_on, "${AppLocalizations.of(context)!.loot}: 1000"),
                       ],
                     ),
                     const SizedBox(height: 20),
@@ -376,7 +381,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                           foregroundColor: Colors.black,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                         ),
-                        child: const Text("JUGAR PRÁCTICA", style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5)),
+                        child: Text(AppLocalizations.of(context)!.playPractice, style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5)),
                       ),
                     ),
                   ],
@@ -393,7 +398,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.6),
+        color: Colors.black.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white10),
       ),
@@ -445,16 +450,16 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
       padding: EdgeInsets.fromLTRB(65, MediaQuery.of(context).padding.top + 12, 20, 20),
       decoration: BoxDecoration(
         color: const Color(0xFF151517),
-        border: Border(bottom: BorderSide(color: AppTheme.accentGold.withOpacity(0.3))),
+        border: Border(bottom: BorderSide(color: AppTheme.accentGold.withValues(alpha: 0.3))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("MISIÓN: ENTRENAMIENTO", style: TextStyle(color: AppTheme.accentGold, fontFamily: 'Orbitron', fontSize: 12)),
-              Text("Arena de Práctica", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              Text(AppLocalizations.of(context)!.missionTraining, style: const TextStyle(color: AppTheme.accentGold, fontFamily: 'Orbitron', fontSize: 12)),
+              Text(AppLocalizations.of(context)!.practiceArena, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
             ],
           ),
           if (tutorial.hasShield || tutorial.isShieldActive)
@@ -471,19 +476,19 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("ESTACIÓN ACTUAL", style: TextStyle(color: Colors.white54, fontSize: 14)),
+          Text(AppLocalizations.of(context)!.currentStation, style: const TextStyle(color: Colors.white54, fontSize: 14)),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.05),
+              color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.accentGold.withOpacity(0.5)),
+              border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(clue.title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'Orbitron')),
+                Text(clue.getLocalizedTitle(Localizations.localeOf(context).languageCode), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'Orbitron')),
                 const SizedBox(height: 10),
                 Text(clue.hint, style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.4)),
               ],
@@ -495,7 +500,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
               child: ElevatedButton.icon(
                 onPressed: () => tutorial.setStage(TutorialStage.scanning),
                 icon: const Icon(Icons.qr_code_scanner),
-                label: const Text("ESCANEANDO ESTACIÓN..."),
+                label: Text(AppLocalizations.of(context)!.scanningStation),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.accentGold,
                   foregroundColor: Colors.black,
@@ -516,30 +521,30 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("TU EQUIPO", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: 'Orbitron', letterSpacing: 1.5)),
+          Text(AppLocalizations.of(context)!.yourEquipment, style: const TextStyle(color: Colors.white, fontSize: 20, fontFamily: 'Orbitron', letterSpacing: 1.5)),
           const SizedBox(height: 8),
-          const Text("Selecciona un módulo táctico para activarlo.", style: TextStyle(color: Colors.white54, fontSize: 12)),
+          Text(AppLocalizations.of(context)!.selectTacticalModule, style: const TextStyle(color: Colors.white54, fontSize: 12)),
           const SizedBox(height: 24),
           if (tutorial.hasShield)
             _buildItemCard(
-              "Escudo Digital", 
-              "Bloquea el próximo sabotaje de un oponente.", 
+              AppLocalizations.of(context)!.digitalShield, 
+              AppLocalizations.of(context)!.blockNextSabotage, 
               "🛡️", 
               Colors.blueAccent, 
               () {
                 tutorial.useShield();
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("¡Módulo de Defensa Activado!")));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.defenseModuleActivated)));
               }
             )
           else
-            const Center(
+            Center(
               child: Padding(
                 padding: EdgeInsets.only(top: 40),
                 child: Column(
                   children: [
                     Icon(Icons.inventory_2_outlined, color: Colors.white10, size: 64),
                     SizedBox(height: 16),
-                    Text("Inventario vacío", style: TextStyle(color: Colors.white24, fontFamily: 'Orbitron', fontSize: 12)),
+                    Text(AppLocalizations.of(context)!.emptyInventory, style: const TextStyle(color: Colors.white24, fontFamily: 'Orbitron', fontSize: 12)),
                   ],
                 ),
               ),
@@ -553,12 +558,12 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.3), width: 1.5),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.05),
+            color: color.withValues(alpha: 0.05),
             blurRadius: 10,
             spreadRadius: 2,
           ),
@@ -578,7 +583,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                     width: 50,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.2),
+                      color: color.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Center(
@@ -616,13 +621,13 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.3),
+                      color: color.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: color.withOpacity(0.5)),
+                      border: Border.all(color: color.withValues(alpha: 0.5)),
                     ),
-                    child: const Text(
-                      "USAR",
-                      style: TextStyle(
+                    child: Text(
+                      AppLocalizations.of(context)!.use,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w900,
                         fontSize: 10,
@@ -654,7 +659,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                 margin: const EdgeInsets.only(top: 20, bottom: 24),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: Colors.white10),
                 ),
@@ -776,12 +781,12 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [color.withOpacity(0.45), color.withOpacity(0.12)],
+              colors: [color.withValues(alpha: 0.45), color.withValues(alpha: 0.12)],
             ),
             border: Border(
               top: BorderSide(color: color, width: 2),
-              left: BorderSide(color: color.withOpacity(0.3), width: 0.5),
-              right: BorderSide(color: color.withOpacity(0.3), width: 0.5),
+              left: BorderSide(color: color.withValues(alpha: 0.3), width: 0.5),
+              right: BorderSide(color: color.withValues(alpha: 0.3), width: 0.5),
             ),
           ),
           child: Align(
@@ -794,8 +799,8 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                   fontSize: 56,
                   fontWeight: FontWeight.w900,
                   height: 0.8,
-                  color: color.withOpacity(0.7),
-                  shadows: [Shadow(color: Colors.black.withOpacity(0.5), blurRadius: 4)],
+                  color: color.withValues(alpha: 0.7),
+                  shadows: [Shadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 4)],
                 ),
               ),
             ),
@@ -821,44 +826,45 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
         selectedItemColor: AppTheme.accentGold,
         unselectedItemColor: Colors.white38,
         type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.map), label: "Pistas"),
-          BottomNavigationBarItem(icon: Icon(Icons.inventory), label: "Inventario"),
-          BottomNavigationBarItem(icon: Icon(Icons.leaderboard), label: "Ranking"),
+        items: [
+          BottomNavigationBarItem(icon: const Icon(Icons.map), label: AppLocalizations.of(context)!.pistas),
+          BottomNavigationBarItem(icon: const Icon(Icons.inventory), label: AppLocalizations.of(context)!.inventory),
+          BottomNavigationBarItem(icon: const Icon(Icons.leaderboard), label: AppLocalizations.of(context)!.rank),
         ],
       ),
     );
   }
 
   Widget _buildTutorialDirector(TutorialStateProvider tutorial) {
+    final l10n = AppLocalizations.of(context)!;
     String text = "";
-    String buttonText = "CONTINUAR";
+    String buttonText = l10n.continue_;
     VoidCallback? onAction;
 
     switch (tutorial.currentStage) {
       case TutorialStage.scenarioSelection:
         return const SizedBox.shrink();
       case TutorialStage.welcome:
-        text = "¡Bienvenido, Recluta! Esta es una simulación de un evento real. Tu objetivo es encontrar estaciones y ganar XP.";
+        text = l10n.welcomeRecruit;
         onAction = () => tutorial.nextStage();
         break;
       case TutorialStage.clueView:
-        text = "Primero, lee el acertijo en la pestaña de 'Pistas'. Te dirá dónde está el nodo de red oculto.";
-        buttonText = "ENTENDIDO";
+        text = l10n.readRiddle;
+        buttonText = l10n.understood;
         onAction = null; // Espera a que el usuario interactúe
         break;
       case TutorialStage.scanning:
-        text = "¡Has llegado a la estación! Simula el escaneo del código QR para desbloquear el minijuego.";
-        buttonText = "JUGAR MINIJUEGO";
+        text = l10n.reachedStation;
+        buttonText = l10n.playMinigame;
         onAction = () => _startTutorialMinigame(tutorial);
         break;
       case TutorialStage.minigame:
-        text = "Supera este desafío para avanzar. Los bots están jugando al mismo tiempo, ¡no te demores!";
+        text = l10n.overcomeChallenge;
         onAction = null;
         break;
       case TutorialStage.results:
-        text = "¡Excelente! Has ganado XP. Mira cómo has subido en el Ranking contra los otros bots.";
-        buttonText = "VER RANKING";
+        text = l10n.excellentXP;
+        buttonText = l10n.viewRanking;
         onAction = () {
           tutorial.simulateProgression();
           _pageController.animateToPage(2, duration: const Duration(milliseconds: 500), curve: Curves.ease);
@@ -866,8 +872,8 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
         };
         break;
       case TutorialStage.powers:
-        text = "En el juego real, otros pueden atacarte. Te he dado un 'Escudo' en tu inventario. Protégete.";
-        buttonText = "OK, VAMOS";
+        text = l10n.realGamePowers;
+        buttonText = l10n.okLetsGo;
         onAction = () {
           tutorial.giveShield();
           _pageController.animateToPage(1, duration: const Duration(milliseconds: 500), curve: Curves.ease);
@@ -875,8 +881,8 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
         };
         break;
       case TutorialStage.finished:
-        text = "Estás listo para la arena real. Completa tu entrenamiento y domina la red.";
-        buttonText = "FINALIZAR Y JUGAR";
+        text = l10n.readyForRealArena;
+        buttonText = l10n.finishAndPlay;
         onAction = () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const GameModeSelectorScreen()));
         break;
     }
@@ -892,12 +898,12 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.8),
+              color: Colors.black.withValues(alpha: 0.8),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.accentGold.withOpacity(0.6), width: 2),
+              border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.6), width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.accentGold.withOpacity(0.2),
+                  color: AppTheme.accentGold.withValues(alpha: 0.2),
                   blurRadius: 15,
                   spreadRadius: 2,
                 ),
@@ -914,9 +920,9 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                         color: AppTheme.accentGold,
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: const Text(
-                        "SISTEMA",
-                        style: TextStyle(
+                      child: Text(
+                        l10n.system,
+                        style: const TextStyle(
                           color: Colors.black,
                           fontSize: 10,
                           fontWeight: FontWeight.w900,
@@ -928,7 +934,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
                     Expanded(
                       child: Container(
                         height: 1,
-                        color: AppTheme.accentGold.withOpacity(0.3),
+                        color: AppTheme.accentGold.withValues(alpha: 0.3),
                       ),
                     ),
                   ],
@@ -954,7 +960,7 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
   void _startTutorialMinigame(TutorialStateProvider tutorial) {
     tutorial.setStage(TutorialStage.minigame);
     Navigator.of(context).push(
-      MaterialPageRoute(
+      SmoothPageRoute(
         builder: (_) => PuzzleScreen(
           clue: tutorial.currentClue,
           isPractice: true,
@@ -973,17 +979,17 @@ class _TrainingCenterScreenState extends State<TrainingCenterScreen> with Ticker
         
         if (wasActive) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               backgroundColor: Colors.blueAccent,
-              content: Text("🛡️ ¡SABOTAJE BLOQUEADO! Tu escudo te protegió del ataque."),
+              content: Text(AppLocalizations.of(context)!.sabotageBlocked),
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               backgroundColor: Colors.redAccent,
-              content: Text("⚠️ ¡CONGELADO! No te protegiste a tiempo del ataque del bot."),
-              duration: Duration(seconds: 5),
+              content: Text(AppLocalizations.of(context)!.frozenBotAttack),
+              duration: const Duration(seconds: 5),
             ),
           );
         }
@@ -1008,12 +1014,12 @@ class _LaurelWreathPainter extends CustomPainter {
     final radius = (size.width / 2) - 2;
 
     final stemPaint = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.8;
 
     final leafPaint = Paint()
-      ..color = color.withOpacity(0.85)
+      ..color = color.withValues(alpha: 0.85)
       ..style = PaintingStyle.fill;
 
     final rect = Rect.fromCircle(center: center, radius: radius * 0.68);
@@ -1077,21 +1083,21 @@ class CyberRingButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             width: 1.0,
           ),
         ),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             border: Border.all(
-              color: color.withOpacity(0.6),
+              color: color.withValues(alpha: 0.6),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 blurRadius: 8,
               ),
             ],

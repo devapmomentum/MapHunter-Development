@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import '../providers/power_effect_provider.dart';
 import 'power_response.dart';
 

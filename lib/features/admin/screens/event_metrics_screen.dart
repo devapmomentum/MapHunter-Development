@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../events/services/event_service.dart';
 import '../../game/models/event.dart';
+import '../../../l10n/app_localizations.dart';
 
 class EventMetricsScreen extends StatefulWidget {
   const EventMetricsScreen({super.key});
@@ -17,7 +17,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
   List<GameEvent> _events = [];
   List<GameEvent> _filteredEvents = [];
   int _totalPlayers = 0;
-  String _timeFilter = 'Todo';
+  String _timeFilter = 'today';
   Map<int, int> _hourlyFlow = {};
   int _peakHour = -1;
   int? _selectedHour;
@@ -42,11 +42,11 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       _events = allEvents.where((e) {
         final vzlaDate = e.date.toUtc().subtract(const Duration(hours: 4));
 
-        if (_timeFilter == 'Hoy') {
+        if (_timeFilter == 'today') {
           return vzlaDate.year == nowVzla.year &&
               vzlaDate.month == nowVzla.month &&
               vzlaDate.day == nowVzla.day;
-        } else if (_timeFilter == 'Semana') {
+        } else if (_timeFilter == 'week') {
           return nowVzla.difference(vzlaDate).inDays <= 7;
         }
         return true;
@@ -65,7 +65,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
 
       _hourlyFlow = {};
       hourSum.forEach((hour, sum) {
-        if (_timeFilter == 'Hoy') {
+        if (_timeFilter == 'today') {
           _hourlyFlow[hour] = sum;
         } else {
           _hourlyFlow[hour] = (sum / (hourCount[hour] ?? 1)).round();
@@ -142,8 +142,8 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                 Expanded(
                   child: Text(
                     _selectedHour == null
-                        ? "Historial de Eventos Online"
-                        : "Eventos a las ${_selectedHour.toString().padLeft(2, '0')}:00 (Vzla)",
+                        ? AppLocalizations.of(context)!.adminOnlineEventHistory
+                        : '${AppLocalizations.of(context)!.adminOnlineEventHistory} — ${_selectedHour.toString().padLeft(2, '0')}:00',
                     style: TextStyle(
                       color: textColor,
                       fontSize: 18,
@@ -156,7 +156,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                   TextButton.icon(
                     onPressed: () => _filterByHour(null),
                     icon: const Icon(Icons.close, size: 16),
-                    label: const Text("Limpiar Filtro"),
+                    label: Text(AppLocalizations.of(context)!.adminClearFilter),
                     style: TextButton.styleFrom(
                         foregroundColor: Theme.of(context).colorScheme.error),
                   ),
@@ -184,10 +184,10 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.05)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -197,17 +197,17 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _timeFilter == 'Hoy'
-                ? "Distribución por Horas (Flujo Real)"
-                : "Distribución por Horas (Promedio por Evento)",
+            _timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday
+                ? AppLocalizations.of(context)!.adminHourlyDistributionReal
+                : AppLocalizations.of(context)!.adminHourlyDistributionAvg,
             style: TextStyle(
                 color: textColor, fontSize: 16, fontWeight: FontWeight.bold),
           ),
           Text(
-            _timeFilter == 'Hoy'
-                ? "Pulsa una barra para filtrar eventos por rango de hora."
-                : "Promedio estimado de participantes históricos por cada hora.",
-            style: TextStyle(color: textColor?.withOpacity(0.4), fontSize: 12),
+            _timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday
+                ? AppLocalizations.of(context)!.adminHourlyChartTapTooltip
+                : AppLocalizations.of(context)!.adminHourlyChartAvgTooltip,
+            style: TextStyle(color: textColor?.withValues(alpha: 0.4), fontSize: 12),
           ),
           const SizedBox(height: 20),
           SizedBox(
@@ -225,9 +225,9 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                   child: GestureDetector(
                     onTap: () => _filterByHour(index),
                     child: Tooltip(
-                      message: _timeFilter == 'Hoy'
-                          ? "${index.toString().padLeft(2, '0')}:00 - $players jugadores"
-                          : "${index.toString().padLeft(2, '0')}:00 - Promedio $players",
+                      message: _timeFilter == 'Hoy' || _timeFilter == AppLocalizations.of(context)!.adminTimeFilterToday
+                          ? "${index.toString().padLeft(2, '0')}:00 - $players ${AppLocalizations.of(context)!.adminParticipantsLabel.toLowerCase()}"
+                          : "${index.toString().padLeft(2, '0')}:00 - ${AppLocalizations.of(context)!.averageLabel} $players",
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
                         child: Column(
@@ -238,7 +238,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                               style: TextStyle(
                                   color: isSelected
                                       ? primaryColor
-                                      : textColor?.withOpacity(0.3),
+                                      : textColor?.withValues(alpha: 0.3),
                                   fontSize: 8,
                                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                             ),
@@ -250,8 +250,8 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                                   color: isSelected
                                       ? primaryColor
                                       : (isPeak
-                                          ? Colors.orangeAccent.withOpacity(0.8)
-                                          : primaryColor.withOpacity(
+                                          ? Colors.orangeAccent.withValues(alpha: 0.8)
+                                          : primaryColor.withValues(alpha: 
                                               0.2 + (heightFactor * 0.4))),
                                   borderRadius: const BorderRadius.vertical(
                                       top: Radius.circular(4)),
@@ -261,11 +261,11 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              "${index.toString().padLeft(2, '0')}",
+                              index.toString().padLeft(2, '0'),
                               style: TextStyle(
                                   color: isSelected
                                       ? textColor
-                                      : textColor?.withOpacity(0.4),
+                                      : textColor?.withValues(alpha: 0.4),
                                   fontSize: 9,
                                   fontWeight: isSelected
                                       ? FontWeight.bold
@@ -294,7 +294,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Métricas de Eventos",
+              AppLocalizations.of(context)!.adminEventMetricsTitle,
               style: TextStyle(
                 color: textColor,
                 fontSize: 24,
@@ -302,8 +302,8 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
               ),
             ),
             Text(
-              "Análisis de flujo y participación.",
-              style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 14),
+              AppLocalizations.of(context)!.adminFlowAnalysis,
+              style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 14),
             ),
           ],
         ),
@@ -311,7 +311,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           onPressed: _loadMetrics,
           icon: Icon(Icons.refresh,
               color: Theme.of(context).primaryColor, size: 20),
-          tooltip: "Actualizar",
+          tooltip: AppLocalizations.of(context)!.reloadLabel,
         ),
       ],
     );
@@ -324,20 +324,20 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       crossAxisAlignment: WrapCrossAlignment.start,
       children: [
         _MetricCard(
-          title: "Total Eventos",
+          title: AppLocalizations.of(context)!.adminTotalEvents,
           value: _events.length.toString(),
           icon: Icons.cloud_outlined,
           color: Theme.of(context).primaryColor,
         ),
         _MetricCard(
-          title: "Participantes",
+          title: AppLocalizations.of(context)!.adminParticipantsLabel,
           value: _totalPlayers.toString(),
           icon: Icons.people_outline,
           color: Theme.of(context).colorScheme.secondary,
         ),
         if (_peakHour != -1)
           _MetricCard(
-            title: "Hora Pico (Vzla)",
+            title: AppLocalizations.of(context)!.adminPeakHourVzla,
             value: "${_peakHour.toString().padLeft(2, '0')}:00",
             icon: Icons.access_time_filled,
             color: Colors.orangeAccent,
@@ -354,19 +354,18 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: _timeFilter,
           dropdownColor: cardColor,
           style: TextStyle(color: textColor, fontSize: 13),
-          items: ['Hoy', 'Semana', 'Todo'].map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value, style: TextStyle(color: textColor)),
-            );
-          }).toList(),
+          items: [
+            DropdownMenuItem(value: 'today', child: Text(AppLocalizations.of(context)!.adminTimeFilterToday, style: TextStyle(color: textColor))),
+            DropdownMenuItem(value: 'week', child: Text(AppLocalizations.of(context)!.adminTimeFilterWeek, style: TextStyle(color: textColor))),
+            DropdownMenuItem(value: 'all', child: Text(AppLocalizations.of(context)!.adminTimeFilterAll, style: TextStyle(color: textColor))),
+          ],
           onChanged: (val) {
             if (val != null) {
               setState(() => _timeFilter = val);
@@ -385,8 +384,8 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 40),
           child: Text(
-            "No hay eventos para este filtro.",
-            style: TextStyle(color: textColor?.withOpacity(0.4)),
+            AppLocalizations.of(context)!.adminNoEventsForFilter,
+            style: TextStyle(color: textColor?.withValues(alpha: 0.4)),
           ),
         ),
       );
@@ -407,7 +406,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
           margin: const EdgeInsets.only(bottom: 10),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.08)),
+            side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.08)),
           ),
           child: ListTile(
             dense: true,
@@ -417,7 +416,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: primaryColor.withOpacity(0.1),
+                color: primaryColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(Icons.flash_on,
@@ -444,7 +443,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                 const SizedBox(width: 8),
                 Text(
                   "Vzla: ${_formatToVenezuelaTime(event.date)}",
-                  style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 10),
+                  style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 10),
                 ),
               ],
             ),
@@ -460,7 +459,7 @@ class _EventMetricsScreenState extends State<EventMetricsScreen> {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(Icons.person, color: textColor?.withOpacity(0.25), size: 14),
+                Icon(Icons.person, color: textColor?.withValues(alpha: 0.25), size: 14),
               ],
             ),
           ),
@@ -506,10 +505,10 @@ class _MetricCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -527,7 +526,7 @@ class _MetricCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 11),
+                  style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 11),
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../buy_coins_with_clovers_modal.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Overlay that appears when a minigame ends (win or lose).
 /// Shows title, message, and action buttons (Retry, Shop, Exit).
@@ -36,7 +37,7 @@ class GameOverOverlay extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
-            color: Colors.black.withOpacity(0.7),
+            color: Colors.black.withValues(alpha: 0.7),
             child: Center(
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 30),
@@ -44,23 +45,23 @@ class GameOverOverlay extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
-                    color: accentColor.withOpacity(0.4),
+                    color: accentColor.withValues(alpha: 0.4),
                     width: 1,
                   ),
-                  color: accentColor.withOpacity(0.08),
+                  color: accentColor.withValues(alpha: 0.08),
                 ),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 32),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1A1A1D).withOpacity(0.95),
+                    color: const Color(0xFF1A1A1D).withValues(alpha: 0.95),
                     borderRadius: BorderRadius.circular(21),
                     border: Border.all(
-                      color: accentColor.withOpacity(0.6),
+                      color: accentColor.withValues(alpha: 0.6),
                       width: 1.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: accentColor.withOpacity(0.15),
+                        color: accentColor.withValues(alpha: 0.15),
                         blurRadius: 30,
                         spreadRadius: 2,
                       ),
@@ -96,7 +97,7 @@ class GameOverOverlay extends StatelessWidget {
                           message,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.85),
+                            color: Colors.white.withValues(alpha: 0.85),
                             fontSize: 14,
                             height: 1.5,
                           ),
@@ -106,7 +107,7 @@ class GameOverOverlay extends StatelessWidget {
                         // Retry button
                         if (onRetry != null)
                           _buildButton(
-                            label: 'REINTENTAR',
+                            label: AppLocalizations.of(context)!.retry.toUpperCase(),
                             icon: Icons.refresh_rounded,
                             color: AppTheme.accentGold,
                             onTap: onRetry!,
@@ -122,7 +123,7 @@ class GameOverOverlay extends StatelessWidget {
                               
                               if (coins == 0) {
                                 return _buildButton(
-                                  label: 'COMPRAR MONEDAS',
+                                  label: AppLocalizations.of(context)!.buyCoins.toUpperCase(),
                                   icon: Icons.currency_exchange_rounded,
                                   color: AppTheme.accentGold,
                                   onTap: () async {
@@ -136,7 +137,7 @@ class GameOverOverlay extends StatelessWidget {
                               }
                               
                               return _buildButton(
-                                label: 'IR A LA TIENDA',
+                                label: AppLocalizations.of(context)!.shop.toUpperCase(),
                                 icon: Icons.storefront_rounded,
                                 color: AppTheme.accentGold,
                                 onTap: onGoToShop!,
@@ -149,7 +150,7 @@ class GameOverOverlay extends StatelessWidget {
                         if (onExit != null) ...[
                           const SizedBox(height: 12),
                           _buildButton(
-                            label: 'SALIR',
+                            label: AppLocalizations.of(context)!.exit.toUpperCase(),
                             icon: Icons.exit_to_app_rounded,
                             color: Colors.white54,
                             onTap: onExit!,
@@ -180,19 +181,19 @@ class GameOverOverlay extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(2.5),
         decoration: BoxDecoration(
-          color: color.withOpacity(subtle ? 0.05 : 0.12),
+          color: color.withValues(alpha: subtle ? 0.05 : 0.12),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: color.withOpacity(subtle ? 0.15 : 0.35),
+            color: color.withValues(alpha: subtle ? 0.15 : 0.35),
             width: 1,
           ),
         ),
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1D).withOpacity(0.85),
+            color: const Color(0xFF1A1A1D).withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(13),
             border: Border.all(
-              color: color.withOpacity(subtle ? 0.25 : 0.6),
+              color: color.withValues(alpha: subtle ? 0.25 : 0.6),
               width: 1.5,
             ),
           ),

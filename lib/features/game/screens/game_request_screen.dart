@@ -1,6 +1,5 @@
 import 'dart:async'; // Importar Timer
 import 'dart:ui'; // Para FontFeature
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/repositories/game_repository.dart'; // DIP: Repository instead of Supabase
@@ -17,6 +16,7 @@ import './spectator_mode_screen.dart';
 import '../../auth/screens/avatar_selection_screen.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/development_bypass_button.dart';
+import '../../../l10n/app_localizations.dart';
 
 class GameRequestScreen extends StatefulWidget {
   final String? eventId;
@@ -39,8 +39,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
   late Animation<Offset> _slideAnimation;
   GameRepository?
       _gameRepository; // DIP: Using repository instead of direct channels
-  String? _requestChannelId;
-  String? _playerChannelId;
   Timer? _pollingTimer;
 
   GameRequest? _gameRequest;
@@ -102,7 +100,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     _gameRepository = GameRepository();
 
     // 1. Escuchar cambios en la solicitud (status update)
-    _requestChannelId = _gameRepository!.subscribeToGameRequests(
+    _gameRepository!.subscribeToGameRequests(
       userId: userId,
       onRequestChange: (payload) {
         debugPrint('[REALTIME] Request Change Detected: ${payload.eventType}');
@@ -112,7 +110,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     );
 
     // 2. Escuchar INSERCIONES en game_players (Aprobación definitiva)
-    _playerChannelId = _gameRepository!.subscribeToGamePlayerInserts(
+    _gameRepository!.subscribeToGamePlayerInserts(
       userId: userId,
       eventId: eventId,
       onPlayerInsert: (payload) {
@@ -165,6 +163,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
 
           // 🔥 FETCH PARTICIPANT COUNT
           final count = await requestProvider.getParticipantCount(eventId);
+          if (!mounted) return;
 
           // FETCH MAX PARTICIPANTS
           final eventProvider =
@@ -236,8 +235,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
       return; // Event still not found
     }
 
-    if (event == null) return;
-
     // PRIORIDAD AL ESTADO: Si el evento ya está activo o completado, omitir cuenta regresiva
     if (event.status == 'active' || event.status == 'completed') {
       if (mounted) {
@@ -250,9 +247,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     }
 
     final now = DateTime.now();
-
-    // Debug info
-    print("Countdown Debug: Event Date: ${event.date} vs Now: $now");
 
     if (event.date.isAfter(now)) {
       if (mounted) {
@@ -338,11 +332,11 @@ class _GameRequestScreenState extends State<GameRequestScreen>
         debugPrint('🚫 GameRequestScreen: User is BANNED from this event!');
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-                'Has sido suspendido de esta competencia. No puedes participar.'),
+                AppLocalizations.of(context)!.suspendedMsg),
             backgroundColor: Colors.red,
-            duration: Duration(seconds: 3),
+            duration: const Duration(seconds: 3),
           ),
         );
 
@@ -444,14 +438,14 @@ class _GameRequestScreenState extends State<GameRequestScreen>
 
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const Row(
+                content: Row(
                   children: [
-                    Icon(Icons.check_circle, color: Colors.white),
-                    SizedBox(width: 12),
+                    const Icon(Icons.check_circle, color: Colors.white),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        '¡Solicitud enviada! Espera la aprobación del administrador.',
-                        style: TextStyle(fontSize: 15),
+                        AppLocalizations.of(context)!.requestSentMsg,
+                        style: const TextStyle(fontSize: 15),
                       ),
                     ),
                   ],
@@ -469,14 +463,14 @@ class _GameRequestScreenState extends State<GameRequestScreen>
           case SubmitRequestResult.alreadyRequested:
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const Row(
+                content: Row(
                   children: [
-                    Icon(Icons.info, color: Colors.white),
-                    SizedBox(width: 12),
+                    const Icon(Icons.info, color: Colors.white),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Ya tienes una solicitud pendiente para este evento.',
-                        style: TextStyle(fontSize: 15),
+                        AppLocalizations.of(context)!.alreadyRequestedMsg,
+                        style: const TextStyle(fontSize: 15),
                       ),
                     ),
                   ],
@@ -502,14 +496,14 @@ class _GameRequestScreenState extends State<GameRequestScreen>
           case SubmitRequestResult.alreadyPlayer:
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const Row(
+                content: Row(
                   children: [
-                    Icon(Icons.sports_esports, color: Colors.white),
-                    SizedBox(width: 12),
+                    const Icon(Icons.sports_esports, color: Colors.white),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        '¡Ya eres participante de este evento! Puedes empezar a jugar.',
-                        style: TextStyle(fontSize: 15),
+                        AppLocalizations.of(context)!.alreadyParticipantMsg,
+                        style: const TextStyle(fontSize: 15),
                       ),
                     ),
                   ],
@@ -541,7 +535,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        '¡Evento lleno! El límite es de $maxPlayers participantes. Puedes entrar como espectador.',
+                        AppLocalizations.of(context)!.eventFullMsg(maxPlayers.toString()),
                         style: const TextStyle(fontSize: 15),
                       ),
                     ),
@@ -550,7 +544,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                 backgroundColor: Colors.red.shade700,
                 behavior: SnackBarBehavior.floating,
                 action: SnackBarAction(
-                  label: 'ENTRAR',
+                  label: AppLocalizations.of(context)!.enterButton,
                   textColor: Colors.white,
                   onPressed: () {
                     Provider.of<PlayerProvider>(context, listen: false)
@@ -585,7 +579,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Error: $errorMsg',
+                        AppLocalizations.of(context)!.unexpectedError(errorMsg),
                         style: const TextStyle(fontSize: 14),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -608,13 +602,14 @@ class _GameRequestScreenState extends State<GameRequestScreen>
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error inesperado: $e'),
+            content: Text(AppLocalizations.of(context)!.unexpectedError(e.toString())),
             backgroundColor: Colors.red,
           ),
         );
       } finally {
-        if (mounted)
+        if (mounted) {
           setState(() => _isSubmitting = false); // Desactivar loading
+        }
       }
     }
   }
@@ -640,7 +635,6 @@ class _GameRequestScreenState extends State<GameRequestScreen>
   }
 
   void _showRequestStatusDialog(GameRequest request) {
-    final isDarkMode = true /* always dark UI */;
     final Color currentOrange =
         const Color(0xFFFF9800); // Naranja de conexión perdida
     final Color cardBg = const Color(0xFF151517); // Fondo muy oscuro
@@ -655,9 +649,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
               const EdgeInsets.all(4), // Espacio para el efecto de doble borde
           decoration: BoxDecoration(
             color:
-                currentOrange.withOpacity(0.2), // Tono naranja suave exterior
+                currentOrange.withValues(alpha: 0.2), // Tono naranja suave exterior
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: currentOrange.withOpacity(0.5), width: 1),
+            border: Border.all(color: currentOrange.withValues(alpha: 0.5), width: 1),
           ),
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 24),
@@ -667,7 +661,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
               border: Border.all(color: currentOrange, width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: currentOrange.withOpacity(0.1),
+                  color: currentOrange.withValues(alpha: 0.1),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -692,9 +686,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                 const SizedBox(height: 24),
 
                 // Título
-                const Text(
-                  'Estado de la solicitud',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.requestStatusTitle,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -708,11 +702,11 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.05),
+                    color: Colors.white.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
-                    request.statusText.toUpperCase(),
+                    request.isApproved ? AppLocalizations.of(context)!.requestApproved.toUpperCase() : (request.isRejected ? AppLocalizations.of(context)!.rejectedStatus : AppLocalizations.of(context)!.pendingStatus),
                     style: TextStyle(
                       color: request.isApproved
                           ? Colors.greenAccent
@@ -770,9 +764,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Text(
-                        'ENTRAR AL JUEGO',
-                        style: TextStyle(
+                      child: Text(
+                        AppLocalizations.of(context)!.enterGame,
+                        style: const TextStyle(
                             fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
@@ -785,9 +779,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                           vertical: 12, horizontal: 40),
                     ),
                     child: Text(
-                      'Entendido',
+                      AppLocalizations.of(context)!.understood,
                       style: TextStyle(
-                        color: isDarkMode ? currentOrange : AppTheme.lBrandMain,
+                        color: currentOrange,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -809,18 +803,8 @@ class _GameRequestScreenState extends State<GameRequestScreen>
     final isDarkMode = playerProvider.isDarkMode;
 
     // Paleta del Login
-    final Color currentSurface0 =
-        isDarkMode ? AppTheme.dSurface0 : AppTheme.lSurface0;
-    final Color currentBrandDeep =
-        isDarkMode ? AppTheme.dBrandDeep : AppTheme.lBrandSurface;
-    final Color currentText =
-        isDarkMode ? Colors.white : const Color(0xFF1A1A1D);
     final Color currentTextSec =
         isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A);
-    final Color currentCard =
-        isDarkMode ? AppTheme.dSurface1 : AppTheme.lSurface1;
-    final Color currentBrand =
-        isDarkMode ? AppTheme.dBrandMain : AppTheme.lBrandMain;
     final Color currentAccent =
         isDarkMode ? AppTheme.dGoldMain : AppTheme.lBrandMain;
 
@@ -848,21 +832,21 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: AppTheme.accentGold.withOpacity(0.3),
+                    color: AppTheme.accentGold.withValues(alpha: 0.3),
                     width: 1.0,
                   ),
                 ),
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.black.withOpacity(0.4),
+                    color: Colors.black.withValues(alpha: 0.4),
                     border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.6),
+                      color: AppTheme.accentGold.withValues(alpha: 0.6),
                       width: 1.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         blurRadius: 8,
                       ),
                     ],
@@ -901,7 +885,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                         height: double.infinity,
                       ),
                       Container(
-                        color: Colors.black.withOpacity(0.2),
+                        color: Colors.black.withValues(alpha: 0.2),
                       ),
                     ],
                   ),
@@ -932,9 +916,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                               color: Colors.greenAccent),
                                         ),
                                         const SizedBox(height: 24),
-                                        const Text(
-                                          "¡SOLICITUD APROBADA!",
-                                          style: TextStyle(
+                                        Text(
+                                          AppLocalizations.of(context)!.requestApproved,
+                                          style: const TextStyle(
                                             fontFamily: 'Orbitron',
                                             color: Colors.greenAccent,
                                             fontSize: 20,
@@ -943,9 +927,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                           ),
                                         ),
                                         const SizedBox(height: 8),
-                                        const Text(
-                                          "Entrando al evento...",
-                                          style: TextStyle(
+                                        Text(
+                                          AppLocalizations.of(context)!.enteringEvent,
+                                          style: const TextStyle(
                                             color: Colors.white70,
                                             fontSize: 16,
                                           ),
@@ -956,7 +940,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceEvenly,
                                       children: [
-                                        Container(
+                                        SizedBox(
                                           width: 85,
                                           height: 85,
                                           child: ClipRRect(
@@ -965,10 +949,10 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                               filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                                               child: Container(
                                                 decoration: BoxDecoration(
-                                                  color: Colors.black.withOpacity(0.35),
+                                                  color: Colors.black.withValues(alpha: 0.35),
                                                   shape: BoxShape.circle,
                                                   border: Border.all(
-                                                    color: Colors.white.withOpacity(0.2),
+                                                    color: Colors.white.withValues(alpha: 0.2),
                                                     width: 1.5,
                                                   ),
                                                 ),
@@ -985,9 +969,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                             color: Colors.white),
                                                       );
                                                     }
-                                                    if (player?.avatarUrl != null && player!.avatarUrl!.startsWith('http')) {
+                                                    if (player?.avatarUrl != null && player!.avatarUrl.startsWith('http')) {
                                                       return Image.network(
-                                                        player.avatarUrl!,
+                                                        player.avatarUrl,
                                                         fit: BoxFit.cover,
                                                         errorBuilder: (_, __, ___) => const Icon(
                                                             Icons.person,
@@ -1005,7 +989,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
 
                                         // Welcome Message
                                         Text(
-                                          '¡Bienvenido ${player?.name ?? "Jugador"}!',
+                                          AppLocalizations.of(context)!.welcomePlayer(player?.name ?? AppLocalizations.of(context)!.explorerName),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall
@@ -1024,12 +1008,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                             padding: const EdgeInsets.all(4),
                                             decoration: BoxDecoration(
                                               color: currentAccent
-                                                  .withOpacity(0.15),
+                                                  .withValues(alpha: 0.15),
                                               borderRadius:
                                                   BorderRadius.circular(19),
                                               border: Border.all(
                                                   color: currentAccent
-                                                      .withOpacity(0.35),
+                                                      .withValues(alpha: 0.35),
                                                   width: 1),
                                             ),
                                             child: ClipRRect(
@@ -1045,7 +1029,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                   decoration: BoxDecoration(
                                                     color:
                                                         const Color(0xFF0D0D0F)
-                                                            .withOpacity(0.6),
+                                                            .withValues(alpha: 0.6),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             15),
@@ -1056,7 +1040,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                   child: Column(
                                                     children: [
                                                       Text(
-                                                          "LA COMPETENCIA INICIA EN:",
+                                                          AppLocalizations.of(context)!.competitionStartsIn,
                                                           style: TextStyle(
                                                               color:
                                                                   currentAccent,
@@ -1068,7 +1052,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                               fontSize: 12)),
                                                       const SizedBox(height: 8),
                                                       Text(
-                                                        "${_timeUntilStart!.inDays}d ${_timeUntilStart!.inHours % 24}h ${_timeUntilStart!.inMinutes % 60}m ${_timeUntilStart!.inSeconds % 60}s",
+                                                        "${_timeUntilStart!.inDays}${AppLocalizations.of(context)!.daysShort} ${_timeUntilStart!.inHours % 24}${AppLocalizations.of(context)!.hoursShort} ${_timeUntilStart!.inMinutes % 60}${AppLocalizations.of(context)!.minutesShort} ${_timeUntilStart!.inSeconds % 60}${AppLocalizations.of(context)!.secondsShort}",
                                                         style: const TextStyle(
                                                             color: Colors.white,
                                                             fontSize: 22,
@@ -1090,12 +1074,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                             padding: const EdgeInsets.all(4),
                                             decoration: BoxDecoration(
                                               color: const Color(0xFF00F0FF)
-                                                  .withOpacity(0.15),
+                                                  .withValues(alpha: 0.15),
                                               borderRadius:
                                                   BorderRadius.circular(19),
                                               border: Border.all(
                                                   color: const Color(0xFF00F0FF)
-                                                      .withOpacity(0.35),
+                                                      .withValues(alpha: 0.35),
                                                   width: 1),
                                             ),
                                             child: ClipRRect(
@@ -1111,7 +1095,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                   decoration: BoxDecoration(
                                                     color:
                                                         const Color(0xFF0D0D0F)
-                                                            .withOpacity(0.6),
+                                                            .withValues(alpha: 0.6),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             15),
@@ -1129,9 +1113,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                               Color(0xFF00F0FF),
                                                           size: 30),
                                                       const SizedBox(height: 8),
-                                                      const Text(
-                                                          "¡COMPETENCIA EN CURSO!",
-                                                          style: TextStyle(
+                                                      Text(
+                                                          AppLocalizations.of(context)!.competitionInProgress,
+                                                          style: const TextStyle(
                                                               color: Color(
                                                                   0xFF00F0FF),
                                                               fontWeight:
@@ -1142,9 +1126,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                               letterSpacing:
                                                                   0.5,
                                                               fontSize: 15)),
-                                                      const Text(
-                                                          "¡Corre a buscar las pistas!",
-                                                          style: TextStyle(
+                                                      Text(
+                                                          AppLocalizations.of(context)!.runForClues,
+                                                          style: const TextStyle(
                                                               color:
                                                                   Colors.white,
                                                               fontWeight:
@@ -1163,12 +1147,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                           padding: const EdgeInsets.all(4),
                                           decoration: BoxDecoration(
                                             color: const Color(0xFF9D4EDD)
-                                                .withOpacity(0.15),
+                                                .withValues(alpha: 0.15),
                                             borderRadius:
                                                 BorderRadius.circular(19),
                                             border: Border.all(
                                                 color: const Color(0xFF9D4EDD)
-                                                    .withOpacity(0.35),
+                                                    .withValues(alpha: 0.35),
                                                 width: 1),
                                           ),
                                           child: ClipRRect(
@@ -1185,7 +1169,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                         vertical: 16),
                                                 decoration: BoxDecoration(
                                                   color: const Color(0xFF0D0D0F)
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha: 0.6),
                                                   borderRadius:
                                                       BorderRadius.circular(15),
                                                   border: Border.all(
@@ -1204,9 +1188,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                     const SizedBox(height: 10),
                                                     if (_participantCount >=
                                                         _maxParticipants) ...[
-                                                      const Text(
-                                                          '¡EVENTO LLENO!',
-                                                          style: TextStyle(
+                                                      Text(
+                                                          AppLocalizations.of(context)!.eventFullMsg(_maxParticipants.toString()).toUpperCase(),
+                                                          style: const TextStyle(
                                                               color: Colors
                                                                   .redAccent,
                                                               fontWeight:
@@ -1216,15 +1200,15 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                               letterSpacing:
                                                                   1.0)),
                                                       Text(
-                                                          'Participantes: $_participantCount / $_maxParticipants',
+                                                          AppLocalizations.of(context)!.participantsCount(_participantCount.toString(), _maxParticipants.toString()),
                                                           style: TextStyle(
                                                               color:
                                                                   currentTextSec,
                                                               fontSize: 14)),
                                                     ] else ...[
-                                                      const Text(
-                                                        '¿Te gustaría participar?',
-                                                        style: TextStyle(
+                                                      Text(
+                                                        AppLocalizations.of(context)!.wouldYouLikeToParticipate,
+                                                        style: const TextStyle(
                                                             fontWeight:
                                                                 FontWeight.bold,
                                                             color: Colors.white,
@@ -1234,7 +1218,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                       ),
                                                       const SizedBox(height: 8),
                                                       Text(
-                                                        'Envía tu solicitud para que el administrador la revise.',
+                                                        AppLocalizations.of(context)!.sendRequestToAdmin,
                                                         style: TextStyle(
                                                             color:
                                                                 Colors.white70,
@@ -1247,7 +1231,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                       ),
                                                       const SizedBox(height: 8),
                                                       Text(
-                                                        'Participantes: $_participantCount / $_maxParticipants',
+                                                        AppLocalizations.of(context)!.participantsCount(_participantCount.toString(), _maxParticipants.toString()),
                                                         style: TextStyle(
                                                             color:
                                                                 currentAccent,
@@ -1270,12 +1254,12 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                             padding: const EdgeInsets.all(4),
                                             decoration: BoxDecoration(
                                               color: const Color(0xFFFF9800)
-                                                  .withOpacity(0.15),
+                                                  .withValues(alpha: 0.15),
                                               borderRadius:
                                                   BorderRadius.circular(19),
                                               border: Border.all(
                                                   color: const Color(0xFFFF9800)
-                                                      .withOpacity(0.35),
+                                                      .withValues(alpha: 0.35),
                                                   width: 1),
                                             ),
                                             child: ClipRRect(
@@ -1290,7 +1274,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                   decoration: BoxDecoration(
                                                     color:
                                                         const Color(0xFF0D0D0F)
-                                                            .withOpacity(0.6),
+                                                            .withValues(alpha: 0.6),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             15),
@@ -1300,25 +1284,25 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                       width: 1.5,
                                                     ),
                                                   ),
-                                                  child: const Row(
+                                                  child: Row(
                                                     mainAxisAlignment:
                                                         MainAxisAlignment
                                                             .center,
                                                     children: [
-                                                      Icon(
+                                                      const Icon(
                                                           Icons
                                                               .access_time_filled_rounded,
                                                           color:
                                                               Color(0xFFFF9800),
                                                           size: 20),
-                                                      SizedBox(width: 8),
-                                                      Text('Estado: ',
-                                                          style: TextStyle(
+                                                      const SizedBox(width: 8),
+                                                      Text('${AppLocalizations.of(context)!.statusLabel} ',
+                                                          style: const TextStyle(
                                                               color: Colors
                                                                   .white70,
                                                               fontSize: 14)),
-                                                      Text('Pendiente',
-                                                          style: TextStyle(
+                                                      Text(AppLocalizations.of(context)!.pendingStatus,
+                                                          style: const TextStyle(
                                                               color: Color(
                                                                   0xFFFF9800),
                                                               fontWeight:
@@ -1371,7 +1355,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                               color: (isDarkMode
                                                       ? const Color(0xFFFECB00)
                                                       : const Color(0xFF5A189A))
-                                                  .withOpacity(0.4),
+                                                  .withValues(alpha: 0.4),
                                               blurRadius: 15,
                                               offset: const Offset(0, 5),
                                             ),
@@ -1396,9 +1380,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                               ? const LoadingIndicator(
                                                   fontSize: 12,
                                                   showMessage: false)
-                                              : const Text(
-                                                  'ENVIAR SOLICITUD',
-                                                  style: TextStyle(
+                                              : Text(
+                                                  AppLocalizations.of(context)!.sendRequestButton,
+                                                  style: const TextStyle(
                                                       fontFamily: 'Orbitron',
                                                       fontSize: 16,
                                                       fontWeight:
@@ -1424,7 +1408,7 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                         style: OutlinedButton.styleFrom(
                                           backgroundColor:
                                               const Color(0xFF0D0D0F)
-                                                  .withOpacity(0.5),
+                                                  .withValues(alpha: 0.5),
                                           side: const BorderSide(
                                             color: Color(0xFFFF9800),
                                             width: 2,
@@ -1434,9 +1418,9 @@ class _GameRequestScreenState extends State<GameRequestScreen>
                                                 BorderRadius.circular(16),
                                           ),
                                         ),
-                                        child: const Text(
-                                          'VER ESTADO DE SOLICITUD',
-                                          style: TextStyle(
+                                        child: Text(
+                                          AppLocalizations.of(context)!.viewRequestStatus,
+                                          style: const TextStyle(
                                             fontFamily: 'Orbitron',
                                             color: Color(0xFFFF9800),
                                             fontSize: 14,

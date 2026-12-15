@@ -10,6 +10,7 @@ import 'game_over_overlay.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class HolographicPanelsMinigame extends StatefulWidget {
   final Clue clue;
@@ -98,7 +99,7 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
         if (_secondsRemaining > 0) {
           _secondsRemaining--;
         } else {
-          _endGame(win: false, reason: "¡Se acabó el tiempo!");
+          _endGame(win: false, reason: AppLocalizations.of(context)!.timeUp);
         }
       });
     });
@@ -188,14 +189,14 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "Elección incorrecta. Sin vidas.",
+            reason: AppLocalizations.of(context)!.wrongChoiceNoLives,
             lives: newLives);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text("¡ERROR! -1 Vida"),
+          SnackBar(
+              content: Text(AppLocalizations.of(context)!.incorrectMinusLife),
               backgroundColor: AppTheme.dangerRed,
-              duration: Duration(milliseconds: 1000)),
+              duration: const Duration(milliseconds: 1000)),
         );
         _startTimer(); // Resume timer
         _generateRound(); // New round on mistake? Or keep same? Let's give new one.
@@ -220,8 +221,8 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = "GAME OVER";
-        _overlayMessage = reason ?? "Perdiste";
+        _overlayTitle = AppLocalizations.of(context)!.gameOverTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.youLost;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -264,9 +265,9 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
             ),
 
             const SizedBox(height: 20),
-            const Text(
-              "¿Cuál resultado es MAYOR?",
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.whichResultIsGreater,
+              style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.bold),
@@ -299,7 +300,7 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
                 ? () async {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => const MallScreen()));
-                    if (mounted) {
+                    if (context.mounted) {
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
                               .currentPlayer;
@@ -328,7 +329,7 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
                   borderRadius: BorderRadius.circular(15),
                   boxShadow: [
                     BoxShadow(
-                        color: color.withOpacity(0.3),
+                        color: color.withValues(alpha: 0.3),
                         blurRadius: 15,
                         spreadRadius: 2)
                   ]),
@@ -358,7 +359,7 @@ class _HolographicPanelsMinigameState extends State<HolographicPanelsMinigame>
       decoration: BoxDecoration(
         color: Colors.black45,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [

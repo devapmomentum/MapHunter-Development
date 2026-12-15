@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/screens/splash_screen.dart';
-import 'dashboard-screen.dart';
+import 'dashboard_screen.dart';
 import 'package:provider/provider.dart';
 import '../../auth/services/auth_service.dart';
 import '../../../shared/widgets/loading_indicator.dart';
-import '../../auth/providers/player_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class AdminLoginScreen extends StatefulWidget {
   const AdminLoginScreen({super.key});
@@ -128,17 +128,17 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   color: Colors.white,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppTheme.lGoldAction.withOpacity(0.15),
+                                      color: AppTheme.lGoldAction.withValues(alpha: 0.15),
                                       blurRadius: 40,
                                       spreadRadius: 2,
                                     ),
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.02),
+                                      color: Colors.black.withValues(alpha: 0.02),
                                       blurRadius: 10,
                                       offset: const Offset(0, 5),
                                     ),
                                   ],
-                                  border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.1), width: 1),
+                                  border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.1), width: 1),
                                 ),
                                 child: const Icon(
                                   Icons.admin_panel_settings_rounded,
@@ -148,7 +148,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                               ),
                               const SizedBox(height: 30),
                               Text(
-                                'Administrador',
+                                AppLocalizations.of(context)!.adminLabel,
                                 style: const TextStyle(
                                   fontSize: 32,
                                   fontWeight: FontWeight.w900,
@@ -158,10 +158,10 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'Acceso al panel de control',
+                                AppLocalizations.of(context)!.adminControlPanelAccess,
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.black.withOpacity(0.5),
+                                  color: Colors.black.withValues(alpha: 0.5),
                                   letterSpacing: 0.5,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -172,12 +172,12 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                 keyboardType: TextInputType.emailAddress,
                                 style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
                                 decoration: InputDecoration(
-                                  labelText: 'Email Administrativo',
+                                  labelText: AppLocalizations.of(context)!.adminEmailLabel,
                                   labelStyle: const TextStyle(color: Colors.black45, fontSize: 14),
                                   prefixIcon: const Icon(Icons.alternate_email_rounded, color: AppTheme.lGoldAction, size: 20),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.1)),
+                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.1)),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
@@ -188,7 +188,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
                                 ),
                                 validator: (value) {
-                                  if (value == null || value.isEmpty) return 'Por favor ingresa tu email';
+                                  if (value == null || value.isEmpty) return AppLocalizations.of(context)!.adminPleaseEnterEmail;
                                   return null;
                                 },
                               ),
@@ -198,7 +198,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                 obscureText: !_isPasswordVisible,
                                 style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
                                 decoration: InputDecoration(
-                                  labelText: 'Contraseña',
+                                  labelText: AppLocalizations.of(context)!.passwordLabel,
                                   labelStyle: const TextStyle(color: Colors.black45, fontSize: 14),
                                   prefixIcon: const Icon(Icons.lock_person_rounded, color: AppTheme.lGoldAction, size: 20),
                                   suffixIcon: IconButton(
@@ -213,7 +213,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.1)),
+                                    borderSide: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.1)),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
@@ -224,7 +224,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
                                 ),
                                 validator: (value) {
-                                  if (value == null || value.isEmpty) return 'Por favor ingresa tu contraseña';
+                                  if (value == null || value.isEmpty) return AppLocalizations.of(context)!.requiredField; // "Por favor ingresa tu contraseña" replaced by requiredField
                                   return null;
                                 },
                               ),
@@ -239,12 +239,12 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                                     elevation: 4,
-                                    shadowColor: AppTheme.lGoldAction.withOpacity(0.4),
+                                    shadowColor: AppTheme.lGoldAction.withValues(alpha: 0.4),
                                   ),
-                                  child: _isLoading
-                                      ? const LoadingIndicator(fontSize: 14, color: Colors.white)
-                                      : const Text(
-                                          'INGRESAR AL PANEL',
+                                    child: _isLoading
+                                        ? const LoadingIndicator(fontSize: 14, color: Colors.white)
+                                        : Text(
+                                            AppLocalizations.of(context)!.adminEnterPanelButton,
                                           style: TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.w900,
@@ -261,9 +261,9 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   );
                                 },
                                 icon: const Icon(Icons.videogame_asset_outlined, color: AppTheme.lGoldText),
-                                label: const Text(
-                                  'Entrar como Jugador',
-                                  style: TextStyle(color: AppTheme.lGoldText, fontWeight: FontWeight.bold),
+                                label: Text(
+                                  AppLocalizations.of(context)!.adminEnterAsPlayer,
+                                  style: const TextStyle(color: AppTheme.lGoldText, fontWeight: FontWeight.bold),
                                 ),
                               ),
                             ],

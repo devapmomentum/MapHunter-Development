@@ -11,7 +11,7 @@
   "rewrites": [
     {
       "source": "/terms",
-      "destination": "https://shxbfwdapwbizxspicai.supabase.co/functions/v1/get-terms"
+      "destination": "/api/terms"
     },
     {
       "source": "/delete-account",

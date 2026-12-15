@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../models/race_view_data.dart';
 import '../models/progress_group.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Dialog for selecting a specific player from a group of overlapping players.
 /// 
@@ -46,10 +47,10 @@ class PlayerGroupSelector extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppTheme.cardBg,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppTheme.primaryPurple.withOpacity(0.4)),
+          border: Border.all(color: AppTheme.primaryPurple.withValues(alpha: 0.4)),
           boxShadow: [
             BoxShadow(
-              color: AppTheme.primaryPurple.withOpacity(0.2),
+              color: AppTheme.primaryPurple.withValues(alpha: 0.2),
               blurRadius: 20,
               spreadRadius: 2,
             ),
@@ -64,7 +65,7 @@ class PlayerGroupSelector extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryPurple.withOpacity(0.1),
+                  color: AppTheme.primaryPurple.withValues(alpha: 0.1),
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                 ),
                 child: Row(
@@ -72,7 +73,7 @@ class PlayerGroupSelector extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentGold.withOpacity(0.2),
+                        color: AppTheme.accentGold.withValues(alpha: 0.2),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -82,13 +83,13 @@ class PlayerGroupSelector extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '¿A QUIÉN ELIGES?',
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.whoDoYouChoose,
+                            style: const TextStyle(
                               color: AppTheme.accentGold,
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -96,8 +97,8 @@ class PlayerGroupSelector extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Varios jugadores en la misma posición',
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.multiplePlayersSamePos,
+                            style: const TextStyle(
                               color: Colors.white54,
                               fontSize: 11,
                             ),
@@ -160,9 +161,7 @@ class _PlayerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final avatarUrl = racer.data.avatarUrl;
-    final hasValidAvatar = avatarUrl != null && avatarUrl.startsWith('http');
-    final label = racer.data.label ?? 'Jugador';
+    final label = racer.data.label ?? AppLocalizations.of(context)!.playerLabel;
     
     return InkWell(
       onTap: onTap,
@@ -228,7 +227,7 @@ class _PlayerTile extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          racer.isMe ? 'Tú' : label,
+                          racer.isMe ? AppLocalizations.of(context)!.you : label,
                           style: TextStyle(
                             color: racer.isMe ? AppTheme.accentGold : Colors.white,
                             fontWeight: racer.isMe ? FontWeight.bold : FontWeight.normal,
@@ -242,12 +241,12 @@ class _PlayerTile extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: Colors.amber.withOpacity(0.2),
+                            color: Colors.amber.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text(
-                            'LÍDER',
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.leaderLabel,
+                            style: const TextStyle(
                               color: Colors.amber,
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
@@ -258,9 +257,9 @@ class _PlayerTile extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    'Progreso: ${racer.data.progress.toInt()}',
+                    AppLocalizations.of(context)!.progressLabel(racer.data.progress.toInt().toString()),
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.5),
+                      color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11,
                     ),
                   ),
@@ -273,7 +272,7 @@ class _PlayerTile extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: (racer.statusColor ?? Colors.white).withOpacity(0.1),
+                  color: (racer.statusColor ?? Colors.white).withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -285,7 +284,7 @@ class _PlayerTile extends StatelessWidget {
             else
               Icon(
                 Icons.chevron_right,
-                color: Colors.white.withOpacity(0.3),
+                color: Colors.white.withValues(alpha: 0.3),
               ),
           ],
         ),

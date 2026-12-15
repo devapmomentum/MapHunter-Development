@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 import '../../features/game/models/i_targetable.dart';
 
 class Player implements ITargetable {
@@ -7,6 +8,7 @@ class Player implements ITargetable {
   final String email;
   final String _avatarUrl;
   final String role; // 'admin', 'user', or 'user_staff'
+  @override
   String? avatarId; // ID del sprite elegido
   String? gamePlayerId; // ID de inscripción al evento (game_players.id)
   String? currentEventId; // ID del evento actual en el que está jugando
@@ -33,6 +35,7 @@ class Player implements ITargetable {
   final String? stripeCustomerId; // Stripe Customer ID for saved cards
   final String? stripeConnectId; // Stripe Connect Account ID
   final bool stripeOnboardingCompleted; // Whether onboarding is finished
+  final String? hubmyUserId; // ID del usuario en Hubmy si la cuenta está vinculada (Login con Hubmy)
   Map<String, dynamic> stats;
   final DateTime? createdAt;
 
@@ -68,6 +71,7 @@ class Player implements ITargetable {
     this.emailVerified = true,
     this.stripeCustomerId,
     this.stripeConnectId,
+    this.hubmyUserId,
     this.stripeOnboardingCompleted = false,
   })  : _avatarUrl = avatarUrl ?? '',
         inventory = inventory ?? [],
@@ -79,15 +83,11 @@ class Player implements ITargetable {
             };
 
   factory Player.fromJson(Map<String, dynamic> json) {
-    debugPrint('DEBUG: Player.fromJson input: $json');
     String? avatar = json['avatar_url'];
     if (avatar != null && (avatar.contains('file:') || avatar.contains('C:/'))) {
        avatar = null; // Sanitize local paths
     }
 
-    // INSPECCIÓN DE LLAVES (Para diagnosticar por qué no se ve el avatar)
-    debugPrint('DEBUG: Player.fromJson Keys for ${json['name']}: ${json.keys.toList()}');
-    
     String? avatarUrlCol = json['avatar_url']?.toString();
     dynamic profilesData = json['profiles'];
     String? extractedAvatarId;
@@ -110,8 +110,7 @@ class Player implements ITargetable {
                      json['avatar_url_local'] ?? 
                      json['avatar'] ?? 
                      extractedAvatarId;
-                     
-    debugPrint('DEBUG: Player.fromJson final avatarId mapping result for ${json['name']}: $avatarId');
+
 
     // Parse document type from DNI if missing
     final String? dniVal = json['cedula']?.toString() ?? json['dni']?.toString();
@@ -183,6 +182,7 @@ class Player implements ITargetable {
       stripeCustomerId: json['stripe_customer_id'],
       stripeConnectId: json['stripe_connect_id'],
       stripeOnboardingCompleted: json['stripe_onboarding_completed'] ?? false,
+      hubmyUserId: json['hubmy_user_id'],
     );
   }
 
@@ -217,8 +217,8 @@ class Player implements ITargetable {
   /// True only for 'admin' role.
   bool get isAdmin => role == 'admin';
 
-  /// True for 'staff' role.
-  bool get isStaff => role == 'staff';
+  /// True for 'user_staff' role.
+  bool get isStaff => role == 'user_staff';
 
   /// True for any role that can access the Admin Dashboard.
   bool get hasAdminAccess => isAdmin || isStaff;
@@ -245,12 +245,18 @@ class Player implements ITargetable {
       (frozenUntil == null ||
           DateTime.now().toUtc().isBefore(frozenUntil!.toUtc()));
 
+  /// La cuenta está vinculada a Hubmy: el email lo gestiona Hubmy y puede no tener contraseña.
+  bool get isHubmyAccount => hubmyUserId != null && hubmyUserId!.isNotEmpty;
+
   // Validation for payment profile
   bool get hasCompletePaymentProfile =>
       cedula != null &&
       cedula!.isNotEmpty &&
       phone != null &&
       phone!.isNotEmpty;
+
+  bool get needsHubmyProfileCompletion =>
+      isHubmyAccount && !hasCompletePaymentProfile;
 
   void addExperience(int xp) {
     experience += xp;
@@ -286,21 +292,46 @@ class Player implements ITargetable {
     }
   }
 
-  /// Returns the profession name in Spanish for UI display.
-  String get localizedProfession {
-    switch (profession.toLowerCase()) {
-      case 'novice':
-        return 'Novato';
-      case 'speedrunner':
-        return 'Velocista';
-      case 'warrior':
-        return 'Guerrero';
-      case 'strategist':
-        return 'Estratega';
-      case 'balanced':
-        return 'Equilibrado / Versátil';
-      default:
-        return profession;
+  /// Returns the profession name localized for UI display.
+  String getLocalizedProfession(BuildContext context) {
+    // We try to use AppLocalizations if available
+    try {
+      final l10n = AppLocalizations.of(context)!;
+      switch (profession.toLowerCase()) {
+        case 'novice':
+        case 'novato':
+          return l10n.rankNovice;
+        case 'speedrunner':
+        case 'velocista':
+          return l10n.rankSpeedrunner;
+        case 'warrior':
+        case 'guerrero':
+          return l10n.rankWarrior;
+        case 'strategist':
+        case 'estratega':
+          return l10n.rankStrategist;
+        case 'balanced':
+        case 'equilibrado':
+          return l10n.rankBalanced;
+        default:
+          return profession;
+      }
+    } catch (_) {
+      // Fallback to Spanish if localizations not yet loaded
+      switch (profession.toLowerCase()) {
+        case 'novice':
+          return 'Novato';
+        case 'speedrunner':
+          return 'Velocista';
+        case 'warrior':
+          return 'Guerrero';
+        case 'strategist':
+          return 'Estratega';
+        case 'balanced':
+          return 'Equilibrado';
+        default:
+          return profession;
+      }
     }
   }
   
@@ -356,6 +387,7 @@ class Player implements ITargetable {
     String? stripeCustomerId,
     String? stripeConnectId,
     bool? stripeOnboardingCompleted,
+    String? hubmyUserId,
   }) {
     return Player(
       userId: userId ?? this.userId,
@@ -390,6 +422,7 @@ class Player implements ITargetable {
       stripeCustomerId: stripeCustomerId ?? this.stripeCustomerId,
       stripeConnectId: stripeConnectId ?? this.stripeConnectId,
       stripeOnboardingCompleted: stripeOnboardingCompleted ?? this.stripeOnboardingCompleted,
+      hubmyUserId: hubmyUserId ?? this.hubmyUserId,
     );
   }
 }

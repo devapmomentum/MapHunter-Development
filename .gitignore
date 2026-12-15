@@ -18,8 +18,6 @@ flutter_*.png
 **/android/**/GeneratedPluginRegistrant.java
 **/android/key.properties
 *.jks
-
-**/android/key.properties
 **/android/*.jks
 **/android/*.keystore
 
@@ -72,9 +70,8 @@ flutter_*.png
 # Simbolización crashlytics
 **/ios/**/Flutter/flutter_*.app.dSYM.zip
 
-.env
-.env.dev
-.env.prod
+.env*
+!.env.example
 
 .github/copilot-instructions.md
 docs/reports/
@@ -82,18 +79,16 @@ supabase/schem_BD.sql
 Documentación _ Guía de Integración de Pasarela.pdf
 technical_documentation(1).pdf
 technical_documentation.docx
-supabase/config.toml
 technical_documentation.pdf
 eliminacion_cuenta_usuario.md
 
 Terminos_y_Condiciones_Maphunter.pdf
 supabase/import_map.json
+HUBMY_PENDIENTES.md
+RETIROS_Y_LEGALIDAD.md
+PENDIENTES_RELANZAMIENTO.md
 
 # Java heap dumps
 *.hprof
-supabase/import_map.json
 
 node_modules/
-package-lock.json
-package.json
-*.js

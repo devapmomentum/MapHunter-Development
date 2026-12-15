@@ -3,6 +3,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../game/models/event.dart';
 import '../../../game/models/clue.dart';
 import '../clue_form_dialog.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class CluesTab extends StatelessWidget {
   final GameEvent event;
@@ -29,8 +30,8 @@ class CluesTab extends StatelessWidget {
         }
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return Center(
-              child: Text("No hay pistas configuradas para este evento.",
-                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))));
+              child: Text(AppLocalizations.of(context)!.noCluesConfigured,
+                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5))));
         }
 
         final clues = snapshot.data!;
@@ -46,11 +47,11 @@ class CluesTab extends StatelessWidget {
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
               ),
               child: ListTile(
                 leading: CircleAvatar(
-                  backgroundColor: AppTheme.lGoldAction.withOpacity(0.12),
+                  backgroundColor: AppTheme.lGoldAction.withValues(alpha: 0.12),
                   child: Text("${index + 1}",
                       style: const TextStyle(
                           color: AppTheme.lGoldAction,
@@ -60,7 +61,7 @@ class CluesTab extends StatelessWidget {
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyLarge?.color, fontWeight: FontWeight.bold)),
                 subtitle: Text("${clue.typeName} - ${clue.puzzleType.label}",
-                    style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))),
+                    style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5))),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -68,11 +69,11 @@ class CluesTab extends StatelessWidget {
                       IconButton(
                         icon: const Icon(Icons.qr_code_rounded,
                             color: AppTheme.lGoldAction),
-                        tooltip: "Ver QR",
+                        tooltip: AppLocalizations.of(context)!.viewQR,
                         onPressed: () {
                           final qrData = "CLUE:${event.id}:${clue.id}";
                           onShowQR(qrData, clue.title,
-                              "Pista: ${clue.puzzleType.label}",
+                              AppLocalizations.of(context)!.clueTypeLabel(clue.puzzleType.label),
                               hint: clue.hint);
                         },
                       ),

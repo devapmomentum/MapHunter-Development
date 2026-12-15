@@ -8,14 +8,27 @@ import '../../../shared/models/player.dart';
 enum SubmitRequestResult {
   /// Solicitud enviada exitosamente
   submitted,
+
   /// Ya existe una solicitud para este evento
   alreadyRequested,
+
   /// El usuario ya es jugador de este evento
   alreadyPlayer,
+
   /// El evento está lleno (límite de 30)
   eventFull,
+
   /// Error al enviar la solicitud
   error,
+}
+
+class OnlineEventJoinRejectedException implements Exception {
+  final String errorCode;
+
+  const OnlineEventJoinRejectedException(this.errorCode);
+
+  @override
+  String toString() => errorCode;
 }
 
 class GameRequestProvider extends ChangeNotifier {
@@ -31,10 +44,11 @@ class GameRequestProvider extends ChangeNotifier {
   String? get lastError => _lastError;
 
   /// Envía una solicitud de acceso a un evento.
-  /// 
+  ///
   /// Verifica primero si el usuario ya es un game_player o ya tiene una solicitud.
   /// Retorna el resultado de la operación.
-  Future<SubmitRequestResult> submitRequest(Player player, String eventId, int maxPlayers) async {
+  Future<SubmitRequestResult> submitRequest(
+      Player player, String eventId, int maxPlayers) async {
     try {
       _lastError = null; // Reset error
       // IMPORTANTE: Usar player.userId para consultas de BD, no player.id (que puede ser gamePlayerId)
@@ -45,40 +59,49 @@ class GameRequestProvider extends ChangeNotifier {
       debugPrint('[REQUEST_SUBMIT] 🔍 Step 0: Checking if event is full...');
       final participantCount = await _repository.getParticipantCount(eventId);
       if (participantCount >= maxPlayers) {
-        debugPrint('[REQUEST_SUBMIT] ⚠️ RESULT: Event is full ($participantCount/$maxPlayers). Aborting.');
+        debugPrint(
+            '[REQUEST_SUBMIT] ⚠️ RESULT: Event is full ($participantCount/$maxPlayers). Aborting.');
         return SubmitRequestResult.eventFull;
       }
 
       // PASO 1: Verificar si ya es un game_player para este evento
-      debugPrint('[REQUEST_SUBMIT] 🔍 Step 1: Checking if already game_player...');
-      final participation = await _repository.getPlayerParticipation(userId, eventId);
+      debugPrint(
+          '[REQUEST_SUBMIT] 🔍 Step 1: Checking if already game_player...');
+      final participation =
+          await _repository.getPlayerParticipation(userId, eventId);
 
       if (participation['isParticipant'] == true) {
         final status = participation['status'];
-        final gamePlayerId = participation['gamePlayerId'];
-        if (status == 'spectator' && gamePlayerId != null) {
-           debugPrint('[REQUEST_SUBMIT] ⚠️ User is spectator. Deleting spectator record to allow player upgrade...');
-           await _repository.deleteGamePlayer(gamePlayerId);
-           // Proceed to create request
-        } else {
-           debugPrint('[REQUEST_SUBMIT] ⚠️ RESULT: User is already a game_player (Status: $status). Aborting.');
-           return SubmitRequestResult.alreadyPlayer;
+        if (status != 'spectator') {
+          debugPrint(
+              '[REQUEST_SUBMIT] ⚠️ RESULT: User is already a game_player (Status: $status). Aborting.');
+          return SubmitRequestResult.alreadyPlayer;
         }
       }
 
       // PASO 2: Verificar si ya tiene una solicitud para este evento
       debugPrint('[REQUEST_SUBMIT] 🔍 Step 2: Checking existing request...');
-      final existingRequest = await _repository.getRequestForPlayer(userId, eventId);
+      final existingRequest =
+          await _repository.getRequestForPlayer(userId, eventId);
 
       if (existingRequest != null) {
-        debugPrint('[REQUEST_SUBMIT] ⚠️ RESULT: Already has request (status: ${existingRequest.status}). Aborting.');
+        debugPrint(
+            '[REQUEST_SUBMIT] ⚠️ RESULT: Already has request (status: ${existingRequest.status}). Aborting.');
         return SubmitRequestResult.alreadyRequested;
       }
 
       // PASO 3: Crear nueva solicitud
       debugPrint('[REQUEST_SUBMIT] ✏️ Step 3: Inserting new request...');
-      await _repository.createRequest(userId, eventId);
-      
+      final submissionOutcome = await _repository.submitRequest(eventId);
+      switch (submissionOutcome) {
+        case 'already_player':
+          return SubmitRequestResult.alreadyPlayer;
+        case 'already_requested':
+          return SubmitRequestResult.alreadyRequested;
+        case 'event_full':
+          return SubmitRequestResult.eventFull;
+      }
+
       debugPrint('[REQUEST_SUBMIT] ✅ SUCCESS: Request submitted successfully');
       notifyListeners();
       return SubmitRequestResult.submitted;
@@ -98,13 +121,13 @@ class GameRequestProvider extends ChangeNotifier {
     }
   }
 
+  void clearLocalRequests() {
+    _requests = []; // Vacía la lista local
+    notifyListeners();
+  }
 
-void clearLocalRequests() {
-  _requests = []; // Vacía la lista local
-  notifyListeners();
-}
-
-  Future<GameRequest?> getRequestForPlayer(String playerId, String eventId) async {
+  Future<GameRequest?> getRequestForPlayer(
+      String playerId, String eventId) async {
     try {
       return await _repository.getRequestForPlayer(playerId, eventId);
     } catch (e) {
@@ -115,7 +138,8 @@ void clearLocalRequests() {
 
   /// Returns a map with 'isParticipant' (bool) and 'status' (String?)
   /// to check both participation and ban status
-  Future<Map<String, dynamic>> isPlayerParticipant(String playerId, String eventId) async {
+  Future<Map<String, dynamic>> isPlayerParticipant(
+      String playerId, String eventId) async {
     try {
       return await _repository.getPlayerParticipation(playerId, eventId);
     } catch (e) {
@@ -125,7 +149,8 @@ void clearLocalRequests() {
   }
 
   /// Fetches all event participations for a player in a single query
-  Future<List<Map<String, dynamic>>> getAllUserParticipations(String playerId) async {
+  Future<List<Map<String, dynamic>>> getAllUserParticipations(
+      String playerId) async {
     try {
       return await _repository.getAllUserParticipations(playerId);
     } catch (e) {
@@ -167,12 +192,13 @@ void clearLocalRequests() {
   Future<void> fetchAllRequests() async {
     try {
       debugPrint('[FETCH_REQUESTS] 🔍 Fetching all requests...');
-      
+
       _requests = await _repository.getAllRequests();
-      
+
       debugPrint('[FETCH_REQUESTS] ✅ Fetched ${_requests.length} requests');
-      debugPrint('[FETCH_REQUESTS] Event IDs present: ${_requests.map((r) => r.eventId).toSet()}');
-      
+      debugPrint(
+          '[FETCH_REQUESTS] Event IDs present: ${_requests.map((r) => r.eventId).toSet()}');
+
       notifyListeners();
     } catch (e) {
       debugPrint('[FETCH_REQUESTS] ❌ Error fetching requests: $e');
@@ -186,9 +212,9 @@ void clearLocalRequests() {
   Future<Map<String, dynamic>> approveRequest(String requestId) async {
     try {
       debugPrint('[APPROVE] 🎯 Approving request via edge: $requestId');
-      
+
       final result = await _repository.approveAndPayEntry(requestId);
-      
+
       final success = result['success'] == true;
       if (success) {
         final paid = result['paid'] == true;
@@ -209,7 +235,7 @@ void clearLocalRequests() {
       rethrow;
     }
   }
-  
+
   Future<void> rejectRequest(String requestId) async {
     try {
       await _repository.updateRequestStatus(requestId, 'rejected');
@@ -230,7 +256,8 @@ void clearLocalRequests() {
       debugPrint('[VALIDATE_BALANCE] 🔍 Checking balance for cost: $cost');
       final currentClovers = await _repository.getCurrentClovers(userId);
       final hasFunds = currentClovers >= cost;
-      debugPrint('[VALIDATE_BALANCE] ${hasFunds ? '✅' : '❌'} Balance: $currentClovers, Required: $cost');
+      debugPrint(
+          '[VALIDATE_BALANCE] ${hasFunds ? '✅' : '❌'} Balance: $currentClovers, Required: $cost');
       return hasFunds;
     } catch (e) {
       debugPrint('[VALIDATE_BALANCE] ❌ Error: $e');
@@ -247,15 +274,18 @@ void clearLocalRequests() {
   /// 3. Incremento del pote del evento
   ///
   /// Retorna un Map con {success, paid, amount, new_balance} o {success: false, error: ...}
-  Future<Map<String, dynamic>> joinOnlinePaidEvent(String userId, String eventId, int cost) async {
+  Future<Map<String, dynamic>> joinOnlinePaidEvent(
+      String userId, String eventId, int cost) async {
     try {
-      debugPrint('[ONLINE_JOIN] 💰 Joining online paid event via atomic RPC. EventId: $eventId');
+      debugPrint(
+          '[ONLINE_JOIN] 💰 Joining online paid event via atomic RPC. EventId: $eventId');
 
       final result = await _repository.joinOnlinePaidEventRPC(userId, eventId);
 
       final success = result['success'] == true;
       if (success) {
-        debugPrint('[ONLINE_JOIN] ✅ Joined! Amount: ${result['amount']}, New balance: ${result['new_balance']}');
+        debugPrint(
+            '[ONLINE_JOIN] ✅ Joined! Amount: ${result['amount']}, New balance: ${result['new_balance']}');
       } else {
         debugPrint('[ONLINE_JOIN] ❌ Failed: ${result['error']}');
       }
@@ -272,68 +302,22 @@ void clearLocalRequests() {
   /// Crea el registro de jugador directamente sin cobrar.
   Future<void> joinFreeOnlineEvent(String userId, String eventId) async {
     debugPrint('[FREE_ONLINE] 🎮 Joining free online event...');
-    
+
     try {
-      // [SPECTATOR UPGRADE CHECK]
-      final participation = await _repository.getPlayerParticipation(userId, eventId);
-
-      if (participation['isParticipant'] == true && participation['status'] == 'spectator') {
-          final gamePlayerId = participation['gamePlayerId'];
-          if (gamePlayerId != null) {
-            debugPrint('[FREE_ONLINE] 🔄 Upgrading spectator to player...');
-            await _repository.upgradeSpectatorToPlayer(gamePlayerId);
-            debugPrint('[FREE_ONLINE] ✅ Spectator Upgrade Success');
-            return;
-          }
+      final joinResult =
+          await _repository.joinOnlineFreeEventRPC(userId, eventId);
+      if (joinResult['success'] != true) {
+        throw OnlineEventJoinRejectedException(
+            joinResult['error']?.toString() ?? 'JOIN_REJECTED');
       }
-
-      // Try RPC first (Now using specific join_online_free_event which handles requests too)
-      await _repository.joinOnlineFreeEventRPC(userId, eventId);
       debugPrint('[FREE_ONLINE] ✅ RPC Join Success (Player + Request Created)');
       return;
-      
+    } on OnlineEventJoinRejectedException catch (rejection) {
+      debugPrint('[FREE_ONLINE] Join rejected: ${rejection.errorCode}');
+      rethrow;
     } catch (e) {
       debugPrint('[FREE_ONLINE] ⚠️ RPC failed or error: $e');
-      
-      // Fallback: Direct insert (Old way, but adding request creation to be safe)
-      try {
-         debugPrint('[FREE_ONLINE] 🔄 Trying fallback direct insert...');
-         
-         // 1. Create Player
-         await _repository.createGamePlayer(
-          userId: userId,
-          eventId: eventId,
-          status: 'active',
-          lives: 3,
-          role: 'player',
-        );
-        
-        // 2. Create Request (Approved) - To ensure visibility in Dashboard
-        // We use createRequest (which sets pending) then update? 
-        // Or just assume createRequest defaults pending.
-        // Repository doesn't have "createApprovedRequest".
-        // Let's just try to create pending.
-        try {
-           await _repository.createRequest(userId, eventId);
-           // Then update to approved? We don't have the ID easily unless we query.
-           // Ideally validation team approves it?
-           // No, online events should be auto-approved.
-           // Since fallback is rare, if this happens, user is IN game_players (so can play)
-           // but might not show in dashboard immediately depending on query.
-           // Given the RPC should work 99%, we accept this minor inconsistency in fallback
-           // or we could fetch and update.
-           // For now, simpler fallback.
-        } catch (reqErr) {
-           // Ignore if request already exists
-        }
-
-        debugPrint('[FREE_ONLINE] ✅ Direct Insert Success');
-      } catch (fallbackErr) {
-         debugPrint('[FREE_ONLINE] ❌ Fallback also failed: $fallbackErr');
-         rethrow; // Throw original or fallback error? Throw generic.
-         throw e;
-      }
+      rethrow;
     }
-
   }
 }

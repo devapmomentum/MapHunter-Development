@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../features/auth/providers/player_provider.dart' as import_player;
 import 'cyber_tutorial_overlay.dart';
 import 'coin_image.dart';
@@ -11,187 +12,187 @@ class MasterTutorialContent {
       case 'HOME':
         return [
           TutorialStep(
-            title: "¡BIENVENIDO AGENTE!",
-            description: "Estás dentro del Protocolo Asthoria. Tu objetivo: recolectar los Tréboles Dorados antes que tus rivales.",
+            title: AppLocalizations.of(context)!.tutorialWelcomeTitle,
+            description: AppLocalizations.of(context)!.tutorialWelcomeDesc,
             icon: Icons.security,
             visual: _buildWelcomeVisual(context),
           ),
           TutorialStep(
-            title: "ESTA ES TU BASE",
-            description: "Aquí verás tu progreso, vidas y el acceso a todas las secciones del sistema: Pistas, Inventario y Ranking.",
+            title: AppLocalizations.of(context)!.tutorialBaseTitle,
+            description: AppLocalizations.of(context)!.tutorialBaseDesc,
             icon: Icons.home,
-            visual: _buildHomeVisual(),
+            visual: _buildHomeVisual(context),
           ),
         ];
       case 'CLUES':
         return [
           TutorialStep(
-            title: "RUIDO EN EL MAPA",
-            description: "Cada punto el mapa es una pista. Algunas son online (hackeo directo) y otras físicas (debes buscar el QR real).",
+            title: AppLocalizations.of(context)!.tutorialCluesTitle,
+            description: AppLocalizations.of(context)!.tutorialCluesDesc,
             icon: Icons.map,
-            visual: _buildMapVisual(),
+            visual: _buildMapVisual(context),
           ),
           TutorialStep(
-            title: "LA CARRERA",
-            description: "Observa la pista superior: muestra en tiempo real tu posición respecto a los demás jugadores. ¡No te dejes alcanzar!",
+            title: AppLocalizations.of(context)!.tutorialRaceTitle,
+            description: AppLocalizations.of(context)!.tutorialRaceDesc,
             icon: Icons.speed,
-            visual: _buildRaceVisual(),
+            visual: _buildRaceVisual(context),
           ),
         ];
       case 'INVENTORY':
         return [
           TutorialStep(
-            title: "MERCADO DE PODERES",
-            description: "Usa tus monedas para comprar ventajas tácticas. Los Escudos bloquean ataques y los Sabotajes frenan a otros.",
+            title: AppLocalizations.of(context)!.tutorialShopTitle,
+            description: AppLocalizations.of(context)!.tutorialShopDesc,
             icon: Icons.shopping_cart,
-            visual: _buildShopVisual(),
+            visual: _buildShopVisual(context),
           ),
           TutorialStep(
-            title: "TU ARSENAL",
-            description: "Desde aquí puedes activar tus poderes. Toca un ítem para usarlo en el momento justo del juego.",
+            title: AppLocalizations.of(context)!.tutorialArsenalTitle,
+            description: AppLocalizations.of(context)!.tutorialArsenalDesc,
             icon: Icons.inventory_2,
-            visual: _buildArsenalVisual(),
+            visual: _buildArsenalVisual(context),
           ),
         ];
       case 'PUZZLE':
         return [
           TutorialStep(
-            title: "SISTEMA DE HACKEO",
-            description: "Cada pista es un minijuego diferente. Resuélvelo rápido para obtener el Trébol Dorado de esta zona.",
+            title: AppLocalizations.of(context)!.tutorialHackTitle,
+            description: AppLocalizations.of(context)!.tutorialHackDesc,
             icon: Icons.videogame_asset,
-            visual: _buildMinigameVisual(),
+            visual: _buildMinigameVisual(context),
           ),
           TutorialStep(
-            title: "ZONA DE PELIGRO",
-            description: "Si fallas o el tiempo se acaba, perderás una vida. Al llegar a 0 vidas, quedarás fuera de la pista temporalmente.",
+            title: AppLocalizations.of(context)!.tutorialDangerTitle,
+            description: AppLocalizations.of(context)!.tutorialDangerDesc,
             icon: Icons.warning_amber_rounded,
-            visual: _buildWarningVisual(),
+            visual: _buildWarningVisual(context),
           ),
         ];
       case 'RANKING':
         return [
           TutorialStep(
-            title: "TABLA DE LÍDERES",
-            description: "Aquí verás quién domina la ciudad. El XP acumulado determina tu nivel y prestigio como Agente.",
+            title: AppLocalizations.of(context)!.tutorialRankingTitle,
+            description: AppLocalizations.of(context)!.tutorialRankingDesc,
             icon: Icons.leaderboard,
-            visual: _buildRankingVisual(),
+            visual: _buildRankingVisual(context),
           ),
         ];
       case 'SCENARIOS':
         return [
           TutorialStep(
-            title: "PANTALLA DE ESCENARIOS",
-            description: "Aquí aparecen todos los eventos disponibles. Selecciona uno para entrar a la carrera.",
+            title: AppLocalizations.of(context)!.tutorialScenariosTitle,
+            description: AppLocalizations.of(context)!.tutorialScenariosDesc,
             icon: Icons.event,
-            visual: _buildScenariosVisual(),
+            visual: _buildScenariosVisual(context),
           ),
           TutorialStep(
-            title: "ESTADO DEL EVENTO",
-            description: "Los eventos pueden estar ACTIVOS (puedes jugar ya), PENDIENTES (aún no comienzan) o COMPLETADOS (ya finalizaron).",
+            title: AppLocalizations.of(context)!.tutorialEventStatusTitle,
+            description: AppLocalizations.of(context)!.tutorialEventStatusDesc,
             icon: Icons.calendar_today,
-            visual: _buildEventStatusVisual(),
+            visual: _buildEventStatusVisual(context),
           ),
           TutorialStep(
-            title: "GEOLOCALIZACIÓN",
-            description: "Algunos eventos requieren que estés cerca del lugar físico para poder entrar. Si aparece 'Fuera de Rango', acércate al punto de inicio.",
+            title: AppLocalizations.of(context)!.tutorialGeoTitle,
+            description: AppLocalizations.of(context)!.tutorialGeoDesc,
             icon: Icons.location_on,
-            visual: _buildGeoLocationVisual(),
+            visual: _buildGeoLocationVisual(context),
           ),
           TutorialStep(
-            title: "CONGELADO/DESCONGELADO",
-            description: "Si un evento aparece congelado (con icono de candado), significa que aún no cumples los requisitos para entrar (puede ser por distancia, cupo lleno, o que aún no inicia).",
+            title: AppLocalizations.of(context)!.tutorialFrozenTitle,
+            description: AppLocalizations.of(context)!.tutorialFrozenDesc,
             icon: Icons.ac_unit,
-            visual: _buildFrozenVisual(),
+            visual: _buildFrozenVisual(context),
           ),
         ];
       case 'MODE_SELECTOR':
         return [
           TutorialStep(
-            title: "SELECCIÓN DE MODO",
-            description: "MapHunter tiene dos modos de juego: PRESENCIAL (debes estar en el lugar físico) y ONLINE (juega desde cualquier parte).",
+            title: AppLocalizations.of(context)!.tutorialModeTitle,
+            description: AppLocalizations.of(context)!.tutorialModeDesc,
             icon: Icons.grid_view,
-            visual: _buildModeSelectorVisual(),
+            visual: _buildModeSelectorVisual(context),
           ),
           TutorialStep(
-            title: "MODO PRESENCIAL",
-            description: "Este modo requiere que estés físicamente en los lugares de las pistas. Usa tu GPS para navegar y encontrar los códigos QR reales.",
+            title: AppLocalizations.of(context)!.tutorialPresentialTitle,
+            description: AppLocalizations.of(context)!.tutorialPresentialDesc,
             icon: Icons.near_me,
-            visual: _buildPresentialModeVisual(),
+            visual: _buildPresentialModeVisual(context),
           ),
           TutorialStep(
-            title: "MODO ONLINE",
-            description: "Juega desde tu casa. Todos los minijuegos son digitales y no requieren moverte. Perfecto para practicar o competir a distancia.",
+            title: AppLocalizations.of(context)!.tutorialOnlineTitle,
+            description: AppLocalizations.of(context)!.tutorialOnlineDesc,
             icon: Icons.wifi,
-            visual: _buildOnlineModeVisual(),
+            visual: _buildOnlineModeVisual(context),
           ),
         ];
       case 'CODE_FINDER':
         return [
           TutorialStep(
-            title: "SISTEMA FRÍO/CALIENTE",
-            description: "En modo presencial, tu pantalla te dirá qué tan cerca estás del código QR. Sigue las indicaciones de temperatura para encontrarlo.",
+            title: AppLocalizations.of(context)!.tutorialHotColdTitle,
+            description: AppLocalizations.of(context)!.tutorialHotColdDesc,
             icon: Icons.thermostat,
-            visual: _buildHotColdVisual(),
+            visual: _buildHotColdVisual(context),
           ),
           TutorialStep(
-            title: "NAVEGANDO AL OBJETIVO",
-            description: "CONGELADO significa muy lejos (500m+), FRÍO (200m+), TIBIO (50m+), CALIENTE (10m+). Cuando veas '¡AQUÍ ESTÁ!' significa que llegaste.",
+            title: AppLocalizations.of(context)!.tutorialNavigationTitle,
+            description: AppLocalizations.of(context)!.tutorialNavigationDesc,
             icon: Icons.navigation,
-            visual: _buildNavigationVisual(),
+            visual: _buildNavigationVisual(context),
           ),
           TutorialStep(
-            title: "EN LA ZONA",
-            description: "Cuando estés a menos de 20 metros, aparecerá el botón 'ESCANEAR AHORA'. Busca el código QR físico y escanéalo para desbloquear el evento.",
+            title: AppLocalizations.of(context)!.tutorialInZoneTitle,
+            description: AppLocalizations.of(context)!.tutorialInZoneDesc,
             icon: Icons.qr_code_scanner,
-            visual: _buildInZoneVisual(),
+            visual: _buildInZoneVisual(context),
           ),
         ];
       case 'CLUE_SCANNER':
         return [
           TutorialStep(
-            title: "ESCANEANDO PISTAS",
-            description: "Ya estás en el juego. Cada punto del mapa es una pista que debes completar. Navega hacia ella usando el sistema frío/caliente.",
+            title: AppLocalizations.of(context)!.tutorialClueScannerTitle,
+            description: AppLocalizations.of(context)!.tutorialClueScannerDesc,
             icon: Icons.map,
-            visual: _buildClueMapVisual(),
+            visual: _buildClueMapVisual(context),
           ),
           TutorialStep(
-            title: "LLEGASTE A LA ZONA",
-            description: "Cuando estés cerca (menos de 35m), aparecerá el botón 'ESCANEAR CÓDIGO'. Busca el QR físico y escanéalo para desbloquear el minijuego.",
+            title: AppLocalizations.of(context)!.tutorialLlegasteTitle,
+            description: AppLocalizations.of(context)!.tutorialLlegasteDesc,
             icon: Icons.qr_code_2,
-            visual: _buildScanButtonVisual(),
+            visual: _buildScanButtonVisual(context),
           ),
           TutorialStep(
-            title: "COMPLETA EL DESAFÍO",
-            description: "Después de escanear, resolverás un minijuego. Si lo completas, ganas el Trébol Dorado de esa pista. ¡Cuidado con tus vidas!",
+            title: AppLocalizations.of(context)!.tutorialChallengeTitle,
+            description: AppLocalizations.of(context)!.tutorialChallengeDesc,
             icon: Icons.videogame_asset,
-            visual: _buildChallengeVisual(),
+            visual: _buildChallengeVisual(context),
           ),
         ];
       case 'SPECTATOR':
         return [
           TutorialStep(
-            title: "ESTÁS OBSERVANDO",
-            description: "En el modo espectador puedes seguir la carrera de otros jugadores en tiempo real. ¡Elige a tu favorito!",
+            title: AppLocalizations.of(context)!.tutorialSpectatorTitle,
+            description: AppLocalizations.of(context)!.tutorialSpectatorDesc,
             icon: Icons.visibility,
-            visual: _buildSpectatorWelcomeVisual(),
+            visual: _buildSpectatorWelcomeVisual(context),
           ),
           TutorialStep(
-            title: "POTE DE APUESTAS",
-            description: "Puedes apostar tréboles a tu jugador favorito. Si él gana, tú también ganas. ¡Mira cómo sube el premio total!",
+            title: AppLocalizations.of(context)!.tutorialBettingTitle,
+            description: AppLocalizations.of(context)!.tutorialBettingDesc,
             icon: Icons.savings_rounded,
-            visual: _buildSpectatorBettingVisual(),
+            visual: _buildSpectatorBettingVisual(context),
           ),
           TutorialStep(
-            title: "SABOTAJE TÁCTICO",
-            description: "Desde la tienda de espectador puedes comprar poderes para frenar a los jugadores que no quieres que ganen. ¡Tú controlas el caos!",
+            title: AppLocalizations.of(context)!.tutorialSabotageTitle,
+            description: AppLocalizations.of(context)!.tutorialSabotageDesc,
             icon: Icons.bolt,
-            visual: _buildSpectatorShopVisual(),
+            visual: _buildSpectatorShopVisual(context),
           ),
           TutorialStep(
-            title: "EL PODIO",
-            description: "Sigue el ranking en tiempo real. Los tres primeros lugares recibirán los mayores premios del evento.",
+            title: AppLocalizations.of(context)!.tutorialPodioTitle,
+            description: AppLocalizations.of(context)!.tutorialPodioDesc,
             icon: Icons.emoji_events,
-            visual: _buildSpectatorRankingVisual(),
+            visual: _buildSpectatorRankingVisual(context),
           ),
         ];
       default:
@@ -229,7 +230,7 @@ class MasterTutorialContent {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.accentGold.withOpacity(0.2),
+                  color: AppTheme.accentGold.withValues(alpha: 0.2),
                   blurRadius: 40,
                   spreadRadius: 10,
                 ),
@@ -259,13 +260,13 @@ class MasterTutorialContent {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
-                color: AppTheme.accentGold.withOpacity(0.2),
+                color: AppTheme.accentGold.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+                border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
               ),
-              child: const Text(
-                "IDENTIDAD CONFIRMADA",
-                style: TextStyle(
+              child: Text(
+                AppLocalizations.of(context)!.identityConfirmed,
+                style: const TextStyle(
                   color: AppTheme.accentGold,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -279,16 +280,16 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildHomeVisual() {
+  static Widget _buildHomeVisual(BuildContext context) {
     return Container(
       color: Colors.black,
       padding: const EdgeInsets.all(20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildMiniTab(Icons.map, "PISTAS", true),
-          _buildMiniTab(Icons.inventory_2, "ITEMS", false),
-          _buildMiniTab(Icons.leaderboard, "RANK", false),
+          Expanded(child: _buildMiniTab(Icons.map, AppLocalizations.of(context)!.pistas, true)),
+          Expanded(child: _buildMiniTab(Icons.inventory_2, AppLocalizations.of(context)!.items, false)),
+          Expanded(child: _buildMiniTab(Icons.leaderboard, AppLocalizations.of(context)!.rank, false)),
         ],
       ),
     );
@@ -306,7 +307,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildMapVisual() {
+  static Widget _buildMapVisual(BuildContext context) {
     return Container(
       color: const Color(0xFF020617),
       child: Stack(
@@ -320,13 +321,13 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildRaceVisual() {
+  static Widget _buildRaceVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       color: AppTheme.cardBg,
       child: Column(
         children: [
-          const Text("POSICIÓN EN CARRERA", style: TextStyle(color: Colors.white30, fontSize: 10)),
+          Text(AppLocalizations.of(context)!.racePosition, style: const TextStyle(color: Colors.white30, fontSize: 10)),
           const SizedBox(height: 15),
           Row(
             children: [
@@ -342,7 +343,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildShopVisual() {
+  static Widget _buildShopVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       color: const Color(0xFF1A1A1D),
@@ -351,7 +352,7 @@ class MasterTutorialContent {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("TIENDA", style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold, fontSize: 12)),
+              Text(AppLocalizations.of(context)!.shop, style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.bold, fontSize: 12)),
               const CoinImage(size: 14),
             ],
           ),
@@ -368,7 +369,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildArsenalVisual() {
+  static Widget _buildArsenalVisual(BuildContext context) {
     return Center(
       child: Container(
         width: 80,
@@ -376,14 +377,14 @@ class MasterTutorialContent {
         decoration: BoxDecoration(
           border: Border.all(color: AppTheme.primaryPurple, width: 2),
           borderRadius: BorderRadius.circular(15),
-          boxShadow: [BoxShadow(color: AppTheme.primaryPurple.withOpacity(0.5), blurRadius: 10)],
+          boxShadow: [BoxShadow(color: AppTheme.primaryPurple.withValues(alpha: 0.5), blurRadius: 10)],
         ),
         child: const Icon(Icons.shield, color: Colors.blueAccent, size: 40),
       ),
     );
   }
 
-  static Widget _buildMinigameVisual() {
+  static Widget _buildMinigameVisual(BuildContext context) {
     return Container(
       color: Colors.black,
       child: Center(
@@ -399,20 +400,20 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildWarningVisual() {
-    return const Center(
+  static Widget _buildWarningVisual(BuildContext context) {
+    return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.favorite_border, color: AppTheme.dangerRed, size: 60),
-          SizedBox(height: 10),
-          Text("1 VIDA RESTANTE", style: TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
+          const Icon(Icons.favorite_border, color: AppTheme.dangerRed, size: 60),
+          const SizedBox(height: 10),
+          Text(AppLocalizations.of(context)!.oneLifeRemaining, style: const TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
         ],
       ),
     );
   }
 
-  static Widget _buildRankingVisual() {
+  static Widget _buildRankingVisual(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -424,7 +425,7 @@ class MasterTutorialContent {
               const SizedBox(width: 15),
               Container(width: 100, height: 10, decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(5))),
               const Spacer(),
-              Container(width: 30, height: 10, decoration: BoxDecoration(color: AppTheme.secondaryPink.withOpacity(0.3), borderRadius: BorderRadius.circular(5))),
+              Container(width: 30, height: 10, decoration: BoxDecoration(color: AppTheme.secondaryPink.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(5))),
             ],
           ),
         )),
@@ -433,15 +434,15 @@ class MasterTutorialContent {
   }
 
   // New visual builders for SCENARIOS
-  static Widget _buildScenariosVisual() {
+  static Widget _buildScenariosVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       color: const Color(0xFF0A0E27),
       child: Column(
         children: [
-          _buildMiniEventCard("Carrera Asthoria", "ACTIVO", Colors.green),
+          _buildMiniEventCard("Carrera Asthoria", AppLocalizations.of(context)!.active, Colors.green),
           const SizedBox(height: 8),
-          _buildMiniEventCard("Noche de Hackeo", "PENDIENTE", Colors.orange),
+          _buildMiniEventCard("Noche de Hackeo", AppLocalizations.of(context)!.pending, Colors.orange),
         ],
       ),
     );
@@ -462,7 +463,7 @@ class MasterTutorialContent {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: statusColor.withOpacity(0.2),
+              color: statusColor.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: statusColor, width: 1),
             ),
@@ -473,16 +474,16 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildEventStatusVisual() {
+  static Widget _buildEventStatusVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20),
       color: Colors.black,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildStatusBadge("ACTIVO", Colors.green),
-          _buildStatusBadge("PENDIENTE", Colors.orange),
-          _buildStatusBadge("COMPLETADO", Colors.grey),
+          Expanded(child: _buildStatusBadge(AppLocalizations.of(context)!.active, Colors.green)),
+          Expanded(child: _buildStatusBadge(AppLocalizations.of(context)!.pending, Colors.orange)),
+          Expanded(child: _buildStatusBadge(AppLocalizations.of(context)!.completed, Colors.grey)),
         ],
       ),
     );
@@ -497,7 +498,7 @@ class MasterTutorialContent {
           height: 40,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
             border: Border.all(color: color, width: 2),
           ),
           child: Icon(Icons.circle, color: color, size: 12),
@@ -508,7 +509,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildGeoLocationVisual() {
+  static Widget _buildGeoLocationVisual(BuildContext context) {
     return Container(
       color: const Color(0xFF020617),
       child: Stack(
@@ -531,7 +532,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildFrozenVisual() {
+  static Widget _buildFrozenVisual(BuildContext context) {
     return Center(
       child: Container(
         width: 100,
@@ -559,15 +560,15 @@ class MasterTutorialContent {
   }
 
   // New visual builders for MODE_SELECTOR
-  static Widget _buildModeSelectorVisual() {
+  static Widget _buildModeSelectorVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       color: const Color(0xFF1A1A1D),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildModeCard(Icons.near_me, "PRESENCIAL"),
-          _buildModeCard(Icons.wifi, "ONLINE"),
+          _buildModeCard(Icons.near_me, AppLocalizations.of(context)!.presencial),
+          _buildModeCard(Icons.wifi, AppLocalizations.of(context)!.online),
         ],
       ),
     );
@@ -585,7 +586,7 @@ class MasterTutorialContent {
         ),
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
-          BoxShadow(color: AppTheme.primaryPurple.withOpacity(0.3), blurRadius: 10),
+          BoxShadow(color: AppTheme.primaryPurple.withValues(alpha: 0.3), blurRadius: 10),
         ],
       ),
       child: Column(
@@ -599,7 +600,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildPresentialModeVisual() {
+  static Widget _buildPresentialModeVisual(BuildContext context) {
     return Container(
       color: Colors.black,
       child: const Center(
@@ -615,7 +616,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildOnlineModeVisual() {
+  static Widget _buildOnlineModeVisual(BuildContext context) {
     return Container(
       color: const Color(0xFF0A0E27),
       child: const Center(
@@ -632,7 +633,7 @@ class MasterTutorialContent {
   }
 
   // Visual builders for CODE_FINDER
-  static Widget _buildHotColdVisual() {
+  static Widget _buildHotColdVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       color: const Color(0xFF0A0E27),
@@ -644,12 +645,12 @@ class MasterTutorialContent {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.orange.withOpacity(0.2),
+              color: Colors.orange.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.orange, width: 2),
             ),
-            child: const Text(
-              "TIBIO",
+            child: Text(
+              AppLocalizations.of(context)!.tibio,
               style: TextStyle(
                 color: Colors.orange,
                 fontSize: 24,
@@ -667,18 +668,18 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildNavigationVisual() {
+  static Widget _buildNavigationVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
       color: Colors.black,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildDistanceBadge("CONGELADO", Colors.cyanAccent, "500m+"),
-          _buildDistanceBadge("FRÍO", Colors.blue, "200m+"),
-          _buildDistanceBadge("TIBIO", Colors.orange, "50m+"),
-          _buildDistanceBadge("CALIENTE", Colors.red, "10m+"),
-          _buildDistanceBadge("¡AQUÍ ESTÁ!", AppTheme.successGreen, "0m"),
+          _buildDistanceBadge(AppLocalizations.of(context)!.congelado, Colors.cyanAccent, "500m+"),
+          _buildDistanceBadge(AppLocalizations.of(context)!.frio, Colors.blue, "200m+"),
+          _buildDistanceBadge(AppLocalizations.of(context)!.tibio, Colors.orange, "50m+"),
+          _buildDistanceBadge(AppLocalizations.of(context)!.caliente, Colors.red, "10m+"),
+          _buildDistanceBadge(AppLocalizations.of(context)!.aquiEsta, AppTheme.successGreen, "0m"),
         ],
       ),
     );
@@ -713,7 +714,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildInZoneVisual() {
+  static Widget _buildInZoneVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(12),
       color: const Color(0xFF020617),
@@ -726,7 +727,7 @@ class MasterTutorialContent {
             border: Border.all(color: AppTheme.accentGold, width: 2),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.accentGold.withOpacity(0.3),
+                color: AppTheme.accentGold.withValues(alpha: 0.3),
                 blurRadius: 15,
               ),
             ],
@@ -734,9 +735,9 @@ class MasterTutorialContent {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                "¡ESTÁS EN LA ZONA!",
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.aquiEsta,
+                style: const TextStyle(
                   color: AppTheme.successGreen,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
@@ -751,8 +752,8 @@ class MasterTutorialContent {
                   color: AppTheme.accentGold,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
-                  "ESCANEAR AHORA",
+                child: Text(
+                  AppLocalizations.of(context)!.escanearAhora,
                   style: TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -768,7 +769,7 @@ class MasterTutorialContent {
   }
 
   // Visual builders for CLUE_SCANNER
-  static Widget _buildClueMapVisual() {
+  static Widget _buildClueMapVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       color: const Color(0xFF020617),
@@ -778,12 +779,12 @@ class MasterTutorialContent {
           Positioned(
             top: 30,
             left: 40,
-            child: _buildMapPin(Colors.green, "COMPLETADA"),
+            child: _buildMapPin(Colors.green, AppLocalizations.of(context)!.completed),
           ),
           Positioned(
             bottom: 50,
             right: 60,
-            child: _buildMapPin(AppTheme.accentGold, "ACTUAL"),
+            child: _buildMapPin(AppTheme.accentGold, AppLocalizations.of(context)!.actual),
           ),
           const Center(
             child: Icon(Icons.my_location, color: Colors.blueAccent, size: 30),
@@ -801,7 +802,7 @@ class MasterTutorialContent {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.7),
+            color: Colors.black.withValues(alpha: 0.7),
             borderRadius: BorderRadius.circular(4),
           ),
           child: Text(
@@ -813,7 +814,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildScanButtonVisual() {
+  static Widget _buildScanButtonVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(30),
       color: const Color(0xFF1A1A1D),
@@ -821,9 +822,9 @@ class MasterTutorialContent {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              "¡ESTÁS EN LA ZONA!",
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.aquiEsta,
+              style: const TextStyle(
                 color: AppTheme.successGreen,
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
@@ -837,19 +838,19 @@ class MasterTutorialContent {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.accentGold.withOpacity(0.4),
+                    color: AppTheme.accentGold.withValues(alpha: 0.4),
                     blurRadius: 15,
                   ),
                 ],
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.qr_code, color: Colors.black, size: 20),
                   SizedBox(width: 8),
                   Text(
-                    "ESCANEAR CÓDIGO",
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.escanearCodigo,
+                    style: const TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
@@ -864,7 +865,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildChallengeVisual() {
+  static Widget _buildChallengeVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       color: Colors.black,
@@ -879,12 +880,12 @@ class MasterTutorialContent {
               border: Border.all(color: AppTheme.accentGold, width: 2),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Column(
+            child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  "MINIJUEGO",
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.minijuego,
+                  style: const TextStyle(
                     color: AppTheme.accentGold,
                     fontWeight: FontWeight.bold,
                     fontSize: 10,
@@ -909,23 +910,23 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildSpectatorWelcomeVisual() {
+  static Widget _buildSpectatorWelcomeVisual(BuildContext context) {
     return Container(
       color: const Color(0xFF0D0D14),
-      child: const Center(
+      child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.visibility, color: Colors.blueAccent, size: 60),
             SizedBox(height: 15),
-            Text("VIGILANCIA ACTIVA", style: TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold, letterSpacing: 2)),
+            Text(AppLocalizations.of(context)!.vigilanciaActiva, style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold, letterSpacing: 2)),
           ],
         ),
       ),
     );
   }
 
-  static Widget _buildSpectatorBettingVisual() {
+  static Widget _buildSpectatorBettingVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: const BoxDecoration(
@@ -939,7 +940,7 @@ class MasterTutorialContent {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text("POTE TOTAL", style: TextStyle(color: Colors.white70, fontSize: 12)),
+            Text(AppLocalizations.of(context)!.poteTotal, style: const TextStyle(color: Colors.white70, fontSize: 12)),
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -955,7 +956,7 @@ class MasterTutorialContent {
                 color: AppTheme.accentGold,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Text("APOSTAR AHORA", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 10)),
+              child: Text(AppLocalizations.of(context)!.apostarAhora, style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 10)),
             ),
           ],
         ),
@@ -963,7 +964,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildSpectatorShopVisual() {
+  static Widget _buildSpectatorShopVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       color: const Color(0xFF0D0D14),
@@ -972,12 +973,12 @@ class MasterTutorialContent {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildMiniShopItem(Icons.ac_unit, "CONGELAR"),
-              _buildMiniShopItem(Icons.blur_on, "DIFUMINAR"),
+              _buildMiniShopItem(Icons.ac_unit, AppLocalizations.of(context)!.congelar),
+              _buildMiniShopItem(Icons.blur_on, AppLocalizations.of(context)!.difuminar),
             ],
           ),
           const SizedBox(height: 20),
-          const Text("SABOTEA A LOS RIVALES", style: TextStyle(color: AppTheme.secondaryPink, fontSize: 10, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context)!.saboteaRivales, style: const TextStyle(color: AppTheme.secondaryPink, fontSize: 10, fontWeight: FontWeight.bold)),
         ],
       ),
     );
@@ -987,8 +988,8 @@ class MasterTutorialContent {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AppTheme.secondaryPink.withOpacity(0.1),
-        border: Border.all(color: AppTheme.secondaryPink.withOpacity(0.4)),
+        color: AppTheme.secondaryPink.withValues(alpha: 0.1),
+        border: Border.all(color: AppTheme.secondaryPink.withValues(alpha: 0.4)),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -1001,7 +1002,7 @@ class MasterTutorialContent {
     );
   }
 
-  static Widget _buildSpectatorRankingVisual() {
+  static Widget _buildSpectatorRankingVisual(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       color: Colors.black,
@@ -1027,7 +1028,7 @@ class MasterTutorialContent {
           width: 40,
           height: height,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             border: Border.all(color: color, width: 2),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
           ),
@@ -1051,7 +1052,7 @@ class MasterTutorialContent {
 class GridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.white.withOpacity(0.05)..strokeWidth = 1;
+    final paint = Paint()..color = Colors.white.withValues(alpha: 0.05)..strokeWidth = 1;
     for (double i = 0; i < size.width; i += 20) { canvas.drawLine(Offset(i, 0), Offset(i, size.height), paint); }
     for (double i = 0; i < size.height; i += 20) { canvas.drawLine(Offset(0, i), Offset(size.width, i), paint); }
   }

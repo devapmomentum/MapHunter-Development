@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
-import '../../auth/services/auth_service.dart';
 import '../../auth/models/country_code.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 
 enum PaymentMethodType { pagoMovil, paypal }
 
@@ -61,7 +59,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
     
     if (_selectedType == PaymentMethodType.pagoMovil && _selectedBankCode == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Por favor selecciona un banco')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.selectBankError)),
       );
       return;
     }
@@ -86,8 +84,8 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
       if (mounted) {
         Navigator.pop(context, true);
          ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Método de pago agregado correctamente'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.paymentMethodAdded),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -110,7 +108,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
   Widget build(BuildContext context) {
     final playerProvider = Provider.of<PlayerProvider>(context);
     final player = playerProvider.currentPlayer;
-    final dni = player?.cedula ?? 'No definido';
+    final dni = player?.cedula ?? AppLocalizations.of(context)!.wltNotDefined;
     final phone = CountryCode.formatForDisplay(player?.phone);
 
     return Dialog(
@@ -119,16 +117,16 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppTheme.accentGold.withOpacity(0.1),
+          color: AppTheme.accentGold.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1),
+          border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.2), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: const Color(0xFF151517),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.accentGold.withOpacity(0.5), width: 1.5),
+            border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5), width: 1.5),
           ),
           constraints: const BoxConstraints(maxWidth: 400),
           child: SingleChildScrollView(
@@ -141,9 +139,9 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+                        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
                       ),
                       child: Icon(
                         _selectedType == PaymentMethodType.pagoMovil 
@@ -156,8 +154,8 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                     const SizedBox(width: 15),
                     Text(
                       _selectedType == PaymentMethodType.pagoMovil 
-                        ? 'AÑADIR PAGO MÓVIL' 
-                        : 'AÑADIR PAYPAL',
+                        ? AppLocalizations.of(context)!.addPagoMovil 
+                        : AppLocalizations.of(context)!.addPaypal,
                       style: const TextStyle(
                         color: Colors.white, 
                         fontWeight: FontWeight.bold, 
@@ -175,7 +173,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                   children: [
                     Expanded(
                       child: _buildTypeTab(
-                        'PAGO MÓVIL', 
+                        AppLocalizations.of(context)!.pagoMovil, 
                         PaymentMethodType.pagoMovil,
                         Icons.phone_android,
                       ),
@@ -183,7 +181,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _buildTypeTab(
-                        'PAYPAL', 
+                        AppLocalizations.of(context)!.paypal, 
                         PaymentMethodType.paypal,
                         Icons.email_outlined,
                       ),
@@ -199,24 +197,24 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (_selectedType == PaymentMethodType.pagoMovil) ...[
-                        const Text(
-                          'Se vincularán estos datos para tus retiros:',
-                          style: TextStyle(color: Colors.white70, fontSize: 12),
+                        Text(
+                          AppLocalizations.of(context)!.linkedDataDesc,
+                          style: const TextStyle(color: Colors.white70, fontSize: 12),
                         ),
                         const SizedBox(height: 20),
-                        _buildInfoRow(Icons.badge, 'CÉDULA', dni, true),
+                        _buildInfoRow(Icons.badge, AppLocalizations.of(context)!.idPassportLabel.toUpperCase(), dni, true),
                         const SizedBox(height: 12),
-                        _buildInfoRow(Icons.phone_android, 'TELÉFONO', phone, true),
+                        _buildInfoRow(Icons.phone_android, AppLocalizations.of(context)!.phoneNumberLabel.toUpperCase(), phone, true),
                         const SizedBox(height: 24),
                         DropdownButtonFormField<String>(
                           dropdownColor: const Color(0xFF1C1C1E),
                           style: const TextStyle(color: Colors.white, fontSize: 14),
-                          hint: const Text(
-                            'Selecciona tu banco',
-                            style: TextStyle(color: Colors.white60, fontSize: 14),
+                          hint: Text(
+                            AppLocalizations.of(context)!.selectBank,
+                            style: const TextStyle(color: Colors.white60, fontSize: 14),
                           ),
-                          decoration: _inputDecoration('Banco Emisor', true),
-                          value: _selectedBankCode,
+                          decoration: _inputDecoration(AppLocalizations.of(context)!.issuingBank, true),
+                          initialValue: _selectedBankCode,
                           isExpanded: true,
                           menuMaxHeight: 300,
                           selectedItemBuilder: (BuildContext context) {
@@ -240,37 +238,37 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                           }).toList(),
                           onChanged: (val) => setState(() => _selectedBankCode = val),
                           validator: (value) {
-                            if (_selectedType == PaymentMethodType.pagoMovil && (value == null || value.isEmpty)) return 'Requerido';
+                            if (_selectedType == PaymentMethodType.pagoMovil && (value == null || value.isEmpty)) return AppLocalizations.of(context)!.required;
                             return null;
                           },
                         ),
                       ] else ...[
-                        const Text(
-                          'Ingresa el correo electrónico de tu cuenta PayPal:',
-                          style: TextStyle(color: Colors.white70, fontSize: 12),
+                        Text(
+                          AppLocalizations.of(context)!.enterPaypalEmail,
+                          style: const TextStyle(color: Colors.white70, fontSize: 12),
                         ),
                         const SizedBox(height: 20),
                         TextFormField(
                           controller: _paypalEmailController,
                           style: const TextStyle(color: Colors.white, fontSize: 14),
                           keyboardType: TextInputType.emailAddress,
-                          decoration: _inputDecoration('Correo de PayPal', true).copyWith(
+                          decoration: _inputDecoration(AppLocalizations.of(context)!.paypalEmailLabel, true).copyWith(
                             prefixIcon: const Icon(Icons.email_outlined, color: Colors.white38, size: 20),
                           ),
                           validator: (value) {
                             if (_selectedType == PaymentMethodType.paypal) {
-                              if (value == null || value.isEmpty) return 'El correo es obligatorio';
-                              if (!value.contains('@') || !value.contains('.')) return 'Email inválido';
+                              if (value == null || value.isEmpty) return AppLocalizations.of(context)!.paypalEmailRequired;
+                              if (!value.contains('@') || !value.contains('.')) return AppLocalizations.of(context)!.paypalEmailInvalid;
                             }
                             return null;
                           },
                         ),
                         const SizedBox(height: 12),
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 4),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Text(
-                            'Asegúrate de que sea tu correo principal de PayPal para evitar retrasos.',
-                            style: TextStyle(color: Colors.white38, fontSize: 11, fontStyle: FontStyle.italic),
+                            AppLocalizations.of(context)!.paypalEmailWarning,
+                            style: const TextStyle(color: Colors.white38, fontSize: 11, fontStyle: FontStyle.italic),
                           ),
                         ),
                       ],
@@ -283,7 +281,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                     Expanded(
                       child: TextButton(
                         onPressed: _isLoading ? null : () => Navigator.pop(context, false),
-                        child: const Text('CANCELAR', style: TextStyle(color: Colors.white54, fontWeight: FontWeight.bold, fontSize: 12)),
+                        child: Text(AppLocalizations.of(context)!.cancel.toUpperCase(), style: const TextStyle(color: Colors.white54, fontWeight: FontWeight.bold, fontSize: 12)),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -305,7 +303,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
                               height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
                             )
-                          : const Text('GUARDAR', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0)),
+                          : Text(AppLocalizations.of(context)!.save.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0)),
                       ),
                     ),
                   ],
@@ -325,10 +323,10 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.accentGold.withOpacity(0.1) : Colors.transparent,
+          color: isSelected ? AppTheme.accentGold.withValues(alpha: 0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? AppTheme.accentGold.withOpacity(0.5) : Colors.white12,
+            color: isSelected ? AppTheme.accentGold.withValues(alpha: 0.5) : Colors.white12,
           ),
         ),
         child: Column(
@@ -357,7 +355,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       decoration: BoxDecoration(
-        color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.05),
+        color: isDarkMode ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: isDarkMode ? Colors.white10 : Colors.black12),
       ),
@@ -384,7 +382,7 @@ class _AddPaymentMethodDialogState extends State<AddPaymentMethodDialog> {
       filled: true,
       fillColor: const Color(0xFF1C1C1E),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         borderRadius: BorderRadius.circular(10),
       ),
       focusedBorder: OutlineInputBorder(

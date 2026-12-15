@@ -3,6 +3,7 @@ import '../../../core/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../core/providers/payment_methods_config_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class PaymentMethodSelector extends StatefulWidget {
   final Function(String) onMethodSelected;
@@ -34,10 +35,10 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
     final allMethods = <_PaymentMethodUiSpec>[
       _PaymentMethodUiSpec(
         id: 'stripe',
-        name: 'Tarjeta de Credito / Debito',
+        name: AppLocalizations.of(context)?.creditDebitCard ?? 'Credit / Debit Card',
         icon: Icons.credit_card_rounded,
         color: AppTheme.accentGold,
-        description: 'Visa, Mastercard, Amex — pago en USD',
+        description: AppLocalizations.of(context)?.cardDescription ?? 'Visa, Mastercard, Amex — USD payment',
       ),
     ];
 
@@ -51,7 +52,7 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
       decoration: BoxDecoration(
         color: const Color(0xFF151517),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-        border: Border(top: BorderSide(color: AppTheme.accentGold.withOpacity(0.3))),
+        border: Border(top: BorderSide(color: AppTheme.accentGold.withValues(alpha: 0.3))),
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -70,8 +71,8 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Selecciona el Método de Pago',
+            Text(
+              AppLocalizations.of(context)?.selectPaymentMethod ?? 'Select Payment Method',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -103,7 +104,7 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
                   description: method.description,
                 );
                 yield const SizedBox(height: 12);
-              }).toList(),
+              }),
             
             const SizedBox(height: 32),
           ],
@@ -116,12 +117,12 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(
-        children: const [
-          Icon(Icons.info_outline, size: 48, color: Colors.white24),
-          SizedBox(height: 12),
+        children: [
+          const Icon(Icons.info_outline, size: 48, color: Colors.white24),
+          const SizedBox(height: 12),
           Text(
-            'No hay metodos de pago disponibles por ahora',
-            style: TextStyle(color: Colors.white60),
+            AppLocalizations.of(context)?.noPaymentMethods ?? 'No payment methods available right now',
+            style: const TextStyle(color: Colors.white60),
             textAlign: TextAlign.center,
           ),
         ],
@@ -149,17 +150,17 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               border: Border.all(
-                color: enabled ? color.withOpacity(0.3) : (isDarkMode ? Colors.white10 : Colors.black12),
+                color: enabled ? color.withValues(alpha: 0.3) : (isDarkMode ? Colors.white10 : Colors.black12),
               ),
               borderRadius: BorderRadius.circular(15),
-              color: enabled ? color.withOpacity(0.05) : Colors.transparent,
+              color: enabled ? color.withValues(alpha: 0.05) : Colors.transparent,
             ),
             child: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: enabled ? color.withOpacity(0.2) : Colors.white10,
+                    color: enabled ? color.withValues(alpha: 0.2) : Colors.white10,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(icon, color: enabled ? color : Colors.white24, size: 24),
@@ -189,7 +190,7 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
                   ),
                 ),
                 if (enabled)
-                  Icon(Icons.arrow_forward_ios, color: color.withOpacity(0.5), size: 16),
+                  Icon(Icons.arrow_forward_ios, color: color.withValues(alpha: 0.5), size: 16),
               ],
             ),
           ),

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 
 class MinigameCountdownOverlay extends StatefulWidget {
   final String instruction;
@@ -108,7 +108,7 @@ class _MinigameCountdownOverlayState extends State<MinigameCountdownOverlay>
       return widget.child;
     }
 
-    String displayText = _counter == 0 ? "¡YA!" : "$_counter";
+    String displayText = _counter == 0 ? AppLocalizations.of(context)!.go : "$_counter";
 
     return Material(
       color: Colors.transparent, // Background transparent to show the app background below
@@ -154,7 +154,7 @@ class _MinigameCountdownOverlayState extends State<MinigameCountdownOverlay>
                                 color: (_counter == 0
                                         ? AppTheme.successGreen
                                         : AppTheme.accentGold)
-                                    .withOpacity(0.5),
+                                    .withValues(alpha: 0.5),
                                 blurRadius: 30,
                               ),
                             ],
@@ -165,9 +165,9 @@ class _MinigameCountdownOverlayState extends State<MinigameCountdownOverlay>
                   },
                 ),
                 const SizedBox(height: 40),
-                const Text(
-                  "PREPÁRATE",
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.getReady,
+                  style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,

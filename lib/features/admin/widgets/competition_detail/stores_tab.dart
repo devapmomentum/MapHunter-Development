@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../game/models/event.dart';
 import '../../../mall/models/mall_store.dart';
 import '../../../mall/providers/store_provider.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class StoresTab extends StatelessWidget {
   final GameEvent event;
@@ -38,13 +39,13 @@ class StoresTab extends StatelessWidget {
 
               if (stores.isEmpty) {
                 return Center(
-                  child: Text("No hay tiendas registradas",
+                  child: Text(AppLocalizations.of(context)!.noStoresRegistered,
                       style: TextStyle(
                           color: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.5))),
+                              ?.withValues(alpha: 0.5))),
                 );
               }
 
@@ -60,7 +61,7 @@ class StoresTab extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                       side: BorderSide(
-                          color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                          color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                     ),
                     child: ListTile(
                       contentPadding:
@@ -69,7 +70,7 @@ class StoresTab extends StatelessWidget {
                         width: 56,
                         height: 56,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).dividerColor.withOpacity(0.05),
+                          color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(12),
                           image: (store.imageUrl.isNotEmpty &&
                                   store.imageUrl.startsWith('http'))
@@ -85,7 +86,7 @@ class StoresTab extends StatelessWidget {
                                     .textTheme
                                     .bodyMedium
                                     ?.color
-                                    ?.withOpacity(0.4),
+                                    ?.withValues(alpha: 0.4),
                                 size: 28)
                             : null,
                       ),
@@ -104,7 +105,7 @@ class StoresTab extends StatelessWidget {
                                       .textTheme
                                       .bodyMedium
                                       ?.color
-                                      ?.withOpacity(0.7),
+                                      ?.withValues(alpha: 0.7),
                                   fontSize: 13),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis),
@@ -117,11 +118,11 @@ class StoresTab extends StatelessWidget {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 10, vertical: 4),
                                       decoration: BoxDecoration(
-                                        color: AppTheme.lGoldAction.withOpacity(0.1),
+                                        color: AppTheme.lGoldAction.withValues(alpha: 0.1),
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
                                             color: AppTheme.lGoldAction
-                                                .withOpacity(0.2)),
+                                                .withValues(alpha: 0.2)),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
@@ -150,12 +151,12 @@ class StoresTab extends StatelessWidget {
                             IconButton(
                                 icon: const Icon(Icons.qr_code_rounded,
                                     color: AppTheme.lGoldAction),
-                                tooltip: "Ver QR",
+                                tooltip: AppLocalizations.of(context)!.viewQR,
                                 onPressed: () => onShowQR(
                                       store.qrCodeData,
-                                      "QR de Tienda",
+                                      AppLocalizations.of(context)!.storeQRLabel,
                                       store.name,
-                                      hint: "Escanear para entrar",
+                                      hint: AppLocalizations.of(context)!.scanToEnterHint,
                                     )),
                           IconButton(
                             icon: const Icon(Icons.edit_rounded,

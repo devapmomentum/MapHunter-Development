@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'loading_indicator.dart';
 
 class LoadingOverlay {
-  static void show(BuildContext context, {String message = 'Cargando...'}) {
+  static void show(BuildContext context, {String message = ''}) {
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) {
-        return WillPopScope(
-          onWillPop: () async => false,
+        return PopScope(
+          canPop: false,
           child: LoadingIndicator(message: message),
         );
       },

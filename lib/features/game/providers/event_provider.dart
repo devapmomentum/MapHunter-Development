@@ -1,9 +1,12 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/event.dart';
 import '../models/clue.dart';
 import '../../events/services/event_service.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
+import '../../../core/utils/realtime_channels.dart';
 
 class EventProvider with ChangeNotifier {
   final EventService _eventService;
@@ -15,6 +18,90 @@ class EventProvider with ChangeNotifier {
       : _eventService = eventService;
 
   List<GameEvent> get events => _events;
+
+  /// Devuelve el evento ya cargado en memoria por su id, o null.
+  GameEvent? getEventById(String? id) {
+    if (id == null) return null;
+    for (final e in _events) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
+  /// Busca y agrega (si no existe) una competencia PRIVADA por su PIN de acceso.
+  /// Devuelve el evento listo para unirse, o null si el PIN no es válido.
+  Future<GameEvent?> joinPrivateByPin(String pin) async {
+    final event = await _eventService.fetchEventByPin(pin);
+    if (event == null) return null;
+    final index = _events.indexWhere((e) => e.id == event.id);
+    if (index >= 0) {
+      _events[index] = event;
+    } else {
+      _events.add(event);
+    }
+    notifyListeners();
+    return event;
+  }
+
+  /// Inscribe al usuario autenticado como participante ACTIVO de una
+  /// competencia privada, SIN aprobación de administrador (modo self-service).
+  /// Devuelve true si quedó inscrito (o ya lo estaba).
+  ///
+  /// Lanza [Exception] con un mensaje legible si el backend rechaza la unión
+  /// (p. ej. competencia llena o finalizada).
+  Future<bool> joinPrivateEvent(String eventId) async {
+    final res = await Supabase.instance.client
+        .rpc('join_private_event', params: {'p_event_id': eventId});
+
+    final map = (res is Map) ? res : <String, dynamic>{};
+    if (map['success'] == true) return true;
+
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+    final error = map['error']?.toString() ?? 'UNKNOWN';
+    switch (error) {
+      case 'EVENT_FULL':
+        throw Exception(l10n.svcEventFull);
+      case 'EVENT_COMPLETED':
+        throw Exception(l10n.svcEventCompleted);
+      case 'EVENT_NOT_FOUND':
+        throw Exception(l10n.svcEventNotFound);
+      case 'AUTH_REQUIRED':
+        throw Exception(l10n.svcAuthRequiredJoin);
+      default:
+        throw Exception(l10n.svcCouldNotJoin);
+    }
+  }
+
+  /// Lista las competencias PRIVADAS a las que el usuario está unido.
+  /// Las finalizadas se devuelven solo durante 1 hora (para ver al ganador).
+  /// Cada elemento es el mapa crudo que retorna el RPC `get_my_private_competitions`.
+  Future<List<Map<String, dynamic>>> getMyPrivateCompetitions() async {
+    final res = await Supabase.instance.client
+        .rpc('get_my_private_competitions');
+    if (res is List) {
+      return res
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList();
+    }
+    return const [];
+  }
+
+  /// Garantiza que un evento esté cargado en memoria (para que HomeScreen pueda
+  /// resolverlo). Devuelve el evento, o null si ya no existe.
+  Future<GameEvent?> ensureEventLoaded(String eventId) async {
+    final cached = getEventById(eventId);
+    final fetched = await _eventService.fetchEventById(eventId);
+    if (fetched == null) return cached;
+    final index = _events.indexWhere((e) => e.id == eventId);
+    if (index >= 0) {
+      _events[index] = fetched;
+    } else {
+      _events.add(fetched);
+    }
+    notifyListeners();
+    return fetched;
+  }
 
   // Crear evento
   Future<String?> createEvent(GameEvent event, XFile? imageFile) async {
@@ -106,11 +193,40 @@ class EventProvider with ChangeNotifier {
     }
   }
 
-  /// Secure admin-only event start via RPC.
+  /// Secure event start via RPC.
   /// The ONLY way to transition an event from 'pending' to 'active'.
+  ///
+  /// El RPC `start_event` puede RECHAZAR el inicio devolviendo
+  /// `{success:false, error:...}` (p. ej. el creador no tiene suficientes
+  /// participantes frente a los ganadores configurados). Antes este resultado
+  /// se ignoraba y el cliente asumía que había iniciado; ahora lo validamos y
+  /// lanzamos una [Exception] con un mensaje legible para avisar al creador.
   Future<void> startEvent(String eventId) async {
     try {
-      await _eventService.startEvent(eventId);
+      final result = await _eventService.startEvent(eventId);
+
+      if (result['success'] != true) {
+        final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+        final error = result['error']?.toString() ?? 'UNKNOWN';
+        switch (error) {
+          case 'NOT_ENOUGH_PARTICIPANTS':
+            final participants = (result['participants'] as num?)?.toInt() ?? 0;
+            final winners = (result['winners'] as num?)?.toInt() ?? 1;
+            throw Exception(
+              l10n.svcNotEnoughParticipants(participants, winners + 1),
+            );
+          case 'NOT_OWNER':
+            throw Exception(l10n.svcOnlyOwnerStart);
+          case 'EVENT_NOT_FOUND':
+            throw Exception(l10n.svcEventNotFound);
+          case 'AUTH_REQUIRED':
+            throw Exception(l10n.svcAuthRequiredStart);
+          case 'NOT_ELIGIBLE':
+            throw Exception(l10n.svcNotEligibleStart);
+          default:
+            throw Exception(l10n.svcCouldNotStart);
+        }
+      }
 
       // Optimistic local update
       final index = _events.indexWhere((e) => e.id == eventId);
@@ -120,6 +236,24 @@ class EventProvider with ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Error starting event via RPC: $e');
+      rethrow;
+    }
+  }
+
+  /// Reemplaza TODAS las pistas de un evento por las indicadas (usado al editar
+  /// una competencia privada que aún no ha comenzado). Borra las existentes y
+  /// crea el nuevo lote. La RLS "Owners manage clues of their private events"
+  /// autoriza ambas operaciones al creador.
+  Future<void> replaceEventClues(
+      String eventId, List<Map<String, dynamic>> cluesData) async {
+    try {
+      final existing = await _eventService.fetchCluesForEvent(eventId);
+      for (final clue in existing) {
+        await _eventService.deleteClue(clue.id);
+      }
+      await _eventService.createCluesBatch(eventId, cluesData);
+    } catch (e) {
+      debugPrint('Error reemplazando pistas del evento: $e');
       rethrow;
     }
   }
@@ -138,6 +272,40 @@ class EventProvider with ChangeNotifier {
     } catch (e) {
       debugPrint('Error eliminando evento: $e');
       rethrow;
+    }
+  }
+
+  /// Elimina una competencia PRIVADA de la que el usuario es creador.
+  /// Valida la propiedad en el backend (RPC `delete_private_competition`) y
+  /// cascadea el borrado de jugadores, pistas, tienda, etc.
+  ///
+  /// Lanza [Exception] con un mensaje legible si el backend rechaza el borrado
+  /// (p. ej. no eres el creador).
+  Future<void> deletePrivateCompetition(String eventId) async {
+    final res = await Supabase.instance.client
+        .rpc('delete_private_competition', params: {'p_event_id': eventId});
+
+    final map = (res is Map) ? res : <String, dynamic>{};
+    if (map['success'] == true) {
+      final index = _events.indexWhere((e) => e.id == eventId);
+      if (index != -1) {
+        _events.removeAt(index);
+        notifyListeners();
+      }
+      return;
+    }
+
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+    final error = map['error']?.toString() ?? 'UNKNOWN';
+    switch (error) {
+      case 'NOT_OWNER':
+        throw Exception(l10n.svcOnlyOwnerDelete);
+      case 'NOT_PRIVATE':
+        throw Exception(l10n.svcCannotDeleteEvent);
+      case 'AUTH_REQUIRED':
+        throw Exception(l10n.svcAuthRequiredDelete);
+      default:
+        throw Exception(l10n.svcCouldNotDelete);
     }
   }
 
@@ -188,18 +356,6 @@ class EventProvider with ChangeNotifier {
     }
   }
 
-  /// @deprecated Use [safeResetEvent] instead.
-  Future<void> restartCompetition(String eventId) async {
-    try {
-      await _eventService.restartCompetition(eventId);
-      await fetchEvents();
-      notifyListeners();
-    } catch (e) {
-      debugPrint('Error al reiniciar competencia: $e');
-      rethrow;
-    }
-  }
-
   Future<void> deleteClue(String clueId) async {
     try {
       await _eventService.deleteClue(clueId);
@@ -233,7 +389,7 @@ class EventProvider with ChangeNotifier {
       }
     }
 
-    _eventsChannel?.unsubscribe();
+    removeRealtimeChannel(_eventsChannel);
     _eventsChannel = Supabase.instance.client
         .channel('event_status_changes:$eventId')
         .onPostgresChanges(
@@ -288,7 +444,7 @@ class EventProvider with ChangeNotifier {
 
   /// Cancela la suscripción Realtime activa.
   void unsubscribeFromEventUpdates() {
-    _eventsChannel?.unsubscribe();
+    removeRealtimeChannel(_eventsChannel);
     _eventsChannel = null;
     debugPrint('[EventProvider] 🛑 Unsubscribed from event Realtime updates');
   }

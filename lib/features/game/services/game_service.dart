@@ -1,9 +1,11 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/clue.dart';
 import '../models/power_effect.dart';
 import '../../../shared/models/player.dart';
 import '../../../core/security/security_guard.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
 
 class GameService {
   final SupabaseClient _supabase;
@@ -32,7 +34,8 @@ class GameService {
     }
     
     if (session == null || session.accessToken.isEmpty) {
-      throw const AuthException('Sesión expirada. Por favor, inicia sesión de nuevo.');
+      throw AuthException(
+          lookupAppLocalizations(Locale(globalLanguageCode)).svcSessionExpired);
     }
     
     return {
@@ -69,52 +72,16 @@ class GameService {
       debugPrint(
           '[LIVES_DEBUG] GameServiceRPC: lose_life params -> p_user_id: $userId, p_event_id: $eventId');
 
-      // 1. Intentar por RPC
       final response = await _supabase.rpc('lose_life', params: {
         'p_user_id': userId,
         'p_event_id': eventId,
-      }).timeout(const Duration(seconds: 10)).catchError((e) {
-        debugPrint(
-            '[LIVES_DEBUG] RPC Error caught: $e. Switching to Fallback.');
-        return null;
-      });
+      }).timeout(const Duration(seconds: 10));
 
-      if (response != null) {
-        debugPrint(
-            '[LIVES_DEBUG] GameServiceRPC: Success. Response: $response');
-        return response as int;
-      }
-
-      // 2. FALLBACK: Actualización Directa (Si RPC falla o da null)
-      debugPrint('[LIVES_DEBUG] Executing DIRECT UPDATE Fallback...');
-
-      // Obtener vidas actuales para calcular nuevo valor
-      final row = await _supabase
-          .from('game_players')
-          .select('lives')
-          .eq('user_id', userId)
-          .eq('event_id', eventId)
-          .single()
-          .timeout(const Duration(seconds: 10));
-
-      final int currentLives = row['lives'] as int;
-      final int newLives = currentLives > 0 ? currentLives - 1 : 0;
-
-      // Forzar update directo
-      await _supabase
-          .from('game_players')
-          .update({'lives': newLives})
-          .eq('user_id', userId)
-          .eq('event_id', eventId)
-          .timeout(const Duration(seconds: 10));
-
-      debugPrint('[LIVES_DEBUG] Direct Update Success. New Lives: $newLives');
-      return newLives;
+      debugPrint('[LIVES_DEBUG] GameServiceRPC: Success. Response: $response');
+      return response as int;
     } catch (e) {
-      debugPrint(
-          '[LIVES_DEBUG] CRITICAL ERROR deleting life (both RPC and Direct failed): $e');
-      // No rethrow, try to return something sensible or let provider handle it
-      return 0; 
+      debugPrint('[LIVES_DEBUG] lose_life RPC failed, reading server lives: $e');
+      return await fetchLives(eventId, userId) ?? 0;
     }
   }
 
@@ -228,7 +195,7 @@ class GameService {
       Map<String, Map<String, dynamic>> profilesMap = {};
       if (userIds.isNotEmpty) {
         final List<dynamic> profilesData = await _supabase
-            .from('profiles')
+            .from('profiles_public')
             .select('id, avatar_id, avatar_url, name')
             .inFilter('id', userIds);
 
@@ -367,7 +334,8 @@ class GameService {
           method: HttpMethod.post);
 
       if (response.status != 200) {
-        throw Exception('Failed to start game: ${response.status}');
+        throw Exception(lookupAppLocalizations(Locale(globalLanguageCode))
+            .svcFailedToStartGame(response.status.toString()));
       }
     } catch (e) {
       debugPrint('Error starting game: $e');
@@ -695,19 +663,24 @@ class GameService {
   }
 
   /// Obtiene los datos del minijuego verdadero/falso desde Supabase.
-  Future<List<Map<String, dynamic>>> fetchMinigameTrueFalse() async {
+  Future<List<Map<String, dynamic>>> fetchMinigameTrueFalse(String locale) async {
     try {
       final List<dynamic> response = await _supabase
           .from('minigame_true_false')
-          .select('statement, is_true, correction');
+          .select('statement, statement_en, is_true, correction, correction_en');
 
-      return response
-          .map((e) => {
-                'statement': e['statement'].toString(),
-                'isTrue': e['is_true'] as bool,
-                'correction': e['correction']?.toString() ?? '',
-              })
-          .toList();
+      return response.map((e) {
+        final useEn = locale == 'en' &&
+            e['statement_en'] != null &&
+            (e['statement_en'] as String).isNotEmpty;
+        return {
+          'statement': useEn ? e['statement_en'] : e['statement'],
+          'isTrue': e['is_true'] as bool,
+          'correction': useEn
+              ? (e['correction_en']?.toString() ?? '')
+              : (e['correction']?.toString() ?? ''),
+        };
+      }).toList();
     } catch (e) {
       debugPrint('GameService: Error fetching minigame true/false: $e');
       return [];
@@ -715,19 +688,24 @@ class GameService {
   }
 
   /// Obtiene los datos del minijuego de orden cronológico desde Supabase.
-  Future<List<Map<String, dynamic>>> fetchMinigameChronologicalOrder() async {
+  Future<List<Map<String, dynamic>>> fetchMinigameChronologicalOrder(String locale) async {
     try {
       final List<dynamic> response = await _supabase
           .from('minigame_chronological_order')
-          .select('event_name, year, description');
+          .select('event_name, event_name_en, year, description, description_en');
 
-      return response
-          .map((e) => {
-                'eventName': e['event_name'].toString(),
-                'year': e['year'] as int,
-                'description': e['description']?.toString() ?? '',
-              })
-          .toList();
+      return response.map((e) {
+        final useEn = locale == 'en' &&
+            e['event_name_en'] != null &&
+            (e['event_name_en'] as String).isNotEmpty;
+        return {
+          'eventName': useEn ? e['event_name_en'] : e['event_name'],
+          'year': e['year'] as int,
+          'description': useEn
+              ? (e['description_en']?.toString() ?? '')
+              : (e['description']?.toString() ?? ''),
+        };
+      }).toList();
     } catch (e) {
       debugPrint('GameService: Error fetching minigame chronological order: $e');
       return [];
@@ -735,18 +713,22 @@ class GameService {
   }
 
   /// Obtiene los datos del minijuego de adivina la película desde Supabase.
-  Future<List<Map<String, dynamic>>> fetchMinigameEmojiMovies() async {
+  Future<List<Map<String, dynamic>>> fetchMinigameEmojiMovies(String locale) async {
     try {
       final List<dynamic> response = await _supabase
           .from('minigame_emoji_movies')
-          .select('emojis, valid_answers');
+          .select('emojis, valid_answers, valid_answers_en');
 
-      return response
-          .map((e) => {
-                'emojis': e['emojis'].toString(),
-                'validAnswers': List<String>.from(e['valid_answers'] as List),
-              })
-          .toList();
+      return response.map((e) {
+        final enAnswers = e['valid_answers_en'] as List?;
+        final useEn = locale == 'en' && enAnswers != null && enAnswers.isNotEmpty;
+        return {
+          'emojis': e['emojis'].toString(),
+          'validAnswers': useEn
+              ? List<String>.from(enAnswers)
+              : List<String>.from(e['valid_answers'] as List),
+        };
+      }).toList();
     } catch (e) {
       debugPrint('GameService: Error fetching minigame emoji movies: $e');
       return [];
@@ -789,7 +771,7 @@ class GameService {
 
       // 2. Get name from profiles
       final profile = await _supabase
-          .from('profiles')
+          .from('profiles_public')
           .select('name')
           .eq('id', userId)
           .maybeSingle();

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/services/app_config_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/providers/player_provider.dart';
-import '../providers/payment_method_provider.dart';
 import 'add_withdrawal_method_dialog.dart';
 
 /// Modal widget for manual Pago Móvil payment validation.
@@ -148,7 +148,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
 
   Future<void> _validate() async {
     if (!_useCedulaMode && (_selectedPhone == null || _selectedPhone!.isEmpty)) {
-      setState(() => _errorMessage = 'Selecciona un pago móvil');
+      setState(() => _errorMessage = AppLocalizations.of(context)!.selectAPagoMovil);
       return;
     }
     if (!_formKey.currentState!.validate()) return;
@@ -168,7 +168,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
         if (cedula == null || cedula.isEmpty) {
           setState(() {
             _isValidating = false;
-            _errorMessage = 'No tienes cédula registrada en tu perfil.';
+            _errorMessage = AppLocalizations.of(context)!.noCedulaInProfile;
           });
           return;
         }
@@ -206,8 +206,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
         // CASO C: Pago encontrado pero no procesado aún por la pasarela
         setState(() {
           _errorMessage = null;
-          _infoMessage = message ??
-              'Pago encontrado pero aún no procesado. Intenta de nuevo en unos minutos.';
+          _infoMessage = message ?? AppLocalizations.of(context)!.paymentFoundNotProcessed;
         });
         return;
       }
@@ -217,11 +216,9 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
         setState(() {
           _infoMessage = null;
           if (orderStatus == 'partially_paid') {
-            _errorMessage = message ??
-                'El monto pagado es menor al requerido. La orden no fue completada.';
+            _errorMessage = message ?? AppLocalizations.of(context)!.amountLessThenRequired;
           } else {
-            _errorMessage = message ??
-                'Este pago ya fue procesado anteriormente. Usa otra referencia.';
+            _errorMessage = message ?? AppLocalizations.of(context)!.paymentAlreadyProcessed;
           }
         });
         return;
@@ -230,14 +227,13 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
       // CASO B: Pago no encontrado → mostrar opción de reintentar con cédula
       setState(() {
         _infoMessage = null;
-        _errorMessage = message ??
-            'No se encontró un pago con esos datos. Verifica la referencia y el teléfono.';
+        _errorMessage = message ?? AppLocalizations.of(context)!.paymentNotFound;
         if (!_showCedulaOption) _showCedulaOption = true;
       });
     } on FunctionException catch (e) {
       if (!mounted) return;
       final details = e.details;
-      String msg = 'Error al validar el pago';
+      String msg = AppLocalizations.of(context)!.validationError;
       if (details is Map) {
         msg = (details['error'] ?? details['message'] ?? msg).toString();
       }
@@ -249,7 +245,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
       if (!mounted) return;
       setState(() {
         _infoMessage = null;
-        _errorMessage = 'Error de conexión: $e';
+        _errorMessage = '${AppLocalizations.of(context)!.connectionError}: $e';
       });
     } finally {
       if (mounted) setState(() => _isValidating = false);
@@ -261,10 +257,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: AppTheme.accentGold.withOpacity(0.1),
+        color: AppTheme.accentGold.withValues(alpha: 0.1),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
         border: Border.all(
-          color: AppTheme.accentGold.withOpacity(0.2),
+          color: AppTheme.accentGold.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -274,7 +270,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
           color: const Color(0xFF151517),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           border: Border.all(
-            color: AppTheme.accentGold.withOpacity(0.5),
+            color: AppTheme.accentGold.withValues(alpha: 0.5),
             width: 1.5,
           ),
         ),
@@ -304,9 +300,9 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                     Icon(Icons.phone_android,
                         color: AppTheme.accentGold, size: 22),
                     const SizedBox(width: 12),
-                    const Text(
-                      'Validar Pago Móvil',
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.validatePagoMovil,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                         fontSize: 18,
@@ -322,10 +318,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                     decoration: BoxDecoration(
-                      color: AppTheme.accentGold.withOpacity(0.08),
+                      color: AppTheme.accentGold.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: AppTheme.accentGold.withOpacity(0.4),
+                        color: AppTheme.accentGold.withValues(alpha: 0.4),
                         width: 1.2,
                       ),
                     ),
@@ -335,7 +331,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                         Icon(Icons.payments_outlined, color: AppTheme.accentGold, size: 20),
                         const SizedBox(width: 8),
                         Text(
-                          'Monto: ${widget.amountVes!.toStringAsFixed(2)} Bs',
+                          '${AppLocalizations.of(context)!.amountLabel}: ${widget.amountVes!.toStringAsFixed(2)} ${AppLocalizations.of(context)!.bsUnit}',
                           style: TextStyle(
                             color: AppTheme.accentGold,
                             fontSize: 16,
@@ -353,18 +349,18 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.04),
+                      color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.12),
+                        color: Colors.white.withValues(alpha: 0.12),
                         width: 1,
                       ),
                     ),
                     child: Column(
                       children: [
-                        const Text(
-                          'DATOS DEL DESTINATARIO',
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.recipientDataTitle,
+                          style: const TextStyle(
                             color: Colors.white54,
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -375,14 +371,14 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                         if (_recipientBanco.isNotEmpty)
                           _buildRecipientRow(
                             Icons.account_balance_rounded,
-                            'Banco',
-                            _bankNames[_recipientBanco] ?? 'Banco $_recipientBanco',
+                            AppLocalizations.of(context)!.bankLabel,
+                            _bankNames[_recipientBanco] ?? '${AppLocalizations.of(context)!.bankPrefix} $_recipientBanco',
                           ),
                         if (_recipientCedula.isNotEmpty) ...[
                           const SizedBox(height: 8),
                           _buildRecipientRow(
                             Icons.badge_outlined,
-                            'Cédula',
+                            AppLocalizations.of(context)!.cedulaLabel,
                             'V$_recipientCedula',
                           ),
                         ],
@@ -390,7 +386,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                           const SizedBox(height: 8),
                           _buildRecipientRow(
                             Icons.phone_rounded,
-                            'Teléfono',
+                            AppLocalizations.of(context)!.phoneLabel,
                             _recipientTelefono,
                           ),
                         ],
@@ -402,7 +398,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                               final montoStr = widget.amountVes != null
                                   ? widget.amountVes!.toStringAsFixed(2)
                                   : '---';
-                              final copyText = '$_recipientBanco\nV$_recipientCedula\n$_recipientTelefono\n$montoStr Bs';
+                              final copyText = '$_recipientBanco\nV$_recipientCedula\n$_recipientTelefono\n$montoStr ${AppLocalizations.of(context)!.bsUnit}';
                               Clipboard.setData(ClipboardData(text: copyText));
                               setState(() => _dataCopied = true);
                               Future.delayed(const Duration(seconds: 2), () {
@@ -415,7 +411,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                               color: _dataCopied ? AppTheme.successGreen : AppTheme.accentGold,
                             ),
                             label: Text(
-                              _dataCopied ? 'Copiado' : 'Copiar datos',
+                              _dataCopied ? AppLocalizations.of(context)!.dataCopiedLabel : AppLocalizations.of(context)!.copyData,
                               style: TextStyle(
                                 color: _dataCopied ? AppTheme.successGreen : AppTheme.accentGold,
                                 fontWeight: FontWeight.w600,
@@ -424,7 +420,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                             ),
                             style: OutlinedButton.styleFrom(
                               side: BorderSide(
-                                color: (_dataCopied ? AppTheme.successGreen : AppTheme.accentGold).withOpacity(0.5),
+                                color: (_dataCopied ? AppTheme.successGreen : AppTheme.accentGold).withValues(alpha: 0.5),
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
@@ -453,16 +449,16 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   ],
                   style: const TextStyle(color: Colors.white),
                   decoration: _inputDecoration(
-                    label: 'Últimos 4 dígitos de la referencia',
+                    label: AppLocalizations.of(context)!.last4DigitsReference,
                     hint: '1234',
                     icon: Icons.receipt_long,
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Ingresa los últimos 4 dígitos';
+                      return AppLocalizations.of(context)!.enterLast4Digits;
                     }
                     if (value.length < 4) {
-                      return 'Debes ingresar 4 dígitos';
+                      return AppLocalizations.of(context)!.mustEnter4Digits;
                     }
                     return null;
                   },
@@ -477,13 +473,13 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                       decoration: BoxDecoration(
                         color: _useCedulaMode
-                            ? AppTheme.accentGold.withOpacity(0.1)
-                            : Colors.orange.withOpacity(0.06),
+                            ? AppTheme.accentGold.withValues(alpha: 0.1)
+                            : Colors.orange.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: _useCedulaMode
-                              ? AppTheme.accentGold.withOpacity(0.5)
-                              : Colors.orange.withOpacity(0.3),
+                              ? AppTheme.accentGold.withValues(alpha: 0.5)
+                              : Colors.orange.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
@@ -500,7 +496,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              'Validar con cédula',
+                              AppLocalizations.of(context)!.validateWithCedula,
                               style: TextStyle(
                                 color: _useCedulaMode
                                     ? AppTheme.accentGold
@@ -532,10 +528,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.amber.withOpacity(0.1),
+                      color: Colors.amber.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: Colors.amber.withOpacity(0.4),
+                        color: Colors.amber.withValues(alpha: 0.4),
                       ),
                     ),
                     child: Row(
@@ -563,10 +559,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppTheme.dangerRed.withOpacity(0.1),
+                      color: AppTheme.dangerRed.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: AppTheme.dangerRed.withOpacity(0.4),
+                        color: AppTheme.dangerRed.withValues(alpha: 0.4),
                       ),
                     ),
                     child: Row(
@@ -596,9 +592,9 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                       child: TextButton(
                         onPressed:
                             _isValidating ? null : () => Navigator.pop(context, false),
-                        child: const Text(
-                          'Cancelar',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.cancel,
+                          style: const TextStyle(
                             color: Colors.white54,
                             fontWeight: FontWeight.bold,
                           ),
@@ -631,9 +627,9 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                                   color: Colors.black,
                                 ),
                               )
-                            : const Text(
-                                'Validar Pago',
-                                style: TextStyle(
+                            : Text(
+                                AppLocalizations.of(context)!.validatePayment,
+                                style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 15,
                                 ),
@@ -663,9 +659,9 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'PAGO MÓVIL EMISOR',
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.pagoMovilIssuer,
+              style: const TextStyle(
                 color: Colors.white54,
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -681,7 +677,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                       color: AppTheme.accentGold, size: 16),
                   const SizedBox(width: 4),
                   Text(
-                    'Añadir nuevo',
+                    AppLocalizations.of(context)!.addNew,
                     style: TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 12,
@@ -714,10 +710,10 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.03),
+                color: Colors.white.withValues(alpha: 0.03),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppTheme.accentGold.withOpacity(0.3),
+                  color: AppTheme.accentGold.withValues(alpha: 0.3),
                   style: BorderStyle.solid,
                 ),
               ),
@@ -726,14 +722,14 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                   Icon(Icons.account_balance_outlined,
                       size: 32, color: Colors.white24),
                   const SizedBox(height: 8),
-                  const Text(
-                    'No tienes pago móvil registrado',
-                    style: TextStyle(color: Colors.white54, fontSize: 13),
+                  Text(
+                    AppLocalizations.of(context)!.noPagoMovilRegistered,
+                    style: const TextStyle(color: Colors.white54, fontSize: 13),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Toca para añadir uno',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.tapToAddOne,
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -749,7 +745,7 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
             final isSelected = _selectedMethodId == methodId;
             final bankCode = method['bank_code'] ?? '???';
             final phone = method['phone_number'] ?? '???';
-            final bankName = _bankNames[bankCode] ?? 'Banco $bankCode';
+            final bankName = _bankNames[bankCode] ?? '${AppLocalizations.of(context)!.bankPrefix} $bankCode';
 
             return Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -767,13 +763,13 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                       const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppTheme.accentGold.withOpacity(0.1)
-                        : Colors.white.withOpacity(0.03),
+                        ? AppTheme.accentGold.withValues(alpha: 0.1)
+                        : Colors.white.withValues(alpha: 0.03),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isSelected
                           ? AppTheme.accentGold
-                          : Colors.white.withOpacity(0.1),
+                          : Colors.white.withValues(alpha: 0.1),
                       width: isSelected ? 1.5 : 1,
                     ),
                   ),
@@ -784,8 +780,8 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
                         height: 36,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AppTheme.accentGold.withOpacity(0.15)
-                              : Colors.white.withOpacity(0.05),
+                              ? AppTheme.accentGold.withValues(alpha: 0.15)
+                              : Colors.white.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Icon(
@@ -857,18 +853,18 @@ class _PaymentValidationWidgetState extends State<PaymentValidationWidget> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      prefixIcon: Icon(icon, color: AppTheme.accentGold.withOpacity(0.7)),
-      labelStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
-      hintStyle: TextStyle(color: Colors.white.withOpacity(0.2)),
+      prefixIcon: Icon(icon, color: AppTheme.accentGold.withValues(alpha: 0.7)),
+      labelStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+      hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.2)),
       filled: true,
       fillColor: const Color(0xFF1A1A1D),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),

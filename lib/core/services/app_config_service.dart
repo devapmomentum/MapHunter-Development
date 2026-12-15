@@ -89,6 +89,79 @@ class AppConfigService {
     }
   }
 
+  // ===========================================================================
+  // MODO COMPETENCIA PRIVADA
+  // Clave en app_config: 'private_competition_config'
+  //   { "max_clues_allowed": int, "default_allowed_minigames": [string] }
+  // ===========================================================================
+
+  static const List<String> _fallbackAllowedMinigames = [
+    'slidingPuzzle',
+    'ticTacToe',
+    'emojiMovie',
+  ];
+
+  Future<Map<String, dynamic>?> _getPrivateCompetitionConfig() async {
+    try {
+      final response = await _supabase
+          .from('app_config')
+          .select('value')
+          .eq('key', 'private_competition_config')
+          .maybeSingle();
+      if (response != null && response['value'] is Map) {
+        return Map<String, dynamic>.from(response['value'] as Map);
+      }
+    } catch (e) {
+      debugPrint('[AppConfigService] Error fetching private config: $e');
+    }
+    return null;
+  }
+
+  /// Límite máximo de pistas permitido para competencias privadas.
+  /// Lo define el administrador. Fallback: 20.
+  Future<int> getMaxCluesAllowed() async {
+    final config = await _getPrivateCompetitionConfig();
+    final value = config?['max_clues_allowed'];
+    if (value is num) return value.toInt();
+    return 20;
+  }
+
+  /// Set de minijuegos permitido por defecto al crear un torneo privado.
+  Future<List<String>> getDefaultAllowedMinigames() async {
+    final config = await _getPrivateCompetitionConfig();
+    final value = config?['default_allowed_minigames'];
+    if (value is List && value.isNotEmpty) {
+      return value.map((e) => e.toString()).toList();
+    }
+    return _fallbackAllowedMinigames;
+  }
+
+  /// Actualiza la configuración del modo privado (solo admin, vía RLS).
+  Future<bool> updatePrivateCompetitionConfig({
+    int? maxCluesAllowed,
+    List<String>? defaultAllowedMinigames,
+  }) async {
+    try {
+      final current = await _getPrivateCompetitionConfig() ?? {};
+      final newValue = {
+        'max_clues_allowed':
+            maxCluesAllowed ?? current['max_clues_allowed'] ?? 20,
+        'default_allowed_minigames': defaultAllowedMinigames ??
+            current['default_allowed_minigames'] ??
+            _fallbackAllowedMinigames,
+      };
+      await _supabase.from('app_config').update({
+        'value': newValue,
+        'updated_at': DateTime.now().toIso8601String(),
+        'updated_by': _supabase.auth.currentUser?.id,
+      }).eq('key', 'private_competition_config');
+      return true;
+    } catch (e) {
+      debugPrint('[AppConfigService] Error updating private config: $e');
+      return false;
+    }
+  }
+
   /// Fetches the gateway fee percentage for visual display.
   /// Returns the fee as a double (e.g., 3.0 for 3%), or 0.0 as fallback.
   Future<double> getGatewayFeePercentage() async {
@@ -498,7 +571,7 @@ class AppConfigService {
         'updated_at': DateTime.now().toIso8601String(),
         'updated_by': userId,
       }, onConflict: 'key');
-      debugPrint('[AppConfigService] pago_movil_recipient updated: $data');
+      debugPrint('[AppConfigService] pago_movil_recipient updated');
       return true;
     } catch (e) {
       debugPrint('[AppConfigService] Error updating pago_movil_recipient: $e');

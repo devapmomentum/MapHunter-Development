@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
+import '../providers/event_provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../models/clue.dart';
 import 'dart:async';
 import '../widgets/race_track_widget.dart';
 import '../../../shared/widgets/sabotage_overlay.dart';
 import '../../../shared/models/player.dart'; // Import Player model
 import '../providers/connectivity_provider.dart';
-import 'package:flutter/foundation.dart' show kDebugMode; // NEW IMPORT
 
 // --- Imports de Minijuegos Existentes ---
 import '../widgets/minigames/sliding_puzzle_minigame.dart';
@@ -45,7 +46,6 @@ import 'scenarios_screen.dart';
 import '../../game/providers/game_request_provider.dart';
 
 // --- Import del Servicio de Penalización ---
-import '../../mall/screens/mall_screen.dart';
 import '../utils/minigame_logic_helper.dart';
 import 'winner_celebration_screen.dart';
 import '../widgets/animated_lives_widget.dart';
@@ -53,7 +53,6 @@ import '../widgets/loss_flash_overlay.dart';
 import '../widgets/success_celebration_dialog.dart';
 import '../../../shared/widgets/time_stamp_animation.dart';
 
-import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../widgets/no_lives_widget.dart';
 import 'waiting_room_screen.dart'; // NEW IMPORT
@@ -62,7 +61,10 @@ import '../../../shared/widgets/master_tutorial_content.dart';
 import '../providers/game_flow_provider.dart';
 import '../../../core/services/app_config_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../l10n/app_localizations.dart';
 import '../utils/practice_mode_resolver.dart';
+
+const Duration clueCompletionTimeout = Duration(seconds: 15);
 
 class PuzzleScreen extends StatefulWidget {
   final Clue clue;
@@ -82,7 +84,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   // PenaltyService removed as requested
   bool _legalExit = false;
   bool _isNavigatingToWinner = false; // Flag to prevent double navigation
-  bool _showBriefing = false; // Deshabilitado como se solicitó
   Timer?
       _raceStatusPollingTimer; // Fallback: polling de recuperación si Realtime falla
 
@@ -105,10 +106,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     'medium': 8,
     'hard': 12,
   };
-  static const String _minigameCooldownKey =
-      'minigame_cooldown_until_ms';
-  static const int _minCooldownSeconds = 5;
-  static const int _maxCooldownSeconds = 30;
 
   @override
   void initState() {
@@ -194,7 +191,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         return _minDurationByDifficulty['hard'] ??
             _minDurationDefaults['hard']!;
     }
-    return 8;
   }
 
   Future<void> _loadMinigameMinDurationConfig() async {
@@ -228,8 +224,57 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       return;
     }
 
+    // --- BLOQUEO DE MINIJUEGO NO PERMITIDO (Competencia Privada) ---
+    // Defensa en UI: si el evento activo es privado y este minijuego no está en
+    // su allowed_minigames, no se inicia la sesión bajo ninguna circunstancia.
+    // (La BD también lo impide vía trigger en `clues`.)
+    final activeEventId = context.read<GameProvider>().currentEventId;
+    final activeEvent =
+        context.read<EventProvider>().getEventById(activeEventId);
+    if (activeEvent != null &&
+        !activeEvent.isMinigameAllowed(widget.clue.puzzleType.dbValue)) {
+      setState(() {
+        _isActive = false;
+        _sessionReady = false;
+      });
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: const Color(0xFF1A1A1D),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
+          ),
+          title: Row(
+            children: [
+              const Icon(Icons.lock, color: AppTheme.dangerRed),
+              const SizedBox(width: 8),
+              Text(AppLocalizations.of(ctx)!.minigameLockedTitle,
+                  style: const TextStyle(
+                      color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
+            ],
+          ),
+          content: Text(
+            AppLocalizations.of(ctx)!.minigameNotEnabledInPrivateCompetition,
+            style: const TextStyle(color: Colors.white70),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                if (mounted) Navigator.of(context).pop();
+              },
+              child: Text(AppLocalizations.of(ctx)!.understoodSentenceCase),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
     if (!_minDurationConfigLoaded) {
       await _loadMinigameMinDurationConfig();
+      if (!mounted) return;
     }
 
     final gameProvider = context.read<GameProvider>();
@@ -260,16 +305,16 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               borderRadius: BorderRadius.circular(16),
               side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
             ),
-            title: const Text(
-              'Cuenta Bloqueada',
+            title: Text(
+              AppLocalizations.of(context)!.accountBlocked,
               style: TextStyle(
                 color: AppTheme.dangerRed,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content: const Text(
-              'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.',
-              style: TextStyle(color: Colors.white70),
+            content: Text(
+              AppLocalizations.of(context)!.accountBlockedMsg,
+              style: const TextStyle(color: Colors.white70),
             ),
             actions: [
               if (player?.role == 'admin')
@@ -283,14 +328,14 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                       debugPrint('Error removiendo ban: $e');
                     }
                   },
-                  child: const Text('REMOVER BAN (ADMIN)', style: TextStyle(color: Colors.white)),
+                  child: Text(AppLocalizations.of(context)!.removeBanAdmin, style: const TextStyle(color: Colors.white)),
                 ),
               TextButton(
                 onPressed: () {
                   Navigator.of(ctx).pop();
                   if (mounted) Navigator.of(context).pop();
                 },
-                child: const Text('ENTENDIDO', style: TextStyle(color: AppTheme.dangerRed)),
+                child: Text(AppLocalizations.of(context)!.understood, style: const TextStyle(color: AppTheme.dangerRed)),
               ),
             ],
           ),
@@ -301,15 +346,15 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           barrierDismissible: false,
           builder: (ctx) => AlertDialog(
             backgroundColor: const Color(0xFF1A1A1D),
-            title: const Text('Error del Servidor', style: TextStyle(color: AppTheme.dangerRed)),
-            content: Text('No pudimos iniciar el minijuego. Código: $serverError', style: const TextStyle(color: Colors.white70)),
+            title: Text(AppLocalizations.of(context)!.serverError, style: const TextStyle(color: AppTheme.dangerRed)),
+            content: Text(AppLocalizations.of(context)!.couldNotStartMinigame(serverError.toString()), style: const TextStyle(color: Colors.white70)),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.of(ctx).pop();
                   if (mounted) Navigator.of(context).pop();
                 },
-                child: const Text('ENTENDIDO', style: TextStyle(color: Colors.white)),
+                child: Text(AppLocalizations.of(context)!.understood, style: const TextStyle(color: Colors.white)),
               ),
             ],
           ),
@@ -338,7 +383,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     final prefs = await SharedPreferences.getInstance();
     final hasSeen = prefs.getBool('has_seen_tutorial_PUZZLE') ?? false;
-    if (hasSeen) return;
+    if (hasSeen || !mounted) return;
 
     // 3. No mostrar si está congelado (evitar que aparezca 'detrás' del overlay de congelado)
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
@@ -352,6 +397,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     // Add a transition delay before showing the tutorial
     await Future.delayed(const Duration(milliseconds: 500)); // Transition delay
+    if (!mounted) return;
 
     final steps = MasterTutorialContent.getStepsForSection('PUZZLE', context);
     if (steps.isEmpty) return;
@@ -497,10 +543,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.cardBg,
-        title: const Text('⛔ Acceso Denegado',
-            style: TextStyle(color: AppTheme.dangerRed)),
-        content: const Text(
-          'Has sido baneado de esta competencia por un administrador.',
+        title: Text(AppLocalizations.of(context)!.accessDenied,
+            style: const TextStyle(color: AppTheme.dangerRed)),
+        content: Text(
+          AppLocalizations.of(context)!.bannedFromCompetition,
           style: TextStyle(color: Colors.white),
         ),
         actions: [
@@ -511,7 +557,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     MaterialPageRoute(builder: (_) => ScenariosScreen()),
                     (route) => false);
               },
-              child: const Text('Entendido'))
+              child: Text(AppLocalizations.of(context)!.understood))
         ],
       ),
     );
@@ -524,6 +570,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     if (playerProvider.currentPlayer != null) {
       await playerProvider.refreshProfile(eventId: _gameProvider.currentEventId);
     }
+    if (!mounted) return;
 
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
 
@@ -608,7 +655,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     setState(() => _isSuccessFlowActive = true);
 
     if (widget.isPractice) {
-      debugPrint('[Practice] 🏆 Minigame completed successfully!');
+      debugPrint('[Practice] Minigame completed successfully!');
       _showSuccessDialog(context, clue, isPractice: true);
       return;
     }
@@ -782,8 +829,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         gameWidget =
             TrueFalseWrapper(clue: widget.clue, onSuccess: _handleSuccess);
         break;
-      default:
-        gameWidget = const Center(child: Text("Minijuego no implementado"));
     }
 
     // WRAPPER DE SEGURIDAD: Evitar salir sin penalización
@@ -791,7 +836,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       isPractice: widget.isPractice,
       child: PopScope(
         canPop: _legalExit || isSpectator || widget.isPractice,
-        onPopInvoked: (didPop) async {
+        onPopInvokedWithResult: (didPop, result) async {
           if (didPop || _legalExit || isSpectator || widget.isPractice) return;
   
           // Si intenta salir con Back, mostramos el diálogo de rendición (que cobra vida)
@@ -808,7 +853,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               if (isSpectator)
                 Positioned.fill(
                   child: Container(
-                    color: Colors.black.withOpacity(0.1), // Sutil oscurecimiento
+                    color: Colors.black.withValues(alpha: 0.1), // Sutil oscurecimiento
                   ),
                 ),
               if (widget.isPractice)
@@ -830,24 +875,24 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: AppTheme.accentGold.withOpacity(0.9),
+              color: AppTheme.accentGold.withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.accentGold.withOpacity(0.3),
+                  color: AppTheme.accentGold.withValues(alpha: 0.3),
                   blurRadius: 10,
                   spreadRadius: 2,
                 )
               ],
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.terminal, color: Colors.black, size: 18),
-                SizedBox(width: 8),
+                const Icon(Icons.terminal, color: Colors.black, size: 18),
+                const SizedBox(width: 8),
                 Text(
-                  "MODO ENTRENAMIENTO",
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.trainingMode,
+                  style: const TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.w900,
                     fontSize: 12,
@@ -881,7 +926,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
     context: context,
     builder: (context) => AlertDialog(
       backgroundColor: AppTheme.cardBg,
-      title: const Text('Cambiar Pista', style: TextStyle(color: Colors.white)),
+      title: Text(AppLocalizations.of(context)!.changeClue, style: const TextStyle(color: Colors.white)),
       content: SizedBox(
         width: double.maxFinite,
         child: ListView.builder(
@@ -899,7 +944,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
                     : AppTheme.accentGold,
               ),
               title: Text(
-                clue.title,
+                clue.getLocalizedTitle(Localizations.localeOf(context).languageCode),
                 style: TextStyle(
                   color: isCurrentClue ? AppTheme.secondaryPink : Colors.white,
                   fontWeight:
@@ -907,7 +952,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
                 ),
               ),
               subtitle: Text(
-                clue.hint.isNotEmpty ? clue.hint : clue.title,
+                clue.hint.isNotEmpty ? clue.hint : clue.getLocalizedTitle(Localizations.localeOf(context).languageCode),
                 style: const TextStyle(color: Colors.white70, fontSize: 11),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -927,7 +972,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
                       // Navigate to new puzzle screen
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        SmoothPageRoute(
                           builder: (context) => PuzzleScreen(clue: clue),
                         ),
                       );
@@ -939,7 +984,7 @@ void showClueSelector(BuildContext context, Clue currentClue) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancelar'),
+          child: Text(AppLocalizations.of(context)!.cancel),
         ),
       ],
     ),
@@ -972,10 +1017,10 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
       child: Container(
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
-          color: AppTheme.dangerRed.withOpacity(0.15),
+          color: AppTheme.dangerRed.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: AppTheme.dangerRed.withOpacity(0.4),
+            color: AppTheme.dangerRed.withValues(alpha: 0.4),
             width: 1,
           ),
         ),
@@ -985,7 +1030,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
             color: const Color(0xFF1A1A1D),
             borderRadius: BorderRadius.circular(21),
             border: Border.all(
-              color: AppTheme.dangerRed.withOpacity(0.7),
+              color: AppTheme.dangerRed.withValues(alpha: 0.7),
               width: 1.5,
             ),
           ),
@@ -998,15 +1043,15 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                   shape: BoxShape.circle,
                   border: Border.all(color: AppTheme.dangerRed, width: 2.5),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.flag_rounded,
                   color: AppTheme.dangerRed,
                   size: 36,
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
-                '¿RENDIRSE?',
+              Text(
+                AppLocalizations.of(context)!.surrenderTitle,
                 style: TextStyle(
                   color: AppTheme.dangerRed,
                   fontSize: 18,
@@ -1017,10 +1062,10 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
               ),
               const SizedBox(height: 14),
               Text(
-                '¡Lástima! Si te rindes, NO podrás desbloquear la siguiente pista porque no resolviste este desafío.',
+                AppLocalizations.of(context)!.surrenderDesc,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 14,
                   height: 1.4,
                 ),
@@ -1038,9 +1083,9 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
                       child: Text(
-                        'CANCELAR',
+                        AppLocalizations.of(context)!.cancel,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0.5,
                         ),
@@ -1054,10 +1099,9 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                         // 1. CAPTURAR TODO LO NECESARIO ANTES DE NAVEGAR
                         final playerProvider =
                             Provider.of<PlayerProvider>(context, listen: false);
-                        final gameProvider =
-                            Provider.of<GameProvider>(context, listen: false);
                         final messenger = ScaffoldMessenger.of(context);
                         final navigator = Navigator.of(context);
+                        final l10n = AppLocalizations.of(context)!;
 
                         if (onLegalExit != null) {
                           onLegalExit();
@@ -1095,19 +1139,19 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                 gradient: LinearGradient(
                                   colors: [
                                     AppTheme.warningOrange,
-                                    AppTheme.warningOrange.withOpacity(0.8),
+                                    AppTheme.warningOrange.withValues(alpha: 0.8),
                                   ],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                 ),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: Colors.white.withOpacity(0.2),
+                                  color: Colors.white.withValues(alpha: 0.2),
                                   width: 1.5,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.4),
+                                    color: Colors.black.withValues(alpha: 0.4),
                                     blurRadius: 12,
                                     offset: const Offset(0, 6),
                                   ),
@@ -1118,7 +1162,7 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                   Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.2),
+                                      color: Colors.white.withValues(alpha: 0.2),
                                       shape: BoxShape.circle,
                                     ),
                                     child: const Icon(
@@ -1128,15 +1172,15 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                     ),
                                   ),
                                   const SizedBox(width: 16),
-                                  const Expanded(
+                                  Expanded(
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'MISIÓN CANCELADA',
-                                          style: TextStyle(
+                                          l10n.missionCanceled,
+                                          style: const TextStyle(
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold,
                                             fontSize: 14,
@@ -1144,8 +1188,8 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                                           ),
                                         ),
                                         Text(
-                                          'Has perdido una vida (-1 ❤️). Reinténtalo cuando estés listo.',
-                                          style: TextStyle(
+                                          l10n.lostLifeDesc,
+                                          style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 12,
                                           ),
@@ -1168,9 +1212,9 @@ void showSkipDialog(BuildContext context, VoidCallback? onLegalExit) {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text(
-                        'RENDIRSE',
-                        style: TextStyle(
+                      child: Text(
+                        AppLocalizations.of(context)!.surrenderTitle,
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.0,
                         ),
@@ -1252,12 +1296,12 @@ void _showSuccessDialog(
       showGeneralDialog(
         context: navigator.context,
         barrierDismissible: false,
-        barrierColor: Colors.black.withOpacity(0.9),
+        barrierColor: Colors.black.withValues(alpha: 0.9),
         transitionDuration: const Duration(milliseconds: 200),
-        pageBuilder: (dialogContext, _, __) => const Scaffold(
+        pageBuilder: (dialogContext, _, __) => Scaffold(
           backgroundColor: Colors.black,
           body: LoadingIndicator(
-            message: 'Validando resultado...',
+            message: AppLocalizations.of(context)!.validatingResult,
             fontSize: 16,
           ),
         ),
@@ -1268,7 +1312,7 @@ void _showSuccessDialog(
   try {
     // FIX: Increased from 6s to 15s. The full chain (Edge Function → verify_and_complete_minigame
     // → submit_clue_answer → potentially register_race_finisher) can exceed 6s on slow mobile networks.
-    result = await clueCompletionFuture.timeout(const Duration(seconds: 15));
+    result = await clueCompletionFuture.timeout(clueCompletionTimeout);
     coinsEarned = result?['coins_earned'] ?? 0;
     debugPrint('--- CLUE RPC RESULT: $result, Coins Earned: $coinsEarned ---');
   } catch (e) {
@@ -1294,23 +1338,23 @@ void _showSuccessDialog(
             borderRadius: BorderRadius.circular(16),
             side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
           ),
-          title: const Text(
-            'Error de conexion',
+          title: Text(
+            AppLocalizations.of(context)!.connectionError,
             style: TextStyle(
               color: AppTheme.dangerRed,
               fontWeight: FontWeight.bold,
             ),
           ),
-          content: const Text(
-            'No se pudo validar el resultado. Debes reintentar el minijuego.',
+          content: Text(
+            AppLocalizations.of(context)!.couldNotValidateResult,
             style: TextStyle(color: Colors.white70),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text(
-                'ENTENDIDO',
-                style: TextStyle(
+              child: Text(
+                AppLocalizations.of(context)!.understood,
+                style: const TextStyle(
                   color: AppTheme.dangerRed,
                   fontWeight: FontWeight.bold,
                 ),
@@ -1356,15 +1400,15 @@ void _showSuccessDialog(
                 borderRadius: BorderRadius.circular(16),
                 side: const BorderSide(color: Colors.orange, width: 1.5),
               ),
-              title: const Text(
-                'Actividad Sospechosa',
+              title: Text(
+                AppLocalizations.of(context)!.suspiciousActivity,
                 style: TextStyle(
                   color: Colors.orange,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              content: const Text(
-                'Se ha detectado algo sospechoso, que no lo vuelva a intentar o será baneado permanentemente.',
+              content: Text(
+                AppLocalizations.of(context)!.suspiciousActivityDesc,
                 style: TextStyle(color: Colors.white70),
               ),
               actions: [
@@ -1378,13 +1422,13 @@ void _showSuccessDialog(
                         debugPrint('Error removiendo ban: $e');
                       }
                     },
-                    child: const Text('REMOVER BANS / FLAGS (ADMIN)', style: TextStyle(color: Colors.white)),
+                    child: Text(AppLocalizations.of(context)!.removeBanAdmin),
                   ),
                 TextButton(
                   onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: const Text(
-                    'ENTENDIDO',
-                    style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
+                  child: Text(
+                    AppLocalizations.of(context)!.understood,
+                    style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -1415,15 +1459,15 @@ void _showSuccessDialog(
                 borderRadius: BorderRadius.circular(16),
                 side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
               ),
-              title: const Text(
-                'Baneado Permanentemente',
-                style: TextStyle(
+              title: Text(
+                AppLocalizations.of(context)!.permanentlyBanned,
+                style: const TextStyle(
                   color: AppTheme.dangerRed,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              content: const Text(
-                'Has sido baneado permanentemente del sistema por actividad sospechosa reiterada. Esta es una medida definitiva.',
+              content: Text(
+                AppLocalizations.of(context)!.permanentlyBannedDesc,
                 style: TextStyle(color: Colors.white70),
               ),
               actions: [
@@ -1437,13 +1481,13 @@ void _showSuccessDialog(
                         debugPrint('Error removiendo ban: $e');
                       }
                     },
-                    child: const Text('REMOVER BANS / FLAGS (ADMIN)', style: TextStyle(color: Colors.white)),
+                    child: Text(AppLocalizations.of(context)!.removeBanAdmin),
                   ),
                 TextButton(
                   onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: const Text(
-                    'ENTENDIDO',
-                    style: TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold),
+                  child: Text(
+                    AppLocalizations.of(context)!.understood,
+                    style: const TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -1490,22 +1534,22 @@ void _showSuccessDialog(
               borderRadius: BorderRadius.circular(16),
               side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
             ),
-            title: const Text(
-              'Cuenta Bloqueada Temporalmente',
+            title: Text(
+              AppLocalizations.of(context)!.accountBlocked,
               style: TextStyle(
                 color: AppTheme.dangerRed,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content: const Text(
-              'Su cuenta ha sido bloqueada por 5 minutos debido a actividad sospechosa. No podrás participar en minijuegos durante este tiempo.',
+            content: Text(
+              AppLocalizations.of(context)!.accountBlockedDesc,
               style: TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text(
-                  'ENTENDIDO',
+                child: Text(
+                  AppLocalizations.of(context)!.understood,
                   style: TextStyle(
                     color: AppTheme.dangerRed,
                     fontWeight: FontWeight.bold,
@@ -1527,22 +1571,22 @@ void _showSuccessDialog(
               borderRadius: BorderRadius.circular(16),
               side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
             ),
-            title: const Text(
-              'Sesion expirada',
+            title: Text(
+              AppLocalizations.of(context)!.sessionExpired,
               style: TextStyle(
                 color: AppTheme.dangerRed,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content: const Text(
-              'Tu sesion expiro. Debes reintentar el minijuego.',
+            content: Text(
+              AppLocalizations.of(context)!.sessionExpiredDesc,
               style: TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text(
-                  'ENTENDIDO',
+                child: Text(
+                  AppLocalizations.of(context)!.understood,
                   style: TextStyle(
                     color: AppTheme.dangerRed,
                     fontWeight: FontWeight.bold,
@@ -1575,21 +1619,21 @@ void _showSuccessDialog(
               side: BorderSide(color: Colors.orange.shade700, width: 1.5),
             ),
             title: Text(
-              'Conexion inestable',
+              AppLocalizations.of(context)!.unstableConnection,
               style: TextStyle(
                 color: Colors.orange.shade700,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content: const Text(
-              'Tu conexion cambio durante el minijuego. Asegurate de tener una conexion estable e intentalo de nuevo.',
+            content: Text(
+              AppLocalizations.of(context)!.unstableConnectionDesc,
               style: TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
                 child: Text(
-                  'REINTENTAR',
+                  AppLocalizations.of(context)!.retry,
                   style: TextStyle(
                     color: Colors.orange.shade700,
                     fontWeight: FontWeight.bold,
@@ -1621,22 +1665,22 @@ void _showSuccessDialog(
               borderRadius: BorderRadius.circular(16),
               side: const BorderSide(color: AppTheme.dangerRed, width: 1.5),
             ),
-            title: const Text(
-              'Validacion fallida',
+            title: Text(
+              AppLocalizations.of(context)!.validationFailed,
               style: TextStyle(
                 color: AppTheme.dangerRed,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content: const Text(
-              'No se pudo validar el resultado. Debes reintentar el minijuego.',
+            content: Text(
+              AppLocalizations.of(context)!.couldNotValidateResult,
               style: TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text(
-                  'ENTENDIDO',
+                child: Text(
+                  AppLocalizations.of(context)!.understood,
                   style: TextStyle(
                     color: AppTheme.dangerRed,
                     fontWeight: FontWeight.bold,
@@ -1663,6 +1707,7 @@ void _showSuccessDialog(
 
   // 2. Mostrar la Animación del Trébol Dorado
   onValidationSuccess?.call();
+  if (!navigator.mounted) return;
   bool sealCompleted = false;
   try {
     await showGeneralDialog(
@@ -1708,49 +1753,47 @@ void _showSuccessDialog(
   if (!navigator.mounted) return;
 
   // 3. Manejar fin de carrera o navegación a sala de espera
-  if (result != null) {
-    if (gameProvider.isRaceCompleted || gameProvider.hasCompletedAllClues) {
-      int playerPosition = 0;
-      final currentPlayerId = playerProvider.currentPlayer?.id ?? '';
+  if (gameProvider.isRaceCompleted || gameProvider.hasCompletedAllClues) {
+    int playerPosition = 0;
+    final currentPlayerId = playerProvider.currentPlayer?.id ?? '';
 
-      if (gameProvider.leaderboard.isNotEmpty) {
-        final index =
-            gameProvider.leaderboard.indexWhere((p) => p.id == currentPlayerId);
-        playerPosition =
-            index >= 0 ? index + 1 : gameProvider.leaderboard.length + 1;
-      } else {
-        playerPosition = 999;
-      }
+    if (gameProvider.leaderboard.isNotEmpty) {
+      final index =
+          gameProvider.leaderboard.indexWhere((p) => p.id == currentPlayerId);
+      playerPosition =
+          index >= 0 ? index + 1 : gameProvider.leaderboard.length + 1;
+    } else {
+      playerPosition = 999;
+    }
 
-      if (!gameProvider.isRaceCompleted && gameProvider.hasCompletedAllClues) {
-        debugPrint("🏆 User finished, Race still ACTIVE → Waiting Room");
-        if (navigator.mounted) {
-          navigator.pushReplacement(
-            MaterialPageRoute(
-              builder: (_) => WaitingRoomScreen(
-                eventId: gameProvider.currentEventId ?? '',
-              ),
-            ),
-          );
-        }
-        return;
-      }
-
+    if (!gameProvider.isRaceCompleted && gameProvider.hasCompletedAllClues) {
+      debugPrint("User finished, Race still ACTIVE -> Waiting Room");
       if (navigator.mounted) {
-        navigator.pushAndRemoveUntil(
+        navigator.pushReplacement(
           MaterialPageRoute(
-            settings: const RouteSettings(name: 'WinnerCelebrationScreen'),
-            builder: (_) => WinnerCelebrationScreen(
+            builder: (_) => WaitingRoomScreen(
               eventId: gameProvider.currentEventId ?? '',
-              playerPosition: playerPosition,
-              totalCluesCompleted: gameProvider.completedClues,
             ),
           ),
-          (route) => route.isFirst,
         );
       }
       return;
     }
+
+    if (navigator.mounted) {
+      navigator.pushAndRemoveUntil(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: 'WinnerCelebrationScreen'),
+          builder: (_) => WinnerCelebrationScreen(
+            eventId: gameProvider.currentEventId ?? '',
+            playerPosition: playerPosition,
+            totalCluesCompleted: gameProvider.completedClues,
+          ),
+        ),
+        (route) => route.isFirst,
+      );
+    }
+    return;
   }
 
   if (!navigator.mounted) return;
@@ -1784,7 +1827,7 @@ void _showSuccessDialog(
   await showDialog(
     context: navigator.context,
     barrierDismissible: false,
-    barrierColor: Colors.black.withOpacity(0.85), // [FIX] Darker barrier to prevent bleed-through
+    barrierColor: Colors.black.withValues(alpha: 0.85), // [FIX] Darker barrier to prevent bleed-through
     builder: (dialogContext) => SuccessCelebrationDialog(
       clue: clue,
       showNextStep: showNextStep,
@@ -2057,64 +2100,58 @@ class DroneDodgeWrapper extends StatelessWidget {
 
 // --- SCAFFOLD COMPARTIDO ACTUALIZADO (Soporta onFinish para Rendición Legal) ---
 
-String _getMinigameInstruction(Clue clue) {
+String _getMinigameInstruction(BuildContext context, Clue clue) {
+  final l10n = AppLocalizations.of(context)!;
   switch (clue.effectivePuzzleType) {
     case PuzzleType.slidingPuzzle:
-      return "Ordena los números (1 al 8)";
+      return l10n.instrSlidingPuzzle;
     case PuzzleType.ticTacToe:
-      return "Gana a la Vieja";
+      return l10n.instrTicTacToe;
     case PuzzleType.hangman:
-      return "Adivina la palabra";
+      return l10n.instrHangman;
     case PuzzleType.tetris:
-      return "Completa las líneas";
+      return l10n.instrTetris;
     case PuzzleType.findDifference:
-      return "Encuentra el icono extra y toca ese cuadro";
+      return l10n.instrFindDifference;
     case PuzzleType.flags:
-      return "Adivina las banderas";
+      return l10n.instrFlags;
     case PuzzleType.minesweeper:
-      return "Limpia las minas";
+      return l10n.instrMinesweeper;
     case PuzzleType.snake:
-      return "Maneja la culebrita";
+      return l10n.instrSnake;
     case PuzzleType.blockFill:
-      return "Rellena los bloques";
+      return l10n.instrBlockFill;
 
     case PuzzleType.memorySequence:
-      return "Recuerda la secuencia";
+      return l10n.instrMemorySequence;
     case PuzzleType.drinkMixer:
-      return "Iguala el cóctel";
+      return l10n.instrDrinkMixer;
 
     case PuzzleType.fastNumber:
-      return "Captura el número";
+      return l10n.instrFastNumber;
     case PuzzleType.bagShuffle:
-      return "Sigue la bolsa";
+      return l10n.instrBagShuffle;
 
     case PuzzleType.emojiMovie:
-      return "Adivina la película";
+      return l10n.instrEmojiMovie;
     case PuzzleType.virusTap:
-      return "¡Aplasta los virus!";
+      return l10n.instrVirusTap;
     case PuzzleType.droneDodge:
-      return "Esquiva obstáculos";
+      return l10n.instrDroneDodge;
     case PuzzleType.holographicPanels:
-      return "Elige el mayor valor";
+      return l10n.instrHolographicPanels;
     case PuzzleType.missingOperator:
-      return "Completa la ecuación";
+      return l10n.instrMissingOperator;
     case PuzzleType.primeNetwork:
-      return "Solo números primos";
+      return l10n.instrPrimeNetwork;
     case PuzzleType.percentageCalculation:
-      return "Calcula el porcentaje";
+      return l10n.instrPercentageCalculation;
     case PuzzleType.chronologicalOrder:
-      return "Ordena por fecha";
+      return l10n.instrChronologicalOrder;
     case PuzzleType.capitalCities:
-      return "Selecciona la capital";
+      return l10n.instrCapitalCities;
     case PuzzleType.trueFalse:
-      return "Verdadero o Falso";
-    default:
-      // Si es un tipo estándar, verificamos por el título o descripción
-      if (clue.riddleQuestion?.contains("código") ?? false)
-        return "Descifra el código";
-      if (clue.minigameUrl != null && clue.minigameUrl!.isNotEmpty)
-        return "Adivina la imagen";
-      return "¡Resuelve el desafío!";
+      return l10n.instrTrueFalse;
   }
 }
 
@@ -2123,7 +2160,7 @@ Widget _buildMinigameScaffold(
     {bool isScrollable = false}) {
   final player = Provider.of<PlayerProvider>(context).currentPlayer;
 
-  final instruction = _getMinigameInstruction(clue);
+  final instruction = _getMinigameInstruction(context, clue);
   final isDarkMode = Provider.of<PlayerProvider>(context).isDarkMode;
 
   // StatefulBuilder to manage quick shop toggle within top-level function
@@ -2146,7 +2183,7 @@ Widget _buildMinigameScaffold(
           // Dark overlay for readability
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(isDarkMode ? 0.5 : 0.3),
+              color: Colors.black.withValues(alpha: isDarkMode ? 0.5 : 0.3),
             ),
           ),
           // Content wrapped in Countdown
@@ -2167,10 +2204,7 @@ Widget _buildMinigameScaffold(
                           Padding(
                             padding: EdgeInsets.symmetric(
                                 horizontal: 12,
-                                vertical:
-                                    MediaQuery.of(context).size.height < 700
-                                        ? 4
-                                        : 8),
+                                vertical: MediaQuery.of(context).size.height < 700 ? 2 : 8),
                             child: Row(
                               children: [
                                 if (player?.role == 'spectator')
@@ -2191,7 +2225,7 @@ Widget _buildMinigameScaffold(
                                         horizontal: 8, vertical: 4),
                                     decoration: BoxDecoration(
                                       color:
-                                          AppTheme.accentGold.withOpacity(0.2),
+                                          AppTheme.accentGold.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(15),
                                       border: Border.all(
                                           color: AppTheme.accentGold),
@@ -2220,11 +2254,11 @@ Widget _buildMinigameScaffold(
                                       padding: const EdgeInsets.all(6),
                                       decoration: BoxDecoration(
                                         color: showQuickShop
-                                            ? AppTheme.accentGold.withOpacity(0.3)
-                                            : AppTheme.accentGold.withOpacity(0.15),
+                                            ? AppTheme.accentGold.withValues(alpha: 0.3)
+                                            : AppTheme.accentGold.withValues(alpha: 0.15),
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                          color: AppTheme.accentGold.withOpacity(showQuickShop ? 0.8 : 0.4),
+                                          color: AppTheme.accentGold.withValues(alpha: showQuickShop ? 0.8 : 0.4),
                                         ),
                                       ),
                                       child: Icon(
@@ -2238,7 +2272,7 @@ Widget _buildMinigameScaffold(
                                   IconButton(
                                     icon: const Icon(Icons.flag,
                                         color: AppTheme.dangerRed, size: 28),
-                                    tooltip: 'Rendirse',
+                                    tooltip: AppLocalizations.of(context)!.surrenderTitle,
                                     onPressed: () =>
                                         showSkipDialog(context, onFinish),
                                   ),
@@ -2247,22 +2281,26 @@ Widget _buildMinigameScaffold(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12, vertical: 6),
                                     decoration: BoxDecoration(
-                                      color: Colors.blue.withOpacity(0.2),
+                                      color: Colors.blue.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(20),
                                       border:
                                           Border.all(color: Colors.blueAccent),
                                     ),
-                                    child: const Row(
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        Icon(Icons.visibility,
+                                        const Icon(Icons.visibility,
                                             color: Colors.blueAccent, size: 14),
-                                        SizedBox(width: 6),
-                                        Text(
-                                          'MODO ESPECTADOR',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.bold),
+                                        const SizedBox(width: 6),
+                                        Flexible(
+                                          child: Text(
+                                            AppLocalizations.of(context)!.spectatorModeCaps,
+                                            style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.bold),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
                                         ),
                                       ],
                                     ),

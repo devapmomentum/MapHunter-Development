@@ -4,6 +4,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../shared/models/player.dart';
 import '../../../core/storage/secure_local_storage.dart';
 import '../../../core/services/session_service.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
+import 'hubmy_auth_service.dart';
 
 /// Excepción personalizada para errores de autenticación con metadatos.
 class AuthUserException implements Exception {
@@ -27,6 +30,9 @@ class AuthService {
   AuthService({required SupabaseClient supabaseClient})
       : _supabase = supabaseClient;
 
+  AppLocalizations get _serviceL10n =>
+      lookupAppLocalizations(Locale(globalLanguageCode));
+
   /// Registra un callback que se ejecutará al cerrar sesión.
   void onLogout(Future<void> Function() callback) {
     _logoutCallbacks.add(callback);
@@ -38,7 +44,7 @@ class AuthService {
   /// Lanza una excepción con mensaje legible si falla.
   Future<String> login(String email, String password) async {
     try {
-      debugPrint('AuthService: Iniciando login para $email');
+      debugPrint('AuthService: Iniciando login');
       
       final response = await _supabase.functions.invoke(
         'auth-service/login',
@@ -64,22 +70,22 @@ class AuthService {
         throw _handleAuthError(error);
       }
 
-      if (data == null) throw 'No se recibió respuesta del servidor';
+      if (data == null) throw _serviceL10n.svcNoServerResponse;
 
       // Manejar el caso donde la respuesta no sea un Map directo (ej. si el SDK no decodifica automáticamente)
       final Map<String, dynamic> payload;
       if (data is Map) {
         payload = Map<String, dynamic>.from(data);
       } else {
-        throw 'Respuesta del servidor inválida: Se esperaba JSON';
+        throw _serviceL10n.svcInvalidServerJson;
       }
 
       if (payload['session'] != null) {
         final sessionData = payload['session'];
-        
+
         // En Supabase 2.x, setSession requiere el refresh_token string
         final String? refreshToken = sessionData['refresh_token'];
-        if (refreshToken == null) throw 'La sesión no contiene un token de refresco válido';
+        if (refreshToken == null) throw _serviceL10n.svcMissingRefreshToken;
         
         await _supabase.auth.setSession(refreshToken);
         
@@ -87,8 +93,11 @@ class AuthService {
           final user = payload['user'];
 
           if (user['email_confirmed_at'] == null) {
-            await logout(); 
-            throw AuthUserException('Tu cuenta aún no está activa. Por favor, verifica tu correo electrónico.', isUnverified: true);
+            await logout();
+            throw AuthUserException(
+                lookupAppLocalizations(Locale(globalLanguageCode))
+                    .svcAccountNotActive,
+                isUnverified: true);
           }
 
           final userId = user['id'] as String;
@@ -108,9 +117,9 @@ class AuthService {
 
           return userId;
         }
-        throw 'No se recibió información del usuario';
+        throw _serviceL10n.svcNoUserInfo;
       } else {
-        throw 'No se recibió una sesión válida';
+        throw _serviceL10n.svcNoValidSession;
       }
     } catch (e) {
       if (e is AuthUserException) rethrow;
@@ -122,7 +131,7 @@ class AuthService {
         final details = e.details;
         if (details is Map && details['unverified'] == true) {
           throw AuthUserException(
-            _handleAuthError(details['error'] ?? 'Debes confirmar tu correo para entrar.'),
+            _handleAuthError(details['error'] ?? 'You must confirm your email to sign in.'),
             isUnverified: true,
           );
         }
@@ -150,10 +159,10 @@ class AuthService {
 
       final role = profile['role'] as String?;
 
-      if (role != 'admin' && role != 'staff') {
-        debugPrint('AuthService: Access denied for $email (Role: $role)');
+      if (role != 'admin' && role != 'user_staff') {
+        debugPrint('AuthService: Access denied for non-admin account (Role: $role)');
         await logout(); // Limpiar sesión inmediatamente
-        throw 'Acceso denegado: No tienes permisos suficientes.';
+        throw _serviceL10n.svcAccessDeniedInsufficientPermissions;
       }
 
       return userId;
@@ -203,7 +212,6 @@ class AuthService {
           await _supabase.auth.setSession(data['session']['refresh_token']);
           
           // SINGLE DEVICE POLICY: Create new session token for the newly registered user
-          final userId = data['user']['id'] as String;
           try {
             final sessionService = SessionService();
             final sessionToken = await sessionService.generateAndSaveSessionToken();
@@ -217,7 +225,7 @@ class AuthService {
 
         return data['user']['id'] as String;
       }
-      throw 'No se recibió información del usuario';
+      throw _serviceL10n.svcNoUserInfo;
     } catch (e) {
       debugPrint('AuthService: Error registering: $e');
       throw _handleAuthError(e);
@@ -235,6 +243,13 @@ class AuthService {
       } catch (e) {
         debugPrint('AuthService: Error in logout callback: $e');
       }
+    }
+
+    // 1.5 Cerrar la sesión de Hubmy de esta app (si entró con Hubmy)
+    try {
+      await HubmyAuthService.instance.endSession();
+    } catch (e) {
+      debugPrint('AuthService: Error ending Hubmy session: $e');
     }
 
     // 2. Limpiar token local PRIMERO — garantiza que el storage quede limpio
@@ -273,8 +288,25 @@ class AuthService {
   /// Envía un correo de recuperación de contraseña.
   Future<void> resetPassword(String email) async {
     try {
+      final trimmedEmail = email.trim().toLowerCase();
+      
+      // 1. Verificar si el email existe mediante Edge Function
+      final response = await _supabase.functions.invoke(
+        'auth-service/check-email',
+        body: {'email': trimmedEmail},
+        method: HttpMethod.post,
+      );
+
+      if (response.status == 200) {
+        final bool isRegistered = response.data['registered'] == true;
+        if (!isRegistered) {
+          throw 'user not found';
+        }
+      }
+
+      // 2. Proceder con el envío si existe
       await _supabase.auth.resetPasswordForEmail(
-        email.trim(),
+        trimmedEmail,
         redirectTo: kIsWeb ? null : 'io.supabase.maphunter://reset-password',
       );
     } catch (e) {
@@ -344,72 +376,77 @@ class AuthService {
     }
   }
 
-  /// Convierte errores de autenticación en mensajes legibles para el usuario.
+  /// Converts authentication errors into readable messages for the user.
   String _handleAuthError(dynamic e) {
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+
     if (e is FormatException) {
-      return 'Error de comunicación: El servidor envió una respuesta con formato inválido. (${e.message})';
+      return l10n.svcCommunicationError(e.message);
     }
-    
+
     String errorMsg = e.toString().toLowerCase();
 
     if (errorMsg.contains('invalid login credentials') ||
         errorMsg.contains('invalid credentials')) {
-      return 'Email o contraseña incorrectos. Verifica tus datos e intenta de nuevo.';
+      return l10n.svcIncorrectEmailOrPassword;
     }
     if (errorMsg.contains('contraseña incorrecta')) {
-      return 'Contraseña incorrecta. Por favor, verifica e intenta de nuevo.';
+      return l10n.svcIncorrectPassword;
     }
     if (errorMsg.contains('cédula ya está registrada')) {
-      return 'Esta cédula ya está registrada. Intenta con otra.';
+      return l10n.svcIdAlreadyRegistered;
     }
     if (errorMsg.contains('teléfono ya está registrado')) {
-      return 'Este teléfono ya está registrado. Intenta con otro.';
+      return l10n.svcPhoneAlreadyRegistered;
     }
     if (errorMsg.contains('formato de cédula')) {
-      return 'Formato de cédula inválido. Usa V12345678 o E12345678.';
+      return l10n.svcInvalidIdFormat;
     }
     if (errorMsg.contains('formato de teléfono')) {
-      return 'Formato de teléfono inválido. Usa formato internacional (+584121234567) o local (04121234567).';
+      return l10n.svcInvalidPhoneFormat;
     }
     if (errorMsg.contains('user already registered') ||
         errorMsg.contains('already exists')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return l10n.svcEmailAlreadyRegistered;
     }
     if (errorMsg.contains('profiles_id_fkey') ||
         errorMsg.contains('foreign key constraint')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return l10n.svcEmailAlreadyRegistered;
     }
     if (errorMsg.contains('database error saving new user')) {
-      return 'No se pudo completar el registro. La cédula o el teléfono ya están en uso por otra cuenta.';
+      return l10n.svcRegistrationCouldNotComplete;
+    }
+    if (errorMsg.contains('user not found')) {
+      return l10n.svcNoAccountWithEmail;
     }
     if (errorMsg.contains('is invalid') && errorMsg.contains('email')) {
-      return 'Este correo ya está registrado. Intenta iniciar sesión.';
+      return l10n.svcEmailAlreadyRegistered;
     }
     if (errorMsg.contains('password should be at least 6 characters')) {
-      return 'La contraseña debe tener al menos 6 caracteres.';
+      return l10n.svcPasswordMinLength;
     }
     if (errorMsg.contains('network') || errorMsg.contains('connection')) {
-      return 'Error de conexión. Revisa tu internet e intenta de nuevo.';
+      return l10n.svcConnectionErrorRetry;
     }
     if (errorMsg.contains('email not confirmed')) {
-      return 'Debes confirmar tu correo electrónico antes de entrar.';
+      return l10n.svcMustConfirmEmail;
     }
     if (errorMsg.contains('aún no está activa')) {
-      return 'Tu cuenta aún no está activa. Por favor, verifica tu correo electrónico.';
+      return l10n.svcAccountNotActive;
     }
     if (errorMsg.contains('rate limit') ||
         errorMsg.contains('too many requests')) {
-      return 'Demasiados intentos. Por favor espera unos minutos antes de intentar de nuevo.';
+      return l10n.svcTooManyAttempts;
     }
     if (errorMsg.contains('422') ||
         errorMsg.contains('different from the old password')) {
-      return 'La nueva contraseña debe ser diferente a la anterior.';
+      return l10n.svcNewPasswordMustDiffer;
     }
     if (errorMsg.contains('suspendida') || errorMsg.contains('banned')) {
-      return 'Tu cuenta ha sido suspendida permanentemente.';
+      return l10n.svcAccountSuspended;
     }
 
-    // Limpiar el prefijo 'Exception: ' si existe
+    // Remove 'Exception: ' prefix if present
     return e
         .toString()
         .replaceAll('Exception: ', '')
@@ -435,7 +472,7 @@ class AuthService {
 
       if (response.status != 200) {
         final error = response.data['error'] ??
-            'Error desconocido al guardar método de pago';
+            'Unknown error saving payment method';
         throw error;
       }
     } catch (e) {
@@ -465,11 +502,17 @@ class AuthService {
   ///
   /// Invoca a la Edge Function 'auth-service/delete-account'.
   /// Si tiene éxito, el usuario es eliminado de la base de datos.
-  Future<void> deleteAccount(String password) async {
+  ///
+  /// Las cuentas vinculadas a Hubmy pueden no tener contraseña: en ese caso se
+  /// manda [password] vacío y [confirmText] = 'ELIMINAR'.
+  Future<void> deleteAccount(String password, {String? confirmText}) async {
     try {
       final response = await _supabase.functions.invoke(
         'auth-service/delete-account',
-        body: {'password': password},
+        body: {
+          if (password.isNotEmpty) 'password': password,
+          if (confirmText != null) 'confirm': confirmText,
+        },
         method: HttpMethod.delete,
       );
 

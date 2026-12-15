@@ -4,6 +4,7 @@ import '../providers/player_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../layouts/screens/home_screen.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
+import '../../../l10n/app_localizations.dart';
 
 class StoryScreen extends StatefulWidget {
   final String eventId;
@@ -18,14 +19,17 @@ class _StoryScreenState extends State<StoryScreen> with TickerProviderStateMixin
   int _currentLine = 0;
   bool _isFinished = false;
 
-  final List<String> _lines = [
-    "Año 2084. El mundo digital y el físico se han fusionado.",
-    "Bajo las calles neón de la ciudad, se ocultan secretos de una era olvidada.",
-    "Tú, un Cazador de élite, has sido convocado para recuperar las Reliquias de Red.",
-    "El administrador ha aprobado tu incursión. Estás dentro.",
-    "Recuerda: El tiempo es dinero, y los rivales no perdonan.",
-    "¡Tu búsqueda comienza ahora!"
-  ];
+  List<String> get _lines {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      l10n.storyLine1,
+      l10n.storyLine2,
+      l10n.storyLine3,
+      l10n.storyLine4,
+      l10n.storyLine5,
+      l10n.storyLine6,
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,17 +63,18 @@ class _StoryScreenState extends State<StoryScreen> with TickerProviderStateMixin
                 if (!_isFinished)
                   TextButton(
                     onPressed: () {
-                      if (_currentLine < _lines.length - 1) {
+                      final lines = _lines;
+                      if (_currentLine < lines.length - 1) {
                         setState(() {
                           _currentLine++;
-                          if (_currentLine == _lines.length - 1) {
+                          if (_currentLine == lines.length - 1) {
                             _isFinished = true;
                           }
                         });
                       }
                     },
-                    child: const Text('CORREO ENTRANTE... [CONTINUAR]', 
-                      style: TextStyle(color: AppTheme.accentGold, letterSpacing: 2)
+                    child: Text(AppLocalizations.of(context)!.incomingMailContinue, 
+                      style: const TextStyle(color: AppTheme.accentGold, letterSpacing: 2)
                     ),
                   ),
                 if (_isFinished)
@@ -85,7 +90,7 @@ class _StoryScreenState extends State<StoryScreen> with TickerProviderStateMixin
                           debugPrint('Error refreshing profile in StoryScreen: $e');
                         }
                         
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
@@ -97,8 +102,8 @@ class _StoryScreenState extends State<StoryScreen> with TickerProviderStateMixin
                         backgroundColor: AppTheme.primaryPurple,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                       ),
-                      child: const Text('INICIAR MISIÓN', 
-                        style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)
+                      child: Text(AppLocalizations.of(context)!.startMission, 
+                        style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)
                       ),
                     ),
                   ),

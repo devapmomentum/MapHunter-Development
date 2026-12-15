@@ -42,7 +42,7 @@ class WithdrawalRequestRepository {
       
       return WithdrawalActionResult(
         success: true,
-        message: result?['message'] ?? 'Retiro completado',
+        message: result?['message'] ?? 'Withdrawal completed',
       );
     } on PostgrestException catch (e) {
       debugPrint('WithdrawalRequestRepository: PostgrestError completing request: ${e.message}');
@@ -64,7 +64,7 @@ class WithdrawalRequestRepository {
       
       return WithdrawalActionResult(
         success: true,
-        message: result?['message'] ?? 'Retiro rechazado',
+        message: result?['message'] ?? 'Withdrawal rejected',
       );
     } on PostgrestException catch (e) {
       debugPrint('WithdrawalRequestRepository: PostgrestError failing request: ${e.message}');

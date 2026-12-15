@@ -1,36 +1,53 @@
-import 'dart:html' as html;
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'terms_service_interface.dart';
 
 class TermsServiceImpl implements TermsService {
   @override
   Future<void> launchTerms(String baseUrl, String anonKey) async {
     try {
-      final termsUrl = '$baseUrl/functions/v1/get-terms';
-      final response = await http.get(
-        Uri.parse(termsUrl),
-        headers: {
-          'apikey': anonKey,
-          'Authorization': 'Bearer $anonKey',
-        },
-      );
+      final fileNames = [
+        'Terminos_y_Condiciones_Maphunter (1).pdf',
+        'Terminos_y_Condiciones_Maphunter.pdf'
+      ];
+      
+      Uint8List? fileBytes;
+      final storage = Supabase.instance.client.storage.from('documents');
+      
+      for (final name in fileNames) {
+        try {
+          debugPrint('Intentando descargar términos de: $name');
+          fileBytes = await storage.download(name);
+          if (fileBytes.isNotEmpty) break;
+        } catch (e) {
+          debugPrint('Fallo descarga para $name: $e');
+        }
+      }
 
-      if (response.statusCode == 200) {
-        final blob = html.Blob([response.bodyBytes], 'application/pdf');
-        final blobUrl = html.Url.createObjectUrlFromBlob(blob);
+      if (fileBytes != null && fileBytes.isNotEmpty) {
+        // Crear un Blob y una URL de objeto para enmascarar Supabase
+        final url = _createPdfObjectUrl(fileBytes);
 
-        // Abrimos en una nueva pestaña. La URL se verá como blob:http://...
-        html.window.open(blobUrl, '_blank');
+        // Abrir bajo el dominio de la app (blob:https://...)
+        globalContext.callMethod('open'.toJS, url, '_blank'.toJS);
       } else {
-        throw Exception('Falló la descarga del PDF: ${response.statusCode}');
+        throw Exception('Could not find or download the terms file.');
       }
     } catch (e) {
-      debugPrint('Error en TermsServiceWeb: $e');
-      rethrow;
+      throw Exception('Error en TermsServiceWeb: $e');
     }
   }
 }
 
 // Factoría para exportar la implementación correcta
 TermsService getTermsService() => TermsServiceImpl();
+
+JSString _createPdfObjectUrl(Uint8List bytes) {
+  final blobOptions = JSObject()..['type'] = 'application/pdf'.toJS;
+  final blob = (globalContext['Blob'] as JSFunction)
+      .callAsConstructor<JSObject>([bytes.toJS].toJS, blobOptions);
+  return (globalContext['URL'] as JSObject)
+      .callMethod<JSString>('createObjectURL'.toJS, blob);
+}

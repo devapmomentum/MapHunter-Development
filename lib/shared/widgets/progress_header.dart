@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../features/game/providers/game_provider.dart';
 import '../../features/auth/providers/player_provider.dart';
 import '../../core/theme/app_theme.dart';
-import '../../../shared/widgets/coin_image.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 
 class ProgressHeader extends StatelessWidget {
   final VoidCallback? onExit;
@@ -12,15 +12,11 @@ class ProgressHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-  return Consumer2<GameProvider, PlayerProvider>(
+    return Consumer2<GameProvider, PlayerProvider>(
     builder: (context, gameProvider, playerProvider, child) {
       final player = playerProvider.currentPlayer;
       if (player == null) return const SizedBox.shrink();
 
-      final isDarkMode = playerProvider.isDarkMode;
-      const Color currentText = Colors.white; // Reverted to dark theme
-      const Color currentTextSec = Colors.white70;
-      const Color currentSurface = AppTheme.dSurface1;
 
       // ✅ SINGLE SOURCE OF TRUTH: Solo GameProvider para vidas globales
       final int displayLives = gameProvider.lives;
@@ -29,10 +25,10 @@ class ProgressHeader extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           padding: const EdgeInsets.all(4), // Space for outer border effect
           decoration: BoxDecoration(
-            color: AppTheme.primaryPurple.withOpacity(0.15), // Increased from 0.05
+            color: AppTheme.primaryPurple.withValues(alpha: 0.15), // Increased from 0.05
             borderRadius: BorderRadius.circular(36),
             border: Border.all(
-              color: AppTheme.primaryPurple.withOpacity(0.5), // Increased from 0.2
+              color: AppTheme.primaryPurple.withValues(alpha: 0.5), // Increased from 0.2
               width: 1.5, // Slightly thicker
             ),
           ),
@@ -43,14 +39,14 @@ class ProgressHeader extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF150826).withOpacity(0.7), // Increased from 0.4
+                  color: const Color(0xFF150826).withValues(alpha: 0.7), // Increased from 0.4
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
                       color: AppTheme.primaryPurple, // Solid purple (removed opacity)
                       width: 2.5), // Thicker border
                   boxShadow: [
                     BoxShadow(
-                      color: AppTheme.primaryPurple.withOpacity(0.3),
+                      color: AppTheme.primaryPurple.withValues(alpha: 0.3),
                       blurRadius: 15,
                       spreadRadius: 2,
                     ),
@@ -85,9 +81,9 @@ class ProgressHeader extends StatelessWidget {
                           }
                           
                           // 2. Fallback: Foto de perfil (URL)
-                          if (player.avatarUrl != null && player.avatarUrl!.startsWith('http')) {
+                          if (player.avatarUrl.startsWith('http')) {
                             return Image.network(
-                              player.avatarUrl!,
+                              player.avatarUrl,
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) => Center(
                                 child: Text(player.name.isNotEmpty ? player.name[0].toUpperCase() : '?',
@@ -119,7 +115,7 @@ class ProgressHeader extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Nivel ${player.level} • ${player.localizedProfession}',
+                          '${AppLocalizations.of(context)!.level} ${player.level} • ${player.getLocalizedProfession(context)}',
                           style: const TextStyle(
                             fontSize: 14,
                             color: Colors.white70,
@@ -130,13 +126,13 @@ class ProgressHeader extends StatelessWidget {
                             margin: const EdgeInsets.only(top: 4),
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Colors.blueAccent.withOpacity(0.3),
+                              color: Colors.blueAccent.withValues(alpha: 0.3),
                               borderRadius: BorderRadius.circular(5),
                               border: Border.all(color: Colors.blueAccent, width: 1),
                             ),
-                            child: const Text(
-                              'MODO ESPECTADOR',
-                              style: TextStyle(
+                            child: Text(
+                              AppLocalizations.of(context)!.suspendedObserve.toUpperCase(),
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.blueAccent,
@@ -150,7 +146,7 @@ class ProgressHeader extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -174,7 +170,7 @@ class ProgressHeader extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -198,13 +194,13 @@ class ProgressHeader extends StatelessWidget {
                     const SizedBox(width: 8),
                     Container(
                       decoration: BoxDecoration(
-                        color: Colors.redAccent.withOpacity(0.2),
+                        color: Colors.redAccent.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: IconButton(
                         icon: const Icon(Icons.exit_to_app, color: Colors.white, size: 20),
                         onPressed: onExit,
-                        tooltip: "Salir del Evento",
+                        tooltip: AppLocalizations.of(context)!.confirmExit,
                         constraints: const BoxConstraints(),
                         padding: const EdgeInsets.all(8),
                       ),
@@ -221,7 +217,7 @@ class ProgressHeader extends StatelessWidget {
                   const Icon(Icons.check_circle, color: Colors.white, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'Progreso: ${gameProvider.completedClues}/${gameProvider.totalClues}',
+                    '${AppLocalizations.of(context)!.progress}: ${gameProvider.completedClues}/${gameProvider.totalClues}',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -238,7 +234,7 @@ class ProgressHeader extends StatelessWidget {
                       ? gameProvider.completedClues / gameProvider.totalClues
                       : 0,
                   minHeight: 8,
-                  backgroundColor: Colors.white.withOpacity(0.3),
+                  backgroundColor: Colors.white.withValues(alpha: 0.3),
                   valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
                 ),
               ),

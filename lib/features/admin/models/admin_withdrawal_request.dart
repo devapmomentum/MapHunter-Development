@@ -1,4 +1,3 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AdminWithdrawalRequest {
   final String id;
@@ -57,6 +56,8 @@ class AdminWithdrawalRequest {
   bool get isPaypal => gateway == 'paypal';
   bool get isPagoMovil => gateway == 'pago_movil';
   bool get isPending => status == 'pending';
+  bool get isProcessing => status == 'processing';
+  bool get awaitsAdminResolution => isPending || isProcessing;
   bool get isCompleted => status == 'completed';
   bool get isFailed => status == 'failed';
 

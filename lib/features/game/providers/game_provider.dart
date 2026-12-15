@@ -6,10 +6,10 @@ import '../../../shared/models/player.dart';
 import '../../../shared/interfaces/i_resettable.dart';
 import '../services/game_service.dart';
 import '../../admin/models/sponsor.dart';
-import '../../admin/services/sponsor_service.dart';
 import '../services/sponsor_rotation_manager.dart';
 import '../models/power_effect.dart';
 import '../../../core/services/leaderboard_debouncer.dart';
+import '../../../core/utils/realtime_channels.dart';
 
 // ============================================================
 // GATEKEEPER: User Event Status Types
@@ -115,6 +115,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
   List<Map<String, dynamic>> _minigameChronologicalEvents = [];
   List<Map<String, dynamic>> _minigameEmojiMovies = [];
   bool _isMinigameDataLoading = false;
+  String? _minigameDataLocale;
 
   // New: Sponsor Pool & Rotation
   Sponsor? _currentSponsor;
@@ -154,7 +155,6 @@ class GameProvider extends ChangeNotifier implements IResettable {
     }
   }
 
-  /// Sets the power action loading state (called by PowerActionDispatcher)
   void setPowerActionLoading(bool value) {
     _isPowerActionLoading = value;
     notifyListeners();
@@ -236,7 +236,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
   /// Implementación de IResettable
   @override
   void resetState() {
-    print('GameProvider: Executing resetState()...');
+    debugPrint('GameProvider: Executing resetState()...');
     _clues = [];
     _leaderboard = [];
     _currentClueIndex = 0;
@@ -256,6 +256,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
     _minigameChronologicalEvents = [];
     _minigameEmojiMovies = [];
     _isMinigameDataLoading = false;
+    _minigameDataLocale = null;
     _currentSponsor = null;
     _sponsorRotation.reset();
     _currentUserId = null;
@@ -384,7 +385,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
   void stopLeaderboardUpdates() {
     _leaderboardTimer?.cancel();
     _leaderboardTimer = null;
-    _raceStatusChannel?.unsubscribe();
+    removeRealtimeChannel(_raceStatusChannel);
     _raceStatusChannel = null;
     _subscribedRaceEventId = null; // Fix: resetear tracking para siguiente suscripción
     _leaderboardDebouncer
@@ -395,7 +396,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
   /// Solo debe llamarse cuando el usuario sale del evento o cierra sesión.
   void stopLivesSubscription() {
     debugPrint('[LIVES_SYNC] 🛑 Stopping lives subscription');
-    _livesSubscription?.unsubscribe();
+    removeRealtimeChannel(_livesSubscription);
     _livesSubscription = null;
   }
 
@@ -410,7 +411,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
       return;
     }
 
-    _raceStatusChannel?.unsubscribe();
+    removeRealtimeChannel(_raceStatusChannel);
     _subscribedRaceEventId = _currentEventId;
 
     _raceStatusChannel = _gameService.subscribeToRaceStatus(
@@ -442,7 +443,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
     }
 
     // Cancelar suscripción previa si existe
-    _livesSubscription?.unsubscribe();
+    removeRealtimeChannel(_livesSubscription);
 
     // Normalizar IDs para comparación robusta (trim + lowercase)
     final String normalizedUserId = userId.toString().trim();
@@ -626,7 +627,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
       subscribeToRaceStatus();
 
       // Fetch Sponsor pool if not loaded (and eventId is valid)
-      if (idToUse != null && _currentSponsor == null) {
+      if (_currentSponsor == null) {
         try {
           await _sponsorRotation.loadPool(idToUse);
           _currentSponsor = _sponsorRotation.selectSponsor();
@@ -771,7 +772,7 @@ class GameProvider extends ChangeNotifier implements IResettable {
     bool didOptimisticUpdate = false;
 
     if (localIndex != -1) {
-      debugPrint('[COMPLETE_CLUE] 🟢 Optimistic Update: Marking clue $localIndex (${targetId}) as completed');
+      debugPrint('[COMPLETE_CLUE] Optimistic Update: Marking clue $localIndex ($targetId) as completed');
       _clues[localIndex].isCompleted = true;
       didOptimisticUpdate = true;
       
@@ -870,11 +871,14 @@ class GameProvider extends ChangeNotifier implements IResettable {
     try {
       final isCompleted = await _gameService.checkRaceStatus(_currentEventId!);
 
-      if (isCompleted && totalClues > 0) {
-        _setRaceCompleted(true, 'Server Health Check');
-      } else {
-        _setRaceCompleted(false, 'Server Health Check (Falsed or 0 clues)');
-      }
+      // El estado del servidor (events.status == 'completed') es la única
+      // fuente de verdad. NO exigir totalClues > 0: en la sala de espera el
+      // jugador puede tener _clues vacío (tras salir y reingresar, o si
+      // fetchClues falló) y, aún así, la carrera ya terminó en el servidor.
+      // Con el gate anterior la navegación al podio nunca se disparaba por el
+      // fallback de polling → loading infinito pese a que el podio ya existe.
+      // (Coherente con _setRaceCompleted, que ya removió ese mismo gate.)
+      _setRaceCompleted(isCompleted, 'Server Health Check');
     } catch (e) {
       debugPrint('Error checking race status: $e');
     }
@@ -1026,8 +1030,9 @@ class GameProvider extends ChangeNotifier implements IResettable {
   }
 
   /// Carga los datos de los minijuegos desde Supabase si no han sido cargados.
-  Future<void> loadMinigameData() async {
+  Future<void> loadMinigameData({String locale = 'es'}) async {
     if (_isMinigameDataLoading) return;
+    if (_minigameDataLocale == locale && _minigameTFStatements.isNotEmpty) return;
 
     _isMinigameDataLoading = true;
     notifyListeners();
@@ -1035,15 +1040,16 @@ class GameProvider extends ChangeNotifier implements IResettable {
     try {
       final results = await Future.wait([
         _gameService.fetchMinigameCapitals(),
-        _gameService.fetchMinigameTrueFalse(),
-        _gameService.fetchMinigameChronologicalOrder(),
-        _gameService.fetchMinigameEmojiMovies(),
+        _gameService.fetchMinigameTrueFalse(locale),
+        _gameService.fetchMinigameChronologicalOrder(locale),
+        _gameService.fetchMinigameEmojiMovies(locale),
       ]);
 
       _minigameCapitals = (results[0] as List).map((e) => Map<String, String>.from(e as Map)).toList();
       _minigameTFStatements = (results[1] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
       _minigameChronologicalEvents = (results[2] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
       _minigameEmojiMovies = (results[3] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      _minigameDataLocale = locale;
 
       debugPrint(
           'GameProvider: Loaded ${_minigameCapitals.length} capitals, ${_minigameTFStatements.length} TF statements, ${_minigameChronologicalEvents.length} chrono events, and ${_minigameEmojiMovies.length} movie events.');

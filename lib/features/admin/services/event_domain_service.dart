@@ -1,9 +1,19 @@
 import 'dart:math';
+import 'dart:ui';
 import 'package:uuid/uuid.dart';
 import '../../game/models/event.dart';
 import '../../mall/models/mall_store.dart';
 import '../../mall/models/power_item.dart'; // NEW
 import '../../../core/enums/entry_types.dart';
+import '../../../l10n/app_localizations.dart';
+import 'package:map_hunter/core/providers/language_provider.dart';
+
+enum EntryFeeValidationError { belowMinimum, aboveMaximum }
+
+class EntryFeeException implements Exception {
+  final EntryFeeValidationError error;
+  const EntryFeeException(this.error);
+}
 
 /// Pure Dart domain service for event business rules.
 ///
@@ -35,8 +45,12 @@ class EventDomainService {
   ///
   /// Online events automatically get a pre-configured store with
   /// standard name and description. Now supports custom prices.
-  static MallStore createDefaultOnlineStore(String eventId,
-      {Map<String, int>? customPrices}) {
+  static MallStore createDefaultOnlineStore(
+    String eventId, {
+    Map<String, int>? customPrices,
+    String storeName = 'Official Online Store',
+    String storeDescription = 'Official store for this online event. Get your powers here!',
+  }) {
     // 1. Get Base Items
     final defaultItems = PowerItem.getShopItems();
 
@@ -51,11 +65,10 @@ class EventDomainService {
     return MallStore(
       id: const Uuid().v4(),
       eventId: eventId,
-      name: 'Tienda Online Oficial',
-      description:
-          'Tienda oficial para este evento online. ¡Adquiere poderes aquí!',
+      name: storeName,
+      description: storeDescription,
       imageUrl: '',
-      qrCodeData: 'STORE:${eventId}:online',
+      qrCodeData: 'STORE:$eventId:online',
       products: products,
     );
   }
@@ -66,14 +79,17 @@ class EventDomainService {
   /// - description: "Pista Online" if empty
   /// - hint: "Pista Online" if empty
   /// - latitude/longitude: 0.0 if null
-  static void sanitizeCluesForOnline(List<Map<String, dynamic>> clues) {
+  static void sanitizeCluesForOnline(
+    List<Map<String, dynamic>> clues, {
+    String fallbackText = 'Online Clue',
+  }) {
     for (var clue in clues) {
       if (clue['description'] == null ||
           clue['description'].toString().trim().isEmpty) {
-        clue['description'] = "Pista Online";
+        clue['description'] = fallbackText;
       }
       if (clue['hint'] == null || clue['hint'].toString().trim().isEmpty) {
-        clue['hint'] = "Pista Online";
+        clue['hint'] = fallbackText;
       }
       if (clue['latitude'] == null) clue['latitude'] = 0.0;
       if (clue['longitude'] == null) clue['longitude'] = 0.0;
@@ -96,18 +112,12 @@ class EventDomainService {
 
   /// Validates entry fee amount.
   ///
-  /// Returns an error message if invalid, null if valid.
-  static String? validateEntryFee(int? amount, EntryType entryType) {
+  /// Returns an [EntryFeeValidationError] if invalid, null if valid.
+  static EntryFeeValidationError? validateEntryFee(
+      int? amount, EntryType entryType) {
     if (entryType == EntryType.free) return null;
-
-    if (amount == null || amount <= 0) {
-      return 'Los eventos de pago requieren una cuota mayor a 0 tréboles';
-    }
-
-    if (amount > 1000) {
-      return 'La cuota máxima es 1000 tréboles';
-    }
-
+    if (amount == null || amount <= 0) return EntryFeeValidationError.belowMinimum;
+    if (amount > 1000) return EntryFeeValidationError.aboveMaximum;
     return null;
   }
 
@@ -139,16 +149,39 @@ class EventDomainService {
     int betTicketPrice = 100, // NEW
     bool sponsorsEnabled = false,
     bool sponsorsSelective = false,
+    // --- MODO COMPETENCIA PRIVADA ---
+    bool isPrivate = false,
+    int? selectedCluesCount,
+    List<String> allowedMinigames = const [
+      'slidingPuzzle',
+      'ticTacToe',
+      'emojiMovie'
+    ],
+    String? storeMode,
   }) {
     final isOnline = eventType == 'online';
-    final finalPin = isOnline ? generatePin(isOnline: true) : pin;
+    // Las competencias privadas SIEMPRE usan un PIN alfanumérico (más robusto y
+    // único entre privados), independientemente del modo on_site/online.
+    final finalPin = (isPrivate || isOnline)
+        ? generatePin(isOnline: true)
+        : pin;
 
     // Validate entry fee if paid
     if (entryType == EntryType.paid) {
       final error = validateEntryFee(entryFee, entryType);
-      if (error != null) {
-        throw ArgumentError(error);
-      }
+      if (error != null) throw EntryFeeException(error);
+    }
+
+    final l10n = lookupAppLocalizations(Locale(globalLanguageCode));
+    // Validate configured winners: siempre dentro de [1, 3].
+    if (configuredWinners < 1 || configuredWinners > 3) {
+      throw ArgumentError(l10n.svcInvalidWinnersCount(configuredWinners));
+    }
+    // En competencias privadas SIEMPRE debe haber al menos un perdedor:
+    // los ganadores no pueden igualar ni superar el máximo de participantes.
+    if (isPrivate && configuredWinners >= maxParticipants) {
+      throw ArgumentError(
+          l10n.svcWinnersMustBeLessThanMax(configuredWinners, maxParticipants));
     }
 
     return GameEvent(
@@ -171,6 +204,10 @@ class EventDomainService {
       betTicketPrice: betTicketPrice, // NEW
       sponsorsEnabled: sponsorsEnabled,
       sponsorsSelective: sponsorsSelective,
+      isPrivate: isPrivate,
+      selectedCluesCount: selectedCluesCount,
+      allowedMinigames: allowedMinigames,
+      storeMode: storeMode,
     );
   }
 

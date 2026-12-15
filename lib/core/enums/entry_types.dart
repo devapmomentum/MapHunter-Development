@@ -19,11 +19,11 @@ enum EntryType {
   String get displayName {
     switch (this) {
       case EntryType.free:
-        return 'Gratis';
+        return 'Free';
       case EntryType.paid:
-        return 'De Pago';
+        return 'Paid';
       case EntryType.invitation:
-        return 'Por Invitación';
+        return 'By Invitation';
     }
   }
 
@@ -33,7 +33,7 @@ enum EntryType {
       case EntryType.free:
         return '🆓';
       case EntryType.paid:
-        return 'Tréboles';
+        return 'Clovers';
       case EntryType.invitation:
         return '✉️';
     }
@@ -52,7 +52,7 @@ enum CurrencyType {
   String get symbol {
     switch (this) {
       case CurrencyType.treboles:
-        return 'Tréboles';
+        return 'Clovers';
       case CurrencyType.realMoney:
         return '\$';
     }
@@ -62,7 +62,7 @@ enum CurrencyType {
   String get displayName {
     switch (this) {
       case CurrencyType.treboles:
-        return 'Tréboles';
+        return 'Clovers';
       case CurrencyType.realMoney:
         return 'USD';
     }

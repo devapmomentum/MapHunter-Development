@@ -85,6 +85,7 @@ class TransactionItem {
       case 'paid':
         return AppTheme.successGreen;
       case 'pending':
+      case 'processing':
         return Colors.orangeAccent;
       case 'cancelled':
       case 'canceled':

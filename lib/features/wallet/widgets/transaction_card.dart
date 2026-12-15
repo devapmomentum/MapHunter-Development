@@ -1,10 +1,9 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/transaction_item.dart';
-import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class TransactionCard extends StatelessWidget {
   final TransactionItem item;
@@ -25,7 +24,7 @@ class TransactionCard extends StatelessWidget {
     final dateFormat = DateFormat('dd/MM/yyyy HH:mm');
     final color = item.statusColor;
     
-    // Status Text Map
+    final l10n = AppLocalizations.of(context)!;
     String statusText;
     IconData icon;
     
@@ -33,25 +32,29 @@ class TransactionCard extends StatelessWidget {
        case 'completed':
        case 'success':
        case 'paid':
-         statusText = 'Exitoso';
+         statusText = l10n.filterSuccessful;
          icon = Icons.eco_rounded;
          break;
        case 'pending':
-         statusText = 'Pendiente';
+         statusText = l10n.filterPending;
          icon = Icons.access_time_rounded;
+         break;
+       case 'processing':
+         statusText = l10n.processingLabel;
+         icon = Icons.hourglass_top_rounded;
          break;
        case 'cancelled':
        case 'canceled':
-         statusText = 'Cancelado';
+         statusText = l10n.filterCancelled;
          icon = Icons.block_rounded;
          break;
        case 'failed':
        case 'error':
-         statusText = 'Fallido';
+         statusText = l10n.filterCancelled; // Or add a specific "Failed" key if preferred
          icon = Icons.error_outline_rounded;
          break;
        case 'expired':
-         statusText = 'Expirado';
+         statusText = l10n.filterExpired;
          icon = Icons.timer_off_rounded;
          break;
        default:
@@ -62,7 +65,7 @@ class TransactionCard extends StatelessWidget {
     // Override icon/text for special types if needed, or rely on status
     if (item.type == 'withdrawal' && (item.status == 'completed' || item.status == 'success')) {
        icon = Icons.arrow_upward_rounded;
-       statusText = 'Retiro';
+       statusText = l10n.balanceWithdrawal;
     }
 
     // Humanize and Clean Description (Removing technical IDs)
@@ -71,31 +74,30 @@ class TransactionCard extends StatelessWidget {
     // 1. Map specific DB descriptions to user-friendly labels
     final lowerDesc = displayDescription.toLowerCase();
     
-    // --- Specific descriptions from wallet_ledger (highest priority) ---
     if (item.ledgerType == 'runner_bet_commission') {
-      displayDescription = 'COMISION POR APUESTAS A TU VICTORIA';
+      displayDescription = l10n.betVictoryCommission;
     } else if (lowerDesc.contains('comisión por ataque')) {
-      displayDescription = 'COMISIÓN POR ATAQUE';
+      displayDescription = l10n.attackCommission;
     } else if (lowerDesc.contains('premio') || lowerDesc.contains('podio') || lowerDesc.contains('prize')) {
-      displayDescription = 'PREMIO OBTENIDO';
+      displayDescription = l10n.prizeObtained;
     } else if (lowerDesc.contains('apuesta') || lowerDesc.contains('bet payout') || lowerDesc.contains('ganancia apuesta')) {
-      displayDescription = 'GANANCIA DE APUESTA';
+      displayDescription = l10n.betWinnings;
     } else if (lowerDesc.contains('spectator_buy') || lowerDesc.contains('compra espectador')) {
-      displayDescription = 'COMPRA DE PODER';
+      displayDescription = l10n.powerPurchase;
     } else if (lowerDesc.contains('event entry') || lowerDesc.contains('entrada')) {
-      displayDescription = 'ENTRADA A EVENTO';
+      displayDescription = l10n.eventEntry;
     } else if (lowerDesc.contains('winnings')) {
-      displayDescription = 'PREMIO OBTENIDO';
+      displayDescription = l10n.prizeObtained;
     } else if (lowerDesc.contains('clover_payment') && item.amount < 0) {
-      displayDescription = 'PAGO CON TRÉBOLES';
+      displayDescription = l10n.cloverPayment;
     // --- Generic purchase (clover orders pending/failed) ---
     } else if (lowerDesc.contains('compra de tréboles') || lowerDesc.contains('purchase')) {
-      displayDescription = 'COMPRA DE TRÉBOLES';
+      displayDescription = l10n.cloverPurchase;
     } else if (item.type == 'withdrawal') {
-      displayDescription = 'RETIRO DE SALDO';
+      displayDescription = l10n.balanceWithdrawal;
     // --- Deposit fallback: only for truly generic entries ---
     } else if (item.type == 'deposit' && (lowerDesc == 'recarga' || lowerDesc.isEmpty || lowerDesc == 'transacción')) {
-      displayDescription = 'RECARGA DE SALDO';
+      displayDescription = l10n.balanceRecharge;
     } else {
       // 2. Generic Cleaning: Remove anything that looks like a long ID (#123, UUIDs, etc.)
       displayDescription = displayDescription
@@ -103,7 +105,7 @@ class TransactionCard extends StatelessWidget {
           .replaceAll(RegExp(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}.*'), '') // Remove UUID fragments
           .trim();
           
-      if (displayDescription.isEmpty) displayDescription = 'TRANSACCIÓN';
+      if (displayDescription.isEmpty) displayDescription = l10n.genericTransaction;
     }
 
     final showFiatAmount = item.fiatAmount != null &&
@@ -116,7 +118,7 @@ class TransactionCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      color: Colors.white.withOpacity(0.05), // Always subtle cyber glass
+      color: Colors.white.withValues(alpha: 0.05), // Always subtle cyber glass
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -126,7 +128,7 @@ class TransactionCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(icon, color: color, size: 24),
@@ -191,9 +193,9 @@ class TransactionCard extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.05),
+                        color: color.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: color.withOpacity(0.2)),
+                        border: Border.all(color: color.withValues(alpha: 0.2)),
                       ),
                       child: Text(
                         statusText.toUpperCase(),
@@ -218,7 +220,7 @@ class TransactionCard extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: onValidateMpay,
                         icon: const Icon(Icons.phone_android, size: 18),
-                        label: const Text('Completar Pago'),
+                        label: Text(l10n.completePayment),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppTheme.accentGold,
                           foregroundColor: Colors.black,
@@ -234,7 +236,7 @@ class TransactionCard extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: onResumePayment,
                         icon: const Icon(Icons.payment, size: 18),
-                        label: const Text('Completar'),
+                        label: Text(l10n.completePayment),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orange,
                           foregroundColor: Colors.white,
@@ -252,7 +254,7 @@ class TransactionCard extends StatelessWidget {
                         child: OutlinedButton.icon(
                           onPressed: onCancelOrder,
                           icon: const Icon(Icons.cancel_outlined, size: 18),
-                          label: const Text('Cancelar'),
+                          label: Text(l10n.cancel),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: Colors.redAccent,
                             side: const BorderSide(color: Colors.redAccent),
@@ -277,11 +279,11 @@ class TransactionCard extends StatelessWidget {
                             }
                           },
                           icon: const Icon(Icons.receipt_long_rounded, size: 18),
-                          label: const Text('Ver Factura'),
+                          label: Text(l10n.viewInvoice),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blueAccent.withOpacity(0.2),
+                            backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
                             foregroundColor: Colors.blueAccent,
-                            side: BorderSide(color: Colors.blueAccent.withOpacity(0.5)),
+                            side: BorderSide(color: Colors.blueAccent.withValues(alpha: 0.5)),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),

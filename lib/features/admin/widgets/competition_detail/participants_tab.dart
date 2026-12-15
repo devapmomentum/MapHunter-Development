@@ -6,6 +6,7 @@ import '../../../game/models/event.dart';
 import '../../../game/models/game_request.dart';
 import '../../../game/providers/game_request_provider.dart';
 import '../request_tile.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ParticipantsTab extends StatefulWidget {
   final GameEvent event;
@@ -72,8 +73,8 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
 
         if (pending.isEmpty && participants.isEmpty) {
           return Center(
-              child: Text("No hay participantes ni solicitudes.",
-                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5))));
+              child: Text(AppLocalizations.of(context)!.noParticipantsOrRequests,
+                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5))));
         }
 
         // --- SORT: banned/suspended go to bottom ---
@@ -103,10 +104,10 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
               decoration: BoxDecoration(
                 color: Theme.of(context).cardTheme.color,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                 boxShadow: [
                   BoxShadow(
-                    color: Theme.of(context).dividerColor.withOpacity(0.05),
+                    color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -116,12 +117,12 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                 controller: _searchController,
                 style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
                 decoration: InputDecoration(
-                  hintText: 'Buscar por nombre o email...',
-                  hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
-                  prefixIcon: Icon(Icons.search, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                  hintText: AppLocalizations.of(context)!.searchByNameOrEmailHint,
+                  hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
+                  prefixIcon: Icon(Icons.search, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
-                          icon: Icon(Icons.clear, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                          icon: Icon(Icons.clear, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                           onPressed: () {
                             _searchController.clear();
                             setState(() => _searchQuery = '');
@@ -146,7 +147,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    child: Text("Solicitudes Pendientes",
+                    child: Text(AppLocalizations.of(context)!.pendingRequestsTitle,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             color: AppTheme.lGoldAction,
@@ -158,9 +159,9 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                       onPressed: () => widget.onApproveAll(pending),
                       icon:
                           const Icon(Icons.done_all, color: Colors.green),
-                      label: const FittedBox(
-                        child: Text("ACEPTAR TODOS",
-                            style: TextStyle(
+                      label: FittedBox(
+                        child: Text(AppLocalizations.of(context)!.approveAllButton,
+                            style: const TextStyle(
                                 color: Colors.green,
                                 fontWeight: FontWeight.bold)),
                       ),
@@ -178,16 +179,16 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
               const SizedBox(height: 20),
             ],
 
-            const Text("Participantes Inscritos (Ranking)",
-                style: TextStyle(
+            Text(AppLocalizations.of(context)!.enrolledParticipantsRanking,
+                style: const TextStyle(
                     color: AppTheme.lGoldAction,
                     fontSize: 18,
                     fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
             if (participants.isEmpty)
               Text(
-                  "Nadie inscrito aún.",
-                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)))
+                  AppLocalizations.of(context)!.noEnrolledYet,
+                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)))
             else
               ...participants.map((player) {
                 final userId = player['user_id'] as String;
@@ -219,7 +220,7 @@ class _ParticipantsTabState extends State<ParticipantsTab> {
                   eventId: widget.event.id,
                   onStatsUpdated: () => widget.onFetchLeaderboard(),
                 );
-              }).toList(),
+              }),
           ],
         );
       },

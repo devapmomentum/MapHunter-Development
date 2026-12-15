@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
@@ -6,7 +7,6 @@ import 'package:map_hunter/core/theme/app_theme.dart';
 import '../widgets/leaderboard_card.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/models/player.dart';
-import '../../auth/providers/player_provider.dart';
 
 class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
@@ -37,11 +37,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   Widget build(BuildContext context) {
     final gameProvider = Provider.of<GameProvider>(context);
     final leaderboard = gameProvider.leaderboard;
-    final isDarkMode = true; // UI always dark-styled
-    const Color currentText = Colors.white;
     const Color currentTextSec = Colors.white70;
     const Color currentSurface = AppTheme.dSurface1;
-    final currentUserGameId = gameProvider.targetPlayerId; 
     
     // FILTER LOGIC FOR INVISIBILITY
     final activePowers = gameProvider.activePowerEffects;
@@ -92,7 +89,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [AppTheme.accentGold.withOpacity(0.2), Colors.transparent],
+                    colors: [AppTheme.accentGold.withValues(alpha: 0.2), Colors.transparent],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                   ),
@@ -110,7 +107,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      "¡FELICIDADES ${displayLeaderboard[0].name.toUpperCase()}!",
+                      AppLocalizations.of(context)!.congratulationsWinner(displayLeaderboard[0].name.toUpperCase()),
                       style: const TextStyle(
                         color: AppTheme.accentGold,
                         fontWeight: FontWeight.w900,
@@ -121,9 +118,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 5),
-                    const Text(
-                      "Ha recolectado TODOS los tréboles",
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                    Text(
+                      AppLocalizations.of(context)!.allCloversCollected,
+                      style: const TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ],
                 ),
@@ -139,7 +136,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Ranking',
+                          AppLocalizations.of(context)!.rankingTitle,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 28,
@@ -150,8 +147,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Más pistas completadas',
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.moreCluesCompleted,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -167,7 +164,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: AppTheme.accentGold.withOpacity(0.3),
+                          color: AppTheme.accentGold.withValues(alpha: 0.3),
                           blurRadius: 15,
                           spreadRadius: 2,
                         ),
@@ -226,8 +223,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               ),
             
             // Si hay menos de 3, mostrar mensaje o lista simple
-            if (displayLeaderboard.isEmpty)
-               Expanded(child: Center(child: Text("Cargando ranking...", style: TextStyle(color: currentTextSec)))),
+             if (displayLeaderboard.isEmpty)
+                Expanded(child: Center(child: Text(AppLocalizations.of(context)!.loadingRanking, style: TextStyle(color: currentTextSec)))),
 
             // Rest of the leaderboard
             if (displayLeaderboard.isNotEmpty)
@@ -260,7 +257,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 }
   
   Widget _buildPodiumPosition(dynamic player, int position, double height, Color color) {
-    const bool isDarkMode = true;
     const Color currentText = Colors.white;
     const Color currentTextSec = Colors.white70;
 
@@ -277,7 +273,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                 border: Border.all(color: color, width: 3),
                 boxShadow: [
                   BoxShadow(
-                    color: color.withOpacity(0.4),
+                    color: color.withValues(alpha: 0.4),
                     blurRadius: 10,
                     spreadRadius: 2,
                   ),
@@ -361,13 +357,13 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           width: 80,
           height: height,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
             border: Border.all(color: color, width: 2),
           ),
           child: Center(
             child: Text(
-              '${player.totalXP} Pistas', // CAMBIO AQUI: XP -> Pistas
+              AppLocalizations.of(context)!.cluesCount(player.totalXP),
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,

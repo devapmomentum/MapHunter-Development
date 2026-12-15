@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:async';
 import 'dart:math';
 import '../../models/clue.dart';
@@ -11,8 +10,7 @@ import 'game_over_overlay.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../../auth/providers/player_provider.dart';
 import '../../../mall/screens/mall_screen.dart';
-import 'package:map_hunter/features/game/services/emoji_movie_service.dart';
-import 'package:map_hunter/features/game/models/emoji_movie_problem.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 
 class EmojiMovieMinigame extends StatefulWidget {
@@ -53,7 +51,6 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
   List<String> _options = []; // The 4 options to display
 
   // Service
-  late EmojiMovieService _movieService;
   // Cache fetched movies
   final List<String> _usedEmojiSets = []; // Track used emojis to avoid repeats
 
@@ -78,9 +75,8 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
 
   Future<void> _loadDataAndStart() async {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
-    if (gameProvider.minigameEmojiMovies.isEmpty) {
-      await gameProvider.loadMinigameData();
-    }
+    final locale = Localizations.localeOf(context).languageCode;
+    await gameProvider.loadMinigameData(locale: locale);
     if (mounted) {
       _initializeGameData();
     }
@@ -103,7 +99,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
         setState(() => _secondsRemaining--);
       } else {
         _gameTimer?.cancel();
-        _handleMistake("¡Tiempo agotado!");
+        _handleMistake(AppLocalizations.of(context)!.timeUp);
       }
     });
   }
@@ -125,8 +121,8 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
     String correctAnswer;
 
     if (hasCustomData) {
-      _displayEmojis = question!;
-      correctAnswer = answer!.trim();
+      _displayEmojis = question;
+      correctAnswer = answer.trim();
       _validAnswers = [correctAnswer.toLowerCase()];
       _generateOptions(correctAnswer, gameProvider.minigameEmojiMovies);
       setState(() => _isLoading = false);
@@ -187,7 +183,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
     }
 
     while (optionsSet.length < 4) {
-      optionsSet.add("Película ${optionsSet.length + 1}");
+      optionsSet.add(AppLocalizations.of(context)!.emojiMoviePlaceholderOption(optionsSet.length + 1));
     }
 
     _options = optionsSet.toList();
@@ -225,7 +221,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
       _handleSuccess();
     } else {
       _shakeController.forward(from: 0.0);
-      _handleMistake("Respuesta incorrecta");
+      _handleMistake(AppLocalizations.of(context)!.incorrectAnswer);
     }
   }
 
@@ -258,7 +254,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
       if (newLives <= 0) {
         _endGame(
             win: false,
-            reason: "$reason.\n\nLa respuesta era: $correctAnswerDisplay",
+            reason: "$reason.\n\n${AppLocalizations.of(context)!.realityLabel} $correctAnswerDisplay",
             lives: newLives);
       } else {
         showDialog(
@@ -266,16 +262,16 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
           barrierDismissible: false,
           builder: (context) => AlertDialog(
             backgroundColor: AppTheme.surfaceDark,
-            title: const Text("¡RESPUESTA INCORRECTA!",
+            title: Text(AppLocalizations.of(context)!.incorrectAnswer,
                 style: TextStyle(color: AppTheme.dangerRed, fontSize: 18)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("La película para",
-                    style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.theMovieFor,
+                    style: const TextStyle(color: Colors.white70)),
                 Text(_displayEmojis,
                     style: const TextStyle(fontSize: 40)),
-                const Text("es:", style: TextStyle(color: Colors.white70)),
+                Text(AppLocalizations.of(context)!.isLabel, style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 10),
                 Text(correctAnswerDisplay,
                     textAlign: TextAlign.center,
@@ -291,8 +287,8 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
                   Navigator.pop(context);
                   _initializeGameData();
                 },
-                child: const Text("CONTINUAR",
-                    style: TextStyle(color: AppTheme.accentGold)),
+                child: Text(AppLocalizations.of(context)!.continueLabel,
+                    style: const TextStyle(color: AppTheme.accentGold)),
               ),
             ],
           ),
@@ -318,8 +314,8 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
 
       setState(() {
         _showOverlay = true;
-        _overlayTitle = currentLives <= 0 ? "GAME OVER" : "INTENTA DE NUEVO";
-        _overlayMessage = reason ?? "Respuesta incorrecta";
+        _overlayTitle = currentLives <= 0 ? "GAME OVER" : AppLocalizations.of(context)!.tryAgainTitle;
+        _overlayMessage = reason ?? AppLocalizations.of(context)!.incorrectAnswer;
         _canRetry = currentLives > 0;
         _showShopButton = true;
       });
@@ -362,7 +358,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
                     bottom: MediaQuery.of(context).size.height < 700 ? 5 : 15),
                 decoration: BoxDecoration(
                   color: isLowTime
-                      ? AppTheme.dangerRed.withOpacity(0.2)
+                      ? AppTheme.dangerRed.withValues(alpha: 0.2)
                       : Colors.black26,
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(
@@ -386,7 +382,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppTheme.primaryPurple.withOpacity(0.3),
+                        color: AppTheme.primaryPurple.withValues(alpha: 0.3),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text("$_moviesGuessed/$_targetMovies",
@@ -398,7 +394,7 @@ class _EmojiMovieMinigameState extends State<EmojiMovieMinigame>
                 ),
               ),
 
-              const Text("ADIVINA LA PELÍCULA",
+              Text(AppLocalizations.of(context)!.guessTheMovie,
                   style: TextStyle(
                       color: Colors.white60,
                       fontSize: 14,

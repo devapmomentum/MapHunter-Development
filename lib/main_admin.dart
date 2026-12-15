@@ -5,6 +5,8 @@ import 'dart:ui'; // Para PointerDeviceKind
 import 'package:provider/provider.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
 
 import 'features/game/providers/game_provider.dart';
 import 'features/auth/providers/player_provider.dart';
@@ -56,7 +58,7 @@ Future<void> main() async {
           child: Padding(
             padding: const EdgeInsets.all(20.0),
             child: Text(
-              "Error al inicializar la app:\n$e",
+              "Error initializing the app:\n$e",
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.red, fontSize: 18),
             ),
@@ -126,6 +128,16 @@ class MapHunterAdminApp extends StatelessWidget {
       child: MaterialApp(
         title: 'MapHunter Admin',
         debugShowCheckedModeBanner: false,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          Locale('es'),
+          Locale('en'),
+        ],
         scrollBehavior: const MaterialScrollBehavior().copyWith(
           dragDevices: {
             PointerDeviceKind.mouse,

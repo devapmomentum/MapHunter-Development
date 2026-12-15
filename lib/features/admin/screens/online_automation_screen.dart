@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/app_config_service.dart';
 import '../../../shared/widgets/coin_image.dart';
 import '../../mall/models/power_item.dart';
-import '../../game/providers/online_schedule_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../auth/providers/player_provider.dart';
 
 class OnlineAutomationScreen extends StatefulWidget {
   const OnlineAutomationScreen({super.key});
@@ -47,7 +48,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text(success ? 'Configuración guardada' : 'Error al guardar'),
+                Text(success ? AppLocalizations.of(context)!.adminConfigSaved : AppLocalizations.of(context)!.adminErrorSaving),
             backgroundColor: success ? Colors.green : Colors.red,
           ),
         );
@@ -79,8 +80,8 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(isSuccess
-                ? 'Evento generado con $cluesCount minijuegos'
-                : 'Error: ${data?['error'] ?? 'Fallo en la generación'}'),
+                ? AppLocalizations.of(context)!.adminEventGenerated(cluesCount)
+                : '${AppLocalizations.of(context)!.errorLabel}: ${data?['error'] ?? AppLocalizations.of(context)!.adminGenerationFailed}'),
             backgroundColor: isSuccess ? Colors.green : Colors.red,
           ),
         );
@@ -89,7 +90,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('Error de red: $e'), backgroundColor: Colors.red),
+              content: Text('${AppLocalizations.of(context)!.adminNetworkError}: $e'), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -143,7 +144,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
               child: Text(
-                'Automatización Online',
+                AppLocalizations.of(context)!.adminOnlineAutomationTitle,
                 style: TextStyle(
                     color: Theme.of(context).textTheme.displayLarge?.color,
                     fontSize: 28,
@@ -151,7 +152,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
               ),
             ),
             Text(
-              'Configura la creación automática de competencias.',
+              AppLocalizations.of(context)!.adminOnlineAutomationSubtitle,
               style: TextStyle(
                   color: Theme.of(context).textTheme.bodyMedium?.color,
                   fontSize: 16),
@@ -161,7 +162,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
         ElevatedButton.icon(
           onPressed: _triggerManual,
           icon: const Icon(Icons.flash_on_rounded),
-          label: const Text('Generar Ahora'),
+          label: Text(AppLocalizations.of(context)!.adminGenerateNow),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppTheme.lGoldAction,
             foregroundColor: Colors.white,
@@ -187,7 +188,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -195,7 +196,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
             border: Border.all(
                 color: isEnabled
                     ? AppTheme.lGoldAction
-                    : Theme.of(context).dividerColor.withOpacity(0.1)),
+                    : Theme.of(context).dividerColor.withValues(alpha: 0.1)),
           ),
           child: isNarrow
               ? Column(
@@ -209,7 +210,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                                     .textTheme
                                     .bodyMedium
                                     ?.color
-                                    ?.withOpacity(0.2),
+                                    ?.withValues(alpha: 0.2),
                             size: 28),
                         const SizedBox(width: 12),
                         Expanded(
@@ -218,8 +219,8 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             alignment: Alignment.centerLeft,
                             child: Text(
                               isEnabled
-                                  ? 'Automatización ACTIVA'
-                                  : 'Automatización DESACTIVADA',
+                                  ? AppLocalizations.of(context)!.adminAutomationActive
+                                  : AppLocalizations.of(context)!.adminAutomationDisabled,
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
@@ -236,19 +237,19 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             setState(() => _config['enabled'] = val);
                             _saveConfig();
                           },
-                          activeColor: AppTheme.lGoldAction,
+                          activeThumbColor: AppTheme.lGoldAction,
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Si está activa, el sistema generará eventos según el intervalo definido.',
+                      AppLocalizations.of(context)!.adminAutomationDesc,
                       style: TextStyle(
                           color: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.6),
+                              ?.withValues(alpha: 0.6),
                           fontSize: 13),
                       textAlign: TextAlign.center,
                     ),
@@ -263,7 +264,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                                 .textTheme
                                 .bodyMedium
                                 ?.color
-                                ?.withOpacity(0.2),
+                                ?.withValues(alpha: 0.2),
                         size: 32),
                     const SizedBox(width: 16),
                     Expanded(
@@ -274,8 +275,8 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             fit: BoxFit.scaleDown,
                             child: Text(
                               isEnabled
-                                  ? 'Automatización ACTIVA'
-                                  : 'Automatización DESACTIVADA',
+                                  ? AppLocalizations.of(context)!.adminAutomationActive
+                                  : AppLocalizations.of(context)!.adminAutomationDisabled,
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
@@ -286,13 +287,13 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             ),
                           ),
                           Text(
-                            'Si está activa, el sistema generará eventos según el intervalo definido.',
+                            AppLocalizations.of(context)!.adminAutomationDesc,
                             style: TextStyle(
                                 color: Theme.of(context)
                                     .textTheme
                                     .bodyMedium
                                     ?.color
-                                    ?.withOpacity(0.6),
+                                    ?.withValues(alpha: 0.6),
                                 fontSize: 14),
                           ),
                         ],
@@ -304,7 +305,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                         setState(() => _config['enabled'] = val);
                         _saveConfig();
                       },
-                      activeColor: AppTheme.lGoldAction,
+                      activeThumbColor: AppTheme.lGoldAction,
                     ),
                   ],
                 ),
@@ -324,10 +325,10 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -336,20 +337,20 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Modo de Creación',
+          Text(AppLocalizations.of(context)!.adminCreationModeTitle,
               style: TextStyle(
                   color: Theme.of(context).textTheme.displayLarge?.color,
                   fontSize: 18,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(
-            'Solo un modo puede estar activo. "Automático" usa el intervalo; "Programado" usa horarios fijos (hora Venezuela).',
+            AppLocalizations.of(context)!.adminCreationModeDesc,
             style: TextStyle(
                 color: Theme.of(context)
                     .textTheme
                     .bodyMedium
                     ?.color
-                    ?.withOpacity(0.6),
+                    ?.withValues(alpha: 0.6),
                 fontSize: 13),
           ),
           const SizedBox(height: 16),
@@ -360,7 +361,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                 return Column(
                   children: [
                     _ModeButton(
-                      label: 'Automático',
+                      label: AppLocalizations.of(context)!.adminAutomaticLabel,
                       icon: Icons.autorenew,
                       selected: mode == 'automatic',
                       onTap: () {
@@ -370,7 +371,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                     ),
                     const SizedBox(height: 12),
                     _ModeButton(
-                      label: 'Programado',
+                      label: AppLocalizations.of(context)!.adminScheduledLabel,
                       icon: Icons.schedule,
                       selected: mode == 'scheduled',
                       onTap: () {
@@ -385,7 +386,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                 children: [
                   Expanded(
                     child: _ModeButton(
-                      label: 'Automático',
+                      label: AppLocalizations.of(context)!.adminAutomaticLabel,
                       icon: Icons.autorenew,
                       selected: mode == 'automatic',
                       onTap: () {
@@ -397,7 +398,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _ModeButton(
-                      label: 'Programado',
+                      label: AppLocalizations.of(context)!.adminScheduledLabel,
                       icon: Icons.schedule,
                       selected: mode == 'scheduled',
                       onTap: () {
@@ -416,13 +417,13 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
               children: [
                 Expanded(
                   child: Text(
-                    'Horarios programados (VEN)',
+                    AppLocalizations.of(context)!.adminScheduledHoursLabel,
                     style: TextStyle(
                         color: Theme.of(context)
                             .textTheme
                             .bodyMedium
                             ?.color
-                            ?.withOpacity(0.8),
+                            ?.withValues(alpha: 0.8),
                         fontSize: 14,
                         fontWeight: FontWeight.bold),
                   ),
@@ -439,13 +440,13 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'No hay horarios configurados. Presiona + para agregar.',
+                  AppLocalizations.of(context)!.adminNoSchedulesConfigured,
                   style: TextStyle(
                       color: Theme.of(context)
                           .textTheme
                           .bodyMedium
                           ?.color
-                          ?.withOpacity(0.4),
+                          ?.withValues(alpha: 0.4),
                       fontSize: 13),
                 ),
               ),
@@ -462,7 +463,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                         .textTheme
                         .bodyMedium
                         ?.color
-                        ?.withOpacity(0.04),
+                        ?.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -508,7 +509,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: const TimeOfDay(hour: 12, minute: 0),
-      helpText: 'Selecciona hora Venezuela',
+      helpText: AppLocalizations.of(context)!.adminSelectVenezuelaTime,
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
@@ -582,9 +583,9 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.lGoldAction.withOpacity(0.1),
+        color: AppTheme.lGoldAction.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -593,7 +594,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Próximo evento: ${DateFormat('HH:mm').format(local)} (hora VEN) — en ${hh}h ${mm}m',
+              AppLocalizations.of(context)!.adminNextEventLabel('${DateFormat('HH:mm').format(local)} (+${hh}h ${mm}m)'),
               style: TextStyle(
                   color: Theme.of(context).textTheme.displayLarge?.color,
                   fontSize: 13,
@@ -612,10 +613,10 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -627,7 +628,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
           Row(
             children: [
               Expanded(
-                child: Text('Parámetros de Generación',
+                child: Text(AppLocalizations.of(context)!.adminGenerationParamsTitle,
                     style: TextStyle(
                         color: Theme.of(context).textTheme.displayLarge?.color,
                         fontSize: 18,
@@ -641,52 +642,57 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
           const SizedBox(height: 24),
           // Show interval slider only in automatic mode
           if (mode == 'automatic')
-            _buildSlider('Intervalo (minutos)', 'interval_minutes', 10, 1440, 1),
-          _buildSlider('Copa Mín. Jugadores', 'min_players', 5, 20, 1),
-          _buildSlider('Copa Máx. Jugadores', 'max_players', 20, 60, 1),
-          _buildSlider('Cant. Mín. Minijuegos', 'min_games', 2, 6, 1),
-          _buildSlider('Cant. Máx. Minijuegos', 'max_games', 6, 15, 1),
-          _buildSlider('Entry Fee Mín [COIN]', 'min_fee', 0, 50, 5),
-          _buildSlider('Entry Fee Máx [COIN]', 'max_fee', 0, 300, 5),
-          const Padding(
-            padding: EdgeInsets.only(left: 16.0, bottom: 20.0),
-            child: Text(
-              "💡 Si Mín != Máx, el precio de entrada será aleatorio entre ambos.",
-              style: TextStyle(
-                  color: AppTheme.lGoldText,
-                  fontSize: 12,
-                  fontStyle: FontStyle.italic),
+            _buildSlider(AppLocalizations.of(context)!.adminIntervalMinutesLabel, 'interval_minutes', 10, 1440, 1),
+          _buildSlider(AppLocalizations.of(context)!.adminMinCupPlayersLabel, 'min_players', 5, 20, 1),
+          _buildSlider(AppLocalizations.of(context)!.adminMaxCupPlayersLabel, 'max_players', 20, 60, 1),
+          _buildSlider(AppLocalizations.of(context)!.adminMinMinigamesLabel, 'min_games', 2, 6, 1),
+          _buildSlider(AppLocalizations.of(context)!.adminMaxMinigamesLabel, 'max_games', 6, 15, 1),
+          if (Provider.of<PlayerProvider>(context, listen: false)
+                  .currentPlayer
+                  ?.isAdmin ==
+              true) ...[
+            _buildSlider('${AppLocalizations.of(context)!.adminMinEntryFeeLabel} [COIN]', 'min_fee', 0, 50, 5),
+            _buildSlider('${AppLocalizations.of(context)!.adminMaxEntryFeeLabel} [COIN]', 'max_fee', 0, 300, 5),
+            Padding(
+              padding: const EdgeInsets.only(left: 16.0, bottom: 20.0),
+              child: Text(
+                AppLocalizations.of(context)!.adminRandomFeeHint,
+                style: const TextStyle(
+                    color: AppTheme.lGoldText,
+                    fontSize: 12,
+                    fontStyle: FontStyle.italic),
+              ),
             ),
-          ),
+          ],
           const Divider(height: 32),
           Text(
-            'Inicio de Sala (Pending → Active)',
+            AppLocalizations.of(context)!.adminRoomStartTitle,
             style: TextStyle(
                 color: Theme.of(context)
                     .textTheme
                     .bodyMedium
                     ?.color
-                    ?.withOpacity(0.8),
+                    ?.withValues(alpha: 0.8),
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.5),
           ),
           const SizedBox(height: 8),
-          _buildSlider('Espera antes de iniciar (min)', 'pending_wait_minutes',
+          _buildSlider(AppLocalizations.of(context)!.adminWaitBeforeStartLabel, 'pending_wait_minutes',
               1, 120, 1),
           _buildSlider(
-              'Jugadores mín. para iniciar', 'min_players_to_start', 2, 20, 1),
+              AppLocalizations.of(context)!.adminMinPlayersToStartLabel, 'min_players_to_start', 2, 20, 1),
           const Divider(height: 32),
           _buildPriceSection(
             'player_prices',
-            '🎮 Precios Tienda (Jugadores)',
+            '🎮 ${AppLocalizations.of(context)!.adminPlayerStorePrices}',
             AppTheme.lGoldAction,
           ),
-          Divider(color: Theme.of(context).dividerColor.withOpacity(0.2), height: 32),
+          Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.2), height: 32),
           _buildPriceSection(
             'spectator_prices',
-            '👁 Precios Tienda (Espectadores)',
-            AppTheme.lGoldAction.withOpacity(0.8),
+            '👁 ${AppLocalizations.of(context)!.adminSpectatorPrices}',
+            AppTheme.lGoldAction.withValues(alpha: 0.8),
           ),
         ],
       ),
@@ -720,13 +726,13 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                 Text(power.icon, style: const TextStyle(fontSize: 18)),
                 const SizedBox(width: 8),
                 Expanded(
-                    child: Text(power.name,
+                    child: Text(power.getLocalizedName(context),
                         style: TextStyle(
                             color: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
                                 ?.color
-                                ?.withOpacity(0.8),
+                                ?.withValues(alpha: 0.8),
                             fontSize: 13))),
                 SizedBox(
                   width: 80,
@@ -746,11 +752,11 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(
-                              color: color.withOpacity(0.3))),
+                              color: color.withValues(alpha: 0.3))),
                       enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(
-                              color: color.withOpacity(0.1))),
+                              color: color.withValues(alpha: 0.1))),
                     ),
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     onChanged: (val) {
@@ -791,7 +797,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
                             .textTheme
                             .bodyMedium
                             ?.color
-                            ?.withOpacity(0.7),
+                            ?.withValues(alpha: 0.7),
                         fontSize: 14)),
                 if (label.contains('[COIN]')) ...[
                   const SizedBox(width: 4),
@@ -811,7 +817,7 @@ class _OnlineAutomationScreenState extends State<OnlineAutomationScreen> {
           max: max,
           divisions: ((max - min) / (divisions)).toInt(),
           activeColor: AppTheme.lGoldAction,
-          inactiveColor: Theme.of(context).dividerColor.withOpacity(0.1),
+          inactiveColor: Theme.of(context).dividerColor.withValues(alpha: 0.1),
           onChanged: (val) => setState(() => _config[key] = val.toInt()),
         ),
         const SizedBox(height: 8),
@@ -842,13 +848,13 @@ class _ModeButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
           color: selected
-              ? AppTheme.lGoldAction.withOpacity(0.15)
+              ? AppTheme.lGoldAction.withValues(alpha: 0.15)
               : Theme.of(context).cardTheme.color,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected
                 ? AppTheme.lGoldAction
-                : Theme.of(context).dividerColor.withOpacity(0.1),
+                : Theme.of(context).dividerColor.withValues(alpha: 0.1),
             width: selected ? 2 : 1,
           ),
         ),
@@ -861,7 +867,7 @@ class _ModeButton extends StatelessWidget {
                         .textTheme
                         .bodyMedium
                         ?.color
-                        ?.withOpacity(0.3),
+                        ?.withValues(alpha: 0.3),
                 size: 28),
             const SizedBox(height: 6),
             Text(
@@ -873,7 +879,7 @@ class _ModeButton extends StatelessWidget {
                         .textTheme
                         .bodyMedium
                         ?.color
-                        ?.withOpacity(0.5),
+                        ?.withValues(alpha: 0.5),
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                 fontSize: 14,
               ),

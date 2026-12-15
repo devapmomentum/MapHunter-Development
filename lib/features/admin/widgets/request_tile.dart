@@ -8,6 +8,8 @@ import '../../../shared/models/player.dart';
 import '../services/admin_service.dart';
 import '../../../shared/widgets/coin_image.dart';
 import '../../mall/models/power_item.dart';
+import '../../../l10n/app_localizations.dart';
+
 
 class RequestTile extends StatefulWidget {
   final GameRequest request;
@@ -58,23 +60,24 @@ class _RequestTileState extends State<RequestTile> {
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
     final cardColor = Theme.of(context).cardTheme.color;
 
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: cardColor,
         title: Text(
-            isBanned ? "Desbanear de Competencia" : "Banear de Competencia",
+            isBanned ? l10n.unbanFromCompetition : l10n.banFromCompetition,
             style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
         content: Text(
           isBanned
-              ? "¿Permitir el acceso nuevamente a este usuario a esta competencia?"
-              : "¿Estás seguro? El usuario será expulsado de esta competencia.",
-          style: TextStyle(color: textColor?.withOpacity(0.7)),
+              ? l10n.unbanConfirmation
+              : l10n.banConfirmation,
+          style: TextStyle(color: textColor?.withValues(alpha: 0.7)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text("Cancelar", style: TextStyle(color: textColor?.withOpacity(0.6))),
+            child: Text(l10n.cancel, style: TextStyle(color: textColor?.withValues(alpha: 0.6))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -91,18 +94,18 @@ class _RequestTileState extends State<RequestTile> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                         content: Text(isBanned
-                            ? "Usuario desbaneado de competencia"
-                            : "Usuario baneado de competencia")),
+                            ? l10n.userUnbannedMsg
+                            : l10n.userBannedMsg)),
                   );
                 }
               } catch (e) {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context)
-                      .showSnackBar(SnackBar(content: Text("Error: $e")));
+                      .showSnackBar(SnackBar(content: Text("${l10n.errorTitle}: $e")));
                 }
               }
             },
-            child: Text(isBanned ? "DESBANEAR" : "BANEAR"),
+            child: Text(isBanned ? l10n.unbanButtonLabel : l10n.banButtonLabel),
           ),
         ],
       ),
@@ -117,19 +120,20 @@ class _RequestTileState extends State<RequestTile> {
       final provider = Provider.of<GameRequestProvider>(context, listen: false);
       final result = await provider.approveRequest(widget.request.id);
 
-      if (!mounted) return;
+      if (!context.mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       final success = result['success'] == true;
       if (success) {
         final paid = result['paid'] == true;
-        final amount = result['amount'] ?? 0;
+        final amount = (result['amount'] ?? 0).toString();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
               children: [
                 Text(paid
-                    ? '✅ Aprobado y cobrado: $amount '
-                    : '✅ Aprobado (evento gratuito)'),
+                    ? l10n.approvedAndCharged(amount)
+                    : l10n.approvedFreeEvent),
                 if (paid) const CoinImage(size: 16),
               ],
             ),
@@ -143,28 +147,28 @@ class _RequestTileState extends State<RequestTile> {
           case 'PAYMENT_FAILED':
             final paymentError = result['payment_error'] ?? '';
             message = paymentError == 'INSUFFICIENT_CLOVERS'
-                ? '❌ Saldo insuficiente del usuario'
-                : '❌ Error en el pago: $paymentError';
+                ? l10n.insufficientUserBalance
+                : l10n.errorInPayment(paymentError.toString());
             break;
           case 'REQUEST_NOT_PENDING':
             message =
-                '⚠️ La solicitud ya no está pendiente (${result['current_status']})';
+                l10n.requestNotPending(result['current_status']?.toString() ?? 'unknown');
             break;
           case 'REQUEST_NOT_FOUND':
-            message = '⚠️ Solicitud no encontrada';
+            message = l10n.requestNotFound;
             break;
           default:
-            message = '❌ Error: $error';
+            message = '${l10n.errorTitle}: $error';
         }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(message), backgroundColor: Colors.red),
         );
       }
     } catch (e) {
-      if (mounted) {
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('Error al aprobar: $e'),
+              content: Text('${AppLocalizations.of(context)!.errorApproving}: $e'),
               backgroundColor: Colors.red),
         );
       }
@@ -174,141 +178,33 @@ class _RequestTileState extends State<RequestTile> {
   }
 
   void _showAdjustDialog(BuildContext context, String field, int currentValue) {
-    final label = field == 'coins' ? 'Monedas' : 'Vidas';
+    final l10n = AppLocalizations.of(context)!;
+    final label = field == 'coins' ? l10n.coinsLabel : l10n.livesLabel;
     final customIcon = field == 'coins'
         ? const Icon(Icons.monetization_on, size: 22, color: Colors.amber)
         : null;
     final icon = field == 'coins' ? null : Icons.favorite;
     final color = field == 'coins' ? const Color(0xFFD4AF37) : Colors.redAccent;
-    final controller = TextEditingController(text: currentValue.toString());
     final maxValue = field == 'lives' ? 3 : 99999;
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
     final cardColor = Theme.of(context).cardTheme.color;
 
     showDialog(
       context: context,
-      builder: (ctx) {
-        int tempValue = currentValue;
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              backgroundColor: cardColor,
-              title: Row(
-                children: [
-                  if (customIcon != null)
-                    customIcon
-                  else
-                    Icon(icon, color: color, size: 22),
-                  const SizedBox(width: 8),
-                  Text('Ajustar $label',
-                      style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
-                ],
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    widget.request.playerName ?? 'Jugador',
-                    style: TextStyle(color: textColor?.withOpacity(0.7), fontSize: 14),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.remove_circle,
-                            color: Colors.redAccent, size: 32),
-                        onPressed: tempValue > 0
-                            ? () {
-                                setDialogState(() {
-                                  tempValue--;
-                                  controller.text = tempValue.toString();
-                                });
-                              }
-                            : null,
-                      ),
-                      const SizedBox(width: 12),
-                      SizedBox(
-                        width: 80,
-                        child: TextField(
-                          controller: controller,
-                          keyboardType: TextInputType.number,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: color,
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          decoration: InputDecoration(
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide:
-                                  BorderSide(color: color.withOpacity(0.3)),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide:
-                                  BorderSide(color: color.withOpacity(0.3)),
-                            ),
-                            contentPadding:
-                                const EdgeInsets.symmetric(vertical: 8),
-                          ),
-                          onChanged: (v) {
-                            final parsed = int.tryParse(v);
-                            if (parsed != null) {
-                              setDialogState(
-                                  () => tempValue = parsed.clamp(0, maxValue));
-                            }
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      IconButton(
-                        icon: const Icon(Icons.add_circle,
-                            color: Colors.greenAccent, size: 32),
-                        onPressed: tempValue < maxValue
-                            ? () {
-                                setDialogState(() {
-                                  tempValue++;
-                                  controller.text = tempValue.toString();
-                                });
-                              }
-                            : null,
-                      ),
-                    ],
-                  ),
-                  if (field == 'lives')
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text('Máximo: 3 vidas',
-                          style:
-                              TextStyle(color: textColor?.withOpacity(0.4), fontSize: 11)),
-                    ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx),
-                  child: Text('Cancelar', style: TextStyle(color: textColor?.withOpacity(0.6))),
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: color, foregroundColor: Colors.white),
-                  onPressed: () async {
-                    Navigator.pop(ctx);
-                    final finalValue =
-                        int.tryParse(controller.text) ?? tempValue;
-                    await _applyStatChange(
-                        field, finalValue.clamp(0, maxValue));
-                  },
-                  child: const Text('Guardar'),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
+      builder: (ctx) => _StatAdjustDialog(
+        playerName: widget.request.playerName,
+        label: label,
+        customIcon: customIcon,
+        icon: icon,
+        color: color,
+        initialValue: currentValue,
+        maxValue: maxValue,
+        showMaxLivesNote: field == 'lives',
+        textColor: textColor,
+        cardColor: cardColor,
+        onSave: (value) => _applyStatChange(field, value),
+      ),
+    );  }
 
   Future<void> _applyStatChange(String field, int newValue) async {
     if (_isAdjusting || widget.eventId == null) return;
@@ -322,10 +218,11 @@ class _RequestTileState extends State<RequestTile> {
         value: newValue,
       );
       if (mounted) {
-        final label = field == 'coins' ? 'Monedas' : 'Vidas';
+        final l10n = AppLocalizations.of(context)!;
+        final label = field == 'coins' ? l10n.coinsLabel : l10n.livesLabel;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅ $label actualizado a $newValue'),
+            content: Text('✅ $label ${l10n.updateSuccessful} ($newValue)'),
             backgroundColor: Colors.green,
           ),
         );
@@ -361,13 +258,14 @@ class _RequestTileState extends State<RequestTile> {
           return !excludedIds.contains(p.id);
         }).toList();
 
+        final l10n = AppLocalizations.of(context)!;
         return AlertDialog(
           backgroundColor: cardColor,
           title: Row(
             children: [
               Icon(Icons.bolt, color: primaryColor, size: 22),
               const SizedBox(width: 8),
-              Text('Afectar Jugador', style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
+              Text(l10n.affectPlayer, style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
             ],
           ),
           content: SizedBox(
@@ -384,7 +282,7 @@ class _RequestTileState extends State<RequestTile> {
                       style: TextStyle(color: textColor, fontWeight: FontWeight.w600)),
                   subtitle: Text(power.description,
                       style:
-                          TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
+                          TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 12)),
                   trailing:
                       Icon(Icons.flash_on, color: primaryColor, size: 18),
                   onTap: () async {
@@ -398,7 +296,7 @@ class _RequestTileState extends State<RequestTile> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: Text('Cancelar', style: TextStyle(color: textColor?.withOpacity(0.6))),
+              child: Text(AppLocalizations.of(context)!.cancel, style: TextStyle(color: textColor?.withValues(alpha: 0.6))),
             ),
           ],
         );
@@ -417,18 +315,29 @@ class _RequestTileState extends State<RequestTile> {
         powerSlug: power.id,
       );
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('⚡ ${power.name} aplicado a ${widget.request.playerName}'),
+                Text(l10n.powerAppliedTo(power.name, widget.request.playerName)),
             backgroundColor: Colors.blueAccent,
           ),
         );
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final msg = switch (e) {
+          AdminServiceException(:final code, :final details) => switch (code) {
+              AdminErrorCode.adminRegistrationFailed =>
+                l10n.adminRegistrationFailed(details),
+              AdminErrorCode.targetPlayerNotFound =>
+                l10n.adminTargetPlayerNotFound,
+            },
+          _ => 'Error: $e',
+        };
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text(msg), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -440,7 +349,6 @@ class _RequestTileState extends State<RequestTile> {
   Widget build(BuildContext context) {
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
     final cardColor = Theme.of(context).cardTheme.color;
-    final primaryColor = Theme.of(context).primaryColor;
 
     return Consumer<PlayerProvider>(
       builder: (context, playerProvider, _) {
@@ -463,12 +371,12 @@ class _RequestTileState extends State<RequestTile> {
         }
 
         return Card(
-          color: isBanned ? Colors.red.withOpacity(0.05) : cardColor,
+          color: isBanned ? Colors.red.withValues(alpha: 0.05) : cardColor,
           elevation: 0,
           margin: const EdgeInsets.only(bottom: 10),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: isBanned ? Colors.red.withOpacity(0.2) : Theme.of(context).dividerColor.withOpacity(0.08)),
+            side: BorderSide(color: isBanned ? Colors.red.withValues(alpha: 0.2) : Theme.of(context).dividerColor.withValues(alpha: 0.08)),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
@@ -484,7 +392,7 @@ class _RequestTileState extends State<RequestTile> {
                                   const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                         )
                       : null,
-                  title: Text(widget.request.playerName ?? 'Desconocido',
+                  title: Text(widget.request.playerName,
                       style: TextStyle(
                         color: isBanned ? Colors.redAccent : textColor,
                         decoration:
@@ -494,16 +402,16 @@ class _RequestTileState extends State<RequestTile> {
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.request.playerEmail ?? 'No email',
-                          style: TextStyle(color: textColor?.withOpacity(0.5))),
+                      Text(widget.request.playerEmail ?? AppLocalizations.of(context)!.noEmailLabel,
+                          style: TextStyle(color: textColor?.withValues(alpha: 0.5))),
                       if (widget.request.createdAt != null)
                         Text(
-                          'Solicitud: ${_formatDate(widget.request.createdAt!)}',
+                          '${AppLocalizations.of(context)!.requestLabel}: ${_formatDate(widget.request.createdAt!)}',
                           style: TextStyle(
-                              color: textColor?.withOpacity(0.35), fontSize: 11),
+                              color: textColor?.withValues(alpha: 0.35), fontSize: 11),
                         ),
                       if (widget.isReadOnly && widget.progress != null)
-                        Text("Pistas completadas: ${widget.progress}",
+                        Text(AppLocalizations.of(context)!.completedClues(widget.progress!),
                             style: const TextStyle(
                                 color: AppTheme.lGoldAction, fontSize: 12, fontWeight: FontWeight.bold)),
                     ],
@@ -517,12 +425,12 @@ class _RequestTileState extends State<RequestTile> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.1),
+                              color: Colors.red.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(4),
-                              border: Border.all(color: Colors.redAccent.withOpacity(0.5)),
+                              border: Border.all(color: Colors.redAccent.withValues(alpha: 0.5)),
                             ),
-                            child: const Text("SUSPENDIDO",
-                                style: TextStyle(
+                            child: Text(AppLocalizations.of(context)!.suspendedStatus,
+                                style: const TextStyle(
                                     color: Colors.redAccent,
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold)),
@@ -534,7 +442,7 @@ class _RequestTileState extends State<RequestTile> {
                         IconButton(
                           icon: Icon(isBanned ? Icons.lock_open_rounded : Icons.block_rounded, size: 20),
                           color: isBanned ? Colors.green : Colors.red,
-                          tooltip: isBanned ? "Desbanear" : "Banear",
+                          tooltip: isBanned ? AppLocalizations.of(context)!.unbanButtonLabel : AppLocalizations.of(context)!.banButtonLabel,
                           onPressed: () => _toggleBan(
                               context,
                               playerProvider,
@@ -582,8 +490,10 @@ class _RequestTileState extends State<RequestTile> {
                                 size: 14, color: AppTheme.lGoldAction),
                             value: widget.coins!,
                             color: AppTheme.lGoldAction,
-                            label: 'Monedas',
-                            onTap: widget.eventId != null && !_isAdjusting
+                            label: AppLocalizations.of(context)!.coinsLabel,
+                            onTap: widget.eventId != null &&
+                                    !_isAdjusting &&
+                                    playerProvider.currentPlayer?.isAdmin == true
                                 ? () => _showAdjustDialog(
                                     context, 'coins', widget.coins!)
                                 : null,
@@ -593,7 +503,7 @@ class _RequestTileState extends State<RequestTile> {
                             icon: Icons.favorite,
                             value: widget.lives!,
                             color: Colors.redAccent,
-                            label: 'Vidas',
+                            label: AppLocalizations.of(context)!.livesLabel,
                             onTap: widget.eventId != null && !_isAdjusting
                                 ? () => _showAdjustDialog(
                                     context, 'lives', widget.lives!)
@@ -604,7 +514,7 @@ class _RequestTileState extends State<RequestTile> {
                           value: 0,
                           showValue: false,
                           color: AppTheme.lGoldAction,
-                          label: 'Lanzar Poder',
+                          label: AppLocalizations.of(context)!.launchedLabel,
                           onTap: widget.eventId != null && !_isGrantingPower
                               ? () => _showPowerSelectionDialog(context)
                               : null,
@@ -665,9 +575,9 @@ class _StatChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.08),
+          color: color.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: color.withOpacity(0.2)),
+          border: Border.all(color: color.withValues(alpha: 0.2)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -699,11 +609,171 @@ class _StatChip extends StatelessWidget {
             ],
             if (onTap != null) ...[
               const SizedBox(width: 4),
-              Icon(Icons.edit, size: 11, color: color.withOpacity(0.5)),
+              Icon(Icons.edit, size: 11, color: color.withValues(alpha: 0.5)),
             ],
           ],
         ),
       ),
+    );
+  }
+}
+
+class _StatAdjustDialog extends StatefulWidget {
+  final String playerName;
+  final String label;
+  final Widget? customIcon;
+  final IconData? icon;
+  final Color color;
+  final int initialValue;
+  final int maxValue;
+  final bool showMaxLivesNote;
+  final Color? textColor;
+  final Color? cardColor;
+  final Future<void> Function(int value) onSave;
+
+  const _StatAdjustDialog({
+    required this.playerName,
+    required this.label,
+    required this.customIcon,
+    required this.icon,
+    required this.color,
+    required this.initialValue,
+    required this.maxValue,
+    required this.showMaxLivesNote,
+    required this.textColor,
+    required this.cardColor,
+    required this.onSave,
+  });
+
+  @override
+  State<_StatAdjustDialog> createState() => _StatAdjustDialogState();
+}
+
+class _StatAdjustDialogState extends State<_StatAdjustDialog> {
+  late int _tempValue = widget.initialValue;
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.initialValue.toString());
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AlertDialog(
+      backgroundColor: widget.cardColor,
+      title: Row(
+        children: [
+          if (widget.customIcon != null)
+            widget.customIcon!
+          else
+            Icon(widget.icon, color: widget.color, size: 22),
+          const SizedBox(width: 8),
+          Text(l10n.adjustLabel(widget.label),
+              style: TextStyle(color: widget.textColor, fontWeight: FontWeight.bold)),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            widget.playerName,
+            style: TextStyle(color: widget.textColor?.withValues(alpha: 0.7), fontSize: 14),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.remove_circle,
+                    color: Colors.redAccent, size: 32),
+                onPressed: _tempValue > 0
+                    ? () {
+                        setState(() {
+                          _tempValue--;
+                          _controller.text = _tempValue.toString();
+                        });
+                      }
+                    : null,
+              ),
+              const SizedBox(width: 12),
+              SizedBox(
+                width: 80,
+                child: TextField(
+                  controller: _controller,
+                  keyboardType: TextInputType.number,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: widget.color,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide:
+                          BorderSide(color: widget.color.withValues(alpha: 0.3)),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide:
+                          BorderSide(color: widget.color.withValues(alpha: 0.3)),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 8),
+                  ),
+                  onChanged: (v) {
+                    final parsed = int.tryParse(v);
+                    if (parsed != null) {
+                      setState(
+                          () => _tempValue = parsed.clamp(0, widget.maxValue));
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(width: 12),
+              IconButton(
+                icon: const Icon(Icons.add_circle,
+                    color: Colors.greenAccent, size: 32),
+                onPressed: _tempValue < widget.maxValue
+                    ? () {
+                        setState(() {
+                          _tempValue++;
+                          _controller.text = _tempValue.toString();
+                        });
+                      }
+                    : null,
+              ),
+            ],
+          ),
+          if (widget.showMaxLivesNote)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(l10n.maxLivesNote,
+                  style:
+                      TextStyle(color: widget.textColor?.withValues(alpha: 0.4), fontSize: 11)),
+            ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel, style: TextStyle(color: widget.textColor?.withValues(alpha: 0.6))),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(backgroundColor: widget.color, foregroundColor: Colors.white),
+          onPressed: () async {
+            final finalValue =
+                int.tryParse(_controller.text) ?? _tempValue;
+            Navigator.pop(context);
+            await widget.onSave(finalValue.clamp(0, widget.maxValue));
+          },
+          child: Text(l10n.save),
+        ),
+      ],
     );
   }
 }

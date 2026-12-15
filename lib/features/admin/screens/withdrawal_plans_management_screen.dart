@@ -6,6 +6,7 @@ import '../../../core/services/app_config_service.dart';
 import '../../wallet/models/withdrawal_plan.dart';
 import '../../wallet/services/withdrawal_plan_service.dart';
 import '../../../shared/widgets/coin_image.dart';
+import '../../../l10n/app_localizations.dart';
 
 class WithdrawalPlansManagementScreen extends StatefulWidget {
   const WithdrawalPlansManagementScreen({super.key});
@@ -73,8 +74,8 @@ class _WithdrawalPlansManagementScreenState
     final newRate = double.tryParse(_rateController.text);
     if (newRate == null || newRate <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Ingresa una tasa válida'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.adminEnterValidRate),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -90,14 +91,14 @@ class _WithdrawalPlansManagementScreenState
         setState(() => _exchangeRate = newRate);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Tasa actualizada a $newRate Bs/USD'),
+            content: Text('${AppLocalizations.of(context)!.adminRateUpdated}: ${newRate.toStringAsFixed(2)}'),
             backgroundColor: AppTheme.successGreen,
           ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Error al actualizar la tasa'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.adminErrorUpdatingRate),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -138,7 +139,7 @@ class _WithdrawalPlansManagementScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Plan "${plan.name}" actualizado'),
+            content: Text(AppLocalizations.of(context)!.adminPlanUpdated(plan.name)),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -148,7 +149,7 @@ class _WithdrawalPlansManagementScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
+            content: Text(AppLocalizations.of(context)!.admErrorWithMessage(e.toString())),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -173,14 +174,14 @@ class _WithdrawalPlansManagementScreenState
             surfaceTintColor: Colors.transparent,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
-              side: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.1)),
+              side: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.1)),
             ),
             title: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppTheme.lGoldAction.withOpacity(0.1),
+                    color: AppTheme.lGoldAction.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(plan.icon ?? '💸', style: const TextStyle(fontSize: 22)),
@@ -188,7 +189,7 @@ class _WithdrawalPlansManagementScreenState
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    'Editar ${plan.name}',
+                    '${AppLocalizations.of(context)!.adminEditPlan}: ${plan.name}',
                     style: TextStyle(
                         color: textColor, fontWeight: FontWeight.bold, fontSize: 18),
                   ),
@@ -200,8 +201,8 @@ class _WithdrawalPlansManagementScreenState
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Costo en Tréboles',
-                      style: TextStyle(color: textColor?.withOpacity(0.7))),
+                  Text(AppLocalizations.of(context)!.adminCloversCost,
+                      style: TextStyle(color: textColor?.withValues(alpha: 0.7))),
                   const SizedBox(height: 8),
                   TextField(
                     controller: cloversController,
@@ -214,10 +215,10 @@ class _WithdrawalPlansManagementScreenState
                         child: CoinImage(size: 20),
                       ),
                       filled: true,
-                      fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                      fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                       enabledBorder: OutlineInputBorder(
                         borderSide:
-                            BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                            BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       focusedBorder: OutlineInputBorder(
@@ -228,8 +229,8 @@ class _WithdrawalPlansManagementScreenState
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text('Monto a Recibir (USD)',
-                      style: TextStyle(color: textColor?.withOpacity(0.7))),
+                  Text(AppLocalizations.of(context)!.adminAmountToReceive,
+                      style: TextStyle(color: textColor?.withValues(alpha: 0.7))),
                   const SizedBox(height: 8),
                   TextField(
                     controller: amountController,
@@ -239,10 +240,10 @@ class _WithdrawalPlansManagementScreenState
                     decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.attach_money, color: AppTheme.lGoldAction),
                       filled: true,
-                      fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                      fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                       enabledBorder: OutlineInputBorder(
                         borderSide:
-                            BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                            BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       focusedBorder: OutlineInputBorder(
@@ -257,9 +258,9 @@ class _WithdrawalPlansManagementScreenState
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppTheme.lGoldAction.withOpacity(0.08),
+                        color: AppTheme.lGoldAction.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.1)),
+                        border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.1)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,7 +269,7 @@ class _WithdrawalPlansManagementScreenState
                             children: [
                               const Icon(Icons.info_outline, color: AppTheme.lGoldAction, size: 16),
                               const SizedBox(width: 8),
-                              Text('Simulación de Recepción:',
+                              Text(AppLocalizations.of(context)!.adminReceptionSimulation,
                                   style: TextStyle(
                                       color: textColor, fontWeight: FontWeight.bold, fontSize: 13)),
                             ],
@@ -284,17 +285,17 @@ class _WithdrawalPlansManagementScreenState
                     ),
                   const SizedBox(height: 16),
                   SwitchListTile(
-                    title: Text('Plan Activo',
+                    title: Text(AppLocalizations.of(context)!.adminActivePlan,
                         style: TextStyle(color: textColor)),
                     subtitle: Text(
                       isActive
-                          ? 'Visible para usuarios'
-                          : 'Oculto para usuarios',
+                          ? AppLocalizations.of(context)!.adminVisibleToUsers
+                          : AppLocalizations.of(context)!.adminHiddenFromUsers,
                       style:
-                           TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12),
+                           TextStyle(color: textColor?.withValues(alpha: 0.6), fontSize: 12),
                     ),
                     value: isActive,
-                    activeColor: Theme.of(context).primaryColor,
+                    activeThumbColor: Theme.of(context).primaryColor,
                     onChanged: (value) => setState(() => isActive = value),
                     contentPadding: EdgeInsets.zero,
                   ),
@@ -304,8 +305,8 @@ class _WithdrawalPlansManagementScreenState
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text('Cancelar',
-                    style: TextStyle(color: textColor?.withOpacity(0.6))),
+                child: Text(AppLocalizations.of(context)!.cancelLabel,
+                    style: TextStyle(color: textColor?.withValues(alpha: 0.6))),
               ),
               ElevatedButton(
                 onPressed: () {
@@ -314,15 +315,15 @@ class _WithdrawalPlansManagementScreenState
 
                   if (newClovers == null || newClovers <= 0) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('Costo en tréboles inválido')),
+                      SnackBar(
+                          content: Text(AppLocalizations.of(context)!.adminInvalidCloversCost)),
                     );
                     return;
                   }
 
                   if (newAmount == null || newAmount <= 0) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Monto USD inválido')),
+                      SnackBar(content: Text(AppLocalizations.of(context)!.adminInvalidUsdAmount)),
                     );
                     return;
                   }
@@ -340,7 +341,7 @@ class _WithdrawalPlansManagementScreenState
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                child: const Text('Guardar'),
+                child: Text(AppLocalizations.of(context)!.saveLabel),
               ),
             ],
           );
@@ -360,7 +361,7 @@ class _WithdrawalPlansManagementScreenState
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          'Planes de Retiro',
+          AppLocalizations.of(context)!.adminWithdrawalPlansTitle,
            style: TextStyle(color: textColor, fontWeight: FontWeight.bold, letterSpacing: 0.5),
         ),
         leading: IconButton(
@@ -371,7 +372,7 @@ class _WithdrawalPlansManagementScreenState
           IconButton(
             icon: const Icon(Icons.refresh, color: AppTheme.lGoldAction),
             onPressed: _loadData,
-            tooltip: 'Recargar',
+            tooltip: AppLocalizations.of(context)!.reloadLabel,
           ),
         ],
       ),
@@ -390,7 +391,7 @@ class _WithdrawalPlansManagementScreenState
                         const SizedBox(height: 16),
                         ElevatedButton(
                           onPressed: _loadData,
-                          child: const Text('Reintentar'),
+                          child: Text(AppLocalizations.of(context)!.retryLabel),
                         ),
                       ],
                     ),
@@ -401,7 +402,7 @@ class _WithdrawalPlansManagementScreenState
                       _buildExchangeRateCard(),
                       const SizedBox(height: 24),
                       Text(
-                        'Planes Disponibles',
+                        AppLocalizations.of(context)!.adminAvailablePlans,
                         style: TextStyle(
                           color: textColor,
                           fontSize: 18,
@@ -425,10 +426,10 @@ class _WithdrawalPlansManagementScreenState
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.15)),
+        border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.15)),
         boxShadow: [
           BoxShadow(
-            color: AppTheme.lGoldAction.withOpacity(0.05),
+            color: AppTheme.lGoldAction.withValues(alpha: 0.05),
             blurRadius: 15,
             offset: const Offset(0, 5),
           ),
@@ -442,7 +443,7 @@ class _WithdrawalPlansManagementScreenState
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppTheme.lGoldAction.withOpacity(0.12),
+                  color: AppTheme.lGoldAction.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(Icons.currency_exchange,
@@ -453,14 +454,14 @@ class _WithdrawalPlansManagementScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Tasa de Cambio BCV',
+                    Text(AppLocalizations.of(context)!.adminBcvExchangeRate,
                         style: TextStyle(
                             color: textColor,
                             fontSize: 18,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 2),
-                    Text('USD → VES para retiros oficiales',
-                        style: TextStyle(color: textColor?.withOpacity(0.5), fontSize: 12)),
+                    Text(AppLocalizations.of(context)!.adminBcvRateDesc,
+                        style: TextStyle(color: textColor?.withValues(alpha: 0.5), fontSize: 12)),
                   ],
                 ),
               ),
@@ -477,19 +478,19 @@ class _WithdrawalPlansManagementScreenState
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.15),
+                  color: Colors.red.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.redAccent.withOpacity(0.5)),
+                  border: Border.all(color: Colors.redAccent.withValues(alpha: 0.5)),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.warning_amber_rounded,
+                    const Icon(Icons.warning_amber_rounded,
                         color: Colors.redAccent, size: 18),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '⚠️ TASA DESACTUALIZADA — Los retiros están bloqueados. Actualiza la tasa para reactivar.',
-                        style: TextStyle(
+                        AppLocalizations.of(context)!.adminOutdatedRateWarning,
+                        style: const TextStyle(
                             color: Colors.redAccent,
                             fontSize: 12,
                             fontWeight: FontWeight.w600),
@@ -511,7 +512,7 @@ class _WithdrawalPlansManagementScreenState
                   ),
                 ),
                 Text('/ USD', 
-                    style: TextStyle(color: textColor?.withOpacity(0.3), fontWeight: FontWeight.bold)),
+                    style: TextStyle(color: textColor?.withValues(alpha: 0.3), fontWeight: FontWeight.bold)),
               ],
             ),
           ],
@@ -528,14 +529,14 @@ class _WithdrawalPlansManagementScreenState
                           const TextInputType.numberWithOptions(decimal: true),
                       style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
                       decoration: InputDecoration(
-                        labelText: 'Nueva Tasa',
-                        labelStyle: TextStyle(color: textColor?.withOpacity(0.5)),
+                        labelText: AppLocalizations.of(context)!.adminNewRateLabel,
+                        labelStyle: TextStyle(color: textColor?.withValues(alpha: 0.5)),
                         prefixIcon: const Icon(Icons.edit_note, color: AppTheme.lGoldAction),
                         filled: true,
-                        fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                         enabledBorder: OutlineInputBorder(
                           borderSide:
-                              BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                              BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         focusedBorder: OutlineInputBorder(
@@ -560,7 +561,7 @@ class _WithdrawalPlansManagementScreenState
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                          : const Text('ACTUALIZAR TASA', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5)),
+                          : Text(AppLocalizations.of(context)!.adminUpdateRateButton, style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5)),
                     ),
                   ],
                 );
@@ -574,14 +575,14 @@ class _WithdrawalPlansManagementScreenState
                           const TextInputType.numberWithOptions(decimal: true),
                       style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
                       decoration: InputDecoration(
-                        labelText: 'Nueva Tasa BCV',
-                        labelStyle: TextStyle(color: textColor?.withOpacity(0.5)),
+                        labelText: AppLocalizations.of(context)!.adminNewBcvRateLabel,
+                        labelStyle: TextStyle(color: textColor?.withValues(alpha: 0.5)),
                         prefixIcon: const Icon(Icons.edit_note, color: AppTheme.lGoldAction),
                         filled: true,
-                        fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                         enabledBorder: OutlineInputBorder(
                           borderSide:
-                              BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                              BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         focusedBorder: OutlineInputBorder(
@@ -607,7 +608,7 @@ class _WithdrawalPlansManagementScreenState
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : const Text('ACTUALIZAR', style: TextStyle(fontWeight: FontWeight.bold)),
+                        : Text(AppLocalizations.of(context)!.adminUpdateRateButton, style: const TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ],
               );
@@ -620,7 +621,6 @@ class _WithdrawalPlansManagementScreenState
 
   Widget _buildPlanCard(WithdrawalPlan plan) {
     final vesAmount = plan.amountUsd * _exchangeRate;
-    final primaryColor = Theme.of(context).primaryColor;
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
 
     return Container(
@@ -631,12 +631,12 @@ class _WithdrawalPlansManagementScreenState
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: plan.isActive
-              ? AppTheme.lGoldAction.withOpacity(0.15)
-              : Theme.of(context).dividerColor.withOpacity(0.1),
+              ? AppTheme.lGoldAction.withValues(alpha: 0.15)
+              : Theme.of(context).dividerColor.withValues(alpha: 0.1),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -652,8 +652,8 @@ class _WithdrawalPlansManagementScreenState
                 height: isNarrow ? 40 : 48,
                 decoration: BoxDecoration(
                   color: plan.isActive
-                      ? AppTheme.lGoldAction.withOpacity(0.12)
-                      : Theme.of(context).dividerColor.withOpacity(0.05),
+                      ? AppTheme.lGoldAction.withValues(alpha: 0.12)
+                      : Theme.of(context).dividerColor.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Center(
@@ -686,12 +686,12 @@ class _WithdrawalPlansManagementScreenState
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).dividerColor.withOpacity(0.1),
+                              color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text('OFF',
                                 style:
-                                    TextStyle(color: textColor?.withOpacity(0.4), fontSize: 8, fontWeight: FontWeight.bold)),
+                                    TextStyle(color: textColor?.withValues(alpha: 0.4), fontSize: 8, fontWeight: FontWeight.bold)),
                           ),
                         ],
                       ],
@@ -702,7 +702,7 @@ class _WithdrawalPlansManagementScreenState
                         Text(
                           '${plan.cloversCost} ',
                           style: TextStyle(
-                            color: plan.isActive ? textColor?.withOpacity(0.7) : Colors.grey,
+                            color: plan.isActive ? textColor?.withValues(alpha: 0.7) : Colors.grey,
                             fontSize: isNarrow ? 10 : 11,
                           ),
                         ),
@@ -716,7 +716,7 @@ class _WithdrawalPlansManagementScreenState
                         Text(
                           '${plan.amountUsd.toStringAsFixed(2)} USD',
                           style: TextStyle(
-                            color: plan.isActive ? textColor?.withOpacity(0.5) : Colors.grey.withOpacity(0.5),
+                            color: plan.isActive ? textColor?.withValues(alpha: 0.5) : Colors.grey.withValues(alpha: 0.5),
                             fontSize: isNarrow ? 9 : 11,
                           ),
                         ),
@@ -726,7 +726,7 @@ class _WithdrawalPlansManagementScreenState
                         Text(
                           '${vesAmount.toStringAsFixed(2)} VES',
                           style: TextStyle(
-                            color: plan.isActive ? textColor?.withOpacity(0.4) : Colors.grey.withOpacity(0.5),
+                            color: plan.isActive ? textColor?.withValues(alpha: 0.4) : Colors.grey.withValues(alpha: 0.5),
                             fontSize: isNarrow ? 9 : 11,
                           ),
                         ),
@@ -754,7 +754,7 @@ class _WithdrawalPlansManagementScreenState
                   ),
                   Text('USD',
                       style: TextStyle(
-                          color: plan.isActive ? AppTheme.lGoldAction.withOpacity(0.5) : Colors.grey, 
+                          color: plan.isActive ? AppTheme.lGoldAction.withValues(alpha: 0.5) : Colors.grey, 
                           fontSize: isNarrow ? 8 : 10,
                           fontWeight: FontWeight.bold)),
                 ],
@@ -762,11 +762,11 @@ class _WithdrawalPlansManagementScreenState
               const SizedBox(width: 4),
               IconButton(
                 icon: Icon(Icons.edit_rounded,
-                    color: AppTheme.lGoldAction.withOpacity(0.7), size: isNarrow ? 18 : 22),
+                    color: AppTheme.lGoldAction.withValues(alpha: 0.7), size: isNarrow ? 18 : 22),
                 onPressed: () => _showEditDialog(plan),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
-                tooltip: 'Editar',
+                tooltip: AppLocalizations.of(context)!.editLabel,
               ),
             ],
           );
@@ -778,9 +778,9 @@ class _WithdrawalPlansManagementScreenState
   Widget _buildSourceRow(IconData icon, String label, String value, Color? textColor) {
     return Row(
       children: [
-        Icon(icon, size: 14, color: textColor?.withOpacity(0.5)),
+        Icon(icon, size: 14, color: textColor?.withValues(alpha: 0.5)),
         const SizedBox(width: 6),
-        Text(label, style: TextStyle(color: textColor?.withOpacity(0.6), fontSize: 12)),
+        Text(label, style: TextStyle(color: textColor?.withValues(alpha: 0.6), fontSize: 12)),
         const Spacer(),
         Text(value, style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 12)),
       ],

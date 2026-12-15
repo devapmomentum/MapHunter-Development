@@ -40,6 +40,8 @@ class PenaltyService {
     if (userId == null) return;
     try {
       await _supabase.rpc('finish_minigame_legally', params: {'p_user_id': userId});
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('PenaltyService: finish_minigame_legally failed: $e');
+    }
   }
 }

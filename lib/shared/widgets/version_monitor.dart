@@ -1,9 +1,11 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../core/services/version_check_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../core/services/version_check_service.dart';
+import '../../core/theme/app_theme.dart';
+import '../../features/game/services/whats_new_service.dart';
+import '../../l10n/app_localizations.dart';
+import 'whats_new_dialog.dart';
 
 class VersionMonitor extends StatefulWidget {
   final Widget child;
@@ -28,11 +30,24 @@ class _VersionMonitorState extends State<VersionMonitor> {
 
   Future<void> _checkVersion() async {
     final status = await _versionService.checkVersion();
-    if (mounted) {
-      setState(() {
-        _status = status;
-        _isLoading = false;
-      });
+    if (!mounted) return;
+
+    setState(() {
+      _status = status;
+      _isLoading = false;
+    });
+
+    // Check for "What's New" ONLY if an update wasn't forced
+    if (!status.isUpdateRequired && !status.maintenanceMode) {
+      final showUpdates = await WhatsNewService.shouldShow(status);
+      if (showUpdates && mounted) {
+        // Wait a bit to ensure SplashScreen has finished navigation
+        Future.delayed(const Duration(milliseconds: 6000), () {
+          if (mounted) {
+            showWhatsNewDialog(context, status);
+          }
+        });
+      }
     }
   }
 
@@ -61,10 +76,11 @@ class _VersionMonitorState extends State<VersionMonitor> {
       return _buildBlockScreen(
         icon: Icons.system_update_alt,
         iconColor: AppTheme.accentGold,
-        title: '¡Actualización Requerida!',
-        message:
-            'Tu versión actual (${_status!.localVersion}) ya no es compatible. '
-            'Descarga la versión ${_status!.minVersion} o superior para seguir jugando.',
+        title: AppLocalizations.of(context)!.updateRequiredTitle,
+        message: AppLocalizations.of(context)!.updateRequiredDesc(
+          _status!.localVersion,
+          _status!.minVersion,
+        ),
         showDownloadButton: true,
       );
     }
@@ -117,10 +133,9 @@ class _VersionMonitorState extends State<VersionMonitor> {
                   child: ElevatedButton.icon(
                     onPressed: hasUrl ? _launchDownload : null,
                     icon: const Icon(Icons.download_rounded),
-                    label: const Text(
-                      'DESCARGAR NUEVA VERSIÓN',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    label: Text(
+                      AppLocalizations.of(context)!.downloadNewVersion,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primaryPurple,
@@ -136,7 +151,7 @@ class _VersionMonitorState extends State<VersionMonitor> {
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
                     child: Text(
-                      'Contacta al administrador para obtener el enlace de descarga.',
+                      AppLocalizations.of(context)!.contactAdminForLink,
                       style: TextStyle(color: Colors.red[300], fontSize: 12),
                       textAlign: TextAlign.center,
                     ),

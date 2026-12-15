@@ -1,0 +1,11 @@
+{
+  "name": "map-hunter",
+  "private": true,
+  "description": "Herramientas de desarrollo de MapHunter (Supabase CLI fijado)",
+  "devDependencies": {
+    "supabase": "2.93.0"
+  },
+  "overrides": {
+    "tar": "7.5.24"
+  }
+}

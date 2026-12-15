@@ -1,5 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/providers/language_provider.dart';
+import '../../../l10n/app_localizations.dart';
+
+class InsufficientCloversException implements Exception {
+  final String available;
+  final String required;
+
+  InsufficientCloversException({required this.available, required this.required});
+
+  String localizedMessage(AppLocalizations l10n) =>
+      l10n.svcNotEnoughCloversDetail(available, required);
+
+  @override
+  String toString() =>
+      localizedMessage(lookupAppLocalizations(Locale(globalLanguageCode)));
+}
 
 /// Resultado de obtener inventario por evento.
 class InventoryResult {
@@ -140,9 +156,6 @@ class InventoryService {
     }
   }
 
-  /// Compra de poder para espectadores usando tréboles (profiles.clovers).
-  /// Llama al RPC `secure_clover_payment` para deducción atómica de tréboles
-  /// y luego inserta el poder en el inventario.
   Future<PurchaseResult> purchaseItemAsSpectator({
     required String userId,
     required String eventId,
@@ -150,84 +163,31 @@ class InventoryService {
     required int cost,
   }) async {
     try {
-      // 1. Obtener GamePlayer ID del espectador
-      var gp = await _supabase
-          .from('game_players')
-          .select('id')
-          .eq('user_id', userId)
-          .eq('event_id', eventId)
-          .maybeSingle();
-      
-      if (gp == null) {
-        // Auto-fix: Registrar como espectador si no existe
-        await _supabase.from('game_players').insert({
-          'user_id': userId,
-          'event_id': eventId,
-          'status': 'spectator',
-          'lives': 0,
-        });
-        
-        gp = await _supabase
-            .from('game_players')
-            .select('id')
-            .eq('user_id', userId)
-            .eq('event_id', eventId)
-            .maybeSingle();
-
-        if (gp == null) throw 'Error al registrar como espectador. Intenta de nuevo.';
-      }
-      final String gpId = gp['id'];
-
-      // 2. Obtener Power ID desde el slug
-      final power = await _supabase
-          .from('powers')
-          .select('id')
-          .eq('slug', itemId)
-          .single();
-      final String powerId = power['id'];
-
-      // 3. Deducir tréboles atómicamente desde profiles.clovers (RPC)
-      final paymentResult = await _supabase.rpc('secure_clover_payment', params: {
-        'p_user_id': userId,
-        'p_amount': cost,
-        'p_reason': 'spectator_buy_$itemId',
+      final purchaseResult = await _supabase.rpc('buy_power_as_spectator', params: {
+        'p_event_id': eventId,
+        'p_power_slug': itemId,
+        'p_requested_cost': cost,
       });
 
-      final Map<String, dynamic> payment = paymentResult is Map<String, dynamic>
-          ? paymentResult
-          : Map<String, dynamic>.from(paymentResult as Map);
+      final Map<String, dynamic> purchase = purchaseResult is Map<String, dynamic>
+          ? purchaseResult
+          : Map<String, dynamic>.from(purchaseResult as Map);
 
-      if (payment['success'] != true) {
-        final error = payment['error'] ?? 'Pago con tréboles fallido';
-        if (error == 'INSUFFICIENT_CLOVERS') {
-          throw 'No tienes tréboles suficientes (tienes: ${payment['current']}, necesitas: ${payment['required']})';
-        }
-        throw error;
-      }
-      final int newBalance = (payment['new_balance'] as num).toInt();
-
-      // 4. Añadir poder al inventario
-      final existingPower = await _supabase
-          .from('player_powers')
-          .select('id, quantity')
-          .eq('game_player_id', gpId)
-          .eq('power_id', powerId)
-          .maybeSingle();
-
-      if (existingPower != null) {
-        await _supabase
-            .from('player_powers')
-            .update({'quantity': (existingPower['quantity'] ?? 0) + 1})
-            .eq('id', existingPower['id']);
-      } else {
-        await _supabase.from('player_powers').insert({
-          'game_player_id': gpId,
-          'power_id': powerId,
-          'quantity': 1,
-        });
-      }
+      final int newBalance = (purchase['new_balance'] as num).toInt();
 
       return PurchaseResult(success: true, newClovers: newBalance);
+    } on PostgrestException catch (e) {
+      debugPrint('InventoryService: Error en compra espectador (tréboles): $e');
+      final insufficientClovers =
+          RegExp(r'Insufficient clovers\. Required: (\d+), Available: (\d+)')
+              .firstMatch(e.message);
+      if (insufficientClovers != null) {
+        throw InsufficientCloversException(
+          available: insufficientClovers.group(2)!,
+          required: insufficientClovers.group(1)!,
+        );
+      }
+      rethrow;
     } catch (e) {
       debugPrint('InventoryService: Error en compra espectador (tréboles): $e');
       rethrow;

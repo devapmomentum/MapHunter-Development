@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Botón "RENDIRSE" con estilo cyberpunk de doble borde rojo.
 /// Reutilizable en todos los minijuegos.
@@ -22,19 +23,19 @@ class CyberSurrenderButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(2.5),
         decoration: BoxDecoration(
-          color: AppTheme.dangerRed.withOpacity(isDisabled ? 0.05 : 0.12),
+          color: AppTheme.dangerRed.withValues(alpha: isDisabled ? 0.05 : 0.12),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: AppTheme.dangerRed.withOpacity(isDisabled ? 0.15 : 0.35),
+            color: AppTheme.dangerRed.withValues(alpha: isDisabled ? 0.15 : 0.35),
             width: 1,
           ),
         ),
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1D).withOpacity(0.85),
+            color: const Color(0xFF1A1A1D).withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(15),
             border: Border.all(
-              color: AppTheme.dangerRed.withOpacity(isDisabled ? 0.25 : 0.6),
+              color: AppTheme.dangerRed.withValues(alpha: isDisabled ? 0.25 : 0.6),
               width: 1.5,
             ),
           ),
@@ -55,7 +56,7 @@ class CyberSurrenderButton extends StatelessWidget {
                     ),
                     const SizedBox(width: 10),
                     Text(
-                      "RENDIRSE",
+                      AppLocalizations.of(context)!.surrender,
                       style: TextStyle(
                         color: isDisabled ? Colors.white30 : AppTheme.dangerRed,
                         fontWeight: FontWeight.bold,

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:map_hunter/features/game/models/emoji_movie_problem.dart';
 
@@ -81,7 +82,7 @@ class EmojiMovieService {
         );
       }).toList();
     } catch (e) {
-      print("Error fetching emoji movies from DB: $e");
+      debugPrint("Error fetching emoji movies from DB: $e");
     }
 
     // Merge lists, avoid exact duplicates by emojis

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../l10n/app_localizations.dart';
 import 'dart:async';
 import 'package:map_hunter/features/game/models/event.dart';
 import 'package:provider/provider.dart';
@@ -12,13 +13,12 @@ import 'package:map_hunter/features/game/providers/event_provider.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import '../../game/screens/winner_celebration_screen.dart';
 import '../../game/providers/spectator_feed_provider.dart'; // NEW
-import '../../game/screens/live_feed_screen.dart'; // NEW
 import '../../social/screens/inventory_screen.dart';
 import '../../social/screens/leaderboard_screen.dart';
-import '../../social/screens/profile_screen.dart';
 import '../../../shared/widgets/sabotage_overlay.dart';
 import '../../game/providers/power_interfaces.dart';
 import '../../game/screens/spectator_mode_screen.dart'; // ADDED
+import 'package:map_hunter/core/providers/app_mode_provider.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/cyber_tutorial_overlay.dart';
 import '../../../shared/widgets/master_tutorial_content.dart';
@@ -51,6 +51,10 @@ class _HomeScreenState extends State<HomeScreen> {
   /// (Realtime, polling, EventProvider rebuild).
   bool _isNavigatingToPodium = false;
 
+  /// Guard: aplica una sola vez el modo (juego/tienda) de una competencia
+  /// privada cuando el evento ya está cargado.
+  bool _privateModeApplied = false;
+
   /// Polling de reconciliación: red de seguridad si Realtime falla o
   /// la pestaña del navegador estuvo inactiva (Web lifecycle).
   Timer? _raceCompletionPollingTimer;
@@ -82,13 +86,23 @@ class _HomeScreenState extends State<HomeScreen> {
       final effectProvider =
           Provider.of<PowerEffectManager>(context, listen: false);
 
+      // Sincronizar contexto del evento actual ANTES de resolver el inventario,
+      // para que el gamePlayerId del caster quede anclado a ESTE evento y no a
+      // un currentEventId obsoleto (clave cuando el usuario está en varias
+      // competencias privadas/locales).
+      playerProvider.setCurrentEventContext(widget.eventId);
+
       // Spectators don't need inventory sync
       if (playerProvider.currentPlayer?.role != 'spectator') {
-        playerProvider.syncRealInventory(effectProvider: effectProvider);
+        // Pasamos widget.eventId explícitamente: el caster SIEMPRE debe
+        // resolverse contra el evento actual. De lo contrario, el ataque se
+        // registra en un evento mientras el target escucha en otro y el poder
+        // se gasta sin que el target lo reciba.
+        playerProvider.syncRealInventory(
+          effectProvider: effectProvider,
+          eventIdOverride: widget.eventId,
+        );
       }
-
-      // Sincronizar contexto del evento actual
-      playerProvider.setCurrentEventContext(widget.eventId);
 
       // P2: Suscribir EventProvider a cambios Realtime del evento
       // Esto permite que HomeScreen.build() reaccione automáticamente
@@ -178,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final String tutorialKey = 'has_seen_tutorial_$section';
     final hasSeen = prefs.getBool(tutorialKey) ?? false;
 
-    if (!force && hasSeen) return;
+    if ((!force && hasSeen) || !mounted) return;
 
     final steps = MasterTutorialContent.getStepsForSection(section, context);
     if (steps.isEmpty) return;
@@ -298,9 +312,9 @@ class _HomeScreenState extends State<HomeScreen> {
           padding:
               const EdgeInsets.all(4), // Espacio para el efecto de doble borde
           decoration: BoxDecoration(
-            color: currentRed.withOpacity(0.2),
+            color: currentRed.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: currentRed.withOpacity(0.5), width: 1),
+            border: Border.all(color: currentRed.withValues(alpha: 0.5), width: 1),
           ),
           child: Container(
             padding: const EdgeInsets.all(24),
@@ -310,7 +324,7 @@ class _HomeScreenState extends State<HomeScreen> {
               border: Border.all(color: currentRed, width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: currentRed.withOpacity(0.1),
+                  color: currentRed.withValues(alpha: 0.1),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -332,19 +346,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Salir del Evento',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.exitEvent,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  '¿Estás seguro de que deseas salir del evento actual? Tu progreso se guardará, pero dejarás la carrera momentáneamente.',
+                Text(
+                  AppLocalizations.of(context)!.exitEventDesc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 24),
                 Row(
@@ -352,9 +366,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     Expanded(
                       child: TextButton(
                         onPressed: () => Navigator.pop(ctx),
-                        child: const Text(
-                          'CANCELAR',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.cancel.toUpperCase(),
+                          style: const TextStyle(
                               color: Colors.white54,
                               fontWeight: FontWeight.bold),
                         ),
@@ -374,9 +388,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text(
-                          'SALIR',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                        child: Text(
+                          AppLocalizations.of(context)!.confirmExit,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -394,7 +408,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final player = Provider.of<PlayerProvider>(context).currentPlayer;
     final eventProvider = Provider.of<EventProvider>(context);
-    final isDarkMode = Provider.of<PlayerProvider>(context).isDarkMode;
+    context.watch<PlayerProvider>();
 
     try {
       final currentEvent =
@@ -406,6 +420,27 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     final event = _cachedEvent;
+
+    // ── COMPETENCIA PRIVADA: aplicar modo de juego y de tienda ──
+    // Al entrar por "MODO LOCAL" no se pasa por el selector de modo, así que el
+    // AppModeProvider quedaría sin configurar. Lo derivamos del propio evento:
+    //  - type 'online'  => juego online (pistas directas) + tienda online.
+    //  - type 'on_site' => juego presencial (pistas con QR). La tienda sigue
+    //    `store_mode` ('online' = directa, 'presencial' = requiere QR).
+    if (event != null && event.isPrivate && !_privateModeApplied) {
+      _privateModeApplied = true;
+      final bool gameOnline = event.type == 'online';
+      final bool storeOnline =
+          event.type == 'online' || event.storeMode == 'online';
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        Provider.of<AppModeProvider>(context, listen: false)
+            .configureForPrivateCompetition(
+          gameOnline: gameOnline,
+          storeOnline: storeOnline,
+        );
+      });
+    }
 
     // ── COMPLETED → Podio: Si EventProvider entrega status=completed, navegar ──
     // Esto cubre el caso donde GameProvider.isRaceCompleted aún no se actualizó
@@ -462,7 +497,7 @@ class _HomeScreenState extends State<HomeScreen> {
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.3),
+                color: Colors.black.withValues(alpha: 0.3),
                 blurRadius: 20,
                 offset: const Offset(0, -5),
               ),
@@ -497,10 +532,10 @@ class _HomeScreenState extends State<HomeScreen> {
               showUnselectedLabels: true,
               elevation: 0,
               items: [
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.map),
-                  activeIcon: Icon(Icons.map, size: 28),
-                  label: 'Pistas',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.map),
+                  activeIcon: const Icon(Icons.map, size: 28),
+                  label: AppLocalizations.of(context)!.pistas,
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(isSpectator
@@ -509,24 +544,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   activeIcon: Icon(
                       isSpectator ? Icons.rss_feed : Icons.inventory_2,
                       size: 28),
-                  label: isSpectator ? 'En Vivo' : 'Inventario',
+                  label: isSpectator ? AppLocalizations.of(context)!.liveFeed : AppLocalizations.of(context)!.inventory,
                 ),
                 if (isSpectator)
-                  const BottomNavigationBarItem(
-                    icon: Icon(Icons.flash_on),
-                    activeIcon: Icon(Icons.flash_on, size: 28),
-                    label: 'Sabotajes',
+                  BottomNavigationBarItem(
+                    icon: const Icon(Icons.flash_on),
+                    activeIcon: const Icon(Icons.flash_on, size: 28),
+                    label: AppLocalizations.of(context)!.sabotage,
                   ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.leaderboard_outlined),
-                  activeIcon: Icon(Icons.leaderboard, size: 28),
-                  label: 'Ranking',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.leaderboard_outlined),
+                  activeIcon: const Icon(Icons.leaderboard, size: 28),
+                  label: AppLocalizations.of(context)!.rank,
                 ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.sensor_door_outlined),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.sensor_door_outlined),
                   activeIcon:
-                      Icon(Icons.sensor_door, color: AppTheme.dangerRed),
-                  label: 'Salir',
+                      const Icon(Icons.sensor_door, color: AppTheme.dangerRed),
+                  label: AppLocalizations.of(context)!.exit,
                 ),
               ],
             ),

@@ -4,16 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../models/clue.dart';
-import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
-import '../race_track_widget.dart';
-import '../../utils/minigame_logic_helper.dart';
-import '../../../../shared/widgets/animated_cyber_background.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../utils/minigame_logic_helper.dart';
 
 class BagShuffleMinigame extends StatefulWidget {
   final Clue clue;
@@ -115,7 +113,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
 
   void _handleTimeOut() {
     _gameTimer.cancel();
-    _loseLife("¡Tiempo agotado!");
+    _loseLife(AppLocalizations.of(context)!.outOfTime);
   }
 
   void _startRound() async {
@@ -203,7 +201,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
     if (bag.ballColor == _targetColor) {
       _handleWin();
     } else {
-      _loseLife("Selección incorrecta");
+      _loseLife(AppLocalizations.of(context)!.incorrectSelection);
     }
   }
 
@@ -227,13 +225,13 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
       if (livesLeftCount <= 0) {
         setState(() => _isGameOver = true);
         _showOverlayState(
-          title: "SISTEMA BLOQUEADO",
-          message: "$reason - Sin vidas.",
+          title: AppLocalizations.of(context)!.systemLocked,
+          message: "$reason - ${AppLocalizations.of(context)!.outOfGlobalLives}",
         );
       } else {
         _showOverlayState(
-          title: "OBJETIVO PERDIDO",
-          message: "$reason -1 Vida.",
+          title: AppLocalizations.of(context)!.targetLost,
+          message: AppLocalizations.of(context)!.failedWithReason(reason),
           retry: true,
         );
       }
@@ -242,7 +240,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
 
   void _handleGiveUp() {
     _gameTimer.cancel();
-    _loseLife("Abandono.");
+    _loseLife(AppLocalizations.of(context)!.abandonReason);
   }
 
   void _showOverlayState(
@@ -257,12 +255,6 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
       _canRetry = retry;
       _isVictory = victory;
     });
-  }
-
-  String _getColorName(Color color) {
-    if (color == Colors.red) return "ROJO";
-    if (color == Colors.green) return "VERDE";
-    return "AZUL";
   }
 
   @override
@@ -282,8 +274,8 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
               child: Column(
                 children: [
                   const SizedBox(height: 5),
-                  const Text("EL TRILE: SIGUE EL COLOR",
-                      style: TextStyle(
+                  Text(AppLocalizations.of(context)!.bagShuffleTitle,
+                      style: const TextStyle(
                           color: AppTheme.accentGold,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -321,10 +313,10 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
                         Expanded(
                           child: Text(
                             _state == GameState.showing
-                                ? "MEMORIZA LA POSICIÓN"
+                                ? AppLocalizations.of(context)!.memorizePosition
                                 : _state == GameState.shuffling
-                                    ? "¡AQUÍ VAN!"
-                                    : "TOCA LA BOLSA CORRECTA",
+                                    ? AppLocalizations.of(context)!.hereTheyGo
+                                    : AppLocalizations.of(context)!.tapCorrectBag,
                             style: TextStyle(
                                 color: Colors.white70,
                                 fontSize: isSmall ? 10 : 12,
@@ -334,7 +326,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
                           ),
                         ),
                         if (_state != GameState.shuffling) ...[
-                          Text("BUSCA: ",
+                          Text(AppLocalizations.of(context)!.lookFor,
                               style: TextStyle(
                                   color: Colors.white,
                                   fontSize: isSmall ? 10 : 12,
@@ -391,8 +383,8 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
                             color: AppTheme.accentGold,
                           ),
                           const SizedBox(height: 5),
-                          const Text("MEZCLANDO...",
-                              style: TextStyle(
+                          Text(AppLocalizations.of(context)!.shuffling,
+                              style: const TextStyle(
                                   color: AppTheme.accentGold,
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
@@ -478,7 +470,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                              color: bag.ballColor.withOpacity(0.4),
+                              color: bag.ballColor.withValues(alpha: 0.4),
                               blurRadius: 10)
                         ],
                       ),
@@ -502,7 +494,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
                   child: CustomPaint(
                     painter: BagPainter(
                       color: const Color(0xFF8B4513)
-                          .withOpacity(0.9), // Brown leather color
+                          .withValues(alpha: 0.9), // Brown leather color
                       borderColor: const Color(0xFF5D2E0A),
                     ),
                   ),
@@ -520,7 +512,7 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
       width: 60,
       height: 6,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(10),
       ),
     );
@@ -530,9 +522,9 @@ class _BagShuffleMinigameState extends State<BagShuffleMinigame>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -605,7 +597,7 @@ class BagPainter extends CustomPainter {
     final rect = Offset.zero & size;
     final gradient = RadialGradient(
       center: const Alignment(-0.2, -0.3),
-      colors: [Colors.white.withOpacity(0.2), Colors.black.withOpacity(0.2)],
+      colors: [Colors.white.withValues(alpha: 0.2), Colors.black.withValues(alpha: 0.2)],
     ).createShader(rect);
 
     final gradientPaint = Paint()..shader = gradient;

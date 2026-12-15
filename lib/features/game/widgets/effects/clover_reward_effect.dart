@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/coin_image.dart';
 
@@ -77,7 +78,7 @@ class _CloverRewardEffectState extends State<CloverRewardEffect>
         }
 
         return Material(
-          color: Colors.black.withOpacity(0.4 * (t < 0.1 ? t / 0.1 : (t > 0.9 ? 1 - (t - 0.9) / 0.1 : 1.0))),
+          color: Colors.black.withValues(alpha: 0.4 * (t < 0.1 ? t / 0.1 : (t > 0.9 ? 1 - (t - 0.9) / 0.1 : 1.0))),
           child: Stack(
             children: [
               // Particles
@@ -124,7 +125,7 @@ class _CloverRewardEffectState extends State<CloverRewardEffect>
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: AppTheme.dGoldMain.withOpacity(0.5),
+                                color: AppTheme.dGoldMain.withValues(alpha: 0.5),
                                 blurRadius: 40,
                                 spreadRadius: 10,
                               ),
@@ -150,7 +151,7 @@ class _CloverRewardEffectState extends State<CloverRewardEffect>
                                     offset: Offset(0, 0),
                                   ),
                                   Shadow(
-                                    color: Colors.white.withOpacity(0.8),
+                                    color: Colors.white.withValues(alpha: 0.8),
                                     blurRadius: 2,
                                     offset: Offset(0, 0),
                                   ),
@@ -164,14 +165,14 @@ class _CloverRewardEffectState extends State<CloverRewardEffect>
                               right: 0,
                               child: Container(
                                 height: 2,
-                                color: AppTheme.dGoldMain.withOpacity(0.5),
+                                color: AppTheme.dGoldMain.withValues(alpha: 0.5),
                               ),
                             ),
                           ],
                         ),
                         
                         Text(
-                          'TRÉBOLES OBTENIDOS',
+                          AppLocalizations.of(context)!.cloversObtained,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -185,11 +186,11 @@ class _CloverRewardEffectState extends State<CloverRewardEffect>
                         
                         const SizedBox(height: 8),
                         Text(
-                          '¡SABOTAJE EXITOSO!',
+                          AppLocalizations.of(context)!.sabotageSuccessful,
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w400,
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                             letterSpacing: 2,
                           ),
                         ),

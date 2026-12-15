@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../models/clue.dart';
@@ -81,8 +82,6 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
   int _secondsRemaining = 90;
 
   // Pre-game Countdown
-  int _preStartCount = 3;
-  bool _showingPreStart = false;
   Timer? _preStartTimer;
 
   // Touch Control State
@@ -121,11 +120,9 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
             .timeout(const Duration(seconds: 5));
       }
       // Fallback global si no hay sponsor de evento
-      if (sponsor == null) {
-        sponsor = await _sponsorService
+      sponsor ??= await _sponsorService
             .getActiveSponsor()
             .timeout(const Duration(seconds: 5));
-      }
       if (mounted && sponsor != null) {
         setState(() => _activeSponsor = sponsor);
       }
@@ -160,8 +157,6 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
       _isGameOver = false;
       _crashAllowance = 3; // Reset intentos
       _generateFood();
-      _showingPreStart = false; // No more local countdown
-      _preStartCount = 0;
     });
 
     _startCountdown();
@@ -208,7 +203,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
       if (_secondsRemaining > 0) {
         setState(() => _secondsRemaining--);
       } else {
-        _loseGlobalLife("¡Se acabó el tiempo!", isTimeOut: true);
+        _loseGlobalLife(AppLocalizations.of(context)!.timeUp, isTimeOut: true);
       }
     });
   }
@@ -251,8 +246,9 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
     if (!_isPlaying || _isGameOver) return;
 
     // [FIX] Double check connectivity in game logic update
-    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline)
+    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline) {
       return;
+    }
 
     // 1. Calculate Next Head based on current/next direction
     // We update _direction here temporarily for calculation, committed in setState later if valid
@@ -281,19 +277,19 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
         newHead.x >= cols ||
         newHead.y < 0 ||
         newHead.y >= rows) {
-      _handleCrash("¡Chocaste con la pared!");
+      _handleCrash(AppLocalizations.of(context)!.hitWall);
       return;
     }
 
     // Colisión a sí mismo
     if (_snake.contains(newHead)) {
-      _handleCrash("¡Te mordiste la cola!");
+      _handleCrash(AppLocalizations.of(context)!.hitSelf);
       return;
     }
 
     // Colisión Obstáculos
     if (_obstacles.contains(newHead)) {
-      _handleCrash("¡Chocaste con una roca!");
+      _handleCrash(AppLocalizations.of(context)!.hitRock);
       return;
     }
 
@@ -317,10 +313,10 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
           _startGameLoop(); // Reinicia el loop con la nueva velocidad
 
           // Feedback visual
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text("¡MODO TURBO ACTIVADO! 🍊💨"),
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(AppLocalizations.of(context)!.turboModeActivated),
             backgroundColor: Colors.deepOrange,
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
           ));
         }
 
@@ -348,8 +344,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
         ScaffoldMessenger.of(context)
             .hideCurrentSnackBar(); // Hide previous if any
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(
-              "¡Choque! Intentos restantes: ${_crashAllowance - 1}. Reiniciando..."),
+          content: Text(AppLocalizations.of(context)!.crashAttemptsLeft((_crashAllowance - 1).toString())),
           duration: const Duration(milliseconds: 1000),
           backgroundColor: AppTheme.warningOrange,
         ));
@@ -384,7 +379,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
       });
 
       if (_crashAllowance <= 0) {
-        _loseGlobalLife("¡Agotaste tus intentos!");
+        _loseGlobalLife(AppLocalizations.of(context)!.outOfAttempts);
       } else {
         debugPrint("Scheduling restart...");
         // Resume loop after delay
@@ -427,14 +422,14 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfGlobalLives,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
-            message: "$reason",
+            title: AppLocalizations.of(context)!.failedTitle,
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -443,8 +438,9 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
 
   void _onChangeDirection(Direction newDir) {
     // [FIX] Prevent interaction if offline
-    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline)
+    if (!Provider.of<ConnectivityProvider>(context, listen: false).isOnline) {
       return;
+    }
 
     if (_direction == Direction.up && newDir == Direction.down) return;
     if (_direction == Direction.down && newDir == Direction.up) return;
@@ -464,7 +460,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // 1. GAME CONTENT (Wrapped in Column as before)
@@ -485,7 +481,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                           color: Colors.black45,
                           borderRadius: BorderRadius.circular(15),
                           border: Border.all(
-                              color: AppTheme.successGreen.withOpacity(0.3)),
+                              color: AppTheme.successGreen.withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -531,7 +527,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                             horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: isLowTime
-                              ? AppTheme.dangerRed.withOpacity(0.2)
+                              ? AppTheme.dangerRed.withValues(alpha: 0.2)
                               : Colors.black45,
                           borderRadius: BorderRadius.circular(15),
                           border: Border.all(
@@ -608,13 +604,13 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                           decoration: BoxDecoration(
                               color: const Color(0xFF0A0A0B),
                               border: Border.all(
-                                  color: AppTheme.primaryPurple.withOpacity(0.4),
+                                  color: AppTheme.primaryPurple.withValues(alpha: 0.4),
                                   width: 3),
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
                                     color:
-                                        AppTheme.primaryPurple.withOpacity(0.15),
+                                        AppTheme.primaryPurple.withValues(alpha: 0.15),
                                     blurRadius: 30,
                                     spreadRadius: 5)
                               ]),
@@ -629,7 +625,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                                     size: Size(constraints.maxWidth,
                                         constraints.maxHeight),
                                     painter: GridPainter(rows, cols,
-                                        AppTheme.primaryPurple.withOpacity(0.08)),
+                                        AppTheme.primaryPurple.withValues(alpha: 0.08)),
                                   ),
 
                                   // Render Obstacles (Rocas con estilo)
@@ -650,7 +646,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                                           borderRadius: BorderRadius.circular(4),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(0.5),
+                                              color: Colors.black.withValues(alpha: 0.5),
                                               blurRadius: 2,
                                             )
                                           ],
@@ -664,10 +660,9 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                                     final index = entry.key;
                                     final part = entry.value;
                                     final isHead = index == 0;
-                                    final isTail = index == _snake.length - 1;
 
                                     Color headColor = _isOrangeMode ? Colors.orangeAccent : AppTheme.successGreen;
-                                    Color bodyColor = _isOrangeMode ? Colors.orange.withOpacity(0.8) : Colors.greenAccent[400]!.withOpacity(0.8);
+                                    Color bodyColor = _isOrangeMode ? Colors.orange.withValues(alpha: 0.8) : Colors.greenAccent[400]!.withValues(alpha: 0.8);
 
                                     return Positioned(
                                       key: ValueKey('snake_${index}_${part.x}_${part.y}'),
@@ -685,7 +680,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                                               ? [
                                                   BoxShadow(
                                                       color: Colors.orange
-                                                          .withOpacity(0.5),
+                                                          .withValues(alpha: 0.5),
                                                       blurRadius: 5)
                                                 ]
                                               : null,
@@ -770,8 +765,8 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }
@@ -823,7 +818,9 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
         duration: const Duration(milliseconds: 100),
         width: 52,
         height: 52,
-        transform: Matrix4.identity()..scale(isPressed ? 0.9 : 1.0),
+        transform: Matrix4.identity()
+          ..scaleByDouble(
+              isPressed ? 0.9 : 1.0, isPressed ? 0.9 : 1.0, isPressed ? 0.9 : 1.0, 1.0),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -831,8 +828,8 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
             colors: isPressed
                 ? [AppTheme.accentGold, AppTheme.warningOrange]
                 : [
-                    Colors.white.withOpacity(0.12),
-                    Colors.white.withOpacity(0.05),
+                    Colors.white.withValues(alpha: 0.12),
+                    Colors.white.withValues(alpha: 0.05),
                   ],
           ),
           borderRadius: BorderRadius.circular(15),
@@ -843,8 +840,8 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
           boxShadow: [
             BoxShadow(
               color: isPressed
-                  ? AppTheme.accentGold.withOpacity(0.4)
-                  : Colors.black.withOpacity(0.2),
+                  ? AppTheme.accentGold.withValues(alpha: 0.4)
+                  : Colors.black.withValues(alpha: 0.2),
               blurRadius: isPressed ? 10 : 5,
               offset: isPressed ? Offset.zero : const Offset(0, 3),
             ),
@@ -852,7 +849,7 @@ class _SnakeMinigameState extends State<SnakeMinigame> {
         ),
         child: Icon(
           icon,
-          color: isPressed ? Colors.black : Colors.white.withOpacity(0.8),
+          color: isPressed ? Colors.black : Colors.white.withValues(alpha: 0.8),
           size: 34,
         ),
       ),

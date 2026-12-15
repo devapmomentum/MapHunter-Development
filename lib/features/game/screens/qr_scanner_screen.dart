@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/foundation.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/theme/app_theme.dart';
@@ -40,10 +40,10 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
         if (!InputSanitizer.isValidQRCode(sanitized)) {
           setState(() => _isProcessing = false);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Código QR no válido'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.invalidQrCode),
               backgroundColor: Colors.red,
-              duration: Duration(seconds: 2),
+              duration: const Duration(seconds: 2),
             ),
           );
           return;
@@ -94,21 +94,21 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: AppTheme.accentGold.withOpacity(0.3),
+                    color: AppTheme.accentGold.withValues(alpha: 0.3),
                     width: 1.0,
                   ),
                 ),
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.black.withOpacity(0.6),
+                    color: Colors.black.withValues(alpha: 0.6),
                     border: Border.all(
-                      color: AppTheme.accentGold.withOpacity(0.6),
+                      color: AppTheme.accentGold.withValues(alpha: 0.6),
                       width: 1.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         blurRadius: 8,
                       ),
                     ],
@@ -130,14 +130,14 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
             right: 0,
             child: Center(
               child: Text(
-                'ESCANEAR QR',
+                AppLocalizations.of(context)!.scanQrTitle,
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 2,
                   shadows: [
-                    Shadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 10),
+                    Shadow(color: AppTheme.accentGold.withValues(alpha: 0.5), blurRadius: 10),
                   ],
                 ),
               ),
@@ -156,15 +156,15 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0D0D0F).withOpacity(0.5),
+                    color: const Color(0xFF0D0D0F).withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppTheme.accentGold.withOpacity(0.4), width: 1),
+                    border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.4), width: 1),
                   ),
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppTheme.accentGold.withOpacity(0.15)),
+                      border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.15)),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -176,8 +176,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                             const SizedBox(width: 10),
                             Text(
                               widget.expectedClueId != null 
-                                  ? 'Busca el código QR de la pista' 
-                                  : 'Apunta la cámara al código QR',
+                                  ? AppLocalizations.of(context)!.findClueQrHint 
+                                  : AppLocalizations.of(context)!.pointCameraQrHint,
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 14,
@@ -188,9 +188,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'El escaneo es automático',
+                          AppLocalizations.of(context)!.automaticScanHint,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                             fontSize: 12,
                           ),
                         ),
@@ -213,12 +213,12 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                     const CircularProgressIndicator(color: AppTheme.accentGold),
                     const SizedBox(height: 16),
                     Text(
-                      'Procesando...',
+                      AppLocalizations.of(context)!.processingLabel,
                       style: TextStyle(
                         color: AppTheme.accentGold,
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        shadows: [Shadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 10)],
+                        shadows: [Shadow(color: AppTheme.accentGold.withValues(alpha: 0.5), blurRadius: 10)],
                       ),
                     ),
                   ],
@@ -240,7 +240,7 @@ class QrScannerOverlayShape extends ShapeBorder {
   final double borderLength;
   final double cutOutSize;
 
-  QrScannerOverlayShape({
+  const QrScannerOverlayShape({
     this.borderColor = Colors.red,
     this.borderWidth = 10.0,
     this.overlayColor = const Color.fromRGBO(0, 0, 0, 80),
@@ -305,15 +305,15 @@ class QrScannerOverlayShape extends ShapeBorder {
   Rect _getCutOutRect(Rect rect) {
     final width = rect.width;
     final height = rect.height;
-    final _cutOutSize = cutOutSize < width
+    final effectiveCutOutSize = cutOutSize < width
         ? cutOutSize
         : width - 40;
-    final cutOutHeight = _cutOutSize;
+    final cutOutHeight = effectiveCutOutSize;
 
     return Rect.fromLTWH(
-      width / 2 - _cutOutSize / 2,
+      width / 2 - effectiveCutOutSize / 2,
       height / 2 - cutOutHeight / 2,
-      _cutOutSize,
+      effectiveCutOutSize,
       cutOutHeight,
     );
   }

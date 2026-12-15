@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/player_provider.dart';
 import '../../auth/providers/profile_registration_provider.dart';
 import '../../auth/widgets/phone_input_field.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../../core/theme/app_theme.dart';
 
 class PaymentProfileDialog extends StatefulWidget {
@@ -67,8 +67,8 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
       if (mounted) {
         Navigator.pop(context, true); // Return true on success
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Perfil de pago actualizado'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.paymentProfileUpdated),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -89,8 +89,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final playerProvider = Provider.of<PlayerProvider>(context);
-    final isDarkMode = playerProvider.isDarkMode;
+    context.watch<PlayerProvider>();
     
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -98,9 +97,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppTheme.accentGold.withOpacity(0.2),
+          color: AppTheme.accentGold.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.accentGold.withOpacity(0.35), width: 1),
+          border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.35), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
@@ -110,7 +109,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
             border: Border.all(color: AppTheme.accentGold, width: 1.5),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.accentGold.withOpacity(0.1),
+                color: AppTheme.accentGold.withValues(alpha: 0.1),
                 blurRadius: 15,
                 spreadRadius: 2,
               ),
@@ -126,15 +125,15 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppTheme.accentGold.withOpacity(0.1),
-                      border: Border.all(color: AppTheme.accentGold.withOpacity(0.5)),
+                      color: AppTheme.accentGold.withValues(alpha: 0.1),
+                      border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5)),
                     ),
                     child: const Icon(Icons.person_pin, color: AppTheme.accentGold, size: 24),
                   ),
                   const SizedBox(width: 15),
-                  const Text(
-                    'COMPLETAR DATOS',
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.completeData,
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -146,9 +145,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
               ),
               const SizedBox(height: 20),
               
-              const Text(
-                'Para realizar operaciones de pago móvil, necesitamos completar tu perfil con datos válidos.',
-                style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+              Text(
+                AppLocalizations.of(context)!.paymentProfileUpdateDesc,
+                style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
               ),
               const SizedBox(height: 24),
               
@@ -165,10 +164,10 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                           width: 85,
                           margin: const EdgeInsets.only(right: 12),
                           child: DropdownButtonFormField<String>(
-                            value: _documentType,
+                            initialValue: _documentType,
                             dropdownColor: const Color(0xFF1C1C1E),
                             style: const TextStyle(color: Colors.white),
-                            decoration: _inputDecoration('Tipo', true),
+                            decoration: _inputDecoration(AppLocalizations.of(context)!.typeLabel, true),
                             items: ['V', 'E', 'J', 'G'].map((type) {
                               return DropdownMenuItem(
                                 value: type,
@@ -188,10 +187,10 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                             keyboardType: TextInputType.number,
                             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                             style: const TextStyle(color: Colors.white),
-                            decoration: _inputDecoration('Cédula / RIF (Números)', true),
+                            decoration: _inputDecoration(AppLocalizations.of(context)!.idRifNumbers, true),
                             validator: (value) {
-                              if (value == null || value.isEmpty) return 'Requerido';
-                              if (value.length < 5) return 'Inválido';
+                              if (value == null || value.isEmpty) return AppLocalizations.of(context)!.required;
+                              if (value.length < 5) return AppLocalizations.of(context)!.invalid;
                               return null;
                             },
                           ),
@@ -215,9 +214,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                   Expanded(
                     child: TextButton(
                       onPressed: _isLoading ? null : () => Navigator.pop(context, false),
-                      child: const Text(
-                        'CANCELAR',
-                        style: TextStyle(color: Colors.white54, fontWeight: FontWeight.bold),
+                      child: Text(
+                        AppLocalizations.of(context)!.cancel.toUpperCase(),
+                        style: const TextStyle(color: Colors.white54, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -243,9 +242,9 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
                               valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
                             ),
                           )
-                        : const Text(
-                            'GUARDAR',
-                            style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0),
+                        : Text(
+                            AppLocalizations.of(context)!.save,
+                            style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0),
                           ),
                     ),
                   ),
@@ -265,7 +264,7 @@ class _PaymentProfileDialogState extends State<PaymentProfileDialog> {
       filled: true,
       fillColor: const Color(0xFF1C1C1E),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         borderRadius: BorderRadius.circular(10),
       ),
       focusedBorder: OutlineInputBorder(

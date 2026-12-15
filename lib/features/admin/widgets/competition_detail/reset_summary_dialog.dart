@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 
 class ResetSummaryDialog extends StatelessWidget {
   final Map<String, dynamic> result;
@@ -8,8 +9,9 @@ class ResetSummaryDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final summary = result['summary'] as Map<String, dynamic>? ?? {};
-    final cluesPreserved = result['clues_preserved'] ?? 0;
+    final cluesPreserved = result['clues_preserved'] as int? ?? 0;
 
     return AlertDialog(
       backgroundColor: Theme.of(context).cardTheme.color,
@@ -19,7 +21,7 @@ class ResetSummaryDialog extends StatelessWidget {
         children: [
           const Icon(Icons.verified_user_rounded, color: Colors.green, size: 28),
           const SizedBox(width: 12),
-          Text("Reinicio Completado",
+          Text(l10n.resetCompletedTitle,
               style: TextStyle(
                   color: Theme.of(context).textTheme.displayLarge?.color,
                   fontSize: 18,
@@ -35,9 +37,9 @@ class ResetSummaryDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.05),
+                color: Colors.green.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.green.withOpacity(0.1)),
+                border: Border.all(color: Colors.green.withValues(alpha: 0.1)),
               ),
               child: Row(
                 children: [
@@ -45,7 +47,7 @@ class ResetSummaryDialog extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      "$cluesPreserved pistas intactas e íntegras",
+                      l10n.resetCluesIntact(cluesPreserved),
                       style: const TextStyle(
                         color: Colors.green,
                         fontWeight: FontWeight.bold,
@@ -57,7 +59,7 @@ class ResetSummaryDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            Text("DETALLES DE LIMPIEZA:",
+            Text(l10n.resetCleanupDetails,
                 style: TextStyle(
                     color: Theme.of(context).textTheme.displayLarge?.color,
                     fontWeight: FontWeight.w900,
@@ -66,14 +68,14 @@ class ResetSummaryDialog extends StatelessWidget {
             const SizedBox(height: 8),
             const Divider(height: 1),
             const SizedBox(height: 8),
-            _summaryRow(context, "Jugadores expulsados", summary['players_removed']),
-            _summaryRow(context, "Solicitudes limpiadas", summary['requests_removed']),
-            _summaryRow(context, "Progreso de pistas", summary['progress_cleared']),
-            _summaryRow(context, "Poderes limpiados", summary['powers_cleared']),
-            _summaryRow(context, "Transacciones", summary['transactions_cleared']),
-            _summaryRow(context, "Logs de combate", summary['combat_logs_cleared']),
-            _summaryRow(context, "Apuestas", summary['bets_cleared']),
-            _summaryRow(context, "Premios", summary['prizes_cleared']),
+            _summaryRow(context, l10n.resetPlayersRemoved, summary['players_removed']),
+            _summaryRow(context, l10n.resetRequestsCleaned, summary['requests_removed']),
+            _summaryRow(context, l10n.resetClueProgress, summary['progress_cleared']),
+            _summaryRow(context, l10n.resetPowersCleaned, summary['powers_cleared']),
+            _summaryRow(context, l10n.resetTransactions, summary['transactions_cleared']),
+            _summaryRow(context, l10n.resetCombatLogs, summary['combat_logs_cleared']),
+            _summaryRow(context, l10n.resetBets, summary['bets_cleared']),
+            _summaryRow(context, l10n.resetPrizes, summary['prizes_cleared']),
           ],
         ),
       ),
@@ -87,7 +89,7 @@ class ResetSummaryDialog extends StatelessWidget {
             elevation: 4,
           ),
           onPressed: () => Navigator.pop(context),
-          child: const Text("ENTENDIDO", style: TextStyle(fontWeight: FontWeight.w900)),
+          child: Text(l10n.understood, style: const TextStyle(fontWeight: FontWeight.w900)),
         ),
       ],
     );
@@ -101,13 +103,13 @@ class ResetSummaryDialog extends StatelessWidget {
         children: [
           Text(label,
               style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6),
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
                   fontSize: 13,
                   fontWeight: FontWeight.w500)),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: AppTheme.lGoldAction.withOpacity(0.1),
+              color: AppTheme.lGoldAction.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text("${count ?? 0}",

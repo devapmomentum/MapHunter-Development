@@ -25,6 +25,20 @@ const hashData = async (data: string, algorithm = "SHA-256") => {
 
 const hashIp = (ip: string, salt: string) => hashData(ip + salt);
 
+const extractBearerToken = (req: Request) =>
+  (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+
+const resolveCallerUserId = async (
+  supabaseAdmin: ReturnType<typeof createClient>,
+  req: Request,
+): Promise<string | null> => {
+  const accessToken = extractBearerToken(req);
+  if (!accessToken) return null;
+  const { data, error } = await supabaseAdmin.auth.getUser(accessToken);
+  if (error || !data?.user) return null;
+  return data.user.id;
+};
+
 // HMAC-SHA256 challenge generation & validation
 const hmacSign = async (payload: string, secret: string): Promise<string> => {
   const key = await crypto.subtle.importKey(
@@ -73,8 +87,9 @@ serve(async (req) => {
     const clientNonce = req.headers.get("x-client-nonce") ?? "";
 
     const supabaseAdmin = createClient(supabaseUrl, serviceKey, {
-      global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
+      auth: { persistSession: false, autoRefreshToken: false },
     });
+    const callerUserId = await resolveCallerUserId(supabaseAdmin, req);
 
     const body = await req.json();
     const action = body.action;
@@ -83,6 +98,7 @@ serve(async (req) => {
     if (action === "status") {
       const { data, error } = await supabaseAdmin.rpc("get_minigame_block_status", {
         p_ip_hash: hashedIp,
+        p_user_id: callerUserId,
       });
 
       if (error) {
@@ -94,16 +110,15 @@ serve(async (req) => {
 
     // ─── ACTION: START-SESSION ──────────────────────────────────────────
     if (action === "start-session") {
-      // Generate a unique nonce for the challenge
       const challengeNonce = encodeHex(crypto.getRandomValues(new Uint8Array(16)));
 
-      // Call RPC to create the session (without challenge yet — need session_id)
       const { data: sessionId, error } = await supabaseAdmin.rpc("start_minigame", {
         p_clue_id: body.clue_id,
         p_min_duration_seconds: body.min_duration_seconds || 0,
         p_ip_hash: hashedIp,
-        p_challenge_hash: null,  // Will be updated below
+        p_challenge_hash: null,
         p_challenge_nonce: challengeNonce,
+        p_user_id: callerUserId,
       });
 
       if (error) {
@@ -116,22 +131,23 @@ serve(async (req) => {
         }, 200);
       }
 
-      // Build the HMAC challenge: binds session to context
-      // FIX: Removed hashedIp from challenge payload. Mobile carriers frequently
-      // rotate IPs mid-session (cell handoffs, WiFi↔cellular), causing
-      // CHALLENGE_MISMATCH for legitimate users. IP abuse detection remains
-      // intact via the separate ip_hash column in minigame_sessions.
       const challengePayload = `${sessionId}:${challengeNonce}`;
       const challengeToken = await hmacSign(challengePayload, challengeSecret);
 
-      // Store challenge_hash in the session row via RPC (bypasses RLS safely)
       const updateRes = await supabaseAdmin.rpc("set_minigame_challenge", {
         p_session_id: sessionId,
         p_challenge_hash: challengeToken,
         p_challenge_nonce: challengeNonce,
+        p_user_id: callerUserId,
       });
-      if (updateRes.error) {
-        console.error("[minigame-handshake] challenge update failed", updateRes.error);
+      if (updateRes.error || updateRes.data?.success !== true) {
+        console.error("[minigame-handshake] challenge update failed", updateRes.error ?? updateRes.data);
+        await sleepRandomHoneypot();
+        return jsonResponse({
+          success: false,
+          error: "VALIDATION_FAILED",
+          reference_code: "0xERR-START",
+        }, 200);
       }
 
       return jsonResponse({
@@ -146,18 +162,18 @@ serve(async (req) => {
       const sessionId = body.session_id;
       const receivedChallenge = body.challenge_token ?? "";
 
-      // Fetch session to get stored challenge data
-      const { data: session } = await supabaseAdmin
-        .from("minigame_sessions")
-        .select("challenge_hash, challenge_nonce, ip_hash")
-        .eq("id", sessionId)
-        .single();
+      const { data: session } = callerUserId
+        ? await supabaseAdmin
+          .from("minigame_sessions")
+          .select("challenge_hash, challenge_nonce")
+          .eq("id", sessionId)
+          .eq("user_id", callerUserId)
+          .maybeSingle()
+        : { data: null };
 
       let challengeValid = false;
 
       if (session?.challenge_hash && session?.challenge_nonce) {
-        // Reconstruct the payload using stored nonce + current IP
-        // FIX: Match start-session payload (without IP) to avoid mismatch on mobile networks
         const verifyPayload = `${sessionId}:${session.challenge_nonce}`;
         challengeValid = await hmacVerify(verifyPayload, challengeSecret, receivedChallenge);
 
@@ -177,6 +193,7 @@ serve(async (req) => {
         p_result: body.p_result ?? body.result ?? {},
         p_ip_hash: hashedIp,
         p_challenge_valid: challengeValid,
+        p_user_id: callerUserId,
       });
 
       if (error || data?.success === false) {
@@ -191,28 +208,15 @@ serve(async (req) => {
         }, 200);
       }
 
-      // ─── SERVER-SIDE RACE COMPLETION ───────────────────────────────────
-      // If submit_clue_answer detected this was the last clue, register the
-      // finisher atomically from the server (service_role) to avoid relying
-      // on the client to make a separate RPC call.
       const responseData: Record<string, unknown> = { ...(data ?? {}) };
 
       if (data?.raceCompleted === true && data?.eventId) {
-        // Extract user_id from the session row (already fetched above)
-        const { data: sessionUser } = await supabaseAdmin
-          .from("minigame_sessions")
-          .select("user_id")
-          .eq("id", sessionId)
-          .single();
+        if (callerUserId) {
+          console.log(`[minigame-handshake] Race completed, registering finisher server-side for user ${callerUserId}`);
 
-        if (sessionUser?.user_id) {
-          console.log(`[minigame-handshake] 🏆 Race completed! Registering finisher server-side for user ${sessionUser.user_id}`);
-
-          // Use a pure service_role client (no user auth header) for register_race_finisher
-          const svcClient = createClient(supabaseUrl, serviceKey);
-          const { data: finisherResult, error: finisherError } = await svcClient.rpc("register_race_finisher", {
+          const { data: finisherResult, error: finisherError } = await supabaseAdmin.rpc("register_race_finisher", {
             p_event_id: data.eventId,
-            p_user_id: sessionUser.user_id,
+            p_user_id: callerUserId,
           });
 
           if (finisherError) {
@@ -233,6 +237,7 @@ serve(async (req) => {
     if (action === "skip-clue") {
       const { data, error } = await supabaseAdmin.rpc("admin_skip_clue", {
         p_clue_id: body.clue_id,
+        p_user_id: callerUserId,
       });
 
       if (error) {

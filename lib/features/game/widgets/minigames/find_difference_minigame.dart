@@ -9,6 +9,7 @@ import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'game_over_overlay.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../mall/screens/mall_screen.dart';
 
 class FindDifferenceMinigame extends StatefulWidget {
@@ -133,14 +134,13 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
       if (_secondsRemaining > 0) {
         setState(() => _secondsRemaining--);
       } else {
-        _handleFailure("Tiempo agotado");
+        _handleFailure(AppLocalizations.of(context)!.timeUp);
       }
     });
   }
 
   // Feedback State
   Offset? _foundPosition; // Stores the relative position of the found target
-  bool _foundInTop = false;
 
   void _handleTap(bool isTop, TapDownDetails? details, double panelWidth,
       double panelHeight) {
@@ -195,7 +195,6 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
     // Show visual feedback
     setState(() {
       _foundPosition = pixelPosition;
-      _foundInTop = isTop;
     });
 
     // Wait so user sees the box
@@ -212,13 +211,13 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
     });
     // Shake or visual feedback could go here
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text("¡Fallaste! Sigue buscando."),
-        duration: Duration(milliseconds: 500),
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(AppLocalizations.of(context)!.failTryAgain),
+        duration: const Duration(milliseconds: 500),
         backgroundColor: Colors.redAccent));
 
     if (_localAttempts <= 0) {
-      _handleFailure("Demasiados errores");
+      _handleFailure(AppLocalizations.of(context)!.tooManyErrors);
     }
   }
 
@@ -235,14 +234,14 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
-            message: "$reason",
+            title: AppLocalizations.of(context)!.failedTitle,
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -253,7 +252,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           Container(
@@ -266,9 +265,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
                 const SizedBox(height: 8),
 
                 // 2. Instructions
-                const Text(
-                  "ENCUENTRA EL ICONO DIFERENTE",
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.findDifferentIcon,
+                  style: const TextStyle(
                     color: Colors.white38,
                     fontSize: 10,
                     fontWeight: FontWeight.w900,
@@ -342,8 +341,8 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }
@@ -359,9 +358,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
+        color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -382,9 +381,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
             ],
           ),
           Container(height: 20, width: 1, color: Colors.white12),
-          const Text(
-            "MODO ANOMALÍA",
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.anomalyMode,
+            style: const TextStyle(
               color: Colors.white38,
               fontSize: 10,
               fontWeight: FontWeight.bold,
@@ -398,7 +397,6 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
 
   Widget _buildModernPanel({required bool isTop, required double maxHeight}) {
     bool hasTarget = isTop == _targetInTopImage;
-    bool showHighlight = _foundPosition != null && _foundInTop == isTop;
 
     return Container(
       height: maxHeight,
@@ -416,24 +414,24 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
         border: Border.all(
           color: (_foundPosition != null && isTop == _targetInTopImage) 
                  ? AppTheme.accentGold 
-                 : (isTop ? AppTheme.accentGold.withOpacity(0.5) : Colors.white.withOpacity(0.4)), 
+                 : (isTop ? AppTheme.accentGold.withValues(alpha: 0.5) : Colors.white.withValues(alpha: 0.4)), 
           width: (_foundPosition != null && isTop == _targetInTopImage) ? 3.5 : 2.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             blurRadius: 15,
             offset: const Offset(0, 5),
           ),
           // Persistent Subtle Glow to identify sensors
           BoxShadow(
-            color: (isTop ? AppTheme.accentGold : Colors.white).withOpacity(0.1),
+            color: (isTop ? AppTheme.accentGold : Colors.white).withValues(alpha: 0.1),
             blurRadius: 12,
             spreadRadius: 1,
           ),
           if (_foundPosition != null && isTop == _targetInTopImage)
             BoxShadow(
-              color: AppTheme.accentGold.withOpacity(0.4),
+              color: AppTheme.accentGold.withValues(alpha: 0.4),
               blurRadius: 25,
               spreadRadius: 3,
             )
@@ -446,7 +444,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 500),
             color: (_foundPosition != null && isTop == _targetInTopImage) 
-                   ? AppTheme.accentGold.withOpacity(0.08) 
+                   ? AppTheme.accentGold.withValues(alpha: 0.08) 
                    : Colors.transparent,
             child: Stack(
               children: [
@@ -494,12 +492,12 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
                           color: AppTheme.accentGold,
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
-                            BoxShadow(color: AppTheme.accentGold.withOpacity(0.5), blurRadius: 30)
+                            BoxShadow(color: AppTheme.accentGold.withValues(alpha: 0.5), blurRadius: 30)
                           ],
                         ),
-                        child: const Text(
-                          "ANOMALÍA DETECTADA",
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.anomalyDetected,
+                          style: const TextStyle(
                             color: Color(0xFF150826),
                             fontWeight: FontWeight.w900,
                             fontSize: 14,
@@ -526,9 +524,9 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.12),
+          color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: color.withOpacity(0.2)),
+          border: Border.all(color: color.withValues(alpha: 0.2)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -556,11 +554,11 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
       width: 44,
       height: 44,
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
+        color: color.withValues(alpha: 0.2),
         border: Border.all(color: color, width: 2.5),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: color.withOpacity(0.3), blurRadius: 15)
+          BoxShadow(color: color.withValues(alpha: 0.3), blurRadius: 15)
         ],
       ),
       child: Center(
@@ -586,7 +584,7 @@ class _FindDifferenceMinigameState extends State<FindDifferenceMinigame> {
           decoration: BoxDecoration(
             color: isActive ? AppTheme.accentGold : Colors.white10,
             borderRadius: BorderRadius.circular(10),
-            boxShadow: isActive ? [BoxShadow(color: AppTheme.accentGold.withOpacity(0.4), blurRadius: 8)] : [],
+            boxShadow: isActive ? [BoxShadow(color: AppTheme.accentGold.withValues(alpha: 0.4), blurRadius: 8)] : [],
           ),
         );
       }),

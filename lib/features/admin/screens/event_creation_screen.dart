@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:provider/provider.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:flutter/services.dart';
-import 'dart:math';
 import 'dart:io';
 
 import 'package:latlong2/latlong.dart' as latlng;
@@ -24,6 +22,7 @@ import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/coin_image.dart';
 import '../services/sponsor_service.dart';
 import '../models/sponsor.dart';
+import '../../../l10n/app_localizations.dart';
 
 class EventCreationScreen extends StatefulWidget {
   final VoidCallback? onEventCreated;
@@ -128,6 +127,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
     await provider.submitEvent(
       eventProvider: eventProvider,
       storeProvider: storeProvider,
+      l10n: AppLocalizations.of(context)!,
       onSuccess: (msg) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -149,7 +149,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
       context: context,
       builder: (context) => QRDisplayDialog(
         data: data,
-        title: "QR DE: $label",
+        title: AppLocalizations.of(context)!.qrOf(label),
         label: label,
       ),
     );
@@ -170,7 +170,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(
-            color: Theme.of(context).dividerColor.withOpacity(0.1)),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -179,7 +179,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
       labelStyle:
           TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
       hintStyle: TextStyle(
-          color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+          color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
     );
 
     return Container(
@@ -196,7 +196,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Crear Nueva Competencia",
+                    AppLocalizations.of(context)!.adminCreateEventTitle,
                     style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -204,7 +204,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    "Configura los detalles del evento, ubicación y pistas.",
+                    AppLocalizations.of(context)!.adminCreateEventSubtitle,
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyMedium?.color,
                         fontSize: 16),
@@ -217,7 +217,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Theme.of(context).dividerColor.withOpacity(0.05),
+                            color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           )
@@ -226,7 +226,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // --- Selección de Modo ---
-                        Text("Modalidad del Evento",
+                        Text(AppLocalizations.of(context)!.adminEventModality,
                             style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -240,14 +240,14 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                           width: double.infinity,
                           child: SegmentedButton<String>(
                             showSelectedIcon: false,
-                            segments: const [
+                            segments: [
                               ButtonSegment<String>(
                                 value: 'on_site',
                                 label: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(
-                                    '📍 Presencial',
-                                    style: TextStyle(
+                                    AppLocalizations.of(context)!.adminEventOnSite,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14),
                                   ),
@@ -259,8 +259,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 label: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(
-                                    '🌐 Online',
-                                    style: TextStyle(
+                                    AppLocalizations.of(context)!.adminEventOnline,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14),
                                   ),
@@ -274,18 +274,18 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             },
                             style: ButtonStyle(
                               backgroundColor:
-                                  MaterialStateProperty.resolveWith<Color>(
-                                (Set<MaterialState> states) {
-                                  if (states.contains(MaterialState.selected)) {
+                                  WidgetStateProperty.resolveWith<Color>(
+                                (Set<WidgetState> states) {
+                                  if (states.contains(WidgetState.selected)) {
                                     return AppTheme.lGoldAction;
                                   }
                                   return Colors.transparent;
                                 },
                               ),
                               foregroundColor:
-                                  MaterialStateProperty.resolveWith<Color>(
-                                      (Set<MaterialState> states) {
-                                if (states.contains(MaterialState.selected)) {
+                                  WidgetStateProperty.resolveWith<Color>(
+                                      (Set<WidgetState> states) {
+                                if (states.contains(WidgetState.selected)) {
                                 return Colors.white;
                                 }
                                 return Theme.of(context)
@@ -293,7 +293,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     .bodyMedium!
                                     .color!;
                               }),
-                              side: MaterialStateProperty.all(BorderSide(
+                              side: WidgetStateProperty.all(BorderSide(
                                   color: Theme.of(context).dividerColor)),
                             ),
                           ),
@@ -301,7 +301,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         const SizedBox(height: 30),
 
                         // --- Información Básica ---
-                        Text("Información Básica",
+                        Text(AppLocalizations.of(context)!.adminBasicInfo,
                             style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -311,15 +311,15 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         TextFormField(
                           initialValue: provider.title,
                           decoration: inputDecoration.copyWith(
-                              labelText: 'Título del Evento',
-                              hintText: 'Ej. Búsqueda del Tesoro Caracas'),
+                              labelText: AppLocalizations.of(context)!.adminEventTitleLabel,
+                              hintText: AppLocalizations.of(context)!.adminEventTitleHint),
                           style: TextStyle(
                               color: Theme.of(context)
                                   .textTheme
                                   .displayLarge
                                   ?.color),
                           validator: (v) =>
-                              v!.isEmpty ? 'Campo requerido' : null,
+                              v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
                           onChanged: (v) => provider.setTitle(v),
                         ),
                         const SizedBox(height: 20),
@@ -327,8 +327,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         TextFormField(
                           initialValue: provider.description,
                           decoration: inputDecoration.copyWith(
-                            labelText: 'Descripción',
-                            hintText: 'Detalles sobre la competencia...',
+                            labelText: AppLocalizations.of(context)!.adminDescriptionLabel,
+                            hintText: AppLocalizations.of(context)!.adminDescriptionHint,
                           ),
                           style: TextStyle(
                               color: Theme.of(context)
@@ -337,7 +337,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   ?.color),
                           maxLines: 4,
                           validator: (v) =>
-                              v!.isEmpty ? 'Campo requerido' : null,
+                              v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
                           onChanged: (v) => provider.setDescription(v),
                         ),
                         const SizedBox(height: 20),
@@ -345,7 +345,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         // --- Sponsors Toggle ---
                         SwitchListTile(
                           title: Text(
-                            'Patrocinadores',
+                            AppLocalizations.of(context)!.adminSponsorsLabel,
                             style: TextStyle(
                               color: Theme.of(context)
                                   .textTheme
@@ -355,8 +355,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                           ),
                           subtitle: Text(
                             provider.sponsorsEnabled
-                                ? 'Sponsors activos habilitados en este evento'
-                                : 'Sin patrocinadores en este evento',
+                                ? AppLocalizations.of(context)!.adminSponsorsSubtitleEnabled
+                                : AppLocalizations.of(context)!.adminSponsorsSubtitleDisabled,
                             style: TextStyle(
                               color: Theme.of(context)
                                   .textTheme
@@ -375,7 +375,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     ?.color,
                           ),
                           value: provider.sponsorsEnabled,
-                          activeColor: AppTheme.lGoldAction,
+                          activeThumbColor: AppTheme.lGoldAction,
                           onChanged: (value) =>
                               provider.setSponsorsEnabled(value),
                           contentPadding: EdgeInsets.zero,
@@ -383,7 +383,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         const SizedBox(height: 8),
                         SwitchListTile(
                           title: Text(
-                            'Solo ciertos patrocinadores',
+                            AppLocalizations.of(context)!.adminSelectiveSponsorsLabel,
                             style: TextStyle(
                               color: Theme.of(context)
                                   .textTheme
@@ -393,8 +393,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                           ),
                           subtitle: Text(
                             provider.sponsorsEnabled
-                                ? 'Selecciona manualmente los sponsors'
-                                : 'Activa patrocinadores primero',
+                                ? AppLocalizations.of(context)!.adminSelectiveSponsorsSubtitleEnabled
+                                : AppLocalizations.of(context)!.adminSelectiveSponsorsSubtitleDisabled,
                             style: TextStyle(
                               color: Theme.of(context)
                                   .textTheme
@@ -413,7 +413,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     ?.color,
                           ),
                           value: provider.sponsorsSelective,
-                          activeColor: AppTheme.lGoldAction,
+                          activeThumbColor: AppTheme.lGoldAction,
                           onChanged: provider.sponsorsEnabled
                               ? (value) =>
                                   provider.setSponsorsSelective(value)
@@ -437,7 +437,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                               final sponsors = snapshot.data ?? [];
                               if (sponsors.isEmpty) {
                                 return Text(
-                                  'No hay sponsors activos disponibles',
+                                  AppLocalizations.of(context)!.adminNoActiveSponsors,
                                   style: TextStyle(
                                     color: Theme.of(context)
                                         .textTheme
@@ -468,7 +468,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       ),
                                     ),
                                     subtitle: Text(
-                                      'Plan: ${sponsor.planType}',
+                                      AppLocalizations.of(context)!.adminPlanLabel(sponsor.planType),
                                       style: TextStyle(
                                         color: Theme.of(context)
                                             .textTheme
@@ -556,7 +556,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                           },
                           child: InputDecorator(
                             decoration: inputDecoration.copyWith(
-                                labelText: 'Fecha y Hora del Evento',
+                                labelText: AppLocalizations.of(context)!.adminDateTimeLabel,
                                 prefixIcon: Icon(Icons.access_time,
                                     color: Theme.of(context)
                                         .textTheme
@@ -578,7 +578,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         // --- Image Picker ---
                         InkWell(
                           onTap: () async {
-                            final error = await provider.pickImage();
+                            final error = await provider.pickImage(AppLocalizations.of(context)!);
                             if (error != null && context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
@@ -598,7 +598,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 border: Border.all(
                                     color: Theme.of(context)
                                         .dividerColor
-                                        .withOpacity(0.1),
+                                        .withValues(alpha: 0.1),
                                     style: BorderStyle.solid)),
                             child: Stack(
                               children: [
@@ -648,13 +648,13 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                 .textTheme
                                                 .bodyMedium
                                                 ?.color
-                                                ?.withOpacity(0.2),
+                                                ?.withValues(alpha: 0.2),
                                       ),
                                       const SizedBox(height: 10),
                                       Text(
                                         provider.selectedImage != null
-                                            ? "Imagen Seleccionada"
-                                            : "Seleccionar Imagen de Portada",
+                                            ? AppLocalizations.of(context)!.adminImageSelected
+                                            : AppLocalizations.of(context)!.adminSelectCoverImage,
                                         style: TextStyle(
                                             color: provider.selectedImage !=
                                                     null
@@ -666,7 +666,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                     .textTheme
                                                     .bodyMedium
                                                     ?.color
-                                                    ?.withOpacity(0.4)),
+                                                    ?.withValues(alpha: 0.4)),
                                       ),
                                     ],
                                   ),
@@ -678,7 +678,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         const SizedBox(height: 40),
 
                         // --- Configuración del Juego ---
-                        Text("Configuración del Juego",
+                        Text(AppLocalizations.of(context)!.adminGameConfig,
                             style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -711,7 +711,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   ? ''
                                   : provider.maxParticipants.toString(),
                               decoration: inputDecoration.copyWith(
-                                  labelText: 'Max. Jugadores'),
+                                  labelText: AppLocalizations.of(context)!.adminMaxParticipants),
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
@@ -723,26 +723,27 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 LengthLimitingTextInputFormatter(2),
                               ],
                               validator: (v) {
-                                if (v == null || v.isEmpty) return 'Requerido';
+                                if (v == null || v.isEmpty) return AppLocalizations.of(context)!.adminRequiredField;
                                 int? val = int.tryParse(v);
-                                if (val == null) return 'Inválido';
-                                if (val <= 0) return 'Mín 1';
-                                if (val > 99) return 'Max 99';
+                                if (val == null) return AppLocalizations.of(context)!.adminInvalidVal;
+                                if (val <= 0) return AppLocalizations.of(context)!.adminMinVal(1);
+                                if (val > 99) return AppLocalizations.of(context)!.adminMaxVal(99);
                                 return null;
                               },
                               onChanged: (v) {
-                                if (v.isNotEmpty)
+                                if (v.isNotEmpty) {
                                   provider
                                       .setMaxParticipants(int.tryParse(v) ?? 0);
+                                }
                               },
                             );
 
                             final Widget bettingField = TextFormField(
                               initialValue: provider.betTicketPrice.toString(),
                               decoration: inputDecoration.copyWith(
-                                labelText: 'Precio Apuesta',
+                                labelText: AppLocalizations.of(context)!.adminBetPrice,
                                 suffix: const CoinImage(size: 16),
-                                helperText: 'Default: 100',
+                                helperText: AppLocalizations.of(context)!.adminDefaultMaxParticipants,
                               ),
                               style: TextStyle(
                                   color: Theme.of(context)
@@ -754,22 +755,23 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 FilteringTextInputFormatter.digitsOnly
                               ],
                               validator: (v) {
-                                if (v == null || v.isEmpty) return 'Requerido';
+                                if (v == null || v.isEmpty) return AppLocalizations.of(context)!.adminRequiredField;
                                 return null;
                               },
                               onChanged: (v) {
-                                if (v.isNotEmpty)
+                                if (v.isNotEmpty) {
                                   provider.setBetTicketPrice(
                                       int.tryParse(v) ?? 100);
+                                }
                               },
                             );
 
                             final Widget entryFeeField = TextFormField(
                               initialValue: provider.entryFee?.toString() ?? '',
                               decoration: inputDecoration.copyWith(
-                                labelText: 'Precio Entrada',
+                                labelText: AppLocalizations.of(context)!.adminEntryFee,
                                 suffix: const CoinImage(size: 16),
-                                helperText: '0 para GRATIS',
+                                helperText: AppLocalizations.of(context)!.adminFreeEntry,
                               ),
                               style: TextStyle(
                                   color: Theme.of(context)
@@ -782,7 +784,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 LengthLimitingTextInputFormatter(4),
                               ],
                               validator: (v) {
-                                if (v == null || v.isEmpty) return 'Requerido';
+                                if (v == null || v.isEmpty) return AppLocalizations.of(context)!.adminRequiredField;
                                 return null;
                               },
                               onChanged: (v) {
@@ -861,7 +863,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         const SizedBox(height: 20),
 
                         // --- Configuración de Ganadores ---
-                        Text("Configuración de Premios",
+                        Text(AppLocalizations.of(context)!.adminPrizesConfig,
                             style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
@@ -869,7 +871,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     .textTheme
                                     .displayLarge
                                     ?.color
-                                    ?.withOpacity(0.8))),
+                                    ?.withValues(alpha: 0.8))),
                         const SizedBox(height: 10),
 
                         Container(
@@ -878,7 +880,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             color: Theme.of(context).cardTheme.color,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                                color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -895,7 +897,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       const Icon(Icons.emoji_events,
                                           color: AppTheme.lGoldAction),
                                       const SizedBox(width: 10),
-                                      Text("Cantidad de Ganadores:",
+                                      Text(AppLocalizations.of(context)!.adminWinnersCount,
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .textTheme
@@ -904,7 +906,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     ],
                                   ),
                                   SegmentedButton<int>(
-                                    segments: const [
+                                    segments: [
                                       ButtonSegment<int>(
                                           value: 1, label: Text("1")),
                                       ButtonSegment<int>(
@@ -919,21 +921,21 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                           newSelection.first);
                                     },
                                     style: ButtonStyle(
-                                      backgroundColor: MaterialStateProperty
+                                      backgroundColor: WidgetStateProperty
                                           .resolveWith<Color>(
-                                        (Set<MaterialState> states) {
+                                        (Set<WidgetState> states) {
                                           if (states.contains(
-                                              MaterialState.selected)) {
+                                              WidgetState.selected)) {
                                             return AppTheme.lGoldAction;
                                           }
                                           return Colors.transparent;
                                         },
                                       ),
-                                      foregroundColor: MaterialStateProperty
+                                      foregroundColor: WidgetStateProperty
                                           .resolveWith<Color>(
-                                              (Set<MaterialState> states) {
+                                              (Set<WidgetState> states) {
                                         if (states
-                                            .contains(MaterialState.selected)) {
+                                            .contains(WidgetState.selected)) {
                                           return Colors.white;
                                         }
                                         return Theme.of(context)
@@ -948,21 +950,22 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                               const SizedBox(height: 10),
                               Builder(builder: (context) {
                                 int rec = 1;
-                                if (provider.maxParticipants <= 5)
+                                if (provider.maxParticipants <= 5) {
                                   rec = 1;
-                                else if (provider.maxParticipants <= 10)
+                                } else if (provider.maxParticipants <= 10) {
                                   rec = 2;
-                                else
+                                } else {
                                   rec = 3;
+                                }
 
                                   return Text(
-                                    "💡 Recomendación: $rec ganador${rec > 1 ? 'es' : ''} para ${provider.maxParticipants} jugadores.",
+                                    AppLocalizations.of(context)!.adminWinnerRecommendation(rec, provider.maxParticipants),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .textTheme
                                             .bodyMedium
                                             ?.color
-                                            ?.withOpacity(0.5),
+                                            ?.withValues(alpha: 0.5),
                                         fontSize: 13,
                                         fontStyle: FontStyle.italic),
                                   );
@@ -987,7 +990,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       LengthLimitingTextInputFormatter(6),
                                     ],
                                     decoration: inputDecoration.copyWith(
-                                      labelText: 'PIN de Acceso',
+                                      labelText: AppLocalizations.of(context)!.adminAccessPin,
                                       prefixIcon: Icon(Icons.lock_outline,
                                           color: Theme.of(context)
                                               .textTheme
@@ -1011,11 +1014,13 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                 .displayLarge
                                                 ?.color),
                                     validator: (v) {
-                                      if (provider.eventType == 'online')
+                                      if (provider.eventType == 'online') {
                                         return null; // No validation in UI if hidden, although logic skips it too
-                                      if (v == null || v.isEmpty)
-                                        return 'Requerido';
-                                      if (v.length != 6) return '6 dígitos';
+                                      }
+                                      if (v == null || v.isEmpty) {
+                                        return AppLocalizations.of(context)!.adminRequiredField;
+                                      }
+                                      if (v.length != 6) return AppLocalizations.of(context)!.pinMustBeSixDigits;
                                       return null;
                                     },
                                     onChanged: (v) => provider.setPin(v),
@@ -1026,16 +1031,16 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   height: 56,
                                   width: 56,
                                   decoration: BoxDecoration(
-                                    color: AppTheme.lGoldAction.withOpacity(0.1),
+                                    color: AppTheme.lGoldAction.withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                         color: AppTheme.lGoldAction
-                                            .withOpacity(0.3)),
+                                            .withValues(alpha: 0.3)),
                                   ),
                                   child: IconButton(
                                     icon: const Icon(Icons.qr_code,
                                         color: AppTheme.lGoldAction),
-                                    tooltip: "Generar QR",
+                                    tooltip: AppLocalizations.of(context)!.adminGenerateQR,
                                     onPressed: () {
                                       provider.generateRandomPin();
                                       setState(() {
@@ -1046,7 +1051,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                           .showSnackBar(
                                         SnackBar(
                                             content: Text(
-                                                'PIN generado: ${provider.pin}')),
+                                                AppLocalizations.of(context)!.adminPinGenerated(provider.pin))),
                                       );
                                       _showQRDialog(
                                           "EVENT:${provider.eventId}:${provider.pin}",
@@ -1060,7 +1065,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             final clueWidget = TextFormField(
                               initialValue: provider.clue,
                               decoration: inputDecoration.copyWith(
-                                  labelText: 'Pista Inicial',
+                                  labelText: AppLocalizations.of(context)!.adminInitialClue,
                                   prefixIcon: Icon(
                                       Icons.lightbulb_outline,
                                       color: Theme.of(context)
@@ -1072,7 +1077,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       .textTheme
                                       .displayLarge
                                       ?.color),
-                              validator: (v) => v!.isEmpty ? 'Requerido' : null,
+                              validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.adminRequiredField : null,
                               onChanged: (v) => provider.setClue(v),
                             );
 
@@ -1107,15 +1112,15 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         Container(
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                              border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                              border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                               borderRadius: BorderRadius.circular(12)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                   provider.eventType == 'online'
-                                      ? "Generador de Minijuegos"
-                                      : "Generador de Pistas",
+                                      ? AppLocalizations.of(context)!.adminMinigameGenerator
+                                      : AppLocalizations.of(context)!.adminClueGenerator,
                                   style: TextStyle(
                                       color: Theme.of(context)
                                           .textTheme
@@ -1189,7 +1194,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     style: ElevatedButton.styleFrom(
                                         backgroundColor: AppTheme.lGoldAction,
                                         foregroundColor: Colors.white),
-                                    child: const Text("Generar"),
+                                    child: Text(AppLocalizations.of(context)!.adminGenerate),
                                   ),
                                 ],
                               ),
@@ -1204,7 +1209,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       const SizedBox(width: 8),
                                       Expanded(
                                         child: Text(
-                                          "Debes generar al menos 1 ${provider.eventType == 'online' ? 'minijuego' : 'pista'} para publicar.",
+                                          AppLocalizations.of(context)!.adminMinClueWarning(provider.eventType == 'online' ? AppLocalizations.of(context)!.adminMinigameType : AppLocalizations.of(context)!.adminClueType),
                                           style: TextStyle(
                                               color: Colors.orange.shade300,
                                               fontSize: 12,
@@ -1232,7 +1237,11 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     ),
                                     Flexible(
                                       child: Text(
-                                        "${provider.eventType == 'online' ? 'Minijuego' : 'Pista'} ${provider.currentClueIndex + 1} de ${provider.clueForms.length}",
+                                        AppLocalizations.of(context)!.adminClueStep(
+                                          provider.eventType == 'online' ? (AppLocalizations.of(context)!.adminMinigameType[0].toUpperCase() + AppLocalizations.of(context)!.adminMinigameType.substring(1)) : (AppLocalizations.of(context)!.adminClueType[0].toUpperCase() + AppLocalizations.of(context)!.adminClueType.substring(1)),
+                                          provider.currentClueIndex + 1,
+                                          provider.clueForms.length
+                                        ),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .textTheme
@@ -1270,13 +1279,13 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       children: [
                                         // Dropdown Type
                                         DropdownButtonFormField<String>(
-                                          value: provider.clueForms[
+                                          initialValue: provider.clueForms[
                                                       provider.currentClueIndex]
                                                   ['puzzle_type'] ??
                                               PuzzleType.slidingPuzzle.dbValue,
                                           isExpanded: true,
                                           decoration: inputDecoration.copyWith(
-                                              labelText: 'Tipo de Desafío',
+                                              labelText: AppLocalizations.of(context)!.adminChallengeType,
                                               prefixIcon: Icon(
                                                   Icons.games,
                                                   color: Theme.of(context)
@@ -1315,7 +1324,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                         ['title'],
                                                 decoration:
                                                     inputDecoration.copyWith(
-                                                        labelText: 'Título'),
+                                                        labelText: AppLocalizations.of(context)!.adminClueTitle),
                                                 style: TextStyle(
                                                     color: Theme.of(context)
                                                         .textTheme
@@ -1350,7 +1359,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                         ['id'];
                                                     _showQRDialog(
                                                         "CLUE:${provider.eventId}:$clueId",
-                                                        "QR Pista");
+                                                        AppLocalizations.of(context)!.qrClueLabel);
                                                   },
                                                 ),
                                               ),
@@ -1374,8 +1383,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                             .currentClueIndex]
                                                         ['puzzle_type'] ==
                                                     'hangman'
-                                                ? 'Pista de la Palabra'
-                                                : 'Instrucción',
+                                                ? AppLocalizations.of(context)!.adminHangmanClue
+                                                : AppLocalizations.of(context)!.adminClueInstruction,
                                           ),
                                           style: TextStyle(
                                               color: Theme.of(context)
@@ -1401,9 +1410,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                 ['riddle_answer'],
                                             decoration:
                                                 inputDecoration.copyWith(
-                                                    labelText:
-                                                        'Palabra a Adivinar',
-                                                    helperText: 'Sin espacios'),
+                                                    labelText: AppLocalizations.of(context)!.adminWordToGuessLabel,
+                                                    helperText: AppLocalizations.of(context)!.adminNoSpacesHelper),
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .textTheme
@@ -1425,7 +1433,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                   ['xp_reward']
                                               .toString(),
                                           decoration: inputDecoration.copyWith(
-                                              labelText: 'XP por Completar'),
+                                              labelText: AppLocalizations.of(context)!.adminXpReward),
                                           keyboardType: TextInputType.number,
                                           style: TextStyle(
                                               color: Theme.of(context)
@@ -1442,7 +1450,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                         // Geolocation for Clue (Only if On Site)
                                         if (provider.eventType ==
                                             'on_site') ...[
-                                          const Text("📍 Geolocalización",
+                                          Text(AppLocalizations.of(context)!.adminGeolocation,
                                               style: TextStyle(
                                                   color: AppTheme.lGoldAction,
                                                   fontWeight: FontWeight.bold)),
@@ -1454,7 +1462,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                             decoration:
                                                 inputDecoration.copyWith(
                                                     labelText:
-                                                        'Pista de Ubicación QR',
+                                                        AppLocalizations.of(context)!.adminLocationHintLabel,
                                                     prefixIcon: Icon(
                                                         Icons.location_on,
                                                         color: Theme.of(context)
@@ -1487,7 +1495,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                     '',
                                                 decoration:
                                                     inputDecoration.copyWith(
-                                                        labelText: 'Latitud'),
+                                                        labelText: AppLocalizations.of(context)!.adminLatitude),
                                                 style: TextStyle(
                                                     color: Theme.of(context)
                                                         .textTheme
@@ -1513,7 +1521,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                     '',
                                                 decoration:
                                                     inputDecoration.copyWith(
-                                                        labelText: 'Longitud'),
+                                                        labelText: AppLocalizations.of(context)!.adminLongitude),
                                                 style: TextStyle(
                                                     color: Theme.of(context)
                                                         .textTheme
@@ -1539,7 +1547,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                   icon: const Icon(Icons.store,
                                                       size: 16),
                                                   label:
-                                                      const Text("Usar Evento"),
+                                                      Text(AppLocalizations.of(context)!.adminUseEventLocation),
                                                   onPressed: () => provider
                                                       .setEventLocationForClue(
                                                           provider
@@ -1548,8 +1556,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                   icon: const Icon(
                                                       Icons.my_location,
                                                       size: 16),
-                                                  label: const Text(
-                                                      "Mi Ubicación"),
+                                                  label: Text(
+                                                      AppLocalizations.of(context)!.adminMyLocation),
                                                   onPressed: () async {
                                                     try {
                                                       final pos = await Geolocator
@@ -1576,7 +1584,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
 
                         // --- Tiendas --- (Hidden if Online)
                         if (provider.eventType == 'on_site') ...[
-                          const Text("Tiendas Aliadas",
+                          Text(AppLocalizations.of(context)!.adminAlliedStores,
                               style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -1588,13 +1596,13 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                               decoration: BoxDecoration(
                                   color: Theme.of(context).cardTheme.color,
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1))),
+                                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1))),
                               child: Center(
                                   child: Column(children: [
                                 Icon(Icons.store_mall_directory_outlined,
-                                    size: 40, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.2)),
+                                    size: 40, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.2)),
                                 SizedBox(height: 10),
-                                Text("No hay tiendas agregadas",
+                                Text(AppLocalizations.of(context)!.adminNoStoresAdded,
                                     style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color))
                               ])),
                             ),
@@ -1616,7 +1624,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       style:
                                           TextStyle(color: Theme.of(context).textTheme.displayLarge?.color)),
                                   subtitle: Text(
-                                      "${store.products.length} productos",
+                                      AppLocalizations.of(context)!.adminProductsCount(store.products.length),
                                       style: TextStyle(
                                           color: Theme.of(context).textTheme.bodyMedium?.color)),
                                   trailing: Row(
@@ -1631,7 +1639,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                         child: IconButton(
                                           icon: const Icon(Icons.qr_code_2_rounded,
                                               color: Colors.white, size: 20),
-                                          tooltip: 'Ver QR de la tienda',
+                                          tooltip: AppLocalizations.of(context)!.adminViewStoreQR,
                                           onPressed: () {
                                             _showQRDialog(
                                               store.qrCodeData,
@@ -1659,7 +1667,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             child: OutlinedButton.icon(
                               onPressed: () => _addPendingStore(provider),
                               icon: const Icon(Icons.add),
-                              label: const Text("Agregar Tienda"),
+                              label: Text(AppLocalizations.of(context)!.adminAddStore),
                               style: OutlinedButton.styleFrom(
                                   foregroundColor: AppTheme.lGoldAction,
                                   side: const BorderSide(
@@ -1672,14 +1680,14 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                         ],
                         // --- Precios Jugadores (tienda online) ---
                         if (provider.eventType == 'online') ...[
-                          Text("Precios Tienda (Jugadores)",
+                          Text(AppLocalizations.of(context)!.adminPlayerStorePrices,
                               style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   color: AppTheme.lGoldAction)),
                           const SizedBox(height: 10),
                           Text(
-                              "Costo de los poderes que los jugadores compran con monedas.",
+                              AppLocalizations.of(context)!.adminPlayerStoreSubtitle,
                               style: TextStyle(
                                   color: Theme.of(context).textTheme.bodyMedium?.color, fontSize: 14)),
                           const SizedBox(height: 20),
@@ -1706,7 +1714,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                   decoration: BoxDecoration(
                                     color: Theme.of(context).cardTheme.color,
                                     borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                                    border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                                   ),
                                   padding: const EdgeInsets.all(12),
                                   child: Row(
@@ -1715,7 +1723,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                         height: 48,
                                         width: 48,
                                         decoration: BoxDecoration(
-                                          color: power.color.withOpacity(0.2),
+                                          color: power.color.withValues(alpha: 0.2),
                                           borderRadius:
                                               BorderRadius.circular(8),
                                         ),
@@ -1737,9 +1745,9 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                     color: Theme.of(context).textTheme.displayLarge?.color,
                                                     fontWeight:
                                                         FontWeight.bold)),
-                                            Text("${power.cost} Default",
+                                            Text(AppLocalizations.of(context)!.adminDefaultPrice(power.cost),
                                                 style: TextStyle(
-                                                    color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4),
+                                                    color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4),
                                                     fontSize: 12)),
                                           ],
                                         ),
@@ -1784,14 +1792,14 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                           const SizedBox(height: 30),
                         ],
                         // --- Configuración de Precios para Espectadores (ALWAYS VISIBLE) ---
-                        Text("Precios para Espectadores",
+                        Text(AppLocalizations.of(context)!.adminSpectatorPrices,
                             style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
                                 color: AppTheme.lGoldAction)),
                         const SizedBox(height: 10),
                         Text(
-                            "Personaliza el costo de los poderes para los espectadores en este evento.",
+                            AppLocalizations.of(context)!.adminSpectatorPricesSubtitle,
                             style: TextStyle(
                                 color: Theme.of(context).textTheme.bodyMedium?.color, fontSize: 14)),
                         const SizedBox(height: 20),
@@ -1821,7 +1829,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).cardTheme.color,
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                                 ),
                                 padding: const EdgeInsets.all(12),
                                 child: Row(
@@ -1830,7 +1838,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                       height: 48,
                                       width: 48,
                                       decoration: BoxDecoration(
-                                        color: power.color.withOpacity(0.2),
+                                        color: power.color.withValues(alpha: 0.2),
                                         borderRadius:
                                             BorderRadius.circular(8),
                                       ),
@@ -1852,9 +1860,9 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                                   color: Theme.of(context).textTheme.displayLarge?.color,
                                                   fontWeight:
                                                       FontWeight.bold)),
-                                          Text("${power.cost} Default",
+                                          Text(AppLocalizations.of(context)!.adminDefaultPrice(power.cost),
                                               style: TextStyle(
-                                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4),
+                                                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4),
                                                   fontSize: 12)),
                                         ],
                                       ),
@@ -1909,14 +1917,14 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             style: ElevatedButton.styleFrom(
                                 backgroundColor: AppTheme.lGoldAction,
                                 disabledBackgroundColor:
-                                    Theme.of(context).dividerColor.withOpacity(0.1),
+                                    Theme.of(context).dividerColor.withValues(alpha: 0.1),
                                 disabledForegroundColor: Theme.of(context).hintColor,
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12))),
                             child: provider.isLoading
                                 ? const LoadingIndicator(
                                     fontSize: 14, color: Colors.white)
-                                : const Text("PUBLICAR",
+                                : Text(AppLocalizations.of(context)!.adminPublishButton,
                                     style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,

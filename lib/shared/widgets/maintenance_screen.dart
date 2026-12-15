@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/services/version_check_service.dart';
 import '../../features/auth/providers/player_provider.dart';
 import '../../features/auth/screens/login_screen.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Pantalla de mantenimiento post-login.
 /// - Usuarios normales: bloquea totalmente + cerrar sesión.
@@ -58,7 +59,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
   Future<void> _logout() async {
     try {
       await Provider.of<PlayerProvider>(context, listen: false).logout();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('MaintenanceScreen: logout failed: $e');
+    }
     if (!mounted) return;
     _navigateToLogin();
   }
@@ -88,9 +91,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                   color: Colors.orange,
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'En Mantenimiento',
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.underMaintenance,
+                  style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -98,10 +101,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'La aplicación está en mantenimiento temporalmente.\n'
-                  'Intenta nuevamente en unos minutos.',
-                  style: TextStyle(color: Colors.white70, fontSize: 16),
+                Text(
+                  AppLocalizations.of(context)!.appMaintenanceDesc,
+                  style: const TextStyle(color: Colors.white70, fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
                 if (widget.isAdmin) ...[
@@ -112,9 +114,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                     child: ElevatedButton.icon(
                       onPressed: widget.onContinueAsAdmin,
                       icon: const Icon(Icons.admin_panel_settings_rounded),
-                      label: const Text(
-                        'CONTINUAR COMO ADMIN',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      label: Text(
+                        AppLocalizations.of(context)!.continueAsAdmin,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.primaryPurple,
@@ -133,9 +135,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                   child: OutlinedButton.icon(
                     onPressed: _logout,
                     icon: const Icon(Icons.logout_rounded),
-                    label: const Text(
-                      'CERRAR SESIÓN',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    label: Text(
+                      AppLocalizations.of(context)!.logout,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white70,

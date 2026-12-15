@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 void showGameSnackBar(BuildContext context, {required String title, required String message, bool isError = false}) {
   ScaffoldMessenger.of(context).showSnackBar(
@@ -11,7 +12,7 @@ void showGameSnackBar(BuildContext context, {required String title, required Str
       content: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isError ? AppTheme.dangerRed.withOpacity(0.9) : AppTheme.successGreen.withOpacity(0.9),
+          color: isError ? AppTheme.dangerRed.withValues(alpha: 0.9) : AppTheme.successGreen.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: Colors.white24,
@@ -19,7 +20,7 @@ void showGameSnackBar(BuildContext context, {required String title, required Str
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -79,7 +80,7 @@ void showGameDialog(BuildContext context, {required String title, required Strin
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: Colors.white12),
           boxShadow: [
-             BoxShadow(color: iconColor.withOpacity(0.2), blurRadius: 20, spreadRadius: 5),
+             BoxShadow(color: iconColor.withValues(alpha: 0.2), blurRadius: 20, spreadRadius: 5),
           ]
         ),
         child: Column(
@@ -89,7 +90,7 @@ void showGameDialog(BuildContext context, {required String title, required Strin
                padding: const EdgeInsets.all(16),
                decoration: BoxDecoration(
                  shape: BoxShape.circle,
-                 color: iconColor.withOpacity(0.1),
+                 color: iconColor.withValues(alpha: 0.1),
                ),
                child: Icon(icon, size: 40, color: iconColor),
              ),
@@ -120,7 +121,7 @@ void showGameDialog(BuildContext context, {required String title, required Strin
                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                    padding: const EdgeInsets.symmetric(vertical: 12),
                  ),
-                 child: const Text('ENTENDIDO', style: TextStyle(fontWeight: FontWeight.bold)),
+                  child: Text(AppLocalizations.of(context)!.understood.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold)),
                ),
              )
           ],

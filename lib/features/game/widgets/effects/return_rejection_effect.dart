@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ReturnRejectionEffect extends StatefulWidget {
   final String? returnedBy;
@@ -12,7 +13,6 @@ class ReturnRejectionEffect extends StatefulWidget {
 class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scale;
-  late Animation<double> _shake;
 
   @override
   void initState() {
@@ -24,7 +24,6 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
       TweenSequenceItem(tween: Tween(begin: 1.1, end: 1.0), weight: 60),
     ]).animate(_controller);
 
-    _shake = Tween<double>(begin: -6.0, end: 6.0).chain(CurveTween(curve: Curves.elasticIn)).animate(_controller);
 
     _controller.forward();
   }
@@ -55,13 +54,13 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                 border: Border.all(color: Colors.white, width: 8),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.6),
+                    color: Colors.black.withValues(alpha: 0.6),
                     blurRadius: 25,
                     spreadRadius: 5,
                     offset: const Offset(0, 10),
                   ),
                   BoxShadow(
-                    color: Colors.cyanAccent.withOpacity(0.3),
+                    color: Colors.cyanAccent.withValues(alpha: 0.3),
                     blurRadius: 40,
                   )
                 ],
@@ -90,9 +89,9 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                               ),
                             ),
                             const SizedBox(height: 20),
-                            const Text(
-                              "REVERSO",
-                              style: TextStyle(
+                            Text(
+                              AppLocalizations.of(context)!.reverse,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 32,
                                 fontWeight: FontWeight.w900,
@@ -130,15 +129,15 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                       margin: const EdgeInsets.only(bottom: 60),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.7),
+                        color: Colors.black.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text(
-                            "DEVOLUCIÓN DE:",
-                            style: TextStyle(
+                          Text(
+                            AppLocalizations.of(context)!.returnFrom,
+                            style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
@@ -146,7 +145,7 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                             ),
                           ),
                           Text(
-                            widget.returnedBy?.toUpperCase() ?? "UN RIVAL",
+                            widget.returnedBy?.toUpperCase() ?? AppLocalizations.of(context)!.aRival,
                             style: const TextStyle(
                               color: Colors.cyanAccent,
                               fontSize: 18,
@@ -173,10 +172,10 @@ class _ReturnRejectionEffectState extends State<ReturnRejectionEffect> with Sing
                           bottomRight: Radius.circular(10),
                         ),
                       ),
-                      child: const Text(
-                        "¡SUFRES TU PODER!",
+                      child: Text(
+                        AppLocalizations.of(context)!.youSufferYourPower,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 14,
                           fontWeight: FontWeight.w900,

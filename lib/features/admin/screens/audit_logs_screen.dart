@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'dart:convert';
 import 'package:intl/intl.dart';
 import '../services/admin_service.dart';
@@ -95,17 +96,21 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
         endDate: _selectedDateRange?.end,
       );
 
-      setState(() {
-        _logs.addAll(newLogs);
-        _offset += newLogs.length;
-        if (newLogs.length < _limit) {
-          _hasMore = false;
-        }
-      });
+      if (mounted) {
+        setState(() {
+          _logs.addAll(newLogs);
+          _offset += newLogs.length;
+          if (newLogs.length < _limit) {
+            _hasMore = false;
+          }
+        });
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error cargando logs: $e')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${AppLocalizations.of(context)!.errorLoadingLogs}: $e')),
+        );
+      }
     } finally {
       if (mounted) {
         setState(() {
@@ -151,8 +156,9 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
 
   Color _getActionColor(String action) {
     if (action.contains('DELETE')) return Colors.red.shade400;
-    if (action.contains('INSERT') || action.contains('CREATE'))
+    if (action.contains('INSERT') || action.contains('CREATE')) {
       return Colors.green.shade400;
+    }
     if (action.contains('UPDATE')) return Colors.orange.shade400;
     if (action.contains('ACCEPTED')) return Colors.blue.shade400;
     return Colors.grey.shade400;
@@ -162,21 +168,21 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
     final textColor = Theme.of(context).textTheme.displayLarge?.color;
     final secondaryTextColor = Theme.of(context).textTheme.bodyMedium?.color;
     return DropdownButtonFormField<String>(
-      value: _selectedActionType,
+      initialValue: _selectedActionType,
       dropdownColor: Theme.of(context).cardTheme.color,
       style: TextStyle(color: textColor, fontSize: 14),
       decoration: InputDecoration(
-        labelText: 'Acción',
-        labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+        labelText: AppLocalizations.of(context)!.actionLabel,
+        labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
         filled: true,
-        fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -185,7 +191,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
       items: [
-        DropdownMenuItem(value: null, child: Text('Todas', style: TextStyle(color: textColor))),
+        DropdownMenuItem(value: null, child: Text(AppLocalizations.of(context)!.allLabel, style: TextStyle(color: textColor))),
         ..._actionTypes.map((type) => DropdownMenuItem(
               value: type,
               child: Text(type, style: TextStyle(color: textColor)),
@@ -204,21 +210,21 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
     final textColor = Theme.of(context).textTheme.displayLarge?.color;
     final secondaryTextColor = Theme.of(context).textTheme.bodyMedium?.color;
     return DropdownButtonFormField<String>(
-      value: _selectedAdminId,
+      initialValue: _selectedAdminId,
       dropdownColor: Theme.of(context).cardTheme.color,
       style: TextStyle(color: textColor, fontSize: 14),
       decoration: InputDecoration(
-        labelText: 'Admin',
-        labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+        labelText: AppLocalizations.of(context)!.adminLabel,
+        labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
         filled: true,
-        fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -227,7 +233,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
       items: [
-        DropdownMenuItem(value: null, child: Text('Todos', style: TextStyle(color: textColor))),
+        DropdownMenuItem(value: null, child: Text(AppLocalizations.of(context)!.allLabel, style: TextStyle(color: textColor))),
         ..._admins.map((p) => DropdownMenuItem(
               value: p.userId,
               child: Text(p.name.isNotEmpty ? p.name : p.email, style: TextStyle(color: textColor)),
@@ -251,7 +257,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        title: Text('Auditoría', 
+        title: Text(AppLocalizations.of(context)!.auditTitle, 
             style: TextStyle(color: textColor, fontWeight: FontWeight.bold, letterSpacing: 0.5)),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -270,8 +276,8 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
             Container(
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
-                color: Theme.of(context).cardTheme.color?.withOpacity(0.5),
-                border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1))),
+                color: Theme.of(context).cardTheme.color?.withValues(alpha: 0.5),
+                border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1))),
               ),
               child: Column(
                 children: [
@@ -303,7 +309,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                               icon: Icon(Icons.date_range, size: 18, color: primaryColor),
                               label: Text(
                                 _selectedDateRange == null
-                                    ? 'Cualquier Fecha'
+                                    ? AppLocalizations.of(context)!.anyDateLabel
                                     : '${DateFormat('dd/MM').format(_selectedDateRange!.start)} - ${DateFormat('dd/MM').format(_selectedDateRange!.end)}',
                                 style: TextStyle(fontSize: 13, color: textColor),
                                 overflow: TextOverflow.ellipsis,
@@ -311,8 +317,8 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                               onPressed: _selectDateRange,
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: textColor,
-                                side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
-                                backgroundColor: Theme.of(context).dividerColor.withOpacity(0.02),
+                                side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
+                                backgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.02),
                                 padding: const EdgeInsets.symmetric(vertical: 14),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               ),
@@ -338,7 +344,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
               child: _logs.isEmpty && _isLoading
                   ? Center(child: CircularProgressIndicator(color: primaryColor))
                   : _logs.isEmpty
-                      ? Center(child: Text('No se encontraron logs', style: TextStyle(color: textColor?.withOpacity(0.5))))
+                      ? Center(child: Text(AppLocalizations.of(context)!.noLogsFound, style: TextStyle(color: textColor?.withValues(alpha: 0.5))))
                       : ListView.builder(
                           controller: _scrollController,
                           padding: const EdgeInsets.only(bottom: 24),
@@ -359,13 +365,13 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                               color: cardColor,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                side: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.05)),
+                                side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
                               ),
                               child: Theme(
                                 data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
                                 child: ExpansionTile(
                                   leading: CircleAvatar(
-                                    backgroundColor: _getActionColor(log.actionType).withOpacity(0.15),
+                                    backgroundColor: _getActionColor(log.actionType).withValues(alpha: 0.15),
                                     child: Icon(
                                       _getIconForAction(log.actionType),
                                       color: _getActionColor(log.actionType),
@@ -375,8 +381,8 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                                   title: Text(log.actionType,
                                       style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 14)),
                                   subtitle: Text(
-                                    'Por: ${log.adminEmail ?? log.adminId ?? 'Sistema'} \nTabla: ${log.targetTable}',
-                                    style: TextStyle(fontSize: 12, color: secondaryTextColor?.withOpacity(0.6)),
+                                    '${AppLocalizations.of(context)!.adminByLabel} ${log.adminEmail ?? log.adminId ?? AppLocalizations.of(context)!.adminSystemLabel} \n${AppLocalizations.of(context)!.adminTableLabel} ${log.targetTable}',
+                                    style: TextStyle(fontSize: 12, color: secondaryTextColor?.withValues(alpha: 0.6)),
                                   ),
                                   trailing: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -384,9 +390,9 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                                     children: [
                                       Text(
                                         _formatDate(log.createdAt),
-                                        style: TextStyle(fontSize: 10, color: secondaryTextColor?.withOpacity(0.4)),
+                                        style: TextStyle(fontSize: 10, color: secondaryTextColor?.withValues(alpha: 0.4)),
                                       ),
-                                      Icon(Icons.expand_more, size: 16, color: primaryColor.withOpacity(0.5)),
+                                      Icon(Icons.expand_more, size: 16, color: primaryColor.withValues(alpha: 0.5)),
                                     ],
                                   ),
                                   children: [
@@ -396,7 +402,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                                         width: double.infinity,
                                         padding: const EdgeInsets.all(12),
                                         decoration: BoxDecoration(
-                                          color: Theme.of(context).dividerColor.withOpacity(0.03),
+                                          color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
                                           borderRadius: BorderRadius.circular(8),
                                         ),
                                         child: SelectableText(
@@ -404,7 +410,7 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
                                           style: TextStyle(
                                               fontFamily: 'monospace', 
                                               fontSize: 11,
-                                              color: textColor?.withOpacity(0.8)),
+                                              color: textColor?.withValues(alpha: 0.8)),
                                         ),
                                       ),
                                     ),
@@ -423,8 +429,9 @@ class _AuditLogsScreenState extends State<AuditLogsScreen> {
 
   IconData _getIconForAction(String action) {
     if (action.contains('DELETE')) return Icons.delete;
-    if (action.contains('INSERT') || action.contains('CREATE'))
+    if (action.contains('INSERT') || action.contains('CREATE')) {
       return Icons.add_circle;
+    }
     if (action.contains('UPDATE')) return Icons.edit;
     if (action.contains('ACCEPTED')) return Icons.check_circle;
     return Icons.info;

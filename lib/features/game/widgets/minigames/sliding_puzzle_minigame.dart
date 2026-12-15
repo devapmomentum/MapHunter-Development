@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../utils/minigame_logic_helper.dart';
 import '../../models/clue.dart';
@@ -241,11 +242,11 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
   void _handleTimeOut() {
     _stopTimer();
     setState(() => _isGameOver = true);
-    _loseLife("¡Se acabó el tiempo!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _handleGiveUp() {
-    _loseLife("Te has rendido.");
+    _loseLife(AppLocalizations.of(context)!.gaveUpReason);
   }
 
   void _loseLife(String reason) async {
@@ -259,14 +260,14 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfLivesMessage,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
-            message: "$reason",
+            title: AppLocalizations.of(context)!.failedTitle,
+            message: reason,
             retry: true,
             showShop: false);
       }
@@ -287,14 +288,14 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // GAME CONTENT
           Column(
             children: [
               const SizedBox(height: 10),
-              const Text("ORDENA EL ROMPECABEZAS",
+              Text(AppLocalizations.of(context)!.slidingPuzzleTitle,
                   style: TextStyle(
                       color: AppTheme.accentGold,
                       fontSize: 18,
@@ -314,7 +315,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                           color: _secondsRemaining < 30
-                              ? AppTheme.dangerRed.withOpacity(0.2)
+                              ? AppTheme.dangerRed.withValues(alpha: 0.2)
                               : Colors.white10,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -358,15 +359,15 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                           child: Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.08),
+                                color: Colors.white.withValues(alpha: 0.08),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
-                                  color: Colors.white.withOpacity(0.15),
+                                  color: Colors.white.withValues(alpha: 0.15),
                                   width: 1.5,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                      color: Colors.black.withOpacity(0.2),
+                                      color: Colors.black.withValues(alpha: 0.2),
                                       blurRadius: 10)
                                 ]),
                             child: GridView.builder(
@@ -380,9 +381,10 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                               itemCount: tiles.length,
                               itemBuilder: (context, index) {
                                 final number = tiles[index];
-                                if (number == 0)
+                                if (number == 0) {
                                   return const SizedBox
                                       .shrink(); // Espacio vacío
+                                }
 
                                 return GestureDetector(
                                   onTap: () => _onTileTap(index),
@@ -401,7 +403,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                                         boxShadow: [
                                           BoxShadow(
                                               color:
-                                                  Colors.black.withOpacity(0.2),
+                                                  Colors.black.withValues(alpha: 0.2),
                                               offset: const Offset(2, 2))
                                         ]),
                                     child: Center(
@@ -463,6 +465,7 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                       // Force Sync
                       await Provider.of<PlayerProvider>(context, listen: false)
                           .refreshProfile();
+                      if (!context.mounted) return;
 
                       final player =
                           Provider.of<PlayerProvider>(context, listen: false)
@@ -471,8 +474,10 @@ class _SlidingPuzzleMinigameState extends State<SlidingPuzzleMinigame>
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle =
+                              AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage =
+                              AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

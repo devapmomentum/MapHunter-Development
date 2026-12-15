@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -90,13 +89,13 @@ class GameRepository {
   /// Unsubscribes from a specific channel by ID.
   void unsubscribe(String channelId) {
     final channel = _channels.remove(channelId);
-    channel?.unsubscribe();
+    if (channel != null) _client.removeChannel(channel);
   }
 
   /// Unsubscribes from all active channels.
   void unsubscribeAll() {
     for (final channel in _channels.values) {
-      channel.unsubscribe();
+      _client.removeChannel(channel);
     }
     _channels.clear();
   }

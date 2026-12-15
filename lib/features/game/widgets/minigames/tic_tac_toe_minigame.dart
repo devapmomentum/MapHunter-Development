@@ -11,6 +11,31 @@ import '../../../../core/theme/app_theme.dart';
 import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
 import '../../../mall/screens/mall_screen.dart';
+import '../../../../l10n/app_localizations.dart';
+
+bool isTicTacToeWinFor(List<String> board, String player) {
+  for (int i = 0; i < 9; i += 3) {
+    if (board[i] == player &&
+        board[i + 1] == player &&
+        board[i + 2] == player) {
+      return true;
+    }
+  }
+  for (int i = 0; i < 3; i++) {
+    if (board[i] == player &&
+        board[i + 3] == player &&
+        board[i + 6] == player) {
+      return true;
+    }
+  }
+  if (board[0] == player && board[4] == player && board[8] == player) {
+    return true;
+  }
+  if (board[2] == player && board[4] == player && board[6] == player) {
+    return true;
+  }
+  return false;
+}
 
 class TicTacToeMinigame extends StatefulWidget {
   final Clue clue;
@@ -104,7 +129,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
   void _handleTimeOut() {
     _stopTimer();
     setState(() => _isGameOver = true);
-    _loseLife("¡Se acabó el tiempo!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _handleGiveUp() {
@@ -112,7 +137,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
     if (gameProvider.isPaused) return;
 
     _stopTimer();
-    _loseLife("Te has rendido.");
+    _loseLife(AppLocalizations.of(context)!.surrenderReason);
   }
 
   void _loseLife(String reason) async {
@@ -128,14 +153,14 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
 
       if (newLives <= 0) {
         _showOverlayState(
-            title: "GAME OVER",
-            message: "Te has quedado sin vidas.\nVe a la Tienda a comprar más.",
+            title: AppLocalizations.of(context)!.gameOverTitle,
+            message: AppLocalizations.of(context)!.outOfGlobalLives,
             retry: false,
             showShop: true);
       } else {
         _showOverlayState(
-            title: "¡FALLASTE!",
-            message: "$reason\nHas perdido 1 vida.",
+            title: AppLocalizations.of(context)!.failedTitle,
+            message: AppLocalizations.of(context)!.failedWithLivesLost(reason),
             retry: true,
             showShop: false);
       }
@@ -159,7 +184,9 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
     if (_isGameOver ||
         board[index].isNotEmpty ||
         !_isPlayerTurn ||
-        (player != null && player.isFrozen)) return;
+        (player != null && player.isFrozen)) {
+      return;
+    }
 
     setState(() {
       board[index] = 'X';
@@ -225,7 +252,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
 
     if (_checkWin('O')) {
       _stopTimer();
-      _loseLife("¡La vieja te ha ganado!");
+      _loseLife(AppLocalizations.of(context)!.aiWinReason);
     } else if (!board.contains('')) {
       _stopTimer();
       _handleDraw();
@@ -236,8 +263,8 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
     _stopTimer();
     setState(() => _isGameOver = true);
     _showOverlayState(
-        title: "¡EMPATE!",
-        message: "Nadie gana esta ronda.\n¡Inténtalo de nuevo!",
+        title: AppLocalizations.of(context)!.drawTitle,
+        message: AppLocalizations.of(context)!.drawMessage,
         retry: true,
         victory: true // Just visually green/yellow
         );
@@ -258,27 +285,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
     return null;
   }
 
-  bool _checkWin(String player) {
-    // Rows
-    for (int i = 0; i < 9; i += 3) {
-      if (board[i] == player &&
-          board[i + 1] == player &&
-          board[i + 2] == player) return true;
-    }
-    // Cols
-    for (int i = 0; i < 3; i++) {
-      if (board[i] == player &&
-          board[i + 3] == player &&
-          board[i + 6] == player) return true;
-    }
-    // Diagonals
-    if (board[0] == player && board[4] == player && board[8] == player)
-      return true;
-    if (board[2] == player && board[4] == player && board[6] == player)
-      return true;
-
-    return false;
-  }
+  bool _checkWin(String player) => isTicTacToeWinFor(board, player);
 
   @override
   void dispose() {
@@ -292,7 +299,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {},
+      onPopInvokedWithResult: (didPop, result) {},
       child: Stack(
         children: [
           // GAME CONTENT
@@ -311,7 +318,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                           color: _secondsRemaining < 10
-                              ? AppTheme.dangerRed.withOpacity(0.2)
+                              ? AppTheme.dangerRed.withValues(alpha: 0.2)
                               : Colors.white10,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -341,9 +348,9 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                 ),
               ),
 
-              const Text(
-                "GANA A LA VIEJA (Tic Tac Toe)",
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.ticTacToeTitle,
+                style: const TextStyle(
                     color: AppTheme.accentGold,
                     fontSize: 14,
                     fontWeight: FontWeight.bold),
@@ -362,7 +369,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                                color: Colors.black.withOpacity(0.5),
+                                color: Colors.black.withValues(alpha: 0.5),
                                 blurRadius: 15)
                           ]),
                       child: GridView.builder(
@@ -388,7 +395,7 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                                   borderRadius: BorderRadius.circular(12),
                                   boxShadow: [
                                     BoxShadow(
-                                        color: Colors.black.withOpacity(0.2),
+                                        color: Colors.black.withValues(alpha: 0.2),
                                         offset: const Offset(2, 2))
                                   ]),
                               child: Center(
@@ -449,8 +456,8 @@ class _TicTacToeMinigameState extends State<TicTacToeMinigame> {
                         setState(() {
                           _canRetry = true;
                           _showShopButton = false;
-                          _overlayTitle = "¡VIDAS OBTENIDAS!";
-                          _overlayMessage = "Puedes continuar jugando.";
+                          _overlayTitle = AppLocalizations.of(context)!.livesObtained;
+                          _overlayMessage = AppLocalizations.of(context)!.canContinuePlaying;
                         });
                       }
                     }

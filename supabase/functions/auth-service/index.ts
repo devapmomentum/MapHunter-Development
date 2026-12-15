@@ -23,6 +23,33 @@ serve(async (req) => {
     const url = new URL(req.url);
     const path = url.pathname.split("/").pop();
 
+    // --- CHECK EMAIL REGISTRATION ---
+    if (path === "check-email") {
+      const { email } = await req.json();
+      if (!email) throw new Error("Email is required");
+
+      const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+      const serviceClient = createClient(
+        Deno.env.get("SUPABASE_URL") ?? "",
+        serviceKey,
+        { auth: { persistSession: false } }
+      );
+
+      const { data: existingAuthUserId, error } = await serviceClient.rpc(
+        "find_auth_user_id_by_email",
+        { p_email: email },
+      );
+
+      if (error) {
+        console.error("Error checking email:", error);
+        throw error;
+      }
+
+      return new Response(JSON.stringify({ registered: !!existingAuthUserId }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // --- LOGIN ---
     if (path === "login") {
       const { email, password } = await req.json();
@@ -211,23 +238,19 @@ serve(async (req) => {
           })
         : null;
 
-      // Note: We avoid serviceClient.auth.admin.getUserByEmail due to environment issues.
-      // We will check for existence in the profiles table first.
-      let existingProfile = null;
+      let existingAccountId: string | null = null;
       if (serviceClient) {
-        const { data } = await serviceClient
-          .from("profiles")
-          .select("id, email")
-          .eq("email", email)
-          .maybeSingle();
-        existingProfile = data;
+        const { data } = await serviceClient.rpc("find_auth_user_id_by_email", {
+          p_email: email,
+        });
+        existingAccountId = data ?? null;
       }
 
       // ── PRE-FLIGHT UNIQUENESS CHECKS ────────────────────────────────
       if (serviceClient) {
         if (sanitizedCedula) {
           const query = serviceClient.from("profiles").select("id").eq("dni", sanitizedCedula);
-          if (existingProfile) query.neq("id", existingProfile.id);
+          if (existingAccountId) query.neq("id", existingAccountId);
           const { data: existingCedula } = await query.maybeSingle();
 
           if (existingCedula) {
@@ -240,7 +263,7 @@ serve(async (req) => {
 
         if (sanitizedPhone) {
           const query = serviceClient.from("profiles").select("id").eq("phone", sanitizedPhone);
-          if (existingProfile) query.neq("id", existingProfile.id);
+          if (existingAccountId) query.neq("id", existingAccountId);
           const { data: existingPhone } = await query.maybeSingle();
 
           if (existingPhone) {
@@ -252,56 +275,11 @@ serve(async (req) => {
         }
       }
 
-      // ── HANDLE PENDING VERIFICATION (Smart Resend) ──────────────────
-      // If profile exists, we assume user exists in auth.users.
-      // We try to resend to check confirmation status and trigger email.
-      if (existingProfile) {
-        const { error: resendError } = await supabaseClient.auth.resend({
-          type: 'signup',
-          email: email,
-        });
-
-        if (resendError) {
-          const resMsg = resendError.message.toLowerCase();
-          // If already confirmed, block with error
-          if (resMsg.includes("already confirmed") || resMsg.includes("verified")) {
-            return new Response(
-              JSON.stringify({ error: "Este correo ya está registrado. Intenta iniciar sesión." }),
-              { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-            );
-          }
-          // If other error (like rate limit), report it
-          return new Response(
-            JSON.stringify({ error: resendError.message }),
-            { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-          );
-        }
-
-        console.log(`User ${email} exists and is unconfirmed. Updating profile and resent email.`);
-        
-        if (serviceClient) {
-          // Update profile with new data
-          await serviceClient.from("profiles").update({
-            name,
-            dni: sanitizedCedula,
-            phone: sanitizedPhone,
-          }).eq("id", existingProfile.id);
-
-          // Update auth metadata (defensive check)
-          const adminClient = serviceClient?.auth?.admin;
-          if (adminClient && typeof adminClient.updateUserById === 'function') {
-            await adminClient.updateUserById(existingProfile.id, {
-              user_metadata: { name, cedula: sanitizedCedula, phone: sanitizedPhone }
-            }).catch(e => console.error("Auth metadata update failed (non-critical):", e));
-          }
-        }
-
-        return new Response(JSON.stringify({ 
-          message: "Se ha reenviado el correo de verificación. Por favor revisa tu bandeja de entrada.",
-          user: existingProfile
-        }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+      if (existingAccountId) {
+        return new Response(
+          JSON.stringify({ error: "Este correo ya está registrado. Intenta iniciar sesión o recupera tu contraseña." }),
+          { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
       }
 
       // ── ATOMIC SIGN-UP ──────────────────────────────────────────────
@@ -451,6 +429,12 @@ serve(async (req) => {
         throw new Error("Invalid or expired session");
       }
 
+      const profileUniquenessClient = createClient(
+        Deno.env.get("SUPABASE_URL") ?? "",
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+        { auth: { persistSession: false } },
+      );
+
       // --- VALIDATIONS (mirror registration rules) ---
 
       // Banned words for name
@@ -512,7 +496,7 @@ serve(async (req) => {
         }
 
         // Check uniqueness (excluding current user)
-        const { data: existingPhone } = await userSupabase
+        const { data: existingPhone } = await profileUniquenessClient
           .from("profiles")
           .select("id")
           .eq("phone", phoneValue)
@@ -536,7 +520,7 @@ serve(async (req) => {
         }
 
         // Check uniqueness (excluding current user by joining with auth id)
-        const { data: existingCedula } = await userSupabase
+        const { data: existingCedula } = await profileUniquenessClient
           .from("profiles")
           .select("id")
           .eq("dni", cleanCedula)
@@ -553,7 +537,7 @@ serve(async (req) => {
       // 1. Fetch current profile to check if email is verified
       const { data: currentProfile, error: currentProfileError } = await userSupabase
         .from("profiles")
-        .select("email_verified")
+        .select("email_verified, hubmy_user_id")
         .eq("id", user.id)
         .single();
 
@@ -570,6 +554,11 @@ serve(async (req) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         if (!emailRegex.test(trimmedEmail)) {
           throw new Error("Formato de email inválido");
+        }
+
+        // Cuentas vinculadas a Hubmy: el email lo gestiona Hubmy
+        if (currentProfile.hubmy_user_id && trimmedEmail !== user.email) {
+          throw new Error("Tu correo está vinculado a Hubmy. Cámbialo desde tu cuenta de Hubmy.");
         }
 
         // Only process if email actually changed OR if it hasn't been verified yet.
@@ -623,10 +612,7 @@ serve(async (req) => {
           // Mark email as unverified in profiles
           await userSupabase
             .from("profiles")
-            .update({
-              email: trimmedEmail,
-              email_verified: false,
-            })
+            .update({ email_verified: false })
             .eq("id", user.id);
 
           emailChanged = true;
@@ -760,9 +746,9 @@ serve(async (req) => {
 
     // --- DELETE ACCOUNT (Self-deletion) ---
     if (path === "delete-account" && req.method === "DELETE") {
-      const { password } = await req.json();
+      const { password, confirm } = await req.json();
 
-      if (!password) {
+      if (!password && confirm !== "ELIMINAR") {
         throw new Error("Se requiere la contraseña para eliminar la cuenta");
       }
 
@@ -792,15 +778,28 @@ serve(async (req) => {
         throw new Error("Sesión inválida o expirada");
       }
 
-      // Verify password by attempting to sign in
-      const { error: passwordError } =
-        await supabaseClient.auth.signInWithPassword({
-          email: user.email!,
-          password: password,
-        });
+      if (password) {
+        // Verify password by attempting to sign in
+        const { error: passwordError } =
+          await supabaseClient.auth.signInWithPassword({
+            email: user.email!,
+            password: password,
+          });
 
-      if (passwordError) {
-        throw new Error("Contraseña incorrecta");
+        if (passwordError) {
+          throw new Error("Contraseña incorrecta");
+        }
+      } else {
+        // Sin contraseña: solo cuentas que entraron con Hubmy (pueden no tener una)
+        const { data: ownProfile } = await userSupabase
+          .from("profiles")
+          .select("hubmy_user_id")
+          .eq("id", user.id)
+          .single();
+
+        if (!ownProfile?.hubmy_user_id) {
+          throw new Error("Se requiere la contraseña para eliminar la cuenta");
+        }
       }
 
       // Use service role to delete user data and auth account

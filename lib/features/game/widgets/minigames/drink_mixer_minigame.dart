@@ -1,18 +1,16 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../models/clue.dart';
-import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'game_over_overlay.dart';
 import 'cyber_surrender_button.dart';
 import '../../../mall/screens/mall_screen.dart';
-import '../../../../shared/widgets/animated_cyber_background.dart';
-import '../race_track_widget.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../utils/minigame_logic_helper.dart';
 
 class DrinkMixerMinigame extends StatefulWidget {
@@ -61,16 +59,24 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
     double bP = b / total;
     double yP = y / total;
 
-    int red =
-        ((_cRed.red * rP) + (_cBlue.red * bP) + (_cYellow.red * yP)).toInt();
-    int green =
-        ((_cRed.green * rP) + (_cBlue.green * bP) + (_cYellow.green * yP))
-            .toInt();
-    int blue =
-        ((_cRed.blue * rP) + (_cBlue.blue * bP) + (_cYellow.blue * yP)).toInt();
+    int red = ((_to8BitChannel(_cRed.r) * rP) +
+            (_to8BitChannel(_cBlue.r) * bP) +
+            (_to8BitChannel(_cYellow.r) * yP))
+        .toInt();
+    int green = ((_to8BitChannel(_cRed.g) * rP) +
+            (_to8BitChannel(_cBlue.g) * bP) +
+            (_to8BitChannel(_cYellow.g) * yP))
+        .toInt();
+    int blue = ((_to8BitChannel(_cRed.b) * rP) +
+            (_to8BitChannel(_cBlue.b) * bP) +
+            (_to8BitChannel(_cYellow.b) * yP))
+        .toInt();
 
     return Color.fromARGB(255, red, green, blue);
   }
+
+  int _to8BitChannel(double channel) =>
+      (channel * 255.0).round().clamp(0, 255);
 
   // Timer State
   late Timer _timer;
@@ -133,12 +139,13 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
 
   void _handleTimeOut() {
     _timer.cancel();
-    _loseLife("-íTiempo agotado!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _addRed() {
-    if (_isGameOver || (_redAmount + _blueAmount + _yellowAmount) >= 1.0)
+    if (_isGameOver || (_redAmount + _blueAmount + _yellowAmount) >= 1.0) {
       return;
+    }
 
     // [FIX] Prevent interaction if offline
     final connectivity =
@@ -152,8 +159,9 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
   }
 
   void _addBlue() {
-    if (_isGameOver || (_redAmount + _blueAmount + _yellowAmount) >= 1.0)
+    if (_isGameOver || (_redAmount + _blueAmount + _yellowAmount) >= 1.0) {
       return;
+    }
 
     // [FIX] Prevent interaction if offline
     final connectivity =
@@ -167,8 +175,9 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
   }
 
   void _addYellow() {
-    if (_isGameOver || (_redAmount + _blueAmount + _yellowAmount) >= 1.0)
+    if (_isGameOver || (_redAmount + _blueAmount + _yellowAmount) >= 1.0) {
       return;
+    }
 
     // [FIX] Prevent interaction if offline
     final connectivity =
@@ -197,11 +206,11 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
   void _checkMix() {
     if (_isGameOver) return;
     Color current = _getCurrentColor();
-    if (current.value == _targetColor.value) {
+    if (current.toARGB32() == _targetColor.toARGB32()) {
       _handleWin();
     } else {
       HapticFeedback.heavyImpact();
-      _loseLife("Mezcla incorrecta.");
+      _loseLife(AppLocalizations.of(context)!.incorrectAnswer);
     }
   }
 
@@ -233,14 +242,14 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
       if (!livesLeft) {
         setState(() => _isGameOver = true);
         _showOverlayState(
-          title: "SISTEMA BLOQUEADO",
-          message: "$reason - Sin vidas.",
+          title: AppLocalizations.of(context)!.systemLocked,
+          message: AppLocalizations.of(context)!.reasonWithNoLivesLeft(reason),
           showShop: true,
         );
       } else {
         _showOverlayState(
-          title: "ERROR DE COLOR",
-          message: "$reason -1 Vida.",
+          title: AppLocalizations.of(context)!.colorErrorTitle,
+          message: AppLocalizations.of(context)!.failedWithLivesLost(reason),
           retry: true,
         );
       }
@@ -265,7 +274,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
 
   void _handleGiveUp() {
     _timer.cancel();
-    _loseLife("Abandono.");
+    _loseLife(AppLocalizations.of(context)!.surrenderReason);
   }
 
   @override
@@ -318,7 +327,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                       padding: const EdgeInsets.symmetric(
                           vertical: 15, horizontal: 8),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.04),
+                        color: Colors.white.withValues(alpha: 0.04),
                         borderRadius: BorderRadius.circular(15),
                         border: Border.all(color: Colors.white10),
                       ),
@@ -343,18 +352,18 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                     Expanded(
                       child: Column(
                         children: [
-                          const Text(
-                            "IGUALA EL CÓCTEL",
-                            style: TextStyle(
+                          Text(
+                            AppLocalizations.of(context)!.matchCocktailTitle,
+                            style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 1.5,
                                 decoration: TextDecoration.none),
                           ),
-                          const Text(
-                            "Mezcla los ingredientes para igualar el color objetivo.",
-                            style: TextStyle(
+                          Text(
+                            AppLocalizations.of(context)!.mixIngredientsHint,
+                            style: const TextStyle(
                                 color: Colors.white38,
                                 fontSize: 9,
                                 fontStyle: FontStyle.italic,
@@ -365,13 +374,13 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              _buildColorCircle("OBJETIVO", _targetColor),
+                              _buildColorCircle(AppLocalizations.of(context)!.targetLabelShort, _targetColor),
                               const Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 10),
                                 child: Icon(Icons.compare_arrows,
                                     color: Colors.white12, size: 16),
                               ),
-                              _buildColorCircle("TU MEZCLA", currentColor),
+                              _buildColorCircle(AppLocalizations.of(context)!.yourMixLabel, currentColor),
                             ],
                           ),
                           const SizedBox(height: 15),
@@ -380,7 +389,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                             width: 80,
                             height: 100,
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.05),
+                              color: Colors.white.withValues(alpha: 0.05),
                               borderRadius: const BorderRadius.only(
                                 bottomLeft: Radius.circular(30),
                                 bottomRight: Radius.circular(30),
@@ -427,7 +436,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12)),
                               ),
-                              child: const Text("SERVIR CÓCTEL",
+                              child: Text(AppLocalizations.of(context)!.serveCocktail,
                                   style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w900)),
@@ -475,7 +484,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
                       setState(() {
                         _canRetry = true;
                         _showShopButton = false;
-                        _overlayMessage = "¡Vidas recargadas!";
+                        _overlayMessage = AppLocalizations.of(context)!.livesObtained;
                       });
                     }
                   }
@@ -492,9 +501,9 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -523,7 +532,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.05),
+              color: color.withValues(alpha: 0.05),
               shape: BoxShape.circle,
               border: Border.all(color: color, width: 2),
             ),
@@ -533,7 +542,7 @@ class _DrinkMixerMinigameState extends State<DrinkMixerMinigame> {
         const SizedBox(height: 2),
         Text(label,
             style: TextStyle(
-                color: color.withOpacity(0.8),
+                color: color.withValues(alpha: 0.8),
                 fontSize: 7,
                 fontWeight: FontWeight.w900,
                 decoration: TextDecoration.none)),

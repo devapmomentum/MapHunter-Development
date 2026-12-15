@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:map_hunter/l10n/app_localizations.dart';
 import 'package:latlong2/latlong.dart' as latlng;
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:convert';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/config/location_iq_config.dart';
 
 class LocationPickerWidget extends StatefulWidget {
   final latlng.LatLng? initialPosition;
@@ -28,7 +30,6 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
   Timer? _debounce;
   latlng.LatLng? _pickedLocation;
   String? _pickedAddress;
-  bool _isMapLoading = false; // Though not explicitly used in original logic shown, requested by user.
 
   @override
   void initState() {
@@ -53,53 +54,21 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
     super.dispose();
   }
 
-  Future<void> _determinePosition() async {
-    // 1. Validar Permisos explícitamente antes de obtener ubicación
-    Position? position;
-    try {
-      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-      if (!serviceEnabled) {
-        debugPrint('Servicios de ubicación deshabilitados.');
-      }
-
-      LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied) {
-          debugPrint('Permiso de ubicación denegado.');
-        }
-      }
-      
-      if (permission == LocationPermission.whileInUse || 
-          permission == LocationPermission.always) {
-         position = await Geolocator.getCurrentPosition(
-            desiredAccuracy: LocationAccuracy.best,
-            timeLimit: const Duration(seconds: 15),
-         );
-      }
-    } catch (e) {
-      debugPrint("Error obteniendo ubicación: $e");
-    }
-    
-    // Return or use position? The original code logic was inline. 
-    // We will just return it for the dialog to use.
-  }
-
   // Helper to reverse geocode (moved from ensure picked block)
   Future<String?> _reverseGeocode(latlng.LatLng point) async {
-      final apiKey = 'pk.45e576837f12504a63c6d1893820f1cf'; // LocationIQ API Key
+      final apiKey = LocationIqConfig.apiKey;
       final url = Uri.parse(
           'https://us1.locationiq.com/v1/reverse.php?key=$apiKey&lat=${point.latitude}&lon=${point.longitude}&format=json');
       try {
         final response = await http.get(url);
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
-          return data['display_name'] ?? 'Ubicación seleccionada';
+          return data['display_name'] ?? 'Selected location';
         } else {
-          return 'Ubicación seleccionada';
+          return 'Selected location';
         }
       } catch (_) {
-        return 'Ubicación seleccionada';
+        return 'Selected location';
       }
   }
 
@@ -107,16 +76,6 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
     // Logic from original _selectLocationOnMap
     Position? position;
     try {
-        // Reuse _determinePosition logic or copy strictly? 
-        // User said: "Mueve los métodos _determinePosition (GPS) ... DENTRO de este widget."
-        // Original code had the logic INLINE in _selectLocationOnMap. 
-        // I will reproduce the inline logic or call a helper if I extracted it.
-        // Let's stick to the inline logic structure for safety, calling the helper.
-        // Wait, the original code didn't have a separate _determinePosition method in the snippet I saw.
-        // It was inside _selectLocationOnMap.
-        // But the prompt says: "Mueve los métodos _determinePosition (GPS) y _searchAddress (API Call) DENTRO de este widget."
-        // This implies I should extract them as methods.
-        
         bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
         if (!serviceEnabled) debugPrint('Servicios de ubicación deshabilitados.');
 
@@ -128,8 +87,10 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
         
         if (permission == LocationPermission.whileInUse || permission == LocationPermission.always) {
            position = await Geolocator.getCurrentPosition(
-              desiredAccuracy: LocationAccuracy.best,
-              timeLimit: const Duration(seconds: 15),
+              locationSettings: const LocationSettings(
+                accuracy: LocationAccuracy.best,
+                timeLimit: Duration(seconds: 15),
+              ),
            );
         }
     } catch (e) {
@@ -161,6 +122,7 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
     latlng.LatLng? picked;
     String? address;
     
+    if (!mounted) return;
     // Clear search controller for new open
     _searchController.clear();
     _suggestions = [];
@@ -178,7 +140,7 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                 return;
               }
 
-              final apiKey = 'pk.45e576837f12504a63c6d1893820f1cf';
+              final apiKey = LocationIqConfig.apiKey;
               final url = Uri.parse(
                   'https://us1.locationiq.com/v1/search.php?key=$apiKey&q=$query&format=json&limit=5&countrycodes=ve');
 
@@ -226,16 +188,16 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                     Container(
                       margin: const EdgeInsets.only(bottom: 16),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).dividerColor.withOpacity(0.05),
+                        color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                       ),
                       child: TextField(
                         controller: _searchController,
                         style: TextStyle(color: Theme.of(context).textTheme.displayLarge?.color, fontWeight: FontWeight.bold),
                         decoration: InputDecoration(
-                          hintText: 'Buscar dirección...',
-                          hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.4)),
+                          hintText: AppLocalizations.of(context)!.searchAddressHint,
+                          hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.4)),
                           border: InputBorder.none,
                           prefixIcon: const Icon(Icons.location_searching_rounded, color: AppTheme.lGoldAction, size: 20),
                           contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
@@ -308,18 +270,18 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                                         bottom: Radius.circular(16)),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.black.withOpacity(0.08),
+                                        color: Colors.black.withValues(alpha: 0.08),
                                         blurRadius: 15,
                                         offset: const Offset(0, 10),
                                       ),
                                     ],
-                                    border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                                    border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                                   ),
                                   child: ListView.separated(
                                     padding: EdgeInsets.zero,
                                     itemCount: _suggestions.length,
                                     separatorBuilder: (_, __) => Divider(
-                                        height: 1, color: Theme.of(context).dividerColor.withOpacity(0.05)),
+                                        height: 1, color: Theme.of(context).dividerColor.withValues(alpha: 0.05)),
                                     itemBuilder: (context, index) {
                                       final item = _suggestions[index];
                                       return ListTile(
@@ -350,9 +312,9 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                                         temp.longitude < -73.5 ||
                                         temp.longitude > -59.5) {
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
+                                        SnackBar(
                                           content: Text(
-                                              '⚠️ Por favor selecciona una ubicación dentro de Venezuela'),
+                                              '⚠️ ${AppLocalizations.of(context)!.selectLocationWithinCountryError}'),
                                           backgroundColor: Colors.red,
                                         ),
                                       );
@@ -362,15 +324,15 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                                     Navigator.of(context).pop();
                                   },
                                   icon: const Icon(Icons.check_circle_rounded, color: Colors.white),
-                                  label: const Text('SELECCIONAR ESTA UBICACIÓN', 
-                                    style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
+                                  label: Text(AppLocalizations.of(context)!.locationSelectThisLocation,
+                                    style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.5)),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: AppTheme.lGoldAction,
                                     foregroundColor: Colors.white,
                                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                     elevation: 8,
-                                    shadowColor: AppTheme.lGoldAction.withOpacity(0.4),
+                                    shadowColor: AppTheme.lGoldAction.withValues(alpha: 0.4),
                                   ),
                                 ),
                               ),
@@ -415,7 +377,7 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
           ),
           onPressed: _selectLocationOnMap,
           icon: const Icon(Icons.map_rounded),
-          label: const Text('SELECCIONAR UBICACIÓN', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5)),
+          label: Text(AppLocalizations.of(context)!.locationSelectLocation, style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5)),
         ),
         if (_pickedLocation != null && _pickedAddress != null)
           Padding(
@@ -426,9 +388,9 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Ubicación: $_pickedAddress',
+                    AppLocalizations.of(context)!.locationSelectedAddress(_pickedAddress!),
                     style: TextStyle(
-                        color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                        color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                         fontSize: 13,
                         fontWeight: FontWeight.w500),
                   ),

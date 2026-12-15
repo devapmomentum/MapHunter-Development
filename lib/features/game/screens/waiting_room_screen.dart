@@ -13,6 +13,7 @@ import '../services/sponsor_rotation_manager.dart';
 import '../../admin/models/sponsor.dart';
 import '../providers/spectator_feed_provider.dart';
 import 'scenarios_screen.dart';
+import '../../../l10n/app_localizations.dart';
 
 import 'winner_celebration_screen.dart';
 
@@ -203,8 +204,8 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
 
   Widget _buildBody(bool isDarkMode) {
     return ExitProtectionWrapper(
-      title: '¿Salir de la competencia?',
-      message: 'No se perderá tu progreso.',
+      title: AppLocalizations.of(context)!.exitCompetitionTitle,
+      message: AppLocalizations.of(context)!.exitCompetitionDesc,
       onExit: _handleExitCompetition,
       child: Scaffold(
       backgroundColor: AppTheme.dSurface0,
@@ -225,7 +226,7 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
             // Dark overlay for readability
             Positioned.fill(
               child: Container(
-                color: Colors.black.withOpacity(0.72),
+                color: Colors.black.withValues(alpha: 0.72),
               ),
             ),
 
@@ -240,15 +241,15 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 14),
                       decoration: BoxDecoration(
-                        color: AppTheme.dSurface1.withOpacity(0.9),
+                        color: AppTheme.dSurface1.withValues(alpha: 0.9),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: AppTheme.successGreen.withOpacity(0.6),
+                          color: AppTheme.successGreen.withValues(alpha: 0.6),
                           width: 1.5,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppTheme.successGreen.withOpacity(0.15),
+                            color: AppTheme.successGreen.withValues(alpha: 0.15),
                             blurRadius: 18,
                             spreadRadius: 2,
                           ),
@@ -259,20 +260,20 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: AppTheme.successGreen.withOpacity(0.15),
+                              color: AppTheme.successGreen.withValues(alpha: 0.15),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(Icons.check_circle_rounded,
                                 color: AppTheme.successGreen, size: 26),
                           ),
                           const SizedBox(width: 14),
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "DESAFÍO COMPLETADO",
-                                  style: TextStyle(
+                                  AppLocalizations.of(context)!.challengeCompleted,
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w900,
                                     fontFamily: 'Orbitron',
@@ -280,10 +281,10 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                     letterSpacing: 1.2,
                                   ),
                                 ),
-                                SizedBox(height: 2),
+                                const SizedBox(height: 2),
                                 Text(
-                                  "Esperando resultados finales...",
-                                  style: TextStyle(
+                                  AppLocalizations.of(context)!.waitingForFinalResults,
+                                  style: const TextStyle(
                                     color: Colors.white60,
                                     fontSize: 11,
                                   ),
@@ -328,9 +329,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                     fontFamily: 'Orbitron',
                                   ),
                                 ),
-                                const Text(
-                                  "RANK",
-                                  style: TextStyle(
+                                Text(
+                                  AppLocalizations.of(context)!.rankLabel,
+                                  style: const TextStyle(
                                     color: AppTheme.accentGold,
                                     fontSize: 8,
                                     fontWeight: FontWeight.bold,
@@ -386,9 +387,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Text(
-                          "TABLA DE POSICIONES EN VIVO",
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.liveLeaderboard,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w800,
                             fontFamily: 'Orbitron',
@@ -401,11 +402,11 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: AppTheme.successGreen.withOpacity(0.15),
+                            color: AppTheme.successGreen.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color:
-                                  AppTheme.successGreen.withOpacity(0.4),
+                                  AppTheme.successGreen.withValues(alpha: 0.4),
                               width: 1,
                             ),
                           ),
@@ -420,9 +421,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                 ),
                               ),
                               const SizedBox(width: 5),
-                              const Text(
-                                "EN VIVO",
-                                style: TextStyle(
+                              Text(
+                                AppLocalizations.of(context)!.live,
+                                style: const TextStyle(
                                   color: AppTheme.successGreen,
                                   fontSize: 9,
                                   fontWeight: FontWeight.w700,
@@ -480,15 +481,15 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                             child: Container(
                               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                               decoration: BoxDecoration(
-                                color: AppTheme.dSurface1.withOpacity(0.9),
+                                color: AppTheme.dSurface1.withValues(alpha: 0.9),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: AppTheme.successGreen.withOpacity(0.6),
+                                  color: AppTheme.successGreen.withValues(alpha: 0.6),
                                   width: 1.5,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AppTheme.successGreen.withOpacity(0.15),
+                                    color: AppTheme.successGreen.withValues(alpha: 0.15),
                                     blurRadius: 18,
                                     spreadRadius: 2,
                                   ),
@@ -509,9 +510,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 8),
-                                    const Text(
-                                      'ACTIVIDAD EN VIVO',
-                                      style: TextStyle(
+                                    Text(
+                                      AppLocalizations.of(context)!.liveActivity,
+                                      style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w800,
                                         fontFamily: 'Orbitron',
@@ -526,15 +527,15 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                           width: 10,
                                           height: 10,
                                           child: CircularProgressIndicator(
-                                            color: Colors.white.withOpacity(0.35),
+                                            color: Colors.white.withValues(alpha: 0.35),
                                             strokeWidth: 1.5,
                                           ),
                                         ),
                                         const SizedBox(width: 6),
                                         Text(
-                                          "Actualizando...",
+                                          AppLocalizations.of(context)!.updating,
                                           style: TextStyle(
-                                            color: Colors.white.withOpacity(0.35),
+                                            color: Colors.white.withValues(alpha: 0.35),
                                             fontSize: 9,
                                           ),
                                         ),
@@ -556,14 +557,14 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                                                 Icons.bolt_outlined,
                                                 size: 28,
                                                 color: Colors.white
-                                                    .withOpacity(0.15),
+                                                    .withValues(alpha: 0.15),
                                               ),
                                               const SizedBox(height: 6),
                                               Text(
-                                                'Sin actividad reciente',
+                                                AppLocalizations.of(context)!.noRecentActivity,
                                                 style: TextStyle(
                                                   color: Colors.white
-                                                      .withOpacity(0.3),
+                                                      .withValues(alpha: 0.3),
                                                   fontSize: 11,
                                                 ),
                                               ),
@@ -607,9 +608,9 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.28), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.28), width: 1),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -618,7 +619,7 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
             width: 30,
             height: 30,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.18),
+              color: color.withValues(alpha: 0.18),
               shape: BoxShape.circle,
             ),
             child: Center(

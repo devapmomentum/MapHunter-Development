@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../mall/models/power_item.dart';
 import '../providers/power_interfaces.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Bottom sheet for selecting a power to use on a target.
 /// 
@@ -79,7 +80,7 @@ class PowerSelectorBottomSheet extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTheme.cardBg,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border.all(color: AppTheme.primaryPurple.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.primaryPurple.withValues(alpha: 0.3)),
       ),
       child: SafeArea(
         child: Column(
@@ -105,8 +106,8 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: isTargetSelf 
-                          ? AppTheme.successGreen.withOpacity(0.2)
-                          : AppTheme.dangerRed.withOpacity(0.2),
+                          ? AppTheme.successGreen.withValues(alpha: 0.2)
+                          : AppTheme.dangerRed.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -121,7 +122,7 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          isTargetSelf ? 'PROTÉGETE' : 'SABOTEA',
+                          isTargetSelf ? AppLocalizations.of(context)!.protectYourself : AppLocalizations.of(context)!.sabotage,
                           style: TextStyle(
                             color: isTargetSelf ? AppTheme.successGreen : AppTheme.dangerRed,
                             fontWeight: FontWeight.bold,
@@ -130,7 +131,7 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Objetivo: $targetName',
+                          AppLocalizations.of(context)!.targetLabel(targetName),
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 12,
@@ -158,23 +159,23 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                     Icon(
                       Icons.inventory_2_outlined,
                       size: 48,
-                      color: Colors.white.withOpacity(0.3),
+                      color: Colors.white.withValues(alpha: 0.3),
                     ),
                     const SizedBox(height: 12),
                     Text(
                       isTargetSelf 
-                          ? 'Sin poderes defensivos'
-                          : 'Sin poderes de ataque',
+                          ? AppLocalizations.of(context)!.noDefensePowers
+                          : AppLocalizations.of(context)!.noAttackPowers,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.5),
+                        color: Colors.white.withValues(alpha: 0.5),
                         fontSize: 14,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Visita la tienda para conseguir más',
+                      AppLocalizations.of(context)!.visitShopToGetMore,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.3),
+                        color: Colors.white.withValues(alpha: 0.3),
                         fontSize: 12,
                       ),
                     ),
@@ -202,10 +203,10 @@ class PowerSelectorBottomSheet extends StatelessWidget {
                       final isActive = effectProvider.isEffectActive(power.id);
                       if (isActive) {
                         isDisabled = true;
-                        disabledLabel = "Activo";
+                        disabledLabel = AppLocalizations.of(context)!.activeLabel;
                       } else if (!effectProvider.canActivateDefensePower(power.id)) {
                         isDisabled = true;
-                        disabledLabel = "Defensa en uso";
+                        disabledLabel = AppLocalizations.of(context)!.defenseInUse;
                       }
                     }
 
@@ -248,10 +249,10 @@ class _PowerTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color: isDisabled ? Colors.grey.withOpacity(0.1) : power.color.withOpacity(0.1),
+        color: isDisabled ? Colors.grey.withValues(alpha: 0.1) : power.color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isDisabled ? Colors.grey.withOpacity(0.3) : power.color.withOpacity(0.3)
+          color: isDisabled ? Colors.grey.withValues(alpha: 0.3) : power.color.withValues(alpha: 0.3)
         ),
       ),
       child: Material(
@@ -268,7 +269,7 @@ class _PowerTile extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: isDisabled ? Colors.grey.withOpacity(0.2) : power.color.withOpacity(0.2),
+                    color: isDisabled ? Colors.grey.withValues(alpha: 0.2) : power.color.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Center(
@@ -298,7 +299,7 @@ class _PowerTile extends StatelessWidget {
                       Text(
                         disabledLabel ?? power.description,
                         style: TextStyle(
-                          color: isDisabled ? AppTheme.dangerRed : Colors.white.withOpacity(0.6),
+                          color: isDisabled ? AppTheme.dangerRed : Colors.white.withValues(alpha: 0.6),
                           fontSize: 11,
                           fontWeight: isDisabled ? FontWeight.bold : FontWeight.normal,
                         ),
@@ -331,7 +332,7 @@ class _PowerTile extends StatelessWidget {
                 if (!isDisabled)
                   Icon(
                     Icons.chevron_right,
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                   ),
               ],
             ),

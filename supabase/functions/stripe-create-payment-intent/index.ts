@@ -8,6 +8,23 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
+async function retrieveCustomerOwnedByUser(
+  stripe: Stripe,
+  customerId: string,
+  userId: string,
+): Promise<Stripe.Customer | null> {
+  if (!customerId) return null;
+  try {
+    const customer = await stripe.customers.retrieve(customerId);
+    if ((customer as Stripe.DeletedCustomer).deleted) return null;
+    const ownedCustomer = customer as Stripe.Customer;
+    return ownedCustomer.metadata?.supabase_user_id === userId ? ownedCustomer : null;
+  } catch (retrieveErr: any) {
+    if (retrieveErr?.code === "resource_missing") return null;
+    throw retrieveErr;
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -150,24 +167,28 @@ serve(async (req) => {
     } else {
       // 6b. CREATE STRIPE PAYMENT INTENT (Mobile)
       
-      // --- STRIPE CUSTOMER LOGIC ---
-      // Get the user's existing stripe_customer_id from their profile
       const { data: profile } = await supabaseAdmin
         .from("profiles")
         .select("stripe_customer_id, name")
         .eq("id", user.id)
         .maybeSingle();
 
-      stripeCustomerId = profile?.stripe_customer_id ?? "";
-      
-      // FALLBACK: If name is missing in profile, try to get it from Auth metadata
+      const ownedCustomer = await retrieveCustomerOwnedByUser(
+        stripe,
+        profile?.stripe_customer_id ?? "",
+        user.id,
+      );
+      if (profile?.stripe_customer_id && !ownedCustomer) {
+        console.warn(`[stripe-create-pi] Ignoring stripe_customer_id not owned by user ${user.id}`);
+      }
+      stripeCustomerId = ownedCustomer?.id ?? "";
+
       const customerName = profile?.name || 
                            user.user_metadata?.full_name || 
                            user.user_metadata?.name || 
                            "Usuario de MapHunter";
       const customerEmail = user.email || undefined;
 
-      // If saving card and no customer exists yet, create one
       if (!stripeCustomerId) {
         const customer = await stripe.customers.create({
           metadata: { supabase_user_id: user.id },
@@ -188,7 +209,6 @@ serve(async (req) => {
 
         console.log(`[stripe-create-pi] Created Stripe Customer: ${stripeCustomerId}`);
       } else {
-        // OPTIONAL: Update existing customer to ensure name/email are present
         try {
           await stripe.customers.update(stripeCustomerId, {
             name: customerName,

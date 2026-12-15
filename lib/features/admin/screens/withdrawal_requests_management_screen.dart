@@ -4,6 +4,7 @@ import '../../../core/theme/app_theme.dart';
 import '../models/admin_withdrawal_request.dart';
 import '../repositories/withdrawal_request_repository.dart';
 import 'package:intl/intl.dart';
+import '../../../l10n/app_localizations.dart';
 
 class WithdrawalRequestsManagementScreen extends StatefulWidget {
   const WithdrawalRequestsManagementScreen({super.key});
@@ -52,26 +53,30 @@ class _WithdrawalRequestsManagementScreenState
   }
 
   Future<void> _processRequest(AdminWithdrawalRequest request, bool approve) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF1A1A1D),
-        title: Text(approve ? 'Confirmar Retiro' : 'Rechazar Retiro',
+        title: Text(approve ? AppLocalizations.of(context)!.adminConfirmWithdrawal : AppLocalizations.of(context)!.adminRejectWithdrawal,
             style: const TextStyle(color: Colors.white)),
         content: Text(
-            '¿Estás seguro de que deseas ${approve ? 'confirmar' : 'rechazar'} este retiro de \$${request.amountUsd.toStringAsFixed(2)} para ${request.userName ?? 'el usuario'}?',
+            AppLocalizations.of(context)!.adminWithdrawalConfirmDesc(
+                approve ? AppLocalizations.of(context)!.adminActionConfirm : AppLocalizations.of(context)!.adminActionReject,
+                request.amountUsd.toStringAsFixed(2),
+                request.userName ?? AppLocalizations.of(context)!.userLabel),
             style: const TextStyle(color: Colors.white70)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
+            child: Text(AppLocalizations.of(context)!.cancelLabel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: approve ? AppTheme.successGreen : AppTheme.dangerRed,
             ),
-            child: Text(approve ? 'Confirmar' : 'Rechazar'),
+            child: Text(approve ? AppLocalizations.of(context)!.adminConfirmLabel : AppLocalizations.of(context)!.adminRejectLabel),
           ),
         ],
       ),
@@ -84,11 +89,11 @@ class _WithdrawalRequestsManagementScreenState
     final WithdrawalActionResult result = approve
         ? await _repository.markAsCompleted(request.id, {
             'processed_at': DateTime.now().toIso8601String(),
-            'notes': 'Procesado manualmente por el admin',
+            'notes': l10n.adminProcessedManuallyNote,
           })
         : await _repository.markAsFailed(request.id, {
             'processed_at': DateTime.now().toIso8601String(),
-            'reason': 'Rechazado por el admin',
+            'reason': l10n.adminRejectedByAdminReason,
           }, refund: true);
 
     if (mounted) {
@@ -122,13 +127,13 @@ class _WithdrawalRequestsManagementScreenState
           padding: const EdgeInsets.all(16.0),
           child: Row(
             children: [
-              _buildFilterChip('Pendientes', 'pending'),
+              _buildFilterChip(AppLocalizations.of(context)!.adminPendingRequestsTab, 'pending'),
               const SizedBox(width: 8),
-              _buildFilterChip('Completados', 'completed'),
+              _buildFilterChip(AppLocalizations.of(context)!.adminCompletedRequestsTab, 'completed'),
               const SizedBox(width: 8),
-              _buildFilterChip('Fallidos', 'failed'),
+              _buildFilterChip(AppLocalizations.of(context)!.adminFailedRequestsTab, 'failed'),
               const SizedBox(width: 8),
-              _buildFilterChip('Todos', 'all'),
+              _buildFilterChip(AppLocalizations.of(context)!.adminAllRequestsTab, 'all'),
             ],
           ),
         ),
@@ -141,17 +146,17 @@ class _WithdrawalRequestsManagementScreenState
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator(color: AppTheme.lGoldAction))
                 : _error != null
-                    ? Center(child: Text('Error: $_error', style: const TextStyle(color: Colors.red)))
+                    ? Center(child: Text('${AppLocalizations.of(context)!.errorLabel}: $_error', style: const TextStyle(color: Colors.red)))
                     : _requests.isEmpty
                         ? ListView(
                             children: [
                               SizedBox(height: MediaQuery.of(context).size.height * 0.3),
-                              const Center(
+                              Center(
                                 child: Column(
                                   children: [
-                                    Icon(Icons.history, size: 64, color: Colors.white24),
-                                    SizedBox(height: 16),
-                                    Text('No hay solicitudes', style: TextStyle(color: Colors.white54)),
+                                    const Icon(Icons.history, size: 64, color: Colors.white24),
+                                    const SizedBox(height: 16),
+                                    Text(AppLocalizations.of(context)!.adminNoRequests, style: const TextStyle(color: Colors.white54)),
                                   ],
                                 ),
                               ),
@@ -180,10 +185,10 @@ class _WithdrawalRequestsManagementScreenState
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.lGoldAction : Colors.white.withOpacity(0.05),
+          color: isSelected ? AppTheme.lGoldAction : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppTheme.lGoldAction : Colors.white.withOpacity(0.1),
+            color: isSelected ? AppTheme.lGoldAction : Colors.white.withValues(alpha: 0.1),
           ),
         ),
         child: Text(
@@ -209,10 +214,10 @@ class _WithdrawalRequestsManagementScreenState
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -228,7 +233,7 @@ class _WithdrawalRequestsManagementScreenState
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
@@ -245,7 +250,7 @@ class _WithdrawalRequestsManagementScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      request.userName ?? 'Usuario desconocido',
+                      request.userName ?? AppLocalizations.of(context)!.adminUnknownUser,
                       style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color, fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                     Text(
@@ -264,8 +269,8 @@ class _WithdrawalRequestsManagementScreenState
                     style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 18),
                   ),
                   Text(
-                    '${request.cloversCost} Tréboles',
-                    style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.6), fontSize: 11),
+                    AppLocalizations.of(context)!.adminCloversLabelCount(request.cloversCost),
+                    style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6), fontSize: 11),
                   ),
                 ],
               ),
@@ -278,7 +283,7 @@ class _WithdrawalRequestsManagementScreenState
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('MÉTODO', style: TextStyle(color: Colors.grey, fontSize: 10, letterSpacing: 1)),
+                  Text(AppLocalizations.of(context)!.adminMethodLabel, style: const TextStyle(color: Colors.grey, fontSize: 10, letterSpacing: 1)),
                   const SizedBox(height: 4),
                   Text(
                     request.isStripe 
@@ -291,7 +296,7 @@ class _WithdrawalRequestsManagementScreenState
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Text('FECHA', style: TextStyle(color: Colors.grey, fontSize: 10, letterSpacing: 1)),
+                  Text(AppLocalizations.of(context)!.adminDateLabel, style: const TextStyle(color: Colors.grey, fontSize: 10, letterSpacing: 1)),
                   const SizedBox(height: 4),
                   Text(
                     dateFormat.format(request.createdAt),
@@ -301,7 +306,20 @@ class _WithdrawalRequestsManagementScreenState
               ),
             ],
           ),
-          if (request.isPending) ...[
+          if (request.awaitsAdminResolution) ...[
+            if (request.isProcessing) ...[
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  const Icon(Icons.hourglass_top_rounded, size: 14, color: Colors.orangeAccent),
+                  const SizedBox(width: 6),
+                  Text(
+                    AppLocalizations.of(context)!.processingLabel,
+                    style: const TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: 16),
             Row(
               children: [
@@ -313,7 +331,7 @@ class _WithdrawalRequestsManagementScreenState
                       side: const BorderSide(color: AppTheme.dangerRed),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    child: const Text('Rechazar'),
+                    child: Text(AppLocalizations.of(context)!.adminRejectLabel),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -325,7 +343,7 @@ class _WithdrawalRequestsManagementScreenState
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    child: const Text('Confirmar Pago'),
+                    child: Text(AppLocalizations.of(context)!.adminConfirmPayment),
                   ),
                 ),
               ],
@@ -335,7 +353,7 @@ class _WithdrawalRequestsManagementScreenState
              Container(
                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                decoration: BoxDecoration(
-                 color: request.isCompleted ? AppTheme.successGreen.withOpacity(0.1) : AppTheme.dangerRed.withOpacity(0.1),
+                 color: request.isCompleted ? AppTheme.successGreen.withValues(alpha: 0.1) : AppTheme.dangerRed.withValues(alpha: 0.1),
                  borderRadius: BorderRadius.circular(8),
                ),
                child: Row(

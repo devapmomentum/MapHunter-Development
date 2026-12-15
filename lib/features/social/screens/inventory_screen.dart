@@ -2,10 +2,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../shared/models/player.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:map_hunter/features/game/providers/game_provider.dart';
 import 'package:map_hunter/features/auth/providers/player_provider.dart';
 import '../../mall/models/power_item.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/page_transitions.dart';
 import '../../../core/providers/app_mode_provider.dart'; // IMPORT AGREGADO
 import '../widgets/inventory_item_card.dart';
 import '../../mall/screens/mall_screen.dart';
@@ -16,8 +18,6 @@ import '../../../shared/utils/game_ui_utils.dart';
 import '../../game/providers/power_interfaces.dart';
 import '../../../shared/widgets/animated_cyber_background.dart';
 import '../../../shared/widgets/loading_indicator.dart';
-import '../../../shared/widgets/coin_image.dart';
-// PowerSwipeAction se mantiene disponible pero no se usa en este flujo simplificado
 
 class InventoryScreen extends StatefulWidget {
   final String? eventId;
@@ -33,7 +33,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
   bool get isDarkMode =>
       Provider.of<PlayerProvider>(context, listen: false).isDarkMode;
   Color get currentCard =>
-      isDarkMode ? AppTheme.dSurface1 : Colors.white.withOpacity(0.9);
+      isDarkMode ? AppTheme.dSurface1 : Colors.white.withValues(alpha: 0.9);
   Color get currentText => isDarkMode ? Colors.white : AppTheme.dSurface0;
   Color get currentTextSec => isDarkMode ? Colors.white70 : Colors.black54;
 
@@ -73,13 +73,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = true; // FORCE DARK MODE for cyberpunk aesthetic
     final playerProvider = Provider.of<PlayerProvider>(context);
 
     // Dynamic colors
-    final Color currentSurface = const Color(0xFF151517);
     final Color currentText = Colors.white;
-    final Color currentTextSec = Colors.white70;
 
     final player = playerProvider.currentPlayer;
 
@@ -135,7 +132,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Inventario',
+                                        AppLocalizations.of(context)!.inventory,
                                         style: TextStyle(
                                           color: currentText,
                                           fontSize: 28,
@@ -164,13 +161,13 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                                   BorderRadius.circular(20),
                                               border: Border.all(
                                                 color: AppTheme.accentGold
-                                                    .withOpacity(0.8),
+                                                    .withValues(alpha: 0.8),
                                                 width: 1.5,
                                               ),
                                               boxShadow: [
                                                 BoxShadow(
                                                   color: Colors.black
-                                                      .withOpacity(0.5),
+                                                      .withValues(alpha: 0.5),
                                                   blurRadius: 8,
                                                   spreadRadius: 2,
                                                 ),
@@ -208,11 +205,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                       padding: const EdgeInsets.all(3),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFF0D0D0F)
-                                            .withOpacity(0.85),
+                                            .withValues(alpha: 0.85),
                                         borderRadius: BorderRadius.circular(16),
                                         border: Border.all(
                                           color: AppTheme.secondaryPink
-                                              .withOpacity(0.6),
+                                              .withValues(alpha: 0.6),
                                           width: 1.5,
                                         ),
                                       ),
@@ -223,7 +220,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                               BorderRadius.circular(13),
                                           border: Border.all(
                                             color: AppTheme.secondaryPink
-                                                .withOpacity(0.2),
+                                                .withValues(alpha: 0.2),
                                             width: 1,
                                           ),
                                         ),
@@ -313,7 +310,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                                 .canActivateDefensePower(
                                                     itemDef.id)) {
                                               isDisabled = true;
-                                              disabledLabel = 'Defensa en uso';
+                                              disabledLabel = AppLocalizations.of(context)!.defenseInUse;
                                             }
                                           }
                                         }
@@ -355,7 +352,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           onPressed: () async {
             final isOnline =
                 Provider.of<AppModeProvider>(context, listen: false)
-                    .isOnlineMode;
+                    .isStoreOnline;
 
             if (isOnline) {
               final gameProvider =
@@ -370,6 +367,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 final storeProvider =
                     Provider.of<StoreProvider>(context, listen: false);
                 await storeProvider.fetchStores(eventId);
+                if (!context.mounted) return;
 
                 // Use the first store found (likely "Tienda Global") or fallback to virtual
                 MallStore targetStore;
@@ -379,25 +377,25 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   targetStore = MallStore(
                     id: 'virtual_global',
                     eventId: eventId,
-                    name: 'Tienda Global',
+                    name: AppLocalizations.of(context)!.globalStoreName,
                     description:
-                        'Catálogo de poderes disponibles para el evento online.',
+                        AppLocalizations.of(context)!.globalStoreDesc,
                     imageUrl: 'asset/images/personajesgrupal.png',
                     qrCodeData: 'SKIP_QR',
                     products: [],
                   );
                 }
 
-                if (mounted) {
+                if (context.mounted) {
                   Navigator.push(
                       context,
-                      MaterialPageRoute(
+                      SmoothPageRoute(
                           builder: (_) =>
                               StoreDetailScreen(store: targetStore)));
                 }
               } catch (e) {
-                if (mounted) {
-                  _showSnackBar('Error cargando tienda: $e', Colors.red);
+                if (context.mounted) {
+                  _showSnackBar('${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.errorLoadingStore}: $e', Colors.red);
                 }
               } finally {
                 if (mounted) setState(() => _isLoading = false);
@@ -408,9 +406,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   MaterialPageRoute(builder: (_) => const MallScreen()));
             }
           },
-          label: Text(Provider.of<AppModeProvider>(context).isOnlineMode
-              ? 'Mall'
-              : 'Ir al Mall'),
+          label: Text(Provider.of<AppModeProvider>(context).isStoreOnline
+              ? AppLocalizations.of(context)!.mall
+              : AppLocalizations.of(context)!.goToMall),
           icon: const Icon(Icons.store),
           backgroundColor: AppTheme.accentGold,
           foregroundColor:
@@ -430,8 +428,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
     final myGamePlayerId = playerProvider.currentPlayer?.gamePlayerId;
 
     debugPrint('InventoryScreen: _handleItemUse called for ${item.id}');
-    if (myGamePlayerId == null)
+    if (myGamePlayerId == null) {
       debugPrint('InventoryScreen: ⚠️ myGamePlayerId is NULL');
+    }
 
     // Lista de IDs considerados ofensivos/sabotaje
     // Lo ideal es mover esto a una propiedad `isOffensive` en tu modelo PowerItem
@@ -451,8 +450,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
         if (myGamePlayerId == null || myGamePlayerId.isEmpty) {
           showGameSnackBar(
             context,
-            title: 'Sin gamePlayerId',
-            message: 'Aún no entras al evento activo',
+            title: AppLocalizations.of(context)!.noGamePlayerIdTitle,
+            message: AppLocalizations.of(context)!.noGamePlayerIdMessage,
             isError: true,
           );
           return;
@@ -461,18 +460,18 @@ class _InventoryScreenState extends State<InventoryScreen> {
         await _executePower(
           item,
           myGamePlayerId,
-          'todos los rivales',
+          AppLocalizations.of(context)!.allRivals,
           isOffensive: true,
           effectProvider: effectProvider,
           gameProvider: gameProvider,
         );
       } catch (e) {
         debugPrint('Error enviando blur_screen a todos: $e');
-        if (!mounted) return; // Prevent context usage after dispose
+        if (!context.mounted) return; // Prevent context usage after dispose
         showGameSnackBar(
           context,
-          title: 'Error',
-          message: 'Error enviando Pantalla Borrosa: $e',
+          title: AppLocalizations.of(context)!.errorTitle,
+          message: AppLocalizations.of(context)!.errorSendingBlur(e.toString()),
           isError: true,
         );
       }
@@ -488,26 +487,33 @@ class _InventoryScreenState extends State<InventoryScreen> {
         final eventId = widget.eventId ?? gameProvider.currentEventId;
 
         if (eventId != null) {
-          // Si estamos en un evento, SOLO mostrar participantes del ranking
-          // Esto asegura que se muestren en orden de ranking y solo los del evento
-          if (gameProvider.leaderboard.isEmpty &&
-              gameProvider.currentEventId == eventId) {
-            debugPrint('InventoryScreen: Leaderboard empty, fetching...');
-            await gameProvider.fetchLeaderboard();
-          }
-          candidates = gameProvider.leaderboard;
-        } else {
-          candidates = gameProvider.leaderboard;
+          // CRÍTICO (multi-competencia): anclar el ranking a ESTE evento y
+          // refrescarlo SIEMPRE antes de atacar. Reutilizar un leaderboard
+          // obsoleto de otra competencia deja al caster (evento actual) y al
+          // target (evento viejo) en eventos distintos: el RPC aborta con
+          // 'target_not_in_event' y el propio jugador aparece como víctima.
+          gameProvider.ensureEventContext(eventId);
+          await gameProvider.fetchLeaderboard();
+          if (!context.mounted) return;
         }
+        candidates = gameProvider.leaderboard;
 
         // 2. Filtrar: Excluirme a mí mismo
+        //    Comparamos por userId (independiente del evento) además del id de
+        //    juego: el gamePlayerId cambia entre competencias y, si el ranking
+        //    quedara de otro evento, el filtro por id fallaría y me vería a mí
+        //    mismo como objetivo.
+        final String? myUserId = playerProvider.currentPlayer?.userId;
         final rivals = candidates.where((p) {
           final String pId = (p is Player) ? p.id : (p['id'] ?? '');
+          final String pUserId =
+              (p is Player) ? p.userId : (p['user_id']?.toString() ?? '');
 
           // USAR EL GETTER DEL MODELO: p.isInvisible leerá el status 'invisible' de la vista
           final bool isTargetInvisible =
               (p is Player) ? p.isInvisible : (p['status'] == 'invisible');
-          final bool isMe = pId == myPlayerId;
+          final bool isMe =
+              (myUserId != null && pUserId == myUserId) || pId == myPlayerId;
 
           // Solo se muestran si NO son el usuario actual y NO están invisibles
           return !isMe && !isTargetInvisible;
@@ -518,8 +524,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
         if (rivals.isEmpty) {
           showGameSnackBar(context,
-              title: 'Sin Víctimas',
-              message: 'No hay otros jugadores disponibles para sabotear.',
+              title: AppLocalizations.of(context)!.noVictimsTitle,
+              message: AppLocalizations.of(context)!.noVictimsMessage,
               isError: true);
           return;
         }
@@ -543,11 +549,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.all(16.0),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
                   child: Text(
-                    'SELECCIONA TU VÍCTIMA',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.selectYourVictim,
+                    style: const TextStyle(
                       color: AppTheme.accentGold,
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
@@ -610,8 +616,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
                           final targetGp = rival.gamePlayerId;
                           if (targetGp == null || targetGp.isEmpty) {
                             showGameSnackBar(context,
-                                title: 'Sin gamePlayerId',
-                                message: 'El rival no tiene gamePlayerId',
+                                title: AppLocalizations.of(context)!.noGamePlayerIdTitle,
+                                message: AppLocalizations.of(context)!.rivalNoGamePlayerId,
                                 isError: true);
                             return;
                           }
@@ -634,21 +640,23 @@ class _InventoryScreenState extends State<InventoryScreen> {
         );
       } catch (e) {
         debugPrint("Error cargando rivales: $e");
-        showGameSnackBar(context,
-            title: 'Error',
-            message: 'Error cargando rivales: $e',
-            isError: true);
+        if (context.mounted) {
+          showGameSnackBar(context,
+              title: AppLocalizations.of(context)!.errorTitle,
+              message: '${AppLocalizations.of(context)!.errorTitle} ${AppLocalizations.of(context)!.loadingRivalsError}: $e',
+              isError: true);
+        }
       }
     } else {
       // --- MODO DEFENSA/BUFF: USAR EN MÍ MISMO ---
       if (myGamePlayerId == null || myGamePlayerId.isEmpty) {
         showGameSnackBar(context,
-            title: 'Sin gamePlayerId',
-            message: 'Aún no entras al evento activo',
+            title: AppLocalizations.of(context)!.noGamePlayerIdTitle,
+            message: AppLocalizations.of(context)!.noGamePlayerIdMessage,
             isError: true);
         return;
       }
-      _executePower(item, myGamePlayerId, "Mí mismo",
+      _executePower(item, myGamePlayerId, AppLocalizations.of(context)!.myself,
           isOffensive: false,
           effectProvider: effectProvider,
           gameProvider: gameProvider);
@@ -717,8 +725,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(isOffensive
-              ? '¡Ataque enviado correctamente a $targetName!'
-              : '¡${item.name} activado correctamente!'),
+              ? AppLocalizations.of(context)!.attackSentTo(targetName)
+              : AppLocalizations.of(context)!.powerActivated(item.name)),
           backgroundColor: AppTheme.successGreen,
           behavior: SnackBarBehavior.floating,
         ),
@@ -734,22 +742,22 @@ class _InventoryScreenState extends State<InventoryScreen> {
           "InventoryScreen: Ataque bloqueado, suprimiendo error genérico.");
     } else if (result == PowerUseResult.gameFinished) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-              '⚠️ No puedes usar poderes porque ya terminaste la carrera.'),
+              AppLocalizations.of(context)!.cannotUsePowerFinished),
           backgroundColor: Colors.grey,
         ),
       );
     } else if (result == PowerUseResult.targetFinished) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('⚠️ El objetivo ya terminó la carrera.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.targetFinished),
           backgroundColor: Colors.grey,
         ),
       );
     } else {
       final errorMsg = playerProvider.lastPowerError ??
-          'Error: No se pudo usar el objeto (¿Sin munición o error de conexión?)';
+          AppLocalizations.of(context)!.errorUsingItem;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(errorMsg),
@@ -771,7 +779,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            'Inventario vacío',
+            AppLocalizations.of(context)!.emptyInventory,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               color: AppTheme.accentGold,
               fontWeight: FontWeight.bold,
@@ -785,9 +793,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          const Text(
-            'Visita La Tiendita para comprar poderes',
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.visitStoreToBuy,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -799,7 +808,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ),
               ],
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -808,9 +816,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
 }
 
 class _AttackSuccessDialog extends StatefulWidget {
-  final PowerItem? item;
   final String targetName;
-  const _AttackSuccessDialog({this.item, required this.targetName});
+  const _AttackSuccessDialog({required this.targetName});
 
   @override
   State<_AttackSuccessDialog> createState() => _AttackSuccessDialogState();
@@ -872,15 +879,13 @@ class _AttackSuccessDialogState extends State<_AttackSuccessDialog>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(widget.item?.icon ?? '⚡',
-                      style: const TextStyle(fontSize: 80)),
+                  const Text('⚡',
+                      style: TextStyle(fontSize: 80)),
                   const SizedBox(height: 10),
                   Material(
                     color: Colors.transparent,
                     child: Text(
-                      widget.item == null
-                          ? '¡ATAQUE ENVIADO!'
-                          : '¡${widget.item!.id == "extra_life" || widget.item!.id == "shield" ? "USADO" : "LANZADO"}!',
+                      AppLocalizations.of(context)!.attackSent,
                       style: const TextStyle(
                         color: AppTheme.accentGold,
                         fontSize: 20,
@@ -895,7 +900,7 @@ class _AttackSuccessDialogState extends State<_AttackSuccessDialog>
                     child: Text(
                       widget.targetName.isEmpty
                           ? ''
-                          : 'Objetivo: ${widget.targetName}',
+                          : AppLocalizations.of(context)!.targetLabel(widget.targetName),
                       style: const TextStyle(color: Colors.white, fontSize: 10),
                     ),
                   ),

@@ -4,7 +4,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/error_handler.dart';
 import '../providers/player_provider.dart';
 import 'login_screen.dart';
-import '../../../shared/widgets/loading_indicator.dart';
+import '../../../shared/widgets/loading_overlay.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -27,40 +28,48 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     super.dispose();
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    precacheImage(const AssetImage('assets/images/hero.png'), context);
-    precacheImage(const AssetImage('assets/images/loginclaro.png'), context);
-  }
-
   Future<void> _handleResetPassword() async {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
+      LoadingOverlay.show(context);
+      
       try {
         final playerProvider = context.read<PlayerProvider>();
         await playerProvider.updatePassword(_passwordController.text);
 
         if (!mounted) return;
+        LoadingOverlay.hide(context);
 
+        // Mostrar éxito con estilo premium
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('¡Contraseña actualizada! Bienvenido de nuevo.'),
-            backgroundColor: AppTheme.accentGold,
+          SnackBar(
+            content: Row(
+              children: [
+                const Icon(Icons.check_circle_outline, color: Colors.white),
+                const SizedBox(width: 12),
+                Text(AppLocalizations.of(context)!.passwordUpdatedSuccess, 
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              ],
+            ),
+            backgroundColor: AppTheme.successGreen,
+            behavior: SnackBarBehavior.floating,
           ),
         );
 
+        // Redirigir al Login para que entre con su nueva clave
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (_) => const LoginScreen()),
           (route) => false,
         );
       } catch (e) {
         if (!mounted) return;
+        LoadingOverlay.hide(context);
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(ErrorHandler.getFriendlyErrorMessage(e)),
+            content: Text(ErrorHandler.getFriendlyErrorMessage(e, AppLocalizations.of(context)!)),
             backgroundColor: AppTheme.dangerRed,
+            behavior: SnackBarBehavior.floating,
           ),
         );
       }
@@ -69,321 +78,257 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final playerProvider = context.watch<PlayerProvider>();
-    final isDarkMode = playerProvider.isDarkMode;
+    context.watch<PlayerProvider>();
 
     const Color dGoldMain = Color(0xFFFECB00);
     const Color dGoldLight = Color(0xFFFFF176);
-    const Color dBorderGray = Color(0xFF3D3D4D);
-    const Color lSurface0 = Color(0xFFF2F2F7);
 
-    return Theme(
-      data: Theme.of(context).copyWith(
-        primaryColor: dGoldMain,
-        textSelectionTheme: const TextSelectionThemeData(
-          cursorColor: dGoldMain,
-          selectionColor: Color(0x40FECB00),
-          selectionHandleColor: dGoldMain,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: const Color(0xFF2A2A2E)
-              .withOpacity(0.8), // Mismo fondo oscuro de inputs que Login
-          labelStyle: const TextStyle(
-            color: Colors.white70,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-          hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
-          prefixIconColor: dGoldMain,
-          suffixIconColor: Colors.white70,
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(
-              color: dBorderGray,
-              width: 1.5,
-            ),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(
-              color: dGoldMain,
-              width: 2,
-            ),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
-          ),
-        ),
-      ),
-      child: Stack(
+    return Scaffold(
+      backgroundColor: const Color(0xFF0D0D0F),
+      body: Stack(
         children: [
-          // 1. FIXED BACKGROUND
+          // 1. Fondo Hero inmersivo
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.5,
+              child: Image.asset(
+                'assets/images/hero.png',
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+              ),
+            ),
+          ),
+          
+          // 2. Gradiente de profundidad
           Positioned.fill(
             child: Container(
-              color: const Color(0xFF0D0D0F), // Fixed dark background
-              child: isDarkMode
-                  ? Opacity(
-                      opacity: 0.6,
-                      child: Image.asset(
-                        'assets/images/hero.png',
-                        fit: BoxFit.cover,
-                        alignment: Alignment.center,
-                      ),
-                    )
-                  : Stack(
-                      children: [
-                        Image.asset(
-                          'assets/images/loginclaro.png',
-                          fit: BoxFit.cover,
-                          alignment: Alignment.center,
-                          width: double.infinity,
-                          height: double.infinity,
-                        ),
-                        Container(color: Colors.black.withOpacity(0.2)),
-                      ],
-                    ),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.3),
+                    const Color(0xFF0D0D0F).withValues(alpha: 0.9),
+                    const Color(0xFF0D0D0F),
+                  ],
+                ),
+              ),
             ),
           ),
 
-          // 2. TRANSPARENT SCAFFOLD
-          Scaffold(
-            backgroundColor: Colors.transparent,
-            resizeToAvoidBottomInset: true,
-            body: GestureDetector(
-              onTap: () => FocusScope.of(context).unfocus(),
-              child: SafeArea(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    return SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      child: ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 24.0, vertical: 20.0),
-                          child: Form(
-                            key: _formKey,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                // Botón de cambio de tema
-                                Align(
-                                  alignment: Alignment.topRight,
-                                  child: IconButton(
-                                    icon: Icon(
-                                      isDarkMode
-                                          ? Icons.wb_sunny_outlined
-                                          : Icons.nightlight_round_outlined,
-                                      color: Colors.white,
-                                      size: 28,
-                                    ),
-                                    onPressed: () => playerProvider
-                                        .toggleDarkMode(!isDarkMode),
-                                  ),
-                                ),
+          // 3. Contenido Principal
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Logo
+                    Image.asset(
+                      'assets/images/logo4.1.png',
+                      height: 140,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(height: 24),
+                    
+                    // Título con estilo Cyber
+                    Text(
+                      AppLocalizations.of(context)!.resetAccess,
+                      style: const TextStyle(
+                        fontFamily: 'Orbitron',
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: dGoldMain,
+                        letterSpacing: 2.0,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      AppLocalizations.of(context)!.enterNewSecurityKey,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.white70,
+                      ),
+                    ),
+                    const SizedBox(height: 40),
 
-                                const Spacer(flex: 1),
-
-                                // Icono: Logo MapHunter (como pidió el usuario)
-                                Image.asset(
-                                  'assets/images/logo4.1.png',
-                                  height: 180,
-                                  fit: BoxFit.contain,
-                                ),
-                                const SizedBox(height: 10),
-
-                                const Text(
-                                  "Nueva Contraseña",
-                                  style: TextStyle(
-                                    fontSize: 28,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                    letterSpacing: 1.2,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  "Ingresa tu nueva clave de acceso",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.white.withOpacity(0.6),
-                                  ),
-                                ),
-                                const SizedBox(height: 40),
-
-                                // Input Nueva Contraseña
-                                TextFormField(
-                                  controller: _passwordController,
-                                  obscureText: !_isPasswordVisible,
-                                  style: const TextStyle(color: Colors.white),
-                                  textInputAction: TextInputAction.next,
-                                  decoration: InputDecoration(
-                                    labelText: 'Contraseña Nueva',
-                                    prefixIcon:
-                                        const Icon(Icons.lock_outline_rounded),
-                                    suffixIcon: IconButton(
-                                      icon: Icon(_isPasswordVisible
-                                          ? Icons.visibility
-                                          : Icons.visibility_off),
-                                      onPressed: () => setState(() =>
-                                          _isPasswordVisible =
-                                              !_isPasswordVisible),
-                                    ),
-                                  ),
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty)
-                                      return 'Ingresa tu nueva clave';
-                                    if (value.length < 6)
-                                      return 'Mínimo 6 caracteres';
-                                    return null;
-                                  },
-                                ),
-                                const SizedBox(height: 16),
-
-                                // Input Confirmar Contraseña
-                                TextFormField(
-                                  controller: _confirmPasswordController,
-                                  obscureText: !_isPasswordVisible,
-                                  style: const TextStyle(color: Colors.white),
-                                  textInputAction: TextInputAction.done,
-                                  onEditingComplete: _handleResetPassword,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Confirmar Contraseña',
-                                    prefixIcon:
-                                        Icon(Icons.lock_person_outlined),
-                                  ),
-                                  validator: (value) {
-                                    if (value != _passwordController.text)
-                                      return 'Las contraseñas no coinciden';
-                                    return null;
-                                  },
-                                ),
-                                const SizedBox(height: 30),
-
-                                // Botón principal con Gradient "Legendary Gold" (Igual al Login)
-                                SizedBox(
-                                  width: double.infinity,
-                                  height: 56,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
-                                        colors: [dGoldLight, dGoldMain],
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                      ),
-                                      borderRadius: BorderRadius.circular(12),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: dGoldMain.withOpacity(0.3),
-                                          blurRadius: 15,
-                                          offset: const Offset(0, 5),
-                                        ),
-                                      ],
-                                    ),
-                                    child: ElevatedButton(
-                                      onPressed: _isLoading
-                                          ? null
-                                          : _handleResetPassword,
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        foregroundColor: Colors.black,
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(12)),
-                                      ),
-                                      child: _isLoading
-                                          ? const SizedBox(
-                                              width: 24,
-                                              height: 24,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2.5,
-                                                valueColor:
-                                                    AlwaysStoppedAnimation<
-                                                        Color>(Colors.black54),
-                                              ),
-                                            )
-                                          : const Text(
-                                              'ACTUALIZAR Y ENTRAR',
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w900,
-                                                letterSpacing: 1.5,
-                                              ),
-                                            ),
-                                    ),
-                                  ),
-                                ),
-
-                                const Spacer(flex: 2),
-
-                                // Botón Volver con estilo de GameModeSelector (Morado/Blur)
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(34),
-                                  child: BackdropFilter(
-                                    filter: ColorFilter.mode(
-                                        Colors.black.withOpacity(0.1),
-                                        BlendMode.dstIn),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(4),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFF9D4EDD)
-                                            .withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(34),
-                                        border: Border.all(
-                                          color: const Color(0xFF9D4EDD)
-                                              .withOpacity(0.4),
-                                          width: 1,
-                                        ),
-                                      ),
-                                      child: TextButton.icon(
-                                        onPressed: () => Navigator.of(context)
-                                            .pushReplacement(MaterialPageRoute(
-                                                builder: (_) =>
-                                                    const LoginScreen())),
-                                        icon: const Icon(Icons.arrow_back,
-                                            color: Colors.white, size: 20),
-                                        label: const Text("CANCELAR Y VOLVER",
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 14,
-                                              fontFamily: 'Orbitron',
-                                              letterSpacing: 1.0,
-                                            )),
-                                        style: TextButton.styleFrom(
-                                          backgroundColor:
-                                              const Color(0xFF0D0D0F)
-                                                  .withOpacity(0.6),
-                                          foregroundColor: Colors.white,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 32, vertical: 16),
-                                          shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(30),
-                                              side: const BorderSide(
-                                                  color: Color(0xFF9D4EDD),
-                                                  width: 2.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                              ],
-                            ),
+                    // Card de cristal para el formulario
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1A1A1D).withValues(alpha: 0.8),
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: dGoldMain.withValues(alpha: 0.3),
+                          width: 1.5,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: dGoldMain.withValues(alpha: 0.05),
+                            blurRadius: 20,
+                            spreadRadius: 5,
                           ),
+                        ],
+                      ),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Campo Nueva Contraseña
+                            _buildLabel(AppLocalizations.of(context)!.newPasswordLabel),
+                            const SizedBox(height: 8),
+                            TextFormField(
+                              controller: _passwordController,
+                              obscureText: !_isPasswordVisible,
+                              style: const TextStyle(color: Colors.white),
+                              decoration: _buildInputDecoration(
+                                hint: "••••••••",
+                                icon: Icons.lock_reset_rounded,
+                                isPassword: true,
+                              ),
+                              validator: (value) {
+                                if (value == null || value.isEmpty) return AppLocalizations.of(context)!.requiredField;
+                                if (value.length < 6) return AppLocalizations.of(context)!.passwordTooShort;
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 20),
+
+                            // Campo Repetir Contraseña
+                            _buildLabel(AppLocalizations.of(context)!.confirmPasswordLabel),
+                            const SizedBox(height: 8),
+                            TextFormField(
+                              controller: _confirmPasswordController,
+                              obscureText: !_isPasswordVisible,
+                              style: const TextStyle(color: Colors.white),
+                              decoration: _buildInputDecoration(
+                                hint: "••••••••",
+                                icon: Icons.verified_user_outlined,
+                              ),
+                              validator: (value) {
+                                if (value != _passwordController.text) return AppLocalizations.of(context)!.passwordsDoNotMatch;
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 32),
+
+                            // Botón de Acción
+                            SizedBox(
+                              width: double.infinity,
+                              height: 56,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [dGoldLight, dGoldMain],
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: dGoldMain.withValues(alpha: 0.3),
+                                      blurRadius: 12,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: ElevatedButton(
+                                  onPressed: _isLoading ? null : _handleResetPassword,
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.transparent,
+                                    shadowColor: Colors.transparent,
+                                    foregroundColor: Colors.black,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    AppLocalizations.of(context)!.updatePasswordButton,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 1.2,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    );
-                  },
+                    ),
+                    const SizedBox(height: 40),
+                    
+                    // Botón Volver
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(builder: (_) => const LoginScreen())
+                      ),
+                      child: Text(
+                        AppLocalizations.of(context)!.cancelAndBackToLogin,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.5),
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.0,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return Text(
+      text,
+      style: const TextStyle(
+        color: Colors.white70,
+        fontSize: 11,
+        fontWeight: FontWeight.bold,
+        letterSpacing: 1.5,
+      ),
+    );
+  }
+
+  InputDecoration _buildInputDecoration({
+    required String hint,
+    required IconData icon,
+    bool isPassword = false,
+  }) {
+    return InputDecoration(
+      hintText: hint,
+      prefixIcon: Icon(icon, color: const Color(0xFFFECB00), size: 20),
+      suffixIcon: isPassword ? IconButton(
+        icon: Icon(
+          _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+          color: Colors.white38,
+          size: 20,
+        ),
+        onPressed: () => setState(() => _isPasswordVisible = !_isPasswordVisible),
+      ) : null,
+      filled: true,
+      fillColor: const Color(0xFF0D0D0F).withValues(alpha: 0.5),
+      hintStyle: const TextStyle(color: Colors.white24, fontSize: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Color(0xFF3D3D4D), width: 1),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Color(0xFFFECB00), width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Colors.redAccent, width: 1),
       ),
     );
   }

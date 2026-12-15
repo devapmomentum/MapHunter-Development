@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../game/providers/event_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../game/models/event.dart';
+import '../../../l10n/app_localizations.dart';
 import 'competition_detail_screen.dart';
 
 class CompetitionsManagementScreen extends StatefulWidget {
@@ -42,27 +43,28 @@ class _CompetitionsManagementScreenState
   }
 
   Future<void> _deleteEvent(GameEvent event) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardTheme.color,
-        title: Text('Eliminar Competencia',
+        title: Text(l10n.adminDeleteEventConfirmTitle,
             style: TextStyle(
                 color: Theme.of(context).textTheme.displayLarge?.color)),
         content: Text(
-          '¿Estás seguro de que deseas eliminar "${event.title}"?\n\nEsta acción no se puede deshacer.',
+          l10n.adminDeleteEventConfirmDesc(event.getLocalizedTitle(Localizations.localeOf(context).languageCode)),
           style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Eliminar',
+            child: Text(l10n.delete,
                 style:
-                    TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                    const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -74,14 +76,14 @@ class _CompetitionsManagementScreenState
             .deleteEvent(event.id);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-                content: Text('Competencia eliminada correctamente')),
+            SnackBar(
+                content: Text(AppLocalizations.of(context)!.adminDeleteEventSuccess)),
           );
         }
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error al eliminar: $e')),
+            SnackBar(content: Text(AppLocalizations.of(context)!.adminDeleteEventError(e.toString()))),
           );
         }
       }
@@ -136,7 +138,7 @@ class _CompetitionsManagementScreenState
               children: [
                 Expanded(
                   child: Text(
-                    "Gestionar Competencias",
+                    AppLocalizations.of(context)!.adminManageCompetitionsTitle,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -164,7 +166,7 @@ class _CompetitionsManagementScreenState
               child: Row(
                 children: [
                   _buildFilterChip(
-                    label: 'En Curso',
+                    label: AppLocalizations.of(context)!.adminStatusInProgress,
                     isActive: _selectedFilter == 'active',
                     onTap: () => setState(() => _selectedFilter = 'active'),
                     activeColor: AppTheme.lGoldAction,
@@ -172,7 +174,7 @@ class _CompetitionsManagementScreenState
                   ),
                   const SizedBox(width: 12),
                   _buildFilterChip(
-                    label: 'Por Comenzar',
+                    label: AppLocalizations.of(context)!.adminStatusUpcoming,
                     isActive: _selectedFilter == 'pending',
                     onTap: () => setState(() => _selectedFilter = 'pending'),
                     activeColor: Colors.blueAccent,
@@ -180,7 +182,7 @@ class _CompetitionsManagementScreenState
                   ),
                   const SizedBox(width: 12),
                   _buildFilterChip(
-                    label: 'Finalizados',
+                    label: AppLocalizations.of(context)!.adminStatusFinished,
                     isActive: _selectedFilter == 'completed',
                     onTap: () => setState(() => _selectedFilter = 'completed'),
                     activeColor: Colors.grey,
@@ -208,33 +210,33 @@ class _CompetitionsManagementScreenState
                         : double.infinity,
                   ),
                   child: DropdownButtonFormField<String>(
-                    value: _selectedTypeFilter,
+                    initialValue: _selectedTypeFilter,
                     dropdownColor: Theme.of(context).cardTheme.color,
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyLarge?.color),
                     decoration: InputDecoration(
-                      labelText: 'Tipo de evento',
+                      labelText: AppLocalizations.of(context)!.adminFilterEventType,
                       labelStyle: TextStyle(
                           color: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.7)),
+                              ?.withValues(alpha: 0.7)),
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                     ),
-                    items: const [
+                    items: [
                       DropdownMenuItem(
                         value: 'all',
-                        child: Text('Todos'),
+                        child: Text(AppLocalizations.of(context)!.adminFilterAll),
                       ),
                       DropdownMenuItem(
                         value: 'online',
-                        child: Text('Online'),
+                        child: Text(AppLocalizations.of(context)!.adminFilterOnline),
                       ),
                       DropdownMenuItem(
                         value: 'on_site',
-                        child: Text('Presencial'),
+                        child: Text(AppLocalizations.of(context)!.adminFilterOnSite),
                       ),
                     ],
                     onChanged: (value) {
@@ -256,19 +258,19 @@ class _CompetitionsManagementScreenState
                     style: TextStyle(
                         color: Theme.of(context).textTheme.bodyLarge?.color),
                     decoration: InputDecoration(
-                      hintText: 'Buscar por título...',
+                      hintText: AppLocalizations.of(context)!.adminSearchHint,
                       hintStyle: TextStyle(
                           color: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.5)),
+                              ?.withValues(alpha: 0.5)),
                       prefixIcon: Icon(Icons.search,
                           color: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.color
-                              ?.withOpacity(0.5)),
+                              ?.withValues(alpha: 0.5)),
                       filled: true,
                       fillColor: Theme.of(context).cardTheme.color,
                       contentPadding: const EdgeInsets.symmetric(
@@ -280,7 +282,7 @@ class _CompetitionsManagementScreenState
                                       .textTheme
                                       .bodyMedium
                                       ?.color
-                                      ?.withOpacity(0.5)),
+                                      ?.withValues(alpha: 0.5)),
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() => _searchQuery = '');
@@ -308,16 +310,16 @@ class _CompetitionsManagementScreenState
                                     .textTheme
                                     .bodyMedium
                                     ?.color
-                                    ?.withOpacity(0.3)),
+                                    ?.withValues(alpha: 0.3)),
                             const SizedBox(height: 16),
                             Text(
-                              "No hay competencias con esos filtros",
+                              AppLocalizations.of(context)!.adminNoCompetitionsFound,
                               style: TextStyle(
                                   color: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
                                       ?.color
-                                      ?.withOpacity(0.7),
+                                      ?.withValues(alpha: 0.7),
                                   fontSize: 18),
                             ),
                           ],
@@ -340,7 +342,7 @@ class _CompetitionsManagementScreenState
                                 ListTile(
                                   contentPadding: const EdgeInsets.all(20),
                                   leading: Hero(
-                                    tag: 'event_${event.id}_${index}',
+                                    tag: 'event_${event.id}_$index',
                                     child: Container(
                                       width: 60,
                                       height: 60,
@@ -354,7 +356,7 @@ class _CompetitionsManagementScreenState
                                               )
                                             : null,
                                         color: AppTheme.lGoldAction
-                                            .withOpacity(0.12),
+                                            .withValues(alpha: 0.12),
                                       ),
                                       child: event.imageUrl.isEmpty
                                           ? const Icon(
@@ -364,7 +366,9 @@ class _CompetitionsManagementScreenState
                                     ),
                                   ),
                                   title: Text(
-                                    event.title,
+                                    event.getLocalizedTitle(
+                                        Localizations.localeOf(context)
+                                            .languageCode),
                                     style: TextStyle(
                                       color: Theme.of(context)
                                           .textTheme
@@ -390,18 +394,17 @@ class _CompetitionsManagementScreenState
                                                     .textTheme
                                                     .bodyMedium
                                                     ?.color
-                                                    ?.withOpacity(0.6)),
+                                                    ?.withValues(alpha: 0.6)),
                                             const SizedBox(width: 4),
                                             Expanded(
                                               child: Text(
-                                                event.locationName ??
-                                                    'Sin ubicación',
+                                                event.locationName,
                                                   style: TextStyle(
                                                       color: Theme.of(context)
                                                           .textTheme
                                                           .bodyMedium
                                                           ?.color
-                                                          ?.withOpacity(0.6)),
+                                                          ?.withValues(alpha: 0.6)),
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -424,7 +427,7 @@ class _CompetitionsManagementScreenState
                                                         .textTheme
                                                         .bodyMedium
                                                         ?.color
-                                                        ?.withOpacity(0.6)),
+                                                        ?.withValues(alpha: 0.6)),
                                                 const SizedBox(width: 4),
                                                 Text(
                                                   event.date
@@ -435,22 +438,20 @@ class _CompetitionsManagementScreenState
                                                           .textTheme
                                                           .bodyMedium
                                                           ?.color
-                                                          ?.withOpacity(0.6)),
+                                                          ?.withValues(alpha: 0.6)),
                                                 ),
                                               ],
                                             ),
-                                            if (event.latitude != null &&
-                                                event.longitude != null)
-                                              Text(
-                                                '(${event.latitude.toStringAsFixed(4)}, ${event.longitude.toStringAsFixed(4)})',
-                                                  style: TextStyle(
-                                                      color: Theme.of(context)
-                                                          .textTheme
-                                                          .bodyMedium
-                                                          ?.color
-                                                          ?.withOpacity(0.4),
-                                                      fontSize: 12),
-                                              ),
+                                            Text(
+                                              '(${event.latitude.toStringAsFixed(4)}, ${event.longitude.toStringAsFixed(4)})',
+                                                style: TextStyle(
+                                                    color: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyMedium
+                                                        ?.color
+                                                        ?.withValues(alpha: 0.4),
+                                                    fontSize: 12),
+                                            ),
                                           ],
                                         ),
                                       ],
@@ -460,7 +461,7 @@ class _CompetitionsManagementScreenState
                                     icon: const Icon(Icons.delete_outline,
                                         color: Colors.redAccent),
                                     onPressed: () => _deleteEvent(event),
-                                    tooltip: "Eliminar Evento",
+                                    tooltip: AppLocalizations.of(context)!.adminDeleteEventConfirmTitle,
                                   ),
                                 ),
                                 Container(
@@ -471,7 +472,7 @@ class _CompetitionsManagementScreenState
                                         .textTheme
                                         .bodyMedium
                                         ?.color
-                                        ?.withOpacity(0.04),
+                                        ?.withValues(alpha: 0.04),
                                     borderRadius: const BorderRadius.vertical(
                                         bottom: Radius.circular(16)),
                                   ),
@@ -494,13 +495,13 @@ class _CompetitionsManagementScreenState
                                     },
                                     icon:
                                         const Icon(Icons.visibility, size: 18),
-                                    label: const Text(
-                                        "Ver Detalles y Solicitudes"),
+                                    label: Text(
+                                        AppLocalizations.of(context)!.adminViewDetailsAndRequests),
                                     style: OutlinedButton.styleFrom(
                                       foregroundColor: AppTheme.lGoldAction,
                                       side: BorderSide(
                                           color: AppTheme.lGoldAction
-                                              .withOpacity(0.5),
+                                              .withValues(alpha: 0.5),
                                           width: 1),
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 12),
@@ -528,10 +529,10 @@ class _CompetitionsManagementScreenState
     final backgroundColor =
         isActive ? activeColor : Theme.of(context).cardTheme.color;
     final borderColor =
-        isActive ? activeColor : Theme.of(context).dividerColor.withOpacity(0.1);
+        isActive ? activeColor : Theme.of(context).dividerColor.withValues(alpha: 0.1);
     final labelColor = isActive
         ? textColor
-        : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7);
+        : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7);
     final fontWeight = isActive ? FontWeight.bold : FontWeight.normal;
 
     return GestureDetector(

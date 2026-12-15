@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'effect_timer.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ShieldActiveEffect extends StatelessWidget {
   final DateTime? expiresAt;
@@ -30,12 +30,12 @@ class ShieldActiveEffect extends StatelessWidget {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.cyan.withOpacity(0.35),
+                        color: Colors.cyan.withValues(alpha: 0.35),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.cyanAccent.withOpacity(0.5)),
+                        border: Border.all(color: Colors.cyanAccent.withValues(alpha: 0.5)),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.cyanAccent.withOpacity(0.1),
+                            color: Colors.cyanAccent.withValues(alpha: 0.1),
                             blurRadius: 10,
                             spreadRadius: 2,
                           )
@@ -51,9 +51,9 @@ class ShieldActiveEffect extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            'ESCUDO ACTIVO',
+                            AppLocalizations.of(context)!.shieldActive,
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.95),
+                              color: Colors.white.withValues(alpha: 0.95),
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.2,

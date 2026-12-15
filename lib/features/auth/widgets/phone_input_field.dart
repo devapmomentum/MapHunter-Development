@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../models/country_code.dart';
 import '../providers/profile_registration_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Campo de teléfono gamificado con selector de código de país.
 ///
@@ -11,6 +12,7 @@ import '../providers/profile_registration_provider.dart';
 class GamePhoneInputField extends StatelessWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
+  final bool showLabel;
 
   // --- Colores adaptables para encajar en cualquier UI de juego ---
   final Color backgroundColor;
@@ -26,6 +28,7 @@ class GamePhoneInputField extends StatelessWidget {
     super.key,
     required this.controller,
     this.validator,
+    this.showLabel = true,
     this.backgroundColor = const Color(0xFF2A2A2E),
     this.borderColor = const Color(0xFF3D3D4D),
     this.focusedBorderColor = const Color(0xFFFECB00), // Gold
@@ -51,7 +54,7 @@ class GamePhoneInputField extends StatelessWidget {
             height: 58,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: backgroundColor.withOpacity(0.8),
+              color: backgroundColor.withValues(alpha: 0.8),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: borderColor, width: 1.5),
             ),
@@ -93,7 +96,10 @@ class GamePhoneInputField extends StatelessWidget {
               LengthLimitingTextInputFormatter(selectedCode.maxLength),
             ],
             decoration: InputDecoration(
-              labelText: 'NÚMERO DE TELÉFONO',
+              labelText: showLabel
+                  ? AppLocalizations.of(context)!.phoneNumberLabel
+                  : null,
+              errorMaxLines: 2,
               labelStyle: TextStyle(
                 color: labelColor,
                 fontSize: 14,
@@ -103,7 +109,7 @@ class GamePhoneInputField extends StatelessWidget {
               hintStyle: TextStyle(color: hintColor, fontSize: 14),
               prefixIcon: Icon(Icons.phone_android_outlined, color: iconColor),
               filled: true,
-              fillColor: backgroundColor.withOpacity(0.8),
+              fillColor: backgroundColor.withValues(alpha: 0.8),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: borderColor, width: 1.5),
@@ -246,7 +252,7 @@ class _CountryCodePickerSheetState extends State<_CountryCodePickerSheet> {
         // Glow sutil en la parte superior
         boxShadow: [
           BoxShadow(
-            color: widget.focusedBorderColor.withOpacity(0.25),
+            color: widget.focusedBorderColor.withValues(alpha: 0.25),
             blurRadius: 30,
             spreadRadius: -5,
             offset: const Offset(0, -8),
@@ -274,7 +280,7 @@ class _CountryCodePickerSheetState extends State<_CountryCodePickerSheet> {
                 Icon(Icons.public, color: widget.focusedBorderColor, size: 22),
                 const SizedBox(width: 8),
                 Text(
-                  'SELECCIONA TU PAÍS',
+                  AppLocalizations.of(context)!.selectCountry,
                   style: TextStyle(
                     color: widget.textColor,
                     fontWeight: FontWeight.bold,
@@ -293,7 +299,7 @@ class _CountryCodePickerSheetState extends State<_CountryCodePickerSheet> {
               controller: _searchController,
               style: TextStyle(color: widget.textColor),
               decoration: InputDecoration(
-                hintText: 'Buscar país o código...',
+                hintText: AppLocalizations.of(context)!.searchCountry,
                 hintStyle: TextStyle(color: widget.hintColor),
                 prefixIcon:
                     Icon(Icons.search, color: widget.focusedBorderColor),
@@ -333,17 +339,17 @@ class _CountryCodePickerSheetState extends State<_CountryCodePickerSheet> {
                   color: Colors.transparent,
                   child: InkWell(
                     onTap: () => widget.onSelected(code),
-                    splashColor: widget.focusedBorderColor.withOpacity(0.15),
+                    splashColor: widget.focusedBorderColor.withValues(alpha: 0.15),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 14),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? widget.focusedBorderColor.withOpacity(0.1)
+                            ? widget.focusedBorderColor.withValues(alpha: 0.1)
                             : Colors.transparent,
                         border: Border(
                           bottom: BorderSide(
-                            color: widget.borderColor.withOpacity(0.3),
+                            color: widget.borderColor.withValues(alpha: 0.3),
                             width: 0.5,
                           ),
                         ),

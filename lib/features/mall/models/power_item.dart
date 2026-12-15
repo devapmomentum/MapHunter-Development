@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 
 enum PowerType {
   buff, // Beneficio propio (Escudo, Vida)
@@ -87,6 +88,58 @@ class PowerItem {
       durationMinutes: durationMinutes ?? this.durationMinutes,
       durationSeconds: durationSeconds ?? this.durationSeconds,
     );
+  }
+
+  String getLocalizedName(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) return name;
+
+    switch (id) {
+      case 'black_screen':
+        return l10n.powerBlackScreen;
+      case 'blur_screen':
+        return l10n.powerBlurScreen;
+      case 'extra_life':
+        return l10n.powerExtraLife;
+      case 'return':
+        return l10n.powerReturn;
+      case 'freeze':
+        return l10n.powerFreeze;
+      case 'shield':
+        return l10n.powerShield;
+      case 'life_steal':
+        return l10n.powerLifeSteal;
+      case 'invisibility':
+        return l10n.powerInvisibility;
+      default:
+        return name;
+    }
+  }
+
+  String getLocalizedDescription(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) return description;
+
+    switch (id) {
+      case 'black_screen':
+        return l10n.powerBlackScreenDesc;
+      case 'blur_screen':
+        return l10n.powerBlurScreenDesc;
+      case 'extra_life':
+        return l10n.powerExtraLifeDesc;
+      case 'return':
+        return l10n.powerReturnDesc;
+      case 'freeze':
+        return l10n.powerFreezeDesc;
+      case 'shield':
+        return l10n.powerShieldDesc;
+      case 'life_steal':
+        return l10n.powerLifeStealDesc;
+      case 'invisibility':
+        return l10n.powerInvisibilityDesc;
+      default:
+        return description;
+    }
   }
 
   // ESTA ES LA LISTA MAESTRA QUE DEBE COINCIDIR CON LA BASE DE DATOS

@@ -8,10 +8,9 @@ import '../../../auth/providers/player_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'game_over_overlay.dart';
-import '../race_track_widget.dart';
 import '../../utils/minigame_logic_helper.dart';
-import '../../../../shared/widgets/animated_cyber_background.dart';
 import '../../../mall/screens/mall_screen.dart';
 
 class FastNumberMinigame extends StatefulWidget {
@@ -46,7 +45,6 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
   late Timer _gameTimer;
   int _secondsRemaining = 45;
   bool _isGameOver = false;
-  String _statusMessage = "";
   Color _statusColor = Colors.white;
   bool _isError = false; // Added missing member
 
@@ -112,7 +110,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
 
   void _handleTimeOut() {
     _gameTimer.cancel();
-    _loseLife("¡Tiempo agotado!");
+    _loseLife(AppLocalizations.of(context)!.timeUp);
   }
 
   void _startPreparation() {
@@ -120,7 +118,6 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
     _preparationCountdown = 1; // Faster internal start
     _targetNumber = _generateRandomNumber(5);
     _currentInput = "";
-    _statusMessage = "";
 
     _stateTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) return;
@@ -171,7 +168,6 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
     setState(() {
       if (_currentInput.length < 5) {
         _currentInput += value;
-        _statusMessage = ""; // Clear error message when typing
         if (_currentInput.length == 5) {
           _checkInput();
         }
@@ -201,7 +197,6 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
       setState(() {
         _isError = true;
         _attemptsRemaining--;
-        _statusMessage = "CÓDIGO INCORRECTO";
         _statusColor = AppTheme.dangerRed;
         _currentInput = ""; // Clear input for next attempt
       });
@@ -216,7 +211,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
           }
         });
       } else {
-        _loseLife("Se agotaron los intentos.");
+        _loseLife(AppLocalizations.of(context)!.attemptsExhaustedReason);
       }
     }
   }
@@ -242,23 +237,17 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
       if (livesLeftCount <= 0) {
         setState(() => _isGameOver = true);
         _showOverlayState(
-          title: "ERROR CRÍTICO",
-          message: "$reason - Sin vidas.",
+          title: AppLocalizations.of(context)!.criticalError,
+          message: "$reason - ${AppLocalizations.of(context)!.outOfLivesMessage}",
         );
       } else {
         _showOverlayState(
-          title: "FALLO DE SINCRONÍA",
-          message: "$reason -1 Vida.",
+          title: AppLocalizations.of(context)!.syncFailure,
+          message: AppLocalizations.of(context)!.failedWithReason(reason),
           retry: true,
         );
       }
     }
-  }
-
-  void _handleGiveUp() {
-    _gameTimer.cancel();
-    _stateTimer?.cancel();
-    _loseLife("Abandono.");
   }
 
   void _showOverlayState(
@@ -277,8 +266,8 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
 
   @override
   Widget build(BuildContext context) {
-    final gameProvider = Provider.of<GameProvider>(context);
-    final player = context.watch<PlayerProvider>().currentPlayer;
+    context.watch<GameProvider>();
+    context.watch<PlayerProvider>();
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -297,7 +286,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                 child: Column(
                   children: [
                     SizedBox(height: (isSmall || isWide) ? 2 : 10),
-                    const Text("CAPTURA EL NÚMERO",
+                    Text(AppLocalizations.of(context)!.captureTheNumber,
                         style: TextStyle(
                             color: AppTheme.accentGold,
                             fontSize: 18,
@@ -314,7 +303,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text("ESTADO:",
+                          Text(AppLocalizations.of(context)!.stateLabel,
                               style: TextStyle(
                                   color: Colors.white54,
                                   fontSize: 10,
@@ -322,10 +311,10 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                                   decoration: TextDecoration.none)),
                           Text(
                               _state == GameState.showing
-                                  ? "¡ATENTO AL NÚMERO!"
+                                  ? AppLocalizations.of(context)!.watchTheNumber
                                   : _state == GameState.inputting
-                                      ? "INGRESA EL NÚMERO"
-                                      : "PREPARANDO...",
+                                      ? AppLocalizations.of(context)!.enterTheNumber
+                                      : AppLocalizations.of(context)!.preparingLabel,
                               style: TextStyle(
                                   color: _statusColor,
                                   fontSize: (isSmall || isWide) ? 11 : 13,
@@ -333,7 +322,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                                   decoration: TextDecoration.none)),
                         ],
                       ),
-                      _buildStatusPill(Icons.speed, "CAPTURA VELOZ"),
+                      _buildStatusPill(Icons.speed, AppLocalizations.of(context)!.fastCaptureLabel),
                     ],
                   ),
                 ),
@@ -346,7 +335,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 20),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.02),
+                      color: Colors.white.withValues(alpha: 0.02),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: Colors.white10),
                     ),
@@ -357,7 +346,7 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                               child: Text(
                                   _state == GameState.inputting ? "???" : "",
                                   style: TextStyle(
-                                      color: Colors.white.withOpacity(0.05),
+                                      color: Colors.white.withValues(alpha: 0.05),
                                       fontSize: (isSmall || isWide) ? 40 : 80,
                                       fontWeight: FontWeight.bold,
                                       decoration: TextDecoration.none))),
@@ -396,10 +385,10 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                     padding: EdgeInsets.symmetric(
                         horizontal: 30, vertical: (isSmall || isWide) ? 4 : 12),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.4),
+                      color: Colors.black.withValues(alpha: 0.4),
                       borderRadius:
                           const BorderRadius.vertical(top: Radius.circular(30)),
-                      border: Border.all(color: Colors.white.withOpacity(0.1)),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                     ),
                     child: Center(
                       child: ConstrainedBox(
@@ -452,15 +441,18 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
                                 ),
                                 itemCount: 12,
                                 itemBuilder: (context, index) {
-                                  if (index == 9)
+                                  if (index == 9) {
                                     return _buildKey(
                                         "C", Colors.white38, _clearInput, isSmall);
-                                  if (index == 10)
+                                  }
+                                  if (index == 10) {
                                     return _buildKey("0", Colors.white,
                                         () => _handleKeyPress("0"), isSmall);
-                                  if (index == 11)
+                                  }
+                                  if (index == 11) {
                                     return _buildKey("OK", AppTheme.successGreen,
                                         _submitInput, isSmall);
+                                  }
 
                                   String key = (index + 1).toString();
                                   return _buildKey(key, Colors.white,
@@ -508,9 +500,9 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: AppTheme.accentGold.withOpacity(0.1),
+        color: AppTheme.accentGold.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -536,12 +528,12 @@ class _FastNumberMinigameState extends State<FastNumberMinigame>
       },
       child: Container(
         decoration: BoxDecoration(
-          color: color.withOpacity(0.2),
+          color: color.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: color.withOpacity(0.5), width: 1.5),
+          border: Border.all(color: color.withValues(alpha: 0.5), width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),

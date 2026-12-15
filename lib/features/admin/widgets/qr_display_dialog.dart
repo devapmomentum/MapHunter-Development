@@ -5,6 +5,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 
 class QRDisplayDialog extends StatelessWidget {
   final String data;
@@ -24,7 +25,6 @@ class QRDisplayDialog extends StatelessWidget {
     final doc = pw.Document();
 
     // Load Unicode-compatible fonts (supports Spanish accented characters)
-    final fontRegular = await PdfGoogleFonts.nunitoRegular();
     final fontBold = await PdfGoogleFonts.nunitoBold();
     final fontItalic = await PdfGoogleFonts.nunitoItalic();
 
@@ -98,10 +98,10 @@ class QRDisplayDialog extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppTheme.lSurface1,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppTheme.lGoldAction.withOpacity(0.3)),
+          border: Border.all(color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.08),
+              color: Colors.black.withValues(alpha: 0.08),
               blurRadius: 30,
               offset: const Offset(0, 10),
             ),
@@ -139,7 +139,7 @@ class QRDisplayDialog extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.03),
+                      color: Colors.black.withValues(alpha: 0.03),
                       blurRadius: 10,
                       spreadRadius: 2,
                     ),
@@ -150,7 +150,6 @@ class QRDisplayDialog extends StatelessWidget {
                   version: QrVersions.auto,
                   size: 200.0,
                   backgroundColor: Colors.white,
-                  foregroundColor: Colors.black,
                 ),
               ),
               const SizedBox(height: 24),
@@ -159,7 +158,7 @@ class QRDisplayDialog extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppTheme.lSurface0,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.black.withOpacity(0.05)),
+                  border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
                 ),
                 child: SelectableText(
                   label,
@@ -176,7 +175,7 @@ class QRDisplayDialog extends StatelessWidget {
               if (hint != null && hint!.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text(
-                  "Pista: $hint",
+                  AppLocalizations.of(context)!.admQrHintLabel(hint!),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.black54,
@@ -186,9 +185,9 @@ class QRDisplayDialog extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 12),
-              const Text(
-                "Escanea este código para acceder",
-                style: TextStyle(color: Colors.black38, fontSize: 13),
+              Text(
+                AppLocalizations.of(context)!.admQrScanToAccess,
+                style: const TextStyle(color: Colors.black38, fontSize: 13),
               ),
               const SizedBox(height: 24),
               Row(
@@ -205,9 +204,9 @@ class QRDisplayDialog extends StatelessWidget {
                         side: const BorderSide(color: Colors.black12),
                       ),
                       icon: const Icon(Icons.print, size: 20),
-                      label: const Text(
-                        "IMPRIMIR",
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      label: Text(
+                        AppLocalizations.of(context)!.admPrintButton,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -225,9 +224,9 @@ class QRDisplayDialog extends StatelessWidget {
                         ),
                       ),
                       icon: const Icon(Icons.download, size: 20),
-                      label: const Text(
-                        "GUARDAR",
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      label: Text(
+                        AppLocalizations.of(context)!.admSaveButton,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -247,9 +246,9 @@ class QRDisplayDialog extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: const Text(
-                    "LISTO",
-                    style: TextStyle(fontWeight: FontWeight.w900),
+                  child: Text(
+                    AppLocalizations.of(context)!.admDoneButton,
+                    style: const TextStyle(fontWeight: FontWeight.w900),
                   ),
                 ),
               ),

@@ -2,8 +2,8 @@ import 'package:latlong2/latlong.dart';
 
 class GameEvent {
   final String id;
-  final String title;
-  final String description; // Esta sería la "pista para solucionar el puzzle"
+  final dynamic title; // String or Map<String, dynamic>
+  final dynamic description; // String or Map<String, dynamic>
   final String locationName;
   final double latitude;
   final double longitude;
@@ -28,6 +28,18 @@ class GameEvent {
   final bool sponsorsSelective; // Only selected sponsors for this event
   final Map<String, int> storePrices; // NEW: Custom prices for this event
   final bool isAutomated; // TRUE = created by automation, auto-starts without admin
+
+  // --- MODO COMPETENCIA PRIVADA ---
+  final bool isPrivate; // TRUE = torneo cerrado, oculto de feeds globales
+  final int? selectedCluesCount; // Pistas elegidas por el creador
+  final List<String>
+      allowedMinigames; // PuzzleType.dbValue habilitados (resto con candado)
+
+  /// Modo de tienda para competencias privadas: 'online' | 'presencial'.
+  /// - 'online'     => se entra a la tienda directo (sin QR), como evento online.
+  /// - 'presencial' => se entra a la tienda escaneando el QR de tienda físico.
+  /// NULL para eventos públicos (siguen el modo del selector de modo).
+  final String? storeMode;
 
   GameEvent({
     required this.id,
@@ -56,7 +68,19 @@ class GameEvent {
     this.sponsorsSelective = false,
     this.storePrices = const {}, // NEW
     this.isAutomated = false,
+    this.isPrivate = false,
+    this.selectedCluesCount,
+    this.allowedMinigames = const ['slidingPuzzle', 'ticTacToe', 'emojiMovie'],
+    this.storeMode,
   });
+
+  /// Indica si un minijuego (por su PuzzleType.dbValue) está permitido en este
+  /// evento. Para eventos públicos/no privados todos están permitidos.
+  bool isMinigameAllowed(String puzzleDbValue) {
+    if (!isPrivate) return true;
+    if (allowedMinigames.isEmpty) return true;
+    return allowedMinigames.contains(puzzleDbValue);
+  }
 
   LatLng get location => LatLng(latitude, longitude);
 
@@ -64,11 +88,25 @@ class GameEvent {
   bool get isActive => status == 'active';
   bool get isPending => status == 'pending';
 
+  String getLocalizedTitle(String locale) {
+    if (title is Map) {
+      return title[locale] ?? title['es'] ?? title['en'] ?? '';
+    }
+    return title.toString();
+  }
+
+  String getLocalizedDescription(String locale) {
+    if (description is Map) {
+      return description[locale] ?? description['es'] ?? description['en'] ?? '';
+    }
+    return description.toString();
+  }
+
   factory GameEvent.fromJson(Map<String, dynamic> json) {
     return GameEvent(
       id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
+      title: json['title'],
+      description: json['description'],
       locationName: json['location_name'] ?? '',
       latitude: (json['latitude'] is num)
           ? (json['latitude'] as num).toDouble()
@@ -103,7 +141,18 @@ class GameEvent {
           ) ??
           {}, // NEW
       isAutomated: (json['is_automated'] as bool?) ?? false,
+      isPrivate: (json['is_private'] as bool?) ?? false,
+      selectedCluesCount: (json['selected_clues_count'] as num?)?.toInt(),
+      allowedMinigames: _parseAllowedMinigames(json['allowed_minigames']),
+      storeMode: json['store_mode'] as String?,
     );
+  }
+
+  static List<String> _parseAllowedMinigames(dynamic raw) {
+    if (raw is List) {
+      return raw.map((e) => e.toString()).toList();
+    }
+    return const ['slidingPuzzle', 'ticTacToe', 'emojiMovie'];
   }
 
   Map<String, dynamic> toJson() {
@@ -133,13 +182,17 @@ class GameEvent {
       'sponsors_selective': sponsorsSelective,
       'store_prices': storePrices, // NEW
       'is_automated': isAutomated,
+      'is_private': isPrivate,
+      'selected_clues_count': selectedCluesCount,
+      'allowed_minigames': allowedMinigames,
+      'store_mode': storeMode,
     };
   }
 
   GameEvent copyWith({
     String? id,
-    String? title,
-    String? description,
+    dynamic title,
+    dynamic description,
     String? locationName,
     double? latitude,
     double? longitude,
@@ -163,6 +216,10 @@ class GameEvent {
     Map<String, int>? storePrices,
     bool? isAutomated,
     bool? sponsorsSelective,
+    bool? isPrivate,
+    int? selectedCluesCount,
+    List<String>? allowedMinigames,
+    String? storeMode,
   }) {
     return GameEvent(
       id: id ?? this.id,
@@ -191,6 +248,10 @@ class GameEvent {
       sponsorsSelective: sponsorsSelective ?? this.sponsorsSelective,
       storePrices: storePrices ?? this.storePrices,
       isAutomated: isAutomated ?? this.isAutomated,
+      isPrivate: isPrivate ?? this.isPrivate,
+      selectedCluesCount: selectedCluesCount ?? this.selectedCluesCount,
+      allowedMinigames: allowedMinigames ?? this.allowedMinigames,
+      storeMode: storeMode ?? this.storeMode,
     );
   }
 }

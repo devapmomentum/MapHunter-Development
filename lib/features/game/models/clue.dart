@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 enum ClueType {
   qrScan,
@@ -70,9 +69,6 @@ enum PuzzleType {
       case PuzzleType.drinkMixer:
       case PuzzleType.findDifference:
         return MinigameDifficulty.hard;
-
-      default:
-        return MinigameDifficulty.medium;
     }
   }
 
@@ -90,51 +86,51 @@ enum PuzzleType {
   String get label {
     switch (this) {
       case PuzzleType.ticTacToe:
-        return '❌⭕ La Vieja (Tic Tac Toe)';
+        return '❌⭕ Tic Tac Toe';
       case PuzzleType.hangman:
-        return '🔤 El Ahorcado';
+        return '🔤 Hangman';
       case PuzzleType.slidingPuzzle:
-        return '🧩 Rompecabezas (Sliding)';
+        return '🧩 Sliding Puzzle';
       case PuzzleType.tetris:
         return '🧱 Tetris';
       case PuzzleType.findDifference:
-        return '🔎 Encuentra la Diferencia';
+        return '🔎 Find the Difference';
       case PuzzleType.flags:
-        return '🏳️ Banderas (Quiz)';
+        return '🏳️ Flags (Quiz)';
       case PuzzleType.minesweeper:
-        return '💣 Buscaminas';
+        return '💣 Minesweeper';
       case PuzzleType.snake:
-        return '🐍 Snake (Culebrita)';
+        return '🐍 Snake';
       case PuzzleType.blockFill:
-        return '🟦 Rellenar Bloques';
+        return '🟦 Block Fill';
       case PuzzleType.emojiMovie:
-        return '🎬 Adivina Película';
+        return '🎬 Guess the Movie';
       case PuzzleType.virusTap:
         return '🦠 Virus Tap (Whack-a-Mole)';
       case PuzzleType.droneDodge:
-        return '🚁 Drone Esquiva';
+        return '🚁 Drone Dodge';
       case PuzzleType.holographicPanels:
-        return '🔢 Paneles Holográficos';
+        return '🔢 Holographic Panels';
       case PuzzleType.missingOperator:
-        return '➕ Operador Perdido';
+        return '➕ Missing Operator';
       case PuzzleType.primeNetwork:
-        return '🕸️ Red de Primos';
+        return '🕸️ Prime Network';
       case PuzzleType.percentageCalculation:
-        return '💯 Porcentajes';
+        return '💯 Percentages';
       case PuzzleType.chronologicalOrder:
-        return '📅 Orden Cronológico';
+        return '📅 Chronological Order';
       case PuzzleType.capitalCities:
-        return '🌍 Capitales';
+        return '🌍 Capital Cities';
       case PuzzleType.trueFalse:
-        return '✅❌ Verdadero o Falso';
+        return '✅❌ True or False';
       case PuzzleType.memorySequence:
-        return '🧠 Secuencia de Memoria (Simon)';
+        return '🧠 Memory Sequence (Simon)';
       case PuzzleType.drinkMixer:
-        return '🍹 Cócteles de Neón (Mixer)';
+        return '🍹 Neon Cocktails (Mixer)';
       case PuzzleType.fastNumber:
-        return '⚡ Número Veloz';
+        return '⚡ Fast Number';
       case PuzzleType.bagShuffle:
-        return '🛍️ El Trile (Bolsas)';
+        return '🛍️ Bag Shuffle';
     }
   }
 
@@ -171,51 +167,51 @@ enum PuzzleType {
   String get defaultQuestion {
     switch (this) {
       case PuzzleType.ticTacToe:
-        return 'Gana una partida contra la IA';
+        return 'Win a game against the AI';
       case PuzzleType.slidingPuzzle:
-        return 'Ordena la imagen correctamente';
+        return 'Arrange the image correctly';
       case PuzzleType.hangman:
-        return 'Pista sobre la palabra...';
+        return 'Hint about the word...';
       case PuzzleType.tetris:
-        return 'Alcanza el puntaje objetivo';
+        return 'Reach the target score';
       case PuzzleType.findDifference:
-        return 'Encuentra el icono diferente';
+        return 'Find the different icon';
       case PuzzleType.flags:
-        return 'Adivina 5 banderas correctamente';
+        return 'Guess 5 flags correctly';
       case PuzzleType.minesweeper:
-        return 'Descubre todas las casillas seguras';
+        return 'Uncover all safe cells';
       case PuzzleType.snake:
-        return 'Come 15 manzanas sin chocar';
+        return 'Eat 15 apples without crashing';
       case PuzzleType.blockFill:
-        return 'Rellena todo el camino';
+        return 'Fill the entire path';
       case PuzzleType.memorySequence:
-        return 'Repite la secuencia de colores correctamente';
+        return 'Repeat the color sequence correctly';
       case PuzzleType.drinkMixer:
-        return 'Mezcla los colores para igualar el cóctel';
+        return 'Mix the colors to match the cocktail';
       case PuzzleType.fastNumber:
-        return 'Escribe el número de 5 cifras que aparecerá brevemente';
+        return 'Write the 5-digit number that will briefly appear';
       case PuzzleType.bagShuffle:
-        return 'Sigue la bolsa que contiene el color solicitado';
+        return 'Follow the bag containing the requested color';
       case PuzzleType.emojiMovie:
-        return 'Adivina la película con los emojis';
+        return 'Guess the movie from the emojis';
       case PuzzleType.virusTap:
-        return 'Elimina 15 virus antes de que acabe el tiempo';
+        return 'Eliminate 15 viruses before time runs out';
       case PuzzleType.droneDodge:
-        return 'Sobrevive 30 segundos esquivando los obstáculos';
+        return 'Survive 30 seconds dodging obstacles';
       case PuzzleType.holographicPanels:
-        return 'Selecciona la ecuación con el resultado mayor.';
+        return 'Select the equation with the greatest result.';
       case PuzzleType.missingOperator:
-        return 'Encuentra el operador que falta.';
+        return 'Find the missing operator.';
       case PuzzleType.primeNetwork:
-        return 'Toca solo los números primos.';
+        return 'Tap only the prime numbers.';
       case PuzzleType.percentageCalculation:
-        return 'Calcula el porcentaje correcto.';
+        return 'Calculate the correct percentage.';
       case PuzzleType.chronologicalOrder:
-        return 'Ordena los eventos cronológicamente.';
+        return 'Sort the events in chronological order.';
       case PuzzleType.capitalCities:
-        return 'Selecciona la capital correcta.';
+        return 'Select the correct capital.';
       case PuzzleType.trueFalse:
-        return 'Responde correctamente 5 afirmaciones.';
+        return 'Answer 5 statements correctly.';
     }
   }
 }
@@ -223,8 +219,8 @@ enum PuzzleType {
 /// Base abstract class for all clues
 abstract class Clue {
   final String id;
-  final String title;
-  final String description; // DEPRECATED: Ya no se usa como pista. Se mantiene por compatibilidad DB.
+  final dynamic title; // String or Map<String, dynamic>
+  final dynamic description; // String or Map<String, dynamic>
   final String hint;
   final ClueType type;
   final int xpReward;
@@ -272,7 +268,10 @@ abstract class Clue {
   factory Clue.mock(PuzzleType type) {
     return PhysicalClue(
       id: 'practice_${type.name}',
-      title: 'ZONA DE ENTRENAMIENTO',
+      title: {
+        'es': 'ZONA DE ENTRENAMIENTO',
+        'en': 'PRACTICE ZONE',
+      },
       hint: 'Practica este minijuego para dominar el evento.',
       type: ClueType.minigame,
       xpReward: 0,
@@ -280,6 +279,37 @@ abstract class Clue {
       isLocked: false,
       puzzleType: type,
     );
+  }
+
+  String getLocalizedTitle(String locale) {
+    if (title is Map) {
+      return title[locale] ?? title['es'] ?? title['en'] ?? '';
+    }
+    String str = title.toString();
+    if (locale == 'en') {
+      if (str.startsWith('Minijuego')) {
+        return str.replaceFirst('Minijuego', 'Mission');
+      }
+      if (str.contains('Competencia Online')) {
+        return str.replaceFirst('Competencia Online', 'Online Competition');
+      }
+      if (str == 'Nivel') return 'Level';
+      if (str == 'Progreso') return 'Progress';
+      // Profesiones / Ranks
+      if (str == 'Novato' || str == 'Novice') return 'Novice';
+      if (str == 'Guerrero' || str == 'Warrior') return 'Warrior';
+      if (str == 'Velocista' || str == 'Speedrunner') return 'Speedrunner';
+      if (str == 'Estratega' || str == 'Strategist') return 'Strategist';
+      if (str == 'Equilibrado' || str == 'Balanced') return 'Balanced';
+    }
+    return str;
+  }
+
+  String getLocalizedDescription(String locale) {
+    if (description is Map) {
+      return description[locale] ?? description['es'] ?? description['en'] ?? '';
+    }
+    return description.toString();
   }
 
   /// Abstract getters
@@ -362,13 +392,13 @@ class PhysicalClue extends Clue {
   String get typeName {
     switch (type) {
       case ClueType.qrScan:
-        return 'Escanear QR';
+        return 'Scan QR';
       case ClueType.geolocation:
-        return 'Ubicación';
+        return 'Location';
       case ClueType.npcInteraction:
-        return 'Tiendita';
+        return 'Merchant';
       default:
-        return 'Física';
+        return 'Physical';
     }
   }
 
@@ -439,7 +469,7 @@ class OnlineClue extends Clue {
   }
 
   @override
-  String get typeName => 'Minijuego';
+  String get typeName => 'Mission';
 
   @override
   String get typeIcon => '🎮';

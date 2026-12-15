@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 class TimeStampAnimation extends StatefulWidget {
   final int index;
@@ -28,47 +28,47 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
 
   final List<TimeStampData> _stamps = [
     TimeStampData(
-      title: 'Trébol Dorado 1',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('1'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 2',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('2'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 3',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('3'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 4',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('4'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 5',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('5'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 6',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('6'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 7',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('7'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 8',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('8'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
     TimeStampData(
-      title: 'Trébol Dorado 9',
+      titleBuilder: (context) => AppLocalizations.of(context)!.goldenClover('9'),
       icon: Icons.eco,
       gradient: [const Color(0xFFFFD700), const Color(0xfff5c71a)],
     ),
@@ -170,7 +170,7 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: stamp.gradient[0].withOpacity(0.4 * _mainController.value),
+                        color: stamp.gradient[0].withValues(alpha: 0.4 * _mainController.value),
                         blurRadius: 40,
                         spreadRadius: 10,
                       ),
@@ -204,7 +204,7 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
                     border: Border.all(color: Colors.white, width: 3),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.3),
+                        color: Colors.black.withValues(alpha: 0.3),
                         blurRadius: 10,
                         offset: const Offset(0, 5),
                       ),
@@ -224,7 +224,7 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
                 colors: stamp.gradient,
               ).createShader(bounds),
               child: Text(
-                stamp.title,
+                stamp.titleBuilder(context),
                 style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
@@ -233,9 +233,9 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
                 ),
               ),
             ),
-            const Text(
-              "TRÉBOL OBTENIDO",
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.cloverObtained,
+              style: const TextStyle(
                 fontSize: 12,
                 color: Colors.white70,
                 letterSpacing: 4,
@@ -254,9 +254,9 @@ class _TimeStampAnimationState extends State<TimeStampAnimation>
                   side: const BorderSide(color: Colors.white10),
                 ),
               ),
-              child: const Text(
-                "SALTAR",
-                style: TextStyle(letterSpacing: 2, fontSize: 10, fontWeight: FontWeight.bold),
+              child: Text(
+                AppLocalizations.of(context)!.skipLabel,
+                style: const TextStyle(letterSpacing: 2, fontSize: 10, fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -299,12 +299,12 @@ class RingPainter extends CustomPainter {
 }
 
 class TimeStampData {
-  final String title;
+  final String Function(BuildContext) titleBuilder;
   final IconData icon;
   final List<Color> gradient;
 
   TimeStampData({
-    required this.title,
+    required this.titleBuilder,
     required this.icon,
     required this.gradient,
   });

@@ -20,13 +20,13 @@ class SpectatorParticipantsList extends StatelessWidget {
             Icon(
               Icons.people_outline,
               size: 48,
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withValues(alpha: 0.2),
             ),
             const SizedBox(height: 16),
             Text(
               'Esperando corredores...',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 16,
               ),
             ),
@@ -65,17 +65,17 @@ class SpectatorParticipantsList extends StatelessWidget {
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                   ),
                 ),
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   leading: CircleAvatar(
                     radius: 24,
-                    backgroundColor: AppTheme.primaryPurple.withOpacity(0.3),
+                    backgroundColor: AppTheme.primaryPurple.withValues(alpha: 0.3),
                     backgroundImage: player.avatarUrl.isNotEmpty
                         ? NetworkImage(player.avatarUrl)
                         : null,
@@ -104,7 +104,7 @@ class SpectatorParticipantsList extends StatelessWidget {
                       Text(
                         'Nivel ${player.level}',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 13,
                         ),
                       ),
@@ -114,7 +114,7 @@ class SpectatorParticipantsList extends StatelessWidget {
                       Text(
                         '${player.totalXP} XP',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 13,
                         ),
                       ),

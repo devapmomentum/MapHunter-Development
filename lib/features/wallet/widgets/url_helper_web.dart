@@ -1,5 +1,4 @@
-// ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
+import 'dart:js_interop';
 
 /// Opens [url] in a new browser tab using a direct synchronous JS call.
 ///
@@ -10,5 +9,8 @@ import 'dart:html' as html;
 /// - Calling window.open() here directly, with no awaits before it, ensures
 ///   it runs synchronously within the user's tap gesture → Safari allows it.
 void openUrlInNewTab(String url) {
-  html.window.open(url, '_blank');
+  _openWindow(url, '_blank');
 }
+
+@JS('window.open')
+external JSAny? _openWindow(String url, String target);

@@ -36,10 +36,10 @@ class LeaderboardCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: accentColor.withOpacity(0.05),
+        color: accentColor.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: accentColor.withOpacity(0.2),
+          color: accentColor.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -50,10 +50,10 @@ class LeaderboardCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF150826).withOpacity(0.7),
+              color: const Color(0xFF150826).withValues(alpha: 0.7),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: accentColor.withOpacity(0.6),
+                color: accentColor.withValues(alpha: 0.6),
                 width: 2,
               ),
             ),
@@ -133,7 +133,7 @@ class LeaderboardCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        player.localizedProfession,
+                        player.getLocalizedProfession(context),
                         style: const TextStyle(
                           fontSize: 12,
                           color: Colors.white70,
@@ -150,7 +150,7 @@ class LeaderboardCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppTheme.primaryPurple.withOpacity(0.2),
+                        color: AppTheme.primaryPurple.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -175,7 +175,7 @@ class LeaderboardCard extends StatelessWidget {
                                shape: BoxShape.circle,
                                gradient: LinearGradient(colors: _getStampGradient(index)),
                                boxShadow: [
-                                  BoxShadow(color: _getStampGradient(index)[0].withOpacity(0.5), blurRadius: 4)
+                                  BoxShadow(color: _getStampGradient(index)[0].withValues(alpha: 0.5), blurRadius: 4)
                                ]
                              ),
                          );

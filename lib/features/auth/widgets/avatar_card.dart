@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_theme.dart';
 
 class AvatarCard extends StatelessWidget {
   final String avatarId;
@@ -35,10 +34,10 @@ class AvatarCard extends StatelessWidget {
       width: 290,
       height: 440,
       decoration: BoxDecoration(
-        color: cardBg.withOpacity(0.95),
+        color: cardBg.withValues(alpha: 0.95),
         borderRadius: BorderRadius.circular(28),
         border: Border.all(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
           width: 0.8,
         ),
       ),
@@ -67,7 +66,7 @@ class AvatarCard extends StatelessWidget {
                     height: 4,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [primaryAccent.withOpacity(0.3), secondaryAccent],
+                        colors: [primaryAccent.withValues(alpha: 0.3), secondaryAccent],
                       ),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -136,7 +135,7 @@ class AvatarCard extends StatelessWidget {
                           description,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.6),
+                            color: Colors.white.withValues(alpha: 0.6),
                             fontSize: 14,
                             height: 1.5,
                             fontWeight: FontWeight.w400,
@@ -164,7 +163,7 @@ class AvatarCard extends StatelessWidget {
                   height: 1.5,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [primaryAccent.withOpacity(0.4), secondaryAccent.withOpacity(0.4)],
+                      colors: [primaryAccent.withValues(alpha: 0.4), secondaryAccent.withValues(alpha: 0.4)],
                     ),
                     borderRadius: BorderRadius.circular(1),
                   ),
@@ -185,7 +184,7 @@ class AvatarCard extends StatelessWidget {
                   height: 8,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: highlightColor.withOpacity(0.8), width: 1.5),
+                    border: Border.all(color: highlightColor.withValues(alpha: 0.8), width: 1.5),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -197,7 +196,7 @@ class AvatarCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.black38,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: highlightColor.withOpacity(0.3), width: 1.5),
+                    border: Border.all(color: highlightColor.withValues(alpha: 0.3), width: 1.5),
                   ),
                   child: Align(
                     alignment: Alignment.center,
@@ -221,7 +220,7 @@ class AvatarCard extends StatelessWidget {
                   height: 8,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: highlightColor.withOpacity(0.6), width: 1.5),
+                    border: Border.all(color: highlightColor.withValues(alpha: 0.6), width: 1.5),
                   ),
                 ),
               ],
@@ -244,7 +243,7 @@ class AvatarCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: RadialGradient(
                         colors: [
-                          secondaryAccent.withOpacity(0.35),
+                          secondaryAccent.withValues(alpha: 0.35),
                           Colors.transparent,
                         ],
                         radius: 0.8,
@@ -258,8 +257,8 @@ class AvatarCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          secondaryAccent.withOpacity(0.05),
-                          primaryAccent.withOpacity(0.7),
+                          secondaryAccent.withValues(alpha: 0.05),
+                          primaryAccent.withValues(alpha: 0.7),
                         ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,

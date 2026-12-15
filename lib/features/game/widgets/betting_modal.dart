@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
 import '../providers/game_provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../services/betting_service.dart';
-import '../../../shared/models/player.dart';
 import '../../../shared/widgets/coin_image.dart';
 
 class BettingModal extends StatefulWidget {
@@ -23,7 +23,7 @@ class BettingModal extends StatefulWidget {
 class _BettingModalState extends State<BettingModal> {
   late BettingService _bettingService;
   List<String> _myBetRacerIds = [];
-  Set<String> _selectedRacerIds = {};
+  final Set<String> _selectedRacerIds = {};
   int _ticketPrice = 100; // Default fallback
   bool _isLoading = true;
   bool _isSubmitting = false;
@@ -92,7 +92,7 @@ class _BettingModalState extends State<BettingModal> {
     if (userClovers < totalCost) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('❌ Saldo insuficiente de tréboles para esta apuesta.'),
+          content: Text('❌ ${AppLocalizations.of(context)!.insufficientCloversForBet}'),
           backgroundColor: Colors.orange,
         ),
       );
@@ -125,26 +125,27 @@ class _BettingModalState extends State<BettingModal> {
         }
         
         await _loadData(); // Refresh bets
+        if (!mounted) return;
         
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅ ¡Apuestas realizadas con éxito!'),
+            content: Text('✅ ${AppLocalizations.of(context)!.betsPlacedSuccess}'),
             backgroundColor: Colors.green,
           ),
         );
       } else {
-        String errorMsg = result['message'] ?? 'Falló la apuesta';
+        String errorMsg = result['message'] ?? AppLocalizations.of(context)!.betFailed;
         
         // Handle specific error codes from secure_clover_payment
         if (result['error'] == 'INSUFFICIENT_CLOVERS') {
-          errorMsg = 'No tienes suficientes tréboles';
+          errorMsg = AppLocalizations.of(context)!.insufficientClovers;
         } else if (result['error'] == 'INVALID_AMOUNT') {
-          errorMsg = 'Monto de apuesta inválido';
+          errorMsg = AppLocalizations.of(context)!.invalidBetAmount;
         }
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Error: $errorMsg'),
+            content: Text('${AppLocalizations.of(context)!.errorLabel}: $errorMsg'),
             backgroundColor: Colors.red,
           ),
         );
@@ -188,8 +189,8 @@ class _BettingModalState extends State<BettingModal> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Realizar Apuestas',
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.placeBets,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -198,7 +199,7 @@ class _BettingModalState extends State<BettingModal> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppTheme.accentGreen.withOpacity(0.2),
+                    color: AppTheme.accentGreen.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppTheme.accentGreen),
                   ),
@@ -229,7 +230,7 @@ class _BettingModalState extends State<BettingModal> {
             child: _isLoading 
               ? Center(child: CircularProgressIndicator(color: AppTheme.primaryPurple))
               : players.isEmpty
-                ? Center(child: Text('No hay corredores disponibles', style: TextStyle(color: Colors.white54)))
+                ? Center(child: Text(AppLocalizations.of(context)!.noRacersAvailable, style: const TextStyle(color: Colors.white54)))
                 : ListView.builder(
                     itemCount: players.length,
                     padding: EdgeInsets.all(16),
@@ -243,8 +244,8 @@ class _BettingModalState extends State<BettingModal> {
                       
                       return Card(
                         color: isSelected 
-                            ? AppTheme.primaryPurple.withOpacity(0.2) 
-                            : Colors.white.withOpacity(0.05),
+                            ? AppTheme.primaryPurple.withValues(alpha: 0.2) 
+                            : Colors.white.withValues(alpha: 0.05),
                         margin: EdgeInsets.only(bottom: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -314,8 +315,8 @@ class _BettingModalState extends State<BettingModal> {
                                         ),
                                       ),
                                       Text(
-                                        'Pistas: ${player.completedCluesCount}',
-                                        style: TextStyle(
+                                        '${AppLocalizations.of(context)!.cluesLabel}: ${player.completedCluesCount}',
+                                        style: const TextStyle(
                                           color: Colors.white54,
                                           fontSize: 12,
                                         ),
@@ -329,13 +330,13 @@ class _BettingModalState extends State<BettingModal> {
                                   Container(
                                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: Colors.green.withOpacity(0.2),
+                                      color: Colors.green.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(color: Colors.green),
                                     ),
                                     child: Text(
-                                      'APOSTADO',
-                                      style: TextStyle(
+                                      AppLocalizations.of(context)!.betStatusBet,
+                                      style: const TextStyle(
                                         color: Colors.green,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 10,
@@ -375,8 +376,8 @@ class _BettingModalState extends State<BettingModal> {
                      crossAxisAlignment: CrossAxisAlignment.start,
                      children: [
                        Text(
-                         'Total a pagar:',
-                         style: TextStyle(color: Colors.white54, fontSize: 12),
+                         AppLocalizations.of(context)!.totalToPay,
+                         style: const TextStyle(color: Colors.white54, fontSize: 12),
                        ),
                         Row(
                           children: [
@@ -406,7 +407,7 @@ class _BettingModalState extends State<BettingModal> {
                                if (userClovers < totalCost) {
                                  ScaffoldMessenger.of(context).showSnackBar(
                                    SnackBar(
-                                     content: Text('❌ No tienes suficientes tréboles'),
+                                     content: Text('❌ ${AppLocalizations.of(context)!.insufficientClovers}'),
                                      backgroundColor: Colors.orange,
                                    ),
                                  );
@@ -431,8 +432,8 @@ class _BettingModalState extends State<BettingModal> {
                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)
                              )
                            : Text(
-                               'APOSTAR (${_selectedRacerIds.length})',
-                               style: TextStyle(fontWeight: FontWeight.bold),
+                               AppLocalizations.of(context)!.betButton(_selectedRacerIds.length.toString()),
+                               style: const TextStyle(fontWeight: FontWeight.bold),
                              ),
                      ),
                    ),

@@ -10,13 +10,13 @@ import '../services/race_logic_service.dart';
 import 'power_selector_bottom_sheet.dart';
 import 'player_group_selector.dart';
 import '../../../shared/widgets/loading_indicator.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// RaceTrackWidget displays the race progress with interactive avatar selection.
 ///
 /// Implements tactical interactions following SOLID principles:
 /// - SRP: Widget only handles rendering, delegates logic to RaceLogicService
 /// - ISP: Power filtering based on target type (attack vs defense)
-/// - DIP: Uses PowerActionDispatcher for execution orchestration
 class RaceTrackWidget extends StatelessWidget {
   final List<Player> leaderboard;
   final String currentPlayerId;
@@ -41,13 +41,8 @@ class RaceTrackWidget extends StatelessWidget {
     final effectProvider = Provider.of<PowerEffectManager>(context);
     final gameProvider = Provider.of<GameProvider>(context);
 
-    final isDarkMode = true /* always dark UI */;
-    final Color currentText =
-        isDarkMode ? Colors.white : const Color(0xFF1A1A1D);
     final Color currentTextSec =
-        isDarkMode ? Colors.white70 : const Color(0xFF4A4A5A);
-    final Color currentCard =
-        isDarkMode ? AppTheme.dSurface1 : AppTheme.lSurface1;
+        Colors.white70;
     final String? myGamePlayerId = playerProvider.currentPlayer?.gamePlayerId;
 
     // --- LOGIC LAYER (Service Use) ---
@@ -64,11 +59,10 @@ class RaceTrackWidget extends StatelessWidget {
     Future<void> handleAvatarTap(RacerViewModel vm) async {
       if (isReadOnly) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-                '⛔ Ya terminaste la carrera. No puedes usar poderes en la sala de espera.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.waitingRoomNoPowers),
             backgroundColor: Colors.grey,
-            duration: Duration(seconds: 2),
+            duration: const Duration(seconds: 2),
           ),
         );
         return;
@@ -90,7 +84,7 @@ class RaceTrackWidget extends StatelessWidget {
           context: context,
           group: group,
         );
-        if (selected == null) return; // User dismissed
+        if (selected == null || !context.mounted) return;
         selectedRacer = selected;
       }
 
@@ -99,10 +93,10 @@ class RaceTrackWidget extends StatelessWidget {
           selectedRacer.data.completedCluesCount >= totalClues;
       if (isTargetFinished) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('⛔ Este jugador ya terminó la carrera.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.playerAlreadyFinished),
             backgroundColor: Colors.grey,
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
           ),
         );
         return;
@@ -118,8 +112,8 @@ class RaceTrackWidget extends StatelessWidget {
       final selectedPower = await PowerSelectorBottomSheet.show(
         context: context,
         targetName: selectedRacer.isMe
-            ? 'Ti mismo'
-            : (selectedRacer.data.label ?? 'Rival'),
+            ? AppLocalizations.of(context)!.yourself
+            : (selectedRacer.data.label ?? AppLocalizations.of(context)!.rival),
         isTargetSelf: isTargetSelf,
         inventory: me.inventory,
       );
@@ -131,7 +125,7 @@ class RaceTrackWidget extends StatelessWidget {
         context: context,
         powerSlug: selectedPower.id,
         targetId: selectedRacer.data.id,
-        targetName: selectedRacer.data.label ?? 'Rival',
+        targetName: selectedRacer.data.label ?? AppLocalizations.of(context)!.rival,
         isTargetSelf: isTargetSelf,
         playerProvider: playerProvider,
         effectProvider: effectProvider,
@@ -143,10 +137,10 @@ class RaceTrackWidget extends StatelessWidget {
       margin: EdgeInsets.symmetric(vertical: compact ? 4 : 8),
       padding: const EdgeInsets.all(4), // Espacio para el efecto de doble borde
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.03),
+        color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppTheme.secondaryPink.withOpacity(0.2),
+          color: AppTheme.secondaryPink.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -156,12 +150,12 @@ class RaceTrackWidget extends StatelessWidget {
           color: const Color(0xFF151517), // Solid Dark
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: AppTheme.secondaryPink.withOpacity(0.5),
+            color: AppTheme.secondaryPink.withValues(alpha: 0.5),
             width: 1.5,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -179,7 +173,7 @@ class RaceTrackWidget extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          '🏁 CARRERA EN VIVO',
+                          AppLocalizations.of(context)!.liveRace,
                           style: TextStyle(
                             color: AppTheme.accentGold,
                             fontWeight: FontWeight.w900,
@@ -199,14 +193,14 @@ class RaceTrackWidget extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: AppTheme.dangerRed.withOpacity(0.1),
+                            color: AppTheme.dangerRed.withValues(alpha: 0.1),
                             border: Border.all(
-                                color: AppTheme.dangerRed.withOpacity(0.5)),
+                                color: AppTheme.dangerRed.withValues(alpha: 0.5)),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Text(
-                            'RENDIRSE',
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.surrender,
+                            style: const TextStyle(
                               color: AppTheme.dangerRed,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
@@ -222,7 +216,7 @@ class RaceTrackWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 4, bottom: 8),
                     child: Text(
-                      '👆 Toca un avatar para usar poderes',
+                      AppLocalizations.of(context)!.tapAvatarHint,
                       style: TextStyle(
                         color: Colors.white60,
                         fontSize: 10,
@@ -279,9 +273,9 @@ class RaceTrackWidget extends StatelessWidget {
                                       color: Colors.black, size: 24),
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
-                                  "META",
-                                  style: TextStyle(
+                                Text(
+                                  AppLocalizations.of(context)!.finishLine,
+                                  style: const TextStyle(
                                       color: Colors.white60,
                                       fontSize: 8,
                                       fontWeight: FontWeight.w900,
@@ -295,10 +289,10 @@ class RaceTrackWidget extends StatelessWidget {
                           Positioned(
                               left: 0,
                               top: trackTop + 5,
-                              child: Text("START",
+                              child: Text(AppLocalizations.of(context)!.startLine,
                                   style: TextStyle(
                                       fontSize: 8,
-                                      color: currentTextSec.withOpacity(0.5)))),
+                                      color: currentTextSec.withValues(alpha: 0.5)))),
 
                           // 3. Render View Models (Avatars)
                           ...raceView.racers.map((vm) => _RacerAvatarWidget(
@@ -321,15 +315,34 @@ class RaceTrackWidget extends StatelessWidget {
                 if (!compact) ...[
                   const SizedBox(height: 8),
                   Center(
-                    child: Text(
-                      raceView.motivationText,
-                      style: TextStyle(
-                        color: currentTextSec.withOpacity(0.7),
-                        fontSize: 10,
-                        fontStyle: FontStyle.italic,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
+                    child: Builder(builder: (context) {
+                      final raw = raceView.motivationText;
+                      String translated = raw;
+                      final l10n = AppLocalizations.of(context)!;
+
+                      if (raw == 'raceStart') {
+                        translated = l10n.raceStart;
+                      } else if (raw == 'raceFinish') {
+                        translated = l10n.raceFinish;
+                      } else if (raw == 'raceLeader') {
+                        translated = l10n.raceLeader;
+                      } else if (raw.startsWith('raceProgress|')) {
+                        final parts = raw.split('|');
+                        if (parts.length == 3) {
+                          translated = l10n.raceProgress(parts[1], parts[2]);
+                        }
+                      }
+
+                      return Text(
+                        translated,
+                        style: TextStyle(
+                          color: currentTextSec.withValues(alpha: 0.7),
+                          fontSize: 10,
+                          fontStyle: FontStyle.italic,
+                        ),
+                        textAlign: TextAlign.center,
+                      );
+                    }),
                   ),
                 ],
               ],
@@ -340,18 +353,18 @@ class RaceTrackWidget extends StatelessWidget {
               Positioned.fill(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
+                    color: Colors.black.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const LoadingIndicator(fontSize: 14),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         Text(
-                          'Ejecutando poder...',
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.executingPower,
+                          style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 12,
                           ),
@@ -395,8 +408,8 @@ class RaceTrackWidget extends StatelessWidget {
 
       if (result == PowerUseResult.error) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se pudo lanzar el poder'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.powerLaunchError),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -404,15 +417,15 @@ class RaceTrackWidget extends StatelessWidget {
         // Handled by SabotageOverlay via PowerEffectProvider.notifyAttackBlocked()
       } else if (result == PowerUseResult.gameFinished) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('¡Carrera terminada! No puedes usar poderes.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.raceFinishedNoPowers),
             backgroundColor: Colors.grey,
           ),
         );
       } else if (result == PowerUseResult.targetFinished) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('El objetivo ya terminó la carrera.'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.targetAlreadyFinished),
             backgroundColor: Colors.grey,
           ),
         );
@@ -457,7 +470,6 @@ class _RacerAvatarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = true /* always dark UI */;
     const Color currentText =
         Colors.white; // Explicitly white for that premium look
     const Color currentTextSec = Colors.white70; // Always white for consistency
@@ -514,8 +526,8 @@ class _RacerAvatarWidget extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: vm.isMe
-                              ? AppTheme.successGreen.withOpacity(0.5)
-                              : AppTheme.dangerRed.withOpacity(0.3),
+                              ? AppTheme.successGreen.withValues(alpha: 0.5)
+                              : AppTheme.dangerRed.withValues(alpha: 0.3),
                           width: 2,
                           strokeAlign: BorderSide.strokeAlignOutside,
                         ),
@@ -540,9 +552,9 @@ class _RacerAvatarWidget extends StatelessWidget {
                       boxShadow: [
                         BoxShadow(
                           color: isSelected
-                              ? Colors.red.withOpacity(0.5)
+                              ? Colors.red.withValues(alpha: 0.5)
                               : (vm.isMe
-                                  ? AppTheme.accentGold.withOpacity(0.3)
+                                  ? AppTheme.accentGold.withValues(alpha: 0.3)
                                   : Colors.black26),
                           blurRadius: (vm.isMe || isSelected) ? 8 : 4,
                           spreadRadius: 1,
@@ -554,9 +566,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                       child: Container(
                         color: vm.isMe
                             ? AppTheme.primaryPurple
-                            : (isDarkMode
-                                ? Colors.grey[800]
-                                : Colors.grey[200]),
+                            : (Colors.grey[800]),
                         child: Builder(
                           builder: (context) {
                             // 1. Prioridad: Avatar Local
@@ -594,9 +604,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                                         ? vm.data.label![0].toUpperCase()
                                         : '?',
                                     style: TextStyle(
-                                        color: isDarkMode
-                                            ? Colors.white
-                                            : const Color(0xFF1A1A1D),
+                                        color: Colors.white,
                                         fontSize: avatarSize * 0.4,
                                         fontWeight: FontWeight.bold),
                                   ),
@@ -611,9 +619,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                                     ? vm.data.label![0].toUpperCase()
                                     : '?',
                                 style: TextStyle(
-                                    color: isDarkMode
-                                        ? Colors.white
-                                        : const Color(0xFF1A1A1D),
+                                    color: Colors.white,
                                     fontSize: avatarSize * 0.4,
                                     fontWeight: FontWeight.bold),
                               ),
@@ -631,7 +637,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                       height: avatarSize,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.black.withOpacity(0.55),
+                        color: Colors.black.withValues(alpha: 0.55),
                       ),
                     ),
 
@@ -641,7 +647,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                       width: avatarSize,
                       height: avatarSize,
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
+                        color: Colors.black.withValues(alpha: 0.5),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(vm.statusIcon,
@@ -659,13 +665,13 @@ class _RacerAvatarWidget extends StatelessWidget {
                     ? Colors.red
                     : (vm.isMe
                         ? AppTheme.accentGold
-                        : Colors.black.withOpacity(
+                        : Colors.black.withValues(alpha: 
                             0.6)), // Semi-transparent black for others
                 border: Border.all(
                     color: isSelected || vm.isMe
                         ? Colors.transparent
                         : _getAvatarColor(vm.data.label ?? '')
-                            .withOpacity(0.5), // Match border with avatar ring
+                            .withValues(alpha: 0.5), // Match border with avatar ring
                     width: 1),
                 borderRadius: BorderRadius.circular(6),
               ),
@@ -673,7 +679,7 @@ class _RacerAvatarWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    vm.isMe ? 'TÚ' : _getShortName(vm.data.label ?? 'J'),
+                    vm.isMe ? AppLocalizations.of(context)!.youLabel : _getShortName(vm.data.label ?? AppLocalizations.of(context)!.rival),
                     style: TextStyle(
                       color: vm.isMe ? Colors.black : currentText,
                       fontSize: 8,
@@ -764,11 +770,11 @@ class _LiveIndicatorState extends State<_LiveIndicator>
             borderRadius: BorderRadius.circular(8),
             boxShadow: [
               BoxShadow(
-                  color: const Color(0xFFE33E5D).withOpacity(0.4),
+                  color: const Color(0xFFE33E5D).withValues(alpha: 0.4),
                   blurRadius: 8)
             ]),
-        child: const Text(
-          'LIVE',
+        child: Text(
+          AppLocalizations.of(context)!.liveLabel,
           style: TextStyle(
             color: Colors.white,
             fontSize: 9,
@@ -784,14 +790,10 @@ class _LiveIndicatorState extends State<_LiveIndicator>
 class _PowerExecutedDialog extends StatefulWidget {
   final bool isAttack;
   final String targetName;
-  final String? customTitle;
-  final Color? customColor;
 
   const _PowerExecutedDialog({
     required this.isAttack,
     required this.targetName,
-    this.customTitle,
-    this.customColor,
   });
 
   @override
@@ -862,12 +864,11 @@ class _PowerExecutedDialogState extends State<_PowerExecutedDialog>
                   Material(
                     color: Colors.transparent,
                     child: Text(
-                      widget.customTitle ??
-                          (widget.isAttack
-                              ? '¡ATAQUE ENVIADO!'
-                              : '¡PODER ACTIVADO!'),
-                      style: TextStyle(
-                        color: widget.customColor ?? AppTheme.accentGold,
+                      widget.isAttack
+                          ? AppLocalizations.of(context)!.attackSent
+                          : AppLocalizations.of(context)!.powerActivatedLabel,
+                      style: const TextStyle(
+                        color: AppTheme.accentGold,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2,
@@ -880,8 +881,8 @@ class _PowerExecutedDialogState extends State<_PowerExecutedDialog>
                       color: Colors.transparent,
                       child: Text(
                         widget.isAttack
-                            ? 'Objetivo: ${widget.targetName}'
-                            : 'Aplicado a: ${widget.targetName}',
+                            ? AppLocalizations.of(context)!.targetLabel(widget.targetName)
+                            : AppLocalizations.of(context)!.appliedToLabel(widget.targetName),
                         style:
                             const TextStyle(color: Colors.white, fontSize: 10),
                       ),

@@ -6,20 +6,21 @@ import '../../../core/models/payment_methods_config.dart';
 import 'package:provider/provider.dart';
 import '../../../core/providers/payment_methods_config_provider.dart';
 import '../../mall/models/power_item.dart';
+import '../../game/models/clue.dart' show PuzzleType;
+import '../../../l10n/app_localizations.dart';
 
 /// Data class for each collapsible config section.
 class _ConfigSection {
   final String id;
-  final String title;
+  String title;
   final IconData icon;
   final GlobalKey sectionKey;
-  bool isExpanded;
+  bool isExpanded = false;
 
   _ConfigSection({
     required this.id,
     required this.title,
     required this.icon,
-    this.isExpanded = false,
   }) : sectionKey = GlobalKey();
 }
 
@@ -41,6 +42,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
   final _minigameEasyController = TextEditingController();
   final _minigameMediumController = TextEditingController();
   final _minigameHardController = TextEditingController();
+
+  // Competencias privadas: pool de minijuegos disponibles para los usuarios
+  // que crean su evento, y máximo de pistas permitido.
+  final _maxCluesController = TextEditingController();
+  final Set<String> _privateAllowedMinigames = {};
 
   Map<String, int> _powerDefaultCosts = {};
 
@@ -70,26 +76,45 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
 
   late final AppConfigService _configService;
 
-  late final List<_ConfigSection> _sections;
+  List<_ConfigSection> _sections = [];
 
   @override
   void initState() {
     super.initState();
     _configService = AppConfigService(supabaseClient: Supabase.instance.client);
 
-    _sections = [
-      _ConfigSection(id: 'exchange', title: 'Tasa de Cambio BCV', icon: Icons.currency_exchange),
-      _ConfigSection(id: 'fee', title: 'Comisión de Pasarela', icon: Icons.percent),
-      _ConfigSection(id: 'recharge', title: 'Botón de Recarga', icon: Icons.add_card),
-      _ConfigSection(id: 'merchandise_store', title: 'Tienda de Mercancía', icon: Icons.storefront),
-      _ConfigSection(id: 'payment_methods', title: 'Métodos de Pago', icon: Icons.tune),
-      _ConfigSection(id: 'pago_movil', title: 'Pago Móvil Destinatario', icon: Icons.phone_android),
-      _ConfigSection(id: 'version', title: 'Control de Versiones', icon: Icons.system_update_alt),
-      _ConfigSection(id: 'powers', title: 'Precios Base de Poderes', icon: Icons.bolt),
-      _ConfigSection(id: 'minigame', title: 'Tiempos de Minijuegos', icon: Icons.timer),
-    ];
-
     _loadConfig();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final l10n = AppLocalizations.of(context)!;
+    if (_sections.isEmpty) {
+      _sections = [
+        _ConfigSection(id: 'exchange', title: l10n.adminExchangeRateTitle, icon: Icons.currency_exchange),
+        _ConfigSection(id: 'fee', title: l10n.adminGatewayFeeTitle, icon: Icons.percent),
+        _ConfigSection(id: 'recharge', title: l10n.adminRechargeButtonTitle, icon: Icons.add_card),
+        _ConfigSection(id: 'merchandise_store', title: l10n.adminMerchandiseStoreTitle, icon: Icons.storefront),
+        _ConfigSection(id: 'payment_methods', title: l10n.adminPaymentMethodsTitle, icon: Icons.tune),
+        _ConfigSection(id: 'pago_movil', title: l10n.adminPagoMovilTitle, icon: Icons.phone_android),
+        _ConfigSection(id: 'version', title: l10n.adminVersionControlTitle, icon: Icons.system_update_alt),
+        _ConfigSection(id: 'powers', title: l10n.adminPowerBasePricesTitle, icon: Icons.bolt),
+        _ConfigSection(id: 'minigame', title: l10n.adminMinigameTimingTitle, icon: Icons.timer),
+        _ConfigSection(id: 'private_minigames', title: l10n.adminPrivateMinigamesTitle, icon: Icons.videogame_asset),
+      ];
+    } else {
+      _sections[0].title = l10n.adminExchangeRateTitle;
+      _sections[1].title = l10n.adminGatewayFeeTitle;
+      _sections[2].title = l10n.adminRechargeButtonTitle;
+      _sections[3].title = l10n.adminMerchandiseStoreTitle;
+      _sections[4].title = l10n.adminPaymentMethodsTitle;
+      _sections[5].title = l10n.adminPagoMovilTitle;
+      _sections[6].title = l10n.adminVersionControlTitle;
+      _sections[7].title = l10n.adminPowerBasePricesTitle;
+      _sections[8].title = l10n.adminMinigameTimingTitle;
+      _sections[9].title = l10n.adminPrivateMinigamesTitle;
+    }
   }
 
   @override
@@ -101,6 +126,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
     _minigameEasyController.dispose();
     _minigameMediumController.dispose();
     _minigameHardController.dispose();
+    _maxCluesController.dispose();
     _pmBancoController.dispose();
     _pmCedulaController.dispose();
     _pmTelefonoController.dispose();
@@ -127,6 +153,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         _configService.getPagoMovilRecipient(),
         _configService.getPaymentMethodsStatus(),
         _configService.isMerchandiseStoreEnabled(),
+        _configService.getMaxCluesAllowed(),
+        _configService.getDefaultAllowedMinigames(),
       ]);
       _exchangeRateController.text = (results[0] as double).toStringAsFixed(2);
       _gatewayFeeController.text = (results[1] as double).toStringAsFixed(2);
@@ -167,6 +195,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
 
       _paymentMethodsConfig = results[8] as PaymentMethodsConfig;
       _merchandiseStoreEnabled = results[9] as bool;
+
+      _maxCluesController.text = (results[10] as int).toString();
+      _privateAllowedMinigames
+        ..clear()
+        ..addAll(results[11] as List<String>);
     } catch (e) {
       debugPrint('[GlobalConfigScreen] Error loading config: $e');
     } finally {
@@ -239,8 +272,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         SnackBar(
           content: Text(
             success
-                ? 'Metodos de pago actualizados'
-                : 'Error al actualizar metodos de pago',
+                ? AppLocalizations.of(context)!.adminPaymentMethodsUpdated
+                : AppLocalizations.of(context)!.adminPaymentMethodsUpdateError,
           ),
           backgroundColor: success ? Colors.green : Colors.red,
         ),
@@ -253,8 +286,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
     if (!semverRegex.hasMatch(_latestVersionController.text.trim()) ||
         !semverRegex.hasMatch(_minVersionController.text.trim())) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Formato inválido. Usa x.y.z (ej: 1.0.1)'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.adminInvalidFormat),
           backgroundColor: Colors.red,
         ),
       );
@@ -275,8 +308,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(success
-              ? 'Versión actualizada correctamente'
-              : 'Error al guardar la versión'),
+              ? AppLocalizations.of(context)!.adminVersionConfigUpdated
+              : AppLocalizations.of(context)!.adminVersionConfigUpdateError),
           backgroundColor: success ? Colors.green : Colors.red,
         ),
       );
@@ -294,8 +327,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(success
-              ? (value ? 'Recarga habilitada' : 'Recarga en mantenimiento')
-              : 'Error al cambiar estado de recarga'),
+              ? (value ? AppLocalizations.of(context)!.adminRechargeEnabled : AppLocalizations.of(context)!.adminRechargeDisabled)
+              : AppLocalizations.of(context)!.adminRechargeUpdateError),
           backgroundColor: success ? Colors.green : Colors.red,
         ),
       );
@@ -313,8 +346,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(success
-              ? (value ? 'Tienda habilitada' : 'Tienda deshabilitada')
-              : 'Error al cambiar estado de la tienda'),
+              ? (value ? AppLocalizations.of(context)!.adminStoreEnabled : AppLocalizations.of(context)!.adminStoreDisabled)
+              : AppLocalizations.of(context)!.adminStoreUpdateError),
           backgroundColor: success ? Colors.green : Colors.red,
         ),
       );
@@ -338,8 +371,32 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               minigameMedium == null ||
               minigameHard == null)) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Minimo de tiempo de minijuegos inválido'),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.adminMinigameTimeInvalid),
+            backgroundColor: Colors.red,
+          ),
+        );
+        setState(() => _isSaving = false);
+        return;
+      }
+
+      // Competencias privadas: validar pool de minijuegos y máximo de pistas.
+      final maxClues = int.tryParse(_maxCluesController.text);
+      if (maxClues == null || maxClues < 1) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.admMaxCluesInvalid),
+            backgroundColor: Colors.red,
+          ),
+        );
+        setState(() => _isSaving = false);
+        return;
+      }
+      if (_privateAllowedMinigames.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                AppLocalizations.of(context)!.admSelectAtLeastOneMinigame),
             backgroundColor: Colors.red,
           ),
         );
@@ -367,6 +424,11 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         'cedula': _pmCedulaController.text.trim(),
         'telefono': _pmTelefonoController.text.trim(),
       });
+      final privateSuccess =
+          await _configService.updatePrivateCompetitionConfig(
+        maxCluesAllowed: maxClues,
+        defaultAllowedMinigames: _privateAllowedMinigames.toList(),
+      );
 
       PowerItem.updateGlobalCosts(_powerDefaultCosts);
 
@@ -376,17 +438,18 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             powerSuccess &&
             minigameEnabledSuccess &&
             minigameSuccess &&
-            pmSuccess) {
+            pmSuccess &&
+            privateSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Configuración guardada exitosamente'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.adminConfigSavedSuccess),
               backgroundColor: Colors.green,
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Error al guardar configuración'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.adminConfigSavedError),
               backgroundColor: Colors.red,
             ),
           );
@@ -395,7 +458,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text(AppLocalizations.of(context)!.admErrorWithMessage(e.toString())), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -432,7 +495,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Configuración Global',
+                          AppLocalizations.of(context)!.adminGlobalConfigTitle,
                           style: TextStyle(
                             color: textColor,
                             fontSize: 24,
@@ -441,9 +504,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Configuraciones que afectan el funcionamiento de la app.',
+                          AppLocalizations.of(context)!.adminGlobalConfigSubtitle,
                           style: TextStyle(
-                            color: secondaryTextColor?.withOpacity(0.6),
+                            color: secondaryTextColor?.withValues(alpha: 0.6),
                             fontSize: 13,
                           ),
                         ),
@@ -452,8 +515,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                   ),
                   // Expand / collapse all
                   IconButton(
-                    tooltip: 'Expandir todas',
-                    icon: Icon(Icons.unfold_more, color: secondaryTextColor?.withOpacity(0.5)),
+                    tooltip: AppLocalizations.of(context)!.adminExpandAll,
+                    icon: Icon(Icons.unfold_more, color: secondaryTextColor?.withValues(alpha: 0.5)),
                     onPressed: () {
                       setState(() {
                         for (final s in _sections) {
@@ -463,8 +526,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     },
                   ),
                   IconButton(
-                    tooltip: 'Colapsar todas',
-                    icon: Icon(Icons.unfold_less, color: secondaryTextColor?.withOpacity(0.5)),
+                    tooltip: AppLocalizations.of(context)!.adminCollapseAll,
+                    icon: Icon(Icons.unfold_less, color: secondaryTextColor?.withValues(alpha: 0.5)),
                     onPressed: () {
                       setState(() {
                         for (final s in _sections) {
@@ -484,12 +547,12 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                 onChanged: (v) => setState(() => _searchQuery = v.toLowerCase()),
                 style: TextStyle(color: textColor, fontSize: 14),
                 decoration: InputDecoration(
-                  hintText: 'Buscar sección...',
-                  hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.35)),
-                  prefixIcon: Icon(Icons.search, color: secondaryTextColor?.withOpacity(0.4), size: 20),
+                  hintText: AppLocalizations.of(context)!.adminSearchSectionHint,
+                  hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.35)),
+                  prefixIcon: Icon(Icons.search, color: secondaryTextColor?.withValues(alpha: 0.4), size: 20),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
-                          icon: Icon(Icons.clear, color: secondaryTextColor?.withOpacity(0.4), size: 18),
+                          icon: Icon(Icons.clear, color: secondaryTextColor?.withValues(alpha: 0.4), size: 18),
                           onPressed: () {
                             _searchController.clear();
                             setState(() => _searchQuery = '');
@@ -497,7 +560,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                         )
                       : null,
                   filled: true,
-                  fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                  fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                   contentPadding: const EdgeInsets.symmetric(vertical: 12),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -505,7 +568,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                    borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -536,7 +599,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                         ),
                       ),
                       backgroundColor: Theme.of(context).cardTheme.color,
-                      side: BorderSide(color: AppTheme.lGoldAction.withOpacity(0.3)),
+                      side: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.3)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       onPressed: () => _scrollToSection(section),
                     );
@@ -576,6 +639,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     _buildCollapsibleSection(_sections[7], _buildPowerCostsContent()),
                   if (_sectionMatchesSearch(_sections[8]))
                     _buildCollapsibleSection(_sections[8], _buildMinigameTimingContent()),
+                  if (_sectionMatchesSearch(_sections[9]))
+                    _buildCollapsibleSection(_sections[9], _buildPrivateMinigamesContent()),
 
                   const SizedBox(height: 24),
 
@@ -588,12 +653,12 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.lGoldAction,
                         foregroundColor: Colors.white,
-                        disabledBackgroundColor: Theme.of(context).dividerColor.withOpacity(0.1),
+                        disabledBackgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.1),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                         elevation: 5,
-                        shadowColor: AppTheme.lGoldAction.withOpacity(0.2),
+                        shadowColor: AppTheme.lGoldAction.withValues(alpha: 0.2),
                       ),
                       child: _isSaving
                           ? const SizedBox(
@@ -604,9 +669,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                                 strokeWidth: 2,
                               ),
                             )
-                          : const Text(
-                              'GUARDAR CONFIGURACIÓN',
-                              style: TextStyle(
+                          : Text(
+                              AppLocalizations.of(context)!.adminSaveConfig,
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 1,
@@ -641,13 +706,13 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: section.isExpanded
-                ? AppTheme.lGoldAction.withOpacity(0.25)
-                : Theme.of(context).dividerColor.withOpacity(0.1),
+                ? AppTheme.lGoldAction.withValues(alpha: 0.25)
+                : Theme.of(context).dividerColor.withValues(alpha: 0.1),
           ),
           boxShadow: [
             if (section.isExpanded)
               BoxShadow(
-                color: AppTheme.lGoldAction.withOpacity(0.05),
+                color: AppTheme.lGoldAction.withValues(alpha: 0.05),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -666,7 +731,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: AppTheme.lGoldAction.withOpacity(section.isExpanded ? 0.2 : 0.1),
+                        color: AppTheme.lGoldAction.withValues(alpha: section.isExpanded ? 0.2 : 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
@@ -691,7 +756,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                       duration: const Duration(milliseconds: 200),
                       child: Icon(
                         Icons.keyboard_arrow_down,
-                        color: secondaryTextColor?.withOpacity(0.4),
+                        color: secondaryTextColor?.withValues(alpha: 0.4),
                       ),
                     ),
                   ],
@@ -726,25 +791,25 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
     final secondaryTextColor = Theme.of(context).textTheme.bodyMedium?.color;
     return InputDecoration(
       filled: true,
-      fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+      fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+        borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: AppTheme.lGoldAction, width: 2),
       ),
       hintText: hint,
-      hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.3)),
+      hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.3)),
       prefixText: prefix,
       prefixStyle: const TextStyle(color: AppTheme.lGoldAction),
       suffixText: suffix,
-      suffixStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.5)),
+      suffixStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5)),
     );
   }
 
@@ -756,21 +821,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Tasa USD → VES para cálculo de retiros',
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          AppLocalizations.of(context)!.adminExchangeRateDesc,
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 12),
         TextFormField(
           controller: _exchangeRateController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           style: TextStyle(color: textColor, fontSize: 18),
-          decoration: _inputDecoration(hint: 'Ej: 56.50', prefix: 'Bs. ', suffix: 'por 1 USD').copyWith(
+          decoration: _inputDecoration(hint: AppLocalizations.of(context)!.admExchangeRateHint, prefix: 'Bs. ', suffix: AppLocalizations.of(context)!.admPerOneUsd).copyWith(
             fillColor: Theme.of(context).cardTheme.color,
           ),
           validator: (value) {
-            if (value == null || value.isEmpty) return 'Requerido';
+            if (value == null || value.isEmpty) return AppLocalizations.of(context)!.adminRequiredField;
             final parsed = double.tryParse(value);
-            if (parsed == null || parsed <= 0) return 'Ingrese un valor válido';
+            if (parsed == null || parsed <= 0) return AppLocalizations.of(context)!.adminEnterValidValue;
             return null;
           },
         ),
@@ -786,16 +851,16 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Porcentaje de comisión de Pago a Pago',
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          AppLocalizations.of(context)!.adminGatewayFeeDesc,
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: Colors.amber.withOpacity(0.08),
+            color: Colors.amber.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.amber.withOpacity(0.25)),
+            border: Border.all(color: Colors.amber.withValues(alpha: 0.25)),
           ),
           child: Row(
             children: [
@@ -803,9 +868,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Este valor debe coincidir con la comisión configurada en Pago a Pago '
-                  'para mostrar el estimado correcto al usuario.',
-                  style: TextStyle(color: Colors.amber.withOpacity(0.9), fontSize: 11),
+                  AppLocalizations.of(context)!.adminGatewayFeeWarning,
+                  style: TextStyle(color: Colors.amber.withValues(alpha: 0.9), fontSize: 11),
                 ),
               ),
             ],
@@ -816,15 +880,16 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           controller: _gatewayFeeController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           style: TextStyle(color: textColor, fontSize: 18),
-          decoration: _inputDecoration(hint: 'Ej: 3.0', suffix: '%').copyWith(
+          decoration: _inputDecoration(hint: AppLocalizations.of(context)!.admGatewayFeeHint, suffix: '%').copyWith(
             fillColor: Theme.of(context).cardTheme.color,
             suffixStyle: const TextStyle(color: AppTheme.lGoldAction, fontSize: 18),
           ),
           validator: (value) {
-            if (value == null || value.isEmpty) return 'Requerido';
+            final l10n = AppLocalizations.of(context)!;
+            if (value == null || value.isEmpty) return l10n.adminRequiredField;
             final parsed = double.tryParse(value);
-            if (parsed == null || parsed < 0) return 'Ingrese un valor válido (0 o más)';
-            if (parsed > 100) return 'El porcentaje no puede ser mayor a 100';
+            if (parsed == null || parsed < 0) return l10n.validatorEnterValidValue;
+            if (parsed > 100) return l10n.validatorPercentageMax;
             return null;
           },
         ),
@@ -833,7 +898,6 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
   }
 
   Widget _buildRechargeContent() {
-    final textColor = Theme.of(context).textTheme.displayLarge?.color;
 
     return Row(
       children: [
@@ -843,8 +907,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             children: [
               Text(
                 _rechargeEnabled
-                    ? 'Disponible — los usuarios pueden recargar'
-                    : 'En mantenimiento — botón deshabilitado',
+                    ? AppLocalizations.of(context)!.adminRechargeAvailable
+                    : AppLocalizations.of(context)!.adminRechargeMaintenance,
                 style: TextStyle(
                   color: _rechargeEnabled
                       ? AppTheme.lGoldText
@@ -868,9 +932,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             : Switch(
                 value: _rechargeEnabled,
                 onChanged: _toggleRecharge,
-                activeColor: AppTheme.lGoldAction,
+                activeThumbColor: AppTheme.lGoldAction,
                 inactiveThumbColor: Colors.orange,
-                inactiveTrackColor: Colors.orange.withOpacity(0.3),
+                inactiveTrackColor: Colors.orange.withValues(alpha: 0.3),
               ),
       ],
     );
@@ -885,8 +949,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             children: [
               Text(
                 _merchandiseStoreEnabled
-                    ? 'Visible — los usuarios ven la Tienda'
-                    : 'Oculta — la Tienda no aparece en el menú',
+                    ? AppLocalizations.of(context)!.adminStoreVisible
+                    : AppLocalizations.of(context)!.adminStoreHidden,
                 style: TextStyle(
                   color: _merchandiseStoreEnabled
                       ? AppTheme.lGoldText
@@ -896,9 +960,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Controla la visibilidad del tab "Tienda" en la pantalla principal.',
+                AppLocalizations.of(context)!.adminStoreVisibilityControl,
                 style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5),
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
                   fontSize: 11,
                 ),
               ),
@@ -918,9 +982,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             : Switch(
                 value: _merchandiseStoreEnabled,
                 onChanged: _toggleMerchandiseStore,
-                activeColor: AppTheme.lGoldAction,
+                activeThumbColor: AppTheme.lGoldAction,
                 inactiveThumbColor: Colors.orange,
-                inactiveTrackColor: Colors.orange.withOpacity(0.3),
+                inactiveTrackColor: Colors.orange.withValues(alpha: 0.3),
               ),
       ],
     );
@@ -937,8 +1001,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         Row(
           children: [
             Text(
-              'Habilita o deshabilita metodos por flujo',
-              style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+              AppLocalizations.of(context)!.adminEnableDisableMethods,
+              style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
             ),
             const Spacer(),
             if (_isSavingPaymentMethods)
@@ -954,8 +1018,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Compra',
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.7), fontSize: 12),
+          AppLocalizations.of(context)!.adminPurchaseFlow,
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.7), fontSize: 12),
         ),
         const SizedBox(height: 6),
         ...PaymentMethodsCatalog.purchase.map((method) {
@@ -963,16 +1027,23 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             flow: 'purchase',
             methodId: method.id,
           );
+          final String label = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.creditDebitCard
+              : method.id;
+          final String description = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.cardDescription
+              : '';
+
           return SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(method.label,
+            title: Text(label,
                 style: TextStyle(color: textColor)),
             subtitle: Text(
-              method.description,
-              style: TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
+              description,
+              style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.4), fontSize: 11),
             ),
             value: enabled,
-            activeColor: primaryColor,
+            activeThumbColor: primaryColor,
             onChanged: _isSavingPaymentMethods
                 ? null
                 : (value) =>
@@ -981,8 +1052,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         }),
         const SizedBox(height: 12),
         Text(
-          'Retiro',
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.7), fontSize: 12),
+          AppLocalizations.of(context)!.adminWithdrawalFlow,
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.7), fontSize: 12),
         ),
         const SizedBox(height: 6),
         ...PaymentMethodsCatalog.withdrawal.map((method) {
@@ -990,16 +1061,23 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             flow: 'withdrawal',
             methodId: method.id,
           );
+          final String label = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.stripe
+              : method.id;
+          final String description = method.id == 'stripe'
+              ? AppLocalizations.of(context)!.internationalTransfer
+              : '';
+
           return SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(method.label,
+            title: Text(label,
                 style: TextStyle(color: textColor)),
             subtitle: Text(
-              method.description,
-              style: TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
+              description,
+              style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.4), fontSize: 11),
             ),
             value: enabled,
-            activeColor: primaryColor,
+            activeThumbColor: primaryColor,
             onChanged: _isSavingPaymentMethods
                 ? null
                 : (value) =>
@@ -1019,8 +1097,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Datos que verá el usuario al hacer Pago Móvil',
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          AppLocalizations.of(context)!.adminPagoMovilDataDesc,
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 12),
         TextFormField(
@@ -1028,21 +1106,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           keyboardType: TextInputType.number,
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
-            labelText: 'Código de Banco',
-            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
-            hintText: 'Ej: 0134',
-            hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
-            prefixIcon: Icon(Icons.account_balance, color: primaryColor.withOpacity(0.7), size: 20),
+            labelText: AppLocalizations.of(context)!.adminBankCodeLabel,
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
+            hintText: AppLocalizations.of(context)!.admBankCodeHint,
+            hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
+            prefixIcon: Icon(Icons.account_balance, color: primaryColor.withValues(alpha: 0.7), size: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+              borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppTheme.lGoldAction),
             ),
             filled: true,
-            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
           ),
         ),
         const SizedBox(height: 16),
@@ -1051,21 +1129,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           keyboardType: TextInputType.number,
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
-            labelText: 'Cédula (sin la V)',
-            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
-            hintText: 'Ej: 12345678',
-            hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
-            prefixIcon: Icon(Icons.badge_outlined, color: primaryColor.withOpacity(0.7), size: 20),
+            labelText: AppLocalizations.of(context)!.adminIdCardLabel,
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
+            hintText: AppLocalizations.of(context)!.admIdCardHint,
+            hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
+            prefixIcon: Icon(Icons.badge_outlined, color: primaryColor.withValues(alpha: 0.7), size: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+              borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppTheme.lGoldAction),
             ),
             filled: true,
-            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
           ),
         ),
         const SizedBox(height: 16),
@@ -1074,21 +1152,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           keyboardType: TextInputType.phone,
           style: TextStyle(color: textColor, fontSize: 16),
           decoration: InputDecoration(
-            labelText: 'Teléfono',
-            labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
-            hintText: 'Ej: 04121234567',
-            hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
-            prefixIcon: Icon(Icons.phone_rounded, color: primaryColor.withOpacity(0.7), size: 20),
+            labelText: AppLocalizations.of(context)!.adminPhoneLabel,
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
+            hintText: AppLocalizations.of(context)!.admPhoneHint,
+            hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
+            prefixIcon: Icon(Icons.phone_rounded, color: primaryColor.withValues(alpha: 0.7), size: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+              borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppTheme.lGoldAction),
             ),
             filled: true,
-            fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
           ),
         ),
       ],
@@ -1105,9 +1183,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.blue.withOpacity(0.08),
+            color: Colors.blue.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.blue.withOpacity(0.25)),
+            border: Border.all(color: Colors.blue.withValues(alpha: 0.25)),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1116,9 +1194,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'La "Versión mínima" es la que bloquea usuarios con APK antigua. '
-                  '"Versión publicada" es solo informativa. '
-                  'Ambas usan formato x.y.z (ej: 1.0.1).',
+                  AppLocalizations.of(context)!.adminVersionInfoDesc,
                   style: TextStyle(color: Colors.blue.shade700, fontSize: 12),
                 ),
               ),
@@ -1128,22 +1204,22 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         const SizedBox(height: 20),
         _buildVersionField(
           controller: _latestVersionController,
-          label: 'Versión publicada',
+          label: AppLocalizations.of(context)!.adminPublishedVersion,
           hint: '1.0.0',
-          helper: 'Versión del APK que subiste al servidor',
+          helper: AppLocalizations.of(context)!.adminPublishedVersionDesc,
         ),
         const SizedBox(height: 16),
         _buildVersionField(
           controller: _minVersionController,
-          label: 'Versión mínima requerida',
+          label: AppLocalizations.of(context)!.adminMinVersionRequired,
           hint: '1.0.0',
-          helper: 'Los APKs más antiguos quedarán bloqueados',
+          helper: AppLocalizations.of(context)!.adminMinVersionDesc,
           accentColor: Theme.of(context).colorScheme.secondary,
         ),
         const SizedBox(height: 16),
         _buildUrlField(
           controller: _apkUrlController,
-          label: 'URL descarga APK (Android sin Store)',
+          label: AppLocalizations.of(context)!.adminApkUrlLabel,
           hint: 'https://tudominio.com/download/app.apk',
           icon: Icons.android_rounded,
           iconColor: Colors.green,
@@ -1152,21 +1228,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Theme.of(context).dividerColor.withOpacity(0.03),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.08)),
+            border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.08)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.store_rounded, color: textColor?.withOpacity(0.38), size: 16),
+                  Icon(Icons.store_rounded, color: textColor?.withValues(alpha: 0.38), size: 16),
                   const SizedBox(width: 8),
                   Text(
-                    'URLs de tiendas oficiales (opcional)',
+                    AppLocalizations.of(context)!.adminOfficialStoreUrls,
                     style: TextStyle(
-                      color: textColor?.withOpacity(0.5),
+                      color: textColor?.withValues(alpha: 0.5),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1175,25 +1251,24 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Déjalas vacías hasta que la app esté publicada en cada tienda. '
-                'Cuando tengan valor, tienen prioridad sobre la URL del APK.',
-                style: TextStyle(color: textColor?.withOpacity(0.3), fontSize: 11),
+                AppLocalizations.of(context)!.adminStoreUrlsDesc,
+                style: TextStyle(color: textColor?.withValues(alpha: 0.3), fontSize: 11),
               ),
               const SizedBox(height: 14),
               _buildUrlField(
                 controller: _androidStoreUrlController,
-                label: 'Play Store URL (Android)',
-                hint: 'https://play.google.com/store/apps/details?id=com.map.hunter',
+                label: AppLocalizations.of(context)!.adminPlayStoreUrl,
+                hint: 'https://play.google.com/store/apps/details?id=com.morna.maphunter',
                 icon: Icons.shop_rounded,
                 iconColor: Colors.green.shade700,
               ),
               const SizedBox(height: 12),
               _buildUrlField(
                 controller: _iosStoreUrlController,
-                label: 'App Store URL (iOS)',
+                label: AppLocalizations.of(context)!.adminAppStoreUrl,
                 hint: 'https://apps.apple.com/app/idXXXXXXXXX',
                 icon: Icons.apple_rounded,
-                iconColor: textColor?.withOpacity(0.7) ?? Colors.grey,
+                iconColor: textColor?.withValues(alpha: 0.7) ?? Colors.grey,
               ),
             ],
           ),
@@ -1205,20 +1280,20 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: _maintenanceMode
-                ? Colors.orange.withOpacity(0.08)
-                : Theme.of(context).dividerColor.withOpacity(0.03),
+                ? Colors.orange.withValues(alpha: 0.08)
+                : Theme.of(context).dividerColor.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: _maintenanceMode
-                  ? Colors.orange.withOpacity(0.4)
-                  : Theme.of(context).dividerColor.withOpacity(0.1),
+                  ? Colors.orange.withValues(alpha: 0.4)
+                  : Theme.of(context).dividerColor.withValues(alpha: 0.1),
             ),
           ),
           child: Row(
             children: [
               Icon(
                 Icons.construction_rounded,
-                color: _maintenanceMode ? Colors.orange : secondaryTextColor?.withOpacity(0.38),
+                color: _maintenanceMode ? Colors.orange : secondaryTextColor?.withValues(alpha: 0.38),
                 size: 22,
               ),
               const SizedBox(width: 14),
@@ -1227,7 +1302,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Modo Mantenimiento',
+                      AppLocalizations.of(context)!.adminMaintenanceMode,
                       style: TextStyle(
                         color: textColor,
                         fontSize: 14,
@@ -1236,12 +1311,12 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     ),
                     Text(
                       _maintenanceMode
-                          ? 'Activo — todos los usuarios ven pantalla de mantenimiento'
-                          : 'Inactivo — la app funciona normalmente',
+                          ? AppLocalizations.of(context)!.adminMaintenanceModeActive
+                          : AppLocalizations.of(context)!.adminMaintenanceModeInactive,
                       style: TextStyle(
                         color: _maintenanceMode
                             ? Colors.orange.shade700
-                            : secondaryTextColor?.withOpacity(0.38),
+                            : secondaryTextColor?.withValues(alpha: 0.38),
                         fontSize: 11,
                       ),
                     ),
@@ -1251,8 +1326,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
               Switch(
                 value: _maintenanceMode,
                 onChanged: (v) => setState(() => _maintenanceMode = v),
-                activeColor: AppTheme.lGoldAction,
-                inactiveThumbColor: secondaryTextColor?.withOpacity(0.38),
+                activeThumbColor: AppTheme.lGoldAction,
+                inactiveThumbColor: secondaryTextColor?.withValues(alpha: 0.38),
               ),
             ],
           ),
@@ -1272,12 +1347,12 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     child: CircularProgressIndicator(
                         color: Colors.white, strokeWidth: 2))
                 : const Icon(Icons.save_rounded, size: 20),
-            label: const Text('GUARDAR VERSIÓN',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+            label: Text(AppLocalizations.of(context)!.adminSaveVersion,
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.lGoldAction,
               foregroundColor: Colors.white,
-              disabledBackgroundColor: Theme.of(context).dividerColor.withOpacity(0.1),
+              disabledBackgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.1),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
             ),
@@ -1295,8 +1370,8 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Costo por defecto al crear nuevos eventos (online y presenciales)',
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          AppLocalizations.of(context)!.adminPowerPricesDesc,
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 16),
         LayoutBuilder(builder: (context, constraints) {
@@ -1316,9 +1391,9 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
 
               return Container(
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor.withOpacity(0.03),
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.08)),
+                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.08)),
                 ),
                 padding: const EdgeInsets.all(8),
                 child: Row(
@@ -1327,7 +1402,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        power.name,
+                        _getPowerLocalizedName(context, power),
                         style: TextStyle(
                             color: textColor,
                             fontSize: 13,
@@ -1352,7 +1427,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                             borderSide: BorderSide(
-                                color: Theme.of(context).dividerColor.withOpacity(0.2)),
+                                color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -1360,7 +1435,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                                  const BorderSide(color: AppTheme.lGoldAction),
                           ),
                           filled: true,
-                          fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+                          fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
                         ),
                         onChanged: (val) {
                           final parsed = int.tryParse(val);
@@ -1395,14 +1470,14 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
         style: TextStyle(color: textColor, fontSize: 16),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
-          hintText: 'Segundos',
-          hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
+          labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
+          hintText: AppLocalizations.of(context)!.adminSecondsHint,
+          hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
           suffixText: 's',
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(
-              color: Theme.of(context).dividerColor.withOpacity(0.2),
+              color: Theme.of(context).dividerColor.withValues(alpha: 0.2),
             ),
           ),
           focusedBorder: OutlineInputBorder(
@@ -1410,12 +1485,12 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             borderSide: const BorderSide(color: AppTheme.lGoldAction),
           ),
           filled: true,
-          fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+          fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
         ),
         validator: (value) {
-          if (value == null || value.isEmpty) return 'Requerido';
+          if (value == null || value.isEmpty) return AppLocalizations.of(context)!.adminRequiredField;
           final parsed = int.tryParse(value);
-          if (parsed == null || parsed < 0) return 'Valor invalido';
+          if (parsed == null || parsed < 0) return AppLocalizations.of(context)!.adminEnterValidValue;
           return null;
         },
       );
@@ -1425,17 +1500,17 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Segundos mínimos para validar resultados por dificultad',
-          style: TextStyle(color: secondaryTextColor?.withOpacity(0.5), fontSize: 12),
+          AppLocalizations.of(context)!.adminMinigameTimingDesc,
+          style: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
         ),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: Theme.of(context).dividerColor.withOpacity(0.03),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Theme.of(context).dividerColor.withOpacity(0.1),
+              color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
             ),
           ),
           child: Row(
@@ -1445,7 +1520,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Habilitar tiempos minimos',
+                      AppLocalizations.of(context)!.adminEnableMinTimings,
                       style: TextStyle(
                         color: textColor,
                         fontWeight: FontWeight.bold,
@@ -1454,10 +1529,10 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                     const SizedBox(height: 4),
                     Text(
                       _minigameMinDurationEnabled
-                          ? 'Validacion activa'
-                          : 'Validacion desactivada',
+                          ? AppLocalizations.of(context)!.adminValidationActive
+                          : AppLocalizations.of(context)!.adminValidationInactive,
                       style: TextStyle(
-                        color: secondaryTextColor?.withOpacity(0.6),
+                        color: secondaryTextColor?.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -1469,7 +1544,7 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
                 onChanged: (value) {
                   setState(() => _minigameMinDurationEnabled = value);
                 },
-                activeColor: AppTheme.lGoldAction,
+                activeThumbColor: AppTheme.lGoldAction,
               ),
             ],
           ),
@@ -1481,25 +1556,124 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
             if (isNarrow) {
               return Column(
                 children: [
-                  buildDurationField(controller: _minigameEasyController, label: 'Facil'),
+                  buildDurationField(controller: _minigameEasyController, label: AppLocalizations.of(context)!.adminEasy),
                   const SizedBox(height: 12),
-                  buildDurationField(controller: _minigameMediumController, label: 'Medio'),
+                  buildDurationField(controller: _minigameMediumController, label: AppLocalizations.of(context)!.adminMedium),
                   const SizedBox(height: 12),
-                  buildDurationField(controller: _minigameHardController, label: 'Dificil'),
+                  buildDurationField(controller: _minigameHardController, label: AppLocalizations.of(context)!.adminHard),
                 ],
               );
             }
 
             return Row(
               children: [
-                Expanded(child: buildDurationField(controller: _minigameEasyController, label: 'Facil')),
+                Expanded(child: buildDurationField(controller: _minigameEasyController, label: AppLocalizations.of(context)!.adminEasy)),
                 const SizedBox(width: 12),
-                Expanded(child: buildDurationField(controller: _minigameMediumController, label: 'Medio')),
+                Expanded(child: buildDurationField(controller: _minigameMediumController, label: AppLocalizations.of(context)!.adminMedium)),
                 const SizedBox(width: 12),
-                Expanded(child: buildDurationField(controller: _minigameHardController, label: 'Dificil')),
+                Expanded(child: buildDurationField(controller: _minigameHardController, label: AppLocalizations.of(context)!.adminHard)),
               ],
             );
           },
+        ),
+      ],
+    );
+  }
+
+  /// Configuración del POOL de minijuegos que los usuarios podrán elegir al
+  /// crear sus competencias privadas, más el máximo de pistas permitido.
+  Widget _buildPrivateMinigamesContent() {
+    final textColor = Theme.of(context).textTheme.displayLarge?.color;
+    final secondaryTextColor = Theme.of(context).textTheme.bodyMedium?.color;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          AppLocalizations.of(context)!.admPrivateMinigamesDesc,
+          style:
+              TextStyle(color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
+        ),
+        const SizedBox(height: 16),
+
+        // Máximo de pistas permitido
+        TextFormField(
+          controller: _maxCluesController,
+          keyboardType: TextInputType.number,
+          style: TextStyle(color: textColor, fontSize: 16),
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context)!.admMaxCluesLabel,
+            labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
+            prefixIcon: Icon(Icons.tag,
+                color: secondaryTextColor?.withValues(alpha: 0.38), size: 20),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: AppTheme.lGoldAction),
+            ),
+            filled: true,
+            fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
+          ),
+          validator: (value) {
+            final parsed = int.tryParse(value ?? '');
+            if (parsed == null || parsed < 1) return AppLocalizations.of(context)!.admMinimumOne;
+            return null;
+          },
+        ),
+        const SizedBox(height: 20),
+
+        Row(
+          children: [
+            Text(
+              AppLocalizations.of(context)!.admAvailableMinigames,
+              style: TextStyle(
+                  color: textColor, fontWeight: FontWeight.bold, fontSize: 14),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              AppLocalizations.of(context)!.admSelectedCount(_privateAllowedMinigames.length),
+              style: TextStyle(
+                  color: secondaryTextColor?.withValues(alpha: 0.5), fontSize: 12),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: PuzzleType.values.map((pt) {
+            final selected = _privateAllowedMinigames.contains(pt.dbValue);
+            return FilterChip(
+              label: Text(pt.label, style: const TextStyle(fontSize: 12)),
+              selected: selected,
+              showCheckmark: true,
+              checkmarkColor: AppTheme.lGoldAction,
+              selectedColor: AppTheme.lGoldAction.withValues(alpha: 0.22),
+              backgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
+              side: BorderSide(
+                color: selected
+                    ? AppTheme.lGoldAction
+                    : Theme.of(context).dividerColor.withValues(alpha: 0.2),
+              ),
+              labelStyle: TextStyle(
+                color: selected ? textColor : secondaryTextColor?.withValues(alpha: 0.8),
+                fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+              ),
+              onSelected: (value) {
+                setState(() {
+                  if (value) {
+                    _privateAllowedMinigames.add(pt.dbValue);
+                  } else {
+                    _privateAllowedMinigames.remove(pt.dbValue);
+                  }
+                });
+              },
+            );
+          }).toList(),
         ),
       ],
     );
@@ -1524,21 +1698,21 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       style: TextStyle(color: textColor, fontSize: 13),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+        labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
         hintText: hint,
         hintStyle:
-            TextStyle(color: secondaryTextColor?.withOpacity(0.2), fontSize: 12),
-        prefixIcon: Icon(icon, color: iconColor ?? secondaryTextColor?.withOpacity(0.38), size: 20),
+            TextStyle(color: secondaryTextColor?.withValues(alpha: 0.2), fontSize: 12),
+        prefixIcon: Icon(icon, color: iconColor ?? secondaryTextColor?.withValues(alpha: 0.38), size: 20),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.15)),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.15)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppTheme.lGoldAction),
         ),
         filled: true,
-        fillColor: Theme.of(context).dividerColor.withOpacity(0.04),
+        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.04),
       ),
     );
   }
@@ -1559,25 +1733,29 @@ class _GlobalConfigScreenState extends State<GlobalConfigScreen> {
       style: TextStyle(color: textColor, fontSize: 16),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.6)),
+        labelStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.6)),
         hintText: hint,
-        hintStyle: TextStyle(color: secondaryTextColor?.withOpacity(0.25)),
+        hintStyle: TextStyle(color: secondaryTextColor?.withValues(alpha: 0.25)),
         helperText: helper,
         helperStyle:
-            TextStyle(color: secondaryTextColor?.withOpacity(0.4), fontSize: 11),
+            TextStyle(color: secondaryTextColor?.withValues(alpha: 0.4), fontSize: 11),
         prefixIcon:
-            Icon(Icons.tag_rounded, color: color.withOpacity(0.7), size: 20),
+            Icon(Icons.tag_rounded, color: color.withValues(alpha: 0.7), size: 20),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.2)),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: color),
         ),
         filled: true,
-        fillColor: Theme.of(context).dividerColor.withOpacity(0.05),
+        fillColor: Theme.of(context).dividerColor.withValues(alpha: 0.05),
       ),
     );
+  }
+
+  String _getPowerLocalizedName(BuildContext context, PowerItem power) {
+    return power.getLocalizedName(context);
   }
 }

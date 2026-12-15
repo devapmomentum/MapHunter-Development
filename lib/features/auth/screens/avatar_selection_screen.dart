@@ -6,11 +6,9 @@ import '../../../core/theme/app_theme.dart';
 import '../providers/player_provider.dart';
 import '../../game/providers/game_provider.dart';
 import 'story_screen.dart';
-import '../../../core/services/video_preload_service.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../game/screens/game_mode_selector_screen.dart';
-import '../../game/screens/training_center_screen.dart';
 import '../widgets/avatar_card.dart';
+import '../../../l10n/app_localizations.dart';
 
 class AvatarSelectionScreen extends StatefulWidget {
   final String? eventId;
@@ -53,43 +51,43 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
   final List<Map<String, String>> _avatars = [
     {
       'id': 'explorer_m',
-      'name': 'EXPLORADOR',
-      'desc': 'Experto en mapas y brújulas legendarias.'
+      'nameKey': 'explorerName',
+      'descKey': 'explorerDesc'
     },
     {
       'id': 'hacker_m',
-      'name': 'HACKER',
-      'desc': 'Capaz de descifrar cualquier código de red.'
+      'nameKey': 'hackerName',
+      'descKey': 'hackerDesc'
     },
     {
       'id': 'warrior_m',
-      'name': 'CYBER GUERRERO',
-      'desc': 'Fuerza bruta y reflejos aumentados.'
+      'nameKey': 'warriorName',
+      'descKey': 'warriorDesc'
     },
     {
       'id': 'spec_m',
-      'name': 'ESPECIALISTA',
-      'desc': 'Usa visión VR para ver lo invisible.'
+      'nameKey': 'specialistName',
+      'descKey': 'specialistDesc'
     },
     {
       'id': 'explorer_f',
-      'name': 'EXPLORADORA',
-      'desc': 'Busca reliquias en lo desconocido.'
+      'nameKey': 'explorerFemaleName',
+      'descKey': 'explorerFemaleDesc'
     },
     {
       'id': 'hacker_f',
-      'name': 'CIBER-HACKER',
-      'desc': 'Domina la red con elegancia letal.'
+      'nameKey': 'hackerFemaleName',
+      'descKey': 'hackerFemaleDesc'
     },
     {
       'id': 'warrior_f',
-      'name': 'ASESINA NEON',
-      'desc': 'Silenciosa como una sombra eléctrica.'
+      'nameKey': 'warriorFemaleName',
+      'descKey': 'warriorFemaleDesc'
     },
     {
       'id': 'spec_f',
-      'name': 'ESPECIALISTA',
-      'desc': 'Tecnología de punta a su servicio.'
+      'nameKey': 'specialistFemaleName',
+      'descKey': 'specialistFemaleDesc'
     },
   ];
 
@@ -192,6 +190,46 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
     }
   }
 
+  String _getTranslatedValue(String key) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (key) {
+      case 'explorerName':
+        return l10n.explorerName;
+      case 'explorerDesc':
+        return l10n.explorerDesc;
+      case 'hackerName':
+        return l10n.hackerName;
+      case 'hackerDesc':
+        return l10n.hackerDesc;
+      case 'warriorName':
+        return l10n.warriorName;
+      case 'warriorDesc':
+        return l10n.warriorDesc;
+      case 'specialistName':
+        return l10n.specialistName;
+      case 'specialistDesc':
+        return l10n.specialistDesc;
+      case 'explorerFemaleName':
+        return l10n.explorerFemaleName;
+      case 'explorerFemaleDesc':
+        return l10n.explorerFemaleDesc;
+      case 'hackerFemaleName':
+        return l10n.hackerFemaleName;
+      case 'hackerFemaleDesc':
+        return l10n.hackerFemaleDesc;
+      case 'warriorFemaleName':
+        return l10n.warriorFemaleName;
+      case 'warriorFemaleDesc':
+        return l10n.warriorFemaleDesc;
+      case 'specialistFemaleName':
+        return l10n.specialistFemaleName;
+      case 'specialistFemaleDesc':
+        return l10n.specialistFemaleDesc;
+      default:
+        return key;
+    }
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -238,7 +276,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
       setState(() => _isSaving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text('Error al guardar: $e'),
+            content: Text('${AppLocalizations.of(context)!.errorSavingAvatar}: $e'),
             backgroundColor: AppTheme.dangerRed),
       );
     }
@@ -336,7 +374,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
           // 4. Overlay oscuro constante
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
             ),
           ),
 
@@ -384,9 +422,9 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                         color: dGoldMain,
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        'ELIGE TU IDENTIDAD',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.chooseYourIdentity,
+                        style: const TextStyle(
                           fontFamily: 'Orbitron',
                           fontSize: 24,
                           letterSpacing: 2,
@@ -444,14 +482,14 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                               opacity: isSelected ? 1.0 : 0.4,
                               duration: const Duration(milliseconds: 300),
                               child: Center(
-                                child: AvatarCard(
-                                  avatarId: avatar['id']!,
-                                  name: avatar['name']!,
-                                  description: avatar['desc']!,
-                                  isSelected: isSelected,
-                                  primaryAccent: theme['primary']!,
-                                  secondaryAccent: theme['secondary']!,
-                                ),
+                                  child: AvatarCard(
+                                    avatarId: avatar['id']!,
+                                    name: _getTranslatedValue(avatar['nameKey']!),
+                                    description: _getTranslatedValue(avatar['descKey']!),
+                                    isSelected: isSelected,
+                                    primaryAccent: theme['primary']!,
+                                    secondaryAccent: theme['secondary']!,
+                                  ),
                               ),
                             ),
                           );
@@ -487,7 +525,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                          color: dGoldMain.withOpacity(0.4), width: 1),
+                          color: dGoldMain.withValues(alpha: 0.4), width: 1),
                     ),
                     child: Container(
                       width: double.infinity,
@@ -502,7 +540,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                         border: Border.all(color: dGoldMain, width: 1.5),
                         boxShadow: [
                           BoxShadow(
-                            color: dGoldMain.withOpacity(0.3),
+                            color: dGoldMain.withValues(alpha: 0.3),
                             blurRadius: 15,
                             offset: const Offset(0, 5),
                           ),
@@ -528,9 +566,9 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen>
                                       Colors.black),
                                 ),
                               )
-                            : const Text(
-                                'CONFIRMAR IDENTIDAD',
-                                style: TextStyle(
+                            : Text(
+                                AppLocalizations.of(context)!.confirmIdentity,
+                                style: const TextStyle(
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: 1.5,
                                   fontSize: 16,
@@ -576,21 +614,21 @@ class CyberRingButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             width: 1.0,
           ),
         ),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             border: Border.all(
-              color: color.withOpacity(0.6),
+              color: color.withValues(alpha: 0.6),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 blurRadius: 8,
               ),
             ],
@@ -632,12 +670,12 @@ class ParticlePainter extends CustomPainter {
         AppTheme.secondaryPink,
         Colors.white,
       ];
-      paint.color = colors[i % colors.length].withOpacity(0.5);
+      paint.color = colors[i % colors.length].withValues(alpha: 0.5);
 
       canvas.drawCircle(Offset(x, y), radius, paint);
 
       // Efecto de brillo
-      paint.color = colors[i % colors.length].withOpacity(0.15);
+      paint.color = colors[i % colors.length].withValues(alpha: 0.15);
       canvas.drawCircle(Offset(x, y), radius * 2, paint);
     }
   }
@@ -654,7 +692,7 @@ extension GlowExtension on Widget {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: AppTheme.accentGold.withOpacity(0.2),
+            color: AppTheme.accentGold.withValues(alpha: 0.2),
             blurRadius: 15,
             spreadRadius: 2,
           ),

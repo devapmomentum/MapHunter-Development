@@ -34,27 +34,82 @@
   <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
   <script>
-  function intentarAbrirApp() {
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    
-    if (isAndroid) {
-      // Fallback: si la app no está instalada, redirige a la página de descarga
-      const fallbackUrl = "https://prueba.maphunter.online/";
-
-      // Intent:
-      // - Si la app está instalada: la abre apuntando al dominio actual
-      // - Si NO está instalada: redirige a la página de descarga del APK
-      const host = window.location.hostname;
-      const intentUrl = `intent://${host}#Intent;scheme=https;package=com.map.hunter;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
-
-      window.location.href = intentUrl;
+  // ===== Hubmy =====
+  // 1. Captura el regreso del "Login con Hubmy" (#hubmy_th=...&hubmy_st=...) ANTES
+  //    de que arranque Flutter, que usa el fragmento (#) para sus rutas, y lo
+  //    borra de la barra de direcciones. Flutter lo lee luego vía mhHubmy.
+  // 2. Expone helpers para Dart (lib/core/services/hubmy/hubmy_bridge_web.dart).
+  (function () {
+    var CALLBACK_KEY = 'mh_hubmy_callback';
+    function store() {
+      try { return window.sessionStorage; } catch (e) { return null; }
     }
-  }
 
-  // Se ejecuta automáticamente al cargar la página de juego
-  // window.onload = intentarAbrirApp; 
-</script>
+    try {
+      var hash = window.location.hash || '';
+      if (hash.indexOf('hubmy_th=') !== -1 || hash.indexOf('hubmy_error=') !== -1) {
+        var params = new URLSearchParams(hash.substring(1));
+        var data = {};
+        params.forEach(function (value, key) {
+          if (key.indexOf('hubmy_') === 0) data[key] = value;
+        });
+        var s = store();
+        if (s) s.setItem(CALLBACK_KEY, JSON.stringify(data));
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch (e) {
+      console.warn('Hubmy: no se pudo leer el callback', e);
+    }
+
+    var HUBMY_WEB_SHELL_ORIGINS = ['https://app.hubmy.app'];
+
+    function isHubmyWebShellOrigin(origin) {
+      try {
+        return HUBMY_WEB_SHELL_ORIGINS.indexOf(new URL(origin).origin) !== -1;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function embeddingParentOrigin() {
+      var ancestors = window.location.ancestorOrigins;
+      if (ancestors && ancestors.length > 0) return ancestors[0];
+      return document.referrer || '';
+    }
+
+    window.mhHubmy = {
+      sessionGet: function (key) {
+        var s = store();
+        return s ? s.getItem(key) : null;
+      },
+      sessionSet: function (key, value) {
+        var s = store();
+        if (s) s.setItem(key, value);
+      },
+      sessionRemove: function (key) {
+        var s = store();
+        if (s) s.removeItem(key);
+      },
+      isInsideHubmy: function () {
+        if (window.hubmy) return true;
+        if (window.self === window.top) return false;
+        return isHubmyWebShellOrigin(embeddingParentOrigin());
+      },
+      // Quita la pantalla de carga de Hubmy (app y web), aunque window.hubmy aún no exista.
+      ready: function () {
+        window.hubmyReady = true;
+        try { window.parent.postMessage({ type: 'hubmy:ready' }, '*'); } catch (e) {}
+        try {
+          if (window.hubmy && typeof window.hubmy.ready === 'function') window.hubmy.ready();
+        } catch (e) {}
+      },
+      navigate: function (url) {
+        window.location.assign(url);
+      }
+    };
+  })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

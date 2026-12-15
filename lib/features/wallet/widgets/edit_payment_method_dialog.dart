@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/payment_method_provider.dart';
@@ -73,7 +74,7 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
       final paymentProvider = Provider.of<PaymentMethodProvider>(context, listen: false);
       final player = playerProvider.currentPlayer;
 
-      if (player == null) throw Exception('Usuario no identificado');
+      if (player == null) throw Exception(AppLocalizations.of(context)!.userNotIdentified);
 
       final data = PaymentMethodCreate(
         userId: player.userId,
@@ -89,15 +90,15 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
         if (success) {
           Navigator.pop(context, true);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Pago Móvil actualizado'),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.pagoMovilUpdated),
               backgroundColor: AppTheme.successGreen,
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(paymentProvider.error ?? 'Error actualizando'),
+              content: Text(paymentProvider.error ?? AppLocalizations.of(context)!.errorUpdating),
               backgroundColor: AppTheme.dangerRed,
             ),
           );
@@ -106,7 +107,7 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: AppTheme.dangerRed),
+          SnackBar(content: Text('${AppLocalizations.of(context)!.errorTitle}: $e'), backgroundColor: AppTheme.dangerRed),
         );
       }
     } finally {
@@ -122,16 +123,16 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppTheme.accentGold.withOpacity(0.1),
+          color: AppTheme.accentGold.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.accentGold.withOpacity(0.2), width: 1),
+          border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.2), width: 1),
         ),
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: const Color(0xFF151517),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.accentGold.withOpacity(0.5), width: 1.5),
+            border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.5), width: 1.5),
           ),
           constraints: const BoxConstraints(maxWidth: 400),
           child: SingleChildScrollView(
@@ -144,16 +145,16 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentGold.withOpacity(0.1),
+                        color: AppTheme.accentGold.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppTheme.accentGold.withOpacity(0.3)),
+                        border: Border.all(color: AppTheme.accentGold.withValues(alpha: 0.3)),
                       ),
                       child: const Icon(Icons.edit_note_rounded, color: AppTheme.accentGold, size: 20),
                     ),
                     const SizedBox(width: 15),
-                    const Text(
-                      'EDITAR PAGO MÓVIL',
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.editPagoMovil,
+                      style: const TextStyle(
                         color: Colors.white, 
                         fontWeight: FontWeight.bold, 
                         fontSize: 15,
@@ -172,16 +173,16 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
                       TextFormField(
                         controller: _phoneController,
                         style: const TextStyle(color: Colors.white),
-                        decoration: _inputDecoration('Número de Teléfono', Icons.phone_android),
-                        validator: (v) => (v == null || v.isEmpty) ? 'Requerido' : null,
+                        decoration: _inputDecoration(AppLocalizations.of(context)!.phoneNumberLabel, Icons.phone_android),
+                        validator: (v) => (v == null || v.isEmpty) ? AppLocalizations.of(context)!.required : null,
                       ),
                       const SizedBox(height: 20),
                       DropdownButtonFormField<String>(
                         dropdownColor: const Color(0xFF1C1C1E),
                         style: const TextStyle(color: Colors.white, fontSize: 14),
-                        hint: const Text('Cambiar banco', style: TextStyle(color: Colors.white60)),
-                        decoration: _inputDecoration('Selecciona Banco', Icons.account_balance),
-                        value: _selectedBankCode,
+                        hint: Text(AppLocalizations.of(context)!.changeBank, style: const TextStyle(color: Colors.white60)),
+                        decoration: _inputDecoration(AppLocalizations.of(context)!.selectBankLabel, Icons.account_balance),
+                        initialValue: _selectedBankCode,
                         isExpanded: true,
                         menuMaxHeight: 300,
                         items: _banks.map((bank) {
@@ -201,7 +202,7 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
                     Expanded(
                       child: TextButton(
                         onPressed: _isLoading ? null : () => Navigator.pop(context),
-                        child: const Text('CANCELAR', style: TextStyle(color: Colors.white54, fontWeight: FontWeight.bold, fontSize: 12)),
+                        child: Text(AppLocalizations.of(context)!.cancel.toUpperCase(), style: const TextStyle(color: Colors.white54, fontWeight: FontWeight.bold, fontSize: 12)),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -216,7 +217,7 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
                         ),
                         child: _isLoading
                           ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black))
-                          : const Text('ACTUALIZAR', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0)),
+                          : Text(AppLocalizations.of(context)!.update.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.0)),
                       ),
                     ),
                   ],
@@ -237,7 +238,7 @@ class _EditPaymentMethodDialogState extends State<EditPaymentMethodDialog> {
       filled: true,
       fillColor: const Color(0xFF1C1C1E),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         borderRadius: BorderRadius.circular(10),
       ),
       focusedBorder: OutlineInputBorder(

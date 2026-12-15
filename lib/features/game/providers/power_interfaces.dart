@@ -9,10 +9,11 @@ enum PowerFeedbackType { lifeStolen, shieldBroken, attackBlocked, defenseSuccess
 /// Event emitted when a power interaction occurs that requires user feedback.
 class PowerFeedbackEvent {
   final PowerFeedbackType type;
-  final String message;
+  final String message; // Used as key or fallback
   final String? relatedPlayerName;
+  final dynamic extraData; // For dynamic localization parameters
   
-  PowerFeedbackEvent(this.type, {this.message = '', this.relatedPlayerName});
+  PowerFeedbackEvent(this.type, {this.message = '', this.relatedPlayerName, this.extraData});
 }
 
 /// Actions taken defensively against incoming powers.

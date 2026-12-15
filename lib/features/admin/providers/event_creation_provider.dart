@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, TargetPlatform;
+import 'package:map_hunter/l10n/app_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -329,11 +330,11 @@ class EventCreationProvider extends ChangeNotifier {
 
   static const _allowedImageExtensions = {'jpg', 'jpeg', 'png'};
 
-  /// Validates file extension. Returns error message if invalid, null if OK.
-  String? _validateImageFormat(String fileName) {
+  /// Validates file extension. Returns translated error message if invalid, null if OK.
+  String? _validateImageFormat(String fileName, AppLocalizations l10n) {
     final ext = fileName.split('.').last.toLowerCase();
     if (!_allowedImageExtensions.contains(ext)) {
-      return 'Formato no soportado (.$ext). Solo se permiten imágenes JPG o PNG.';
+      return l10n.adminUnsupportedFormat('.$ext');
     }
     return null;
   }
@@ -342,7 +343,7 @@ class EventCreationProvider extends ChangeNotifier {
   /// - Windows/Linux/macOS: Uses file_picker (more reliable on desktop)
   /// - Mobile/Web: Uses image_picker
   /// Returns error message if format is invalid, null on success.
-  Future<String?> pickImage() async {
+  Future<String?> pickImage(AppLocalizations l10n) async {
     try {
       // Check if running on desktop
       final isDesktop = !kIsWeb &&
@@ -365,9 +366,9 @@ class EventCreationProvider extends ChangeNotifier {
           final file = result.files.first;
           if (file.path != null) {
             // Strict extension check retained from strict business rule
-            final error = _validateImageFormat(file.name);
+            final error = _validateImageFormat(file.name, l10n);
             if (error != null) return error;
-            
+
             _selectedImage = XFile(file.path!);
             checkFormValidity();
             notifyListeners();
@@ -379,7 +380,7 @@ class EventCreationProvider extends ChangeNotifier {
         final XFile? image =
             await picker.pickImage(source: ImageSource.gallery);
         if (image != null) {
-          final error = _validateImageFormat(image.name);
+          final error = _validateImageFormat(image.name, l10n);
           if (error != null) return error;
           _selectedImage = image;
           checkFormValidity();
@@ -399,7 +400,7 @@ class EventCreationProvider extends ChangeNotifier {
         if (result != null &&
             result.files.isNotEmpty &&
             result.files.first.path != null) {
-          final error = _validateImageFormat(result.files.first.name);
+          final error = _validateImageFormat(result.files.first.name, l10n);
           if (error != null) return error;
           _selectedImage = XFile(result.files.first.path!);
           checkFormValidity();
@@ -575,6 +576,7 @@ class EventCreationProvider extends ChangeNotifier {
   Future<bool> submitEvent({
     required EventProvider eventProvider,
     required StoreProvider storeProvider,
+    required AppLocalizations l10n,
     required Function(String) onSuccess,
     required Function(String) onError,
   }) async {
@@ -584,9 +586,9 @@ class EventCreationProvider extends ChangeNotifier {
     checkFormValidity();
     if (!_isFormValid) {
       if (_clueForms.isEmpty || _numberOfClues <= 0) {
-        onError("Debes agregar al menos un minijuego/pista");
+        onError(l10n.adminAtLeastOneClue);
       } else {
-        onError("Faltan campos por completar");
+        onError(l10n.adminMissingFields);
       }
       return false;
     }
@@ -610,7 +612,7 @@ class EventCreationProvider extends ChangeNotifier {
         maxParticipants: _maxParticipants,
         pin: _pin,
         eventType: _eventType,
-        imageFileName: _selectedImage!.name,
+        imageFileName: _selectedImage?.name ?? '', // Imagen opcional
         entryFee: _entryFee ?? 0, // Validated to be non-null above
         configuredWinners: _configuredWinners,
         spectatorConfig: _spectatorPrices,
@@ -641,7 +643,7 @@ class EventCreationProvider extends ChangeNotifier {
       if (createdEventId != null && _clueForms.isNotEmpty) {
         // Sanitize Clues for Online Mode
         if (_eventType == 'online') {
-          EventDomainService.sanitizeCluesForOnline(_clueForms);
+          EventDomainService.sanitizeCluesForOnline(_clueForms, fallbackText: l10n.defaultOnlineClueText);
         }
 
         await eventProvider.createCluesBatch(createdEventId, _clueForms);
@@ -655,6 +657,8 @@ class EventCreationProvider extends ChangeNotifier {
             final defaultStore = EventDomainService.createDefaultOnlineStore(
               createdEventId,
               customPrices: _playerPrices.isNotEmpty ? _playerPrices : null,
+              storeName: l10n.defaultOnlineStoreName,
+              storeDescription: l10n.defaultOnlineStoreDescription,
             );
             // We pass null for imageFile as we don't have one selected
             await storeProvider.createStore(defaultStore, null);
@@ -687,13 +691,15 @@ class EventCreationProvider extends ChangeNotifier {
         }
       }
 
-      String successMessage = _eventType == 'online'
-          ? 'Competencia Online creada. PIN: ${newEvent.pin}'
-          : 'Competencia creada con éxito';
-
-      onSuccess(successMessage);
+      onSuccess(l10n.adminCreateEventSuccess);
       resetForm();
       return true;
+    } on EntryFeeException catch (e) {
+      final msg = e.error == EntryFeeValidationError.aboveMaximum
+          ? l10n.adminEntryFeeMax
+          : l10n.adminEntryFeeRequired;
+      onError(l10n.adminCreateEventError(msg));
+      return false;
     } catch (error) {
       if (createdEventId != null) {
         try {
@@ -702,7 +708,7 @@ class EventCreationProvider extends ChangeNotifier {
           debugPrint("Rollback error: $e");
         }
       }
-      onError("Error al crear evento: $error");
+      onError(l10n.adminCreateEventError('$error'));
       return false;
     } finally {
       _isLoading = false;

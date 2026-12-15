@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:ui';
-import 'package:flutter/foundation.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../game/models/event.dart';
-import '../../../shared/widgets/animated_cyber_background.dart';
-import '../../admin/services/sponsor_service.dart'; // NEW
 import '../../admin/models/sponsor.dart'; // NEW
 import '../widgets/sponsor_banner.dart'; // NEW
 import '../services/sponsor_rotation_manager.dart'; // Sponsor Pool
@@ -14,7 +17,10 @@ import 'package:provider/provider.dart';
 import '../../auth/providers/player_provider.dart';
 import '../providers/game_request_provider.dart';
 import '../providers/event_provider.dart';
+import '../models/clue.dart';
+import '../../events/services/event_service.dart';
 import '../widgets/event_launch_countdown_overlay.dart'; // NEW: 5-second launch overlay
+import '../../../core/utils/realtime_channels.dart';
 
 class EventWaitingScreen extends StatefulWidget {
   final GameEvent event;
@@ -37,8 +43,11 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
       false; // True when countdown finished but admin hasn't started event
   bool _isNavigating =
       false; // Guard: evita doble-navegación entre Realtime y Polling
+  bool _startingPrivate = false; // Creador iniciando su competencia privada
+  bool _generatingPdf = false; // Creador descargando el PDF de QRs
   int _participantCount = 0;
   int _maxParticipants = 0;
+  List<String> _participantNames = []; // Nombres de los inscritos (vista creador)
   late AnimationController _controller;
   late Animation<double> _pulseAnimation;
 
@@ -154,6 +163,141 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     } catch (e) {
       debugPrint("Error loading initial counts: $e");
     }
+
+    // El creador ve la lista de inscritos en vivo.
+    if (_isPrivateOwner) _fetchParticipantNames();
+  }
+
+  /// Carga los nombres de los inscritos (no espectadores) para mostrarlos al
+  /// creador en la sala unificada.
+  Future<void> _fetchParticipantNames() async {
+    try {
+      final supabase = Supabase.instance.client;
+      final players = await supabase
+          .from('game_players')
+          .select('user_id')
+          .eq('event_id', widget.event.id)
+          .not('status', 'in', '(spectator,banned)');
+
+      final ids = players
+          .map((p) => p['user_id']?.toString())
+          .whereType<String>()
+          .toList();
+      if (ids.isEmpty) {
+        if (mounted) setState(() => _participantNames = []);
+        return;
+      }
+
+      final profiles = await supabase
+          .from('profiles_public')
+          .select('id, name')
+          .inFilter('id', ids);
+
+      final names = profiles
+          .map((p) => (p['name'] ?? '').toString())
+          .where((n) => n.isNotEmpty)
+          .toList()
+        ..sort();
+
+      if (mounted) setState(() => _participantNames = names);
+    } catch (e) {
+      debugPrint('⚠️ Error fetching participant names: $e');
+    }
+  }
+
+  /// QR de acceso a la competencia (igual formato que el escáner espera).
+  String get _eventQrData => 'EVENT:${widget.event.id}:${widget.event.pin}';
+
+  /// QR de la tienda presencial (solo si la tienda es presencial).
+  String get _storeQrData => 'STORE:${widget.event.id}:online';
+
+  bool get _isOnlineEvent => widget.event.type == 'online';
+  bool get _isPresentialStore => widget.event.storeMode == 'presencial';
+
+  /// Genera y comparte el PDF con el QR de acceso (y, en presencial, los QRs de
+  /// pista y de tienda) para que el creador los imprima/coloque.
+  Future<void> _exportPdf() async {
+    if (_generatingPdf) return;
+    setState(() => _generatingPdf = true);
+    try {
+      // En online solo se necesita el QR de acceso; las pistas se juegan dentro
+      // de la app. Solo presencial requiere QRs físicos de pista.
+      final clues = _isOnlineEvent
+          ? const <Clue>[]
+          : await EventService(Supabase.instance.client)
+              .fetchCluesForEvent(widget.event.id);
+
+      final doc = pw.Document();
+      final font = await PdfGoogleFonts.nunitoBold();
+
+      pw.Widget qrPage(String data, String label, String sub) {
+        return pw.Center(
+          child: pw.Column(
+            mainAxisAlignment: pw.MainAxisAlignment.center,
+            children: [
+              pw.Text(label, style: pw.TextStyle(font: font, fontSize: 26)),
+              pw.SizedBox(height: 8),
+              if (sub.isNotEmpty)
+                pw.Text(sub, style: pw.TextStyle(font: font, fontSize: 14)),
+              pw.SizedBox(height: 24),
+              pw.BarcodeWidget(
+                barcode: pw.Barcode.qrCode(),
+                data: data,
+                width: 320,
+                height: 320,
+              ),
+              pw.SizedBox(height: 16),
+              pw.Text(data, style: pw.TextStyle(font: font, fontSize: 12)),
+            ],
+          ),
+        );
+      }
+
+      // Página de acceso (PIN)
+      doc.addPage(pw.Page(
+        pageFormat: PdfPageFormat.a4,
+        build: (_) => qrPage(_eventQrData, widget.event.title,
+            AppLocalizations.of(context)!.gmPdfAccessPin(widget.event.pin)),
+      ));
+
+      // QR de tienda (solo si la tienda es presencial)
+      if (_isPresentialStore) {
+        doc.addPage(pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          build: (_) => qrPage(
+            _storeQrData,
+            AppLocalizations.of(context)!.gmPowersStore,
+            AppLocalizations.of(context)!.gmStoreQrHint,
+          ),
+        ));
+      }
+
+      // Una página por pista
+      for (int i = 0; i < clues.length; i++) {
+        final Clue c = clues[i];
+        doc.addPage(pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          build: (_) =>
+              qrPage('CLUE:${widget.event.id}:${c.id}', AppLocalizations.of(context)!.gmClueNumber((i + 1).toString()), c.title),
+        ));
+      }
+
+      await Printing.sharePdf(
+        bytes: await doc.save(),
+        filename:
+            'competencia_${widget.event.title.replaceAll(RegExp(r'\s+'), '_')}.pdf',
+      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text(AppLocalizations.of(context)!.gmPdfGenerationError(e.toString())),
+              backgroundColor: AppTheme.dangerRed),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _generatingPdf = false);
+    }
   }
 
   RealtimeChannel? _eventChannel;
@@ -177,7 +321,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
             callback: (payload) {
               if (payload.eventType == PostgresChangeEvent.delete) {
                 debugPrint("❌ Event DELETED via Realtime.");
-                _showCancelledDialog();
+                _showCancelledDialog(manuallyCanceled: true);
                 return;
               }
               debugPrint("🔔 Event update received: ${payload.newRecord}");
@@ -188,7 +332,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                 _triggerNavigation();
               } else if (newStatus == 'cancelled') {
                 debugPrint("❌ Event CANCELLED via Realtime.");
-                _showCancelledDialog();
+                _showCancelledDialog(manuallyCanceled: true);
               }
             },
           )
@@ -228,8 +372,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           .not('status', 'in', '(spectator,banned)')
           .count();
       if (mounted) {
-        setState(() => _participantCount = resp.count ?? 0);
+        setState(() => _participantCount = resp.count);
       }
+      if (_isPrivateOwner) _fetchParticipantNames();
     } catch (e) {
       debugPrint('❌ _refreshParticipantCount error: $e');
     }
@@ -260,6 +405,157 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     }
   }
 
+  /// ¿El usuario actual es el creador de esta competencia privada?
+  bool get _isPrivateOwner {
+    if (!widget.event.isPrivate) return false;
+    final uid = Supabase.instance.client.auth.currentUser?.id;
+    return uid != null && uid == widget.event.createdByAdminId;
+  }
+
+  /// Diálogo de confirmación antes de iniciar (acción irreversible para
+  /// el estado de la sala: el evento pasa a 'active' para todos).
+  Future<bool> _confirmStart() async {
+    final int others = (_participantCount - 1).clamp(0, 9999);
+    final String body = others <= 0
+        ? AppLocalizations.of(context)!.gmConfirmStartAloneBody
+        : AppLocalizations.of(context)!.gmConfirmStartWithOthersBody(others);
+
+    final result = await showDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF15131A),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: AppTheme.lGoldAction.withValues(alpha: 0.4)),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.flag_rounded, color: AppTheme.lGoldAction),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                AppLocalizations.of(context)!.gmStartCompetitionQuestion,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          body,
+          style: const TextStyle(color: Colors.white70, height: 1.4),
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(AppLocalizations.of(context)!.cancel,
+                style: const TextStyle(color: Colors.white60)),
+          ),
+          ElevatedButton.icon(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            icon: const Icon(Icons.play_arrow_rounded, size: 20),
+            label: Text(AppLocalizations.of(context)!.gmYesStart),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.lGoldAction,
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
+
+  /// Inicio EXCLUSIVO del creador para una competencia privada.
+  /// No exige mínimo de jugadores: puede iniciar aunque esté solo.
+  /// Avisa al creador cuando no hay suficientes participantes para iniciar
+  /// (debe quedar al menos un perdedor: participantes > ganadores).
+  Future<void> _showNotEnoughParticipantsDialog(int winners) async {
+    final int needed = winners + 1;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF15131A),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: AppTheme.warningOrange.withValues(alpha: 0.5)),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.groups_rounded, color: AppTheme.warningOrange),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(AppLocalizations.of(context)!.gmNotEnoughParticipantsTitle,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18)),
+            ),
+          ],
+        ),
+        content: Text(
+          AppLocalizations.of(context)!.gmNotEnoughParticipantsBody(
+              _participantCount, winners, needed),
+          style: const TextStyle(color: Colors.white70, height: 1.4),
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.lGoldAction,
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+            child: Text(AppLocalizations.of(context)!.understood),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _startPrivateCompetition() async {
+    if (_startingPrivate || _isNavigating) return;
+
+    // Guard proactivo: debe quedar al menos un perdedor. Si los inscritos no
+    // superan a los ganadores configurados, avisamos al creador y NO iniciamos.
+    // (El servidor lo vuelve a validar en start_event como fuente de verdad.)
+    final int winners = widget.event.configuredWinners;
+    if (_participantCount <= winners) {
+      await _showNotEnoughParticipantsDialog(winners);
+      return;
+    }
+
+    final confirmed = await _confirmStart();
+    if (!confirmed || !mounted) return;
+
+    setState(() => _startingPrivate = true);
+    try {
+      await context.read<EventProvider>().startEvent(widget.event.id);
+      // El evento pasó a 'active': navegar al juego (Realtime/Polling también
+      // lo detectará para el resto de participantes).
+      if (mounted) _triggerNavigation();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _startingPrivate = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.gmCouldNotStart(
+              e.toString().replaceFirst('Exception: ', ''))),
+          backgroundColor: AppTheme.dangerRed,
+        ),
+      );
+    }
+  }
+
   /// P1+P3: Consulta el estado del evento directamente al servidor.
   /// Actúa como red de seguridad cuando Realtime falla, se pierde o llega tarde.
   Future<void> _checkEventStatusFromServer() async {
@@ -272,7 +568,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           .maybeSingle(); // maybeSingle so a missing row doesn't throw
       if (response == null) {
         debugPrint("❌ Polling detected event DELETED.");
-        if (mounted) _showCancelledDialog();
+        if (mounted) _showCancelledDialog(manuallyCanceled: true);
         return;
       }
       final status = response['status'] as String?;
@@ -294,7 +590,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         _triggerNavigation();
       } else if (status == 'cancelled' && mounted) {
         debugPrint("❌ Polling detected event CANCELLED.");
-        _showCancelledDialog();
+        _showCancelledDialog(manuallyCanceled: true);
       }
     } catch (e) {
       debugPrint("❌ Error polling event status: $e");
@@ -304,7 +600,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
   // ── Cancellation dialog ─────────────────────────────────────────────────────
   bool _cancelDialogShown = false;
 
-  void _showCancelledDialog() {
+  void _showCancelledDialog({bool manuallyCanceled = false}) {
     if (_cancelDialogShown || !mounted) return;
     _cancelDialogShown = true;
     // Stop all active timers
@@ -320,8 +616,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         icon: const Icon(Icons.cancel_outlined,
             color: Colors.redAccent, size: 48),
-        title: const Text(
-          'Evento Cancelado',
+        title: Text(
+          AppLocalizations.of(context)!.eventCancelled,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white,
@@ -330,8 +626,10 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           ),
         ),
         content: Text(
-          'No se inscribieron suficientes jugadores antes de que finalizara el tiempo.\n\n'
-          'Se necesitaban $_minPlayersToStart jugadores y solo se inscribieron $_playerCount.',
+          manuallyCanceled
+              ? AppLocalizations.of(context)!.eventCanceledByAdminDesc
+              : AppLocalizations.of(context)!.notEnoughPlayersDesc(
+                  _minPlayersToStart.toString(), _playerCount.toString()),
           textAlign: TextAlign.center,
           style: const TextStyle(color: Colors.white70, height: 1.5),
         ),
@@ -350,7 +648,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                 Navigator.of(context).pop(); // close dialog
                 Navigator.of(context).pop(); // back to scenarios
               },
-              child: const Text('VOLVER A SALAS',
+              child: Text(AppLocalizations.of(context)!.backToRooms,
                   style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ),
@@ -387,7 +685,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           .neq('status', 'spectator')
           .neq('status', 'banned')
           .count();
-      final count = countResp.count ?? 0;
+      final count = countResp.count;
       if (mounted) setState(() => _playerCount = count);
 
       // Attempt activation via RPC
@@ -431,7 +729,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     if (widget.event.status == 'cancelled') {
       _timer?.cancel();
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _showCancelledDialog();
+        if (mounted) _showCancelledDialog(manuallyCanceled: true);
       });
       return;
     }
@@ -468,8 +766,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
 
   @override
   void dispose() {
-    _eventChannel?.unsubscribe();
-    _playersChannel?.unsubscribe();
+    removeRealtimeChannel(_eventChannel);
+    removeRealtimeChannel(_playersChannel);
     _timer?.cancel();
     _statusPollingTimer?.cancel();
     _autoStartTimer?.cancel();
@@ -477,6 +775,208 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     _bannerController.dispose();
     _controller.dispose();
     super.dispose();
+  }
+
+  Widget _lobbyGlassCard({required Widget child, Color? borderColor}) {
+    final accent = borderColor ?? AppTheme.lGoldAction;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 18),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0D0D0F).withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: accent.withValues(alpha: 0.4), width: 1.2),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  /// Vista del CREADOR: código de acceso (QR + PIN), inscritos en vivo y
+  /// descarga de los QRs de pista. El botón de iniciar vive abajo (sticky).
+  Widget _buildOwnerLobbyPanel() {
+    const accent = AppTheme.lGoldAction;
+    final double screenH = MediaQuery.of(context).size.height;
+    final double qrSize = screenH < 760 ? 140 : 180;
+    return Column(
+      children: [
+        _lobbyGlassCard(
+          child: Column(
+            children: [
+              Text(AppLocalizations.of(context)!.gmAccessCode,
+                  style: const TextStyle(
+                      fontSize: 12,
+                      letterSpacing: 2,
+                      color: Colors.white60,
+                      fontWeight: FontWeight.bold)),
+              const SizedBox(height: 14),
+              // QR sobre tarjeta blanca para contraste/escaneo.
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: QrImageView(
+                  data: _eventQrData,
+                  size: qrSize,
+                  backgroundColor: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                widget.event.pin,
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 6,
+                  color: accent,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: widget.event.pin));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(AppLocalizations.of(context)!.gmPinCopied)),
+                  );
+                },
+                icon: const Icon(Icons.copy, size: 16, color: Colors.white70),
+                label: Text(AppLocalizations.of(context)!.gmCopyPin,
+                    style: const TextStyle(color: Colors.white70)),
+              ),
+              Text(
+                AppLocalizations.of(context)!.gmShareCodeHint,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white54, fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Inscritos en vivo
+        _lobbyGlassCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.groups_rounded, color: accent, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    AppLocalizations.of(context)!.gmEnrolledCount(_participantCount.toString()),
+                    style: const TextStyle(
+                        fontSize: 13,
+                        letterSpacing: 1.5,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (_participantNames.isEmpty)
+                Text(
+                  AppLocalizations.of(context)!.gmNobodyJoinedYet,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    // Limitamos los chips visibles para no crecer sin control
+                    // cuando hay muchos inscritos; el resto se resume en "+N".
+                    ..._participantNames.take(10).map((name) => Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: accent.withValues(alpha: 0.4)),
+                          ),
+                          child: Text(name,
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 12)),
+                        )),
+                    if (_participantNames.length > 10)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(20),
+                          border:
+                              Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                        ),
+                        child: Text(AppLocalizations.of(context)!.gmMoreCount((_participantNames.length - 10).toString()),
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 12)),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Descargar PDF de QRs
+        OutlinedButton.icon(
+          onPressed: _generatingPdf ? null : _exportPdf,
+          icon: _generatingPdf
+              ? const SizedBox(
+                  height: 18,
+                  width: 18,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: accent))
+              : const Icon(Icons.picture_as_pdf),
+          label: Text(_generatingPdf
+              ? AppLocalizations.of(context)!.gmGeneratingPdf
+              : (_isOnlineEvent
+                  ? AppLocalizations.of(context)!.gmDownloadAccessPdf
+                  : AppLocalizations.of(context)!.gmDownloadCluePdf)),
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            side: const BorderSide(color: accent, width: 1.4),
+            foregroundColor: accent,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Vista del PARTICIPANTE en una competencia privada: espera al creador.
+  /// No muestra el QR ni el botón de iniciar.
+  Widget _buildParticipantWaitingPanel() {
+    return _lobbyGlassCard(
+      borderColor: Colors.orangeAccent,
+      child: Column(
+        children: [
+          const Icon(Icons.hourglass_top_rounded,
+              color: Colors.orangeAccent, size: 36),
+          const SizedBox(height: 12),
+          Text(
+            AppLocalizations.of(context)!.gmEnrolledLabel(_participantCount.toString()),
+            style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(context)!.gmStayTunedHint,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -488,31 +988,51 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     final bool isOnlineEvent = widget.event.type == 'online';
     // Automated online events auto-start; manual online events require admin
     final bool isAutomatedOnline = isOnlineEvent && widget.event.isAutomated;
-    final bool isWaitingPlayers = _waitingForAdmin && isAutomatedOnline;
-    final bool isWaitingAdmin = _waitingForAdmin && !isAutomatedOnline;
+
+    // Competencia privada: el creador inicia manualmente; el resto espera a él.
+    final bool isPrivate = widget.event.isPrivate;
+    final bool isOwner = _isPrivateOwner;
+
+    // Modo compacto: la vista privada es densa (QR + inscritos + PDF) y en
+    // pantallas bajas el header decorativo empuja el contenido. Compactamos
+    // el héroe y los espaciados para minimizar el scroll sin romper el estilo.
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final bool isCompact = isPrivate || screenHeight < 760;
 
     final String headerText = _waitingForAdmin
-        ? (isAutomatedOnline ? 'SALA DE ESPERA' : 'CUENTA REGRESIVA FINALIZADA')
-        : 'PREPÁRATE';
+        ? (isPrivate
+            ? AppLocalizations.of(context)!.waitingRoom
+            : (isAutomatedOnline
+                ? AppLocalizations.of(context)!.waitingRoom
+                : AppLocalizations.of(context)!.countdownFinished))
+        : AppLocalizations.of(context)!.getReady;
     final String titleText = _waitingForAdmin
-        ? (isAutomatedOnline
-            ? 'ESPERANDO JUGADORES...'
-            : 'ESPERANDO AL ADMINISTRADOR')
-        : 'LA AVENTURA COMIENZA PRONTO';
+        ? (isPrivate
+            ? (isOwner
+                ? AppLocalizations.of(context)!.privateAllReady
+                : AppLocalizations.of(context)!.waitingCreator)
+            : (isAutomatedOnline
+                ? AppLocalizations.of(context)!.waitingPlayers
+                : AppLocalizations.of(context)!.waitingAdmin))
+        : AppLocalizations.of(context)!.adventureStartsSoon;
     final String subtitleText = _waitingForAdmin
-        ? (isAutomatedOnline
-            ? 'Iniciamos cuando lleguen $_minPlayersToStart jugadores\no cuando la sala esté llena.'
-            : 'El contador ha terminado.\nEsperando señal del administrador para iniciar el evento...')
-        : 'El tesoro aguarda por el más valiente.\nManténte alerta.';
+        ? (isPrivate
+            ? (isOwner
+                ? AppLocalizations.of(context)!.privateOwnerStartHint
+                : AppLocalizations.of(context)!.privateWaitingCreatorDesc)
+            : (isAutomatedOnline
+                ? AppLocalizations.of(context)!.waitingPlayersDesc(_minPlayersToStart.toString())
+                : AppLocalizations.of(context)!.waitingAdminDesc))
+        : AppLocalizations.of(context)!.treasureAwaitsDesc;
     final IconData iconData = _waitingForAdmin
-        ? (isAutomatedOnline ? Icons.people : Icons.admin_panel_settings)
+        ? (isPrivate
+            ? (isOwner ? Icons.flag_rounded : Icons.groups_rounded)
+            : (isAutomatedOnline ? Icons.people : Icons.admin_panel_settings))
         : Icons.hourglass_empty;
 
     // LOGIN CLARO STYLE COLORS
     final Color dGoldMain = const Color(0xFFFECB00);
     final Color lBrandMain = const Color(0xFF5A189A);
-    final Color lTextPrimary = const Color(0xFF1A1A1D);
-    final Color lTextSecondary = const Color(0xFF4A4A5A);
 
     final Color primaryAccent = isDarkMode ? AppTheme.accentGold : lBrandMain;
     final Color secondaryAccent =
@@ -523,19 +1043,16 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
     final Color headerColor =
         _waitingForAdmin ? Colors.orangeAccent : primaryAccent;
     final Color glowColor = _waitingForAdmin
-        ? Colors.orangeAccent.withOpacity(0.2)
-        : secondaryAccent.withOpacity(0.2);
+        ? Colors.orangeAccent.withValues(alpha: 0.2)
+        : secondaryAccent.withValues(alpha: 0.2);
     final Color borderColor = _waitingForAdmin
-        ? Colors.orangeAccent.withOpacity(0.5)
-        : primaryAccent.withOpacity(0.5);
+        ? Colors.orangeAccent.withValues(alpha: 0.5)
+        : primaryAccent.withValues(alpha: 0.5);
 
-    final Color currentCardBg = isDarkMode
-        ? Colors.white.withOpacity(0.05)
-        : Colors.white.withOpacity(0.9);
     final Color currentTitleColor = Colors.white;
     final Color currentSubtitleColor = Colors.white70;
     final Color currentBorderColor =
-        (isDarkMode ? secondaryAccent : primaryAccent).withOpacity(0.3);
+        (isDarkMode ? secondaryAccent : primaryAccent).withValues(alpha: 0.3);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -556,17 +1073,19 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
           // Subtle Overlay
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(isDarkMode ? 0.4 : 0.2),
+              color: Colors.black.withValues(alpha: isDarkMode ? 0.4 : 0.2),
             ),
           ),
 
           SafeArea(
-            child: Stack(
+            child: Column(
               children: [
-                Center(
+                Expanded(
+                  child: Center(
                   child: SingleChildScrollView(
                     child: Padding(
-                      padding: const EdgeInsets.all(30.0),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 24, vertical: isCompact ? 10 : 24),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -574,10 +1093,10 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                           ScaleTransition(
                             scale: _pulseAnimation,
                             child: Container(
-                              padding: const EdgeInsets.all(30),
+                              padding: EdgeInsets.all(isCompact ? 16 : 30),
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: primaryAccent.withOpacity(0.1),
+                                color: primaryAccent.withValues(alpha: 0.1),
                                 border:
                                     Border.all(color: borderColor, width: 2),
                                 boxShadow: [
@@ -588,10 +1107,11 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                   ),
                                 ],
                               ),
-                              child: Icon(iconData, size: 60, color: iconColor),
+                              child: Icon(iconData,
+                                  size: isCompact ? 40 : 60, color: iconColor),
                             ),
                           ),
-                          const SizedBox(height: 50),
+                          SizedBox(height: isCompact ? 18 : 50),
 
                           Text(
                             headerText,
@@ -626,10 +1146,17 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                             ),
                           ),
 
-                          const SizedBox(height: 60),
+                          SizedBox(height: isCompact ? 24 : 60),
 
+                          // ── Competencia privada: vista unificada ──
+                          // Creador: QR de acceso + PIN + inscritos + PDF.
+                          // Participante: espera al creador (sin QR).
+                          if (isPrivate && isOwner)
+                            _buildOwnerLobbyPanel()
+                          else if (isPrivate)
+                            _buildParticipantWaitingPanel()
                           // Countdown or Admin Wait indicator
-                          if (_waitingForAdmin)
+                          else if (_waitingForAdmin)
                             // Admin-wait state
                             ClipRRect(
                               borderRadius: BorderRadius.circular(24),
@@ -640,16 +1167,16 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                   padding: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF0D0D0F)
-                                        .withOpacity(0.6),
+                                        .withValues(alpha: 0.6),
                                     borderRadius: BorderRadius.circular(24),
                                     border: Border.all(
                                         color: Colors.orangeAccent
-                                            .withOpacity(0.6),
+                                            .withValues(alpha: 0.6),
                                         width: 1.5),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.orangeAccent
-                                            .withOpacity(0.05),
+                                            .withValues(alpha: 0.05),
                                         blurRadius: 20,
                                       ),
                                     ],
@@ -661,11 +1188,11 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
                                         color: Colors.orangeAccent
-                                            .withOpacity(0.2),
+                                            .withValues(alpha: 0.2),
                                         width: 1.0,
                                       ),
                                       color:
-                                          Colors.orangeAccent.withOpacity(0.02),
+                                          Colors.orangeAccent.withValues(alpha: 0.02),
                                     ),
                                     child: Column(
                                       children: [
@@ -679,8 +1206,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         const SizedBox(height: 12),
                                         Text(
                                           isAutomatedOnline
-                                              ? "ESPERANDO JUGADORES"
-                                              : "ESPERANDO INICIO MANUAL",
+                                              ? AppLocalizations.of(context)!.waitingPlayers.toUpperCase()
+                                              : AppLocalizations.of(context)!.waitingManualStart,
                                           style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 12,
@@ -723,8 +1250,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                           const SizedBox(height: 6),
                                           Text(
                                             _playerCount >= _minPlayersToStart
-                                                ? 'Iniciando...'
-                                                : 'jugadores mínimos para comenzar',
+                                            ? AppLocalizations.of(context)!.startingSoon
+                                            : AppLocalizations.of(context)!.minPlayersToStartLabel,
                                             style: const TextStyle(
                                               color: Colors.white54,
                                               fontSize: 11,
@@ -733,18 +1260,16 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         ] else ...[
                                           RichText(
                                             textAlign: TextAlign.center,
-                                            text: const TextSpan(
-                                              style: TextStyle(
+                                            text: TextSpan(
+                                              style: const TextStyle(
                                                 color: Colors.white70,
                                                 fontSize: 12,
                                                 fontFamily: 'Roboto',
                                               ),
                                               children: [
-                                                TextSpan(
-                                                    text:
-                                                        "El administrador debe presionar "),
-                                                TextSpan(
-                                                  text: "PLAY",
+                                                TextSpan(text: AppLocalizations.of(context)!.adminMustPressPlay),
+                                                const TextSpan(
+                                                  text: " PLAY",
                                                   style: TextStyle(
                                                     color: Colors.orangeAccent,
                                                     fontWeight: FontWeight.bold,
@@ -755,7 +1280,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                           ),
                                         const SizedBox(height: 12),
                                         Text(
-                                          "Participantes: $_participantCount / $_maxParticipants",
+                                          AppLocalizations.of(context)!.participantsCount(_participantCount.toString(), _maxParticipants.toString()),
                                           style: const TextStyle(
                                             color: Colors.orangeAccent,
                                             fontSize: 14,
@@ -781,7 +1306,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                   padding: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF0D0D0F)
-                                        .withOpacity(0.6),
+                                        .withValues(alpha: 0.6),
                                     borderRadius: BorderRadius.circular(24),
                                     border: Border.all(
                                         color: currentBorderColor, width: 1.5),
@@ -790,7 +1315,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         color: (isDarkMode
                                                 ? secondaryAccent
                                                 : primaryAccent)
-                                            .withOpacity(0.05),
+                                            .withValues(alpha: 0.05),
                                         blurRadius: 20,
                                       ),
                                     ],
@@ -804,18 +1329,18 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         color: (isDarkMode
                                                 ? secondaryAccent
                                                 : primaryAccent)
-                                            .withOpacity(0.2),
+                                            .withValues(alpha: 0.2),
                                         width: 1.0,
                                       ),
                                       color: (isDarkMode
                                               ? secondaryAccent
                                               : primaryAccent)
-                                          .withOpacity(0.02),
+                                          .withValues(alpha: 0.02),
                                     ),
                                     child: Column(
                                       children: [
                                         Text(
-                                          "TIEMPO RESTANTE",
+                                          AppLocalizations.of(context)!.timeRemaining,
                                           style: TextStyle(
                                             color: currentSubtitleColor,
                                             fontSize: 10,
@@ -826,7 +1351,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         ),
                                         const SizedBox(height: 16),
                                         Text(
-                                          "${_timeLeft!.inDays}d ${_timeLeft!.inHours % 24}h ${_timeLeft!.inMinutes % 60}m ${_timeLeft!.inSeconds % 60}s",
+                                          "${_timeLeft!.inDays}${AppLocalizations.of(context)!.daysShort} ${_timeLeft!.inHours % 24}${AppLocalizations.of(context)!.hoursShort} ${_timeLeft!.inMinutes % 60}${AppLocalizations.of(context)!.minutesShort} ${_timeLeft!.inSeconds % 60}${AppLocalizations.of(context)!.secondsShort}",
                                           style: TextStyle(
                                             color: isDarkMode
                                                 ? Colors.white
@@ -841,9 +1366,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                         ),
                                         const SizedBox(height: 16),
                                         Text(
-                                          "Participantes: $_participantCount / $_maxParticipants",
+                                          AppLocalizations.of(context)!.participantsCount(_participantCount.toString(), _maxParticipants.toString()),
                                           style: TextStyle(
-                                            color: (isDarkMode ? secondaryAccent : primaryAccent).withOpacity(0.8),
+                                            color: (isDarkMode ? secondaryAccent : primaryAccent).withValues(alpha: 0.8),
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
                                             fontFamily: 'Orbitron',
@@ -862,7 +1387,7 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                           if (_bannerPool.isNotEmpty)
                             Padding(
                               padding:
-                                  const EdgeInsets.only(top: 20, bottom: 80),
+                                  const EdgeInsets.only(top: 20, bottom: 8),
                               child: SizedBox(
                                 height: 90,
                                 child: PageView.builder(
@@ -888,21 +1413,59 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                       ),
                     ),
                   ),
+                  ),
                 ),
-                // Bottom "Back" button
-                Positioned(
-                  bottom: 20,
-                  left: 0,
-                  right: 0,
+                // Barra de acciones inferior fija (no se superpone al contenido)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      // INICIO EXCLUSIVO DEL CREADOR (Competencia privada).
+                      // Sin mínimo de jugadores: puede iniciar aunque esté solo.
+                      if (_isPrivateOwner)
+                        Container(
+                          margin: const EdgeInsets.symmetric(
+                              horizontal: 32, vertical: 8),
+                          width: double.infinity,
+                          child: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppTheme.lGoldAction,
+                              foregroundColor: Colors.black,
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              elevation: 0,
+                            ),
+                            onPressed:
+                                _startingPrivate ? null : _startPrivateCompetition,
+                            icon: _startingPrivate
+                                ? const SizedBox(
+                                    height: 18,
+                                    width: 18,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2, color: Colors.black))
+                                : const Icon(Icons.play_arrow_rounded),
+                            label: Text(
+                              _startingPrivate
+                                  ? AppLocalizations.of(context)!.gmStarting
+                                  : AppLocalizations.of(context)!.gmStartCompetition,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                  letterSpacing: 1.0),
+                            ),
+                          ),
+                        ),
                       // DEV BYPASS: Only visible for admin role
                       Consumer<PlayerProvider>(
                         builder: (context, playerProv, _) {
                           final player = playerProv.currentPlayer;
-                          if (player == null || !player.isAdmin)
+                          if (player == null || !player.isAdmin) {
                             return const SizedBox.shrink();
+                          }
                           return Container(
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 40, vertical: 4),
@@ -926,8 +1489,8 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                                 widget.onTimerFinished();
                               },
                               icon: const Icon(Icons.developer_mode, size: 18),
-                              label: const Text('DEV: Saltar Espera',
-                                  style: TextStyle(
+                              label: Text(AppLocalizations.of(context)!.gmDevSkipWait,
+                                  style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14)),
                             ),
@@ -936,9 +1499,9 @@ class _EventWaitingScreenState extends State<EventWaitingScreen>
                       ),
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        child: const Text(
-                          "VOLVER A ESCENARIOS",
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.backToScenarios,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 1.2,
